@@ -1,0 +1,8 @@
+{
+    "melom-customer-group-tax": {
+        "taxRate": "Steuerregel",
+        "placeholderTaxRate": "Steuerregel auswählen... ",
+        "forceTaxRate": "Steuerregel auch bei Steuerbefreiung anwenden",
+        "forceTaxRateHelpText": "In den allgemeinen Ländereinstellungen von Shopware können Steuerbefreiungsregeln definiert werden. Diese Option hat Vorrang und überschreibt die geltenden Regeln für die betreffende Kundengruppe."
+    }
+}

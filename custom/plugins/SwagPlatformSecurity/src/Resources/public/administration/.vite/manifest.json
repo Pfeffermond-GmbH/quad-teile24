@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "js/swag-platform-security-M2YPHV3B.js",
+    "name": "swag-platform-security",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "css/swag-platform-security-FID3KLIQ.css"
+    ]
+  }
+}

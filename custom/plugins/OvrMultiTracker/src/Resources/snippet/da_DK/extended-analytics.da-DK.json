@@ -1,0 +1,26 @@
+{
+  "cookie": {
+    "groupAdvertising": "Annoncering",
+    "groupFunctional": "Funktionelle",
+    "googleAnalyticsFour": "Google Analytics 4",
+    "googleAnalyticsFourDescription": "",
+    "googleAnalyticsUniversal": "Google Universal Analytics",
+    "googleAnalyticsUniversalDescription": "",
+    "googleTagManager": "Google Tag Manager",
+    "googleTagManagerDescription": "",
+    "googleOptimize": "Google Optimize",
+    "googleOptimizeDescription": "",
+    "googleAds": "Google Ads",
+    "googleAdsDescription": "",
+    "facebookPixel": "Facebook Pixel",
+    "facebookPixelDescription": "",
+    "hotjar": "Hotjar",
+    "hotjarDescription": "",
+    "bingAds": "Bing Ads",
+    "bingAdsDescription": "",
+    "microsoftClarity": "Microsoft Clarity",
+    "microsoftClarityDescription": "",
+    "groupAdvertisingDescription": "Cookie vores annoncerings partnere benytter, bruges til at vise relevant indhold og anonncering på andre websites",
+    "groupFunctionalDescription": "Cookies brugt til udviddet funktionalitet, som ønskelister, indkøbskurv og A/B tests."
+  }
+}

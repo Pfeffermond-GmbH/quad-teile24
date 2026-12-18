@@ -1,0 +1,16 @@
+{
+    "iwvpartialdocuments": {
+        "general": {
+            "createDocumentsButton": "Dokument erstellen",
+            "modalTitle": "Neues Dokument erstellen"
+        },
+        "modal": {
+            "modalDescription": "Wählen Sie die Artikel aus, für die Sie eine Rechnung erstellen möchten.",
+            "confirmButton": "Beleg erstellen",
+            "cancelButton": "Schließen",
+            "modalCantDeleteMessage": "Löschen nicht möglich: Mindestens eine Position der Bestellung muss vorhanden sein",
+            "addProduct": "Produkt hinzufügen",
+            "deleteConfirmation": "Sind Sie sicher, dass Sie die Position \"{itemName}\" löschen möchten?"
+        }
+    }
+}

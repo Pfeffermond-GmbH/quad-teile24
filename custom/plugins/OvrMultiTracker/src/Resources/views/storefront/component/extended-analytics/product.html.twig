@@ -1,0 +1,18 @@
+{% block extended_analytics_product %}
+    <input type="hidden" class="extended-analytics-product"
+           data-number="{{ number }}"
+           data-name="{{ name }}"
+           data-quantity="{{ quantity ?: 1 }}"
+           data-brand="{{ brand }}"
+           data-category="{{ category }}"
+           data-category2="{{ category2 }}"
+           data-category3="{{ category3 }}"
+           data-category4="{{ category4 }}"
+           data-category5="{{ category5 }}"
+           data-variant="{{ variant }}"
+           data-price="{{ price }}"
+           data-currency="{{ currency }}"
+           data-index="{{ index }}"
+           data-list="{{ list }}"
+    >
+{% endblock %}

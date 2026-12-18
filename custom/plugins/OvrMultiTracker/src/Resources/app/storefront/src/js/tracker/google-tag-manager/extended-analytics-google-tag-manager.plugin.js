@@ -1,0 +1,48 @@
+import BaseExtendedAnalyticsPlugin from "../base-extended-analytics.plugin";
+
+import ViewItemEvent from './events/view-item.event';
+import ViewItemListEvent from "./events/view-item-list.event";
+import LoginEvent from "./events/login.event";
+import SelectItemEvent from "./events/select-item.event";
+import AddToCartEvent from "./events/add-to-cart.event";
+import RemoveFromCartEvent from "./events/remove-from-cart-extension.event";
+import BeginCheckoutCartEvent from "./events/begin-checkout-cart.event";
+import BeginCheckoutEvent from "./events/begin-checkout-offcanvas.event";
+import PurchaseEvent from "./events/purchase.event";
+import SignUpEvent from "./events/signup.event";
+import ViewSearchEvent from "./events/view-search.event";
+import SearchAjaxEvent from "./events/search-ajax.event";
+
+
+export default class ExtendedAnalyticsGoogleTagManagerPlugin extends BaseExtendedAnalyticsPlugin {
+    init() {
+        if (window.ovrMultiTrackerGoogleConsentModeAlwaysLoad) {
+            super.init({googleConsentMode: true});
+            this.registerDefaultEvents();
+            this.handleEvents();
+        } else {
+            super.init().then(() => {
+                this.registerDefaultEvents();
+                this.handleEvents();
+            });
+        }
+
+    }
+
+    registerDefaultEvents() {
+        if (window.ovrMultiTrackerGoogleTagManagerDataLayerActive) {
+            this.registerEvent(ViewItemEvent);
+            this.registerEvent(ViewItemListEvent);
+            this.registerEvent(AddToCartEvent);
+            this.registerEvent(RemoveFromCartEvent);
+            this.registerEvent(BeginCheckoutCartEvent);
+            this.registerEvent(BeginCheckoutEvent);
+            this.registerEvent(PurchaseEvent);
+            this.registerEvent(LoginEvent);
+            this.registerEvent(SignUpEvent);
+            this.registerEvent(ViewSearchEvent);
+            this.registerEvent(SearchAjaxEvent);
+            this.registerEvent(SelectItemEvent);
+        }
+    }
+}

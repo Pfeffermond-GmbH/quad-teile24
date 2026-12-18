@@ -1,0 +1,28 @@
+{% sw_extends '@Storefront/storefront/component/buy-widget/buy-widget-form.html.twig' %}
+
+{% block buy_widget_buy_container %}
+    {{ parent() }}
+    {% if not buyable %}
+        {{ block('buy_widget_product_buy_meta') }}
+    {% endif %}
+{% endblock %}
+
+
+{% block buy_widget_product_buy_meta %}
+    {{ parent() }}
+    {% set categories = page.product.seoCategory|ovr_extended_analytics_categories_by_category %}
+    {% set variant %}{% for option in page.product.options %}{{ option.translated.name }}{{ not loop.last ? ', ' : '' }}{% endfor %}{% endset %}
+    {% sw_include '@Storefront/storefront/component/extended-analytics/product.html.twig' with {
+        name: product.translated.name,
+        number: product.productNumber,
+        brand: product.manufacturer.translated.name,
+        category: categories[0],
+        category2: categories[1],
+        category3: categories[2],
+        category4: categories[3],
+        category5: categories[4],
+        variant: variant,
+        currency: context.currency.isoCode,
+        price: product.calculatedPrice.unitPrice
+    } only %}
+{% endblock %}

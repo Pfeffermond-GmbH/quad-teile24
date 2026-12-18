@@ -1,0 +1,11 @@
+@import "~scss/variables";
+
+.sw-order-detail-details__shipping-cost{
+    &.iwv-shipping-cost{
+        margin-top: calc(2.5em - 5px);
+    }
+}
+
+.iwv-modal-total-price{
+    text-align: end;
+}

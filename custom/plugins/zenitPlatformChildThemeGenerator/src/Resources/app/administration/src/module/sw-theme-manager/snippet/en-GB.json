@@ -1,0 +1,31 @@
+{
+    "zen-childtheme-generator": {
+        "actions": {
+            "generate": "Create child theme"
+        },
+        "modal": {
+            "modalTitleGenerate": "Create child theme",
+            "textGenerateInfo": "If you create a child theme, you can extend the code and use the theme with a different configuration for additional Sales Channels.",
+            "labelChildThemeAuthor": "Name of the author",
+            "labelChildThemeName": "Name of the child theme",
+            "placeholderChildThemeAuthor": "Enter name",
+            "placeholderChildThemeName": "Enter name",
+            "buttonGenerateChildTheme": "Create child theme",
+            "error": {
+                "nameToShort": "The name must be at least 3 diggets long.",
+                "nameWrongFormat": "The name must only contain letters and numbers.",
+                "nameNoCapital": "The name must start with a capital letter",
+                "nmeNoOpeningSpace": "The name must not start with a space."
+            }
+        },
+        "messages": {
+            "error": {
+                "somethingWentWrong": "Something went wrong while creating the child theme.",
+                "childThemeAlreadyExists": "A child theme with the name \"%childThemeName%\" already exists for the selected theme."
+            },
+            "success": {
+                "created": "Child theme \"%childThemeName%\" has been created successfully and can be installed."
+            }
+        }
+    }
+}

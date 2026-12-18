@@ -1,0 +1,8 @@
+{% sw_extends '@Storefront/storefront/layout/cookie/cookie-permission.html.twig' %}
+
+{% block layout_cookie_permission_inner %}
+    {% set salesChannelExtendedAnalytics = context.salesChannel.id | ovr_extended_analytics_by_sales_channel_id %}
+    {% if salesChannelExtendedAnalytics.privacyMode != 2 and salesChannelExtendedAnalytics.privacyMode != 3 %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

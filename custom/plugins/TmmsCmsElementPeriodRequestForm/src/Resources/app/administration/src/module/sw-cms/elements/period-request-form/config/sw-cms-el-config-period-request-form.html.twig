@@ -1,0 +1,1223 @@
+{% block sw_cms_element_period_request_form_config %}
+    <div class="sw-cms-el-config-period-request-form">
+        {% block sw_cms_element_period_request_form_config_tabs %}
+            <sw-tabs
+                position-identifier="sw-cms-element-config-period-request-form"
+                class="sw-cms-el-config-period-request-form__tabs"
+                default-item="content"
+            >
+                <template #default="{ active }">
+                    {% block sw_cms_el_config_period_request_form_tab_content %}
+                        <sw-tabs-item
+                            :title="$tc('sw-cms.elements.configPeriodRequestForm.tab.content')"
+                            name="content"
+                            :active-tab="active"
+                        >
+                            {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.content') }}
+                        </sw-tabs-item>
+                    {% endblock %}
+
+                    {% block sw_cms_el_config_period_request_form_tab_freeinputs %}
+                        <sw-tabs-item
+                            :title="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputs')"
+                            name="freeinputs"
+                            :active-tab="active"
+                        >
+                            {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputs') }}
+                        </sw-tabs-item>
+                    {% endblock %}
+
+                    {% block sw_cms_el_config_period_request_form_tab_setting_mail %}
+                        <sw-tabs-item
+                            :title="$tc('sw-cms.elements.configPeriodRequestForm.tab.settings.mail')"
+                            name="settingsmail"
+                            :active-tab="active"
+                        >
+                            {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.settings.mail') }}
+                        </sw-tabs-item>
+                    {% endblock %}
+
+                    {% block sw_cms_el_config_period_request_form_tab_settingssavedata %}
+                        <sw-tabs-item
+                            :title="$tc('sw-cms.elements.configPeriodRequestForm.tab.settings.savedata')"
+                            name="settingssavedata"
+                            :active-tab="active"
+                        >
+                            {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.settings.savedata') }}
+                        </sw-tabs-item>
+                    {% endblock %}
+
+                </template>
+
+                <template
+                    #content="{ active }"
+                >
+
+                    {% block sw_cms_el_config_period_request_form_content %}
+                        <sw-container
+                            v-if="active === 'content'"
+                            class="sw-cms-el-config-period-request-form__tab-content"
+                        >
+                            {% block sw_cms_el_config_period_request_form_content_periodrequestformtitle %}
+                                <mt-text-field
+                                    v-model="element.config.periodRequestFormTitle.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.periodRequestFormTitle.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.periodRequestFormTitle.placeholder')"
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_el_config_period_request_form_content_periodrequestformtext %}
+                                <mt-textarea
+                                    v-model="element.config.periodRequestFormText.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.periodRequestFormText.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.periodRequestFormText.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container margin-top-8">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.salutationTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showsalutation %}
+                                    <mt-switch
+                                        v-model="element.config.showSalutation.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showSalutation')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_salutationisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.salutationIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.salutationIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_content_salutation %}
+                                <mt-text-field
+                                    v-model="element.config.salutation.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.salutation.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.salutation.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.firstnameTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showfirstname %}
+                                    <mt-switch
+                                        v-model="element.config.showFirstname.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showFirstname')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_firstnameisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.firstnameIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.firstnameIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.lastnameTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showlastname %}
+                                    <mt-switch
+                                        v-model="element.config.showLastname.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showLastname')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_lastnameisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.lastnameIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.lastnameIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.streetTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showstreet %}
+                                    <mt-switch
+                                        v-model="element.config.showStreet.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showStreet')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_streetisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.streetIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.streetIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.zipcodeTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showzipcode %}
+                                    <mt-switch
+                                        v-model="element.config.showZipcode.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showZipcode')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_zipcodeisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.zipcodeIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.zipcodeIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.cityTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showcity %}
+                                    <mt-switch
+                                        v-model="element.config.showCity.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showCity')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_cityisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.cityIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.cityIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.countryTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showcountry %}
+                                    <mt-switch
+                                        v-model="element.config.showCountry.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showCountry')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_countryisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.countryIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.countryIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_content_country %}
+                                <mt-textarea
+                                    v-model="element.config.country.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.country.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.country.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container margin-top-8">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.emailTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showemail %}
+                                    <mt-switch
+                                        v-model="element.config.showEmail.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showEmail')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_emailisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.emailIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.emailIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.phoneTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showphone %}
+                                    <mt-switch
+                                        v-model="element.config.showPhone.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showPhone')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_phoneisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.phoneIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.phoneIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.commentTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showcomment %}
+                                    <mt-switch
+                                        v-model="element.config.showComment.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showComment')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_commentisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.commentIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.commentIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--switch-container margin-top-minus-44">
+                                {% block sw_cms_el_config_period_request_form_content_showcommentaboveform %}
+                                    <mt-switch
+                                        v-model="element.config.showCommentAboveForm.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showCommentAboveForm')"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--title-container margin-top-10">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.dateTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showdate %}
+                                    <mt-switch
+                                        v-model="element.config.showDate.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showDate')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_dateisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.dateIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.dateIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showdateaboveform %}
+                                    <mt-switch
+                                        v-model="element.config.showDateAboveForm.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showDateAboveForm')"
+                                        class="width-50 margin-top-20"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_showperiodselection %}
+                                    <mt-switch
+                                        v-model="element.config.showPeriodSelection.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showPeriodSelection')"
+                                        class="width-50 margin-top-20"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showselectfieldformonth %}
+                                    <mt-switch
+                                        v-model="element.config.showSelectFieldForMonth.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showSelectFieldForMonth')"
+                                        class="width-50 margin-top-20"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_showcalendarpermanentlyopen %}
+                                    <mt-switch
+                                        v-model="element.config.showCalendarPermanentlyOpen.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showCalendarPermanentlyOpen')"
+                                        class="width-50 margin-top-20"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_aligncalendarcentrally %}
+                                    <mt-switch
+                                        v-model="element.config.alignCalendarCentrally.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.alignCalendarCentrally')"
+                                        class="width-50 margin-top-20"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_showtwomonthssidebyside %}
+                                    <mt-switch
+                                        v-model="element.config.showTwoMonthsSideBySide.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showTwoMonthsSideBySide')"
+                                        class="width-50 margin-top-20"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--flex-container">
+                                {% block sw_cms_el_config_period_request_form_content_labeldate %}
+                                    <mt-text-field
+                                        v-model="element.config.labelDate.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.labelDate.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.labelDate.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_startdate %}
+                                    <mt-text-field
+                                        v-model="element.config.startdate.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.startdate.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.startdate.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_enddate %}
+                                    <mt-text-field
+                                        v-model="element.config.enddate.value"
+                                        class="width-50 margin-left-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.enddate.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.enddate.placeholder')"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--textarea-container">
+                                {% block sw_cms_el_config_period_request_form_content_disableddates %}
+                                    <mt-textarea
+                                        v-model="element.config.disableddates.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.disableddates.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.disableddates.placeholder')"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--switch-container margin-top-minus-44">
+                                {% block sw_cms_el_config_period_request_form_content_determineavailabledatesfromrequests %}
+                                    <mt-switch
+                                        v-model="element.config.determineAvailableDatesFromRequests.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.determineAvailableDatesFromRequests')"
+                                        class="width-50 margin-top-20"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--title-container margin-top-10">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.privacyNoticeTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container margin-bottom-minus-10">
+                                {% block sw_cms_el_config_period_request_form_content_showprivacynotice %}
+                                    <mt-switch
+                                        v-model="element.config.showPrivacyNotice.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showPrivacyNotice')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_privacynoticeisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.privacyNoticeIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.privacyNoticeIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_privacynoticewithouttermsofservice %}
+                                    <mt-switch
+                                        v-model="element.config.privacyNoticeWithoutTermsOfService.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.privacyNoticeWithoutTermsOfService')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_content_useownsnippetforprivacynoticetext %}
+                                    <mt-switch
+                                        v-model="element.config.useOwnSnippetForPrivacyNoticeText.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.useOwnSnippetForPrivacyNoticeText')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.requiredFieldsInfoTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_content_showrequiredfieldsinfo %}
+                                    <mt-switch
+                                        v-model="element.config.showRequiredFieldsInfo.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.showRequiredFieldsInfo')"
+                                        class="no-margin-top"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_content_submitButton %}
+                                <mt-text-field
+                                    v-model="element.config.submitButton.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.submitButton.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.submitButton.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.setOriginOfRequestManually.title') }}
+                            </div>
+
+                            <div class="sw-field--grid-container no-margin-top">
+                                {% block sw_cms_el_config_period_request_form_content_setoriginofrequestmanually %}
+                                    <mt-switch
+                                        v-model="element.config.setOriginOfRequestManually.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.setOriginOfRequestManually.label')"
+                                        class="no-margin-top"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_content_originvalue %}
+                                <mt-text-field
+                                    v-model="element.config.originValue.value"
+                                    class="width-50 margin-left-15"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.originValue.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.originValue.placeholder')"
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_el_config_period_request_form_content_originnamevalue %}
+                                <mt-text-field
+                                    v-model="element.config.originNameValue.value"
+                                    class="width-50 margin-left-15"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.originNameValue.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.originNameValue.placeholder')"
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_el_config_period_request_form_content_originidvalue %}
+                                <mt-text-field
+                                    v-model="element.config.originIdValue.value"
+                                    class="width-50 margin-left-15"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.originIdValue.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.contenttab.originIdValue.placeholder')"
+                                />
+                            {% endblock %}
+                        </sw-container>
+                    {% endblock %}
+
+                    {% block sw_cms_el_config_period_request_form_freeinputs %}
+                        <sw-container
+                            v-if="active === 'freeinputs'"
+                            class="sw-cms-el-config-period-request-form__tab-freeinputs"
+                        >
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputsGeneralSettingsTitle') }}
+                            </div>
+
+                            <div class="sw-field--distance-container">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_showfreeinputaboveform %}
+                                    <mt-switch
+                                        v-model="element.config.showFreeInputAboveForm.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.showFreeInputAboveForm')"
+                                        class="no-margin-top"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinputssidebyside %}
+                                    <mt-select
+                                        v-model="element.config.freeInputsSideBySide.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputsSideBySide.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputsSideBySide.label')"
+                                        :options="freeInputsSideBySideOptions"
+                                        class="margin-top-32"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_defaultselectplaceholder %}
+                                    <mt-text-field
+                                        v-model="element.config.defaultSelectPlaceholder.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.defaultSelectPlaceholder.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.defaultSelectPlaceholder.placeholder')"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputTitle') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_showfreeinput %}
+                                    <mt-switch
+                                        v-model="element.config.showFreeInput.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.showFreeInput')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinputisrequired %}
+                                    <mt-switch
+                                        v-model="element.config.freeInputIsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputIsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container no-margin-bottom">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_labelfreeinput %}
+                                    <mt-text-field
+                                        v-model="element.config.labelFreeInput.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinputtype %}
+                                    <mt-select
+                                        v-model="element.config.freeInputType.value"
+                                        class="width-50"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputType.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputType.label')"
+                                        :options="freeInputTypeOptions"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_freeinputs_freeinput %}
+                                <mt-text-field
+                                    v-model="element.config.freeInput.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputTitle2') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_showfreeinput2 %}
+                                    <mt-switch
+                                        v-model="element.config.showFreeInput2.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.showFreeInput2')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput2isrequired %}
+                                    <mt-switch
+                                        v-model="element.config.freeInput2IsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput2IsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container no-margin-bottom">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_labelfreeinput2 %}
+                                    <mt-text-field
+                                        v-model="element.config.labelFreeInput2.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput2.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput2.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput2type %}
+                                    <mt-select
+                                        v-model="element.config.freeInput2Type.value"
+                                        class="width-50"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput2Type.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput2Type.label')"
+                                        :options="freeInputType2Options"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_freeinputs_freeinput2 %}
+                                <mt-text-field
+                                    v-model="element.config.freeInput2.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput2.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput2.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputTitle3') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_showfreeinput3 %}
+                                    <mt-switch
+                                        v-model="element.config.showFreeInput3.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.showFreeInput3')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput3isrequired %}
+                                    <mt-switch
+                                        v-model="element.config.freeInput3IsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput3IsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container no-margin-bottom">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_labelfreeinput3 %}
+                                    <mt-text-field
+                                        v-model="element.config.labelFreeInput3.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput3.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput3.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput3type %}
+                                    <mt-select
+                                        v-model="element.config.freeInput3Type.value"
+                                        class="width-50"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput3Type.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput3Type.label')"
+                                        :options="freeInputType3Options"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_freeinputs_freeinput3 %}
+                                <mt-text-field
+                                    v-model="element.config.freeInput3.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput3.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput3.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputTitle4') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_showfreeinput4 %}
+                                    <mt-switch
+                                        v-model="element.config.showFreeInput4.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.showFreeInput4')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput4isrequired %}
+                                    <mt-switch
+                                        v-model="element.config.freeInput4IsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput4IsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container no-margin-bottom">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_labelfreeinput4 %}
+                                    <mt-text-field
+                                        v-model="element.config.labelFreeInput4.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput4.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput4.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput4type %}
+                                    <mt-select
+                                        v-model="element.config.freeInput4Type.value"
+                                        class="width-50"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput4Type.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput4Type.label')"
+                                        :options="freeInputType4Options"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_freeinputs_freeinput4 %}
+                                <mt-text-field
+                                    v-model="element.config.freeInput4.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput4.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput4.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputTitle5') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_showfreeinput5 %}
+                                    <mt-switch
+                                        v-model="element.config.showFreeInput5.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.showFreeInput5')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput5isrequired %}
+                                    <mt-switch
+                                        v-model="element.config.freeInput5IsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput5IsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container no-margin-bottom">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_labelfreeinput5 %}
+                                    <mt-text-field
+                                        v-model="element.config.labelFreeInput5.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput5.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput5.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput5type %}
+                                    <mt-select
+                                        v-model="element.config.freeInput5Type.value"
+                                        class="width-50"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput5Type.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput5Type.label')"
+                                        :options="freeInputType5Options"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_freeinputs_freeinput5 %}
+                                <mt-text-field
+                                    v-model="element.config.freeInput5.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput5.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput5.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputTitle6') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_showfreeinput6 %}
+                                    <mt-switch
+                                        v-model="element.config.showFreeInput6.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.showFreeInput6')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput6isrequired %}
+                                    <mt-switch
+                                        v-model="element.config.freeInput6IsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput6IsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container no-margin-bottom">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_labelfreeinput6 %}
+                                    <mt-text-field
+                                        v-model="element.config.labelFreeInput6.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput6.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput6.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput6type %}
+                                    <mt-select
+                                        v-model="element.config.freeInput6Type.value"
+                                        class="width-50"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput6Type.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput6Type.label')"
+                                        :options="freeInputType6Options"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_freeinputs_freeinput6 %}
+                                <mt-text-field
+                                    v-model="element.config.freeInput6.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput6.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput6.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputTitle7') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_showfreeinput7 %}
+                                    <mt-switch
+                                        v-model="element.config.showFreeInput7.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.showFreeInput7')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput7isrequired %}
+                                    <mt-switch
+                                        v-model="element.config.freeInput7IsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput7IsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container no-margin-bottom">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_labelfreeinput7 %}
+                                    <mt-text-field
+                                        v-model="element.config.labelFreeInput7.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput7.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput7.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput7type %}
+                                    <mt-select
+                                        v-model="element.config.freeInput7Type.value"
+                                        class="width-50"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput7Type.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput7Type.label')"
+                                        :options="freeInputType7Options"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_freeinputs_freeinput7 %}
+                                <mt-text-field
+                                    v-model="element.config.freeInput7.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput7.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput7.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputTitle8') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_showfreeinput8 %}
+                                    <mt-switch
+                                        v-model="element.config.showFreeInput8.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.showFreeInput8')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput8isrequired %}
+                                    <mt-switch
+                                        v-model="element.config.freeInput8IsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput8IsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container no-margin-bottom">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_labelfreeinput8 %}
+                                    <mt-text-field
+                                        v-model="element.config.labelFreeInput8.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput8.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput8.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput8type %}
+                                    <mt-select
+                                        v-model="element.config.freeInput8Type.value"
+                                        class="width-50"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput8Type.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput8Type.label')"
+                                        :options="freeInputType8Options"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_freeinputs_freeinput8 %}
+                                <mt-text-field
+                                    v-model="element.config.freeInput8.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput8.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput8.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputTitle9') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_showfreeinput9 %}
+                                    <mt-switch
+                                        v-model="element.config.showFreeInput9.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.showFreeInput9')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput9isrequired %}
+                                    <mt-switch
+                                        v-model="element.config.freeInput9IsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput9IsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container no-margin-bottom">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_labelfreeinput9 %}
+                                    <mt-text-field
+                                        v-model="element.config.labelFreeInput9.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput9.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput9.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput9type %}
+                                    <mt-select
+                                        v-model="element.config.freeInput9Type.value"
+                                        class="width-50"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput9Type.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput9Type.label')"
+                                        :options="freeInputType9Options"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_freeinputs_freeinput9 %}
+                                <mt-text-field
+                                    v-model="element.config.freeInput9.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput9.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput9.placeholder')"
+                                />
+                            {% endblock %}
+
+                            <div class="sw-field--title-container no-margin-top">
+                                {{ $tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInputTitle10') }}
+                            </div>
+
+                            <div class="sw-field--grid-container">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_showfreeinput10 %}
+                                    <mt-switch
+                                        v-model="element.config.showFreeInput10.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.showFreeInput10')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput10isrequired %}
+                                    <mt-switch
+                                        v-model="element.config.freeInput10IsRequired.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput10IsRequired')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            <div class="sw-field--grid-container no-margin-bottom">
+                                {% block sw_cms_el_config_period_request_form_freeinputs_labelfreeinput10 %}
+                                    <mt-text-field
+                                        v-model="element.config.labelFreeInput10.value"
+                                        class="width-50 margin-right-15"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput10.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.labelFreeInput10.placeholder')"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_el_config_period_request_form_freeinputs_freeinput10type %}
+                                    <mt-select
+                                        v-model="element.config.freeInput10Type.value"
+                                        class="width-50"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput10Type.label')"
+                                        :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput10Type.label')"
+                                        :options="freeInputType10Options"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_el_config_period_request_form_freeinputs_freeinput10 %}
+                                <mt-text-field
+                                    v-model="element.config.freeInput10.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput10.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.freeinputstab.freeInput10.placeholder')"
+                                />
+                            {% endblock %}
+                        </sw-container>
+                    {% endblock %}
+
+                    {% block sw_cms_el_config_period_request_form_settingsmail %}
+                        <sw-container
+                            v-if="active === 'settingsmail'"
+                            class="sw-cms-el-config-period-request-form__tab-settingsmail"
+                        >
+                            {% block sw_cms_el_config_period_request_form_settingsmail_periodrequestformsendmail %}
+                                <div class="sw-field--switch-container-first-element">
+                                    <mt-switch
+                                        v-model="element.config.periodRequestFormSendMail.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.settingstab.periodRequestFormSendMail')"
+                                        class="width-50"
+                                        bordered
+                                    />
+                                </div>
+                            {% endblock %}
+
+                            {% block sw_cms_el_config_period_request_form_settingsmail_periodrequestformmailreceivername %}
+                                <mt-text-field
+                                    v-model="element.config.periodRequestFormMailReceiverName.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.settingstab.periodRequestFormMailReceiverName.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.settingstab.periodRequestFormMailReceiverName.placeholder')"
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_el_config_period_request_form_settingsmail_periodrequestformmailreceiver %}
+                                <mt-text-field
+                                    v-model="element.config.periodRequestFormMailReceiver.value"
+                                    :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.settingstab.periodRequestFormMailReceiverAdresses.label')"
+                                    :placeholder="$tc('sw-cms.elements.configPeriodRequestForm.tab.settingstab.periodRequestFormMailReceiverAdresses.placeholder')"
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_el_config_period_request_form_settingsmail_periodrequestformsendmailtorequester %}
+                                <div class="sw-field--switch-container-last-element">
+                                    <mt-switch
+                                        v-model="element.config.periodRequestFormSendMailToRequester.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.settingstab.periodRequestFormSendMailToRequester')"
+                                        bordered
+                                    />
+                                </div>
+                            {% endblock %}
+                        </sw-container>
+                    {% endblock %}
+
+                    {% block sw_cms_el_config_period_request_form_settingssavedata %}
+                        <sw-container
+                            v-if="active === 'settingssavedata'"
+                            class="sw-cms-el-config-period-request-form__tab-settingssavedata"
+                        >
+                            {% block sw_cms_el_config_period_request_form_settingssavedata_periodrequestformsavedata %}
+                                <div class="sw-field--switch-container-first-element">
+                                    <mt-switch
+                                        v-model="element.config.periodRequestFormSaveData.value"
+                                        :label="$tc('sw-cms.elements.configPeriodRequestForm.tab.settingstab.periodRequestFormSaveData')"
+                                        bordered
+                                    />
+                                </div>
+                            {% endblock %}
+                        </sw-container>
+                    {% endblock %}
+                </template>
+            </sw-tabs>
+        {% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{
+  "name": "iwv/iwv-partial-documents",
+  "description": "Partial Documents",
+  "type": "shopware-platform-plugin",
+  "version": "1.7.1",
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "IWV DIGITALAGENTUR"
+    }
+  ],
+  "require": {
+    "shopware/core": ">=6.7.0.0 <6.8.0.0",
+    "shopware/administration": ">=6.7.0.0 <6.8.0.0"
+  },
+  "extra": {
+    "shopware-plugin-class": "Iwv\\IwvPartialDocuments\\IwvPartialDocuments",
+    "plugin-icon": "src/Resources/config/plugin.png",
+    "label": {
+      "de-DE": "Teildokumente erstellen",
+      "en-GB": "Partial Documents"
+    },
+    "manufacturerLink": {
+      "de-DE": "https://iwv-online.com/",
+      "en-GB": "https://iwv-online.com/en"
+    },
+    "supportLink": {
+      "de-DE": "https://iwv-online.com/",
+      "en-GB": "https://iwv-online.com/en"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "Iwv\\IwvPartialDocuments\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Iwv\\IwvPartialDocuments\\Tests\\": "tests/"
+    }
+  }
+}

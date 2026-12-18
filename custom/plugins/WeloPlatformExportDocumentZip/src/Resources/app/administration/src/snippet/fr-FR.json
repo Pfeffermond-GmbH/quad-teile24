@@ -1,0 +1,22 @@
+{
+    "welo-order-document-export": {
+        "global": {
+            "exportOrders": "Télecharger documents (Zip)",
+            "download": "Télecharger",
+            "modal": {
+                "title": "Selectionier un type de document",
+                "subtitle": "Choix des documents à exporter",
+                "storno": "Annulation",
+                "invoice": "Facture",
+                "credit": "Note de crédit",
+                "delivery": "Bon de livraison"
+            },
+            "notification": {
+                "no_type": "Veuillez sélectionner au moins un type de document",
+                "no_order": "Veuillez choisir au moins une commande",
+                "success": "Les documents ont été téléchargés avec succès",
+                "no_document": "Il n'existe aucun documents à télécharger pour le ou les commande (s) sélectionnée (s)"
+            }
+        }
+    }
+}

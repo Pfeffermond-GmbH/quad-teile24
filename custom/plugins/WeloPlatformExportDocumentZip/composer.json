@@ -1,0 +1,47 @@
+{
+    "name": "welo/platform-export-document-zip",
+    "description": "Export Order Document",
+    "version": "4.0.1",
+    "type": "shopware-platform-plugin",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Cyprien Nkeneng | cyprien.nkeneng@webloupe.de",
+            "homepage": "https://www.webloupe.de",
+            "role": "Manufacturer"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Welo\\ExportDocumentZip\\": "src/"
+        }
+    },
+    "require": {
+      "shopware/core": ">=6.7.0.0 <6.8.0.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "Welo\\ExportDocumentZip\\WeloPlatformExportDocumentZip",
+        "plugin-icon": "src/Resources/config/plugin.png",
+        "copyright": "(c) by Webloupe",
+        "manufacturerLink": {
+            "de-DE": "https://webloupe.de/",
+            "en-GB": "https://webloupe.de/",
+            "fr-FR": "https://webloupe.de/"
+        },
+        "label": {
+            "de-DE": "Bestelldokumente als ZIP herunterladen",
+            "en-GB": "Download Order Documents as ZIP",
+            "fr-FR": "Télécharger les documents de commande en format Zip"
+        },
+        "description": {
+          "de-DE": "Dieses Plugin ermöglicht es, alle generierten Bestelldokumente wie Rechnungen, Lieferscheine, Gutschriften oder Storno-Rechnungen als ZIP-Datei herunterzuladen.",
+          "en-GB": "This plugin allows you to download all generated order documents such as invoices, delivery notes, credit notes and cancellation invoices as a ZIP file.",
+          "fr-FR": "Ce plugin permet de télécharger tous les documents de commande générés, comme les factures, bons de livraison, notes de crédit ou d’annulation, au format ZIP."
+        },
+        "supportLink": {
+            "de-DE": "https://www.webloupe.de/kontakt",
+            "en-GB": "https://www.webloupe.de/kontakt",
+            "fr-FR": "https://www.webloupe.de/kontakt"
+        }
+    }
+}

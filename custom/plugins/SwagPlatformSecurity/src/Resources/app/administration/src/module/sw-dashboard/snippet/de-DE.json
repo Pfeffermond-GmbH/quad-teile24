@@ -1,0 +1,21 @@
+{
+    "swag-security-update-banner": {
+        "warning": {
+            "title": "Update für das Sicherheitsplugin verfügbar",
+            "message": "Version {latestPluginVersion} des Shopware Sicherheitsplugins ist verfügbar. Installiere sie so schnell wie möglich, damit dein Shop geschützt bleibt. Wenn du selbst keine Updates installieren kannst, informiere sofort deinen Shop-Administrator."
+        },
+        "critical": {
+            "title": "Kritisch: Dein Shop ist von bekannten Sicherheitslücken betroffen",
+            "message": "Shopware {coreVersion} behebt Sicherheitslücken, die deinen Shop betreffen. Aktualisiere das Shopware Sicherheitsplugin sofort auf Version {latestPluginVersion}, um deinen Shop zu schützen. Wenn du selbst keine Updates installieren kannst, informiere jetzt deinen Shop-Administrator.",
+            "vulnerabilities": "{count} Sicherheitslücke betrifft deinen Shop (höchster Schweregrad: {severity}): | {count} Sicherheitslücken betreffen deinen Shop (höchster Schweregrad: {severity}):",
+            "vulnerabilitiesWithoutSeverity": "{count} Sicherheitslücke betrifft deinen Shop: | {count} Sicherheitslücken betreffen deinen Shop:"
+        },
+        "severity": {
+            "low": "niedrig",
+            "medium": "mittel",
+            "high": "hoch",
+            "critical": "kritisch"
+        },
+        "updateButton": "Jetzt aktualisieren"
+    }
+}

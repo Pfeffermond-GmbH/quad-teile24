@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<container xmlns="http://symfony.com/schema/dic/services"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+    <services>
+        <service id="Melomate\CustomerGroupTax\Extension\CustomerGroupExtension">
+            <tag name="shopware.entity.extension" />
+        </service>
+        <service id="Melomate\CustomerGroupTax\Entity\CustomerGroupTaxDefinition">
+            <tag name="shopware.entity.definition" entity="melom_customer_group_tax" />
+        </service>
+        <service id="Melomate\CustomerGroupTax\Checkout\Cart\TaxGroupCartCollector">
+            <tag name="shopware.cart.collector" priority="-999999" />
+            <argument type="service" id="melom_customer_group_tax.repository" />
+        </service>
+    </services>
+</container>

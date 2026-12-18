@@ -1,0 +1,118 @@
+{% sw_extends '@Storefront/storefront/layout/meta.html.twig' %}
+
+{% block layout_head_javascript_router %}
+    {{ parent() }}
+
+    <script>
+        window.router['frontend.shopware_analytics.customer.data'] = '{{ path('frontend.script_endpoint', { hook: 'shopware-analytics-customer' }) }}'
+    </script>
+{% endblock %}
+
+{% block layout_head_javascript_prod %}
+    {{ parent() }}
+
+    {# The zip build fills in STOREFRONT_CDN_URL and, for the service, the pinned release's STOREFRONT_CDN_INTEGRITY.
+       A mounted dev checkout keeps the placeholders and uses the theme-compiled copy; st fills in only the URL. #}
+    {% set swagAnalyticsCdnUrl = 'https://storefront.swag-analytics.apps.shopware.io' %}
+    {% set swagAnalyticsIntegrity = '' %}
+    {% set swagAnalyticsIntegrity = swagAnalyticsIntegrity starts with 'sha256-' ? swagAnalyticsIntegrity : '' %}
+
+    {# A theme compiled with an earlier app version still runs that version's copy. #}
+    {% if swagAnalyticsCdnUrl starts with 'https://' and 'js/swag-analytics/swag-analytics.js' not in theme_scripts() %}
+        {% if config('SwagAnalytics.config.trackingId') is not empty and config('core.usageData.consentState') == 'accepted' %}
+            {# The script comes from a Shopware origin, so the browser only requests it once the visitor consented. #}
+            <script>
+                (function (src, integrity) {
+                    var requested = false;
+
+                    function grant() {
+                        window._swaConsentGranted = true;
+                        if (requested) {
+                            return;
+                        }
+                        requested = true;
+                        var script = document.createElement('script');
+                        if (integrity) {
+                            script.setAttribute('integrity', integrity);
+                            script.crossOrigin = 'anonymous';
+                        }
+                        script.src = src;
+                        script.async = true;
+                        script.referrerPolicy = 'no-referrer';
+                        document.head.appendChild(script);
+                    }
+
+                    function revoke() {
+                        window._swaConsentGranted = false;
+                        try {
+                            Object.keys(localStorage).forEach(function (key) {
+                                if (key.indexOf('_swa_') === 0) {
+                                    localStorage.removeItem(key);
+                                }
+                            });
+                        } catch (e) {}
+                    }
+
+                    function decide(consent) {
+                        consent ? grant() : revoke();
+                    }
+
+                    if (window.useDefaultCookieConsent) {
+                        decide(/(?:^|;\s*)_swa_consent_enabled=/.test(document.cookie));
+                        document.addEventListener('CookieConfiguration_Update', function (event) {
+                            if (event.detail && Object.prototype.hasOwnProperty.call(event.detail, '_swa_consent_enabled')) {
+                                decide(event.detail._swa_consent_enabled);
+                            }
+                        });
+
+                        return;
+                    }
+
+                    document.addEventListener('sw-analytics-consent', function (event) {
+                        decide(!!event.detail && event.detail.consent === true);
+                    });
+                    window.addEventListener('Shopware Analytics', function (event) {
+                        if (event.detail && event.detail.event === 'consent_status') {
+                            decide(event.detail['Shopware Analytics'] === true);
+                        }
+                    });
+                    window.addEventListener('CookiebotOnAccept', function () {
+                        decide(!!window.Cookiebot.consent.statistics);
+                    });
+                    window.addEventListener('CookiebotOnDecline', revoke);
+                    if (window.Cookiebot && window.Cookiebot.consented && window.Cookiebot.consent.statistics) {
+                        grant();
+                    }
+
+                    function watchConsentmanager() {
+                        if (typeof window.__cmp !== 'function') {
+                            return false;
+                        }
+                        window.__cmp('addEventListener', ['consent', function () {
+                            var data = window.__cmp('getCMPData');
+                            var vendor = (data.vendorsList || []).filter(function (entry) {
+                                return entry.name === 'Shopware Analytics';
+                            })[0];
+                            decide(!!vendor && !!(data.vendorConsents || {})[vendor.id]);
+                        }, false]);
+
+                        return true;
+                    }
+                    if (!watchConsentmanager()) {
+                        document.addEventListener('DOMContentLoaded', watchConsentmanager);
+                    }
+                })('{{ swagAnalyticsCdnUrl }}/v1/swag-analytics.js', '{{ swagAnalyticsIntegrity }}');
+            </script>
+        {% else %}
+            <script>
+                try {
+                    Object.keys(localStorage).forEach(function (key) {
+                        if (key.indexOf('_swa_') === 0) {
+                            localStorage.removeItem(key);
+                        }
+                    });
+                } catch (e) {}
+            </script>
+        {% endif %}
+    {% endif %}
+{% endblock %}

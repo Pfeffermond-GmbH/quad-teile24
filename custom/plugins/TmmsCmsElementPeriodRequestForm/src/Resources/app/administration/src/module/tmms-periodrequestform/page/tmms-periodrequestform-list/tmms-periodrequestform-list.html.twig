@@ -1,0 +1,98 @@
+{% block periodrequestform_list %}
+    <sw-page class="periodrequestform-list">
+
+        {% block periodrequestform_list_smart_bar_header %}
+            <template #smart-bar-header>
+                {% block periodrequestform_list_smart_bar_header_title %}
+                    <h2>
+                        {% block periodrequestform_list_smart_bar_header_title_text %}
+                            {{ $tc('periodrequestform.list.textPeriodrequestformOverview') }}
+                        {% endblock %}
+
+                        {% block periodrequestform_list_smart_bar_header_amount %}
+                            <span
+                                v-if="!isLoading"
+                                class="sw-page__smart-bar-amount"
+                            >
+                                ({{ total }})
+                            </span>
+                        {% endblock %}
+                    </h2>
+                {% endblock %}
+            </template>
+        {% endblock %}
+
+        {% block periodrequestform_list_smart_bar_actions %}
+            <template #smart-bar-actions>
+                <mt-button
+                    v-tooltip="{
+                        message: $tc('sw-privileges.tooltip.warning'),
+                        disabled: acl.can('customer.creator'),
+                        showOnDisabledElements: true
+                    }"
+                    class="periodrequestform-list__button-create"
+                    variant="primary"
+                    :disabled="!acl.can('periodrequestform.creator') || undefined"
+                    size="default"
+                    @click="$router.push({ name: 'tmms.periodrequestform.create' })"
+                >
+                    {{ $tc('periodrequestform.list.addButtonText') }}
+                </mt-button>
+            </template>
+        {% endblock %}
+
+        {% block periodrequestform_list_content %}
+            <template #content>
+                {% block periodrequestform_list_content_list %}
+                    <sw-entity-listing
+                        v-if="isLoading || periodrequestform"
+                        class="sw-periodrequestform-list-grid"
+                        detail-route="tmms.periodrequestform.detail"
+                        identifier="sw-periodrequestform-list"
+                        :items="periodrequestform"
+                        :columns="periodrequestformColumns"
+                        :repository="periodrequestformRepository"
+                        :show-selection="acl.can('periodrequestform.deleter')"
+                        :allow-view="acl.can('periodrequestform.viewer')"
+                        :allow-create="acl.can('periodrequestform.creator')"
+                        :allow-inline-edit="acl.can('periodrequestform.editor') || undefined"
+                        :allow-edit="acl.can('periodrequestform.editor')"
+                        :allow-delete="acl.can('periodrequestform.deleter')"
+                        :is-loading="isLoading"
+                        @update-records="updateTotal"
+                    >
+                        {% block periodrequestform_list_grid_columns %}
+                            {% block periodrequestform_list_grid_columns_created_at %}
+                                <template #column-createdAt="{ item }">
+                                    {{ dateFilter(item.createdAt, { hour: '2-digit', minute: '2-digit', second: '2-digit' }) }}
+                                </template>
+                            {% endblock %}
+                        {% endblock %}
+                    </sw-entity-listing>
+                {% endblock %}
+
+                {% block periodrequestform_list_empty_state %}
+                    <sw-empty-state
+                        v-if="!isLoading && !total"
+                        icon="regular-file-text"
+                        :title="$tc('periodrequestform.list.listEmpty')"
+                    />
+                {% endblock %}
+            </template>
+        {% endblock %}
+
+        {% block periodrequestform_list_sidebar %}
+            <template #sidebar>
+                <sw-sidebar class="periodrequestform-list__sidebar">
+                    {% block periodrequestform_list_sidebar_refresh %}
+                        <sw-sidebar-item
+                            icon="regular-undo"
+                            :title="$tc('periodrequestform.list.titleSidebarItemRefresh')"
+                            @click="onRefresh"
+                        />
+                    {% endblock %}
+                </sw-sidebar>
+            </template>
+        {% endblock %}
+    </sw-page>
+{% endblock %}

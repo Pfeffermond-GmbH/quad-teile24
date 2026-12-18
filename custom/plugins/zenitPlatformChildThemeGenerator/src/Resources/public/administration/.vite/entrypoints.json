@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/zenitplatformchildthemegenerator/administration/",
+  "entryPoints": {
+    "zenit-platform-child-theme-generator": {
+      "css": [
+        "/bundles/zenitplatformchildthemegenerator/administration/assets/zenit-platform-child-theme-generator-Db898YNG.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/zenitplatformchildthemegenerator/administration/assets/zenit-platform-child-theme-generator-FgkRzvh1.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

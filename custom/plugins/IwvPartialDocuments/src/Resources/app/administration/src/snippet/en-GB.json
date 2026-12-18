@@ -1,0 +1,16 @@
+{
+    "iwvpartialdocuments": {
+        "general": {
+            "createDocumentsButton": "Create Document",
+            "modalTitle": "Create New Document"
+        },
+        "modal": {
+            "modalDescription": "Edit the products you wish to create an invoice for.",
+            "confirmButton": "Confirm",
+            "cancelButton": "Cancel",
+            "modalCantDeleteMessage": "Can't delete last item of order",
+            "addProduct": "Add Product",
+            "deleteConfirmation": "Are you sure you want to delete the position \"{itemName}\"?"
+        }
+    }
+}

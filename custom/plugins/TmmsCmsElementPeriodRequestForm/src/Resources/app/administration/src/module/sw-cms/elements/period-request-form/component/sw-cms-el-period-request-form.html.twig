@@ -1,0 +1,593 @@
+{% block sw_cms_element_period_request_form %}
+    <div class="sw-cms-el-period-request-form">
+        <h3
+            v-if="element.config.periodRequestFormTitle.value !== ''"
+            class="sw-cms-el-period-request-form-headline"
+        >
+            {{ element.config.periodRequestFormTitle.value }}
+        </h3>
+
+        <div
+            v-if="element.config.periodRequestFormText.value !== ''"
+            class="sw-cms-el-period-request-form-text"
+        >
+            <span v-html="element.config.periodRequestFormText.value"/>
+        </div>
+
+        <div v-if="element.config.showDateAboveForm.value === true">
+            <mt-text-field
+                v-if="element.config.showDate.value === true"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.date')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.date')"
+                :class="requiredFieldClass(11)"
+            />
+        </div>
+
+        <div
+            class="sw-cms-el-period-request-form-group sw-cms-el-period-request-form-group-flex-wrap"
+            :class="formGroupAdditionalClassThreeColumnsRow3"
+            v-if="element.config.showFreeInputAboveForm.value === true"
+        >
+            <mt-select
+                v-if="element.config.showFreeInput.value === true && element.config.freeInputType.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput')"
+                :class="requiredFieldClass(12)"
+                :options="freeInputOptions"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput.value === true && element.config.freeInputType.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInputText')"
+                :class="requiredFieldClass(12)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput.value === true && element.config.freeInputType.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInputText')"
+                :class="requiredFieldClass(12)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput2.value === true && element.config.freeInput2Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput2')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput2')"
+                :class="requiredFieldClass(13)"
+                :options="freeInputOptions2"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput2.value === true && element.config.freeInput2Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput2')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput2Text')"
+                :class="requiredFieldClass(13)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput2.value === true && element.config.freeInput2Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput2')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput2Text')"
+                :class="requiredFieldClass(13)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput3.value === true && element.config.freeInput3Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput3')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput3')"
+                :class="requiredFieldClass(14)"
+                :options="freeInputOptions3"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput3.value === true && element.config.freeInput3Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput3')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput3Text')"
+                :class="requiredFieldClass(14)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput3.value === true && element.config.freeInput3Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput3')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput3Text')"
+                :class="requiredFieldClass(14)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput4.value === true && element.config.freeInput4Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput4')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput4')"
+                :class="requiredFieldClass(15)"
+                :options="freeInputOptions4"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput4.value === true && element.config.freeInput4Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput4')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput4Text')"
+                :class="requiredFieldClass(15)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput4.value === true && element.config.freeInput4Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput4')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput4Text')"
+                :class="requiredFieldClass(15)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput5.value === true && element.config.freeInput5Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput5')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput5')"
+                :class="requiredFieldClass(16)"
+                :options="freeInputOptions5"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput5.value === true && element.config.freeInput5Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput5')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput5Text')"
+                :class="requiredFieldClass(16)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput5.value === true && element.config.freeInput5Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput5')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput5Text')"
+                :class="requiredFieldClass(16)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput6.value === true && element.config.freeInput6Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput6')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput6')"
+                :class="requiredFieldClass(17)"
+                :options="freeInputOptions6"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput6.value === true && element.config.freeInput6Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput6')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput6Text')"
+                :class="requiredFieldClass(17)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput6.value === true && element.config.freeInput6Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput6')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput6Text')"
+                :class="requiredFieldClass(17)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput7.value === true && element.config.freeInput7Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput7')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput7')"
+                :class="requiredFieldClass(18)"
+                :options="freeInputOptions7"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput7.value === true && element.config.freeInput7Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput7')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput7Text')"
+                :class="requiredFieldClass(18)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput7.value === true && element.config.freeInput7Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput7')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput7Text')"
+                :class="requiredFieldClass(18)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput8.value === true && element.config.freeInput8Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput8')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput8')"
+                :class="requiredFieldClass(19)"
+                :options="freeInputOptions8"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput8.value === true && element.config.freeInput8Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput8')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput8Text')"
+                :class="requiredFieldClass(19)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput8.value === true && element.config.freeInput8Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput8')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput8Text')"
+                :class="requiredFieldClass(19)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput9.value === true && element.config.freeInput9Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput9')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput9')"
+                :class="requiredFieldClass(20)"
+                :options="freeInputOptions9"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput9.value === true && element.config.freeInput9Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput9')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput9Text')"
+                :class="requiredFieldClass(20)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput9.value === true && element.config.freeInput9Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput9')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput9Text')"
+                :class="requiredFieldClass(20)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput10.value === true && element.config.freeInput10Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput10')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput10')"
+                :class="requiredFieldClass(21)"
+                :options="freeInputOptions10"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput10.value === true && element.config.freeInput10Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput10')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput10Text')"
+                :class="requiredFieldClass(21)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput10.value === true && element.config.freeInput10Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput10')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput10Text')"
+                :class="requiredFieldClass(21)"
+            />
+        </div>
+
+        <div v-if="element.config.showCommentAboveForm.value === true">
+            <mt-textarea
+                v-if="element.config.showComment.value === true"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.comment')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.comment')"
+                :class="requiredFieldClass(10)"
+            />
+        </div>
+
+        <div
+            class="sw-cms-el-period-request-form-group"
+            :class="formGroupAdditionalClassThreeColumnsRow1"
+        >
+            <mt-select
+                v-if="element.config.showSalutation.value === true"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.salutation')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.salutation')"
+                :class="requiredFieldClass(1)"
+                :options="salutationOptions"
+            />
+
+            <mt-text-field
+                v-if="element.config.showFirstname.value === true"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.firstname')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.firstname')"
+                :class="requiredFieldClass(2)"
+            />
+
+            <mt-text-field
+                v-if="element.config.showLastname.value === true"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.lastname')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.lastname')"
+                :class="requiredFieldClass(3)"
+            />
+        </div>
+
+        <div
+            class="sw-cms-el-period-request-form-group"
+            :class="formGroupAdditionalClassThreeColumnsRow2"
+        >
+            <mt-text-field
+                v-if="element.config.showStreet.value === true"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.street')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.street')"
+                :class="requiredFieldClass(4)"
+            />
+
+            <mt-text-field
+                v-if="element.config.showZipcode.value === true"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.zipcode')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.zipcode')"
+                :class="requiredFieldClass(5)"
+            />
+
+            <mt-text-field
+                v-if="element.config.showCity.value === true"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.city')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.city')"
+                :class="requiredFieldClass(6)"
+            />
+        </div>
+
+        <mt-select
+            v-if="element.config.showCountry.value === true"
+            :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.country')"
+            :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.country')"
+            :class="requiredFieldClass(7)"
+            :options="countryOptions"
+        />
+
+        <div
+            class="sw-cms-el-period-request-form-group"
+            :class="formGroupAdditionalClassTwoColumns"
+        >
+            <mt-text-field
+                v-if="element.config.showEmail.value === true"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.email')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.email')"
+                :class="requiredFieldClass(8)"
+            />
+
+            <mt-text-field
+                v-if="element.config.showPhone.value === true"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.phone')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.phone')"
+                :class="requiredFieldClass(9)"
+            />
+        </div>
+
+        <div v-if="element.config.showCommentAboveForm.value === false">
+            <mt-textarea
+                v-if="element.config.showComment.value === true"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.comment')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.comment')"
+                :class="requiredFieldClass(10)"
+            />
+        </div>
+
+        <div v-if="element.config.showDateAboveForm.value === false">
+            <mt-textarea
+                v-if="element.config.showDate.value === true"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.date')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.date')"
+                :class="requiredFieldClass(11)"
+            />
+        </div>
+
+        <div
+            class="sw-cms-el-period-request-form-group sw-cms-el-period-request-form-group-flex-wrap"
+            :class="formGroupAdditionalClassThreeColumnsRow3"
+            v-if="element.config.showFreeInputAboveForm.value === false"
+        >
+            <mt-select
+                v-if="element.config.showFreeInput.value === true && element.config.freeInputType.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput')"
+                :class="requiredFieldClass(12)"
+                :options="freeInputOptions"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput.value === true && element.config.freeInputType.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInputText')"
+                :class="requiredFieldClass(12)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput.value === true && element.config.freeInputType.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInputText')"
+                :class="requiredFieldClass(12)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput2.value === true && element.config.freeInput2Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput2')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput2')"
+                :class="requiredFieldClass(13)"
+                :options="freeInputOptions2"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput2.value === true && element.config.freeInput2Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput2')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput2Text')"
+                :class="requiredFieldClass(13)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput2.value === true && element.config.freeInput2Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput2')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput2Text')"
+                :class="requiredFieldClass(13)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput3.value === true && element.config.freeInput3Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput3')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput3')"
+                :class="requiredFieldClass(14)"
+                :options="freeInputOptions3"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput3.value === true && element.config.freeInput3Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput3')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput3Text')"
+                :class="requiredFieldClass(14)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput3.value === true && element.config.freeInput3Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput3')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput3Text')"
+                :class="requiredFieldClass(14)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput4.value === true && element.config.freeInput4Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput4')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput4')"
+                :class="requiredFieldClass(15)"
+                :options="freeInputOptions4"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput4.value === true && element.config.freeInput4Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput4')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput4Text')"
+                :class="requiredFieldClass(15)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput4.value === true && element.config.freeInput4Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput4')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput4Text')"
+                :class="requiredFieldClass(15)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput5.value === true && element.config.freeInput5Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput5')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput5')"
+                :class="requiredFieldClass(16)"
+                :options="freeInputOptions5"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput5.value === true && element.config.freeInput5Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput5')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput5Text')"
+                :class="requiredFieldClass(16)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput5.value === true && element.config.freeInput5Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput5')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput5Text')"
+                :class="requiredFieldClass(16)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput6.value === true && element.config.freeInput6Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput6')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput6')"
+                :class="requiredFieldClass(17)"
+                :options="freeInputOptions6"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput6.value === true && element.config.freeInput6Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput6')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput6Text')"
+                :class="requiredFieldClass(17)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput6.value === true && element.config.freeInput6Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput6')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput6Text')"
+                :class="requiredFieldClass(17)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput7.value === true && element.config.freeInput7Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput7')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput7')"
+                :class="requiredFieldClass(18)"
+                :options="freeInputOptions7"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput7.value === true && element.config.freeInput7Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput7')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput7Text')"
+                :class="requiredFieldClass(18)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput7.value === true && element.config.freeInput7Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput7')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput7Text')"
+                :class="requiredFieldClass(18)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput8.value === true && element.config.freeInput8Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput8')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput8')"
+                :class="requiredFieldClass(19)"
+                :options="freeInputOptions8"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput8.value === true && element.config.freeInput8Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput8')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput8Text')"
+                :class="requiredFieldClass(19)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput8.value === true && element.config.freeInput8Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput8')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput8Text')"
+                :class="requiredFieldClass(19)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput9.value === true && element.config.freeInput9Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput9')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput9')"
+                :class="requiredFieldClass(20)"
+                :options="freeInputOptions9"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput9.value === true && element.config.freeInput9Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput9')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput9Text')"
+                :class="requiredFieldClass(20)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput9.value === true && element.config.freeInput9Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput9')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput9Text')"
+                :class="requiredFieldClass(20)"
+            />
+
+            <mt-select
+                v-if="element.config.showFreeInput10.value === true && element.config.freeInput10Type.value === 'select'"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput10')"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput10')"
+                :class="requiredFieldClass(21)"
+                :options="freeInputOptions10"
+            />
+            <mt-text-field
+                v-if="element.config.showFreeInput10.value === true && element.config.freeInput10Type.value === 'input'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput10')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput10Text')"
+                :class="requiredFieldClass(21)"
+            />
+            <mt-textarea
+                v-if="element.config.showFreeInput10.value === true && element.config.freeInput10Type.value === 'textarea'"
+                :label="$tc('sw-cms.elements.componentPeriodRequestForm.label.freeInput10')"
+                :model-value="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.freeInput10Text')"
+                :class="requiredFieldClass(21)"
+            />
+        </div>
+
+        <h4 v-if="element.config.showPrivacyNotice.value === true">
+            {{ $tc('sw-cms.elements.componentPeriodRequestForm.label.privacy') }}
+        </h4>
+
+        <mt-checkbox
+            v-if="element.config.showPrivacyNotice.value === true && element.config.privacyNoticeIsRequired.value === true && element.config.privacyNoticeWithoutTermsOfService.value === false"
+            :label="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.privacy')"
+        />
+
+        <mt-checkbox
+            v-if="element.config.showPrivacyNotice.value === true && element.config.privacyNoticeIsRequired.value === true && element.config.privacyNoticeWithoutTermsOfService.value === true"
+            :label="$tc('sw-cms.elements.componentPeriodRequestForm.placeholder.privacyWithoutTermsOfService')"
+        />
+
+        <p
+            v-if="element.config.showPrivacyNotice.value === true && element.config.privacyNoticeIsRequired.value === false && element.config.privacyNoticeWithoutTermsOfService.value === false"
+            class="sw-cms-el-period-request-form-note"
+        >
+            {{ $tc('sw-cms.elements.componentPeriodRequestForm.placeholder.privacy') }}
+        </p>
+
+        <p
+            v-if="element.config.showPrivacyNotice.value === true && element.config.privacyNoticeIsRequired.value === false && element.config.privacyNoticeWithoutTermsOfService.value === true"
+            class="sw-cms-el-period-request-form-note"
+        >
+            {{ $tc('sw-cms.elements.componentPeriodRequestForm.placeholder.privacyWithoutTermsOfService') }}
+        </p>
+
+        <p
+            v-if="element.config.showRequiredFieldsInfo.value === true"
+            class="sw-cms-el-period-request-form-note"
+        >
+            {{ $tc('sw-cms.elements.componentPeriodRequestForm.label.requiredFields') }}
+        </p>
+
+        <div
+            v-if="element.config.submitButton.value !== ''"
+            class="sw-cms-el-period-request-form__action"
+        >
+            {{ element.config.submitButton.value }}
+        </div>
+        <div
+            v-if="element.config.submitButton.value === ''"
+            class="sw-cms-el-period-request-form__action"
+        >
+            {{ $tc('sw-cms.elements.componentPeriodRequestForm.label.send') }}
+        </div>
+    </div>
+{% endblock %}

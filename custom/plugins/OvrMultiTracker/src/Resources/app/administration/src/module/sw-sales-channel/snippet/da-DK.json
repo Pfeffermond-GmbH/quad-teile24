@@ -1,0 +1,195 @@
+{
+  "ovr-extended-analytics": {
+    "sw-sales-channel": {
+      "detail": {
+        "analytics": {
+          "privacy-mode": {
+            "cardTitle": "GDPR og privatlivspolitik",
+            "headline": "Privatlivs indstillinger",
+            "description": "GDPR tillader kun brug af cookies og tracker når dine brugere er blevet informeret om og udtrykkeligt accepteret dem. Derfor trackes der først når brugeren har accepteret deres brug af cookies. Hvis dine brugere har aftalt eksternt (f.eks. i B2B-butikker), eller GDPR ikke gælder for dit land, kan du permanent aktivere trackerne ved at skifte fra væk fra standard dropdown-menuen."
+          },
+          "consent-manager": {
+            "cardTitle": "ConsentManager.net",
+            "headline": "ConsentManager.net integration",
+            "description": "Integration til Cookie Consent Solution fra ConsentManager.net",
+            "fields": {
+              "consentManagerId": {
+                "label": "ConsentManager Code-ID",
+                "placeholder": "Indtast ConsentManager Code-ID ...",
+                "helpText": "Når du har logget ind på din ConsentManager.net-konto, modtager du et kode-ID. Kode-ID'er kan se således ud: 1234567ab89c"
+              },
+              "consentManagerAutomatic": {
+                "label": "Aktiver automatisk blokering"
+              }
+            }
+          },
+          "usercentrics": {
+            "cardTitle": "Usercentrics",
+            "headline": "Usercentrics integration",
+            "description": "Integration til Cookie Consent Solution fra Usercentrics",
+            "fields": {
+              "usercentricsId": {
+                "label": "Usercentrics Settings ID",
+                "placeholder": "Indtast Usercentrics Settings ID ...",
+                "helpText": "Når du har logget ind på din Usercentrics-konto, modtager du et Settings ID. Settings ID'er kan se således ud: aBCDEfGHi"
+              },
+              "usercentricsDraft": {
+                "label": "Aktiver draft version"
+              }
+            }
+          },
+          "google-consent-mode-always-load": {
+            "label": "Indlæs altid Googles tracker (Advanced Consent Mode)",
+            "helpText": "Når denne indstilling er aktiv, indlæses Googles sporingsscripts, før brugerne accepterer cookiebanneret (med samtykketilstand afvist). Vær opmærksom på dette: Det er uklart, om dette er tilladt i henhold til GDPR!"
+          },
+          "google-analytics-universal": {
+            "cardTitle": "Google Universal Analytics",
+            "headline": "Google Universal Analytics integration",
+            "description": "Med Google Universal Analytics (UA), kan du indsamle data omkring adfærd på dit site.",
+            "fields": {
+              "googleAnalyticsUniversalId": {
+                "label": "Google Universal Analytics ID",
+                "placeholder": "Indtast Google Universal Analytics ID ...",
+                "helpText": "Efter opsætning af Google Universal Analytics, vil du modtage et tracking ID. Tracking ID'er ser typisk sådan ud: UA-123456789"
+              },
+              "active": {
+                "label": "Aktiver Google Universal Analytics"
+              }
+            }
+          },
+          "google-analytics-four": {
+            "cardTitle": "Google Analytics 4",
+            "headline": "Google Analytics 4 integration",
+            "description": "Med Google Analytics 4 (GA4), kan du indsamle data omkring adfærd på dit site.",
+            "fields": {
+              "googleAnalyticsFourId": {
+                "label": "Google Analytics 4 ID",
+                "placeholder": "Indtast Google Analytics 4 ID ...",
+                "helpText": "Efter opsætning af Google Analytics 4, vil du modtage et tracking ID. Tracking ID'er ser typisk sådan ud: G-1AB2CDE3FG"
+              },
+              "active": {
+                "label": "Aktiver Google Analytics 4"
+              }
+            }
+          },
+          "google-tag-manager": {
+            "cardTitle": "Google Tag Manager",
+            "headline": "Google Tag Manager integration",
+            "description": "Med Google Tag Manager (GTM), kan du nemt indsætte Javascript på dit site gennemn deres web UI.",
+            "fields": {
+              "googleTagManagerId": {
+                "label": "Google Tag Manager ID",
+                "placeholder": "Indtast Google Tag Manager ID ...",
+                "helpText": "Efter opsætning vil du modtage et Container ID. Container ID'er ser typisk sådan ud: GTM-A1BCD2F"
+              },
+              "active": {
+                "label": "Aktiver Google Tag Manager"
+              },
+              "dataLayer": {
+                "label": "Fyld data layer"
+              }
+            }
+          },
+          "google-optimize": {
+            "cardTitle": "Google Optimize",
+            "headline": "Google Optimize integration",
+            "description": "Google Optimize gør A/B tests nemt.",
+            "fields": {
+              "googleOptimizeId": {
+                "label": "Google Optimize ID",
+                "placeholder": "Indtast Google Optimize ID ...",
+                "helpText": "Efter opsætning vil du modtage et Container ID. Container ID'er ser typisk sådan ud: OPT-1234567"
+              },
+              "active": {
+                "label": "Aktiver Google Optimize"
+              }
+            }
+          },
+          "google-ads": {
+            "cardTitle": "Google Ads",
+            "headline": "Google Ads integration",
+            "description": "Google Ads tracker, hvor effektive dine annocering er.",
+            "fields": {
+              "googleAdsConversionId": {
+                "label": "Google Ads ID",
+                "placeholder": "Indtast Google Ads ID ...",
+                "helpText": "Efter opsætning vil du modtage et conversion ID. Conversion ID'er ser typisk sådan ud: AW-123456789"
+              },
+              "googleAdsConversionLabel": {
+                "label": "Google Ads Conversion-Label",
+                "placeholder": "Indtast Google Ads Conversion label ...",
+                "helpText": "Efter at have lavet en conversion action i Google Ads, vil du modtage et conversion label, som typisk ser sådan ud: AB1cDEfg2HiJKLmN3O4P"
+              },
+              "active": {
+                "label": "Aktiver Google Ads"
+              }
+            }
+          },
+          "facebook-pixel": {
+            "cardTitle": "Facebook Pixel",
+            "headline": "Facebook Pixel integration",
+            "description": "Facebook Pixel bruges til at tracke og opbygge facebook kampagner.",
+            "fields": {
+              "facebookPixelId": {
+                "label": "Facebook Pixel ID",
+                "placeholder": "Indtast Facebook Pixel ID ...",
+                "helpText": "Efter opæstning af Facebook Pixel i Facebook Event Manager, modtager du et Pixel ID. Pixel ID'er ser typisk sådan ud: 123456789123456"
+              },
+              "active": {
+                "label": "Aktiver Facebook Pixel"
+              }
+            }
+          },
+          "microsoft-clarity": {
+            "cardTitle": "Microsoft Clarity",
+            "headline": "Microsoft Clarity integration",
+            "description": "Clarity er et brugeradfærds værktøj, der hjælper med at få indsigt i brugeren interaktion med sitet med funktioner som replay og heatmap.",
+            "fields": {
+              "microsoftClarityId": {
+                "label": "Microsoft Clarity ID",
+                "placeholder": "Indtast Microsoft Clarity-ID ...",
+                "helpText": "Efter oprettelse af et Microsoft Clarity projekt, modtager du et Clarity ID. Clarity ID'er ser typisk sådan ud: 1a2bcdef3g"
+              },
+              "active": {
+                "label": "Aktiver Microsoft Clarity"
+              }
+            }
+          },
+          "hotjar": {
+            "cardTitle": "Hotjar",
+            "headline": "Hotjar integration",
+            "description": "Hotjar er et brugeradfærds værktøj, der hjælper med at få indsigt i brugeren interaktion med sitet med funktioner som replay og heatmap.",
+            "fields": {
+              "hotjarId": {
+                "label": "Hotjar ID",
+                "placeholder": "Indtast Hotjar ID ...",
+                "helpText": "AEfter oprettelse af et Hotjar projekt, modtager du et Hotjar site ID. Hotjar site ID'er ser typisk sådan ud: 1234567"
+              },
+              "active": {
+                "label": "Aktiver Hotjar"
+              }
+            }
+          },
+          "bing-ads": {
+            "cardTitle": "Bing Ads",
+            "headline": "Bing Ads integration",
+            "description": "Med Bing Ads tracking, kan du få indsigt i hvor effektive dine annoncer er.",
+            "fields": {
+              "bingAdsUetId": {
+                "label": "Bing Ads UET ID",
+                "placeholder": "Indtast Bing Ads UET ID ...",
+                "helpText": "Efter oprettelse af et UET tag i Bing Ads, Modtaget du et tag ID. Tag ID'er ser typisk sådan ud: 123456789"
+              },
+              "active": {
+                "label": "Aktiver Bing Ads"
+              }
+            }
+          }
+        }
+      }
+    },
+    "validator": {
+      "invalid": "Input svarer ikke til det forventede format. Kontroller, at værdien er korrekt."
+    }
+  }
+}

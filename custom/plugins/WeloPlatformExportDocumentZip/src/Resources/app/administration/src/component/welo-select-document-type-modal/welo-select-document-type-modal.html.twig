@@ -1,0 +1,42 @@
+{% block sw_order_select_document_type_modal %}
+<sw-modal
+    :isLoading="isLoading"
+    v-bind="$attrs"
+    :title="$tc('welo-order-document-export.global.modal.title')"
+    variant="small"
+    class="welo-order-select-document-type-modal"
+    @modal-close="$emit('modal-close', false)"
+>
+    {% block sw_order_select_document_type_modal_document_types %}
+        <sw-checkbox-field
+            :isLoading="isLoading"
+            v-for="docType in documentTypes"
+            class="sw-order-select-document-type-modal__radio-field"
+            :key="docType.value"
+            :label="docType.name"
+            :value="docType.value"
+            :disabled="docType.disabled"
+            @update:value="onCheckboxChange($event, docType.value)"
+        >
+        </sw-checkbox-field>
+    {% endblock %}
+
+    <template #modal-footer>
+        {% block sw_order_select_document_type_modal_footer_action_cancel %}
+        <mt-button variant="secondary" @click="$emit('modal-close', false)">
+            {{ $tc('global.default.cancel') }}
+        </mt-button>
+        {% endblock %}
+
+        {% block sw_order_select_document_type_modal_footer_action_create %}
+            <mt-button
+                class="sw-document-list__button-welo_export_orders"
+                variant="primary"
+                @click="onDownload"
+            >
+                {{ $tc('welo-order-document-export.global.download') }}
+            </mt-button>
+        {% endblock %}
+    </template>
+</sw-modal>
+{% endblock %}

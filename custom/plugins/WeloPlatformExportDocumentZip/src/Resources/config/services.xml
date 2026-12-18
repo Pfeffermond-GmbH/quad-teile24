@@ -1,0 +1,23 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <defaults public="true"/>
+
+        <service id="Welo\ExportDocumentZip\Controller\WeloExportOrdersDocumentsController">
+            <argument type="service" id="Welo\ExportDocumentZip\Services\GeneratePDFService"/>
+            <argument type="service" id="translator" />
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
+
+        <service id="Welo\ExportDocumentZip\Services\GeneratePDFService">
+            <argument type="service" id="document.repository"/>
+            <argument type="service" id="Shopware\Core\Checkout\Document\Service\DocumentGenerator"/>
+        </service>
+    </services>
+</container>

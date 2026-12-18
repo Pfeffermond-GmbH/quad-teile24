@@ -1,0 +1,20 @@
+{% sw_extends '@Storefront/storefront/page/checkout/confirm/index.html.twig' %}
+
+{% block page_checkout_confirm_header %}
+    {% set numItems = 0 %}
+    {% for lineItem in page.cart.lineItems %}
+        {% set numItems = numItems + lineItem.quantity %}
+        {% sw_include '@Storefront/storefront/component/extended-analytics/product.html.twig' with {
+            number: lineItem.payload.productNumber,
+            quantity: lineItem.quantity,
+            price: lineItem.price.unitPrice,
+            currency: context.currency.isoCode
+        } only %}
+    {% endfor %}
+    {% sw_include '@Storefront/storefront/component/extended-analytics/summary.html.twig' with {
+        numItems: numItems,
+        value: page.cart.price.totalPrice,
+        currency: context.currency.isoCode
+    } only %}
+    {{ parent() }}
+{% endblock %}

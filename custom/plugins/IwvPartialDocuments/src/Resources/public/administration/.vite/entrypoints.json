@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/iwvpartialdocuments/administration/",
+  "entryPoints": {
+    "iwv-partial-documents": {
+      "css": [
+        "/bundles/iwvpartialdocuments/administration/assets/iwv-partial-documents-D1Rv8puG.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/iwvpartialdocuments/administration/assets/iwv-partial-documents-CfZptcGX.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

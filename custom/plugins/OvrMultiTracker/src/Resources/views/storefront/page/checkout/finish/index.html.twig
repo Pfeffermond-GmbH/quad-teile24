@@ -1,0 +1,72 @@
+{% sw_extends '@Storefront/storefront/page/checkout/finish/index.html.twig' %}
+
+{% block base_esi_header %}
+    <div class="extended-analytics-finish" style="display: none;">
+        {% set salesChannelExtendedAnalytics = context.salesChannel.id | ovr_extended_analytics_by_sales_channel_id %}
+
+        {% set numItems = 0 %}
+        {% for lineItem in page.order.lineItems|filter(i => i.type == 'product') %}
+            {% set manufacturer = lineItem.payload.manufacturerId|ovr_extended_analytics_manufacturer_by_id %}
+            {% set categories = lineItem.payload.categoryIds|ovr_extended_analytics_categories_by_ids %}
+            {% set variant %}{% for option in lineItem.payload.options %}{{ option.option }}{{ not loop.last ? ', ' : '' }}{% endfor %}{% endset %}
+            {% sw_include '@Storefront/storefront/component/extended-analytics/product.html.twig' with {
+                number: lineItem.payload.productNumber,
+                name: lineItem.label,
+                brand: manufacturer.translated.name,
+                category: categories[0],
+                category2: categories[1],
+                category3: categories[2],
+                category4: categories[3],
+                category5: categories[4],
+                variant: variant,
+                price: lineItem.price.unitPrice,
+                currency: context.currency.isoCode,
+                quantity: lineItem.quantity
+            } %}
+            {% set numItems = numItems + lineItem.quantity %}
+        {% endfor %}
+
+        {% set promotionDiscount = 0 %}
+        {% set promotionCode = '' %}
+        {% for promotion in page.order.lineItems|filter(i => i.type == 'promotion') %}
+            {% if not loop.first %}
+                {% set promotionCode = promotionCode ~ ', ' %}
+            {% endif %}
+            {% set promotionCode = promotionCode ~ promotion.referencedId %}
+            {% set promotionDiscount = promotionDiscount - promotion.totalPrice %}
+        {% endfor %}
+        {% set tax = page.order.price.totalPrice - page.order.price.netPrice %}
+
+        {% set value = page.order.positionPrice %}
+        {% if config('OvrMultiTracker.config.includeShipping') %}
+            {% set value = page.order.amountTotal %}
+        {% endif %}
+
+        {% sw_include '@Storefront/storefront/component/extended-analytics/summary.html.twig' with {
+            numItems: numItems,
+            value: value,
+            currency: context.currency.isoCode,
+            transactionId: page.order.orderNumber,
+            shipping: page.order.shippingTotal,
+            tax: tax,
+            promotionCode: promotionCode,
+            promotionDiscount: promotionDiscount,
+        } only %}
+
+        {% if salesChannelExtendedAnalytics.googleAdsConversionActive and salesChannelExtendedAnalytics.googleAdsConversionId %}
+            <!-- Start Google Ads Conversion Event -->
+            <input type="hidden" id="google-ads-conversion-target"
+                   value="{{ salesChannelExtendedAnalytics.googleAdsConversionId }}/{{ salesChannelExtendedAnalytics.googleAdsConversionLabel }}">
+            <span style="display: none;" id="google-ads-enhanced-conversions-email">{{ page.order.orderCustomer.email|trim }}</span>
+            <span style="display: none;" id="google-ads-enhanced-conversions-phone-number">{{ page.order.billingAddress.phoneNumber|trim }}</span>
+            <span style="display: none;" id="google-ads-enhanced-conversions-address-first-name">{{ page.order.billingAddress.firstName|trim }}</span>
+            <span style="display: none;" id="google-ads-enhanced-conversions-address-last-name">{{ page.order.billingAddress.lastName|trim }}</span>
+            <span style="display: none;" id="google-ads-enhanced-conversions-address-street">{{ page.order.billingAddress.street|trim }}</span>
+            <span style="display: none;" id="google-ads-enhanced-conversions-address-city">{{ page.order.billingAddress.city|trim }}</span>
+            <span style="display: none;" id="google-ads-enhanced-conversions-address-postal-code">{{ page.order.billingAddress.zipcode|trim }}</span>
+            <span style="display: none;" id="google-ads-enhanced-conversions-address-country">{{ page.order.billingAddress.country.iso|trim }}</span>
+            <!-- End Google Ads Conversion Event -->
+        {% endif %}
+    </div>
+    {{ parent() }}
+{% endblock %}

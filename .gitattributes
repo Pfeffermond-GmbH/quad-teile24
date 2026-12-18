@@ -1,0 +1,3 @@
+# Store plugins and apps byte-identical to the live copies (no line-ending normalization)
+custom/plugins/** -text
+custom/apps/** -text

@@ -1,0 +1,7 @@
+{
+  "ExportDocumentZip" : {
+    "selectMinOrders": "Please select at least one order to export.",
+    "noDocumentFoundForSelectedOrders": "No documents were found for the corresponding orders",
+    "selectOrders": "Please select the orders that need to be exported."
+  }
+}

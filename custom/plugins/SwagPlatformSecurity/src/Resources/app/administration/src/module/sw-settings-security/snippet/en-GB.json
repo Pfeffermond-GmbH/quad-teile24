@@ -1,0 +1,290 @@
+{
+    "sw-settings-security": {
+        "modal": {
+            "labelConfirmWithPassword": "Password",
+            "placeholderConfirmWithPassword": "Confirm with password",
+            "enterPassword": "Enter your password ...",
+            "labelButtonCancel": "Cancel",
+            "labelButtonConfirm": "Save"
+        },
+        "notification": {
+            "title": "Security Plugin",
+            "message": "Please update the security plugin to the latest version",
+            "passwordErrorTitle": "Incorrect Password",
+            "passwordErrorMessage": "The submitted password is incorrect. Please try again.",
+            "fetchErrorMessage": "An error occurred while fetching the security fixes."
+        },
+        "general": {
+            "cardTitle": "Available fixes",
+            "textHeadline": "Security Plugin",
+            "mainMenuItemGeneral": "Security Plugin",
+            "description": "Fixes known issues in older Shopware versions",
+            "buttonSave": "Save",
+            "noFixesTitle": "Your system is protected against all known vulnerabilities.",
+            "noFixesDescription": "There are currently no security fixes available for your Shopware version.",
+            "alert": "Caution, these are important security fixes for your shop! Deactivating one or more of these will make your shop vulnerable to these security gaps. Be sure what you are doing when deactivating any of the options and consider doing so only temporarily.",
+            "advisoryLink": "Advisory"
+        },
+        "fixes": {
+            "GHSA-f5mj-jh7f-gpx5": {
+                "label": "Checkout permission escalation through the Administration sales channel proxy",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-f5mj-jh7f-gpx5"
+            },
+            "GHSA-r73g-j67f-wc4x": {
+                "label": "Restrict Admin API access to Administration password recovery records",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-r73g-j67f-wc4x"
+            },
+            "HARDENING-RECOVERY-ASSOCIATIONS": {
+                "label": "Hardening: isolate password recovery records"
+            },
+            "GHSA-phg9-8v2j-g4c4": {
+                "label": "Active content in uploaded media could execute on the shop origin",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-phg9-8v2j-g4c4"
+            },
+            "GHSA-mch6-932v-3cm8": {
+                "label": "Newsletter double opt-in could be bypassed via the Store API",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-mch6-932v-3cm8"
+            },
+            "GHSA-mwvm-68w4-32gq": {
+                "label": "PayPal order ID can be reused for another order",
+                "link": "https://github.com/shopware/SwagPayPal/security/advisories/GHSA-mwvm-68w4-32gq"
+            },
+            "GHSA-5vvw-6g7h-mrmq": {
+                "label": "PayPal webhooks are not verified to be sent by PayPal",
+                "link": "https://github.com/shopware/SwagPayPal/security/advisories/GHSA-5vvw-6g7h-mrmq"
+            },
+            "GHSA-v7mf-35jv-xq23": {
+                "label": "Unauthenticated Agentic Commerce requests can repeatedly fetch PayPal signing keys",
+                "link": "https://github.com/shopware/SwagPayPal/security/advisories/GHSA-v7mf-35jv-xq23"
+            },
+            "GHSA-9h6w-p6cr-fqx4": {
+                "label": "PayPal onboarding return URL can change the saved merchant ID",
+                "link": "https://github.com/shopware/SwagPayPal/security/advisories/GHSA-9h6w-p6cr-fqx4"
+            },
+            "GHSA-297q-7w28-fxwf": {
+                "label": "PayPal transaction custom fields can trigger stored XSS in the Administration",
+                "link": "https://github.com/shopware/SwagPayPal/security/advisories/GHSA-297q-7w28-fxwf"
+            },
+            "GHSA-425g-2mfx-6q9w": {
+                "label": "PayPal Pay Upon Invoice instructions can be retrieved for orders of other customers",
+                "link": "https://github.com/shopware/SwagPayPal/security/advisories/GHSA-425g-2mfx-6q9w"
+            },
+            "GHSA-8j9c-4v95-332r": {
+                "label": "Completed PayPal order ID can be reused for logging in as a guest user",
+                "link": "https://github.com/shopware/SwagPayPal/security/advisories/GHSA-8j9c-4v95-332r"
+            },
+            "GHSA-f497-xgx3-22hq": {
+                "label": "Missing rate limiting for guest document downloads",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-f497-xgx3-22hq"
+            },
+            "GHSA-p67w-3mq7-rw2g": {
+                "label": "Writable media file extensions could cause path traversal",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-p67w-3mq7-rw2g"
+            },
+            "GHSA-9v82-vcjx-m76j": {
+                "label": "XSS vulnerability via URL parameters",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-9v82-vcjx-m76j"
+            },
+            "GHSA-r2vg-hvjm-fg38": {
+                "label": "Orders could be canceled via Store-API when `OrderRefunds` is disabled",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-r2vg-hvjm-fg38"
+            },
+            "GHSA-674c-5376-96rv": {
+                "label": "Product reviews loaded through a nested association ignored the review visibility rules",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-674c-5376-96rv"
+            },
+            "GHSA-6wh5-mw9h-5c3w": {
+                "label": "Vulnerability during extension upload",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-6wh5-mw9h-5c3w"
+            },
+            "GHSA-m895-2hj3-8cg9": {
+                "label": "Private media IDs retrievable via Admin API aggregations",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-m895-2hj3-8cg9"
+            },
+            "GHSA-h2x3-h9qr-cf82": {
+                "label": "CSRF vulnerability in subscription management",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-h2x3-h9qr-cf82"
+            },
+            "GHSA-27c9-vp3w-6ww8": {
+                "label": "Exposure of sensitive user information via CSV export",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-27c9-vp3w-6ww8"
+            },
+            "GHSA-3cpp-fv95-mpr5": {
+                "label": "Server-Side Request Forgery (SSRF) in document generation",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-3cpp-fv95-mpr5"
+            },
+            "GHSA-2w46-vq8h-98vh": {
+                "label": "Password reset tokens not expiring",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-2w46-vq8h-98vh"
+            },
+            "GHSA-6w82-v552-wjw2": {
+                "label": "Reflected XSS vulnerability in the login page",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-6w82-v552-wjw2"
+            },
+            "GHSA-7cw6-7h3h-v8pf": {
+                "label": "Improper Control of Generation of Code in Twig rendered views",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-7cw6-7h3h-v8pf"
+            },
+            "GHSA-7vvp-j573-5584": {
+                "label": "Stricter control of deepLinkCode filters in the order store API",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-7vvp-j573-5584"
+            },
+            "GHSA-gqc5-xv7m-gcjq": {
+                "label": "Account enumeration via Store API login endpoint",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-gqc5-xv7m-gcjq"
+            },
+            "GHSA-c4p7-rwrg-pf6p": {
+                "label": "Potential take over of app credentials",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-c4p7-rwrg-pf6p"
+            },
+            "GHSA-8v9p-g828-v98f": {
+                "label": "Sensitive user recovery hash exposed through API responses",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-8v9p-g828-v98f"
+            },
+            "GHSA-gv8p-48fr-4fxg": {
+                "label": "Admin API users can elevate integration admin privileges",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-gv8p-48fr-4fxg"
+            },
+            "GHSA-v39m-97p8-gqg7": {
+                "label": "Admin privilege escalation via ACL user management",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-v39m-97p8-gqg7"
+            },
+            "GHSA-4wpv-5fvv-c3xp": {
+                "label": "Privilege escalation through Admin API ACL role writes",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-4wpv-5fvv-c3xp"
+            },
+            "GHSA-4x3x-869w-xx3m": {
+                "label": "Open redirect in SSO authentication endpoint",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-4x3x-869w-xx3m"
+            },
+            "GHSA-f8q6-3g5w-jjr6": {
+                "label": "Improper access control in the Store API allowed changing order state changes",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-f8q6-3g5w-jjr6"
+            },
+            "GHSA-7w52-7jvm-m9vw": {
+                "label": "Timing-safe OAuth authentication to prevent user/client enumeration",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-7w52-7jvm-m9vw"
+            },
+            "GHSA-9v5m-39wh-5chq": {
+                "label": "Payment processing without customer ownership check",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-9v5m-39wh-5chq"
+            },
+            "GHSA-xvhc-gm7j-mhmc": {
+                "label": "Reject active SVG content during media uploads to prevent XSS",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-xvhc-gm7j-mhmc"
+            },
+            "GHSA-gq96-5pfx-f4vc": {
+                "label": "Server-Side Request Forgery (SSRF) via external media link URL",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-gq96-5pfx-f4vc"
+            },
+            "GHSA-2qxr-vvj4-5934": {
+                "label": "SQL injection via aggregation identifiers (GHSA-2qxr-vvj4-5934, GHSA-4frp-8844-m589)",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-4frp-8844-m589"
+            },
+            "GHSA-fmvh-847r-3hmq": {
+                "label": "Store API aggregation field path validation bypass",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-fmvh-847r-3hmq"
+            },
+            "GHSA-p37c-pm9p-7vm5": {
+                "label": "SQL injection via Store API aggregation names",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-p37c-pm9p-7vm5"
+            },
+            "GHSA-fgjq-45xv-rj8r": {
+                "label": "Server-Side Request Forgery (SSRF) via DNS rebinding on media import URLs",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-fgjq-45xv-rj8r"
+            },
+            "GHSA-6qhw-38wm-7g7h": {
+                "label": "App Script sandbox escape via Twig callables",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-6qhw-38wm-7g7h"
+            },
+            "GHSA-xj2c-8fw5-mr6m": {
+                "label": "Administration password reset link could be poisoned via the Host header",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-xj2c-8fw5-mr6m"
+            },
+            "GHSA-xrcf-c96g-q5hr": {
+                "label": "SQL injection via custom entity and field names in app manifests",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-xrcf-c96g-q5hr"
+            },
+            "GHSA-p589-2ff8-3wfw": {
+                "label": "Write protection bypass through Admin API clones, including nested associations (GHSA-p589-2ff8-3wfw, GHSA-cxvc-pqr3-g5cq)",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-p589-2ff8-3wfw"
+            },
+            "GHSA-rrc3-p9vx-5373": {
+                "label": "Server-Side Request Forgery (SSRF) via DNS rebinding on webhook URLs",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-rrc3-p9vx-5373"
+            },
+            "GHSA-r432-q883-wgvf": {
+                "label": "Sensitive data could be exposed through webhook events.",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-r432-q883-wgvf"
+            },
+            "GHSA-8xfc-pww7-3rm5": {
+                "label": "Privilege escalation to admin through the profile avatar media",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-8xfc-pww7-3rm5"
+            },
+            "GHSA-7fcf-wrcg-gcgf": {
+                "label": "Non-admin users could change or delete other users, their access keys and admin integrations (GHSA-7fcf-wrcg-gcgf, GHSA-78cc-f47c-q89h)",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-7fcf-wrcg-gcgf"
+            },
+            "GHSA-3q8x-6fc9-5428": {
+                "label": "Media paths and file names written through the Admin API could delete, move or read arbitrary files",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-3q8x-6fc9-5428"
+            },
+            "GHSA-23g6-m65m-5qcg": {
+                "label": "Admin API callers without media privileges could upload or replace media through presigned uploads",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-23g6-m65m-5qcg"
+            },
+            "GHSA-6799-2cr5-95f5": {
+                "label": "Templates could render arbitrary controllers",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-6799-2cr5-95f5"
+            },
+            "GHSA-p2rr-2xvw-f4qh": {
+                "label": "Unsafe object methods could be called from Twig templates",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-p2rr-2xvw-f4qh"
+            },
+            "GHSA-59j5-8mv2-2fc5": {
+                "label": "Templates can change the request context",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-59j5-8mv2-2fc5"
+            },
+            "GHSA-4v2w-jpmg-wp82": {
+                "label": "Store API responses could contain data that is not exposed to the Store API",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-4v2w-jpmg-wp82"
+            },
+            "GHSA-g8r6-cxw8-f75w": {
+                "label": "Integrations could act as any administration user by naming that user in a request header",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-g8r6-cxw8-f75w"
+            },
+            "GHSA-28fx-g7qc-7c24": {
+                "label": "Admin access token exposed to apps through the Admin Extension API repository handlers",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-28fx-g7qc-7c24"
+            },
+            "GHSA-x6mg-frx2-6p8j": {
+                "label": "App icons could be read from outside of the App directory",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-x6mg-frx2-6p8j"
+            },
+            "GHSA-4v6j-jh9j-pmch": {
+                "label": "XML external entity injection in extension upload",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-4v6j-jh9j-pmch"
+            },
+            "GHSA-qqj6-2rqf-c3fh": {
+                "label": "PHP object injection through the data of custom flow triggers",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-qqj6-2rqf-c3fh"
+            },
+            "GHSA-8ww6-g4h3-jmqr": {
+                "label": "Apps could publish assets outside of their own asset directory",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-8ww6-g4h3-jmqr"
+            },
+            "GHSA-xc75-x738-4x7w": {
+                "label": "Apps could publish executable files below the document root",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-xc75-x738-4x7w"
+            },
+            "GHSA-hqxv-fg5x-fwvr": {
+                "label": "Store API base URL could be changed to write files to the public directory",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-hqxv-fg5x-fwvr"
+            },
+            "GHSA-6882-8p72-5f2w": {
+                "label": "MCP tools and resources could run without an authenticated API context on HTTP requests",
+                "link": "https://github.com/shopware/shopware/security/advisories/GHSA-6882-8p72-5f2w"
+            }
+        }
+    }
+}

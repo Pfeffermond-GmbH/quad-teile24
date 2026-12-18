@@ -1,0 +1,41 @@
+{% block sw_order_detail_actions_slot_smart_bar_actions %}
+    {% block iwv_order_detail_actions_create_document %}
+        <mt-button
+            v-tooltip="{
+                message: $t('sw-privileges.tooltip.warning'),
+                disabled: acl.can('order.editor'),
+                showOnDisabledElements: true
+            }"
+            class="sw-order-detail__smart-bar-edit-button"
+            :disabled="!acl.can('order.editor')"
+            @click="onIwvCreateDocument"
+        >
+            {{ $t('iwvpartialdocuments.general.createDocumentsButton') }}
+        </mt-button>
+    {% endblock %}
+
+    <!-- eslint-disable-next-line sw-deprecation-rules/no-twigjs-blocks -->
+    {% block iwv_order_detail_create_document_modal %}
+        <iwv-order-iwv-create-document-modal
+            v-if="isIwvCreateDocumentModalOpen"
+            :context="versionContext"
+            :editable="acl.can('order.editor')"
+            :current-document-type="currentDocumentType"
+            @modal-confirm="onIwvCreateDocumentModalConfirm"
+            @modal-cancel="onIwvCreateDocumentModalCancel"
+        >
+        </iwv-order-iwv-create-document-modal>
+    {% endblock %}
+
+    <!-- eslint-disable-next-line sw-deprecation-rules/no-twigjs-blocks -->
+    {% block iwv_document_card_grid_column_document_type_modal %}
+    <iwv-select-document-type-modal
+        v-if="showSelectDocumentTypeModal"
+        v-model:value="currentDocumentType"
+        :order="order"
+        @modal-close="onIwvCloseSelectDocumentTypeModal"
+    />
+    {% endblock %}
+
+    {% parent %}
+{% endblock %}

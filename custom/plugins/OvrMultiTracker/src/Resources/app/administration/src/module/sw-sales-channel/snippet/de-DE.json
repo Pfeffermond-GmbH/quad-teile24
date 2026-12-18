@@ -1,0 +1,195 @@
+{
+  "ovr-extended-analytics": {
+    "sw-sales-channel": {
+      "detail": {
+        "analytics": {
+          "privacy-mode": {
+            "cardTitle": "Datenschutz Modus",
+            "headline": "Datenschutz Modus-Einstellungen",
+            "description": "Die DSGVO legt fest, dass Cookies und Tracker nur dann verwendet werden dürfen, wenn der Nutzer zuvor darüber informiert wurde und explizit zugestimmt hat. Standardmäßig werden die Tracker daher nur dann aktiviert, wenn der Nutzer den Cookiebanner akzeptiert hat. Wenn du die Zustimmung auf einen anderen Weg bekommen hast (bspw. in B2B Shops) oder die rechtliche Lage in deinem Land anders ist, kannst du die Tracker über das Dropdown dauerhaft aktivieren."
+          },
+          "consent-manager": {
+            "cardTitle": "ConsentManager.net",
+            "headline": "ConsentManager.net-Integration",
+            "description": "Integration für die Cookie Consent Solution von ConsentManager.net",
+            "fields": {
+              "consentManagerId": {
+                "label": "ConsentManager Code-ID",
+                "placeholder": "ConsentManager Code-ID eingeben ...",
+                "helpText": "Nach der Anmeldung in Deinem ConsentManager.net-Konto erhältst Du eine Code-ID. Code-IDs können wie folgt aussehen: 1234567ab89c"
+              },
+              "consentManagerAutomatic": {
+                "label": "Automatisches Blockieren aktivieren"
+              }
+            }
+          },
+          "usercentrics": {
+            "cardTitle": "Usercentrics",
+            "headline": "Usercentrics-Integration",
+            "description": "Integration für die Cookie Consent Solution von Usercentrics",
+            "fields": {
+              "usercentricsId": {
+                "label": "Usercentrics Settings ID",
+                "placeholder": "Usercentrics Settings ID eingeben ...",
+                "helpText": "Nach der Anmeldung in Deinem Usercentrics-Konto erhältst Du eine Settings ID. Settings IDs können wie folgt aussehen: aBCDEfGHi"
+              },
+              "usercentricsDraft": {
+                "label": "Draft Version aktivieren"
+              }
+            }
+          },
+          "google-consent-mode-always-load": {
+            "label": "Google Tracker immer einbinden (Advanced Consent Mode)",
+            "helpText": "Wenn diese Option aktiviert wird, werden die  Google Tracker bereits vor der Zustimmung im Cookie Banner geladen (mit Consent Mode denied). Achtung: Es ist nicht klar, ob dies mit der DSGVO vereinbar ist!"
+          },
+          "google-analytics-universal": {
+            "cardTitle": "Google Universal Analytics",
+            "headline": "Google Universal Analytics-Integration",
+            "description": "Mit Google Universal Analytics kannst Du Daten aus Deinem Shop sammeln und analysieren.",
+            "fields": {
+              "googleAnalyticsUniversalId": {
+                "label": "Google Universal Analytics-ID",
+                "placeholder": "Google Universal Analytics-ID eingeben ...",
+                "helpText": "Nach der Anmeldung in Deinem Google-Universal-Analytics-Konto erhältst Du eine Tracking-ID. Tracking-IDs können wie folgt aussehen: UA-123456789"
+              },
+              "active": {
+                "label": "Google Universal Analytics aktivieren"
+              }
+            }
+          },
+          "google-analytics-four": {
+            "cardTitle": "Google Analytics 4",
+            "headline": "Google Analytics 4-Integration",
+            "description": "Mit Google Analytics 4 kannst Du Daten aus Deinem Shop sammeln und analysieren.",
+            "fields": {
+              "googleAnalyticsFourId": {
+                "label": "Google Analytics 4-ID",
+                "placeholder": "Google Analytics 4 ID eingeben ...",
+                "helpText": "Nach der Anmeldung in Deinem Google Analytics 4 Konto erhältst Du eine Tracking-ID. Tracking-IDs können wie folgt aussehen: G-1AB2CDE3FG"
+              },
+              "active": {
+                "label": "Google Analytics 4 aktivieren"
+              }
+            }
+          },
+          "google-tag-manager": {
+            "cardTitle": "Google Tag Manager",
+            "headline": "Google Tag Manager-Integration",
+            "description": "Mit dem Google Tag Manager kannst Du bequem über eine Web-Oberfläche Javascript einbinden.",
+            "fields": {
+              "googleTagManagerId": {
+                "label": "Google Tag Manager-ID",
+                "placeholder": "Google Tag Manager-ID eingeben ...",
+                "helpText": "Nach der Anmeldung in Deinem Google-Tag-Manager-Konto erhältst Du eine Container-ID. Container-IDs können wie folgt aussehen: GTM-A1BCD2F"
+              },
+              "active": {
+                "label": "Google Tag Manager aktivieren"
+              },
+              "dataLayer": {
+                "label": "Data Layer befüllen"
+              }
+            }
+          },
+          "google-optimize": {
+            "cardTitle": "Google Optimize",
+            "headline": "Google Optimize-Integration",
+            "description": "Mit Google Optimize kannst du problemlos A/B Tests durchführen.",
+            "fields": {
+              "googleOptimizeId": {
+                "label": "Google Optimize-ID",
+                "placeholder": "Google Optimize-ID eingeben ...",
+                "helpText": "Nach der Anmeldung in Deinem Google-Optimize-Konto erhältst Du eine Container-ID. Container-IDs können wie folgt aussehen: OPT-1234567"
+              },
+              "active": {
+                "label": "Google Optimize aktivieren"
+              }
+            }
+          },
+          "google-ads": {
+            "cardTitle": "Google Ads",
+            "headline": "Google Ads Conversion Tracking-Integration",
+            "description": "Mit dem Google Ads Conversion Tracking kannst du ermitteln, wie effektiv deine Anzeigenklicks sind.",
+            "fields": {
+              "googleAdsConversionId": {
+                "label": "Google Ads Conversion-ID",
+                "placeholder": "Google Ads Conversion-ID eingeben ...",
+                "helpText": "Nach dem Erstellen einer Conversion-Aktion in Google Ads erhältst Du eine Conversion-ID. Conversion-IDs können wie folgt aussehen: AW-123456789"
+              },
+              "googleAdsConversionLabel": {
+                "label": "Google Ads Conversion-Label",
+                "placeholder": "Google Ads Conversion-Label eingeben ...",
+                "helpText": "Nach dem Erstellen einer Conversion-Aktion in Google Ads erhältst Du ein Conversion-Label. Conversion-Labels können wie folgt aussehen: AB1cDEfg2HiJKLmN3O4P"
+              },
+              "active": {
+                "label": "Google Ads Conversion Tracking aktivieren"
+              }
+            }
+          },
+          "facebook-pixel": {
+            "cardTitle": "Facebook Pixel",
+            "headline": "Facebook Pixel-Integration",
+            "description": "Mit dem Facebook Pixel kannst du für deine Facebook Werbekampagnen Zielgruppen messen, optimieren und aufbauen.",
+            "fields": {
+              "facebookPixelId": {
+                "label": "Facebook Pixel-ID",
+                "placeholder": "Facebook Pixel-ID eingeben ...",
+                "helpText": "Nach dem Erstellen eines Facebook-Pixels im Facebook Event Manager erhältst du eine Pixel-ID. Pixel-IDs können wie folgt aussehen: 123456789123456"
+              },
+              "active": {
+                "label": "Facebook Pixel aktivieren"
+              }
+            }
+          },
+          "microsoft-clarity": {
+            "cardTitle": "Microsoft Clarity",
+            "headline": "Microsoft Clarity-Integration",
+            "description": "Clarity ist ein Tool zur Analyse des Nutzerverhaltens, das dir hilft zu verstehen, wie Nutzer mit deiner Website interagieren, indem es Funktionen wie Sitzungswiederholungen und Heatmaps bietet.",
+            "fields": {
+              "microsoftClarityId": {
+                "label": "Microsoft Clarity-ID",
+                "placeholder": "Microsoft Clarity-ID eingeben ...",
+                "helpText": "Nach dem Erstellen eines Microsoft Clarity-Projekts erhältst du eine Clarity-ID. Clarity-IDs können wie folgt aussehen: 1a2bcdef3g"
+              },
+              "active": {
+                "label": "Microsoft Clarity aktivieren"
+              }
+            }
+          },
+          "hotjar": {
+            "cardTitle": "Hotjar",
+            "headline": "Hotjar-Integration",
+            "description": "Hotjar ist ein Dienst für Verhaltensanalyse und Nutzerfeedback, der dir hilft, das Verhalten deiner Website-Nutzer zu verstehen und ihr Feedback durch Tools wie Heatmaps, Sitzungsaufzeichnungen und Umfragen zu erhalten.",
+            "fields": {
+              "hotjarId": {
+                "label": "Hotjar-ID",
+                "placeholder": "Hotjar-ID eingeben ...",
+                "helpText": "Nach dem Erstellen eines Hotjar-Projekts erhältst du eine Site ID. Site IDs können wie folgt aussehen: 1234567"
+              },
+              "active": {
+                "label": "Hotjar aktivieren"
+              }
+            }
+          },
+          "bing-ads": {
+            "cardTitle": "Bing Ads",
+            "headline": "Bing Ads Conversion Tracking-Integration",
+            "description": "Mit dem Bing Ads Conversion Tracking kannst du ermitteln, wie effektiv deine Anzeigenklicks sind.",
+            "fields": {
+              "bingAdsUetId": {
+                "label": "Bing Ads UET ID",
+                "placeholder": "Bing Ads UET-ID eingeben ...",
+                "helpText": "Nach dem Erstellen eines UET-Tags in Bing Ads erhältst Du eine Tag-ID. Tag-IDs können wie folgt aussehen: 123456789"
+              },
+              "active": {
+                "label": "Bing Ads Conversion Tracking aktivieren"
+              }
+            }
+          }
+        }
+      }
+    },
+    "validator": {
+      "invalid": "Eingabe entspricht nicht dem erwarteten Format. Überprüfe bitte, ob der Wert korrekt ist."
+    }
+  }
+}

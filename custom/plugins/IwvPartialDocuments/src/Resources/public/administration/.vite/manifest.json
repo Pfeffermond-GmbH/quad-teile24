@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "assets/iwv-partial-documents-CfZptcGX.js",
+    "name": "iwv-partial-documents",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/iwv-partial-documents-D1Rv8puG.css"
+    ]
+  }
+}

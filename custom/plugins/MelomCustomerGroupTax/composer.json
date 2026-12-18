@@ -1,0 +1,32 @@
+{
+    "name": "melom/customer-group-tax",
+    "description": "Define custom tax for customer groups",
+    "version": "1.1.3",
+    "type": "shopware-platform-plugin",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Melomate UG (haftungsbeschränkt)"
+        }
+    ],
+    "require": {
+        "shopware/core": ">=6.5.0 <6.8.0"
+    },
+    "extra": {
+        "copyright": "(c) by Melomate UG (haftungsbeschränkt)",
+        "shopware-plugin-class": "Melomate\\CustomerGroupTax\\MelomCustomerGroupTax",
+        "label": {
+            "de-DE": "Individuelle Steuersätze für Kundengruppen",
+            "en-GB": "Custom tax for customer groups"
+        },
+        "description": {
+            "de-DE": "Ermöglicht es, spezifische Steuerregelungen basierend auf definierten Kundengruppen anzuwenden. So können für verschiedene Kunden, wie Privatpersonen, Unternehmen oder internationale Käufer, unterschiedliche Steuersätze konfiguriert werden.",
+            "en-GB": "Allows specific tax rules based on defined customer groups. This enables configuring different tax rates for various customers, such as private individuals, businesses, or international buyers."
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Melomate\\CustomerGroupTax\\": "src/"
+        }
+    }
+}

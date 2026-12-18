@@ -1,0 +1,10 @@
+{% sw_extends '@Storefront/storefront/page/search/index.html.twig' %}
+
+{% block base_content %}
+    {{ parent() }}
+    {% sw_include '@Storefront/storefront/component/extended-analytics/summary.html.twig' with {
+        currency: context.currency.isoCode,
+        category: 'Search',
+        searchString: page.searchTerm
+    } %}
+{% endblock %}

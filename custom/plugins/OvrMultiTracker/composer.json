@@ -1,0 +1,39 @@
+{
+  "name": "ovr/multi-tracker",
+  "description": "Adds a variety of different tracking tools to Shopware",
+  "authors": [
+    {
+      "name": "OVR Engineering"
+    }
+  ],
+  "version": "1.10.2",
+  "extra": {
+    "shopware-plugin-class": "OvrMultiTracker\\OvrMultiTracker",
+    "label": {
+      "de-DE": "Multi Tracker",
+      "en-GB": "Multi Tracker",
+      "da-DK": "Multi Tracker"
+    },
+    "description": {
+      "de-DE": "Fügt Shopware eine Vielzahl an unterschiedlichen Tracking-Tools hinzu.",
+      "en-GB": "Adds a variety of different tracking tools to Shopware",
+      "da-DK": "Tilføjer en række forskellige sporingsværktøjer til Shopware"
+    },
+    "copyright": "(c) by OVR Engineering UG (haftungsbeschränkt)",
+    "manufacturerLink": {
+      "de-DE": "https://ovrengineering.de",
+      "en-GB": "https://ovrengineering.de",
+      "da-DK": "https://ovrengineering.de"
+    }
+  },
+  "require": {
+    "shopware/core": "~6.7"
+  },
+  "license": "proprietary",
+  "type": "shopware-platform-plugin",
+  "autoload": {
+    "psr-4": {
+      "OvrMultiTracker\\": "src/"
+    }
+  }
+}

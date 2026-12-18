@@ -1,0 +1,59 @@
+{% block swag_security_update_banner %}
+    <mt-banner
+        v-if="banner"
+        class="swag-security-update-banner"
+        :variant="banner.variant"
+        :title="$t(banner.titleKey)"
+    >
+        {% block swag_security_update_banner_message %}
+            <p class="swag-security-update-banner__message">
+                {{ $t(banner.messageKey, banner.messageParams) }}
+            </p>
+        {% endblock %}
+
+        {% block swag_security_update_banner_vulnerabilities %}
+            <template v-if="banner.vulnerabilitySummary">
+                <p class="swag-security-update-banner__vulnerabilities-summary">
+                    {{ $t(banner.vulnerabilitySummary.key, {
+                        count: banner.vulnerabilitySummary.count,
+                        severity: banner.vulnerabilitySummary.severityKey ? $t(banner.vulnerabilitySummary.severityKey) : '',
+                    }, banner.vulnerabilitySummary.count) }}
+                </p>
+
+                <ul class="swag-security-update-banner__vulnerabilities">
+                    <li
+                        v-for="vulnerability in banner.vulnerabilitySummary.vulnerabilities"
+                        :key="vulnerability.link"
+                    >
+                        <mt-link
+                            as="a"
+                            target="_blank"
+                            type="external"
+                            :href="vulnerability.link"
+                        >
+                            {{ vulnerability.summary }}
+                        </mt-link>
+                    </li>
+                </ul>
+            </template>
+        {% endblock %}
+
+        {% block swag_security_update_banner_actions %}
+            <div
+                v-if="banner.showUpdateButton"
+                class="swag-security-update-banner__actions"
+            >
+                {% block swag_security_update_banner_actions_update %}
+                    <mt-button
+                        class="swag-security-update-banner__update-action"
+                        variant="primary"
+                        size="small"
+                        @click="onUpdatePlugin"
+                    >
+                        {{ $t('swag-security-update-banner.updateButton') }}
+                    </mt-button>
+                {% endblock %}
+            </div>
+        {% endblock %}
+    </mt-banner>
+{% endblock %}

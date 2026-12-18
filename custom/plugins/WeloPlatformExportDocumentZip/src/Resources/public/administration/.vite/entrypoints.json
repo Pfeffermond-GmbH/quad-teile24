@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/weloplatformexportdocumentzip/administration/",
+  "entryPoints": {
+    "welo-platform-export-document-zip": {
+      "css": [
+        "/bundles/weloplatformexportdocumentzip/administration/assets/welo-platform-export-document-zip-D8zgnFWA.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/weloplatformexportdocumentzip/administration/assets/welo-platform-export-document-zip-BBUVhNLJ.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

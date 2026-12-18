@@ -1,0 +1,39 @@
+{% sw_extends '@Storefront/storefront/component/checkout/hidden-line-items-information.html.twig' %}
+
+{% block component_hidden_line_items_information %}
+    <div class="extended-analytics-cart">
+        {{ parent() }}
+        {% set numItems = 0 %}
+        {% for lineItem in page.cart.lineItems %}
+            {% set numItems = numItems + lineItem.quantity %}
+        {% endfor %}
+        {% sw_include '@Storefront/storefront/component/extended-analytics/summary.html.twig' with {
+            currency: context.currency.isoCode,
+            value: page.cart.price.positionPrice,
+            numItems: numItems
+        } only %}
+    </div>
+{% endblock %}
+
+{% block component_hidden_line_item_information %}
+    {{ parent() }}
+    {% if lineItem.type == 'product' %}
+        {% set manufacturer = lineItem.payload.manufacturerId|ovr_extended_analytics_manufacturer_by_id %}
+        {% set categories = lineItem.payload.categoryIds|ovr_extended_analytics_categories_by_ids %}
+        {% set variant %}{% for option in lineItem.payload.options %}{{ option.option }}{{ not loop.last ? ', ' : '' }}{% endfor %}{% endset %}
+        {% sw_include '@Storefront/storefront/component/extended-analytics/product.html.twig' with {
+            number: lineItem.payload.productNumber,
+            name: lineItem.label,
+            quantity: lineItem.quantity,
+            price: lineItem.priceDefinition.price ?: lineItem.price.totalPrice,
+            brand: manufacturer.translated.name,
+            currency: context.currency.isoCode,
+            category: categories[0],
+            category2: categories[1],
+            category3: categories[2],
+            category4: categories[3],
+            category5: categories[4],
+            variant: variant
+        } only %}
+    {% endif %}
+{% endblock %}

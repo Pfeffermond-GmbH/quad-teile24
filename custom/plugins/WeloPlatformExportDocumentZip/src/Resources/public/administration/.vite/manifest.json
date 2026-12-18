@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "assets/welo-platform-export-document-zip-BBUVhNLJ.js",
+    "name": "welo-platform-export-document-zip",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/welo-platform-export-document-zip-D8zgnFWA.css"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+    "welo-order-document-export": {
+        "global": {
+            "exportOrders": "Download Documents (Zip)",
+            "download": "Download",
+            "modal": {
+                "title": "Select a documents type",
+                "subtitle": "Choose the documents you want to export",
+                "storno": "Storno Invoice",
+                "invoice": "Invoice",
+                "credit": "Credit note",
+                "delivery": "Delivery note"
+            },
+            "notification": {
+                "no_type": "Please select at least one document type",
+                "no_order": "Please choose at least one order",
+                "success": "The documents were successfully downloaded",
+                "no_document": "There are no documents for the selected order(s)"
+            }
+        }
+    }
+}

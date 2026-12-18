@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/platform/master/src/Core/System/SystemConfig/Schema/config.xsd">
+    <card>
+        <title>Cart Calculation</title>
+        <title lang="de-DE">Warenkorb Berechnung</title>
+        <input-field type="bool">
+            <name>includeShipping</name>
+            <label>Include shipping cost in cart value</label>
+            <label lang="de-DE">Versandkosten bei Warenkorb Berechnung miteinbeziehen</label>
+            <defaultValue>true</defaultValue>
+        </input-field>
+    </card>
+    <card>
+        <title>Debug Mode</title>
+        <title lang="de-DE">Debug Modus</title>
+        <input-field type="bool">
+            <name>debugMode</name>
+            <label>Enable debug mode</label>
+            <label lang="de-DE">Debug Modus aktivieren</label>
+        </input-field>
+    </card>
+</config>

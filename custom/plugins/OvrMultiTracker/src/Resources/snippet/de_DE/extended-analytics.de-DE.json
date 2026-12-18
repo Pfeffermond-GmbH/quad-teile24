@@ -1,0 +1,26 @@
+{
+  "cookie": {
+    "groupAdvertising": "Werbung",
+    "groupFunctional": "Funktionell",
+    "googleAnalyticsFour": "Google Analytics 4",
+    "googleAnalyticsFourDescription": "",
+    "googleAnalyticsUniversal": "Google Universal Analytics",
+    "googleAnalyticsUniversalDescription": "",
+    "googleTagManager": "Google Tag Manager",
+    "googleTagManagerDescription": "",
+    "googleOptimize": "Google Optimize",
+    "googleOptimizeDescription": "",
+    "googleAds": "Google Ads",
+    "googleAdsDescription": "",
+    "facebookPixel": "Facebook Pixel",
+    "facebookPixelDescription": "",
+    "hotjar": "Hotjar",
+    "hotjarDescription": "",
+    "bingAds": "Bing Ads",
+    "bingAdsDescription": "",
+    "microsoftClarity": "Microsoft Clarity",
+    "microsoftClarityDescription": "",
+    "groupAdvertisingDescription": "Von Werbepartnern genutzte Cookies, um Ihnen relevantere Anzeigen auf anderen Webseiten anzuzeigen.",
+    "groupFunctionalDescription": "Für weitergreifende Funktionen wie A/B-Tests genutzte Cookies."
+  }
+}

@@ -1,0 +1,7 @@
+{% sw_extends '@Framework/documents/credit_note.html.twig' %}
+
+{% block document_intra_community %}
+    {% if config.intraCommunityDelivery && order.taxStatus == 'tax-free' %}
+        {{ 'document.intraCommunity'|trans|sw_sanitize }}<br>
+    {% endif %}
+{% endblock %}

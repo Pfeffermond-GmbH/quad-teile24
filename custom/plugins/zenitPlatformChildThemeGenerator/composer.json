@@ -1,0 +1,43 @@
+{
+    "name": "zenit/platform-childtheme-generator",
+    "description": "Child theme generator for Zenit Design themes",
+    "version": "3.0.0",
+    "type": "shopware-platform-plugin",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Zenit Design",
+            "homepage": "https://zenit.design",
+            "role": "Manufacturer"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.7"
+    },
+    "extra": {
+        "shopware-plugin-class": "zenit\\PlatformChildThemeGenerator\\zenitPlatformChildThemeGenerator",
+        "plugin-icon": "src/Resources/config/plugin-icon.png",
+        "copyright": "(c) by Zenit Design",
+        "label": {
+            "de-DE": "Child-Theme-Generator für Zenit Design Themes",
+            "en-GB": "Child theme generator for Zenit Design themes"
+        },
+        "description": {
+            "de-DE": "Dieses Plugin ermöglicht das Erstellen von Child-Themes, welche aus Zenit Themes erben.",
+            "en-GB": "This plugin allows for the creation of child themes that inherit from Zenit themes."
+        },
+        "manufacturerLink": {
+            "de-DE": "https://store.shopware.com/zenit-design.html",
+            "en-GB": "https://store.shopware.com/en/zenit-design.html"
+        },
+        "supportLink": {
+            "de-DE": "https://help.zenit.design",
+            "en-GB": "https://help.zenit.design"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "zenit\\PlatformChildThemeGenerator\\": "src/"
+        }
+    }
+}

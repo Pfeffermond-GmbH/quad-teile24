@@ -1,0 +1,21 @@
+{% block sw_order_list_smart_bar_actions_add %}
+    {% parent %}
+    {% block welo_export_documents_button %}
+        <mt-button
+            class="sw-document-list__button-welo_export_orders"
+            variant="primary"
+            size="default"
+            :disabled="displayDownloadButton()"
+            @click="onOpenModal"
+        >
+            {{ $tc('welo-order-document-export.global.exportOrders') }}
+        </mt-button>
+    {% endblock %}
+
+    <welo-select-document-type-modal
+        v-if="modalOpened"
+        :ids="selectedIds"
+        @modal-close="onCloseModal"
+        @download-documents="onDownloadDocuments"
+    />
+{% endblock %}

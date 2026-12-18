@@ -1,0 +1,23 @@
+{
+  "base": "/bundles/melomcustomergrouptax/administration/",
+  "entryPoints": {
+    "melom-customer-group-tax": {
+      "css": [],
+      "dynamic": [],
+      "js": [
+        "/bundles/melomcustomergrouptax/administration/assets/melom-customer-group-tax-D1tNoXwt.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

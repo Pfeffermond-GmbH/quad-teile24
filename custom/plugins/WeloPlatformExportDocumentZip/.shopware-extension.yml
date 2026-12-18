@@ -1,0 +1,135 @@
+store:
+    availabilities:
+        - German
+        - International
+    default_locale: de_DE
+    localizations:
+        - de_DE
+        - en_GB
+        - fr_FR
+    categories:
+        - Administration
+    type: extension
+    icon: src/Resources/store/icon.png
+    automatic_bugfix_version_compatibility: true
+    meta_title:
+        de: "Bestelldokumente als ZIP herunterladen – Shopware Plugin"
+        en: "Download Order Documents as ZIP – Shopware Plugin"
+    meta_description:
+        de: "Mit diesem Plugin können alle Bestelldokumente wie Rechnungen, Lieferscheine oder Gutschriften bequem im Shopware-Backend als ZIP-Datei heruntergeladen werden."
+        en: "This plugin lets you easily download all order documents such as invoices,  delivery notes or cancellation invoices as a ZIP file directly from the Shopware backend."
+    description:
+        de: file:src/Resources/store/de.html
+        en: file:src/Resources/store/en.html
+    installation_manual:
+        de: file:src/Resources/store/de_manual.html
+        en: file:src/Resources/store/en_manual.html
+    tags:
+        de:
+            - dokumente
+            - Bestelldokumenten downloaden
+            - Rechnungen downloaden
+            - Rechnungen zip Datei
+            - Dokumenten herunterladen
+        en:
+            - invoice download
+            - backend order shopware
+            - documents download
+            - documents export zip
+            - zip file
+    videos:
+        de: []
+        en: []
+    highlights:
+        de:
+            - Einfacher ZIP-Download aller Bestelldokumente
+            - Unterstützt Rechnungen, Lieferscheine, Gutschriften und Stornorechnungen
+            - Intuitive Bedienung direkt im Bestellübersichtsbereich
+        en:
+            - Easy ZIP download for all order documents
+            - Supports invoices, delivery notes, credit notes, and cancellations
+            - User-friendly interface directly in order overview
+    features:
+        de:
+            - Mehrere Bestellungen gleichzeitig auswählen
+            - Auswahl der Dokumenttypen für den Export
+            - Automatischer ZIP-Archiv-Download
+            - Unterstützung mehrerer Sprachen
+        en:
+            - Select multiple orders at once
+            - Choose document types to export
+            - Automatic ZIP archive download
+            - Multi-language support
+    faq:
+        de:
+            - question: Welche Dokumenttypen werden unterstützt?
+              answer: Das Plugin unterstützt alle Bestelldokumente wie Rechnungen, Lieferscheine, Gutschriften und Stornorechnungen.
+            - question: Kann ich mehrere Bestellungen gleichzeitig exportieren?
+              answer: Ja, Sie können mehrere Bestellungen auswählen und alle vorhandenen Dokumente als ZIP herunterladen.
+            - question: Ist das Plugin mehrsprachig?
+              answer: Ja, das Plugin unterstützt Deutsch, Englisch und Französisch.
+        en:
+            - question: Which document types are supported?
+              answer: The plugin supports all the order documents like invoices, delivery notes, credit notes, and cancellations.
+            - question: Can I export multiple orders at once?
+              answer: Yes, you can select multiple orders and download all available documents as a ZIP.
+            - question: Is the plugin multilingual?
+              answer: Yes, the plugin supports German, English, and French.
+    images:
+        - file: src/Resources/store/images/de/0.png
+          activate:
+              de: true
+              en: false
+          preview:
+              de: true
+              en: false
+          priority: 0
+        - file: src/Resources/store/images/de/1.png
+          activate:
+              de: true
+              en: false
+          preview:
+              de: false
+              en: false
+          priority: 2
+        - file: src/Resources/store/images/de/2.png
+          activate:
+              de: true
+              en: false
+          preview:
+              de: false
+              en: false
+          priority: 1
+        - file: src/Resources/store/images/en/0.png
+          activate:
+              de: false
+              en: true
+          preview:
+              de: true
+              en: false
+          priority: 0
+        - file: src/Resources/store/images/en/1.png
+          activate:
+              de: false
+              en: true
+          preview:
+              de: false
+              en: false
+          priority: 2
+        - file: src/Resources/store/images/en/2.png
+          activate:
+              de: false
+              en: true
+          preview:
+              de: false
+              en: false
+          priority: 1
+build:
+    zip:
+        assets:
+            enable_es_build_for_admin: true
+            enable_es_build_for_storefront: true
+            npm_strict: true
+
+changelog:
+    enabled: true

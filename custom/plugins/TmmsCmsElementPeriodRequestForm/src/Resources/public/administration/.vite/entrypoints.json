@@ -1,0 +1,32 @@
+{
+  "base": "/bundles/tmmscmselementperiodrequestform/administration/",
+  "entryPoints": {
+    "tmms-cms-element-period-request-form": {
+      "css": [],
+      "dynamic": [
+        "/bundles/tmmscmselementperiodrequestform/administration/assets/index-Dv_Fceaa.js",
+        "/bundles/tmmscmselementperiodrequestform/administration/assets/index-8ifuttyx.js",
+        "/bundles/tmmscmselementperiodrequestform/administration/assets/index-BHcA2ieq.js",
+        "/bundles/tmmscmselementperiodrequestform/administration/assets/index-CqQAzm3P.js",
+        "/bundles/tmmscmselementperiodrequestform/administration/assets/index-C4Gc9GyY.js",
+        "/bundles/tmmscmselementperiodrequestform/administration/assets/index-B8482Xn-.js",
+        "/bundles/tmmscmselementperiodrequestform/administration/assets/index-DCADXdxC.js",
+        "/bundles/tmmscmselementperiodrequestform/administration/assets/index-PbaDirSJ.js"
+      ],
+      "js": [
+        "/bundles/tmmscmselementperiodrequestform/administration/assets/tmms-cms-element-period-request-form-DVkulSuD.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

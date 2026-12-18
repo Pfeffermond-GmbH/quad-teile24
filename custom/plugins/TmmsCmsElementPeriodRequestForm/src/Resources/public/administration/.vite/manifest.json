@@ -1,0 +1,81 @@
+{
+  "main.js": {
+    "file": "assets/tmms-cms-element-period-request-form-DVkulSuD.js",
+    "name": "tmms-cms-element-period-request-form",
+    "src": "main.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "module/tmms-periodrequestform/page/tmms-periodrequestform-list/index.js",
+      "module/tmms-periodrequestform/page/tmms-periodrequestform-detail/index.js",
+      "module/tmms-periodrequestform/page/tmms-periodrequestform-create/index.js",
+      "module/sw-cms/blocks/form/period-request-form/component/index.js",
+      "module/sw-cms/blocks/form/period-request-form/preview/index.js",
+      "module/sw-cms/elements/period-request-form/component/index.js",
+      "module/sw-cms/elements/period-request-form/config/index.js",
+      "module/sw-cms/elements/period-request-form/preview/index.js"
+    ]
+  },
+  "module/sw-cms/blocks/form/period-request-form/component/index.js": {
+    "file": "assets/index-CqQAzm3P.js",
+    "name": "index",
+    "src": "module/sw-cms/blocks/form/period-request-form/component/index.js",
+    "isDynamicEntry": true
+  },
+  "module/sw-cms/blocks/form/period-request-form/preview/index.js": {
+    "file": "assets/index-C4Gc9GyY.js",
+    "name": "index",
+    "src": "module/sw-cms/blocks/form/period-request-form/preview/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-BFblIMTc.css"
+    ]
+  },
+  "module/sw-cms/elements/period-request-form/component/index.js": {
+    "file": "assets/index-B8482Xn-.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/period-request-form/component/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-rvC_Ljbe.css"
+    ]
+  },
+  "module/sw-cms/elements/period-request-form/config/index.js": {
+    "file": "assets/index-DCADXdxC.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/period-request-form/config/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-BYQzgp_G.css"
+    ]
+  },
+  "module/sw-cms/elements/period-request-form/preview/index.js": {
+    "file": "assets/index-PbaDirSJ.js",
+    "name": "index",
+    "src": "module/sw-cms/elements/period-request-form/preview/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-7lU0NIzD.css"
+    ]
+  },
+  "module/tmms-periodrequestform/page/tmms-periodrequestform-create/index.js": {
+    "file": "assets/index-BHcA2ieq.js",
+    "name": "index",
+    "src": "module/tmms-periodrequestform/page/tmms-periodrequestform-create/index.js",
+    "isDynamicEntry": true
+  },
+  "module/tmms-periodrequestform/page/tmms-periodrequestform-detail/index.js": {
+    "file": "assets/index-8ifuttyx.js",
+    "name": "index",
+    "src": "module/tmms-periodrequestform/page/tmms-periodrequestform-detail/index.js",
+    "isDynamicEntry": true,
+    "css": [
+      "assets/index-mrkbFaSq.css"
+    ]
+  },
+  "module/tmms-periodrequestform/page/tmms-periodrequestform-list/index.js": {
+    "file": "assets/index-Dv_Fceaa.js",
+    "name": "index",
+    "src": "module/tmms-periodrequestform/page/tmms-periodrequestform-list/index.js",
+    "isDynamicEntry": true
+  }
+}

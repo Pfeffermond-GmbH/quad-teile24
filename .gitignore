@@ -1,0 +1,39 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.impeccable/
+.vscode/
+*.swp
+
+# Logs and runtime output
+*.log
+custom/plugins/LeadPartstream/src/Storefront/Controller/tasklog.txt
+
+# Dependencies and build caches
+/vendor/
+node_modules/
+# Plugin vendor dirs are local build output, except third-party plugins that ship their dependencies
+custom/plugins/*/vendor/
+!custom/plugins/PickwareDhl/vendor/
+custom/plugins/*/composer.lock
+.phpunit.result.cache
+
+# Secrets, local overrides, generated and instance data (managed by the Shopware recipe)
+###> shopware/core ###
+.env.local
+.env.local.php
+.env.*.local
+/public/bundles/*
+/public/media/*
+/public/theme/*
+/public/thumbnail/*
+/public/sitemap/*
+/files/*
+!/files/.htaccess
+/var/*
+!/var/.htaccess
+/auth.json
+/install.lock
+/public/asset-manifest.json
+###< shopware/core ###

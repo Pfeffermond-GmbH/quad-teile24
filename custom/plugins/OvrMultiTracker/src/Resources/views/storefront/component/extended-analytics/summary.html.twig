@@ -1,0 +1,14 @@
+{% block extended_analytics_summary %}
+    <input type="hidden" class="extended-analytics-summary"
+           data-value="{{ value }}"
+           data-currency="{{ currency }}"
+           data-num-items="{{ numItems }}"
+           data-category="{{ category }}"
+           data-search-string="{{ searchString }}"
+           data-transaction-id="{{ transactionId }}"
+           data-shipping="{{ shipping }}"
+           data-tax="{{ tax }}"
+           data-promotion-code="{{ promotionCode }}"
+           data-promotion-discount="{{ promotionDiscount }}"
+    >
+{% endblock %}

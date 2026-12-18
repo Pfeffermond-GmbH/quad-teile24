@@ -1,0 +1,33 @@
+{
+  "name": "statistics-service",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "build:static": "ANALYTICS_GATEWAY_BASE_URL=${STOREFRONT_GATEWAY_URL:-https://analytics.shopware.io/v1} webpack --config build/webpack.config.cjs --entry ./src/main.js --mode production --output-path dist/v1 --output-filename swag-analytics.js",
+    "lint:js": "eslint --report-unused-disable-directives --config .eslintrc.js ./src ./lib",
+    "lint:js-fix": "eslint --fix --report-unused-disable-directives --config .eslintrc.js ./src ./lib",
+    "unit": "NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" jest --config jest.config.js",
+    "unit-watch": "NODE_OPTIONS=\"$NODE_OPTIONS --experimental-vm-modules\" jest --config jest.config.js --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@shopware-ag/eslint-config-base": "^2.0.0",
+    "@stylistic/eslint-plugin-js": "^4.4.1",
+    "brace-expansion": "^5.1.0",
+    "eslint": "^9.32.0",
+    "eslint-plugin-jest": "^29.17.2",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-junit": "^17.0.0",
+    "jest-mock-fetch": "^2.0.5",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.1"
+  }
+}

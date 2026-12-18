@@ -1,0 +1,195 @@
+{
+  "ovr-extended-analytics": {
+    "sw-sales-channel": {
+      "detail": {
+        "analytics": {
+          "privacy-mode": {
+            "cardTitle": "Privacy Mode",
+            "headline": "Privacy Mode Settings",
+            "description": "The GDPR only allows the usage of cookies and tracker when your users were informed about and explicitly agreed to them. As such, by default, the trackers are only active once the user accepted to their usage in the cookie banner. If your users have agreed externally (e.g. in B2B shops) or the GDPR does not apply to your country, you can permanently activate the trackers via the dropdown."
+          },
+          "consent-manager": {
+            "cardTitle": "ConsentManager.net",
+            "headline": "ConsentManager.net integration",
+            "description": "Integration for the  Cookie Consent Solution by ConsentManager.net",
+            "fields": {
+              "consentManagerId": {
+                "label": "ConsentManager Code-ID",
+                "placeholder": "Enter ConsentManager Code ID ...",
+                "helpText": "After signing into your ConsentManager.net account, you will receive a Code-ID. Code-IDs can look like this: 1234567ab89c"
+              },
+              "consentManagerAutomatic": {
+                "label": "Enable automatic blocking"
+              }
+            }
+          },
+          "usercentrics": {
+            "cardTitle": "Usercentrics",
+            "headline": "Usercentrics integration",
+            "description": "Integration for the Cookie Consent Solution by Usercentrics",
+            "fields": {
+              "usercentricsId": {
+                "label": "Usercentrics Settings ID",
+                "placeholder": "Enter Usercentrics Settings ID ...",
+                "helpText": "After signing into your Usercentrics account, you will receive a Settings ID. Settings IDS can look like this: aBCDEfGHi"
+              },
+              "usercentricsDraft": {
+                "label": "Enable draft version"
+              }
+            }
+          },
+          "google-consent-mode-always-load": {
+            "label": "Always load Google tracker (Advanced Consent Mode)",
+            "helpText": "With this option active, the Google tracking scripts will be loaded before users accept the cookie banner (with consent mode denied). Attention: It's unclear if this is allowed under the GDPR!"
+          },
+          "google-analytics-universal": {
+            "cardTitle": "Google Universal Analytics",
+            "headline": "Google Universal Analytics integration",
+            "description": "With Google Universal Analytics, you can collect and analyze behavior data from your shop.",
+            "fields": {
+              "googleAnalyticsUniversalId": {
+                "label": "Google Universal Analytics ID",
+                "placeholder": "Enter Google Universal Analytics ID ...",
+                "helpText": "After signing into your Google Universal Analytics account, you will receive a Tracking ID. Tracking IDs can look like this: UA-123456789"
+              },
+              "active": {
+                "label": "Activate Google Universal Analytics"
+              }
+            }
+          },
+          "google-analytics-four": {
+            "cardTitle": "Google Analytics 4",
+            "headline": "Google Analytics 4 integration",
+            "description": "With Google Universal 4, you can collect and analyze behavior data from your shop.",
+            "fields": {
+              "googleAnalyticsFourId": {
+                "label": "Google Analytics 4 ID",
+                "placeholder": "Enter Google Analytics 4 ID ...",
+                "helpText": "After signing into your Google Universal Analytics account, you will receive a Tracking ID. Tracking IDs can look like this: G-1AB2CDE3FG"
+              },
+              "active": {
+                "label": "Activate Google Analytics 4"
+              }
+            }
+          },
+          "google-tag-manager": {
+            "cardTitle": "Google Tag Manager",
+            "headline": "Google Tag Manager integration",
+            "description": "With the Google Tag Manager, you can comfortably embed Javascript into your shop via a web UI.",
+            "fields": {
+              "googleTagManagerId": {
+                "label": "Google Tag Manager ID",
+                "placeholder": "Enter Google Tag Manager ID ...",
+                "helpText": "After signing into your Google Tag Manager account, you will receive a Container ID. Container IDs can look like this: GTM-A1BCD2F"
+              },
+              "active": {
+                "label": "Activate Google Tag Manager"
+              },
+              "dataLayer": {
+                "label": "Fill data layer"
+              }
+            }
+          },
+          "google-optimize": {
+            "cardTitle": "Google Optimize",
+            "headline": "Google Optimize integration",
+            "description": "With Google Optimize you can easily run A/B tests.",
+            "fields": {
+              "googleOptimizeId": {
+                "label": "Google Optimize ID",
+                "placeholder": "Enter Google Optimize ID ...",
+                "helpText": "After signing in to your Google Optimize account, you will receive a container ID. Container IDs can look like this: OPT-1234567"
+              },
+              "active": {
+                "label": "Activate Google Optimize"
+              }
+            }
+          },
+          "google-ads": {
+            "cardTitle": "Google Ads",
+            "headline": "Google Ads integration",
+            "description": "With Google Ads tracking you can determine how effective your ad clicks are.",
+            "fields": {
+              "googleAdsConversionId": {
+                "label": "Google Ads ID",
+                "placeholder": "Enter Google Ads ID ...",
+                "helpText": "After creating a conversion action in Google Ads, you will receive a conversion ID. Conversion IDs can look like this: AW-123456789"
+              },
+              "googleAdsConversionLabel": {
+                "label": "Google Ads Conversion-Label",
+                "placeholder": "Enter Google Ads Conversion label ...",
+                "helpText": "After creating a conversion action in Google Ads, you will receive a conversion label. Conversion labels can look like this: AB1cDEfg2HiJKLmN3O4P"
+              },
+              "active": {
+                "label": "Activate Google Ads"
+              }
+            }
+          },
+          "facebook-pixel": {
+            "cardTitle": "Facebook Pixel",
+            "headline": "Facebook Pixel integration",
+            "description": "With the Facebook Pixel, you can measure, optimize, and build audiences for your Facebook ad campaigns.",
+            "fields": {
+              "facebookPixelId": {
+                "label": "Facebook Pixel ID",
+                "placeholder": "Enter Facebook Pixel ID ...",
+                "helpText": "After creating a Facebook Pixel in the Facebook Event Manager, you will receive a Pixel ID. Pixel IDs can look like this: 123456789123456"
+              },
+              "active": {
+                "label": "Activate Facebook Pixel"
+              }
+            }
+          },
+          "microsoft-clarity": {
+            "cardTitle": "Microsoft Clarity",
+            "headline": "Microsoft Clarity integration",
+            "description": "Clarity is a user behavior analytics tool that helps you understand how users interact with your website by providing features like session replays and heat maps.",
+            "fields": {
+              "microsoftClarityId": {
+                "label": "Microsoft Clarity ID",
+                "placeholder": "Enter Microsoft Clarity-ID ...",
+                "helpText": "After creating a Microsoft Clarity project, you will receive a Clarity ID. Clarity IDs can look like this: 1a2bcdef3g"
+              },
+              "active": {
+                "label": "Activate Microsoft Clarity"
+              }
+            }
+          },
+          "hotjar": {
+            "cardTitle": "Hotjar",
+            "headline": "Hotjar integration",
+            "description": "Hotjar is a behavioral analytics and user feedback service that helps you understand your website users' behavior and get their feedback through tools like heatmaps, session recordings, and surveys.",
+            "fields": {
+              "hotjarId": {
+                "label": "Hotjar ID",
+                "placeholder": "Enter Hotjar ID ...",
+                "helpText": "After creating a Hotjar project, you will receive a site ID. Site IDs can look like this: 1234567"
+              },
+              "active": {
+                "label": "Activate Hotjar"
+              }
+            }
+          },
+          "bing-ads": {
+            "cardTitle": "Bing Ads",
+            "headline": "Bing Ads integration",
+            "description": "With Bing Ads tracking, you can determine how effective your ad clicks are.",
+            "fields": {
+              "bingAdsUetId": {
+                "label": "Bing Ads UET ID",
+                "placeholder": "Enter Bing Ads UET ID ...",
+                "helpText": "After creating a UET tag in Bing Ads, you will receive a tag ID. Tag IDs can look like this: 123456789"
+              },
+              "active": {
+                "label": "Activate Bing Ads"
+              }
+            }
+          }
+        }
+      }
+    },
+    "validator": {
+      "invalid": "Input doesn't match the expected format. Please ensure the value is correct."
+    }
+  }
+}

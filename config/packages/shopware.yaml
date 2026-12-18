@@ -1,0 +1,4 @@
+# Same as live: queues and scheduled tasks run via CLI (cron on live, DDEV daemons locally), not via the admin worker
+shopware:
+    admin_worker:
+        enable_admin_worker: false

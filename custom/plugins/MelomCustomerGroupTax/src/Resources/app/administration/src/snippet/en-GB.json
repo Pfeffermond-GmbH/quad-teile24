@@ -1,0 +1,8 @@
+{
+    "melom-customer-group-tax": {
+        "taxRate": "Tax rule",
+        "placeholderTaxRate": "Select tax rule... ",
+        "forceTaxRate": "Apply tax rule even in case of tax exemption",
+        "forceTaxRateHelpText": "In the general country settings of Shopware, tax exemption rules can be defined. This option takes priority and overrides the applicable rules for the respective customer group."
+    }
+}

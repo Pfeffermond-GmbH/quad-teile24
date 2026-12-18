@@ -1,0 +1,28 @@
+elements:
+  - name: services
+    type: group
+    label:
+      de-DE: Services
+      en-GB: Services
+    elements:
+      - name: goGreenPlus
+        type: boolean
+        label:
+          en-GB: Go Green Plus
+          de-DE: Go Green Plus
+        helpText:
+          en-GB: 'Climate-neutral shipping service for environmentally friendly return deliveries.'
+          de-DE: 'Klimaneutraler Versandservice für umweltfreundliche Retouren.'
+        default: false
+  - name: exportDocuments
+    type: group
+    label:
+      de-DE: Exportdokumente
+      en-GB: Export documents
+    elements:
+      - name: createExportDocuments
+        type: boolean
+        label:
+          en-GB: Create export documents
+          de-DE: Exportdokumente erstellen
+        default: false

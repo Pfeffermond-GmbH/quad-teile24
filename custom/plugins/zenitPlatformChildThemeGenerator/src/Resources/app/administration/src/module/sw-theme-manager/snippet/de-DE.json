@@ -1,0 +1,31 @@
+{
+    "zen-childtheme-generator": {
+        "actions": {
+            "generate": "Child-Theme erstellen"
+        },
+        "modal": {
+            "modalTitleGenerate": "Child-Theme erstellen",
+            "textGenerateInfo": "Wenn Du ein Child-Theme erstellst, kannst Du den Code erweitern und das Child-Theme mit einer anderen Konfiguration für weitere Verkaufskanäle nutzen.",
+            "labelChildThemeAuthor": "Name des Erstellers",
+            "labelChildThemeName": "Name des Child-Themes",
+            "placeholderChildThemeAuthor": "Namen eintragen",
+            "placeholderChildThemeName": "Namen eintragen",
+            "buttonGenerateChildTheme": "Child-Theme anlegen",
+            "error": {
+                "nameToShort": "Der Name muss mindestens 3 Zeichen lang sein.",
+                "nameWrongFormat": "Der Name darf nur Buchstaben und Zahlen beinhalten.",
+                "nameNoCapital": "Der Name muss mit einem Großbuchstaben beginnen.",
+                "nameNoOpeningSpace": "Der Name darf nicht mit einem Leerzeichen beginnen."
+            }
+        },
+        "messages": {
+            "error": {
+                "somethingWentWrong": "Beim erstellen des Child-Themes ist etwas schief gelaufen.",
+                "childThemeAlreadyExists": "Ein Child-Theme mit dem Namen \"%childThemeName%\" existiert bereits für das gewählte Theme."
+            },
+            "success": {
+                "created": "Child-Theme \"%childThemeName%\" wurde erfolgreich erstellt und kann installiert werden."
+            }
+        }
+    }
+}

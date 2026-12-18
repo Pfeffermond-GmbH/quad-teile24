@@ -1,0 +1,9 @@
+.welo-order-select-document-type-modal {
+    .mt-field--checkbox {
+        margin-bottom: 12px !important;
+
+        &.is--disabled {
+            background-color: transparent;
+        }
+    }
+}

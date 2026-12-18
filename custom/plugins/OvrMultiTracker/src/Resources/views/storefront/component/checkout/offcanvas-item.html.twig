@@ -1,0 +1,25 @@
+{% sw_extends '@Storefront/storefront/component/checkout/offcanvas-item.html.twig' %}
+
+
+{% block component_offcanvas_product_remove_submit %}
+    {{ parent() }}
+    {% if lineItem.type == 'product' %}
+        {% set manufacturer = lineItem.payload.manufacturerId|ovr_extended_analytics_manufacturer_by_id %}
+        {% set categories = lineItem.payload.categoryIds|ovr_extended_analytics_categories_by_ids %}
+        {% set variant %}{% for option in lineItem.payload.options %}{{ option.option }}{{ not loop.last ? ', ' : '' }}{% endfor %}{% endset %}
+        {% sw_include '@Storefront/storefront/component/extended-analytics/product.html.twig' with {
+            number: lineItem.payload.productNumber,
+            name: lineItem.label,
+            brand: manufacturer.translated.name,
+            quantity: lineItem.quantity,
+            price: lineItem.price.unitPrice,
+            currency: context.currency.isoCode,
+            category: categories[0],
+            category2: categories[1],
+            category3: categories[2],
+            category4: categories[3],
+            category5: categories[4],
+            variant: variant
+        } only %}
+    {% endif %}
+{% endblock %}

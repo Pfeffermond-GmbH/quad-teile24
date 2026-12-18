@@ -1,0 +1,344 @@
+{% block sw_sales_channel_detail_analytics %}
+    <div>
+        <!-- Privacy Mode -->
+        <sw-card :title="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.privacy-mode.cardTitle')"
+                 :isLoading="isLoading">
+            <template v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics">
+                <div class="sw-sales-channel-detail-analytics__headline-text">
+                    {{ $tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.privacy-mode.headline') }}
+                </div>
+
+                <p class="sw-sales-channel-detail-analytics__description"
+                   v-html="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.privacy-mode.description')">
+                </p>
+
+                <sw-single-select :options="privacyModeOptions"
+                                  v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.privacyMode"
+                                  :disableSearchFunction="true">
+                </sw-single-select>
+
+                <sw-switch-field
+                        :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-consent-mode-always-load.label')"
+                        :helpText="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-consent-mode-always-load.helpText')"
+                        :disabled="!acl.can('sales_channel.editor')"
+                        v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.googleConsentModeAlwaysLoad"
+                >
+                </sw-switch-field>
+            </template>
+        </sw-card>
+
+        <!-- Consent Manager -->
+        <sw-card
+                v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics && (salesChannel.extensions.salesChannelExtendedAnalytics.privacyMode === 2)"
+                :title="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.consent-manager.cardTitle')"
+                :isLoading="isLoading">
+            <template v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics">
+                <div class="sw-sales-channel-detail-analytics__headline-text">
+                    {{ $tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.consent-manager.headline') }}
+                </div>
+
+                <p class="sw-sales-channel-detail-analytics__description"
+                   v-html="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.consent-manager.description')">
+                </p>
+
+                <sw-text-field
+                        :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.consent-manager.fields.consentManagerId.label')"
+                        :placeholder="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.consent-manager.fields.consentManagerId.placeholder')"
+                        :disabled="!acl.can('sales_channel.editor')"
+                        :helpText="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.consent-manager.fields.consentManagerId.helpText')"
+                        v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.consentManagerId"
+                >
+                </sw-text-field>
+                <ovr-multi-tracker-validator pattern="^[a-z0-9]{12}$"
+                                             :value="salesChannel.extensions.salesChannelExtendedAnalytics.consentManagerId"></ovr-multi-tracker-validator>
+
+                <sw-container columns="repeat(auto-fit, minmax(250px, 1fr))" gap="0 30px">
+                    <sw-switch-field
+                            :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.consent-manager.fields.consentManagerAutomatic.label')"
+                            :disabled="!acl.can('sales_channel.editor')"
+                            v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.consentManagerAutomatic"
+                    >
+                    </sw-switch-field>
+                </sw-container>
+            </template>
+        </sw-card>
+
+        <!-- Usercentrics -->
+        <sw-card
+                v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics && (salesChannel.extensions.salesChannelExtendedAnalytics.privacyMode === 3)"
+                :title="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.usercentrics.cardTitle')"
+                :isLoading="isLoading">
+            <template v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics">
+                <div class="sw-sales-channel-detail-analytics__headline-text">
+                    {{ $tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.usercentrics.headline') }}
+                </div>
+
+                <p class="sw-sales-channel-detail-analytics__description"
+                   v-html="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.usercentrics.description')">
+                </p>
+
+                <sw-text-field
+                        :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.usercentrics.fields.usercentricsId.label')"
+                        :placeholder="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.usercentrics.fields.usercentricsId.placeholder')"
+                        :disabled="!acl.can('sales_channel.editor')"
+                        :helpText="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.usercentrics.fields.usercentricsId.helpText')"
+                        v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.usercentricsId"
+                >
+                </sw-text-field>
+                <ovr-multi-tracker-validator pattern="^[a-zA-Z0-9]{9}$"
+                                             :value="salesChannel.extensions.salesChannelExtendedAnalytics.usercentricsId"></ovr-multi-tracker-validator>
+
+                <sw-container columns="repeat(auto-fit, minmax(250px, 1fr))" gap="0 30px">
+                    <sw-switch-field
+                            :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.usercentrics.fields.usercentricsDraft.label')"
+                            :disabled="!acl.can('sales_channel.editor')"
+                            v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.usercentricsDraft"
+                    >
+                    </sw-switch-field>
+                </sw-container>
+            </template>
+        </sw-card>
+
+        <!-- Google Analytics Four -->
+        <sw-card
+                :title="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-analytics-four.cardTitle')"
+                :isLoading="isLoading">
+            <template v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics">
+                <div class="sw-sales-channel-detail-analytics__headline-text">
+                    {{ $tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-analytics-four.headline') }}
+                </div>
+
+                <p class="sw-sales-channel-detail-analytics__description"
+                   v-html="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-analytics-four.description')">
+                </p>
+
+                <sw-text-field
+                        :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-analytics-four.fields.googleAnalyticsFourId.label')"
+                        :placeholder="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-analytics-four.fields.googleAnalyticsFourId.placeholder')"
+                        :disabled="!acl.can('sales_channel.editor')"
+                        :helpText="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-analytics-four.fields.googleAnalyticsFourId.helpText')"
+                        v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.googleAnalyticsFourId"
+                >
+                </sw-text-field>
+                <ovr-multi-tracker-validator pattern="^G-.+"
+                                             :value="salesChannel.extensions.salesChannelExtendedAnalytics.googleAnalyticsFourId"></ovr-multi-tracker-validator>
+                <sw-container columns="repeat(auto-fit, minmax(250px, 1fr))" gap="0 30px">
+                    <sw-switch-field
+                            :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-analytics-four.fields.active.label')"
+                            :disabled="!acl.can('sales_channel.editor')"
+                            v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.googleAnalyticsFourActive"
+                    >
+                    </sw-switch-field>
+                </sw-container>
+            </template>
+        </sw-card>
+
+        <!-- Google Tag Manager -->
+        <sw-card :title="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-tag-manager.cardTitle')"
+                 :isLoading="isLoading">
+            <template v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics">
+                <div class="sw-sales-channel-detail-analytics__headline-text">
+                    {{ $tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-tag-manager.headline') }}
+                </div>
+
+                <p class="sw-sales-channel-detail-analytics__description"
+                   v-html="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-tag-manager.description')">
+                </p>
+
+                <sw-text-field
+                        :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-tag-manager.fields.googleTagManagerId.label')"
+                        :placeholder="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-tag-manager.fields.googleTagManagerId.placeholder')"
+                        :disabled="!acl.can('sales_channel.editor')"
+                        :helpText="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-tag-manager.fields.googleTagManagerId.helpText')"
+                        v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.googleTagManagerId"
+                >
+                </sw-text-field>
+                <ovr-multi-tracker-validator pattern="^GTM-.+"
+                                             :value="salesChannel.extensions.salesChannelExtendedAnalytics.googleTagManagerId"></ovr-multi-tracker-validator>
+                <sw-container columns="repeat(auto-fit, minmax(250px, 1fr))" gap="0 30px">
+                    <sw-switch-field
+                            :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-tag-manager.fields.active.label')"
+                            :disabled="!acl.can('sales_channel.editor')"
+                            v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.googleTagManagerActive"
+                    >
+                    </sw-switch-field>
+                    <sw-switch-field
+                            :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-tag-manager.fields.dataLayer.label')"
+                            :disabled="!acl.can('sales_channel.editor')"
+                            v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.googleTagManagerDataLayerActive"
+                    >
+                    </sw-switch-field>
+                </sw-container>
+            </template>
+        </sw-card>
+
+        <!-- Google Ads Pixel -->
+        <sw-card :title="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-ads.cardTitle')"
+                 :isLoading="isLoading">
+            <template v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics">
+                <div class="sw-sales-channel-detail-analytics__headline-text">
+                    {{ $tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-ads.headline') }}
+                </div>
+
+                <p class="sw-sales-channel-detail-analytics__description"
+                   v-html="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-ads.description')">
+                </p>
+
+                <sw-text-field
+                        :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-ads.fields.googleAdsConversionId.label')"
+                        :placeholder="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-ads.fields.googleAdsConversionId.placeholder')"
+                        :disabled="!acl.can('sales_channel.editor')"
+                        :helpText="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-ads.fields.googleAdsConversionId.helpText')"
+                        v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.googleAdsConversionId"
+                >
+                </sw-text-field>
+                <ovr-multi-tracker-validator pattern="^AW-\d+"
+                                             :value="salesChannel.extensions.salesChannelExtendedAnalytics.googleAdsConversionId"></ovr-multi-tracker-validator>
+
+                <sw-text-field
+                        :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-ads.fields.googleAdsConversionLabel.label')"
+                        :placeholder="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-ads.fields.googleAdsConversionLabel.placeholder')"
+                        :disabled="!acl.can('sales_channel.editor')"
+                        :helpText="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-ads.fields.googleAdsConversionLabel.helpText')"
+                        v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.googleAdsConversionLabel"
+                >
+                </sw-text-field>
+
+                <sw-container columns="repeat(auto-fit, minmax(250px, 1fr))" gap="0 30px">
+                    <sw-switch-field
+                            :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.google-ads.fields.active.label')"
+                            :disabled="!acl.can('sales_channel.editor')"
+                            v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.googleAdsConversionActive"
+                    >
+                    </sw-switch-field>
+                </sw-container>
+            </template>
+        </sw-card>
+
+        <!-- Facebook Pixel -->
+        <sw-card :title="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.facebook-pixel.cardTitle')"
+                 :isLoading="isLoading">
+            <template v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics">
+                <div class="sw-sales-channel-detail-analytics__headline-text">
+                    {{ $tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.facebook-pixel.headline') }}
+                </div>
+
+                <p class="sw-sales-channel-detail-analytics__description"
+                   v-html="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.facebook-pixel.description')">
+                </p>
+
+                <sw-text-field
+                        :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.facebook-pixel.fields.facebookPixelId.label')"
+                        :placeholder="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.facebook-pixel.fields.facebookPixelId.placeholder')"
+                        :disabled="!acl.can('sales_channel.editor')"
+                        :helpText="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.facebook-pixel.fields.facebookPixelId.helpText')"
+                        v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.facebookPixelId"
+                >
+                </sw-text-field>
+                <sw-container columns="repeat(auto-fit, minmax(250px, 1fr))" gap="0 30px">
+                    <sw-switch-field
+                            :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.facebook-pixel.fields.active.label')"
+                            :disabled="!acl.can('sales_channel.editor')"
+                            v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.facebookPixelActive"
+                    >
+                    </sw-switch-field>
+                </sw-container>
+            </template>
+        </sw-card>
+
+
+        <!-- Microsoft Clarity -->
+        <sw-card :title="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.microsoft-clarity.cardTitle')"
+                 :isLoading="isLoading">
+            <template v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics">
+                <div class="sw-sales-channel-detail-analytics__headline-text">
+                    {{ $tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.microsoft-clarity.headline') }}
+                </div>
+
+                <p class="sw-sales-channel-detail-analytics__description"
+                   v-html="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.microsoft-clarity.description')">
+                </p>
+
+                <sw-text-field
+                        :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.microsoft-clarity.fields.microsoftClarityId.label')"
+                        :placeholder="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.microsoft-clarity.fields.microsoftClarityId.placeholder')"
+                        :disabled="!acl.can('sales_channel.editor')"
+                        :helpText="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.microsoft-clarity.fields.microsoftClarityId.helpText')"
+                        v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.microsoftClarityId"
+                >
+                </sw-text-field>
+                <sw-container columns="repeat(auto-fit, minmax(250px, 1fr))" gap="0 30px">
+                    <sw-switch-field
+                            :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.microsoft-clarity.fields.active.label')"
+                            :disabled="!acl.can('sales_channel.editor')"
+                            v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.microsoftClarityActive"
+                    >
+                    </sw-switch-field>
+                </sw-container>
+            </template>
+        </sw-card>
+
+        <!-- Bing Ads -->
+        <sw-card :title="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.bing-ads.cardTitle')"
+                 :isLoading="isLoading">
+            <template v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics">
+                <div class="sw-sales-channel-detail-analytics__headline-text">
+                    {{ $tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.bing-ads.headline') }}
+                </div>
+
+                <p class="sw-sales-channel-detail-analytics__description"
+                   v-html="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.bing-ads.description')">
+                </p>
+
+                <sw-text-field
+                        :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.bing-ads.fields.bingAdsUetId.label')"
+                        :placeholder="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.bing-ads.fields.bingAdsUetId.placeholder')"
+                        :disabled="!acl.can('sales_channel.editor')"
+                        :helpText="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.bing-ads.fields.bingAdsUetId.helpText')"
+                        v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.bingAdsUetId"
+                >
+                </sw-text-field>
+                <sw-container columns="repeat(auto-fit, minmax(250px, 1fr))" gap="0 30px">
+                    <sw-switch-field
+                            :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.bing-ads.fields.active.label')"
+                            :disabled="!acl.can('sales_channel.editor')"
+                            v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.bingAdsActive"
+                    >
+                    </sw-switch-field>
+                </sw-container>
+            </template>
+        </sw-card>
+
+
+        <!-- Hotjar -->
+        <sw-card :title="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.hotjar.cardTitle')"
+                 :isLoading="isLoading">
+            <template v-if="salesChannel && salesChannel.extensions.salesChannelExtendedAnalytics">
+                <div class="sw-sales-channel-detail-analytics__headline-text">
+                    {{ $tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.hotjar.headline') }}
+                </div>
+
+                <p class="sw-sales-channel-detail-analytics__description"
+                   v-html="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.hotjar.description')">
+                </p>
+
+                <sw-text-field
+                        :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.hotjar.fields.hotjarId.label')"
+                        :placeholder="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.hotjar.fields.hotjarId.placeholder')"
+                        :disabled="!acl.can('sales_channel.editor')"
+                        :helpText="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.hotjar.fields.hotjarId.helpText')"
+                        v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.hotjarId"
+                >
+                </sw-text-field>
+                <sw-container columns="repeat(auto-fit, minmax(250px, 1fr))" gap="0 30px">
+                    <sw-switch-field
+                            :label="$tc('ovr-extended-analytics.sw-sales-channel.detail.analytics.hotjar.fields.active.label')"
+                            :disabled="!acl.can('sales_channel.editor')"
+                            v-model:value="salesChannel.extensions.salesChannelExtendedAnalytics.hotjarActive"
+                    >
+                    </sw-switch-field>
+                </sw-container>
+            </template>
+        </sw-card>
+    </div>
+{% endblock %}

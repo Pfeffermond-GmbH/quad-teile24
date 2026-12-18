@@ -1,0 +1,361 @@
+{% block periodrequestform_detail %}
+    <sw-page class="periodrequestform-detail">
+        {% block periodrequestform_detail_actions %}
+            <template #smart-bar-actions>
+                {% block periodrequestform_detail_actions_cancel %}
+                    <mt-button
+                        v-tooltip.bottom="tooltipCancel"
+                        :disabled="isLoading"
+                        variant="secondary"
+                        size="default"
+                        @click="onCancel"
+                    >
+                        {{ $tc('periodrequestform.detail.cancelButtonText') }}
+                    </mt-button>
+                {% endblock %}
+
+                {% block periodrequestform_detail_actions_save %}
+                    <sw-button-process
+                        class="periodrequestform-detail__save-action"
+                        :is-loading="isLoading"
+                        :process-success="processSuccess"
+                        :disabled="isLoading || !acl.can('periodrequestform.editor')"
+                        variant="primary"
+                        @update:process-success="onSaveFinish"
+                        @click.prevent="onSave"
+                        v-tooltip.bottom="tooltipSave">
+                            {{ $tc('periodrequestform.detail.saveButtonText') }}
+                    </sw-button-process>
+                {% endblock %}
+            </template>
+        {% endblock %}
+
+        {% block sw_settings_user_detail_content %}
+            <template #content>
+                <sw-card-view>
+                    <template v-if="isLoading">
+                        <sw-skeleton variant="detail-bold" />
+                        <sw-skeleton />
+                    </template>
+
+                    <template v-else>
+                        <mt-card
+                            v-if="periodrequestform"
+                            position-identifier="periodrequestform-detail"
+                            :title="$tc('periodrequestform.detail.cardTitle')"
+                            :is-loading="isLoading"
+                        >
+                            <div
+                                v-if="periodrequestform"
+                                class="periodrequestform-detail__grid"
+                            >
+                                <mt-text-field
+                                    v-model="periodrequestform.salutation"
+                                    name="sw-field--periodrequestform-salutation"
+                                    class="periodrequestform-detail__grid-salutation"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.salutationLabel')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.firstname"
+                                    name="sw-field--periodrequestform-firstname"
+                                    class="periodrequestform-detail__grid-firstname"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.firstnameLabel')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.lastname"
+                                    name="sw-field--periodrequestform-lastname"
+                                    class="periodrequestform-detail__grid-lastname"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.lastnameLabel')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.street"
+                                    name="sw-field--periodrequestform-street"
+                                    class="periodrequestform-detail__grid-street"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.streetLabel')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.zipcode"
+                                    name="sw-field--periodrequestform-zipcode"
+                                    class="periodrequestform-detail__grid-zipcode"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.zipcodeLabel')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.city"
+                                    name="sw-field--periodrequestform-city"
+                                    class="periodrequestform-detail__grid-city"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.cityLabel')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.country"
+                                    name="sw-field--periodrequestform-country"
+                                    class="periodrequestform-detail__grid-country"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.countryLabel')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.email"
+                                    name="sw-field--periodrequestform-email"
+                                    class="periodrequestform-detail__grid-email"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.emailLabel')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.phone"
+                                    name="sw-field--periodrequestform-phone"
+                                    class="periodrequestform-detail__grid-phone"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.phoneLabel')"
+                                />
+
+                                <mt-textarea
+                                    v-model="periodrequestform.comment"
+                                    name="sw-field--periodrequestform-comment"
+                                    class="periodrequestform-detail__grid-comment"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.commentLabel')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.date"
+                                    name="sw-field--periodrequestform-date"
+                                    class="periodrequestform-detail__grid-date"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.dateLabel')"
+                                />
+
+                                <dd
+                                    class="periodrequestform-detail-info">
+                                    {{ $tc('periodrequestform.detail.dateInfoLabel') }}
+                                </dd>
+
+                                <mt-text-field
+                                    v-model="periodrequestform.freeinputlabel"
+                                    name="sw-field--periodrequestform-freeinputlabel"
+                                    class="periodrequestform-detail__grid-freeinputlabel"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinputlabelLabel')"
+                                />
+
+                                <mt-textarea
+                                    v-model="periodrequestform.freeinput"
+                                    name="sw-field--periodrequestform-freeinput"
+                                    class="periodrequestform-detail__grid-freeinput"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinputLabel')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.freeinput2label"
+                                    name="sw-field--periodrequestform-freeinput2label"
+                                    class="periodrequestform-detail__grid-freeinput2label"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput2labelLabel')"
+                                />
+
+                                <mt-textarea
+                                    v-model="periodrequestform.freeinput2"
+                                    name="sw-field--periodrequestform-freeinput2"
+                                    class="periodrequestform-detail__grid-freeinput2"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput2Label')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.freeinput3label"
+                                    name="sw-field--periodrequestform-freeinput3label"
+                                    class="periodrequestform-detail__grid-freeinput3label"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput3labelLabel')"
+                                />
+
+                                <mt-textarea
+                                    v-model="periodrequestform.freeinput3"
+                                    name="sw-field--periodrequestform-freeinput3"
+                                    class="periodrequestform-detail__grid-freeinput3"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput3Label')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.freeinput4label"
+                                    name="sw-field--periodrequestform-freeinput4label"
+                                    class="periodrequestform-detail__grid-freeinput4label"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput4labelLabel')"
+                                />
+
+                                <mt-textarea
+                                    v-model="periodrequestform.freeinput4"
+                                    name="sw-field--periodrequestform-freeinput4"
+                                    class="periodrequestform-detail__grid-freeinput4"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput4Label')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.freeinput5label"
+                                    name="sw-field--periodrequestform-freeinput5label"
+                                    class="periodrequestform-detail__grid-freeinput5label"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput5labelLabel')"
+                                />
+
+                                <mt-textarea
+                                    v-model="periodrequestform.freeinput5"
+                                    name="sw-field--periodrequestform-freeinput5"
+                                    class="periodrequestform-detail__grid-freeinput5"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput5Label')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.freeinput6label"
+                                    name="sw-field--periodrequestform-freeinput6label"
+                                    class="periodrequestform-detail__grid-freeinput6label"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput6labelLabel')"
+                                />
+
+                                <mt-textarea
+                                    v-model="periodrequestform.freeinput6"
+                                    name="sw-field--periodrequestform-freeinput6"
+                                    class="periodrequestform-detail__grid-freeinput6"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput6Label')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.freeinput7label"
+                                    name="sw-field--periodrequestform-freeinput7label"
+                                    class="periodrequestform-detail__grid-freeinput7label"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput7labelLabel')"
+                                />
+
+                                <mt-textarea
+                                    v-model="periodrequestform.freeinput7"
+                                    name="sw-field--periodrequestform-freeinput7"
+                                    class="periodrequestform-detail__grid-freeinput7"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput7Label')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.freeinput8label"
+                                    name="sw-field--periodrequestform-freeinput8label"
+                                    class="periodrequestform-detail__grid-freeinput8label"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput8labelLabel')"
+                                />
+
+                                <mt-textarea
+                                    v-model="periodrequestform.freeinput8"
+                                    name="sw-field--periodrequestform-freeinput8"
+                                    class="periodrequestform-detail__grid-freeinput8"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput8Label')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.freeinput9label"
+                                    name="sw-field--periodrequestform-freeinput9label"
+                                    class="periodrequestform-detail__grid-freeinput9label"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput9labelLabel')"
+                                />
+
+                                <mt-textarea
+                                    v-model="periodrequestform.freeinput9"
+                                    name="sw-field--periodrequestform-freeinput9"
+                                    class="periodrequestform-detail__grid-freeinput9"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput9Label')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.freeinput10label"
+                                    name="sw-field--periodrequestform-freeinput10label"
+                                    class="periodrequestform-detail__grid-freeinput10label"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput10labelLabel')"
+                                />
+
+                                <mt-textarea
+                                    v-model="periodrequestform.freeinput10"
+                                    name="sw-field--periodrequestform-freeinput10"
+                                    class="periodrequestform-detail__grid-freeinput10"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.freeinput10Label')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.origin"
+                                    name="sw-field--periodrequestform-origin"
+                                    class="periodrequestform-detail__grid-origin"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.originLabel')"
+                                />
+
+                                <dd
+                                    class="periodrequestform-detail-info">
+                                    {{ $tc('periodrequestform.detail.originInfoLabel') }}
+                                </dd>
+
+                                <mt-text-field
+                                    v-model="periodrequestform.originname"
+                                    name="sw-field--periodrequestform-originname"
+                                    class="periodrequestform-detail__grid-originname"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.originnameLabel')"
+                                />
+
+                                <mt-text-field
+                                    v-model="periodrequestform.originid"
+                                    name="sw-field--periodrequestform-originid"
+                                    class="periodrequestform-detail__grid-originid"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.originidLabel')"
+                                />
+
+                                <dd
+                                    class="periodrequestform-detail-info padding-bottom-0">
+                                    {{ $tc('periodrequestform.detail.originidInfoLabel') }}
+                                </dd>
+
+                                <mt-switch
+                                    v-model="periodrequestform.confirmed"
+                                    name="sw-field--periodrequestform-confirmed"
+                                    class="periodrequestform-detail__grid-confirmed"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.confirmedLabel')"
+                                />
+
+                                <mt-switch
+                                    v-model="periodrequestform.answered"
+                                    name="sw-field--periodrequestform-answered"
+                                    class="periodrequestform-detail__grid-answered"
+                                    :disabled="!acl.can('periodrequestform.editor')"
+                                    :label="$tc('periodrequestform.detail.answeredLabel')"
+                                />
+                            </div>
+                        </mt-card>
+                    </template>
+                </sw-card-view>
+            </template>
+        {% endblock %}
+    </sw-page>
+{% endblock %}

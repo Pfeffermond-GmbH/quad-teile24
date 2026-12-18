@@ -1,0 +1,11 @@
+{
+  "main.js": {
+    "file": "assets/zenit-platform-child-theme-generator-FgkRzvh1.js",
+    "name": "zenit-platform-child-theme-generator",
+    "src": "main.js",
+    "isEntry": true,
+    "css": [
+      "assets/zenit-platform-child-theme-generator-Db898YNG.css"
+    ]
+  }
+}

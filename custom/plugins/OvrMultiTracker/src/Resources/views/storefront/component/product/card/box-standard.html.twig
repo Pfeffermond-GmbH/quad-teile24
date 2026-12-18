@@ -1,0 +1,23 @@
+{% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
+
+{% block component_product_box_content %}
+    {{ parent() }}
+    {% set categories = product|ovr_extended_analytics_categories_by_product %}
+    {% set variant = product|ovr_extended_analytics_variant_by_product %}
+    {% sw_include '@Storefront/storefront/component/extended-analytics/product.html.twig' with {
+        number: product.productNumber,
+        name: product.translated.name,
+        quantity: 1,
+        category: categories[0],
+        category2: categories[1],
+        category3: categories[2],
+        category4: categories[3],
+        category5: categories[4],
+        variant: variant,
+        price: product.calculatedPrice.unitPrice,
+        currency: context.currency.isoCode,
+        index: loop.index,
+        list: controllerName == 'Search' ? 'Search' : page.header.navigation.active.translated.name,
+        brand: product.manufacturer.translated.name
+    } only %}
+{% endblock %}

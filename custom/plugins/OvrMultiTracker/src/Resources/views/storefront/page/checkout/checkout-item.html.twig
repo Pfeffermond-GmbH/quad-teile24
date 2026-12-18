@@ -1,0 +1,6 @@
+{% sw_extends '@Storefront/storefront/page/checkout/checkout-item.html.twig' %}
+
+{% block page_checkout_item_remove_submit %}
+    {{ parent() }}
+    <input type="hidden" class="extended-analytics-checkout-remove-number" value="{{ lineItem.payload.productNumber }}">
+{% endblock %}
