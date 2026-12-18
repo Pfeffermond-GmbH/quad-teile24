@@ -1,0 +1,27 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "general": {
+                "placeholder": {
+                    "addElement": "Add element"
+                }
+            }
+        },
+        "elements": {
+            "general": {
+                "config": {
+                    "label": {
+                        "horizontalAlign": "Horizontal align",
+                        "horizontalAlignStart": "Left",
+                        "horizontalAlignCenter": "Center",
+                        "horizontalAlignEnd": "Right",
+                        "textAlign": "Text alignment",
+                        "textAlignLeft": "Left",
+                        "textAlignCenter": "Center",
+                        "textAlignRight": "Right"
+                    }
+                }
+            }
+        }
+    }
+}

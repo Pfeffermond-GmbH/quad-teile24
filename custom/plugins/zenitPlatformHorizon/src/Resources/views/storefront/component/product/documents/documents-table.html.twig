@@ -1,0 +1,70 @@
+{% block zen_component_product_documents_table %}
+    {% set mediaCollection = searchMedia(documentsIds, context.context) %}
+
+    <div class="product-detail-documents{% if position in ['buybox', 'description'] %} mt-4 mb-4{% endif %}">
+        {% if theme_config('zen-product-documents-headline') and position in ['buybox', 'tabs'] %}
+            <div class="product-detail-documents-headline h4">{{ 'zentheme.detail.documents'|trans }}</div>
+        {% endif %}
+
+        <div class="row product-detail-documents-container">
+            <div class="col-md-10 col-lg-6">
+                <table class="table table-striped table-borderless product-detail-documents-table">
+                    <tbody>
+                    {# @var product \Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity #}
+                    {% for documentId in documentsIds %}
+                        {% set documentMedia = mediaCollection.get(documentId) %}
+
+                        {% block zen_component_product_documents_table_row %}
+                            <tr class="documents-row">
+                                {% block zen_component_product_documents_table_item_media_type %}
+                                    <td class="documents-media-type">
+                                        {% if documentMedia.mediaType.name == 'DOCUMENT' %}
+                                            {% sw_icon 'file' style { size: 'md' } %}
+                                        {% elseif documentMedia.mediaType.name == 'IMAGE' %}
+                                            {% sw_icon 'image' style { size: 'md' } %}
+                                        {% else %}
+                                            {{ documentMedia.fileExtension }}
+                                        {% endif %}
+                                    </td>
+                                {% endblock %}
+
+                                {% block zen_component_product_documents_table_item_label %}
+                                    <td class="documents-label">{{ documentMedia.translated.title ?: documentMedia.translated.alt ?: documentMedia.fileName }}</td>
+                                {% endblock %}
+
+                                {% block zen_component_product_documents_table_item_value %}
+                                    <td class="documents-size">
+                                        {{ (documentMedia.fileSize / 1024 / 1024)|number_format(2, '.', '') }} MB
+                                    </td>
+                                {% endblock %}
+
+                                {% block zen_component_product_documents_table_item_file_extension %}
+                                    <td class="documents-file-extension">
+                                        {{ documentMedia.fileExtension|upper }}
+                                    </td>
+                                {% endblock %}
+
+                                {% block zen_component_product_documents_table_item_btn %}
+                                    {# ... @zenit - use existing shopware snippet here to reduce the amount of own not translated snippets #}
+                                    {% set documentLabel = 'account.documentFileButton'|trans|sw_sanitize %}
+
+                                    <td class="documents-button">
+                                        <a href="{{ documentMedia.url }}"
+                                           aria-label="{{ documentLabel }}"
+                                           class="btn btn-sm btn-link-inline"
+                                           target="_blank"
+                                           document
+                                        >
+                                            {% sw_icon 'circle-download' style { size: 'sm' } %}
+                                        </a>
+                                    </td>
+                                {% endblock %}
+                            </tr>
+                        {% endblock %}
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}

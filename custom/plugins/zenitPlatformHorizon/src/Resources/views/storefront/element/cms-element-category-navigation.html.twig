@@ -1,0 +1,17 @@
+{% sw_extends "@Storefront/storefront/element/cms-element-category-navigation.html.twig" %}
+
+{# shopware-block: b3a04bbb157225e4714f795575b208e43761e30be54d42e164d2d0cffb5cae16@v6.7.0.0-rc2 #}
+{% block element_category_navigation_box %}
+    {# ... @zenit - search category icon media #}
+    {% set showCategoryIcon = theme_config('zen-sidebar-navigation-icon') %}
+    {% if showCategoryIcon %}
+        {% set iconMediaCollection = context.context.extensions['zenitPlatformHorizon'].categoryIconMediaCollection ?? context.context.extensions['horizonCategoryIconMediaCollection'] %} {# ... @zenit - fallback app # #}
+    {% endif %}
+
+    {# ... @zenit - add showCategoryIcon and iconMediaCollection #}
+    {% sw_include '@Storefront/storefront/layout/sidebar/category-navigation.html.twig' with {
+        navigationTree: navigation,
+        showCategoryIcon: showCategoryIcon,
+        iconMediaCollection: iconMediaCollection
+    } only %}
+{% endblock %}

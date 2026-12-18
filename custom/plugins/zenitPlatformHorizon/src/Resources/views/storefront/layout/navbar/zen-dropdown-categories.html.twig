@@ -1,0 +1,113 @@
+{% block zen_layout_navbar_dropdown_categories %}
+    {% set navigationMaxDepth = (theme_config('zen-dropdown-navigation-max-depth') is not null) ? theme_config('zen-dropdown-navigation-max-depth') : context.salesChannel.navigationCategoryDepth %}
+
+    {% if not level %}
+        {% set level = 0 %}
+    {% endif %}
+
+    {% for treeItem in navigationTree %}
+        {% set id = treeItem.category.id %}
+        {% set name = treeItem.category.translated.name %}
+        {% set link = treeItem.category.seoUrl %}
+        {% set showChildren = treeItem.category.visibleChildCount > 0 and level+1 < navigationMaxDepth and level+1 < theme_config('zen-dropdown-navigation-max-depth') %}
+
+        {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
+        {% set link = treeItem.category.seoUrl is defined and treeItem.category.seoUrl ? treeItem.category.seoUrl : category_url(treeItem.category) %}
+        {% set openInNewTab = treeItem.category.shouldOpenInNewTab is defined ? treeItem.category.shouldOpenInNewTab : category_linknewtab(treeItem.category) %}
+
+        {% block zen_layout_navbar_dropdown_categories_item %}
+            <li class="navigation-dropdown-item">
+                {% block zen_layout_navbar_dropdown_categories_item_link %}
+                    {% if treeItem.category.type == 'folder' %}
+                        <div class="nav-item-{{ id }} nav-item-{{ id }}-link dropdown-item navigation-dropdown-link"
+                             id="category-{{ id }}"
+                             title="{{ name }}"
+                             tabindex="0">
+
+                            {# ... @zenit - add category icon media #}
+                            {% block zen_layout_navbar_dropdown_categories_item_link_folder_media_icon %}
+                                {% if showCategoryIcon %}
+                                    {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-icon.html.twig' with {
+                                        mediaCollection: iconMediaCollection,
+                                        id: treeItem.category.translated.customFields.zenit_horizon_navigation_icon_media,
+                                        class: 'navigation-dropdown-link-icon-media',
+                                        size: theme_config('zen-dropdown-navigation-icon-size')
+                                    } only %}
+                                {% endif %}
+                            {% endblock %}
+
+                            <span itemprop="name">{{ name }}</span>
+
+                            {# ... @zenit - add badge #}
+                            {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {
+                                category: treeItem.category,
+                            } only %}
+
+                            {% if showChildren %}
+                                {% block zen_layout_navbar_dropdown_categories_item_folder_icon %}
+                                    <span class="navigation-dropdown-link-icon">
+                                        {% sw_icon 'arrow-medium-right' style { 'pack': 'solid', size: 'xs' } %}
+                                    </span>
+                                {% endblock %}
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <a class="nav-item-{{ id }} nav-item-{{ id }}-link dropdown-item navigation-dropdown-link"
+                           id="category-{{ id }}"
+                           href="{{ link }}"
+                           itemprop="url"
+                           {% if openInNewTab %}target="_blank"
+                           {% if treeItem.category.linkType == "external" %}rel="noopener noreferrer"{% endif %}
+                            {% endif %}
+                           title="{{ name }}">
+
+                            {# ... @zenit - add category icon media #}
+                            {% block zen_layout_navbar_dropdown_categories_item_link_media_icon %}
+                                {% if showCategoryIcon %}
+                                    {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-icon.html.twig' with {
+                                        mediaCollection: iconMediaCollection,
+                                        id: treeItem.category.translated.customFields.zenit_horizon_navigation_icon_media,
+                                        class: 'navigation-dropdown-link-icon-media',
+                                        size: theme_config('zen-dropdown-navigation-icon-size')
+                                    } only %}
+                                {% endif %}
+                            {% endblock %}
+
+                            <span class="navigation-dropdown-link-name" itemprop="name">{{ name }}</span>
+
+                            {# ... @zenit - add badge #}
+                            {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {
+                                category: treeItem.category,
+                            } only %}
+
+                            {% if showChildren %}
+                                {% block zen_layout_navbar_dropdown_categories_item_link_icon %}
+                                    <span class="navigation-dropdown-link-icon">
+                                        {% sw_icon 'arrow-medium-right' style { 'pack': 'solid', size: 'xs' } %}
+                                    </span>
+                                {% endblock %}
+                            {% endif %}
+                        </a>
+                    {% endif %}
+                {% endblock %}
+
+                {% block layout_navigation_categories_recoursion %}
+                    {% set level = level + 1 %}
+
+                    {% if level < navigationMaxDepth and treeItem.children|length > 0 %}
+                        <ul class="dropdown-menu is-level-{{ level }} shadow">
+                            {% sw_include '@zenitPlatformHorizon/storefront/layout/navbar/zen-dropdown-categories.html.twig' with {
+                                id: treeItem.category.id,
+                                navigationTree: treeItem.children,
+                                level: level,
+                                page: page,
+                                showCategoryIcon: showCategoryIcon,
+                                iconMediaCollection: iconMediaCollection
+                            } only %}
+                        </ul>
+                    {% endif %}
+                {% endblock %}
+            </li>
+        {% endblock %}
+    {% endfor %}
+{% endblock %}

@@ -1,0 +1,65 @@
+{% sw_extends '@Storefront/storefront/component/product/card/box-wishlist.html.twig' %}
+
+{# shopware-block: 3a3aa8359914538a00d745708458744250db89dd7bacfbc8f80b47593cd54917@v6.7.0.0-rc2 #}
+{% block component_product_box_content %}
+    {{ sw_icon_cache_disable() }}
+
+    <div class="card-body card-body-wishlist">
+        {{ sw_block('component_product_box_badges') }}
+
+        {{ sw_block('component_product_box_image') }}
+
+        {# shopware-block: 9b8ed35896e1aee9bebae5e83afb4ba12995f1ff3f865acc7fdcbb778f2ee9ba@v6.6.6.1 #}
+        {% block component_product_box_wishlist_action %}{% endblock %}
+
+        {# ... @zenit - remove block component_product_box_wishlist here #}
+
+        {{ sw_block('component_product_box_info') }}
+    </div>
+
+    {{ sw_icon_cache_enable() }}
+{% endblock %}
+
+{% block component_product_box_rating %}
+    {% if theme_config('zen-product-listing-card-rating-position') == 'default' %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block component_product_box_variant_characteristics %}
+    {% if theme_config('zen-product-listing-card-variant-characteristics') %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+ {% block component_product_box_action %}
+     {% if theme_config('zen-product-listing-card-actions') != 'overlay' %}
+         {{ parent() }}
+     {% endif %}
+ {% endblock %}
+
+{% block zen_component_product_box_overlay_product_actions_inner %}
+    {# ... @zenit - add block component_product_box_wishlist here #}
+    {{ sw_block('component_product_box_wishlist') }}
+
+    {{ parent() }}
+{% endblock %}
+
+{# shopware-block: 3b4aced84ba26ff1e12dcbf633837e95cc958d51dc996ea9037e4c31fb2f378d@v6.7.0.0-rc2 #}
+{% block component_product_wishlist_remove_submit %}
+    <button type="submit"
+            class="btn btn-icon-only product-wishlist-btn product-wishlist-btn-remove"
+            aria-label="{{ 'wishlist.remove'|trans({ '%product_name%': product.translated.name })|striptags }}"
+            title="{{ 'listing.removeFromWishlist'|trans|sw_sanitize }}"
+            data-zen-toggle="tooltip"
+            data-bs-placement="{{ tooltipPlacement|default('left') }}">
+        {% sw_icon 'x' style { class: 'icon-wishlist icon-wishlist-remove', size: size, pack: 'solid' } %}
+    </button>
+{% endblock %}
+
+{# shopware-block: d2c1f68b4e720c5405883d5f1908fac3e508c2d601a72ea86d164f7157b5e1bc@v6.6.7.0 #}
+{% block component_product_box_delivery_time %}
+    {% if not theme_config('zen-product-listing-card-delivery-time') %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

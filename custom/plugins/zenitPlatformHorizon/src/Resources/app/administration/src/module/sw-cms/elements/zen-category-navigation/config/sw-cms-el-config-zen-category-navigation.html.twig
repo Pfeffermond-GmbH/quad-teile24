@@ -1,0 +1,26 @@
+{% block sw_cms_element_zen_category_navigation_config %}
+    <div class="sw-cms-el-config-zen-category-navigation">
+        {% block sw_cms_element_zen_category_navigation_config_info %}
+            <mt-banner variant="info">
+                {{ $t('sw-cms.elements.general.config.infoText.listingElement') }}
+            </mt-banner>
+        {% endblock %}
+
+        <mt-select
+            v-model="element.config.mode.value"
+            :label="$t('sw-cms.elements.zenCategoryNavigation.config.settings.label.mode')"
+            :options="modeOptions"
+            hideClearableButton
+        ></mt-select>
+
+        <sw-category-tree-field
+            v-if="element.config.mode.value === 'customEntryPoint'"
+            :label="$t('sw-cms.elements.zenCategoryNavigation.config.settings.label.customEntryPoint')"
+            :placeholder="$t('sw-text-editor-toolbar.link.placeholderCategory')"
+            :categories-collection="categoryCollection"
+            :single-select="true"
+            @selection-add="replaceCategorySelection"
+            @selection-remove="removeCategorySelection"
+        />
+    </div>
+{% endblock %}

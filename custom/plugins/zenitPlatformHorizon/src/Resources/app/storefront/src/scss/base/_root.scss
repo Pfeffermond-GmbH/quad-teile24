@@ -1,0 +1,129 @@
+:root {
+    --#{$zen-prefix}viewport-width: calc(100vw - (100vw - 100%));
+    --#{$zen-prefix}layout-container-width: #{px($zen-layout-container-width)};
+    --#{$zen-prefix}layout-button-radius: #{px($zen-layout-button-radius)};
+    --#{$zen-prefix}layout-input-radius: #{px($zen-layout-input-radius)};
+    --#{$zen-prefix}layout-element-radius: #{px($zen-layout-element-radius)};
+    --#{$zen-prefix}layout-container-spacing-top: #{px($zen-layout-container-spacing-top)};
+    --#{$zen-prefix}layout-container-spacing-right: #{if($zen-layout-container-spacing-right / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-right) / 2)};
+    --#{$zen-prefix}layout-container-spacing-bottom: #{px($zen-layout-container-spacing-bottom)};
+    --#{$zen-prefix}layout-container-spacing-left: #{if($zen-layout-container-spacing-left / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-left) / 2)};
+
+    @include media-breakpoint-up(lg) {
+        --#{$zen-prefix}layout-container-spacing-right: #{px($zen-layout-container-spacing-right)};
+        --#{$zen-prefix}layout-container-spacing-left: #{px($zen-layout-container-spacing-left)};
+    }
+
+    --#{$zen-prefix}layout-offset-left: max(var(--#{$zen-prefix}layout-container-spacing-left), calc((var(--#{$zen-prefix}viewport-width) - var(--#{$zen-prefix}layout-container-width) - var(--#{$zen-prefix}scrollbar-width, 15px)) / 2 + var(--#{$zen-prefix}layout-container-spacing-left)));
+    --#{$zen-prefix}layout-offset-right: max(var(--#{$zen-prefix}layout-container-spacing-right), calc((var(--#{$zen-prefix}viewport-width) - var(--#{$zen-prefix}layout-container-width) - var(--#{$zen-prefix}scrollbar-width, 15px)) / 2 + var(--#{$zen-prefix}layout-container-spacing-right)));
+
+    @include media-breakpoint-down(xs) {
+        --#{$zen-prefix}layout-container-spacing-right-down-xs: #{if($zen-layout-container-spacing-right / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-right) / 2)};
+        --#{$zen-prefix}layout-container-spacing-left-down-xs: #{if($zen-layout-container-spacing-left / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-left) / 2)};
+    }
+
+    @include media-breakpoint-down(sm) {
+        --#{$zen-prefix}layout-container-spacing-right-down-sm: #{if($zen-layout-container-spacing-right / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-right) / 2)};
+        --#{$zen-prefix}layout-container-spacing-left-down-sm: #{if($zen-layout-container-spacing-left / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-left) / 2)};
+    }
+
+    @include media-breakpoint-down(md) {
+        --#{$zen-prefix}layout-container-spacing-right-down-md: #{if($zen-layout-container-spacing-right / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-right) / 2)};
+        --#{$zen-prefix}layout-container-spacing-left-down-md: #{if($zen-layout-container-spacing-left / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-left) / 2)};
+    }
+
+    @include media-breakpoint-down(lg) {
+        --#{$zen-prefix}layout-container-spacing-right-down-lg: #{px($zen-layout-container-spacing-right)};
+        --#{$zen-prefix}layout-container-spacing-left-down-lg: #{px($zen-layout-container-spacing-left)};
+    }
+
+    @include media-breakpoint-down(xl) {
+        --#{$zen-prefix}layout-container-spacing-right-down-xl: #{px($zen-layout-container-spacing-right)};
+        --#{$zen-prefix}layout-container-spacing-left-down-xl: #{px($zen-layout-container-spacing-left)};
+    }
+
+    @include media-breakpoint-down(xxl) {
+        --#{$zen-prefix}layout-container-spacing-right-down-xxl: #{px($zen-layout-container-spacing-right)};
+        --#{$zen-prefix}layout-container-spacing-left-down-xxl: #{px($zen-layout-container-spacing-left)};
+    }
+
+    @include media-breakpoint-up(xs) {
+        --#{$zen-prefix}layout-container-spacing-right-up-xs: #{if($zen-layout-container-spacing-right / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-right) / 2)};
+        --#{$zen-prefix}layout-container-spacing-left-up-xs: #{if($zen-layout-container-spacing-left / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-left) / 2)};
+    }
+
+    @include media-breakpoint-up(sm) {
+        --#{$zen-prefix}layout-container-spacing-right-up-sm: #{if($zen-layout-container-spacing-right / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-right) / 2)};
+        --#{$zen-prefix}layout-container-spacing-left-up-sm: #{if($zen-layout-container-spacing-left / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-left) / 2)};
+    }
+
+    @include media-breakpoint-up(md) {
+        --#{$zen-prefix}layout-container-spacing-right-up-md: #{if($zen-layout-container-spacing-right / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-right) / 2)};
+        --#{$zen-prefix}layout-container-spacing-left-up-md: #{if($zen-layout-container-spacing-left / 2 < $zen-grid-gutter-single-width, px($zen-grid-gutter-single-width), px($zen-layout-container-spacing-left) / 2)};
+    }
+
+    @include media-breakpoint-up(lg) {
+        --#{$zen-prefix}layout-container-spacing-right-up-lg: #{px($zen-layout-container-spacing-right)};
+        --#{$zen-prefix}layout-container-spacing-left-up-lg: #{px($zen-layout-container-spacing-left)};
+    }
+
+    @include media-breakpoint-up(xl) {
+        --#{$zen-prefix}layout-container-spacing-right-up-xl: #{px($zen-layout-container-spacing-right)};
+        --#{$zen-prefix}layout-container-spacing-left-up-xl: #{px($zen-layout-container-spacing-left)};
+    }
+
+    @include media-breakpoint-up(xxl) {
+        --#{$zen-prefix}layout-container-spacing-right-up-xxl: #{px($zen-layout-container-spacing-right)};
+        --#{$zen-prefix}layout-container-spacing-left-up-xxl: #{px($zen-layout-container-spacing-left)};
+    }
+
+    // Colors
+    //
+    // Generate palettes for full colors, grays, and theme colors.
+    --#{$zen-prefix}color-brand-primary: #{$sw-color-brand-primary};
+    --#{$zen-prefix}color-brand-secondary: #{$sw-color-brand-secondary};
+    --#{$zen-prefix}border-color: #{$sw-border-color};
+    --#{$zen-prefix}background-color: #{$sw-background-color};
+    --#{$zen-prefix}container-bg: #{$zen-container-bg};
+    --#{$zen-prefix}meta-theme-color: #{$zen-meta-theme-color};
+    --#{$zen-prefix}text-color: #{$sw-text-color};
+    --#{$zen-prefix}light-text-color: #{$zen-light-text-color};
+    --#{$zen-prefix}headline-color: #{$sw-headline-color};
+    --#{$zen-prefix}light-headline-color: #{$zen-light-headline-color};
+    --#{$zen-prefix}color-price: #{$sw-color-price};
+    --#{$zen-prefix}color-buy-button: #{$sw-color-buy-button};
+    --#{$zen-prefix}color-buy-button-text: #{$sw-color-buy-button-text};
+    --#{$zen-prefix}gray-100: #{$gray-100};
+    --#{$zen-prefix}gray-200: #{$gray-200};
+    --#{$zen-prefix}gray-300: #{$gray-300};
+    --#{$zen-prefix}gray-400: #{$gray-400};
+    --#{$zen-prefix}gray-500: #{$gray-500};
+    --#{$zen-prefix}gray-600: #{$gray-600};
+    --#{$zen-prefix}gray-700: #{$gray-700};
+    --#{$zen-prefix}gray-800: #{$gray-800};
+    --#{$zen-prefix}gray-900: #{$gray-900};
+
+    // Typography
+    --#{$zen-prefix}font-family-base: #{inspect($sw-font-family-base)};
+    --#{$zen-prefix}font-family-headline: #{inspect($sw-font-family-headline)};
+
+    // Sizes
+    --#{$zen-prefix}font-size-scale: 4vw;
+    --#{$zen-prefix}font-size-min: .5rem;
+    --#{$zen-prefix}font-size-max: #{$font-size-base};
+    --#{$zen-prefix}font-size-base: #{$font-size-base};
+    --#{$zen-prefix}h1-font-size: #{$h1-font-size};
+    --#{$zen-prefix}h2-font-size: #{$h2-font-size};
+    --#{$zen-prefix}h3-font-size: #{$h3-font-size};
+    --#{$zen-prefix}h4-font-size: #{$h4-font-size};
+    --#{$zen-prefix}h5-font-size: #{$h5-font-size};
+    --#{$zen-prefix}h6-font-size: #{$h6-font-size};
+
+    // Weights
+    --#{$zen-prefix}font-weight-base: #{$font-weight-base};
+    --#{$zen-prefix}headings-font-weight: #{$font-weight-base};
+
+    // Theme information
+    --#{$zen-prefix}theme: 'horizon';
+    --#{$zen-prefix}version: 'v5.4.2';
+}

@@ -1,0 +1,128 @@
+.main-navigation-scroller {
+    .main-navigation {
+        /*
+            Start preventing content from stretching parent .nav-main to 100% width
+            on one line header.
+
+            Use this instead of using using 'overflow: hidden' on .nav-main!
+            Using 'overflow: hidden' causes that 'position: absolute' does not
+            ignore 'overflow: hidden' rule on parent which is needed to place
+            dropdowns when using nav-scroll
+        */
+        width: 0;
+        min-width: 100%;
+        /*
+            End preventing content from stretching parent .nav-main to 100% width
+            on one line header.
+        */
+    }
+
+    .js-main-navigation-scroller {
+        .container {
+            position: relative;
+        }
+    }
+
+    .main-navigation-menu {
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex-wrap: nowrap;
+        -ms-overflow-style: none;
+        scrollbar-width: none; /* Firefox */
+        max-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .main-navigation-link {
+        white-space: nowrap;
+    }
+
+    // dropdowns
+    .main-navigation-item {
+        &.dropdown {
+            position: static; // ... remove position:relative; rule from box with overflow:hidden; and set it to one of her parent boxes. Then absolute boxes in the box with overflow:hidden; will ignore this rule.
+        }
+    }
+
+    // controls
+    .main-navigation-scroller-controls-next,
+    .main-navigation-scroller-controls-prev {
+        display: none;
+    }
+
+    .js-main-navigation-scroller-controls {
+        // handle transparent background colors
+        @if is-transparent($zen-main-navigation-bg) {
+            $zen-main-navigation-bg: color-contrast($zen-main-navigation-color);
+        }
+        $color: $zen-main-navigation-bg;
+        $bg: $zen-main-navigation-color;
+
+        --#{$prefix}btn-color: #{$color};
+        --#{$prefix}btn-bg: #{$bg};
+        --#{$prefix}btn-hover-color: #{$color};
+        --#{$prefix}btn-hover-bg: #{$bg};
+        --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($bg)};
+        --#{$prefix}btn-active-color: #{$color};
+        --#{$prefix}btn-active-bg: #{$bg};
+        --#{$prefix}btn-disabled-color: #{$color};
+        --#{$prefix}btn-disabled-bg: #{$bg};
+        --#{$prefix}btn-border-color: #{$bg};
+        --#{$prefix}btn-hover-border-color: #{$bg};
+        --#{$prefix}btn-active-border-color: #{$bg};
+        --#{$prefix}btn-disabled-border-color: #{$bg};
+
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: px($zen-main-navigation-height * .5);
+        max-width: rem(24px);
+        height: rem($zen-main-navigation-height - 8);
+        max-height: rem(42px);
+        z-index: 1;
+        @include font-size(12px);
+        text-align: center;
+        cursor: pointer;
+        @include border-radius($zen-layout-button-radius * 1px);
+        box-shadow: 0 0 0 0 var(--#{$prefix}btn-hover-bg);
+
+        &:hover,
+        &:active {
+            box-shadow: 0 0 0 .2rem var(--#{$prefix}btn-hover-bg);
+        }
+
+        &:focus-visible {
+            @include focus-visible($zen-main-navigation-color);
+        }
+
+        .icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            > svg {
+                top: 0;
+            }
+        }
+
+        &.left-control {
+            @if $zen-header-style != "single-line" {
+                left: px($zen-layout-container-spacing-left);
+            } @else {
+                left: 0;
+            }
+        }
+
+        &.right-control {
+            @if $zen-header-style != "single-line" {
+                right: px($zen-layout-container-spacing-right);
+            } @else {
+                right: 0;
+            }
+        }
+    }
+}

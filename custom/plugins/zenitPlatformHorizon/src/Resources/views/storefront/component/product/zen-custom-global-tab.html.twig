@@ -1,0 +1,33 @@
+{% sw_extends '@Storefront/storefront/utilities/offcanvas.html.twig' %}
+
+{% block utilities_offcanvas_content %}
+    {% block zen_page_product_detail_custom_field_global_container %}
+        <div class="product-detail-custom-field1 tab-pane-container">
+            {% set customTab = {
+                translated: {
+                    title: 'zentheme.horizon.content.customTabTitle'|trans({'%placeholder%': config('zenitPlatformHorizon.config.customTabTitle')}),
+                    text: 'zentheme.horizon.content.customTabText'|trans({'%placeholder%': config('zenitPlatformHorizon.config.customTabText')})
+                }
+            } %}
+
+            {% block zen_page_product_detail_custom_field_global_content %}
+                {% set content = customTab.translated.text|raw %}
+
+                {% if config('zenitPlatformHorizon.config.twigStringLoaderExtension') %}
+                    {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                        content: content
+                    } %}
+                {% else %}
+                    {{ content|raw }}
+                {% endif %}
+            {% endblock %}
+
+        </div>
+    {% endblock %}
+{% endblock %}
+
+{% block utilities_offcanvas_close_text %}
+    <h4 data-id="off-canvas-headline" class="offcanvas-title">
+        {{ 'zentheme.horizon.content.customTabTitle'|trans({'%placeholder%': config('zenitPlatformHorizon.config.customTabTitle')}) }}
+    </h4>
+{% endblock %}

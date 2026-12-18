@@ -1,0 +1,1441 @@
+$actionsBreakpoint: if(
+    $zen-product-listing-card-actions-mobile != "inherit",
+    xl,
+    xs
+);
+
+$is-border-shadow-absent: $zen-product-listing-card-border == 0 and $zen-product-listing-card-shadow == 0 and $zen-product-listing-card-hover-shadow == 0;
+$is-bg-transparent-or-matching: (
+        is-transparent($zen-product-listing-card-bg)
+    or (
+        (is-not-transparent($zen-container-bg) and $zen-product-listing-card-bg == $zen-container-bg)
+        or (is-transparent($zen-container-bg) and $zen-product-listing-card-bg == $sw-background-color)
+    )
+);
+$has-no-inner-padding: $is-border-shadow-absent and $is-bg-transparent-or-matching;
+$has-inner-info-padding: $has-no-inner-padding and is-not-transparent($zen-product-listing-card-bg);
+$product-listing-card-spacer: if($has-no-inner-padding, $spacer-md, $spacer-sm);
+
+$validation-messages: "";
+@each $state in map-keys($form-validation-states) {
+    $validation-messages: $validation-messages + ":not(." + unquote($state) + "-tooltip)" + ":not(." + unquote($state) + "-feedback)";
+}
+
+.product-box {
+    transition: transform 500ms cubic-bezier(0.34, 2, 0.6, 1), box-shadow 200ms ease;
+
+    @if $zen-product-listing-card-border== 0 {
+        background: transparent;
+    }
+
+    @if $zen-product-listing-card-shadow == 1 {
+        @include media-breakpoint-down(md) {
+            box-shadow: 0 0 px($zen-product-listing-card-padding * .25) $zen-product-listing-card-shadow-color;
+        }
+
+        box-shadow: 0 0 px($zen-product-listing-card-padding * .5) $zen-product-listing-card-shadow-color;
+    }
+
+    // Do not expand the Bootstrap `stretched-link` pseudo element over the entire product card.
+    // By giving it the image height, only the image itself is linked and the remaining content is still selectable.
+    .stretched-link::after {
+        @if not $has-no-inner-padding {
+            inset: $spacer;
+        }
+    }
+
+    &.box-standard,
+    &.box-minimal {
+        .stretched-link::after {
+            height: auto;
+            aspect-ratio: if($zen-product-listing-card-img-width == 0 or $zen-product-listing-card-img-height == 0, 1 / ($zen-product-listing-card-img-padding / 100), strip-unit($zen-product-listing-card-img-width) / strip-unit($zen-product-listing-card-img-height));
+        }
+    }
+
+    &.box-image {
+        .product-image-wrapper {
+            &.is-contain,
+            &.is-standard,
+            &.is-cover,
+            &.is-minimal {
+                height: rem($zen-product-listing-card-big-img-height);
+            }
+        }
+
+        .product-image {
+            max-height: rem($zen-product-listing-card-big-img-height);
+        }
+
+        .stretched-link::after {
+            height: px($zen-product-listing-card-big-img-height);
+        }
+    }
+
+    &.card {
+        background: $zen-product-listing-card-bg;
+        border-color: $zen-product-listing-card-border-color;
+
+        @if $zen-product-listing-card-border == 0 {
+            border: 0;
+        }
+
+        .card-body {
+            overflow: hidden; // prevent seeing product-action animation from bottom
+            @if $has-no-inner-padding {
+                padding: 0;
+            } @else {
+                padding: $spacer;
+            }
+        }
+    }
+
+    .product-image-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden; // ... prevents actions buttons transition seen outside
+        margin-bottom: 0;
+        position: relative;
+        @include border-radius($zen-layout-element-radius * 1px);
+        flex-basis: auto; // ... is partly set by other extensions and breaks the display because of the absolutely positioned images
+        flex-grow: 0; // prevents growing, so that auto margin of .product-price-info can fill the gaps
+
+        @if $zen-product-listing-card-img-border == 1 {
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                border: 1px solid $zen-product-listing-card-img-border-color;
+                @include border-radius($zen-layout-element-radius * 1px);
+                pointer-events: none;
+                z-index: 1;
+            }
+        }
+
+        @if $zen-product-listing-card-img-color-overlay == 1 and $zen-product-listing-card-img-display-bg == 1 {
+            background-color: #fff;
+
+            &::after {
+                content: '';
+                background-color: $zen-product-listing-card-img-bg;
+                position: absolute;
+                inset: 0;
+                opacity: .03;
+                pointer-events: none;
+                @include border-radius($zen-layout-element-radius * 1px);
+            }
+        } @else if $zen-product-listing-card-img-display-bg == 1 {
+            background-color: $zen-product-listing-card-img-bg;
+        }
+
+        // keep aspect ratio on displayMode contain, standard and minimal
+        // (minimal mode is set on crossselling)
+        &.is-contain,
+        &.is-standard,
+        &.is-cover,
+        &.is-minimal {
+            height: auto;
+            aspect-ratio: if($zen-product-listing-card-img-width == 0 or $zen-product-listing-card-img-height == 0, 1 / ($zen-product-listing-card-img-padding / 100), strip-unit($zen-product-listing-card-img-width) / strip-unit($zen-product-listing-card-img-height));
+        }
+    }
+
+    .card-body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-info {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+
+        @if $has-inner-info-padding {
+            padding: 0 $spacer $spacer $spacer;
+        }
+    }
+
+    .product-price-info {
+        padding-top: 5px;
+        margin-top: auto; // generates auto spacing, to ensure that price is always at the bottom of the product box, needs display flex on parents
+
+        .product-price-wrapper {
+            @include font-size(px($zen-product-listing-card-description-font-size));
+            text-align: $zen-product-listing-card-price-font-align;
+            color: $zen-product-listing-card-price-color;
+        }
+
+        .product-price-unit {
+            color: $zen-product-listing-card-product-price-unit-color;
+            @include font-size(px($zen-product-listing-card-product-price-unit-font-size));
+            font-weight: $zen-product-listing-card-product-price-unit-font-weight;
+            text-align: $zen-product-listing-card-product-price-unit-font-align;
+            height: auto; // ... can remove min-height because of flexbox
+            line-height: 1.4;
+            margin-bottom: $spacer-xs;
+        }
+
+        .product-cheapest-price {
+            color: $zen-product-listing-card-cheapest-price-color;
+            @include font-size(px($zen-product-listing-card-cheapest-price-font-size));
+            font-weight: $zen-product-listing-card-cheapest-price-font-weight;
+            text-align: $zen-product-listing-card-cheapest-price-font-align;
+            margin-bottom: $spacer-xs;
+            min-height: auto; // ... can remove min-height because of flexbox
+
+            &.with-regulation-price,
+            &.with-list-price {
+                margin-bottom: $spacer-xs;
+            }
+        }
+
+        .product-price {
+            margin-top: 0;
+            @include font-size(px($zen-product-listing-card-price-font-size));
+            font-weight: $zen-product-listing-card-price-font-weight;
+            color: $zen-product-listing-card-price-color;
+            text-transform: $zen-product-listing-card-name-text-transform;
+
+            &.with-list-price {
+                color: $sw-color-danger;
+            }
+        }
+
+        .list-price {
+            color: rgba($zen-product-listing-card-description-color, 0.75);
+            text-decoration-color: rgba($zen-product-listing-card-description-color, 0.5);
+            font-weight: 500;
+        }
+
+        .regulation-price {
+            color: rgba($zen-product-listing-card-description-color, 0.75);
+        }
+    }
+
+    .product-price-tax {
+        text-align: $zen-product-listing-card-price-font-align;
+        font-size: .75rem;
+    }
+
+    .product-image {
+        max-height: 100%;
+    }
+
+    .product-image-placeholder {
+        width: 100%;
+    }
+
+    .product-rating {
+        white-space: nowrap;
+        margin-bottom: $spacer-sm;
+        height: 16px;
+
+        //needed because of rendering issue in safari mobile
+        text-rendering: auto;
+
+        @if $zen-product-listing-card-rating-position == "overlay-top-right" {
+            opacity: 1;
+            transition: opacity .3s;
+        }
+
+        @if $zen-product-listing-card-rating-position == "default" {
+            margin-top: $spacer-sm;
+        }
+    }
+
+    .product-ordernumber {
+        @include font-size(px($zen-product-listing-card-ordernumber-font-size));
+        font-weight: $zen-product-listing-card-ordernumber-font-weight;
+        color: $zen-product-listing-card-ordernumber-color;
+        text-align: $zen-product-listing-card-ordernumber-font-align;
+        margin-top: $spacer-md;
+        line-height: 1.25;
+
+        ~ .product-name {
+            margin-top: 0;
+        }
+
+        .product-name ~ & {
+            margin-top: $spacer-sm;
+        }
+    }
+
+    .product-name-headline {
+        @if $zen-product-listing-card-name-font-family == "headline" {
+            font-family: $headings-font-family;
+        } @else {
+            font-family: $font-family-base;
+        }
+    }
+
+    .product-name {
+        @include font-size(px($zen-product-listing-card-name-font-size));
+        font-weight: $zen-product-listing-card-name-font-weight;
+        color: $zen-product-listing-card-name-color;
+        text-align: $zen-product-listing-card-name-font-align;
+        margin-bottom: 0;
+        line-height: 1.25;
+        text-transform: $zen-product-listing-card-name-text-transform;
+        @include transition(color .3s ease-in);
+
+        @if $zen-product-listing-card-name-clamp == 1 {
+            -webkit-line-clamp: $zen-product-listing-card-name-lines;
+            line-clamp: $zen-product-listing-card-name-lines;
+
+            // due to subpixel rounding in safari we need to reduce the height slightly to prevent the third line from clipping through
+            height: calc(#{rem($zen-product-listing-card-name-font-size * 1.25 * $zen-product-listing-card-name-lines)} - 1px);
+        } @else {
+            -webkit-line-clamp: initial;
+            line-clamp: initial;
+            height: auto;
+        }
+
+        @if $zen-product-listing-card-name-font-family == "headline" {
+            font-family: $headings-font-family;
+        } @else {
+            font-family: $font-family-base;
+        }
+
+        @if $zen-product-listing-card-rating-position != "default" {
+            &:first-child {
+                margin-top: $spacer-md;
+            }
+        }
+
+        &:hover {
+            color: $zen-product-listing-card-name-hover-color;
+        }
+    }
+
+    .product-variant-characteristics {
+        min-height: auto;
+
+        .product-variant-characteristics-text {
+            color: $zen-product-listing-card-variant-characteristics-color;
+            @include font-size(px($zen-product-listing-card-variant-characteristics-font-size));
+            font-weight: $zen-product-listing-card-variant-characteristics-font-weight;
+            text-align: $zen-product-listing-card-variant-characteristics-font-align;
+        }
+    }
+
+    .product-description {
+        $line-height-addition: 4;
+        margin-top: 5px;
+        @include font-size(px($zen-product-listing-card-description-font-size));
+        line-height: rem($zen-product-listing-card-description-font-size + $line-height-addition);
+        height: rem(($zen-product-listing-card-description-font-size + $line-height-addition) * 3);
+        font-weight: $zen-product-listing-card-description-font-weight;
+        color: $zen-product-listing-card-description-color;
+        text-align: $zen-product-listing-card-description-font-align;
+        position: relative;
+    }
+
+    @if $zen-product-listing-card-delivery-time == 1 {
+        @if $zen-product-listing-card-delivery-time-style == 'minimal' {
+            .product-price-wrapper {
+                &:has(.delivery-information) {
+                    --#{$prefix}badge-padding-y: 4px;
+                    @include rfs($badge-font-size, --#{$prefix}badge-font-size);
+                    position: relative;
+                    @if $zen-delivery-status-indicator-style == badge {
+                        padding-left: calc(var(--bs-badge-padding-y) + var(--bs-badge-font-size) + var(--bs-badge-padding-y) + #{$spacer-xs});
+                    } @else {
+                        padding-left: calc(15px + #{$spacer-xs});
+                    }
+
+                    @if $zen-product-listing-card-price-font-align == 'center' or $zen-product-listing-card-cheapest-price-font-align == 'center' {
+                        @if $zen-delivery-status-indicator-style == badge {
+                            padding-right: calc(var(--bs-badge-padding-y) + var(--bs-badge-font-size) + var(--bs-badge-padding-y) + #{$spacer-xs});
+                        } @else {
+                            padding-right: calc(15px + #{$spacer-xs});
+                        }
+                    }
+                }
+
+                .product-delivery-information {
+                    position: absolute;
+                    left: 0;
+
+                    .delivery-information {
+                        --#{$prefix}badge-padding-y: 4px;
+                        display: flex;
+                        align-items: center;
+                        margin: 0;
+                        border-radius: 100px;
+
+                        @if $zen-delivery-status-indicator-style == badge {
+                            padding: var(--#{$prefix}badge-padding-y) calc(var(--#{$prefix}badge-padding-y) + (var(--#{$prefix}badge-font-size) * .5)) var(--#{$prefix}badge-padding-y) calc(var(--#{$prefix}badge-padding-y) + (var(--#{$prefix}badge-font-size) * .5));
+                        }
+
+                        @if is-not-transparent($zen-product-listing-card-bg) {
+                            background-color: $zen-product-listing-card-bg;
+                        } @else {
+                            background-color: if(is-transparent($zen-container-bg), $body-bg, $zen-container-bg);
+                        }
+                    }
+
+                    .delivery-status-indicator {
+                        flex: 1 0 auto;
+
+                        &::before {
+                            left: calc(var(--#{$prefix}badge-padding-y) + (var(--#{$prefix}badge-font-size) * .5));
+                            transform: translateX(-50%);
+                        }
+                    }
+
+                    .delivery-status-text {
+                        max-width: 0;
+                        display: -webkit-box;
+                        -webkit-box-orient: vertical;
+                        -webkit-line-clamp: 1;
+                        line-clamp: 1;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        transition: all .5s ease;
+                        @include font-size(var(--#{$prefix}badge-font-size));
+                    }
+
+                    &:hover {
+                        .delivery-status-text {
+                            max-width: 360px;
+                            margin-left: $spacer-sm;
+                        }
+                    }
+                }
+            }
+        }
+
+        .product-delivery-information {
+            text-align: $zen-product-listing-card-delivery-time-font-align;
+
+            .delivery-information {
+                margin-top: 5px;
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    // we do not need the tax link if we can not buy in listings
+    $showOverlayOrShift: $zen-product-listing-card-actions == 'overlayinfo' or $zen-product-listing-card-actions == 'shiftbelow';
+
+    // Mobile hidden oder inherit+overlay/shift => ausblenden auf kleinen Screens
+    @if $zen-product-listing-card-actions-mobile == 'hidden' or
+    ($zen-product-listing-card-actions-mobile == 'inherit' and $showOverlayOrShift)
+    {
+        .product-price-info .product-price-tax {
+            @include media-breakpoint-down($actionsBreakpoint) {
+                display: none;
+            }
+        }
+    }
+
+    // Global ausblenden, wenn mobile == hidden **oder** visible, aber overlay/shift aktiviert ist
+    @if ($zen-product-listing-card-actions-mobile == 'hidden' and $showOverlayOrShift) or
+    ($zen-product-listing-card-actions-mobile == 'visible' and $showOverlayOrShift)
+    {
+        .product-price-info .product-price-tax {
+            display: none;
+        }
+    }
+
+    &:hover,
+    &:focus-within {
+        @media (hover: hover) and (pointer: fine) { // prevents the first touch event from being swallowed by animations
+            @if $zen-product-listing-card-attention-animation == 1 {
+                transform: translateY(-5px);
+            }
+
+            @if $zen-product-listing-card-hover-shadow == 1 {
+                box-shadow: 0 px($zen-product-listing-card-padding * .5) px($zen-product-listing-card-padding * .75) $zen-product-listing-card-hover-shadow-color,
+                0 5px 8px -5px $zen-product-listing-card-hover-shadow-color,
+                0 15px 16px -15px $zen-product-listing-card-hover-shadow-color,
+                0 25px 32px -25px $zen-product-listing-card-hover-shadow-color;
+            }
+        }
+
+        // show product actions
+        .overlay-product-actions {
+            .product-wishlist,
+            .quickview-toggle {
+                button {
+                    @if $zen-product-listing-card-actions != "default" {
+                        @if $zen-product-listing-card-actions-mobile == "visible" {
+                            @include media-breakpoint-up($actionsBreakpoint) {
+                                opacity: 1;
+                                transform: translateZ(0);
+                            }
+                        } @else {
+                            opacity: 1;
+                            transform: translateZ(0);
+                        }
+                    }
+                }
+            }
+        }
+
+        @if $zen-product-listing-card-rating-position == "overlay-top-right" {
+            // hide rating
+            .product-rating {
+                @if $zen-product-listing-card-actions != "default" {
+                    @include media-breakpoint-up($actionsBreakpoint) {
+                        opacity: 0;
+                    }
+                }
+
+                // reposition wishlist added btn
+                + .overlay-product-actions {
+                    .product-wishlist {
+                        button {
+                            &.product-wishlist-added {
+                                @if $zen-product-listing-card-actions != "default" {
+                                    @if $zen-product-listing-card-actions-mobile != "inherit" {
+                                        @include media-breakpoint-up($actionsBreakpoint) {
+                                            transform: translateZ(0);
+                                        }
+                                    } @else {
+                                        transform: translateZ(0);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@if $zen-product-listing-card-rating-position == "default" {
+    .product-rating {
+        text-align: $zen-product-listing-card-name-font-align;
+
+        .product-review-rating {
+            margin: 0;
+        }
+    }
+}
+
+// Overlaying product rating
+@if $zen-product-listing-card-rating-position != "default" {
+    .product-rating {
+        position: absolute;
+        margin-top: 0;
+        margin-bottom: 0;
+
+        @if $zen-product-listing-card-rating-position == "overlay-bottom-center" {
+            left: 0;
+            right: 0;
+            bottom: $spacer-md;
+            text-align: center;
+        } @else if $zen-product-listing-card-rating-position == "overlay-top-right" {
+            text-align: center;
+
+            @if $has-no-inner-padding {
+                top: $spacer-md;
+                right: $spacer-md;
+            } @else {
+                top: $spacer-sm;
+                right: $spacer-sm;
+            }
+        }
+
+        .product-review-rating {
+            margin: 0;
+        }
+    }
+}
+
+.product-wishlist {
+    margin: 0;
+
+    // ... some icon fonts need color indicator because the wishlist-added icon is the same as the default icon
+    @if $zen-icon-set == "entypo" or $zen-icon-set == "fluent-solid" or $zen-icon-set == "heroicons-solid" or $zen-icon-set == "ionicons-solid" or $zen-icon-set == "material" {
+        .product-wishlist-action-circle {
+            .icon {
+                &.icon-wishlist-added {
+                    color: $sw-color-brand-primary;
+                }
+            }
+        }
+    }
+}
+
+.product-wishlist-action-circle,
+.product-wishlist-btn-remove {
+    padding: 0;
+    display: flex;
+    justify-content: center;
+
+    @if $zen-product-listing-card-rating-position != "overlay-top-right" {
+        top: $spacer;
+        bottom: auto;
+    }
+}
+
+// product actions
+.product-action {
+    z-index: $stretched-link-z-index + 1; //needed to make actions accessible
+    container-name: product-action;
+    container-type: inline-size;
+
+    @if $zen-product-listing-card-actions-mobile == "hidden" {
+        display: none;
+
+        @include media-breakpoint-up($actionsBreakpoint) {
+            display: block;
+        }
+    } @else {
+        display: block;
+    }
+
+    .quickview-toggle {
+        margin-right: auto;
+
+        .btn-icon-only {
+            @include font-size($input-font-size);
+            line-height: $input-height;
+            height: $input-height;
+            width: $input-height;
+            padding: 0;
+        }
+    }
+
+    .buy-widget {
+        flex-grow: 2;
+        width: 100%;
+
+        .row {
+            justify-content: center;
+        }
+
+        .col {
+            max-width: 240px;
+        }
+
+        .input-group {
+            flex-wrap: nowrap;
+            justify-content: flex-end;
+        }
+
+        .btn-icon-only {
+            @include font-size($input-font-size);
+            line-height: $input-height;
+            height: $input-height;
+
+            @include media-breakpoint-down(md) {
+                // quantiy selection might be higher on mobile devices due to a bigger-font to prevent safari zoom - we need to catch that case
+                height: 100%;
+            }
+
+            width: $input-height;
+            padding: 0;
+        }
+    }
+
+    .btn-detail {
+        @include font-size($input-font-size);
+        line-height: $input-height;
+        height: $input-height;
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    // we do remove d-grid from a block and add it to another
+    // some extensions might override that so that d-grid is missing completely
+    &:not(.d-grid) {
+        .btn-detail {
+            width: 100%;
+        }
+    }
+
+    .is-quantity-select {
+         .form-select {
+             @if $zen-layout-forms-style == "underlined" {
+                 $contrast-color: if(is-transparent($zen-container-bg),
+                         color-contrast($body-bg, $sw-text-color, $zen-light-text-color),
+                         color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color));
+
+                 @if is-not-transparent($zen-product-listing-card-bg) {
+                     background-color: $zen-product-listing-card-bg;
+                     color: color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color);
+                     border-color: color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color);
+                     $zen-form-select-indicator-color: color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color);
+                     $zen-form-select-indicator: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='#{$zen-form-select-indicator-color}' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/></svg>");
+                     background-image: escape-svg($zen-form-select-indicator);
+                 } @else {
+                     background-color: if(is-transparent($zen-container-bg), $body-bg, $zen-container-bg);
+                     color: $contrast-color;
+                     border-color: $contrast-color;
+                     $zen-form-select-indicator-color: $contrast-color;
+                     $zen-form-select-indicator: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='#{$zen-form-select-indicator-color}' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/></svg>");
+                     background-image: escape-svg($zen-form-select-indicator);
+                 }
+             }
+         }
+    }
+
+    .is-quantity-input {
+        .row {
+            flex-wrap: nowrap;
+        }
+
+        // quantity -/+ input style "default"
+        .quantity-selector-group {
+            $contrast-color: if(is-transparent($zen-container-bg),
+                    color-contrast($body-bg, $sw-text-color, $zen-light-text-color),
+                    color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color));
+
+            .input-group-text {
+                padding-left: 0;
+                @include font-size(12px);
+                justify-content: center;
+
+                @container product-action (width < 220px) {
+                    display: none;
+                }
+            }
+
+            @if $zen-layout-forms-style == "underlined" {
+                .quantity-selector-group-input,
+                .input-group-text {
+                    @if is-not-transparent($zen-product-listing-card-bg) {
+                        color: color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color);
+                        border-color: color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color);
+                    } @else {
+                        color: $contrast-color;
+                        border-color: $contrast-color;
+                    }
+                }
+
+                .btn-outline-light {
+                    @if is-not-transparent($zen-product-listing-card-bg) {
+                        --#{$prefix}btn-color: #{color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color)};
+                        --#{$prefix}btn-border-color: #{color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color)};
+                        --#{$prefix}btn-hover-color: #{color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color)};
+                        --#{$prefix}btn-hover-border-color: #{color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color)};
+                        --#{$prefix}btn-active-color: #{color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color)};
+                        --#{$prefix}btn-active-border-color: #{color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color)};
+                    } @else {
+                        --#{$prefix}btn-color: $contrast-color;
+                        --#{$prefix}btn-border-color: $contrast-color;
+                        --#{$prefix}btn-hover-color: $contrast-color;
+                        --#{$prefix}btn-hover-border-color: $contrast-color;
+                        --#{$prefix}btn-active-color: $contrast-color;
+                        --#{$prefix}btn-active-border-color: $contrast-color;
+                    }
+
+                    .icon {
+                        color: var(--#{$prefix}btn-color);
+                    }
+                }
+
+                &:hover,
+                &:has(input:focus) {
+                    input:not(:disabled) {
+                        ~ .input-group-text {
+                            @if is-not-transparent($zen-product-listing-card-bg) {
+                                color: color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color);
+                                border-color: color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color);
+                            } @else {
+                                color: $contrast-color;
+                                border-color: $contrast-color;
+                            }
+                        }
+                    }
+
+                    .btn-outline-light {
+                        @if is-not-transparent($zen-product-listing-card-bg) {
+                            --#{$prefix}btn-color: #{color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color)};
+                            --#{$prefix}btn-border-color: #{color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color)};
+                        } @else {
+                            --#{$prefix}btn-color: $contrast-color;
+                            --#{$prefix}btn-border-color: $contrast-color;
+                        }
+
+                        .icon {
+                            color: var(--#{$prefix}btn-color);
+                        }
+                    }
+                }
+            }
+
+            @if $zen-buy-quantity-style == "default" {
+                .btn-plus {
+                    @container product-action (width < 220px) {
+                        &:not(:first-child):not(.dropdown-menu)#{$validation-messages} {
+                            @include border-end-radius($zen-layout-input-radius * 1px);
+                        }
+                    }
+                }
+            }
+        }
+
+        // quantity -/+ input style "input"
+        @if $zen-buy-quantity-style == "input" {
+            .quantity-selector-group {
+                .quantity-selector-group-input {
+                    @container product-action (width < 220px) {
+                        &:not(:first-child):not(.dropdown-menu)#{$validation-messages} {
+                            @include border-end-radius($zen-layout-input-radius * 1px);
+                        }
+                    }
+                }
+
+                .btn-outline-light {
+                    @if is-not-transparent($zen-product-listing-card-bg) {
+                        $contrast-color: color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color);
+
+                        --#{$prefix}btn-color: #{$contrast-color};
+
+                        .icon {
+                            color: var(--#{$prefix}btn-color);
+                        }
+                    }
+                }
+
+                @if $zen-layout-forms-style == "underlined" {
+                    .btn-outline-light {
+                        --#{$prefix}btn-border-color: transparent;
+                        --#{$prefix}btn-hover-border-color: transparent;
+                        --#{$prefix}btn-active-border-color: transparent;
+                    }
+
+                    &:hover,
+                    &:has(input:focus) {
+                        .btn-outline-light {
+                            --#{$prefix}btn-border-color: transparent;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .btn-buy {
+        @include font-size($input-font-size);
+        line-height: $input-height;
+        height: $input-height;
+        padding-top: 0;
+        padding-bottom: 0;
+
+        &.btn-icon-only {
+            position: relative;
+
+            .loader {
+                position: absolute;
+                top: 12px;
+
+                ~ .icon {
+                    display: none;
+                }
+            }
+        }
+
+        .icon {
+            color: $buy-btn-color;
+        }
+
+        &:hover {
+            .icon {
+                color: color-contrast($buy-btn-bg);
+            }
+        }
+    }
+}
+
+.product-image-wrapper {
+    .overlay-product-actions {
+        position: absolute;
+        z-index: 10;
+        right: 0;
+        top: 0;
+        padding: $product-listing-card-spacer;
+        overflow: hidden; // needed to prevent jumping product image on overlay close and focus reset
+
+        .product-wishlist,
+        .quickview-toggle {
+            button {
+                position: relative;
+                right: 0;
+                transition: all .3s ease;
+
+                @if $zen-product-listing-card-actions-mobile == "hidden" {
+                    display: none;
+
+                    @include media-breakpoint-up($actionsBreakpoint) {
+                        display: inline-flex;
+                    }
+                }
+
+                @if $zen-product-listing-card-actions != "default" {
+                    @if $zen-product-listing-card-actions-mobile == visible {
+                        @include media-breakpoint-up($actionsBreakpoint) {
+                            opacity: 0;
+                            transform: translate3d(150%,0,0);
+                        }
+                    } @else {
+                        opacity: 0;
+                        transform: translate3d(150%,0,0);
+                    }
+                }
+            }
+        }
+
+        // ... visible on wishlist added
+        .product-wishlist {
+            button {
+                &.product-wishlist-added {
+                    opacity: 1;
+                    transform: translateZ(0);
+
+                    @if $zen-product-listing-card-actions-mobile == "hidden" {
+                        display: inline-flex;
+                    }
+                }
+
+                @if $zen-product-listing-card-actions-mobile == "hidden" {
+                    @include media-breakpoint-down($actionsBreakpoint) {
+                        &.product-wishlist-btn-remove {
+                            transition: none;
+                            opacity: 1;
+                            display: inline-flex;
+                            transform: translateZ(0);
+                        }
+                    }
+                }
+            }
+        }
+
+        button {
+            position: relative;
+            margin-bottom: 10px;
+            background: $white;
+            height: $input-height;
+            width: $input-height;
+            @include transition($btn-transition);
+            @include border-radius($zen-layout-button-radius * 1px);
+            box-shadow: 0 0 0 0 rgba($white, 1);
+            overflow: visible;
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                @include border-radius($zen-layout-button-radius * 1px);
+                box-shadow: 0 2px 4px rgba($black, .15);
+            }
+
+            &:hover {
+                background: $sw-color-brand-primary;
+                box-shadow: 0 0 0 .2rem rgba($sw-color-brand-primary, 1);
+
+                .icon {
+                    color: color-contrast($sw-color-brand-primary);
+                }
+
+                &::after {
+                    box-shadow: 0 0 0 rgba($black, .15);
+                }
+            }
+
+            &:focus-visible {
+                @include focus-visible($black);
+            }
+        }
+
+        .icon {
+            color: color-contrast($white);
+        }
+
+        .product-wishlist-action-circle,
+        .product-wishlist-btn {
+            position: relative;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .btn-quickview {
+            border: none;
+
+            &.btn-icon-only {
+                padding: 0;
+            }
+        }
+    }
+
+    .product-rating {
+        + .overlay-product-actions {
+            @if $zen-product-listing-card-rating-position == "overlay-top-right" {
+                @if $zen-product-listing-card-actions-mobile == "visible"
+                or $zen-product-listing-card-actions-mobile == "inherit" and $zen-product-listing-card-actions == "default" {
+                    @include media-breakpoint-down($actionsBreakpoint) {
+                        top: calc(#{$product-listing-card-spacer} + #{$spacer-sm} + 16px + #{$spacer-sm}); // #{$spacer-sm} + 16px + #{$spacer-sm} = rating height
+                    }
+                }
+
+                @if $zen-product-listing-card-actions == "default" {
+                    @include media-breakpoint-up($actionsBreakpoint) {
+                        top: calc(#{$product-listing-card-spacer} + #{$spacer-sm} + 16px + #{$spacer-sm}); // #{$spacer-sm} + 16px + #{$spacer-sm} = rating height
+                    }
+                }
+
+                // ... visible on wishlist added
+                .product-wishlist {
+                    button {
+                        &.product-wishlist-added {
+                            @if $zen-product-listing-card-actions-mobile == "hidden" {
+                                @include media-breakpoint-down($actionsBreakpoint) {
+                                    transform: translateY(35px);
+                                }
+                            }
+
+                            @if $zen-product-listing-card-actions != "default" {
+                                @include media-breakpoint-up($actionsBreakpoint) {
+                                    transform: translateY(35px);
+                                }
+                            }
+                        }
+
+                        @if $zen-product-listing-card-actions-mobile == "hidden" {
+                            @include media-breakpoint-down($actionsBreakpoint) {
+                                &.product-wishlist-btn-remove {
+                                    transform: translateY(35px);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Product action shift product info from below
+@if $zen-product-listing-card-actions == "shiftbelow" {
+    $offset: 100px;
+
+    @include media-breakpoint-up($actionsBreakpoint) {
+        .has-product-actions {
+            .product-box {
+
+                .card-body {
+                    clip-path: inset(0);
+                }
+
+                .stretched-link::after {
+                    @include transition(top .3s ease-in-out);
+                }
+
+                .product-info {
+                    z-index: 1;
+                    margin-top: 0;
+                    padding-bottom: 0;
+                    @include transition(all .3s ease-in-out);
+                    background: $zen-product-listing-card-bg;
+                }
+
+                .product-action {
+                    opacity: 0;
+                    // Prevent using `visibility: hidden` because of focus handling on closing offcanvas
+                    position: absolute;
+                    bottom: 0;
+                    transform: translateY($offset);
+                    inset-inline: 0;
+                    pointer-events: none; // prevents transition from jumping between states
+                    width: 100%;
+                    @include transition(all .3s ease-in-out);
+
+                    @if $has-no-inner-padding {
+                        padding: 1rem; // needed to prevent button shadow expansion by card-body overflow hidden
+                    } @else {
+                        padding: $spacer; //needed to match the padding of .card-body
+                    }
+                }
+
+                &:hover,
+                &:focus-within {
+                    &:has(.product-action) {
+                        .stretched-link::after {
+                            top: $offset * -1;
+                            @include transition(top .3s ease-in-out);
+                        }
+
+                        .product-info {
+                            margin-top: $offset * -1;
+                            padding-bottom: $offset;
+
+                            // we need more space because of the PayPal button
+                            &:has(*[data-swag-paypal-express-button]) {
+                                margin-top: ($offset + 40) * -1;
+                                padding-bottom: $offset + 40;
+                            }
+                        }
+
+                        .product-action {
+                            opacity: 1;
+                            pointer-events: all;
+                            transform: translateY(0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Product action overlaying product info
+@if $zen-product-listing-card-actions == "overlayinfo" {
+    $offset: 75px;
+
+    .product-box {
+        overflow-y: hidden;
+
+        @include media-breakpoint-up($actionsBreakpoint) {
+            .product-action {
+                padding: $spacer;
+            }
+        }
+    }
+
+    @include media-breakpoint-up($actionsBreakpoint) {
+        .has-product-actions {
+            .product-box {
+                .product-action {
+                    position: absolute;
+                    bottom: 0;
+                    inset-inline: 0;
+                    width: 100%;
+                    margin-top: 0;
+                    transform: translateY($offset);
+                    // Prevent using `visibility: hidden` because of focus handling on closing offcanvas
+                    opacity: 0;
+                    @include transition(all .3s ease-in-out);
+                    pointer-events: none; // prevents transition from jumping between states
+                    background: $zen-product-listing-card-bg;
+
+                    // make sure to only create space if the product-action has elements
+                    &:has(*) {
+                        padding-top: .5rem;
+                    }
+
+                    @if $has-no-inner-padding {
+                        padding: 1rem; // needed to prevent button shadow expansion by card-body overflow hidden
+                    }
+                }
+
+                // Avoid `&:focus-within` selector since .product-action will overlay critical product information
+                &:hover {
+                    .product-action {
+                        opacity: 1;
+                        pointer-events: all;
+                        transform: translateY(0);
+                    }
+
+                    &:has(.product-action) {
+                        .product-price-info {
+                            .product-price-tax-link {
+                                visibility: hidden;
+                                pointer-events: none;
+                            }
+                        }
+                    }
+                }
+
+                // Use `:focus-within` selector here to show .product-action if there is any focus in it
+                .product-action:focus-within {
+                    opacity: 1;
+                    pointer-events: all;
+                    transform: translateY(0);
+
+                    .product-price-info {
+                        .product-price-tax-link {
+                            visibility: hidden;
+                            pointer-events: none;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Product action overlaying product image
+@if $zen-product-listing-card-actions == "overlay" {
+    $offset: 75px;
+
+    .product-image-wrapper {
+        .product-action {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            overflow: hidden;
+            @include transition(all .3s ease-in-out);
+            padding: $product-listing-card-spacer;
+            z-index: $stretched-link-z-index + 1; //needed to make actions accessible
+        }
+    }
+
+    @include media-breakpoint-up($actionsBreakpoint) {
+        .has-product-actions {
+            .product-box {
+                &:hover,
+                &:focus-within {
+                    .product-image-wrapper {
+                        .product-action {
+                            opacity: 1;
+                            transform: translateY(0);
+                            pointer-events: all;
+                        }
+
+                        @if $zen-product-listing-card-rating-position == "overlay-bottom-center" {
+                            // hide rating
+                            .product-rating {
+                                @if $zen-product-listing-card-actions != "default" {
+                                    opacity: 0;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .product-image-wrapper {
+            .product-rating {
+                + .overlay-product-actions {
+                    top: .5rem;
+                }
+            }
+
+            .buy-widget {
+                .is-quantity-input {
+                    .quantity-input-group {
+                        .form-number {
+                            @if $zen-layout-forms-style == "underlined" {
+                                border: none;
+
+                                @if is-not-transparent($zen-product-listing-card-bg) {
+                                    background-color: $zen-product-listing-card-bg;
+                                    color: color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color);
+                                } @else {
+                                    background-color: if(is-transparent($zen-container-bg), $body-bg, $zen-container-bg);
+                                    @include text-color-contrast;
+                                }
+                            }
+                        }
+
+                        .input-group-text {
+                            @if $zen-layout-forms-style == "underlined" {
+                                border: none;
+
+                                @if is-not-transparent($zen-product-listing-card-bg) {
+                                    background-color: $zen-product-listing-card-bg;
+                                    color: color-contrast($zen-product-listing-card-bg, $sw-text-color, $zen-light-text-color);
+                                } @else {
+                                    background-color: if(is-transparent($zen-container-bg), $body-bg, $zen-container-bg);
+                                    @include text-color-contrast;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @if $zen-product-listing-card-actions-mobile == "visible" {
+        @include media-breakpoint-down($actionsBreakpoint) {
+            .product-image-wrapper {
+                .product-rating {
+                    @include font-size($input-font-size); // needed for $input-height
+                    bottom: calc(#{$input-height} + (#{$product-listing-card-spacer} * 2));
+                }
+
+                .product-action {
+                    opacity: 1;
+                    pointer-events: all;
+                    transform: translateY(0);
+                }
+            }
+        }
+    }
+
+    @include media-breakpoint-up($actionsBreakpoint) {
+        .product-image-wrapper {
+            .product-action {
+                opacity: 0;
+                pointer-events: none; // prevents transition from jumping between states
+                transform: translateY($offset);
+            }
+        }
+    }
+}
+
+// cover switch
+.product-image-wrapper {
+    .cover-switch {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        margin: auto;
+        opacity: 0;
+    }
+}
+
+.js-animation-out {
+    .product-image-wrapper { // ... @compatibility - need to increase specifity because of maxia lazy loading
+        .product-image {
+            &:first-child {
+                @if $zen-product-listing-card-img-switch == "switch" {
+                    @include transition($zen-transition-opacity, $zen-transition-transform);
+                    opacity: 1;
+                }
+
+                @if $zen-product-listing-card-img-switch == "switch-fade" {
+                    @extend .zen-fade-in-top;
+                }
+
+                @if $zen-product-listing-card-img-switch == "switch-flip" {
+                    transform: rotateX(0);
+                    @extend .zen-flip-in-hor-bottom;
+                }
+
+                @if $zen-product-listing-card-img-switch == "switch-slide" {
+                    transform: translateY(0);
+                    filter: blur(0);
+                    visibility: visible;
+                    @extend .zen-slide-in-blurred-bottom;
+                }
+            }
+
+            &.cover-switch {
+                @if $zen-product-listing-card-img-switch == "switch" {
+                    @include transition($zen-transition-opacity, $zen-transition-transform);
+                    opacity: 0;
+                }
+
+                @if $zen-product-listing-card-img-switch == "switch-fade" {
+                    transform: translateY(-50px);
+                    @extend .zen-fadeout-top;
+                }
+
+                @if $zen-product-listing-card-img-switch == "switch-flip" {
+                    transform: rotateX(70deg);
+                    @extend .zen-flip--out-hor-top;
+                }
+
+                @if $zen-product-listing-card-img-switch == "switch-slide" {
+                    transform: translateY(-1000px) scaleY(2) scaleX(0.2);
+                    transform-origin: 50% 0;
+                    filter: blur(40px);
+                    @extend .zen-slide-out-blurred-top;
+                }
+            }
+        }
+    }
+}
+
+.js-animation-in {
+    .product-image {
+        &:first-child {
+            @if $zen-product-listing-card-img-switch == "switch" {
+                @include transition($zen-transition-opacity, $zen-transition-transform);
+                opacity: 0;
+            }
+
+            @if $zen-product-listing-card-img-switch == "switch-fade" {
+                transform: translateY(-50px);
+                @extend .zen-fadeout-top;
+            }
+
+            @if $zen-product-listing-card-img-switch == "switch-flip" {
+                transform: rotateX(70deg);
+                @extend .zen-flip--out-hor-top;
+            }
+
+            @if $zen-product-listing-card-img-switch == "switch-slide" {
+                transform: translateY(-1000px) scaleY(2) scaleX(0.2);
+                transform-origin: 50% 0;
+                filter: blur(40px);
+                @extend .zen-slide-out-blurred-top;
+            }
+        }
+
+        &.cover-switch {
+            @if $zen-product-listing-card-img-switch == "switch" {
+                @include transition($zen-transition-opacity, $zen-transition-transform);
+                opacity: 1;
+                transform: scale3d(1.1,1.1,1.1) translateZ(0);
+            }
+
+            @if $zen-product-listing-card-img-switch == "switch-fade" {
+                transform: translateY(0);
+                @extend .zen-fade-in-top;
+            }
+
+            @if $zen-product-listing-card-img-switch == "switch-flip" {
+                transform: rotateX(0);
+                @extend .zen-flip-in-hor-bottom;
+            }
+
+            @if $zen-product-listing-card-img-switch == "switch-slide" {
+                transform: translateY(0);
+                filter: blur(0);
+                visibility: visible;
+                @extend .zen-slide-in-blurred-bottom;
+            }
+        }
+    }
+}
+
+.product-badges {
+    pointer-events: none;
+
+    @if $has-no-inner-padding {
+        top: $spacer-md;
+        left: $spacer-md;
+    } @else {
+        top: $spacer-sm + 1rem;
+        left: $spacer-sm + 1rem;
+    }
+
+    .badge {
+        display: flex;
+        @include border-radius($zen-layout-button-radius * 1px);
+        pointer-events: initial;
+        float: left;
+        clear: both;
+        line-height: rem($zen-product-badge-font-size + 10);
+        height: rem($zen-product-badge-font-size + 10);
+        @include font-size(px($zen-product-badge-font-size));
+        padding: px($zen-product-badge-padding-horizontal - 10) px($zen-product-badge-padding-horizontal);
+        margin-left: px($zen-product-badge-margin-left);
+
+        .icon {
+            width: 14px;
+            height: 14px;
+            color: #fff;
+            margin-right: 5px;
+
+            > svg {
+                top: 0;
+            }
+        }
+    }
+}
+
+.badge-discount {
+    color: color-contrast($sw-color-danger, $black, $white);
+}
+
+.badge-topseller {
+    color: color-contrast($sw-color-warning, $black, $white);
+}
+
+.badge-new {
+    color: color-contrast($sw-color-success, $black, $white);
+}

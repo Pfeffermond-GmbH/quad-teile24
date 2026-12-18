@@ -1,0 +1,114 @@
+{% sw_extends '@Storefront/storefront/page/content/index.html.twig' %}
+
+{% set activeResult = shopware.navigation %}
+{% set category = page.category %}
+
+{# shopware-block: 4ce15c261f44b75a316ef9b0b1c4fb084ae81cd0b2fd00ea4f8030dddc263aac@v6.6.10.1 #}
+{% block base_main_inner %}
+    <div class="container-main">
+        {# shopware-block: a2b6250f9af436bc33f7cbc560f2f6515948e771b48023a23814fb3001ec5953@v6.6.10.1 #}
+        {% block page_content %}
+            {% set cmsPageSections = page.landingPage ? page.landingPage.cmsPage.sections : page.cmsPage.sections %}
+
+            {# ... @zenit - checks if custom zen-breadcrumb is in use #}
+            {% set defaultBreadcrumbs = true %}
+            {% for section in cmsPageSections %}
+                {% for block in section.blocks %}
+                    {% if block.type == 'zen-breadcrumb' %}
+                        {% set defaultBreadcrumbs = false %}
+                    {% endif %}
+                {% endfor %}
+            {% endfor %}
+
+            {% if theme_config("zen-category-header-position") == 'absolute'
+                or (theme_config("zen-category-header-position") == 'relative' and zenCustomFields.category.zenit_horizon_category_header_position == 'absolute') %}
+                {% set sectionCategoryOverlay = true %}
+            {% endif %}
+
+            {% if theme_config("zen-category-hero")|default(false) is same as (true) and zenCustomFields.category.zenit_horizon_category_image != 'hide'
+                or ( theme_config("zen-category-hero")|default(false) is same as (false) and (zenCustomFields.category.zenit_horizon_category_image == 'display') ) %}
+                {% set allowHeroSection = true %}
+            {% endif %}
+
+            {# ... @zenit - checks if there is either a category image or a
+            section image to prevent unwanted hero-sections #}
+            {% set hasHeroImage = false %}
+            {% if allowHeroSection %}
+                {% set categoryMedia = category.media %}
+
+                {% if categoryMedia %}
+                    {% set hasHeroImage = true %}
+                {% else %}
+                    {# ... @zenit - there is no category media, so we have to check if there exists any fallback #}
+                    {% for section in cmsPageSections %}
+                        {% if loop.index == 1 %}
+                            {% set sectionBgImg = section.backgroundMedia|sw_encode_media_url %}
+
+                            {% if sectionBgImg %}
+                                {% set hasHeroImage = true %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            {% endif %}
+
+            {% set hasHeroColor = false %}
+            {% if allowHeroSection %}
+                {% set categoryColor = zenCustomFields.category.zenit_horizon_category_image_color is not empty %}
+
+                {% if categoryColor %}
+                    {% set hasHeroColor = true %}
+                {% else %}
+                    {# ... @zenit - there is no category color, so we have to check if there exists any fallback #}
+                    {% for section in cmsPageSections %}
+                        {% if loop.index == 1 %}
+                            {% set sectionBgColor = section.backgroundColor %}
+
+                            {% if sectionBgColor %}
+                                {% set hasHeroColor = true %}
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            {% endif %}
+
+            {% if hasHeroColor is same as (true) or hasHeroImage is same as (true) %}
+                {% set isHeroSection = true %}
+            {% endif %}
+
+            {# ... @zenit - if not a hero section #}
+            {% if isHeroSection is not same as (true) and defaultBreadcrumbs %}
+                {# shopware-block: 683582296ecba4d5b0986b32bc195a16750253587e4fb468da4cc452bbacb2f1@v6.6.10.1 #}
+                {% block cms_breadcrumb %}
+                    {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
+                        context: context,
+                        themeIconConfig: themeIconConfig,
+                        categoryId: shopware.navigation.id,
+                    } only %}
+                {% endblock %}
+            {% endif %}
+
+            {# shopware-block: 1407733c84d7ce28d5d3e2917f696b2810e6d730cfcd75e06b44374c5e4a49c5@v6.6.6.1 #}
+            {% block cms_content %}
+                {% set cmsPage = page.landingPage ? page.landingPage.cmsPage : page.cmsPage %}
+                {% set cmsPageClasses = ('cms-page ' ~ cmsPage.cssClass|striptags)|trim %}
+                {% set landingPage = page.landingPage ? page.landingPage : {} %}
+
+                <div class="{{ cmsPageClasses }}">
+                    {# shopware-block: 8933033049669b6cc5b274064f2b4f87896f0e8b0aa4ade0fa53d0f141225acb@v6.6.6.1 #}
+                    {% block page_content_blocks %}
+                        {% sw_include '@Storefront/storefront/page/content/detail.html.twig' with {
+                            cmsPage: cmsPage,
+                            landingPage: landingPage,
+                            defaultBreadcrumbs: defaultBreadcrumbs,
+                            sectionCategoryOverlay: sectionCategoryOverlay,
+                            hasHeroImage: hasHeroImage,
+                            hasHeroColor: hasHeroColor,
+                            isHeroSection: isHeroSection
+                        } %}
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

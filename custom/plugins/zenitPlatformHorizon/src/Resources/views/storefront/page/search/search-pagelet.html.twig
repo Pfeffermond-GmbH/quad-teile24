@@ -1,0 +1,30 @@
+{% sw_extends '@Storefront/storefront/page/search/search-pagelet.html.twig' %}
+
+{# shopware-block: fa8e66070340ca995767e175086a2f98bc7d43c99c6be0ff73bb5527db88132d@v6.6.6.1 #}
+{% block element_product_listing_wrapper %}
+    {% set boxLayout = theme_config("zen-search-product-box-layout-type")|default('minimal') %}
+
+    {% sw_include '@Storefront/storefront/element/cms-element-sidebar-filter.html.twig' with {
+        listing: page.listing,
+        sidebar: false
+    } %}
+
+    {# ... @zenit - add scroll listing animaton here instead in listing.html.twig
+    to prevent invisible products if any other extension uses listing.html.twig in another context #}
+    {% if theme_config('zen-layout-scroll-listing-animation') %}
+        {% set scrollAnimationClasses = 'zen-animate-listing' %}
+    {% endif %}
+
+    {# ... @zenit - add boxLayout, scrollAnimationClasses #}
+    {% sw_include '@Storefront/storefront/component/product/listing.html.twig' with {
+        searchResult: page.listing,
+        dataUrl: path('widgets.search.pagelet.v2'),
+        filterUrl: path('widgets.search.filter'),
+        params: { search: page.searchTerm },
+        sidebar: 0,
+        boxLayout: boxLayout,
+        displayMode: '',
+        ariaLiveUpdates: true,
+        scrollAnimationClasses: scrollAnimationClasses
+    } %}
+{% endblock %}

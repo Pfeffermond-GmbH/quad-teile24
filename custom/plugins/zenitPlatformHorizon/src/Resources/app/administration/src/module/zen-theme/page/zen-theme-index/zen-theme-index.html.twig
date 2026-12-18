@@ -1,0 +1,366 @@
+{% block zen_theme_horizon_index %}
+    <sw-page class="zen-theme-horizon-index">
+
+        {% block zen_theme_horizon_index_toolbar %}
+            <template #smart-bar-header v-if="themes">
+                <h2>
+                    <img v-if="!!plugin.icon"
+                         class="sw-plugin-box__icon"
+                         :src="`data:image/png;base64, ${plugin.icon}`" />
+
+                    {{ plugin.label }}
+
+                    <sw-label v-if="!!plugin.version" size="medium" appearance="pill" :ghost="false" :caps="false">
+                        {{ plugin.version }}
+                    </sw-label>
+                </h2>
+            </template>
+        {% endblock %}
+
+        <template #smart-bar-actions>
+            <mt-button
+                v-if="!!plugin.upgradeVersion"
+                variant="critical"
+                size="default"
+                @click="$router.push({ name: 'sw.extension.my-extensions.listing.theme' })"
+            >
+               {{ $t('zen-theme-horizon.general.updateAvailable') }} {{ plugin.upgradeVersion }}
+            </mt-button>
+        </template>
+
+        {% block zen_theme_horizon_index_content %}
+            <template #content>
+                <mt-loader v-if="isLoading" />
+
+                <sw-card-view>
+                    <div class="zen-tabs">
+                        {% block zen_theme_horizon_index_content_tabs %}
+                            <mt-tabs
+                                position-identifier="zen-theme-horizon-index-tabs"
+                                class="sw-settings__tabs zen-theme-horizon-index__tabs"
+                                vertical="true"
+                                :items="tabItems"
+                                :default-item="defaultTabItem"
+                                @new-item-active="setActiveTabItem"
+                            />
+                        {% endblock %}
+
+                        <div class="zen-tabs-content">
+                            {% block zen_theme_horizon_index_content_slots %}
+                                {% block zen_theme_horizon_index_content_slot_styling %}
+                                    <slot name="styling">
+                                        <div class="zen-theme-horizon-index__styling" v-show="activeTabItem === 'styling'">
+                                            <h3>{{ $t('zen-theme-horizon.styling.salesChannel') }}</h3>
+
+                                            <template v-if="hasSalesChannel">
+                                                <div class="zen-theme-horizon-index__styling-grid">
+                                                    <template v-for="(theme, index) in themes">
+                                                        <div class="zen-theme-horizon-index__grid-item" v-for="salesChannel in theme.salesChannels">
+                                                            <div class="zen-theme-horizon-index__grid-item-labels">
+                                                                <router-link
+                                                                    :to="{ name: 'sw.sales.channel.detail.theme', params: { id: salesChannel.id } }"
+                                                                    :title="$t(`zen-theme-horizon.sales-channel-actions.view`)"
+                                                                    class="zen-theme-horizon-index__saleschannel-link">
+
+                                                                    <sw-label variant="info" size="small" appearance="default" :ghost="false" :caps="false">
+                                                                        {{ salesChannel.translated.name }}
+                                                                    </sw-label>
+                                                                </router-link>
+
+                                                                <sw-label v-if="theme.parentThemeId" variant="warning" size="small" appearance="default" :ghost="false" :caps="false">
+                                                                    {{ $t('zen-theme-horizon.styling.childThemeLabel') }}
+                                                                </sw-label>
+                                                            </div>
+
+                                                            <sw-theme-list-item
+                                                                :theme="theme"
+                                                                :key="theme.id"
+                                                                @item-click="openThemeConfig(theme.id)">
+
+                                                                <sw-context-button slot="contextMenu"
+                                                                                   class="sw-theme-list-item__options">
+
+                                                                    <sw-context-menu-item
+                                                                        class="sw-theme-list-item__option-preview"
+                                                                        @click="openThemeConfig(theme.id)">
+
+                                                                        {{ $t('zen-theme-horizon.sales-channel-actions.edit') }}
+                                                                    </sw-context-menu-item>
+
+                                                                    <sw-context-menu-item
+                                                                        class="sw-theme-list-item__option-preview"
+                                                                        :routerLink="{ name: 'sw.sales.channel.detail.theme', params: { id: salesChannel.id } }">
+
+                                                                        {{ $t('zen-theme-horizon.sales-channel-actions.view') }}
+                                                                    </sw-context-menu-item>
+
+                                                                </sw-context-button>
+
+                                                            </sw-theme-list-item>
+                                                        </div>
+                                                    </template>
+                                                </div>
+                                            </template>
+
+                                            <template v-if="!hasSalesChannel">
+                                                <mt-banner variant="warning">
+                                                    <span v-html="$t('zen-theme-horizon.styling.noSalesChannel')"></span>
+                                                </mt-banner>
+                                            </template>
+                                        </div>
+                                    </slot>
+                                {% endblock %}
+
+                                {% block zen_theme_horizon_index_content_slot_settings %}
+                                    <slot name="settings">
+                                        <div class="zen-theme-settings" v-show="activeTabItem === 'settings'">
+                                            <mt-card
+                                                hero
+                                                class="sw-settings__card--hero"
+                                                position-identifier="zen-theme-settings-card"
+                                                :title="$t('zen-theme-horizon.settings.title')"
+                                            >
+                                                <p style="">{{ $t('zen-theme-horizon.settings.introText') }}</p>
+                                                <div class="zen-theme-horizon-index__settings-grid">
+                                                    {% block zen_theme_horizon_index_content_slot_settings_inner %}
+                                                        <sw-settings-item v-if="plugin.upgradeVersion" :label="$t('zen-theme-horizon.settings.updateAvailable')" :to="{ name: 'sw.extension.my-extensions.listing.theme' }">
+                                                            <template #icon>
+                                                                <mt-icon
+                                                                    name="regular-sync"
+                                                                    size="16px"
+                                                                />
+                                                            </template>
+                                                        </sw-settings-item>
+
+                                                        <sw-settings-item v-if="plugin.name" :label="$t('zen-theme-horizon.settings.config')" :to="{ name: 'sw.extension.config', params: { namespace: plugin.name } }">
+                                                            <template #icon>
+                                                                <mt-icon
+                                                                    name="regular-cog"
+                                                                    size="16px"
+                                                                />
+                                                            </template>
+                                                        </sw-settings-item>
+
+                                                        <sw-settings-item v-if="plugin.name" :label="$t('zen-theme-horizon.settings.configCustomCss')" :to="{ name: 'sw.extension.config', params: { namespace: plugin.name } }">
+                                                            <template #icon>
+                                                                <mt-icon
+                                                                    name="regular-code"
+                                                                    size="16px"
+                                                                />
+                                                            </template>
+                                                        </sw-settings-item>
+
+                                                        <sw-settings-item v-if="plugin.name" :label="$t('zen-theme-horizon.settings.configCustomJs')" :to="{ name: 'sw.extension.config', params: { namespace: plugin.name } }">
+                                                            <template #icon>
+                                                                <mt-icon
+                                                                    name="regular-code"
+                                                                    size="16px"
+                                                                />
+                                                            </template>
+                                                        </sw-settings-item>
+                                                    {% endblock %}
+                                                </div>
+                                            </mt-card>
+                                        </div>
+                                    </slot>
+                                {% endblock %}
+
+                                {% block zen_theme_horizon_index_content_slot_documentation %}
+                                    <slot name="documentation">
+                                        <div class="zen-theme-documentation" v-show="activeTabItem === 'documentation'">
+                                            <mt-card
+                                                hero
+                                                class="sw-settings__card--hero"
+                                                position-identifier="zen-theme-start-card"
+                                                :title="$t('zen-theme-horizon.start.title')"
+                                            >
+                                                <div class="zen-theme-horizon-index__documentation-grid">
+                                                    {% block zen_theme_horizon_index_content_slot_documentation_inner %}
+                                                        <a href="https://firstSteps.zenit.design" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
+                                                            <div class="sw-settings-item__icon background--enabled">
+                                                                <mt-icon
+                                                                    name="regular-flag"
+                                                                    size="16px"
+                                                                />
+                                                            </div>
+                                                            <span class="sw-settings-item__label">
+                                                            {{ $t('zen-theme-horizon.start.firstSteps') }}
+                                                        </span>
+                                                        </a>
+
+                                                        <sw-settings-item v-if="demoDataPlugin" :label="$t('zen-theme-horizon.start.demoData')" :to="{ name: 'zen.demodata.index'}">
+                                                            <template #icon>
+                                                                <mt-icon
+                                                                    name="regular-database"
+                                                                    size="16px"
+                                                                />
+                                                            </template>
+                                                        </sw-settings-item>
+
+                                                        <a v-if="!demoDataPlugin" href="https://demodata.zenit.design/" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
+                                                            <div class="sw-settings-item__icon background--enabled">
+                                                                <mt-icon
+                                                                    name="regular-database"
+                                                                    size="16px"
+                                                                />
+                                                            </div>
+                                                            <span class="sw-settings-item__label">
+                                                            {{ $t('zen-theme-horizon.start.demoData') }}
+                                                        </span>
+                                                        </a>
+
+                                                        <a href="https://sets.zenit.design" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
+                                                            <div class="sw-settings-item__icon background--enabled">
+                                                                <mt-icon
+                                                                    name="regular-download"
+                                                                    size="16px"
+                                                                />
+                                                            </div>
+                                                            <span class="sw-settings-item__label">
+                                                            {{ $t('zen-theme-horizon.start.sets') }}
+                                                        </span>
+                                                        </a>
+                                                    {% endblock %}
+                                                </div>
+                                            </mt-card>
+
+                                            <mt-card
+                                                hero
+                                                class="sw-settings__card--hero"
+                                                position-identifier="zen-theme-links-card"
+                                                :title="$t('zen-theme-horizon.links.title')"
+                                            >
+                                                <div class="zen-theme-horizon-index__documentation-grid">
+                                                    {% block zen_theme_horizon_index_content_slot_documentation_inner %}
+                                                        <a href="https://basicSettings.zenit.design" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
+                                                            <div class="sw-settings-item__icon background--enabled">
+                                                                <mt-icon
+                                                                    name="regular-files"
+                                                                    size="16px"
+                                                                />
+                                                            </div>
+                                                            <span class="sw-settings-item__label">
+                                                            {{ $t('zen-theme-horizon.links.basics') }}
+                                                        </span>
+                                                        </a>
+
+                                                        <a href="https://childtheme.zenit.design" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
+                                                            <div class="sw-settings-item__icon background--enabled">
+                                                                <mt-icon
+                                                                    name="regular-duplicate"
+                                                                    size="16px"
+                                                                />
+                                                            </div>
+                                                            <span class="sw-settings-item__label">
+                                                            {{ $t('zen-theme-horizon.links.childTheme') }}
+                                                        </span>
+                                                        </a>
+
+                                                        <a href="https://fonts.zenit.design" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
+                                                            <div class="sw-settings-item__icon background--enabled">
+                                                                <mt-icon
+                                                                    name="regular-language-alt"
+                                                                    size="16px"
+                                                                />
+                                                            </div>
+                                                            <span class="sw-settings-item__label">
+                                                            {{ $t('zen-theme-horizon.links.fonts') }}
+                                                        </span>
+                                                        </a>
+
+                                                        <a href="https://docs.shopware.com/de/shopware-6-de/Inhalte/themes?category=shopware-6-de/inhalte" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
+                                                            <div class="sw-settings-item__icon background--enabled">
+                                                                <mt-icon
+                                                                    name="regular-files"
+                                                                    size="16px"
+                                                                />
+                                                            </div>
+                                                            <span class="sw-settings-item__label">
+                                                            {{ $t('zen-theme-horizon.links.swThemeDoc') }}
+                                                        </span>
+                                                        </a>
+                                                    {% endblock %}
+                                                </div>
+                                            </mt-card>
+
+                                            <mt-card
+                                                hero
+                                                class="sw-settings__card--hero"
+                                                position-identifier="zen-theme-support-card"
+                                                :title="$t('zen-theme-horizon.support.title')"
+                                            >
+                                                <div class="zen-theme-horizon-index__support-grid">
+                                                    {% block zen_theme_horizon_index_content_slot_support_inner %}
+                                                        <a v-if="!!plugin.translated && !!plugin.translated.supportLink" :href="plugin.translated.supportLink" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
+                                                            <div class="sw-settings-item__icon background--enabled">
+                                                                <mt-icon
+                                                                    name="regular-question-circle-s"
+                                                                    size="16px"
+                                                                />
+                                                            </div>
+                                                            <span class="sw-settings-item__label">
+                                                            {{ $t('zen-theme-horizon.support.support') }}
+                                                        </span>
+                                                        </a>
+
+                                                        <a href="https://theme.zenit.design" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
+                                                            <div class="sw-settings-item__icon background--enabled">
+                                                                <mt-icon
+                                                                    name="regular-files"
+                                                                    size="16px"
+                                                                />
+                                                            </div>
+                                                            <span class="sw-settings-item__label">
+                                                            {{ $t('zen-theme-horizon.support.docs') }}
+                                                        </span>
+                                                        </a>
+
+                                                        <a href="https://faq.zenit.design" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
+                                                            <div class="sw-settings-item__icon background--enabled">
+                                                                <mt-icon
+                                                                    name="regular-list"
+                                                                    size="16px"
+                                                                />
+                                                            </div>
+                                                            <span class="sw-settings-item__label">
+                                                            {{ $t('zen-theme-horizon.support.faq') }}
+                                                        </span>
+                                                        </a>
+                                                    {% endblock %}
+                                                </div>
+                                            </mt-card>
+
+                                            <mt-banner variant="info">
+                                                <span v-html="$t('zen-theme-horizon.support.introText')"></span>
+                                            </mt-banner>
+                                            <mt-banner variant="info">
+                                                <span v-html="$t('zen-theme-horizon.links.hint0')"></span>
+                                            </mt-banner>
+                                            <mt-banner variant="info">
+                                                <span v-html="$t('zen-theme-horizon.links.hint1')"></span>
+                                            </mt-banner>
+                                            <mt-banner variant="info">
+                                                <span v-html="$t('zen-theme-horizon.links.hint2')"></span>
+                                            </mt-banner>
+                                        </div>
+                                    </slot>
+                                {% endblock %}
+                            {% endblock %}
+                        </div>
+                    </div>
+
+                    <div class="zen-theme-horizon-index__footer">
+                        <p class="zen-theme-horizon-index__footer-text">{{ $t('zen-theme-horizon.general.footerText') }}</p>
+                        <a class="zen-theme-horizon-index__footer-logo" v-if="!!plugin.translated && !!plugin.translated.manufacturerLink" :href="plugin.translated.manufacturerLink" target="_blank" rel="noopener">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24" width="22" viewBox="0 0 24 24">
+                                <path fill="#1E6583" d="M0.9,22.8C0.4,23.5,0,23.3,0,22.5V5.7c0-0.8,0.7-1.5,1.5-1.5h12c0.8,0,1.1,0.5,0.6,1.2L0.9,22.8z M24,18.3
+                                    c0,0.8-0.7,1.5-1.5,1.5h-12c-0.8,0-1.1-0.5-0.6-1.2L23.1,1.2C23.6,0.5,24,0.7,24,1.5V18.3z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </sw-card-view>
+
+            </template>
+        {% endblock %}
+    </sw-page>
+{% endblock %}

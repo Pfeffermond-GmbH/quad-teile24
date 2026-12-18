@@ -1,0 +1,20 @@
+{% sw_extends '@Storefront/storefront/component/product/card/wishlist.html.twig' %}
+
+{# shopware-block: 4b4052b2fb2a21da13478c46c112beaf967df7d3673d0f3e7a42137ffed716a3@v6.6.10.1 #}
+{% block component_product_wishlist_button %}
+    {# ... needed here after sorting #}
+    {% set dataBsPlacementAttr = 'data-bs-placement' %}
+
+    <button
+        class="product-wishlist-{{ productId }} product-wishlist-action{% if appearance == 'circle' %}-circle product-wishlist-btn btn{% endif %} product-wishlist-not-added product-wishlist-loading z-2"
+        title="{{ 'listing.addToWishlist'|trans|sw_sanitize }}"
+        {% if tooltip %}
+            data-zen-toggle="tooltip"
+            data-bs-placement="{{ tooltipPlacement|default('left') }}"
+        {% endif %}
+        data-add-to-wishlist="true"
+        data-add-to-wishlist-options="{{ addToWishlistOptions|json_encode }}"
+    >
+        {{ sw_block('component_product_wishlist_icon') }}
+    </button>
+{% endblock %}

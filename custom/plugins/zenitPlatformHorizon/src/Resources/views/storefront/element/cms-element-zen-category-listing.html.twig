@@ -1,0 +1,237 @@
+{% block zen_element_category_listing %}
+    {% set config = element.fieldConfig.elements %}
+    {% set blockId = block.id %}
+    {% set customNavigationTree = [] %}
+
+    {% set viewportKeys = ['XS', 'SM', 'MD', 'LG', 'XL', 'XXL'] %}
+    {% set viewports = [] %}
+    {% set fractionalViewports = [] %}
+    {% set items = {} %}
+
+    {% set elementColumns = {
+        'xs': config.itemsXS.value|round|default(1),
+        'sm': config.itemsSM.value|round|default(2),
+        'md': config.itemsMD.value|round|default(3),
+        'lg': config.itemsLG.value|round|default(3),
+        'xl': config.itemsXL.value|round|default(4),
+        'xxl': config.itemsXXL.value|round|default(4),
+    } %}
+
+    {# we double the number of columns for later calculations if "next-to-image" is selected, because the image will only takes up 50% of its column #}
+    {% if config.textPosition.value == 'next-to-image' %}
+        {% set elementColumns = {
+            'xs': elementColumns.xs * 2,
+            'sm': elementColumns.sm * 2,
+            'md': elementColumns.md * 2,
+            'lg': elementColumns.lg * 2,
+            'xl': elementColumns.xl * 2,
+            'xxl': elementColumns.xxl * 2,
+        } %}
+    {% endif %}
+
+    {% set removeHiddenCategories = not config.showHiddenCategories.value|default(false) %}
+
+    {% for key in viewportKeys %}
+        {% set sliderValue = config['slider' ~ key].value|default(null) %}
+        {% set itemValue = config['items' ~ key].value|default(null) %}
+
+        {% if sliderValue is not null %}
+            {% set viewports = [key]|merge(viewports) %}
+        {% endif %}
+
+        {% if itemValue is not null and itemValue != (itemValue // 1) %}
+            {% set fractionalViewports = [key]|merge(fractionalViewports) %}
+        {% endif %}
+
+        {% if itemValue is not null %}
+            {% set items = items|merge({(key|lower) : itemValue}) %}
+        {% endif %}
+    {% endfor %}
+
+    {% if config.customEntryPoint.value is same as (true) and config.category.value %}
+        {% set customNavigationTree = [] %}
+        {% set customEntryPoints = config.category.value %}
+
+        {% if customEntryPoints is not iterable %}
+            {% set customEntryPoints = [customEntryPoints] %}
+        {% endif %}
+
+        {% for customEntryPoint in customEntryPoints %}
+            {# ... @zenit - getCategoryById is needed because not every category is present in the navigation tree  #}
+            {% set customNavigationTree = (customNavigationTree ?? [])|merge(getCategoryById(customEntryPoint, context, {
+                removeHiddenCategories: removeHiddenCategories,
+                returnAsTree: false,
+                loadFirstLevelOnly: true
+            }).children ?? []) %}
+        {% endfor%}
+
+
+    {% elseif config.customCategoryList.value is same as (true) and config.categoryList.value %}
+        {% set customNavigationTree = [] %}
+        {% set customCategoryList = config.categoryList.value %}
+
+        {% if customCategoryList is not iterable %}
+            {% set customCategoryList = [customCategoryList] %}
+        {% endif %}
+
+        {% for customCategory in customCategoryList %}
+            {# ... @zenit - getCategoryById is needed because not every category is present in the navigation tree  #}
+            {% set customNavigationTree = (customNavigationTree ?? [])|merge([getCategoryById(customCategory, context, {
+                removeHiddenCategories: removeHiddenCategories,
+                returnAsTree: false,
+                loadChildren: false
+            })]) %}
+        {% endfor%}
+    {% else %}
+        {% set customNavigationTree = getCategoryById(shopware.navigation.id, context, {
+            removeHiddenCategories: removeHiddenCategories,
+            returnAsTree: false,
+            loadFirstLevelOnly: true
+        }).children %}
+    {% endif %}
+
+    {# ... @zenit - ensure that customNavigationTree is not null|empty #}
+    {% if customNavigationTree is not empty %}
+        {% set configListingColumns = [
+            'col-' ~ 12 / config.itemsXS.value|round|default(1),
+            'col-sm-' ~ 12 / config.itemsSM.value|round|default(2),
+            'col-md-' ~ 12 / config.itemsMD.value|round|default(3),
+            'col-lg-' ~ 12 / config.itemsLG.value|round|default(3),
+            'col-xl-' ~ 12 / config.itemsXL.value|round|default(4),
+            'col-xxl-' ~ 12 / config.itemsXXL.value|round|default(4)
+        ] %}
+
+        {% set sidebar = sectionType == 'sidebar' %}
+
+        {% if sidebar %}
+            {% set configListingColumns = [
+                'col-' ~ 12 / config.itemsXS.value|round|default(1),
+                'col-sm-' ~ 12 / config.itemsSM.value|round|default(2),
+            ] %}
+        {% endif %}
+
+        {# ... @zenit - replace dot by underscore because of grid of five #}
+        {% set configListingColumns = configListingColumns|join(',')|replace({'.': '_'})|split(',') %}
+        {% set listingColumns = configListingColumns|join(' ') %}
+
+        {% set isColumnReverse = config.textPosition.value == 'next-to-image' and config.textHorizontalAlign.value == 'center' and config.textVerticalAlign.value == 'flex-start' %}
+        {% set isColumn = config.textPosition.value == 'next-to-image' and config.textHorizontalAlign.value == 'center' and config.textVerticalAlign.value == 'flex-end' %}
+        {% set isRowReverse = config.textPosition.value == 'next-to-image' and config.textHorizontalAlign.value == 'flex-start' %}
+        {% set isRow = config.textPosition.value == 'next-to-image' and config.textHorizontalAlign.value == 'flex-end' %}
+
+        {% set customClasses = config.customClasses.value %}
+
+        {% set elemClasses = [
+            'hover-text-' ~ config.textHover.value,
+            'hover-image-' ~ config.imageHover.value
+        ] %}
+
+        {% if config.layout.value != 'image' %}
+            {% set elemClasses = [
+                'is-text-' ~ config.textPosition.value
+            ]|merge(elemClasses) %}
+        {% endif %}
+
+        {% set nameClasses = [
+            'zen-font-family-' ~ config.fontFamily.value
+        ] %}
+
+        {% set animationClasses = [
+            config.animationIn.value != 'none' ? 'animation-in-' ~ config.animationIn.value : null,
+            config.animationOut.value != 'none' ? 'animation-out-' ~ config.animationOut.value : null
+        ] | filter(item => item is not null) %}
+
+        {% set elementBorderRadius = config.elementBorderRadius.value ? config.elementBorderRadiusTopLeft.value ~ ' ' ~ config.elementBorderRadiusTopRight.value ~ ' ' ~ config.elementBorderRadiusBottomRight.value ~ ' ' ~ config.elementBorderRadiusBottomLeft.value : null %}
+        {% set commonBorderRadius = config.imageBorderRadius.value ? config.imageBorderRadiusTopLeft.value ~ ' ' ~ config.imageBorderRadiusTopRight.value ~ ' ' ~ config.imageBorderRadiusBottomRight.value ~ ' ' ~ config.imageBorderRadiusBottomLeft.value : null %}
+
+        {% set gutterNumber = config.gutter.value|intval %}
+
+        {% set rowStyles = {
+            '--bs-gutter-x': config.gutter.value,
+            '--bs-gutter-y': config.gutter.value,
+        } | filter(item => item is not null) %}
+
+        {% set boxStyles = {
+            '--zen-cms-box-background': config.elementBackgroundColor.value ? config.elementBackgroundColor.value|default('transparent') : null,
+            '--zen-cms-box-border-width': config.elementBorder.value ? config.elementBorderWidth.value : null,
+            '--zen-cms-box-border-style': config.elementBorder.value ? config.elementBorderStyle.value : null,
+            '--zen-cms-box-border-color': config.elementBorder.value ? config.elementBorderColor.value : null,
+            '--zen-cms-box-border-radius': config.elementBorderRadius.value ? config.elementBorderRadiusTopLeft.value ~ ' ' ~ config.elementBorderRadiusTopRight.value ~ ' ' ~ config.elementBorderRadiusBottomRight.value ~ ' ' ~ config.elementBorderRadiusBottomLeft.value : null,
+            '--zen-cms-box-box-shadow-color': config.elementBackgroundColor.value ? config.elementBackgroundColor.value|default('transparent') : null,
+            '--zen-cms-box-padding': config.elementPaddings.value ? config.elementPaddingTop.value ~ ' ' ~ config.elementPaddingRight.value ~ ' ' ~ config.elementPaddingBottom.value ~ ' ' ~ config.elementPaddingLeft.value : null,
+        } | filter(item => item is not null) %}
+
+        {% set cardStyles = {
+            '--zen-cms-card-flex-direction': (
+                isColumnReverse ? 'column-reverse' :
+                isColumn ? 'column' :
+                isRowReverse ? 'row-reverse' :
+                isRow ? 'row' :
+                null
+            ),
+            '--zen-cms-card-border-radius': commonBorderRadius,
+        } | filter(item => item is not null) %}
+
+        {% set linkStyles = {
+            '--zen-cms-box-border-radius': elementBorderRadius ?: commonBorderRadius
+        } | filter(item => item is not null) %}
+
+        {% set imgStyles = {
+            '--zen-cms-img-object-position': config.imageHorizontalAlign.value|default('center') ~ ' ' ~ config.imageVerticalAlign.value|default('center')
+        } | filter(item => item is not null) %}
+
+        {% set imgContainerStyles = {
+            '--zen-cms-img-container-border-radius': commonBorderRadius,
+            'min-height': (config.minHeight.value and config.textPosition.value != 'next-to-image' and config.layout.value != 'text') ? config.minHeight.value : null,
+            'height': (config.minHeight.value and config.textPosition.value == 'next-to-image' or config.layout.value == 'image') ? config.minHeight.value : null,
+            'flex': (isRow or isRowReverse) ? '1 1 auto' : null
+        } | filter(item => item is not null) %}
+
+        {% set overlayStyles = {
+            '--zen-cms-overlay-background': config.overlay.value ? config.overlayColor.value|default('transparent') : null,
+            '--zen-cms-overlay-opacity': config.overlay.value ? config.overlayOpacity.value|default('0%') : null,
+            '--zen-cms-overlay-border-radius': config.overlay.value and config.imageBorderRadius.value ? commonBorderRadius : null,
+            'background': config.gradientOverlay.value ? 'linear-gradient(' ~ config.gradientAngle.value ~ ',' ~ config.overlayColor.value|default('transparent')  ~ ', transparent)'
+        } | filter(item => item is not null) %}
+
+        {% set labelContainerStyles = {
+            '--zen-cms-label-container-min-height': (config.minHeight.value and config.textPosition.value != 'next-to-image' and config.layout.value != 'text' ) ? config.minHeight.value : null,
+            '--zen-cms-label-container-align-items': config.textVerticalAlign.value|default('flex-start'),
+            '--zen-cms-label-container-justify-content': config.textHorizontalAlign.value|default('flex-start'),
+            '--zen-cms-label-container-flex': (config.textMinWidth.value or config.textMaxWidth.value) ? '0 0 auto' : '1'
+        } | filter(item => item is not null) %}
+
+        {% set labelStyles = {
+            '--zen-cms-label-font-size-max': config.fontSize.value,
+            '--zen-cms-label-border-radius': config.textBorderRadius.value ? config.textBorderRadiusTopLeft.value ~ ' ' ~ config.textBorderRadiusTopRight.value ~ ' ' ~ config.textBorderRadiusBottomRight.value ~ ' ' ~ config.textBorderRadiusBottomLeft.value : null,
+            '--zen-cms-label-padding': config.textPaddings.value ? config.textPaddingTop.value ~ ' ' ~ config.textPaddingRight.value ~ ' ' ~ config.textPaddingBottom.value ~ ' ' ~ config.textPaddingLeft.value : null,
+            '--zen-cms-label-color': config.textColor.value,
+            '--zen-cms-label-background': config.textBackgroundColor.value,
+            '--zen-cms-label-backdrop-filter': config.textBackgroundBlur.value ? "blur(#{config.textBackgroundBlur.value})" : null,
+            '--zen-cms-label-text-align': config.textAlign.value,
+            '--zen-cms-label-font-weight': config.fontWeight.value,
+            width: ((isRow or isRowReverse) and (config.textMinWidth.value or config.textMaxWidth.value)) ? '100%' : null
+        } | filter(item => item is not null) %}
+
+        {% set textConditionalStyles = {
+            margin: config.textMargins.value ? config.textMarginTop.value ~ ' ' ~ config.textMarginRight.value ~ ' ' ~ config.textMarginBottom.value ~ ' ' ~ config.textMarginLeft.value : null,
+            width: config.textMinWidth.value and config.textMaxWidth.value ? 'clamp(' ~ config.textMinWidth.value ~ ', 50%, ' ~ config.textMaxWidth.value ~ ')' : config.textMinWidth.value ? config.textMinWidth.value : null,
+            'max-width': config.textMinWidth.value ? null : config.textMaxWidth.value
+        } | filter(item => item is not null) %}
+
+        {% if isRow or isRowReverse %}
+            {% set labelContainerStyles = labelContainerStyles|merge(textConditionalStyles) %}
+        {% else %}
+            {% set labelStyles = labelStyles|merge(textConditionalStyles) %}
+        {% endif %}
+
+        {% block zen_element_category_listing_wrapper %}
+            {% sw_include '@zenitPlatformHorizon/storefront/component/listing/zen-category-listing.html.twig' with {
+                navigationTree: customNavigationTree,
+                listingColumns: listingColumns,
+                viewports: viewports,
+                gutter: gutterResult
+            } %}
+        {% endblock %}
+    {% endif %}
+{% endblock %}

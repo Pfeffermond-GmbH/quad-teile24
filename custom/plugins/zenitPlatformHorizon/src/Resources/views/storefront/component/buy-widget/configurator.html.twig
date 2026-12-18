@@ -1,0 +1,24 @@
+{% sw_extends '@Storefront/storefront/component/buy-widget/configurator.html.twig' %}
+
+{# shopware-block: a7d47d53c19b2b0e32bd498d82ff07ac3488ea2810b2f6b96c5c8bb584bcbcb1@v6.7.0.0-rc2 #}
+{% block buy_widget_configurator_form %}
+    {% set product = product ?? page.product %}
+
+    {% if quickviewContext and context.context.extensions['zenitPlatformHorizon'].system is defined %}
+        {% set config = {
+            url: url('widgets.zenit.PlatformHorizon.quickview.variant', { productId: product.parentId }),
+            elementId: 'zenitQuickview'
+        } %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+{# shopware-block: 2b5045db42be215eb9eef1d15b37b47a72ff6bcb815eb1f7085b25d08af1560c@v6.7.0.0-rc2 #}
+{% block buy_widget_configurator_option %}
+    {% set configuratorTooltips = theme_config('zen-product-details-configurator-tooltips') %}
+
+    <div class="product-detail-configurator-option d-inline-flex{% if configuratorTooltips %} has-tooltips{% endif %}">
+        {{ sw_block('buy_widget_configurator_option_radio') }}
+    </div>
+{% endblock %}

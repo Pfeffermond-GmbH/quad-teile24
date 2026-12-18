@@ -1,0 +1,17 @@
+{% sw_extends '@Storefront/storefront/component/product/properties.html.twig' %}
+
+{# shopware-block: f56adcf4ad79c79c13b656b3db4eaaf3763e5dde76bd5a0c47cfdb4f1354fa49@v6.7.0.0-rc2 #}
+{% block component_product_properties_container %}
+    {% set galleryBuyboxBlockTypes = [
+        'zen-gallery-heading-description-buybox',
+        'zen-gallery-description-buybox'
+    ] %}
+
+    {% set hasBuyboxTabsContent = block.type in galleryBuyboxBlockTypes %}
+
+    <div class="row product-detail-properties-container">
+        <div class="{% if hasBuyboxTabsContent %}col-12{% else %}col-md-10 col-lg-6{% endif %}">
+            {{ sw_block('component_product_properties_table') }}
+        </div>
+    </div>
+{% endblock %}

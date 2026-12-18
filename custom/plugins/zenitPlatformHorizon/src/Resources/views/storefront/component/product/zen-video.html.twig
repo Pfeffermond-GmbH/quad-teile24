@@ -1,0 +1,169 @@
+{% sw_extends '@Storefront/storefront/utilities/offcanvas.html.twig' %}
+
+{% block utilities_offcanvas_content %}
+    {% block zen_page_product_detail_video_container %}
+        <div class="product-detail-video tab-pane-container">
+            {% block zen_page_product_detail_video_content %}
+                {% set product = product ?? page.product %}
+                {% set iframeClass = 'embed-responsive-item' %}
+
+                {# youtube #}
+                {% block zen_page_product_detail_video_youtube %}
+                    {% set youtubeVideos = product.translated["customFields"]["zenit_horizon_youtube_ids"]|split(',')|join(';')|split(';') %}
+                    {% set youtubeVideos = youtubeVideos|filter(item => item is not empty) %}
+                    {% set youtubeVideosList = [] %}
+                    {% for video in youtubeVideos %}
+                        {% set video = video|trim %}
+                        {% if video starts with '[' and ']' in video %}
+                            {% set matches = video|replace({'[': ''})|split(']') %}
+                            {% set youtubeVideosList = youtubeVideosList|merge([{ 'title': matches[0], 'id': matches[1]|trim }] ) %}
+                        {% else %}
+                            {% set youtubeVideosList = youtubeVideosList|merge([{ 'title': null, 'id': video|trim }] ) %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% for video in youtubeVideosList %}
+                        {% set videoId = video.id %}
+                        {% set videoTitle = video.title %}
+                        {% set videoUrl = 'https://www.youtube-nocookie.com/embed/' %}
+                        {% set videoIcon = 'youtube' %}
+                        {% if config('zenitPlatformHorizon.config.youtubeVideoThumbnail') %}
+                            {% set thumbnailUrl = 'https://img.youtube.com/vi/' ~ videoId ~ '/maxresdefault.jpg' %}
+                        {% endif %}
+
+                        {% if 'youtube' in videoId %}
+                            {% set videoId = videoId|split('v=')|last %}
+
+                            {% if config('zenitPlatformHorizon.config.youtubeVideoThumbnail') %}
+                                {% set thumbnailUrl = 'https://img.youtube.com/vi/' ~ videoId ~ '/maxresdefault.jpg' %}
+                            {% endif %}
+                        {% endif %}
+
+                        {% set videoUrl = videoUrl ~ videoId ~ '?' ~ 'rel=0' ~ '&'  %}
+
+                        {% set pluginConfiguration = {
+                            cookieName: 'youtube-video',
+                            videoUrl: videoUrl,
+                            iframeClasses: [ iframeClass ],
+                            btnClasses: [ 'btn', 'btn-outline-secondary' ],
+                            backdropClasses: [ 'video-backdrop' ],
+                            confirmButtonText: 'component.cms.vimeo.acceptButtonLabel'|trans,
+                            overlayText: 'component.cms.vimeo.privacyNoticeText'|trans({
+                                '%url%': path('frontend.cms.page', { id: config('core.basicInformation.privacyPage') }),
+                                '%platform%': 'YouTube'
+                            })|raw
+                        } %}
+
+                        {% if config('zenitPlatformHorizon.config.youtubeVideoConsent') %}
+                            {% set videoConsent = true %}
+                        {% endif %}
+
+                        {% block zen_page_product_detail_video_youtube_embed %}
+                            {% set locale = app.request.locale | split('-')[0] | default('en') %}
+
+                            {# @zenit ... add URL params for accessibility #}
+                            {% set queryParams = {
+                                rel: '0',
+                                cc_load_policy: '1',
+                                cc_lang_pref: locale,
+                                hl: locale,
+                                disablekb: '1'
+                            } %}
+
+                            {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-video-embed.html.twig' with {
+                                videoId: videoId,
+                                videoTitle: videoTitle,
+                                videoUrl: videoUrl,
+                                videoIcon: videoIcon,
+                                videoConsent: videoConsent,
+                                thumbnailUrl: thumbnailUrl,
+                                queryParams: queryParams
+                            } %}
+                        {% endblock %}
+                    {% endfor %}
+                {% endblock %}
+
+                {# vimeo #}
+                {% block zen_page_product_detail_video_vimeo %}
+                    {% set vimeoVideos = product.translated["customFields"]["zenit_horizon_vimeo_ids"]|split(',')|join(';')|split(';') %}
+                    {% set vimeoVideos = vimeoVideos|filter(item => item is not empty) %}
+                    {% set vimeoVideosList = [] %}
+                    {% for video in vimeoVideos %}
+                        {% set video = video|trim %}
+                        {% if video starts with '[' and ']' in video %}
+                            {% set matches = video|replace({'[': ''})|split(']') %}
+                            {% set vimeoVideosList = vimeoVideosList|merge([{ 'title': matches[0], 'id': matches[1]|trim }] ) %}
+                        {% else %}
+                            {% set vimeoVideosList = vimeoVideosList|merge([{ 'title': null, 'id': video|trim }] ) %}
+                        {% endif %}
+                    {% endfor %}
+                    {% set vimeoVideos = vimeoVideosList|filter(item => item is not empty) %}
+
+                    {% for video in vimeoVideosList %}
+                        {% set videoId = video.id %}
+                        {% set videoTitle = video.title %}
+                        {% set videoUrl = 'https://player.vimeo.com/video/' %}
+                        {% set videoIcon = 'vimeo' %}
+                        {% set thumbnailUrl = null %}
+
+                        {% if 'vimeo' in videoId %}
+                            {% set videoId = videoId|split('/')|last %}
+                        {% endif %}
+
+                        {% set videoUrl = videoUrl ~ videoId ~ '?' ~ 'rel=0' ~ '&'  %}
+
+                        {% set pluginConfiguration = {
+                            videoUrl: videoUrl,
+                            iframeClasses: [ iframeClass ],
+                            btnClasses: [ 'btn', 'btn-outline-secondary' ],
+                            backdropClasses: [ 'video-backdrop' ],
+                            confirmButtonText: 'component.cms.vimeo.acceptButtonLabel'|trans,
+                            overlayText: 'component.cms.vimeo.privacyNoticeText'|trans({
+                                '%url%': path('frontend.cms.page',{ id: config('core.basicInformation.privacyPage') }),
+                                '%platform%': 'Vimeo'
+                            })|raw
+                        } %}
+
+                        {% if config('zenitPlatformHorizon.config.vimeoVideoConsent') %}
+                            {% set videoConsent = true %}
+                        {% endif %}
+
+                        {% block zen_page_product_detail_video_vimeo_embed %}
+                            {% set locale = app.request.locale ?? 'en-GB' %}
+
+                            {# @zenit ... add URL params for accessibility #}
+                            {% set queryParams = {
+                                keyboard: 'false',
+                                texttrack: locale,
+                                fullscreen: 'true'
+                            } %}
+
+                            {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-video-embed.html.twig' with {
+                                videoId: videoId,
+                                videoTitle: videoTitle,
+                                videoUrl: videoUrl,
+                                videoIcon: videoIcon,
+                                videoConsent: videoConsent,
+                                thumbnailUrl: thumbnailUrl,
+                                queryParams: queryParams
+                            } %}
+                        {% endblock %}
+                    {% endfor %}
+                {% endblock %}
+            {% endblock %}
+        </div>
+    {% endblock %}
+{% endblock %}
+
+{% block utilities_offcanvas_close_text %}
+    <h4 data-id="off-canvas-headline" class="offcanvas-title">
+        {{ 'zentheme.detail.tabsVideo'|trans|sw_sanitize }}
+
+        {% if totalVideoCount > 0 %}
+            <span class="badge rounded-pill">
+                {{ totalVideoCount }}
+            </span>
+        {% endif %}
+    </h4>
+{% endblock %}
+

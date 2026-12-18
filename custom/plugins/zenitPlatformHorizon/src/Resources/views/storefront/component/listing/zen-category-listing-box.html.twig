@@ -1,0 +1,124 @@
+{% block zen_component_category_listing_box %}
+    {% set category = category.category ?? category %}
+    {% set categoryName = category.translated.name %}
+    {% set categoryUrl = category.seoUrl %}
+
+    {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' #}
+    {% set categoryUrl = category.seoUrl is defined and category.seoUrl ? category.seoUrl : category_url(category) %}
+    {% set openInNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
+    {% set hasLinkToCategory = category.type === 'link' and category.linkType === 'category' and category.internalLink %}
+
+    {% set categoryCustomFields = category.translated.customFields %}
+    {% set alternativeMediaId = categoryCustomFields ? categoryCustomFields['zenit_horizon_category_listing_media'] %}
+    {% set alternativeMediaCollection = alternativeMediaId ? searchMedia([alternativeMediaId], context.context) : null %}
+
+    {% if hasLinkToCategory and not alternativeMediaCollection %}
+        {% set targetCategory = getCategoryById(category.internalLink, context, {
+            returnAsTree: false,
+            loadChildren: false
+        }) %}
+
+        {% set categoryCustomFields = targetCategory.translated.customFields %}
+        {% set alternativeMediaId = categoryCustomFields ? categoryCustomFields['zenit_horizon_category_listing_media'] %}
+        {% set alternativeMediaCollection = alternativeMediaId ? searchMedia([alternativeMediaId], context.context) : null %}
+    {% endif %}
+
+    {% set alternativeMedia = alternativeMediaCollection.elements ? alternativeMediaCollection.elements[alternativeMediaId] : null %}
+    {% set media = alternativeMedia ? alternativeMedia : (hasLinkToCategory ? targetCategory : category).media %}
+
+    <div class="card category-listing-box {{ elemClasses|sort|join(' ') }}">
+        <div class="card-body">
+            {% block zen_component_category_listing_image_container %}
+                {% if element.translated.config.layout.value != 'text' %}
+                    <div class="category-listing-media-container is-{{ element.translated.config.displayMode.value }}">
+                        <div class="media-container-inner">
+                            {% block zen_component_category_listing_media %}
+                                {% if media %}
+                                    {# ... @zenit - enables lazy loading for images #}
+                                    {% set attributes = {
+                                        class: 'category-listing-media is-' ~ element.translated.config.displayMode.value,
+                                        title: media.translated.title|default(categoryName),
+                                        alt: media.translated.alt|default(categoryName),
+                                        tabindex: (categoryUrl ? '-1' : '0'),
+                                        loading: config('zenitPlatformHorizon.config.lazyloading') ? 'lazy' : 'eager'
+                                    } %}
+
+                                    {% if element.translated.config.displayMode.value == 'cover' or element.translated.config.displayMode.value == 'contain' %}
+                                        {% set attributes = attributes|merge({ 'data-object-fit': element.translated.config.displayMode.value }) %}
+                                    {% endif %}
+
+                                    {% if media.getMediaType().getName() == 'VIDEO' %}
+                                        {% set attributes = attributes|merge({
+                                            autoplay: true,
+                                            loop: true,
+                                            muted: true
+                                        }) %}
+
+                                        {% block zen_component_category_listing_video %}
+                                            {% sw_include '@Storefront/storefront/utilities/video.html.twig' with {
+                                                media: media,
+                                                attributes: attributes
+                                            } %}
+                                        {% endblock %}
+                                    {% else %}
+                                        {% block zen_component_category_listing_media_thumbnail %}
+                                            {% sw_thumbnails 'cateory-listing-image-thumbnails' with {
+                                                media: media
+                                            } %}
+                                        {% endblock %}
+                                    {% endif %}
+                                {% else %}
+                                    {% block zen_component_category_listing_media_image_placeholder %}
+                                        <div class="category-listing-media-placeholder" tabindex="{{ categoryUrl ? '-1' : '0' }}">
+                                            {% sw_icon 'placeholder' style {
+                                                size: 'fluid'
+                                            } %}
+                                        </div>
+                                    {% endblock %}
+                                {% endif %}
+                            {% endblock %}
+
+                            {% block zen_component_category_listing_overlay %}
+                                {% if config.overlay.value %}
+                                    <div class="category-listing-overlay"></div>
+                                {% endif %}
+                            {% endblock %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endblock %}
+
+            {% block zen_component_category_listing_content_container %}
+                {% if element.translated.config.layout.value != 'image' %}
+                    <div class="category-listing-label-container {{ animationClasses|sort|join(' ') }} is-{{ element.translated.config.displayMode.value }}"
+                        {% if config.animationIn.value != 'none' or config.animationOut.value != 'none' %}data-zen-animation="true"{% endif %}
+                    >
+                        {% if categoryName %}
+                            <div class="category-listing-label">
+                                <span class="category-listing-name {{ nameClasses|sort|join(' ') }}">
+                                    {{ categoryName|raw }}
+                                </span>
+                                {% if config.textHover.value == 'show-arrow' or config.textHover.value == 'distance-arrow' %}
+                                    {% sw_icon 'arrow-medium-right' style { pack: 'solid', class: 'category-listing' } %}
+                                {% endif %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endblock %}
+
+            {% if categoryUrl %}
+                <a href="{{ categoryUrl }}"
+                   class="category-listing-link"
+                   itemprop="url"
+                   {% if openInNewTab %}target="_blank"
+                   {% if category.linkType == 'external' %}rel="noopener noreferrer"{% endif %}
+                    {% endif %}
+                   aria-label="{{ categoryName|striptags }}"
+                >
+                </a>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+

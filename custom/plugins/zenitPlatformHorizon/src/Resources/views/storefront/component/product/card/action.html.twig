@@ -1,0 +1,120 @@
+{% sw_extends '@Storefront/storefront/component/product/card/action.html.twig' %}
+
+{# shopware-block: 8391b61a8ae48a44a79cf563a30439a069432f2ddbb6ab978f4b5fa4b07173ca@v6.7.4.0 #}
+{% block component_product_box_action_inner %}
+    {% set id = product.id %}
+
+    {% set isAvailable = not product.isCloseout or (product.stock >= product.minPurchase) %}
+    {% set displayFrom = product.calculatedPrices.count > 1 %}
+    {% set displayBuyButton = false %}
+
+    {# ... @zenit - define helper variables #}
+    {% set DOWNLOAD_STATE = constant('Shopware\\Core\\Content\\Product\\State::IS_DOWNLOAD') %}
+    {% set showQuantitySelect = not product.states is defined or DOWNLOAD_STATE not in product.states or (DOWNLOAD_STATE in product.states and product.maxPurchase != 1) %}
+    {% set quickviewEnabled = theme_config('zen-product-listing-card-actions-quickview') %}
+    {% set isPlatformContext = context.context.extensions['zenitPlatformHorizon'].system is defined %}
+    {% set isMainProduct = product.childCount <= 0 and product.parentId is null %}
+    {% set isMainVariant = product.childCount > 0 and product.parentId is null %}
+    {% set isSingleVariant = product.childCount == 0 and product.parentId is not null %}
+    {% set isMainVariantSelectOptionsButton = quickviewEnabled and isPlatformContext and theme_config('zen-product-listing-card-action-btn-main-product-variant') == 'selectOptions' %} {# isPlatformContext only #}
+    {% set isSingleVariantSelectOptionsButton = quickviewEnabled and isPlatformContext and theme_config('zen-product-listing-card-action-btn-single-product-variant') == 'selectOptions' %} {# isPlatformContext only #}
+    {% set isDisplayFromSelectOptionsButton = quickviewEnabled and theme_config('zen-product-listing-card-action-btn-advanced-prices-product') == 'selectOptions' %}
+    {% set isSingleVariantBuyButton = theme_config('zen-product-listing-card-action-btn-single-product-variant') == 'buy' %}
+
+    {# ... @zenit - modify displayBuyButton to include main products #}
+    {% if isMainProduct %}
+        {% set displayBuyButton = isAvailable and not displayFrom %}
+    {% endif %}
+
+    {# ... @zenit - modify displayBuyButton to include single variant products #}
+    {% if isSingleVariant and isSingleVariantBuyButton %}
+        {% set displayBuyButton = isAvailable and not displayFrom %}
+    {% endif %}
+
+    {% if displayBuyButton and config('core.listing.allowBuyInListing') or theme_config('zen-product-listing-card-action-btn') %}
+        <div class="product-action">
+            {# shopware-block: 0fb1e04364b3b1075ac12585cec9091082f31613c3220b4cd12cb35df44d8811@v6.7.4.0 #}
+            {% block component_product_box_action_buttons %}
+                {% if displayBuyButton and config('core.listing.allowBuyInListing') %}
+                    {% if theme_config('zen-product-listing-card-actions') in ['overlayinfo', 'shiftbelow'] %}
+                        {% block zen_component_product_box_action_price_tax_info %}
+                            {% set cmsPath = 'frontend.cms.page' %}
+
+                            <div class="product-price-tax">
+                                <button class="product-price-tax-link btn btn-link-inline mb-2"
+                                        type="button"
+                                        data-ajax-modal="true"
+                                        aria-hidden="true"
+                                        tabindex="-1"
+                                        data-url="{{ path(cmsPath, { id: config('core.basicInformation.shippingPaymentInfoPage') }) }}">
+                                    {% if context.taxState == 'gross' %}
+                                        {{ 'general.grossTaxInformation'|trans|sw_sanitize }}
+                                    {% else %}
+                                        {{ 'general.netTaxInformation'|trans|sw_sanitize }}
+                                    {% endif %}
+                                </button>
+                            </div>
+                        {% endblock %}
+                    {% endif %}
+
+                    {# shopware-block: 9563d48d92b18d4463ff1832d2b411fd09b26d7f09f7c31b3afe9568e6bee397@v6.7.4.0 #}
+                    {% block component_product_box_action_buy %}
+                        {# @var product \Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity #}
+                        <form action="{{ path('frontend.checkout.line-item.add') }}"
+                            method="post"
+                            class="buy-widget"
+                            {% if theme_config('zen-cart-offcanvas-prevent') %}
+                                data-zen-add-to-cart="true"
+                            {% else %}
+                                data-add-to-cart="true"
+                            {% endif %}>
+
+                            {# shopware-block: 5a450eb76f1395c8e7c40a85a882fd83d7be918ab5500312c03f9520be67e0dc@v6.7.4.0 #}
+                            {% block component_product_box_action_form %}
+                                {{ sw_block('component_product_box_action_buy_redirect_input') }}
+
+                                {{ sw_block('component_product_box_action_buy_info') }}
+
+                                {{ sw_block('component_product_box_action_buy_meta') }}
+
+                                {# shopware-block: c1fe7073f041af24e39144a03171decdbaf98cb1b0293a14c73171f43746e847@v6.7.4.0 #}
+                                {% block component_product_box_action_buy_button %}
+                                    {# ... @zenit - add quantity selection #}
+                                    {% if theme_config('zen-product-listing-card-actions-quantity-select') and showQuantitySelect %}
+                                        {% sw_include '@zenitPlatformHorizon/storefront/component/product/card/zen-action-buy-widget-container.html.twig' with {
+                                            quantityGridClasses:  'col',
+                                            btnGridClasses: 'col-auto',
+                                        }  %}
+                                    {% else %}
+                                        {{ parent() }}
+                                    {% endif %}
+                                {% endblock %}
+                            {% endblock %}
+                        </form>
+                    {% endblock %}
+                {% elseif theme_config('zen-product-listing-card-action-btn') %}
+                    {% block zen_component_product_box_action %}
+                        <div class="d-grid">
+                            {% if (isSingleVariant and isSingleVariantSelectOptionsButton) or (isMainVariant and isMainVariantSelectOptionsButton) or (displayFrom and isDisplayFromSelectOptionsButton) %}
+                                {% block zen_component_product_box_action_select_options %}
+                                    <button
+                                        data-ajax-modal="true"
+                                        data-modal-class="quickview-modal"
+                                        data-url="{{ path('widgets.quickview.minimal', { 'productId': product.id }) }}"
+                                        class="btn btn-primary btn-quickview">
+                                        {% block zen_component_product_box_action_select_options_label %}
+                                            {{ 'zentheme.listing.selectOptions'|trans }}
+                                        {% endblock %}
+                                    </button>
+                                {% endblock %}
+                            {% else %}
+                                {# shopware-block: 5e7967c3f63b0bf43ccb5c78b85f3af582037cc266dd4aa869b1ea802b41b2ad@v6.7.0.0-rc2 #}
+                                {{ sw_block('component_product_box_action_detail') }}
+                            {% endif %}
+                        </div>
+                    {% endblock %}
+                {% endif %}
+            {% endblock %}
+        </div>
+    {% endif %}
+{% endblock %}

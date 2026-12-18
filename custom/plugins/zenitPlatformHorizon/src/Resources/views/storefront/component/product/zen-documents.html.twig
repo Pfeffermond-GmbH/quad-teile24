@@ -1,0 +1,31 @@
+{% sw_extends '@Storefront/storefront/utilities/offcanvas.html.twig' %}
+
+{% set mediaCollection = searchMedia(documentsIds, context.context) %}
+
+{% block utilities_offcanvas_close_text %}
+    <h4 data-id="off-canvas-headline" class="offcanvas-title">
+        {{ 'zentheme.detail.tabsDocuments'|trans|sw_sanitize }}
+
+        {% if mediaCollection %}
+            <span class="badge rounded-pill">
+                {{ mediaCollection|length }}
+            </span>
+        {% endif %}
+    </h4>
+{% endblock %}
+
+{% block utilities_offcanvas_content %}
+    {% block zen_page_product_detail_documents_container %}
+        <div class="product-detail-documents tab-pane-container">
+            {% if theme_config('zen-product-documents-mode') == 'cards' %}
+                {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-cards.html.twig' with { documentsIds: documents, position: 'tab' } %}
+            {% elseif theme_config('zen-product-documents-mode') == 'list' %}
+                {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-list.html.twig' with { documentsIds: documents, position: 'tab' } %}
+            {% elseif theme_config('zen-product-documents-mode') == 'table' %}
+                {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-table.html.twig' with { documentsIds: documents, position: 'tab' } %}
+            {% else %}
+                {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-embed.html.twig' with { documentsIds: documents, position: 'tab' } %}
+            {% endif %}
+        </div>
+    {% endblock %}
+{% endblock %}

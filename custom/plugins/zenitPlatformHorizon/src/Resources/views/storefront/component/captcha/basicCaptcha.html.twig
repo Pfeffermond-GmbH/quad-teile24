@@ -1,0 +1,18 @@
+{% sw_extends '@Storefront/storefront/component/captcha/basicCaptcha.html.twig' %}
+
+{# shopware-block: ffdd2e5bb659b8e1418b288f6ee0bb9a44721fb4552cb77e89a46097109f6882@v6.7.2.0 #}
+{% block component_basic_captcha_refresh_icon %}
+    {# ... @zenit - add class .btn-icon-only and .btn-light; remove class .btn-outline-primary #}
+
+    {# @deprecated tag:v6.8.0 - @zenit ...
+        'zenTheme.captcha.basicCaptchaRefreshButton' will be removed.
+        Only implemented for backwards compatibility.
+        Change to 'captcha.basicCaptchaRefreshButton' (was introduced in 6.7.2.0).
+    #}
+    <button type="button"
+            class="btn btn-light btn-icon-only basic-captcha-content-refresh-icon"
+            id="{{ formId }}-basic-captcha-content-refresh-icon"
+            aria-label="{{ 'zentheme.captcha.basicCaptchaRefreshButton'|trans|sw_sanitize }}">
+        {% sw_icon 'arrow-switch' %}
+    </button>
+{% endblock %}

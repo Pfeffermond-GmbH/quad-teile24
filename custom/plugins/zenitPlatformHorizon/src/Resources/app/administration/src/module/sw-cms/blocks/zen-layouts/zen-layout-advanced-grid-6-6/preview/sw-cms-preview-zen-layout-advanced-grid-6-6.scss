@@ -1,0 +1,33 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-layout-advanced-grid-6-6 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 10px;
+    padding: 15px;
+
+    .left {
+        grid-column: 1/3;
+        grid-row: 1/3;
+    }
+
+    .right-top-left {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .right-top-right {
+        grid-column: 4;
+        grid-row: 1;
+    }
+
+    .right-bottom-left {
+        grid-column: 3;
+        grid-row: 2;
+    }
+
+    .right-bottom-right {
+        grid-column: 4;
+        grid-row: 2;
+    }
+}

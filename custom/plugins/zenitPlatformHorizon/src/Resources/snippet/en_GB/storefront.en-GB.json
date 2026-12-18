@@ -1,0 +1,126 @@
+{
+    "zentheme": {
+        "horizon": {
+            "content": {
+                "marketingText": "%placeholder%",
+                "marketingButtonText": "%placeholder%",
+                "marketingButtonLink": "%placeholder%",
+                "customTabTitle": "%placeholder%",
+                "customTabText": "%placeholder%",
+                "customColumnTitle": "%placeholder%",
+                "customColumnText": "%placeholder%",
+                "custom2ColumnTitle": "%placeholder%",
+                "custom2ColumnText": "%placeholder%",
+                "custom3ColumnTitle": "%placeholder%",
+                "custom3ColumnText": "%placeholder%",
+                "socialFacebookUrl": "%placeholder%",
+                "socialTwitterUrl": "%placeholder%",
+                "socialYoutubeUrl": "%placeholder%",
+                "socialVimeoUrl": "%placeholder%",
+                "socialPinterestUrl": "%placeholder%",
+                "socialInstagramUrl": "%placeholder%",
+                "socialFlickrUrl": "%placeholder%",
+                "socialLinkedInUrl": "%placeholder%",
+                "socialXingUrl": "%placeholder%",
+                "socialWhatsappUrl": "%placeholder%",
+                "socialTelegramUrl": "%placeholder%",
+                "socialAmazonUrl": "%placeholder%",
+                "socialTikTokUrl": "%placeholder%",
+                "socialRSSUrl": "%placeholder%"
+            }
+        },
+        "cookie": {
+            "googleFonts": {
+                "name": "Google Fonts",
+                "description": "Loads the required web fonts from Google servers."
+            }
+        },
+        "layout": {
+            "breadcrumbs": {
+                "pretext": "You are here:"
+            },
+            "preloader": {
+                "loading": "Loading animation for"
+            },
+            "forms": {
+                "passwordShow": "Password show",
+                "passwordHide": "Password hide"
+            }
+        },
+        "checkout": {
+            "breadcrumbs": {
+                "cart": "Shopping cart",
+                "register": "Login",
+                "confirm": "Complete order"
+            },
+            "account": {
+                "loginRegisterSeparator": "or"
+            }
+        },
+        "general": {
+            "copyright": "© %year% %shopname% - with %love% by <a href=\"%href%\" title=\"%title%\" rel=\"dofollow noopener\" target=\"_blank\">%name%</a>",
+            "showTopBar": "Show top bar",
+            "hideTopBar": "Hide top bar"
+        },
+        "header": {
+            "serviceNavigationAriaLabel": "Service-Navigation",
+            "serviceNavigationTriggerAriaLabel": "Show / hide service navigation"
+        },
+        "footer": {
+            "socialMediaHeadline": "Follow us",
+            "newsletterHeadline": "Newsletter",
+            "newsletterContent": "Subscribe to the free newsletter and do not miss any news or promotions.",
+            "paymentLogosHeadline": "Payment methods",
+            "shippingLogosHeadline": "Shipping methods"
+        },
+        "detail": {
+            "reviewLinkText": "Create review",
+            "stockLabel": "Stock:",
+            "isCloseoutLabel": "Clearance sale",
+            "eanLabel": "EAN:",
+            "manufacturerNameLabel": "Manufacturer:",
+            "manufacturerNumberLabel": "Manufacturer number:",
+            "lengthLabel": "Length:",
+            "widthLabel": "Width:",
+            "heightLabel": "Height:",
+            "weightLabel": "Weight:",
+            "tabsDocuments": "Documents",
+            "tabsManufacturer": "Manufacturer",
+            "tabsProperties": "Properties",
+            "tabsVideo": "Video",
+            "manufacturerWebsite": "Manufacturer website",
+            "features": "Features",
+            "documents": "Documents"
+        },
+        "listing": {
+            "selectOptions": "Select options",
+            "quickview": "Open quickview",
+            "productNumberLabel": "Prod. no.:",
+            "listingCount": "{1} 1 Product|[0,Inf[ %count% Products"
+        },
+        "component": {
+            "search": {
+                "allCategories": "All Categories",
+                "categoryFilterActive": "Category filter active"
+            },
+            "cms": {
+                "imageGallery": {
+                    "skipImageGallery": "Skip image gallery"
+                },
+                "categorySlider": {
+                    "skipCategoryGallery": "Skip category gallery"
+                }
+            }
+        },
+        "element": {
+            "cmsSearchBanner": {
+                "input": {
+                    "ariaLabelPrefix": "Search banner"
+                }
+            }
+        },
+        "captcha": {
+            "basicCaptchaRefreshButton": "Refresh captcha challenge"
+        }
+    }
+}

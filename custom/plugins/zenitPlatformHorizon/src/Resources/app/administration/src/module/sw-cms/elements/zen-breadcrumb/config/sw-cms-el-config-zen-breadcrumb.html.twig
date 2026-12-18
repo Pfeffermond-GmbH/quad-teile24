@@ -1,0 +1,10 @@
+{% block sw_cms_element_zen_breadcrumb_config %}
+    <div class="sw-cms-el-config-zen-breadcrumb">
+        <mt-select
+            v-model="element.config.horizontalAlign.value"
+            :label="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+            :options="horizontalAlignOptions"
+            hideClearableButton
+        ></mt-select>
+    </div>
+{% endblock %}

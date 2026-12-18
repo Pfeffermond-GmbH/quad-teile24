@@ -1,0 +1,41 @@
+{% sw_extends '@Storefront/storefront/layout/navigation/offcanvas/navigation.html.twig' %}
+
+{% block utilities_offcanvas_close_text %}
+    <span data-id="off-canvas-headline" class="offcanvas-title">
+        {{ 'general.menuLink'|trans|sw_sanitize }}
+    </span>
+{% endblock %}
+
+{# shopware-block: 3c1615872b2615eaefc9e3b54be479e578dcdb5d0edf8419c37f296b39ed5931@v6.7.0.0-rc2 #}
+{% block utilities_offcanvas_content %}
+    {# Categories are loaded via OffcanvasMenuPlugin #}
+    {% block layout_navigation_offcanvas_navigation_placeholder %}
+        <div class="navigation-offcanvas-container"></div>
+    {% endblock %}
+
+    {% block zen_layout_navigation_offcanvas_navigation_service_navigation %}
+        <div class="navigation-offcanvas-actions-container navigation-offcanvas-service-menu">
+            <nav class="nav navigation-offcanvas-actions" aria-label="{{ 'zentheme.header.serviceNavigationAriaLabel'|trans|striptags }}">
+                {# ... @zenit - add service menu widget #}
+                {% block zen_layout_navigation_offcanvas_navigation_action_service %}
+                    {% if theme_config('zen-service-navigation-mobile') %}
+                        {% sw_include '@zenitPlatformHorizon/storefront/layout/header/actions/zen-service-menu-widget.html.twig' with {
+                            position: 'navigation-offcanvas',
+                            isMobile: true
+                        } %}
+                    {% endif %}
+                {% endblock %}
+            </nav>
+        </div>
+    {% endblock %}
+
+    {% block zen_layout_navigation_offcanvas_navigation_language_currency %}
+        <div class="navigation-offcanvas-actions-container navigation-offcanvas-language-currency">
+            <nav class="navigation-offcanvas-actions" aria-label="{{ 'header.topBarAriaLabel'|trans|striptags }}">
+                {{ sw_block('layout_navigation_offcanvas_navigation_action_language') }}
+
+                {{ sw_block('layout_navigation_offcanvas_navigation_action_currency') }}
+            </nav>
+        </div>
+    {% endblock %}
+{% endblock %}

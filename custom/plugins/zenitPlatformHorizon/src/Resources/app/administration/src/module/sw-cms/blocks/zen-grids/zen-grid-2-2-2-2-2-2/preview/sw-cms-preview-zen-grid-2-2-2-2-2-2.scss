@@ -1,0 +1,18 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-grid-2-2-2-2-2-2 {
+    &__row {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        grid-gap: 10px;
+        padding: 15px;
+    }
+
+    .sw-cms-preview-zen-placeholder {
+        .mt-icon {
+            ~ span {
+                display: none;
+            }
+        }
+    }
+}

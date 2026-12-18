@@ -1,0 +1,28 @@
+{% block zen_page_product_detail_video_embed %}
+    <div class="product-video product-detail-video ratio ratio-16x9" itemprop="video">
+        {% if videoConsent %}
+            {% block zen_page_product_detail_video_placeholder %}
+                <div class="product-detail-video-placeholder"
+                     data-cms-gdpr-video-element="true"
+                     data-cms-gdpr-video-element-options="{{ pluginConfiguration|json_encode }}">
+                    <div class="product-detail-video-placeholder-element">
+                        {% if thumbnailUrl %}
+                            <img class="product-detail-video-placeholder-img" src="{{ thumbnailUrl }}" alt="video placeholder">
+                        {% else %}
+                            {% sw_include '@Storefront/storefront/utilities/icon.html.twig' with { name: videoIcon, pack: 'social',  namespace: 'zenitPlatformHorizon', size: 'fluid', ariaHidden: 'true'} %}
+                        {% endif %}
+                    </div>
+                </div>
+            {% endblock %}
+        {% else %}
+            {% set videoUrl = videoUrl ~ '?' ~ (queryParams | url_encode) %}
+
+            <iframe src="{{ videoUrl }}"
+                    class="{{ iframeClass }}"
+                    {% if videoTitle %}
+                        title="{{ videoTitle|striptags }}"
+                    {% endif %}>
+            </iframe>
+        {% endif %}
+    </div>
+{% endblock %}

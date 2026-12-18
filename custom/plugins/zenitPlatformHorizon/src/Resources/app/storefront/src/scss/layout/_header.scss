@@ -1,0 +1,1297 @@
+.pos-center {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    margin: auto;
+    z-index: 1;
+    transform: translateX(-50%);
+}
+
+.pos-lg-center {
+    @include media-breakpoint-up(lg) {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        margin: auto;
+        z-index: 1;
+        transform: translateX(-50%);
+
+        .header-single-line-mobile & {
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+}
+
+.pos-xl-center {
+    @include media-breakpoint-up(xl) {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        margin: auto;
+        z-index: 1;
+        transform: translateX(-50%);
+
+        .header-single-line-mobile & {
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+}
+
+.reverse .row {
+    flex-direction: row-reverse;
+}
+
+.reverse-sm .row {
+    @include media-breakpoint-up(sm) {
+        flex-direction: row-reverse;
+    }
+}
+
+.reverse-md .row {
+    @include media-breakpoint-up(md) {
+        flex-direction: row-reverse;
+    }
+}
+
+.header-pos-absolute {
+    .header-inner {
+        @include media-breakpoint-up(lg) {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: $zindex-sticky;
+        }
+    }
+}
+
+.header-main {
+    position: relative;
+
+    .header-inner {
+        margin-top: px($zen-header-padding-top-mobile); // changed to margin because of shadow and border-radius
+        margin-bottom: px($zen-header-padding-bottom-mobile); // changed to margin because of shadow and border-radius
+
+        @include media-breakpoint-up(lg) {
+            margin-top: px($zen-header-padding-top); // changed to margin because of shadow and border-radius
+            margin-bottom: px($zen-header-padding-bottom); // changed to margin because of shadow and border-radius
+        }
+
+        &:not(.js-header-sticky-hide .header-inner) {
+            transition: background-color 0.3s; //this is needed to create a smooth transition for the overlay header
+        }
+
+        .nav-header {
+            //unset position to align navbar dropdown
+            position: unset;
+            @if $zen-header-style == "single-line" {
+                transition: background-position 0.3s; //this is needed to create a smooth transition for the overlay header
+            } @else {
+                transition: background-color 0.3s; //this is needed to create a smooth transition for the overlay header
+            }
+        }
+
+        @if $zen-header-shadow == 1 {
+            // prevent shadow if header is transparent
+            body:not(.header-bg-opacity-0) & {
+                box-shadow: 0 0 px($zen-header-shadow-width) $zen-header-shadow-color;
+            }
+        }
+
+        @if $zen-header-hover-shadow == 1 {
+            // prevent shadow on hover if header is transparent
+            body:not(.header-bg-opacity-0) &:hover {
+                @include transition($transition-base);
+                box-shadow: 0 0 px($zen-header-hover-shadow-width) $zen-header-hover-shadow-color;
+            }
+        }
+    }
+
+    // ... needed parent .header-main because filter buttons have class header-actions-btn, too.
+    .header-actions-btn {
+        --#{$prefix}btn-color: #{$zen-shop-navigation-color};
+        --#{$prefix}btn-bg: #{$zen-shop-navigation-bg};
+        --#{$prefix}btn-hover-color: #{$zen-shop-navigation-hover-color};
+        --#{$prefix}btn-hover-bg: #{$zen-shop-navigation-hover-bg};
+        --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($zen-shop-navigation-bg)};
+        --#{$prefix}btn-active-color: #{$zen-shop-navigation-hover-color};
+        --#{$prefix}btn-active-bg: #{$zen-shop-navigation-hover-bg};
+        --#{$prefix}btn-disabled-color: #{$zen-shop-navigation-color};
+        --#{$prefix}btn-disabled-bg: #{$zen-shop-navigation-bg};
+        --#{$prefix}btn-font-weight: #{$zen-shop-navigation-font-weight};
+        --#{$prefix}btn-font-size: #{rem($zen-shop-navigation-font-size)};
+
+        @if $zen-shop-navigation-border == 1 {
+            --#{$prefix}btn-border-color: #{$zen-shop-navigation-border-color};
+            --#{$prefix}btn-hover-border-color: #{$zen-shop-navigation-border-hover-color};
+            --#{$prefix}btn-active-border-color: #{$zen-shop-navigation-border-hover-color};
+            --#{$prefix}btn-disabled-border-color: #{$zen-shop-navigation-border-color};
+        } @else {
+            --#{$prefix}btn-border-color: transparent;
+            --#{$prefix}btn-hover-border-color: transparent;
+            --#{$prefix}btn-active-border-color: transparent;
+            --#{$prefix}btn-disabled-border-color: transparent;
+        }
+
+        $size: 40px;
+        @if $zen-search-style == 'default' {
+            $size: calc(#{$input-border-width} + #{remToPx($input-padding-y)} + #{($input-font-size * $input-line-height)} + #{remToPx($input-padding-y)} + #{$input-border-width}); // ... .header-actions-btn need to be as big as standard search input
+        }
+
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        overflow: visible; // ... prevent badges from cutting of
+        height: 40px;
+        min-width: 40px; // ... header actions btns are icon only btns except cart btn
+
+        @include media-breakpoint-up(sm) {
+            height: $size;
+            min-width: $size; // ... header actions btns are icon only btns except cart btn
+        }
+
+        &:not(.header-cart-btn) {
+            @if $zen-shop-navigation-border == 1 {
+                @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
+                    box-shadow: 0 0 0 0 $zen-shop-navigation-bg;
+                }
+            } @else {
+                box-shadow: 0 0 0 0 $zen-shop-navigation-bg;
+            }
+
+            &:focus-visible {
+                @include focus-visible($zen-shop-navigation-color);
+            }
+        }
+
+        .icon {
+            > svg {
+                top: 0;
+            }
+        }
+
+        .badge {
+            position: absolute;
+            left: 20px;
+            right: auto;
+            top: 0;
+            color: var(--#{$prefix}badge-color);
+            background-color: var(--#{$zen-prefix}badge-bg);
+            z-index: 1;
+
+            .icon {
+                color: inherit;
+            }
+        }
+
+        &:hover,
+        &:active {
+            color: var(--#{$prefix}btn-hover-color);
+
+            &:not(.header-cart-btn) {
+                @if $zen-shop-navigation-border == 1 {
+                    @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
+                        box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+                    }
+                } @else {
+                    box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+                }
+            }
+
+            .icon {
+                color: inherit; // needed because of shopware skin
+            }
+
+            .badge {
+                .icon {
+                    color: var(--#{$prefix}badge-color);
+                }
+            }
+        }
+    }
+
+    // wishlist
+    .header-wishlist-btn {
+        .header-wishlist-icon {
+            display: flex;
+            justify-content: center;
+        }
+
+        .header-wishlist-badge {
+            --#{$prefix}badge-color: #{color-contrast($zen-shop-navigation-badge-color)};
+            --#{$zen-prefix}badge-bg: #{$zen-shop-navigation-badge-color};
+        }
+
+        @if $zen-shop-navigation-badges-minimized == 1 {
+            @include media-breakpoint-up(lg) {
+                .header-wishlist-badge {
+                    @include transition($transition-base);
+                }
+
+                &:not(:hover) {
+                    .header-wishlist-badge {
+                        font-size: 0;
+                        transform: scale(.5);
+                    }
+                }
+            }
+        }
+    }
+
+    .account-menu-btn {
+        .header-account-badge {
+            --#{$prefix}badge-color: #{color-contrast($zen-shop-navigation-badge-color)};
+            --#{$zen-prefix}badge-bg: #{$zen-shop-navigation-badge-color};
+            padding: 0;
+
+            .icon {
+                @include sw-icon-size(20px);
+            }
+        }
+
+        @if $zen-shop-navigation-badges-minimized == 1 {
+            @include media-breakpoint-up(lg) {
+                .header-account-badge {
+                    &,
+                    .icon {
+                        @include transition($transition-base);
+                    }
+                }
+
+                &:not(:hover) {
+                    .header-account-badge {
+                        transform: scale(.5);
+                        padding: var(--#{$prefix}badge-padding-y) var(--#{$prefix}badge-padding-x);
+
+                        .icon {
+                            @include sw-icon-size(0);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // cart
+    .header-cart-btn {
+        --#{$prefix}btn-color: #{$zen-shop-navigation-cart-color};
+        --#{$prefix}btn-bg: #{$zen-shop-navigation-cart-bg};
+        --#{$prefix}btn-hover-color: #{$zen-shop-navigation-cart-hover-color};
+        --#{$prefix}btn-hover-bg: #{$zen-shop-navigation-cart-hover-bg};
+        --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($zen-shop-navigation-cart-bg)};
+        --#{$prefix}btn-active-color: #{$zen-shop-navigation-cart-hover-color};
+        --#{$prefix}btn-active-bg: #{$zen-shop-navigation-cart-hover-bg};
+        --#{$prefix}btn-disabled-color: #{$zen-shop-navigation-cart-color};
+        --#{$prefix}btn-disabled-bg: #{$zen-shop-navigation-cart-bg};
+        --#{$prefix}btn-font-weight: #{$zen-shop-navigation-cart-font-weight};
+        --#{$prefix}btn-font-size: #{rem($zen-shop-navigation-cart-font-size)};
+
+        @if $zen-shop-navigation-border == 1 {
+            --#{$prefix}btn-border-color: #{$zen-shop-navigation-cart-border-color};
+            --#{$prefix}btn-hover-border-color: #{$zen-shop-navigation-cart-border-hover-color};
+            --#{$prefix}btn-active-border-color: #{$zen-shop-navigation-cart-border-hover-color};
+            --#{$prefix}btn-disabled-border-color: #{$zen-shop-navigation-cart-border-color};
+        } @else {
+            --#{$prefix}btn-border-color: transparent;
+            --#{$prefix}btn-hover-border-color: transparent;
+            --#{$prefix}btn-active-border-color: transparent;
+            --#{$prefix}btn-disabled-border-color: transparent;
+        }
+
+        @if $zen-shop-navigation-cart-border == 1 {
+            @if ($zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg) {
+                box-shadow: 0 0 0 0 $zen-shop-navigation-cart-bg;
+            }
+        } @else {
+            box-shadow: 0 0 0 0 $zen-shop-navigation-cart-bg;
+        }
+
+        @include media-breakpoint-up(lg) {
+            @if $zen-layout-style == "full-width-header" or $zen-layout-style == "full-width-header-footer" or $zen-layout-style == "full-width" {
+                @if is-not-transparent($zen-shop-navigation-cart-bg) and $zen-shop-navigation-cart-bg != $zen-header-bg {
+                    padding-left: $spacer-sm;
+                    padding-right: $spacer-sm;
+                }
+            }
+        }
+
+        .header-cart-icon {
+            display: flex;
+            justify-content: center;
+            width: 40px;
+            transition: inherit;
+        }
+
+        .header-cart-total {
+            display: none;
+            align-items: center;
+            @include transition($btn-transition);
+            margin-right: $spacer-sm;
+            margin-left: 0;
+            color: inherit;
+            font-size: inherit;
+            transition: inherit;
+
+            @media (min-width: 1360px) {
+                display: flex;
+            }
+        }
+
+        &:hover,
+        &:active {
+            color: var(--#{$prefix}btn-hover-color);
+
+            @if $zen-shop-navigation-cart-border == 1 {
+                @if ($zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg) {
+                    box-shadow: 0 0 0 .2rem $zen-shop-navigation-cart-hover-bg;
+                }
+            } @else {
+                box-shadow: 0 0 0 .2rem $zen-shop-navigation-cart-hover-bg;
+            }
+        }
+
+        &:focus-visible {
+            @include focus-visible($zen-shop-navigation-cart-color);
+        }
+    }
+
+    .header-cart {
+        .header-cart-badge {
+            --#{$prefix}badge-color: #{color-contrast($zen-shop-navigation-cart-badge-color)};
+            --#{$zen-prefix}badge-bg: #{$zen-shop-navigation-cart-badge-color};
+            z-index: 9;
+            @include transition($transition-base);
+
+            @include media-breakpoint-up(sm) {
+                display: block;
+            }
+        }
+
+        @if $zen-shop-navigation-badges-minimized == 1 {
+            @include media-breakpoint-up(lg) {
+                &:not(:hover) {
+                    .header-cart-badge {
+                        font-size: 0;
+                        transform: scale(.5);
+                    }
+                }
+            }
+        }
+    }
+}
+
+.nav-header > .container {
+    position: relative; // because of pos-lg-center and pos-xl-center and is-flyout-fullscreen
+
+    @include media-breakpoint-down(sm) {
+        @if $zen-logo-position == "center" {
+            .header-single-line-mobile & {
+                padding-left: $zen-grid-gutter-single-width * .25;
+                padding-right: $zen-grid-gutter-single-width * .25;
+            }
+        }
+    }
+}
+
+.header-row {
+    padding: 0; // $spacer-sm will be set in header-menu-button, header-search-col and header-actions insted
+    min-height: px($zen-header-height-mobile);
+    @include transition($transition-base); // because of sticky header height
+    align-items: center;
+    align-content: center;
+
+    @include media-breakpoint-up(lg) {
+        min-height: px($zen-header-height);
+    }
+
+    // needed for mobile shop navigation
+    .header-menu-button,
+    .header-actions-col {
+        margin-top: $spacer-sm;
+        margin-bottom: $spacer-sm;
+    }
+}
+
+.nav-header {
+    background-color: $zen-header-bg;
+    color: $zen-header-color;
+}
+
+// transparent header classes
+@include media-breakpoint-up(lg) {
+    $i: 0;
+    @while $i < 100 {
+        .header-bg-opacity-#{$i} {
+            .header-main {
+                &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
+                    .nav-header {
+                        @if $zen-header-style == "single-line" {
+                            background: linear-gradient(to bottom, $zen-header-bg 50%, rgba($zen-header-bg, 0.01 * $i) 50%) bottom;
+                            background-size: 100% 200%;
+                        } @else {
+                            background-color: rgba($zen-header-bg, 0.01 * $i);
+                        }
+                    }
+                }
+
+                &:not(.js-header-sticky) {
+                    .nav-header {
+                        @if $zen-header-style == "single-line" {
+                            background: linear-gradient(to bottom, $zen-header-bg 50%, rgba($zen-header-bg, 0.01 * $i) 50%) top;
+                            background-size: 100% 200%;
+                        }
+                    }
+                }
+            }
+        }
+        $i: $i + 5;
+    }
+}
+
+// logo
+.header-logo-col {
+    display: flex;
+    justify-content: center;
+    height: px($zen-header-height-mobile);
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    @include transition($transition-base); // because of sticky header height
+
+    @if $zen-logo-size-mobile > 100 {
+        align-items: flex-start; // ensures that logos over 100% align on the top edge
+        align-self: flex-start;
+    } @else {
+        align-items: center; // ensures that logos under 100% align to the middle
+    }
+
+    @include media-breakpoint-up(lg) {
+        @if $zen-logo-position == "left" {
+            justify-content: flex-start;
+        } @else if $zen-logo-position == "center" {
+            justify-content: center;
+        } @else if $zen-logo-position == "right" {
+            justify-content: flex-end;
+        }
+    }
+
+    @include media-breakpoint-up(lg) {
+        @if $zen-logo-size > 100 {
+            align-items: flex-start; // ensures that logos over 100% align on the top edge
+            align-self: flex-start;
+        } @else {
+            align-items: center; // ensures that logos under 100% align to the middle
+        }
+    }
+
+    @include media-breakpoint-up(lg) {
+        height: px($zen-header-height);
+    }
+
+    .header-single-line-mobile & {
+        @include media-breakpoint-down(md) {
+            @if $zen-logo-position == "center" or $zen-search-style == "default" {
+                max-width: 25%;
+            } @else {
+                max-width: 30%;
+            }
+        }
+    }
+}
+
+.header-logo-main {
+    height: percent($zen-logo-size-mobile);
+
+    @include media-breakpoint-up(lg) {
+        height: percent($zen-logo-size);
+    }
+}
+
+.header-logo-main-link {
+    display: flex;
+    align-content: center;
+    height: 100%;
+}
+
+.header-logo-picture {
+    height: 100%;
+    min-width: auto;
+}
+
+.header-logo-main-img {
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+// @config - header-two-line - top bar navigation
+.header-top-bar-col {
+    .top-bar-nav-item {
+        @extend .col-auto;
+        margin-right: $spacer-xs;
+        padding: 0;
+    }
+
+    .top-bar-nav-btn {
+        &.btn {
+            --#{$prefix}btn-color: #{$zen-shop-navigation-color};
+            --#{$prefix}btn-bg: #{$zen-shop-navigation-bg};
+            --#{$prefix}btn-hover-color: #{$zen-shop-navigation-hover-color};
+            --#{$prefix}btn-hover-bg: #{$zen-shop-navigation-hover-bg};
+            --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($zen-shop-navigation-bg)};
+            --#{$prefix}btn-active-color: #{$zen-shop-navigation-hover-color};
+            --#{$prefix}btn-active-bg: #{$zen-shop-navigation-hover-bg};
+            --#{$prefix}btn-disabled-color: #{$zen-shop-navigation-color};
+            --#{$prefix}btn-disabled-bg: #{$zen-shop-navigation-bg};
+            --#{$prefix}btn-font-weight: #{$zen-shop-navigation-font-weight};
+            --#{$prefix}btn-font-size: #{rem($zen-shop-navigation-font-size)};
+            --#{$prefix}btn-padding-y: 0;
+            --#{$prefix}btn-padding-x: #{$spacer-sm};
+
+            @if $zen-shop-navigation-border == 1 {
+                --#{$prefix}btn-border-width: 1px;
+                --#{$prefix}btn-border-color: #{$zen-shop-navigation-border-color};
+                --#{$prefix}btn-hover-border-color: #{$zen-shop-navigation-border-hover-color};
+                --#{$prefix}btn-active-border-color: #{$zen-shop-navigation-border-hover-color};
+                --#{$prefix}btn-disabled-border-color: #{$zen-shop-navigation-border-color};
+            } @else {
+                --#{$prefix}btn-border-color: transparent;
+                --#{$prefix}btn-hover-border-color: transparent;
+                --#{$prefix}btn-active-border-color: transparent;
+                --#{$prefix}btn-disabled-border-color: transparent;
+            }
+
+            color: var(--#{$prefix}btn-color); // needed because shopware skin
+            border: var(--#{$prefix}btn-border-width) solid var(--#{$prefix}btn-border-color); // needed because shopware skin
+            height: 40px;
+            box-shadow: 0 0 0 0 $zen-shop-navigation-bg;
+
+            $size: 40px;
+            @if $zen-search-style == 'default' {
+                $size: calc(#{$input-border-width} + #{remToPx($input-padding-y)} + #{($input-font-size * $input-line-height)} + #{remToPx($input-padding-y)} + #{$input-border-width}); // ... .header-actions-btn need to be as big as standard search input
+            }
+
+            @include media-breakpoint-up(sm) {
+                height: $size;
+                min-width: $size; // ... header actions btns are icon only btns except cart btn
+            }
+
+            .icon {
+                color: inherit;
+                width: 30px;
+            }
+
+            &:hover,
+            &:active {
+                // START needed because shopware skin
+                --#{$prefix}btn-hover-color: #{$zen-shop-navigation-hover-color};
+                --#{$prefix}btn-hover-bg: #{$zen-shop-navigation-hover-bg};
+                @if $zen-shop-navigation-border == 1 {
+                    --#{$prefix}btn-hover-border-color: #{$zen-shop-navigation-border-hover-color};
+                    --#{$prefix}btn-active-border-color: #{$zen-shop-navigation-border-hover-color};
+                } @else {
+                    --#{$prefix}btn-hover-border-color: transparent;
+                    --#{$prefix}btn-active-border-color: transparent;
+                }
+                color: var(--#{$prefix}btn-hover-color);
+                border-color: var(--#{$prefix}btn-hover-border-color);
+                // END needed because shopware skin
+
+                @if $zen-shop-navigation-border == 1 {
+                    @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
+                        box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+                    }
+                } @else {
+                    box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+                }
+
+                .icon {
+                    color: inherit; // needed because shopware skin
+                }
+            }
+
+            &:focus-visible {
+                @include focus-visible($zen-shop-navigation-color);
+            }
+        }
+    }
+
+    .dropdown.show {
+        .top-bar-nav-btn {
+            background: $zen-shop-navigation-hover-bg;
+
+            &,
+            .icon {
+                color: $zen-shop-navigation-hover-color;
+            }
+        }
+    }
+}
+
+// shop navigation
+.header-actions-col {
+    @if $zen-main-navigation-align == "center" {
+        .header-logo-right.header-single-line & {
+            .col-auto {
+                &:first-child {
+                    margin-right: auto;
+                }
+            }
+        }
+    }
+
+    .icon-search-close,
+    .icon-search {
+        &.d-none {
+            display: none;
+        }
+    }
+
+    .header-logo-right.header-multi-line & {
+        .col-auto {
+            &:nth-child(2) {
+                margin-right: auto;
+            }
+        }
+
+        .is-srch-expandable &,
+        .is-srch-overlay & {
+            .col-auto {
+                &:first-child {
+                    margin-right: auto;
+                }
+
+                &:nth-child(2) {
+                    margin-right: $spacer-xs;
+                }
+            }
+        }
+    }
+}
+
+// search
+.header-search-col {
+    .is-srch-default & {
+        @include media-breakpoint-up(sm) {
+            flex-grow: 10;
+            min-width: 200px;
+            max-width: percent($zen-search-width-mobile);
+            padding-inline: $spacer;
+
+            .header-search {
+                max-width: unset;
+            }
+        }
+
+        @include media-breakpoint-up(md) {
+            min-width: 260px;
+            max-width: percent($zen-search-width);
+        }
+    }
+
+    .header-search-input {
+        @include transition($btn-transition);
+        color: $zen-search-color;
+        border-color: $zen-search-border;
+
+        @if $zen-layout-forms-style == "underlined" {
+            background-color: transparent;
+        } @else {
+            background-color: $zen-search-bg;
+        }
+
+        &::placeholder {
+            color: rgba($zen-search-color, .75);
+        }
+
+        /* Workaround for missing placeholder color in chrome */
+        /* stylelint-disable-next-line selector-no-vendor-prefix */
+        &::-webkit-input-placeholder {
+            color: rgba($zen-search-color, .75);
+        }
+
+        &:focus {
+            color: $zen-search-focus-color;
+            border-color: $zen-search-focus-border;
+
+            @if $zen-layout-forms-style == "underlined" {
+                background-color: transparent;
+            } @else {
+                background-color: $zen-search-focus-bg;
+            }
+
+            &::placeholder {
+                color: rgba($zen-search-focus-color, .75);
+            }
+
+            /* Workaround for missing placeholder color in chrome */
+            /* stylelint-disable-next-line selector-no-vendor-prefix */
+            &::-webkit-input-placeholder {
+                color: rgba($zen-search-focus-color, .75);
+            }
+
+            ~ .header-search-btn,
+            ~ .header-close-btn {
+                color: $zen-search-focus-color;
+                border-color: $zen-search-focus-border;
+
+                @if $zen-layout-forms-style == "underlined" {
+                    background-color: transparent;
+                } @else {
+                    background-color: $zen-search-focus-bg;
+                }
+
+                .icon {
+                    color: inherit;
+                }
+            }
+        }
+    }
+
+    .header-search-btn,
+    .header-close-btn {
+        &,
+        &:active {
+            --#{$prefix}btn-disabled-opacity: 1;
+            --#{$prefix}btn-hover-color: #{$zen-search-color};
+            color: $zen-search-color;
+            border-color: $zen-search-border;
+
+            @if $zen-layout-forms-style == "underlined" {
+                background-color: transparent;
+                border-radius: 0;
+                border-top: none;
+                border-right: none;
+                border-left: none;
+                border-bottom-width: 1px;
+            } @else {
+                background-color: $zen-search-bg;
+                @include border-end-radius($zen-layout-input-radius * 1px);
+            }
+
+            .icon {
+                color: inherit;
+            }
+        }
+    }
+}
+
+.header-search-form {
+    &:has(.loader) {
+        .header-close-btn {
+            display: none;
+        }
+
+        // .header-search-btn should be visible on .loader and with .search-suggest container
+        &:has(.search-suggest) {
+            .input-group.has-validation { // increase priority
+                .header-search-btn {
+                    display: flex;
+                    @include border-end-radius($zen-layout-input-radius * 1px);
+                }
+            }
+        }
+    }
+
+    &.header-search-form:has(.search-suggest) {// increase priority
+        .input-group.has-validation {
+            >.header-close-btn {
+                @include border-end-radius($zen-layout-input-radius * 1px);
+            }
+        }
+    }
+}
+
+.header-search-btn {
+    .header-search-icon {
+        display: flex;
+    }
+
+    // loader should be positioned absolute to prevent form from growing
+    .loader {
+        position: absolute;
+        inset: 0;
+
+        // @deprecated tag:v6.8.0 - can be removed because of .is-loading-indicator-before .loader
+        margin: auto;
+
+        // .header-search-icon should take space because loader is absolute positioned
+        ~ .header-search-icon {
+            display: block;
+            visibility: hidden;
+        }
+    }
+
+    &.is-loading-indicator-before .loader {
+        margin: auto;
+    }
+}
+
+.search-suggest {
+    $validation-messages: "";
+    @each $state in map-keys($form-validation-states) {
+        $validation-messages: $validation-messages + ":not(." + unquote($state) + "-tooltip)" + ":not(." + unquote($state) + "-feedback)";
+    }
+
+    &:not(:first-child):not(.dropdown-menu)#{$validation-messages} {
+        margin-left: 0; // prevent input from growing
+    }
+}
+
+.search-suggest-container {
+    color: $sw-text-color;
+    padding: $spacer;
+    @include border-radius($zen-layout-element-radius * 1px);
+    z-index: $zen-search-suggest-zindex;
+
+    @if $zen-search-style == 'default' {
+        min-width: 100%;
+        max-width: calc(100% + 18vw);
+
+        @include media-breakpoint-between(sm, md) {
+            width: calc(100% + 18vw);
+            transform: translateX(-50%);
+            left: 50%;
+        }
+
+        @include media-breakpoint-up(md) {
+            transform: translateX(0);
+            left: 0;
+
+            &::after {
+                left: 7.5%;
+            }
+        }
+    }
+}
+
+.search-suggest-list {
+    list-style: none;
+    touch-action: manipulation;
+    padding: initial;
+    overflow-y: auto;
+    margin-bottom: 0;
+}
+
+.search-suggest-total-link {
+    &:focus,
+    &:focus-visible {
+        color: var(--#{$prefix}btn-hover-color);
+    }
+}
+
+.is-srch-default {
+    .search-suggest-list {
+        // viewport height - header-padding-top - top-bar - header / 2 - .search-suggest-container top (55) - .search-suggest-container padding ($spacer * 2)
+        max-height: calc(100vh - #{$zen-header-padding-top}px - #{$zen-top-bar-height}px - (#{$zen-header-height *.5}px) - 55px - (#{$spacer * 2}));
+    }
+}
+
+// expandable search
+.is-srch-expandable {
+    .header-search-col {
+        position: relative;
+        max-width: none;
+        flex: auto;
+
+        .collapse:not(.show) {
+            display: none;
+        }
+    }
+
+    .header-search {
+        background: $zen-search-focus-bg;
+        max-width: none;
+        margin: 0;
+
+        // fixes positioning for ai search from shopware commercial plugin
+        .ai-search-page-link {
+            position: absolute;
+            z-index: 5;
+            top: 50%;
+            left: 50%;
+            transform: translate(-350%, -50%);
+
+            button {
+                background-color: $zen-search-focus-bg,
+            }
+        }
+
+        .input-group {
+            max-width: 768px;
+            margin: auto;
+        }
+    }
+
+    .header-search-input {
+        background: $zen-search-focus-bg;
+        color: $zen-search-focus-color;
+        border: none;
+        @include border-radius(0);
+        height: 70px;
+        text-align: center;
+        @include font-size(px($zen-shop-navigation-font-size));
+
+        ~ .header-search-btn,
+        ~ .header-close-btn {
+            background: $zen-search-focus-bg;
+            color: $zen-search-focus-color;
+            border: none;
+            @include border-radius(0);
+            height: 70px;
+
+            .icon {
+                color: inherit;
+            }
+        }
+
+        // prevent focus from standard
+        &:focus {
+            background: $zen-search-focus-bg;
+            color: $zen-search-focus-color;
+            border-color: $zen-search-focus-border;
+
+            ~ .header-search-btn,
+            ~ .header-close-btn {
+                background: $zen-search-focus-bg;
+                color: $zen-search-focus-color;
+                border-color: $zen-search-focus-border;
+
+                .icon {
+                    color: inherit;
+                }
+            }
+        }
+    }
+
+    // search suggests
+    .search-suggest-container {
+        top: calc(100% + 12px); // input height + arrow
+
+        @include media-breakpoint-up(sm) {
+            top: calc(100% + 12px); // input height + arrow
+        }
+    }
+
+    .search-suggest-list {
+        // viewport height - header-padding-top - top-bar - header - .search-suggest-container top (70px + 12px) - .search-suggest-container padding ($spacer * 2)
+        max-height: calc(100vh - #{$zen-header-padding-top}px - #{$zen-top-bar-height}px - #{$zen-header-height}px - 82px - (#{$spacer * 2}));
+    }
+}
+
+// overlay search
+.is-srch-overlay {
+    .header-search-col {
+        .collapse:not(.show) {
+            display: none;
+        }
+    }
+}
+
+.overlay-backdrop {
+    background: rgba($zen-search-bg, .9);
+}
+
+.js-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: $zindex-modal;
+    text-align: center;
+
+    .js-overlay-close {
+        position: relative;
+        top: 50px;
+        background: transparent;
+        border: none;
+        @extend .zen-fade-in-bottom;
+        animation-delay: 1s;
+        z-index: 1;
+
+        .icon {
+            color: $zen-search-color;
+        }
+    }
+
+    .header-search-form {
+        position: absolute;
+        left: 0;
+        right: 0;
+        width: 75%;
+        max-width: 1000px;
+        margin: auto;
+        height: 100%;
+
+        .input-group {
+            position: absolute;
+            top: 25%;
+            width: 100%;
+            border-bottom: 1px solid $zen-search-border;
+
+            @extend .zen-slide-in-blurred-bottom;
+            animation-delay: .5s;
+        }
+    }
+
+    .header-search-input {
+        background: transparent;
+        color: $zen-search-color;
+        border: none;
+        font-size: calc(20px + 0.25vw);
+        font-weight: $font-weight-light;
+
+        @include media-breakpoint-up(sm) {
+            font-size: calc(32px + 0.25vw);
+        }
+
+        &::placeholder {
+            color: rgba($zen-search-color, .75);
+        }
+
+        /* Workaround for missing placeholder color in chrome */
+        /* stylelint-disable-next-line selector-no-vendor-prefix */
+        &::-webkit-input-placeholder {
+            color: rgba($zen-search-color, .75);
+        }
+
+        + .header-search-btn,
+        + .header-close-btn {
+            font-size: calc(20px + 0.25vw);
+            height: $input-height;
+
+            // calc btn-height with reference to the font size by em in Calculation
+            @include media-breakpoint-up(sm) {
+                font-size: calc(32px + 0.25vw);
+                height: $input-height;
+            }
+
+            .icon > svg {
+                top: 0;
+            }
+        }
+    }
+
+    // fixes not reachable ai search from shopware commercial plugin
+    .ai-search-page-link {
+        z-index: 1;
+        margin-block: auto;
+
+        .icon-ai-search {
+            color: $zen-search-color;
+        }
+    }
+
+    .header-search-btn,
+    .header-close-btn {
+        background: transparent;
+        color: $zen-search-color;
+        border: none;
+
+        .icon {
+            color: inherit;
+        }
+
+        &.btn:disabled {
+            background: transparent;
+        }
+    }
+
+    .search-suggest {
+        text-align: left;
+    }
+
+    // search suggests
+    .search-suggest-container {
+        top: calc(100% + 12px + 10px); // search height + arrow + extra space
+    }
+
+    .search-suggest-list {
+        // viewport height - search top position - input padding - fontsize * line-height - arrow - extra space - padding-top - header-padding - top-bar - header - padding-bottom
+        max-height: calc(100vh - 25vh - 18px - (20px + 0.25vw) * 1.5 - 12px - 10px - #{$spacer} - #{$zen-header-padding-top}px - #{$zen-top-bar-height}px - #{$zen-header-height}px - #{$spacer});
+    }
+}
+
+.search-suggest-product-link {
+    padding: $spacer-sm $spacer-sm $spacer-sm 0;
+    // remove text-decoration from standard
+    text-decoration: none;
+
+    &:hover {
+        color: $zen-link-color;
+    }
+
+    &:focus,
+    &:focus-visible {
+        color: $zen-link-color;
+        // we need inset to prevent overflow-y: auto to cut off the focus-ring
+        @include focus-visible($zen-link-color, true);
+    }
+}
+
+.search-suggest-product-price {
+    text-align: right;
+}
+
+// header with border-radius
+@if $zen-header-border-top-left-radius > 0 or $zen-header-border-top-right-radius > 0 or $zen-header-border-bottom-left-radius > 0 or $zen-header-border-bottom-right-radius > 0 {
+    .header-multi-line:not(.js-header-sticky),
+    .header-two-line:not(.js-header-sticky) {
+        --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-top-left-radius))};
+        --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-top-right-radius))};
+        --#{$zen-prefix}bottom-right: #{if($zen-header-border-bottom-right-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-bottom-right-radius))};
+        --#{$zen-prefix}bottom-left: #{if($zen-header-border-bottom-left-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-bottom-left-radius))};
+
+        @include media-breakpoint-up(lg) {
+            --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > $zen-header-height / 2, px($zen-header-height / 2), px($zen-header-border-top-left-radius))};
+            --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > $zen-header-height / 2, px($zen-header-height / 2), px($zen-header-border-top-right-radius))};
+            --#{$zen-prefix}bottom-right: #{if($zen-header-border-bottom-right-radius > $zen-main-navigation-height / 2, px($zen-main-navigation-height / 2), px($zen-header-border-bottom-right-radius))};
+            --#{$zen-prefix}bottom-left: #{if($zen-header-border-bottom-left-radius > $zen-main-navigation-height / 2, px($zen-main-navigation-height / 2), px($zen-header-border-bottom-left-radius))};
+        }
+
+        .header-inner {
+            border-radius: var(--#{$zen-prefix}top-left) var(--#{$zen-prefix}top-right) var(--#{$zen-prefix}bottom-right) var(--#{$zen-prefix}bottom-left);
+
+            @include media-breakpoint-up(lg) {
+                @if $zen-top-bar-style == "default" {
+                    --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > 42 / 2, px(42/ 2), px($zen-header-border-top-left-radius))};
+                    --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > 42 / 2, px(42 / 2), px($zen-header-border-top-right-radius))};
+                }
+
+                .js-top-bar-open & {
+                    --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > 42 / 2, px(42/ 2), px($zen-header-border-top-left-radius))};
+                    --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > 42 / 2, px(42 / 2), px($zen-header-border-top-right-radius))};
+                }
+            }
+        }
+
+        @include media-breakpoint-up(lg) {
+            .top-bar {
+                --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > 42 / 2, px(42/ 2), px($zen-header-border-top-left-radius))};
+                --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > 42 / 2, px(42 / 2), px($zen-header-border-top-right-radius))};
+
+                border-radius: var(--#{$zen-prefix}top-left) var(--#{$zen-prefix}top-right) 0 0;
+            }
+        }
+
+        .nav-header {
+            transition: border-radius .2s ease;
+            border-radius: var(--#{$zen-prefix}top-left) var(--#{$zen-prefix}top-right) var(--#{$zen-prefix}bottom-right) var(--#{$zen-prefix}bottom-left);
+
+            @include media-breakpoint-up(lg) {
+                border-radius: var(--#{$zen-prefix}top-left) var(--#{$zen-prefix}top-right) 0 0;
+
+                .js-top-bar-open & {
+                    border-radius: 0;
+                }
+            }
+        }
+
+        .nav-main {
+            @include media-breakpoint-up(lg) {
+                border-radius: 0 0 var(--#{$zen-prefix}bottom-right) var(--#{$zen-prefix}bottom-left);
+            }
+
+            @if $zen-header-border-bottom == 1 {
+                border-bottom: px($zen-header-border-bottom-width) solid $zen-header-border-bottom-color;
+            }
+        }
+
+        // default top bar and marketing banner has content
+        .collapse.show {
+            ~ .nav-header {
+                @include media-breakpoint-up(lg) {
+                    border-radius: 0;
+                }
+            }
+        }
+    }
+
+    .header-single-line:not(.js-header-sticky) {
+        --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-top-left-radius))};
+        --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-top-right-radius))};
+        --#{$zen-prefix}bottom-right: #{if($zen-header-border-bottom-right-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-bottom-right-radius))};
+        --#{$zen-prefix}bottom-left: #{if($zen-header-border-bottom-left-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-bottom-left-radius))};
+
+        @include media-breakpoint-up(lg) {
+            --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > $zen-header-height / 2, px($zen-header-height / 2), px($zen-header-border-top-left-radius))};
+            --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > $zen-header-height / 2, px($zen-header-height / 2), px($zen-header-border-top-right-radius))};
+            --#{$zen-prefix}bottom-right: #{if($zen-header-border-bottom-right-radius > $zen-header-height / 2, px($zen-header-height / 2), px($zen-header-border-bottom-right-radius))};
+            --#{$zen-prefix}bottom-left: #{if($zen-header-border-bottom-left-radius > $zen-header-height / 2, px($zen-header-height / 2), px($zen-header-border-bottom-left-radius))};
+        }
+
+        .header-inner {
+            border-radius: var(--#{$zen-prefix}top-left) var(--#{$zen-prefix}top-right) var(--#{$zen-prefix}bottom-right) var(--#{$zen-prefix}bottom-left);
+
+            @include media-breakpoint-up(lg) {
+                @if $zen-top-bar-style == "default" {
+                    --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > 42 / 2, px(42/ 2), px($zen-header-border-top-left-radius))};
+                    --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > 42 / 2, px(42 / 2), px($zen-header-border-top-right-radius))};
+                }
+
+                .js-top-bar-open & {
+                    --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > 42 / 2, px(42/ 2), px($zen-header-border-top-left-radius))};
+                    --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > 42 / 2, px(42 / 2), px($zen-header-border-top-right-radius))};
+                }
+            }
+        }
+
+        @include media-breakpoint-up(lg) {
+            .top-bar {
+                --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > 42 / 2, px(42/ 2), px($zen-header-border-top-left-radius))};
+                --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > 42 / 2, px(42 / 2), px($zen-header-border-top-right-radius))};
+
+                border-radius: var(--#{$zen-prefix}top-left) var(--#{$zen-prefix}top-right) 0 0;
+            }
+        }
+
+        .nav-header {
+            transition: border-radius .2s ease;
+            border-radius: var(--#{$zen-prefix}top-left) var(--#{$zen-prefix}top-right) var(--#{$zen-prefix}bottom-right) var(--#{$zen-prefix}bottom-left);
+
+            @if $zen-header-border-bottom == 1 {
+                border-bottom: px($zen-header-border-bottom-width) solid $zen-header-border-bottom-color;
+            }
+
+            @include media-breakpoint-up(lg) {
+                .js-top-bar-open & {
+                    border-radius: 0 0 var(--#{$zen-prefix}bottom-right) var(--#{$zen-prefix}bottom-left);
+                }
+            }
+        }
+
+        @include media-breakpoint-up(lg) {
+            .collapse.show {
+                ~ .nav-header {
+                    border-radius: 0 0 var(--#{$zen-prefix}bottom-right) var(--#{$zen-prefix}bottom-left);
+                }
+            }
+        }
+    }
+}
+
+// header with border-bottom
+@if $zen-header-border-bottom == 1 {
+    .header-multi-line:not(.js-header-sticky),
+    .header-two-line:not(.js-header-sticky) {
+        .nav-main {
+            border-bottom: px($zen-header-border-bottom-width) solid $zen-header-border-bottom-color;
+        }
+    }
+
+    .header-single-line:not(.js-header-sticky) {
+        .nav-header {
+            border-bottom: px($zen-header-border-bottom-width) solid $zen-header-border-bottom-color;
+        }
+    }
+}
+
+.header-bg-opacity {
+    .header-bg-opacity {
+        box-shadow: none;
+    }
+}

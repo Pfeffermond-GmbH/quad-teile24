@@ -1,0 +1,60 @@
+{% sw_extends '@Storefront/storefront/layout/navigation/offcanvas/categories.html.twig' %}
+
+{# shopware-block: e892cb5c6201fecb471b2605ce5414729c509ade5b1da6abdbf9e7ff1cfc87fa@v6.7.3.0 #}
+{% block layout_navigation_offcanvas_navigation_categories %}
+    {# ... @zenit - search category icon media #}
+    {% set showCategoryIcon = theme_config('zen-main-navigation-offcanvas-icon') %}
+
+    {% if showCategoryIcon %}
+        {% set iconMediaCollection = context.context.extensions['zenitPlatformHorizon'].categoryIconMediaCollection ?? context.context.extensions['horizonCategoryIconMediaCollection'] %} {# ... @zenit - fallback app # #}
+    {% endif %}
+
+    <div class="navigation-offcanvas-content{% if isRoot %} navigation-offcanvas-root{% endif %}">
+        {% if not isRoot %}
+            {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/show-all-link.html.twig' %}
+
+            {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/active-item-link.html.twig' with { item: active } %}
+
+            {# ... @zenit - combine back-link and show-active link #}
+            {% if active.type != 'folder' %}
+                <div class="navigation-offcanvas-controls">
+                    {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/back-link.html.twig' with { item: active } %}
+                    {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/show-active-link.html.twig' with { item: active } %}
+                </div>
+            {% else %}
+                {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/back-link.html.twig' with { item: active } %}
+            {% endif %}
+        {% else %}
+            {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/general-headline.html.twig' %}
+        {% endif %}
+
+        <ul class="list-unstyled navigation-offcanvas-list">
+            {# ... @zenit - add home link #}
+            {% if isRoot %}
+                <li class="navigation-offcanvas-list-item">
+                    <a class="navigation-offcanvas-link nav-item nav-link home-link"
+                       href="{{ path('frontend.home.page') }}"
+                       itemprop="url"
+                       title="{{ context.salesChannel.translated.homeName|default( 'general.homeLink'|trans)|striptags }}">
+                        <span itemprop="name">{{ context.salesChannel.translated.homeName|default( 'general.homeLink'|trans)|sw_sanitize }}</span>
+                    </a>
+                </li>
+            {% endif %}
+
+            {# @var item \Shopware\Core\Content\Category\Tree\TreeItem #}
+            {% for item in children.tree %}
+                {% set hasChildren = item.category.visibleChildCount > 0 %}
+
+                {% if item.category.type != 'folder' or hasChildren %}
+                    {# ... @zenit - add showCategoryIcon and iconMediaCollection #}
+                    {% sw_include '@Storefront/storefront/layout/navigation/offcanvas/item-link.html.twig' with {
+                        item: item,
+                        activeId: activeId,
+                        showCategoryIcon: showCategoryIcon,
+                        iconMediaCollection: iconMediaCollection
+                    } %}
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

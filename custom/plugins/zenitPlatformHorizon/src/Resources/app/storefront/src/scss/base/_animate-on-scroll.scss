@@ -1,0 +1,53 @@
+// AOS animations
+[data-zen-scroll-cms-animation] .zen-animate,
+[data-zen-scroll-listing-animation] .zen-animate-listing {
+    visibility: hidden; // initially hides the content because the animation flickers when using product sliders
+
+    &.aos-animate,
+    &[data-aos^='image-scale'] {
+        visibility: visible;
+    }
+
+    // initial scale
+    &[class*='image-scale'] img,
+    &[data-aos^='image-scale'] img {
+        transform: scale(1.2);
+    }
+}
+
+.aos-animate {
+    &[data-aos] {
+        transition-duration: var(--aos-duration, 0ms);
+        animation-duration: var(--aos-duration, 0ms);
+        transition-delay: var(--aos-delay, 0ms);
+        animation-delay: var(--aos-delay, 0ms);
+    }
+
+    // listing
+    &[data-aos="listing-fade-in-bottom"] { @extend .zen-listing-fade-in-bottom }
+
+    // images
+    &[data-aos="image-scale-in"] img { @extend .zen-image-scale-in }
+
+    // cms elements
+    &[data-aos="fade-in"] { @extend .zen-fade-in }
+    &[data-aos="fade-in-top"] { @extend .zen-fade-in-top }
+    &[data-aos="fade-in-bottom"] { @extend .zen-fade-in-bottom }
+    &[data-aos="fade-in-fwd"] { @extend .zen-fade-in-fwd }
+    &[data-aos="slide-in-top"] { @extend .zen-slide-in-top }
+    &[data-aos="slide-in-top-by-margin"] { @extend .zen-slide-in-top-by-margin }
+    &[data-aos="slide-in-right"] { @extend .zen-slide-in-right }
+    &[data-aos="slide-in-bottom"] { @extend .zen-slide-in-bottom }
+    &[data-aos="slide-in-left"] { @extend .zen-slide-in-left }
+    &[data-aos="slide-in-blurred-top"] { @extend .zen-slide-in-blurred-top }
+    &[data-aos="slide-in-bck-center"] { @extend .zen-slide-in-bck-center }
+    &[data-aos="slide-in-blurred-bottom"] { @extend .zen-slide-in-blurred-bottom }
+    &[data-aos="puff-in-center"] { @extend .zen-puff-in-center }
+    &[data-aos="flip-in-hor-top"] { @extend .zen-flip-in-hor-top }
+    &[data-aos="flip-in-hor-bottom"] { @extend .zen-flip-in-hor-bottom }
+    &[data-aos="swing-in-top-fwd"] { @extend .zen-swing-in-top-fwd }
+    &[data-aos="swing-in-bottom-fwd"] { @extend .zen-swing-in-bottom-fwd }
+    &[data-aos="bounce-in-top"] { @extend .zen-bounce-in-top }
+    &[data-aos="bounce-in-bottom"] { @extend .zen-bounce-in-bottom }
+    &[data-aos="scale-in-center"] { @extend .zen-scale-in-center }
+}

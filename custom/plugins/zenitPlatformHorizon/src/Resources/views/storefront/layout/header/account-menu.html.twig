@@ -1,0 +1,10 @@
+{% sw_extends '@Storefront/storefront/layout/header/account-menu.html.twig' %}
+
+{% block utilities_offcanvas_close_text %}
+    <span data-id="off-canvas-headline" class="offcanvas-title">
+        {{ 'account.myAccount'|trans|sw_sanitize }}
+    </span>
+{% endblock %}
+
+{# shopware-block: 89040da12ba55e1a57dcd3923114a098e6333ce50d3238f47431dd9b2edb37e9@v6.6.6.1 #}
+{% block layout_header_actions_account_widget_dropdown_header %}{% endblock %}

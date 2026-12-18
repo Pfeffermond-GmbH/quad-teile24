@@ -1,0 +1,167 @@
+{% block sw_cms_element_zen_divider_config %}
+    <div class="sw-cms-el-config-zen-divider">
+        {% block sw_cms_element_zen_divider_config_tabs %}
+            <mt-tabs
+                position-identifier="sw-cms-element-config-product-slider"
+                class="sw-cms-el-config-product-slider__tabs"
+                :items="tabItems"
+                :default-item="defaultTabItem"
+                @new-item-active="setActiveTabItem"
+            />
+            {% block sw_cms_element_zen_divider_config_content %}
+                <sw-container
+                    v-if="activeTabItem === 'content'"
+                    class="sw-cms-el-config-zen-divider__tab-content zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_divider_config_content_divider_style %}
+                        <mt-select
+                            v-model="element.config.dividerStyle.value"
+                            :label="$t('sw-cms.elements.zenDivider.config.content.label.dividerStyle')"
+                            :options="dividerStyleOptions"
+                            hideClearableButton
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_divider_config_content_text %}
+                        <mt-text-field
+                            v-model="element.config.text.value"
+                            :label="$t('sw-cms.elements.zenDivider.config.content.label.text')"
+                            :placeholder="$t('sw-cms.elements.zenDivider.config.content.placeholder.text')"
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_divider_config_content_tag %}
+                        <mt-select
+                            v-model="element.config.hTag.value"
+                            :label="$t('sw-cms.elements.zenDivider.config.content.label.hTag')"
+                            :options="hTagOptions"
+                            hideClearableButton
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_divider_config_content_css_classes %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenDivider.config.content.headline.customClasses') }}</h3>
+                        <mt-text-field
+                            v-model="element.config.customClasses.value"
+                            :label="$t('sw-cms.elements.zenDivider.config.content.label.customClasses')"
+                            :placeholder="$t('sw-cms.elements.zenDivider.config.content.placeholder.customClasses')"
+                            :help-text="$t('sw-cms.elements.zenDivider.config.content.label.customClassesHelpText')"
+                        />
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_divider_config_settings %}
+                <sw-container
+                    v-if="activeTabItem === 'textSettings'"
+                    class="sw-cms-el-config-zen-divider__tab-text-settings zen-tabs-content"
+                >
+                    <h3>{{ $t('sw-cms.elements.zenDivider.config.settings.headline.divider') }}</h3>
+                    <div class="sw-cms-el-config-zen-divider__colors sw-cms-el-config-zen-divider__setting-option">
+                        {% block sw_cms_element_zen_divider_config_settings_divider_color %}
+                            <mt-colorpicker
+                                v-model="element.config.dividerColor.value"
+                                :label="$t('sw-cms.elements.zenDivider.config.settings.label.dividerColor')"
+                                :z-index="1001"
+                                :alpha="true"
+                            />
+                        {% endblock %}
+                    </div>
+
+                    <div class="sw-cms-el-config-zen-divider__widths sw-cms-el-config-zen-divider__setting-option">
+                        {% block sw_cms_element_zen_divider_config_settings_width %}
+                            <mt-text-field
+                                v-model="element.config.dividerWidth.value"
+                                :label="$t('sw-cms.elements.zenDivider.config.settings.label.dividerWidth')"
+                                :placeholder="$t('sw-cms.elements.zenDivider.config.settings.label.dividerWidth')"
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_divider_config_settings_height %}
+                            <mt-text-field
+                                v-model="element.config.dividerHeight.value"
+                                :label="$t('sw-cms.elements.zenDivider.config.settings.label.dividerHeight')"
+                                :placeholder="$t('sw-cms.elements.zenDivider.config.settings.label.dividerHeight')"
+                            />
+                        {% endblock %}
+                    </div>
+
+                    <div class="sw-cms-el-config-zen-divider__alignment sw-cms-el-config-zen-divider__setting-option">
+                        {% block sw_cms_element_zen_divider_config_settings_vertical_align %}
+                            <mt-select
+                                v-model="element.config.verticalAlign.value"
+                                :label="$t('sw-cms.elements.zenDivider.config.settings.label.verticalAlign')"
+                                :placeholder="$t('sw-cms.elements.zenDivider.config.settings.label.verticalAlign')"
+                                :options="verticalAlignOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_divider_config_settings_horizontal_align %}
+                            <mt-select
+                                v-model="element.config.horizontalAlign.value"
+                                :label="$t('sw-cms.elements.zenDivider.config.settings.label.horizontalAlign')"
+                                :placeholder="$t('sw-cms.elements.zenDivider.config.settings.label.horizontalAlign')"
+                                :options="horizontalAlignOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+                    </div>
+
+                    <template v-if="element.config.text.value">
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenDivider.config.settings.headline.typography') }}</h3>
+                        {% block sw_cms_element_zen_divider_config_settings_color %}
+                            <mt-colorpicker
+                                v-model="element.config.color.value"
+                                :label="$t('sw-cms.elements.zenDivider.config.settings.label.color')"
+                                :z-index="1001"
+                                :alpha="false"
+                            />
+                        {% endblock %}
+
+                        <div class="sw-cms-el-config-zen-divider__font sw-cms-el-config-zen-divider__setting-option">
+                            {% block sw_cms_element_zen_divider_config_settings_font_family %}
+                                <mt-select
+                                    v-model="element.config.fontFamily.value"
+                                    :label="$t('sw-cms.elements.zenDivider.config.settings.label.fontFamily')"
+                                    :placeholder="$t('sw-cms.elements.zenDivider.config.settings.label.fontFamily')"
+                                    :options="fontFamilyOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_divider_config_settings_text_align %}
+                                <mt-select
+                                    v-model="element.config.textAlign.value"
+                                    :label="$t('sw-cms.elements.zenDivider.config.settings.label.textAlign')"
+                                    :placeholder="$t('sw-cms.elements.zenDivider.config.settings.label.textAlign')"
+                                    :options="textAlignOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+                        </div>
+                        <div class="sw-cms-el-config-zen-divider__font sw-cms-el-config-zen-divider__setting-option">
+                            {% block sw_cms_element_zen_divider_config_settings_font_size %}
+                                <mt-text-field
+                                    v-model="element.config.fontSize.value"
+                                    :label="$t('sw-cms.elements.zenDivider.config.settings.label.fontSize')"
+                                    :placeholder="$t('sw-cms.elements.zenDivider.config.settings.label.fontSize')"
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_divider_config_settings_font_weight %}
+                                <mt-select
+                                    v-model="element.config.fontWeight.value"
+                                    :label="$t('sw-cms.elements.zenDivider.config.settings.label.fontWeight')"
+                                    :placeholder="$t('sw-cms.elements.zenDivider.config.settings.label.fontWeight')"
+                                    :options="fontWeightOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+                        </div>
+                    </template>
+                </sw-container>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% sw_extends '@Storefront/storefront/page/checkout/address/index.html.twig' %}
+
+{% block base_breadcrumb %}{% endblock %}
+
+{% block base_flashbags_checkout %}
+    {% if theme_config('zen-checkout-steps') %}
+        {% sw_include '@zenitPlatformHorizon/storefront/page/checkout/zen-checkout-breadcrumb.html.twig' with {
+            completed: ['cartPage']
+        } %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+{# shopware-block: 0141f61df9d271e6819fc3c4fa4de66ad4f487f30e7e8dafb1f603737eb1462e@v6.6.6.1 #}
+{% block page_checkout_address_login_toggle %}
+    {% if theme_config('zen-checkout-layout') != 'two-column' %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: f380a622ca14459c6043f441e906e190ee2ff19d2dc0434082e2ca5dfb7fec30@v6.6.10.1 #}
+{% block page_checkout_address_login %}
+    {% if theme_config('zen-checkout-layout') == 'two-column' %}
+        {% set cardTitle = 'account.loginHeader'|trans|sw_sanitize %} {# ... @zenit - add compatiblity with AccessManager - NetInventors #}
+
+        {{ sw_block('page_checkout_address_login_card') }}
+
+        <div class="address-main-header-separator">
+            <span>{{ 'zentheme.checkout.account.loginRegisterSeparator'|trans|sw_sanitize }}</span>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

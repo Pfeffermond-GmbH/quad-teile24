@@ -1,0 +1,10 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-grid-5-7 {
+    &__row {
+        display: grid;
+        grid-template-columns: 41.6666666667fr 58.3333333333fr;
+        grid-gap: 10px;
+        padding: 15px;
+    }
+}

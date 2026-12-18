@@ -1,0 +1,39 @@
+@import "~scss/variables";
+
+.sw-cms-el-config-zen-category-listing {
+    .has-border-top {
+        padding-top: 20px;
+        border-top: 1px solid $color-gray-300;
+    }
+
+    &__settings-group {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+        gap: 0 32px;
+    }
+
+    &__settings-group--small {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 0 32px;
+    }
+
+    &__settings-group--2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-column-gap: 16px;
+    }
+
+    &__settings-group--3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        grid-column-gap: 16px;
+    }
+
+    &__settings-group--4 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        grid-column-gap: 16px;
+    }
+}
+

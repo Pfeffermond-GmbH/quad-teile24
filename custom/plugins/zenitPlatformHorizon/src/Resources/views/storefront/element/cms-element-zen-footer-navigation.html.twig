@@ -1,0 +1,18 @@
+{% set footerNavigationTree = getCategoryById(context.saleschannel.footerCategoryId, context) %}
+
+{% block zen_element_footer_navigation %}
+    {% block zen_element_footer_navigation_element %}
+        <div id="cms-element-{{ element.type }}-{{ element.id }}"
+             class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }}">
+            {% block zen_element_footer_navigation_element_inner %}
+                <div class="footer-navigation-box">
+                    {% block zen_element_footer_navigation_box %}
+                        {% sw_include '@Storefront/storefront/layout/sidebar/category-navigation.html.twig' with {
+                            navigationTree: footerNavigationTree,
+                        } only %}
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        </div>
+    {% endblock %}
+{% endblock %}

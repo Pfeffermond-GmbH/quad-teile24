@@ -1,0 +1,209 @@
+{% sw_extends '@Storefront/storefront/layout/sidebar/category-navigation.html.twig' %}
+
+{% set navigationMode = theme_config('zen-sidebar-navigation-mode')|default('default') %}
+{% set navigationModeExpandable = navigationMode == 'expandable' %}
+{% set navigationModeDefault = navigationMode != 'expandable' %}
+{% set activeResult = shopware.navigation %}
+
+{# shopware-block: b001a9ed2c8fd5dc8900450987e4c84d549c80d82bc884ba27bafacf689f6142@v6.7.2.0 #}
+{% block layout_navigation_categories_list %}
+    {# ... @zenit - add .collapse, .show and id attribute #}
+    {% if navigationTree %} {# ... @zenit - add query to prevent empty category-navigation with border-color #}
+        <ul class="category-navigation level-{{ level }}{% if currentId and navigationModeExpandable %} collapse{% if itemCategoryId in activeResult.pathIdList or itemCategoryId is same as(activeId) %} show{% endif %}{% endif %}"{% if currentId %}
+            id="{{ currentId }}"{% endif %}>
+            {% for item in navigationTree %}
+                {# ... @zenit - set category because of custom category navigations #}
+                {% set category = item.category ?? item %}
+                {% set categoryId = category.id %}
+                {% set categoryName = category.translated.name %}
+                {% set categoryType = category.type %}
+                {% set categoryUrl = category.seoUrl %}
+                {% set categoryLinkNewTab = category.shouldOpenInNewTab %}
+                {% set isActive = false %}
+
+                {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
+                {% set categoryUrl = category.seoUrl is defined and category.seoUrl ? category.seoUrl : category_url(category) %}
+                {% set categoryLinkNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
+
+                {% if categoryType == 'link' %}
+                    {% if category.linkType == 'external' and category.externalLink == app.request.get('sw-storefront-url') ~ app.request.get('sw-original-request-uri') %}
+                        {% set isActive = true %}
+                    {% elseif category.linkType == 'category' and category.internalLink in activeId %}
+                        {% set isActive = true %}
+                    {% elseif category.linkType == 'product' and category.internalLink == page.product.id %}
+                        {% set isActive = true %}
+                    {% elseif category.linkType == 'landing_page' and category.internalLink == page.landingPage.id %}
+                        {% set isActive = true %}
+                    {% endif %}
+                {% else %}
+                    {% if categoryId == activeId %}
+                        {% set isActive = true %}
+                    {% endif %}
+                {% endif %}
+
+                {# shopware-block: 782524a6d6b49321d8d5be3ab9fdd08e2df7708a2f4b87144b33e2b92066daf6@v6.7.2.0 #}
+                {% block layout_navigation_categories_list_entry %}
+                    <li class="category-navigation-entry">
+                        {% if (categoryId in activeId) or (categoryId in activeResult.pathIdList) %}
+                            {% if categoryType == 'folder' %}
+                                {# shopware-block: 39f25e95b0bf855910a3e5b120635196f6d737ec2853af967bbb901b9eaed574@v6.7.2.0 #}
+                                {% block layout_navigation_categories_folder_children %}
+                                    {# ... @zenit - add .has-children #}
+                                    <span class="category-navigation-link{% if item.children %} has-children{% endif %} is-expanded"
+                                          id="item-{{ categoryId }}">
+
+                                        {# ... @zenit - add category icon media #}
+                                        {% block zen_layout_navigation_categories_link_folder_children_media_icon %}
+                                            {% if showCategoryIcon %}
+                                                {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-icon.html.twig' with {
+                                                    mediaCollection: iconMediaCollection,
+                                                    id: category.translated.customFields.zenit_horizon_navigation_icon_media,
+                                                    class: 'category-navigation-link-icon-media',
+                                                    size: theme_config('zen-sidebar-navigation-icon-size')
+                                                } only %}
+                                            {% endif %}
+                                        {% endblock %}
+
+                                        {{ categoryName}}
+                                    </span>
+
+                                    {# ... @zenit - add collapse toggle #}
+                                    {% block zen_layout_navigation_categories_folder_children_toggle %}
+                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/sidebar/zen-expandable-category-navigation-toggle.html.twig' %}
+                                    {% endblock %}
+                                {% endblock %}
+                            {% else %}
+                                {# shopware-block: bb8cc65a22abdaf637dd967b96e6ef5f14afb408ab885560462fd558c4e67148@v6.7.2.0 #}
+                                {% block layout_navigation_categories_link_children %}
+                                    {# ... @zenit - add .has-children #}
+                                    <a class="category-navigation-link{% if isActive %} is-active{% endif %}{% if categoryId in activeResult.pathIdList %} in-path{% endif %}{% if item.children %} has-children{% endif %} is-expanded"
+                                       id="item-{{ categoryId }}"
+                                       href="{{ categoryUrl }}"
+                                       {% if categoryLinkNewTab %}target="_blank"{% endif %}>
+
+                                        {# ... @zenit - add category icon media #}
+                                        {% block zen_layout_navigation_categories_link_children_media_icon %}
+                                            {% if showCategoryIcon %}
+                                                {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-icon.html.twig' with {
+                                                    mediaCollection: iconMediaCollection,
+                                                    id: category.translated.customFields.zenit_horizon_navigation_icon_media,
+                                                    class: 'category-navigation-link-icon-media',
+                                                    size: theme_config('zen-sidebar-navigation-icon-size')
+                                                } only %}
+                                            {% endif %}
+                                        {% endblock %}
+
+                                        {# shopware-block: c343560646aebe284c51ea5d2e42358267aab0d95f7002bd4d00ccc26776b5dc@v6.6.10.1 #}
+                                        {% block layout_navigation_categories_link_children_name %}
+                                            {# ... @zenit - add inner span #}
+                                            <span class="category-navigation-link-inner">{{ categoryName}}</span>
+                                        {% endblock %}
+                                    </a>
+
+                                    {# ... @zenit - add collapse toggle #}
+                                    {% block zen_layout_navigation_categories_link_children_toggle %}
+                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/sidebar/zen-expandable-category-navigation-toggle.html.twig' %}
+                                    {% endblock %}
+                                {% endblock %}
+                            {% endif %}
+
+                            {# shopware-block: 4ca6173aa90acb07213603651cdfaa1251499b65aeaddd7a68ae4f518caf7519@v6.7.2.0 #}
+                            {% block layout_navigation_categories_recoursion %}
+                                {% if item.children %}
+                                    {# ... @zenit - add currentId, itemCategoryId, showCategoryIcon, iconMediaCollection #}
+                                    {% sw_include '@Storefront/storefront/layout/sidebar/category-navigation.html.twig' with {
+                                        navigationTree: item.children,
+                                        level: level + 1,
+                                        currentId: 'collapse-' ~ categoryId ~ '-' ~ elementId,
+                                        itemCategoryId: categoryId,
+                                        showCategoryIcon: showCategoryIcon,
+                                        iconMediaCollection: iconMediaCollection,
+                                        elementId: elementId
+                                    } only %}
+                                {% endif %}
+                            {% endblock %}
+                        {% else %}
+                            {% if categoryType == 'folder' %}
+                                {# shopware-block: 2b51f982aef725c8995e66be11e4421c9ebe4137b5c02c8af6922e76254505d0@v6.6.10.1 #}
+                                {% block layout_navigation_categories_text %}
+                                    {# ... @zenit - add .has-children #}
+                                    <span class="category-navigation-link{% if item.children %} has-children{% endif %}"
+                                          id="item-{{ categoryId }}">
+
+                                        {# ... @zenit - add category icon media #}
+                                        {% block zen_layout_navigation_categories_link_folder_media_icon %}
+                                            {% if showCategoryIcon %}
+                                                {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-icon.html.twig' with {
+                                                    mediaCollection: iconMediaCollection,
+                                                    id: category.translated.customFields.zenit_horizon_navigation_icon_media,
+                                                    class: 'category-navigation-link-icon-media',
+                                                    size: theme_config('zen-sidebar-navigation-icon-size')
+                                                } only %}
+                                            {% endif %}
+                                        {% endblock %}
+
+                                        {{ categoryName}}
+                                    </span>
+
+                                    {# ... @zenit - add collapse toggle #}
+                                    {% block zen_layout_navigation_categories_text_toggle %}
+                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/sidebar/zen-expandable-category-navigation-toggle.html.twig' %}
+                                    {% endblock %}
+                                {% endblock %}
+                            {% else %}
+                                {# shopware-block: a8f8805847da7a693051846c6e6d2be15b34aef3576404981bc7dee37a823bb0@v6.6.10.1 #}
+                                {% block layout_navigation_categories_link %}
+                                    {# ... @zenit - add .has-children #}
+                                    <a class="category-navigation-link{% if isActive %} is-active{% endif %}{% if item.children %} has-children{% endif %}"
+                                       id="item-{{ categoryId }}"
+                                       href="{{ categoryUrl }}"
+                                       {% if categoryLinkNewTab %}target="_blank"{% endif %}>
+
+                                        {# ... @zenit - add category icon media #}
+                                        {% block zen_layout_navigation_categories_link_media_icon %}
+                                            {% if showCategoryIcon %}
+                                                {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-icon.html.twig' with {
+                                                    mediaCollection: iconMediaCollection,
+                                                    id: category.translated.customFields.zenit_horizon_navigation_icon_media,
+                                                    class: 'category-navigation-link-icon-media',
+                                                    size: theme_config('zen-sidebar-navigation-icon-size')
+                                                } only %}
+                                            {% endif %}
+                                        {% endblock %}
+
+                                        {# shopware-block: 1eaa9bc95f599c49419b58e37315ac2eb97e6e613315c393b990b6f4a1ae1942@v6.6.10.1 #}
+                                        {% block layout_navigation_categories_link_name %}
+                                            {# ... @zenit - add inner span #}
+                                            <span class="category-navigation-link-inner">{{ categoryName}}</span>
+                                        {% endblock %}
+                                    </a>
+
+                                    {# ... @zenit - add collapse toggle #}
+                                    {% block zen_layout_navigation_categories_link_toggle %}
+                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/sidebar/zen-expandable-category-navigation-toggle.html.twig' %}
+                                    {% endblock %}
+                                {% endblock %}
+                            {% endif %}
+
+                            {# ... @zenit - recoursion for expandable navigation #}
+                            {% block zen_layout_navigation_categories_recoursion %}
+                                {% if navigationModeExpandable %}
+                                    {# ... @zenit - add currentId, itemCategoryId #}
+                                    {% sw_include '@Storefront/storefront/layout/sidebar/category-navigation.html.twig' with {
+                                        navigationTree: item.children,
+                                        activeResult: activeResult,
+                                        level: level + 1,
+                                        showCategoryIcon: showCategoryIcon,
+                                        iconMediaCollection: iconMediaCollection,
+                                        currentId: 'collapse-' ~ categoryId ~ '-' ~ elementId,
+                                        itemCategoryId: categoryId
+                                    } only %}
+                                {% endif %}
+                            {% endblock %}
+                        {% endif %}
+                    </li>
+                {% endblock %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

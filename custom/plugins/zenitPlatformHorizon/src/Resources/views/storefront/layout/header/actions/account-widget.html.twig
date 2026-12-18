@@ -1,0 +1,34 @@
+{% sw_extends '@Storefront/storefront/layout/header/actions/account-widget.html.twig' %}
+
+{# shopware-block: 0d04bbe00813ba70d50a7cafa388360c3ab8b736ce120a7107ff01dfc7da465a@v6.6.6.1 #}
+{% block layout_header_actions_account_widget_dropdown_button %}
+    {% set iconSize = (theme_config('zen-shop-navigation-icon-size') ? theme_config('zen-shop-navigation-icon-size') : 'md') %}
+
+    <button class="btn account-menu-btn header-actions-btn"
+            type="button"
+            id="accountWidget"
+            data-account-menu="true"
+            data-bs-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="{{ 'account.myAccount'|trans|striptags }}"
+            title="{{ 'account.myAccount'|trans|striptags }}">
+        {% sw_icon 'avatar' style { size: iconSize } %}
+
+        {# ... @zenit - added badge #}
+        {% if context.customer %}
+            <span class="badge header-account-badge">
+                {% sw_icon 'checkmark-small' style { pack: 'solid' } %}
+            </span>
+        {% endif %}
+    </button>
+{% endblock %}
+
+{# shopware-block: 781a4161649d160175ea40fc496d1e18b415868329c714e3341c3d9f046580f7@v6.6.6.1 #}
+{% block layout_header_actions_account_widget_dropdown_menu %}
+    {# ... @zenit - added shadow #}
+    <div class="dropdown-menu dropdown-menu-end account-menu-dropdown shadow js-account-menu-dropdown"
+         aria-labelledby="accountWidget">
+        {% sw_include '@Storefront/storefront/layout/header/account-menu.html.twig' %}
+    </div>
+{% endblock %}

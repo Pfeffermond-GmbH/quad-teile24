@@ -1,0 +1,118 @@
+{
+  "sw-cms": {
+    "elements": {
+      "zenSearchBanner": {
+        "label": "Search banner",
+        "searchPlaceholder": "Enter search term...",
+        "config": {
+          "tab": {
+            "content": "Content",
+            "contentSettings": "Content settings",
+            "basicSettings": "Basic settings"
+          },
+          "content": {
+            "headline": {
+              "customClasses": "Custom Classes"
+            },
+            "label": {
+              "image": "Background",
+              "lazyLoading": "Lazy Loading",
+              "lazyLoadingHelpText": "<b>Inherit</b><br>You can find the setting in \"Extensions\" > \"My Extensions\" > Tab: \"Themes\" > \"Configure\" > \"Images Lazy-loading\"<br><br><b>eager</b><br>Loads the image immediately, regardless of whether or not the image is currently within the visible viewport.<br><br><b>lazy</b><br>Defers loading the image until it reaches a calculated distance from the viewport, as defined by the browser. The intent is to avoid the network and storage bandwidth needed to handle the image until it's reasonably certain that it will be needed.",
+              "useFetchPriority": "Load first image with higher priority",
+              "useFetchPriorityHelpText": "When this option is enabled, the first image is loaded with a higher priority. This can improve the speed at which the page is rendered in the browser.",
+              "customClasses": "CSS classes",
+              "customClassesHelpText": "Multiple classes can be added by separating them with a space. No dots before class names."
+            },
+            "placeholder": {
+              "customClasses": ""
+            }
+          },
+          "settings": {
+            "headline": {
+              "animation": "Hover",
+              "searchField": "Search field",
+              "contentAdvanced": "Advanced settings",
+              "imageAlignment": "Image alignment",
+              "elementAlignment": "Element alignment"
+            },
+            "label": {
+              "codeEditor": "Use Code Editor",
+              "codeEditorHelpText": "Use the code editor to prevent code from being automatically sanitised and removed from the editor.",
+              "headlineScale": "Enlarge headings",
+              "textScale": "Enlarge texts",
+              "textBefore": "Text before search field",
+              "textAfter": "Text after search field",
+              "textColor": "Text color",
+              "backgroundColor": "Background",
+              "backgroundColorHelpText": "Transparent and partially transparent backgrounds can also be set using the alpha channel in the color picker.",
+              "backgroundBlur": "Background blur (px)",
+              "backgroundBlurHelpText": "Is the background color transparent or partially transparent you can blur the background behind.",
+              "contentMinWidth": "Min width (px, %)",
+              "contentMinWidthHelpText": "May be empty. Set the value to 100% to stretch the text element to the full width. Make sure that no maximum width is set.",
+              "contentMaxWidth": "Max width (px, %)",
+              "contentMaxWidthHelpText": "May be empty. Set a maximum width for the text element. The text wraps automatically.",
+              "searchLarge": "Larger search field",
+              "hideHeaderSearch": "Hide search field in header for this page",
+              "customSearchField": "Search field styling",
+              "customSearchFieldHelpText": "If active, you can design the search field differently from the theme settings. When inactive, the search field will be styled as specified in the theme.",
+              "searchBackgroundColor": "Background",
+              "searchFocusBackgroundColor": "Background:focus",
+              "searchColor": "Text",
+              "searchFocusColor": "Text:focus",
+              "searchBorderColor": "Border",
+              "searchFocusBorderColor": "Border:focus",
+              "overlay": "Overlay background image with color",
+              "overlayColor": "Color",
+              "overlayOpacity": "Opacity (%)",
+              "contentBorderRadius": "Border radius",
+              "contentBorderRadiusTopLeft": "Top left",
+              "contentBorderRadiusTopRight": "Top right",
+              "contentBorderRadiusBottomRight": "Bottom right",
+              "contentBorderRadiusBottomLeft": "Bottom left",
+              "contentPaddings": "Custom paddings (px)",
+              "contentPaddingsHelpText": "If active, the default definition of the padding of the text element will be overwritten.",
+              "contentPaddingTop": "Top",
+              "contentPaddingRight": "Right",
+              "contentPaddingBottom": "Bottom",
+              "contentPaddingLeft": "Left",
+              "contentMargins": "Custom margins (px, %)",
+              "contentMarginsHelpText": "If active, the default definition of the margins of the text element will be overwritten.",
+              "contentMarginTop": "Top",
+              "contentMarginRight": "Right",
+              "contentMarginBottom": "Bottom",
+              "contentMarginLeft": "Left",
+              "minHeight": "Minimum height",
+              "verticalImageAlign": "Vertical image align",
+              "horizontalImageAlign": "Horizontal image align",
+              "imageBorderRadius": "Border radius",
+              "imageBorderRadiusHelpText": "If active, the default definition of the border-radius of the image will be overwritten.",
+              "imageBorderRadiusTopLeft": "Top left",
+              "imageBorderRadiusTopRight": "Top right",
+              "imageBorderRadiusBottomRight": "Bottom right",
+              "imageBorderRadiusBottomLeft": "Bottom left",
+              "textHover": "Text hover",
+              "imageHover": "Image hover"
+            },
+            "placeholder": {
+              "enterMinHeight": "Enter a minimum height..."
+            },
+            "options": {
+              "none": "None",
+              "inherit": "Inherit from configuration",
+              "imageZoom": "Image zoom",
+              "leftTop": "left top",
+              "leftCenter": "left center",
+              "leftBottom": "left bottom",
+              "centerTop": "center top",
+              "centerCenter": "center center",
+              "centerBottom": "center bottom",
+              "rightTop": "right top",
+              "rightCenter": "right Mitte",
+              "rightBottom": "right bottom"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+// tabs scroller
+@if $zen-product-detail-tabs-mode-mobile == "scroller" {
+    @include media-breakpoint-between(xs, sm) {
+        .product-detail-tabs:not(.product-detail-cross-selling) {
+            @if is-not-transparent($zen-product-details-bg) or is-not-transparent($zen-product-detail-tabs-bg) {
+                padding-top: $spacer-xl;
+                padding-bottom: $spacer-xl;
+            }
+
+            .offcanvas-header,
+            .product-detail-tab-preview {
+                display: none;
+            }
+
+            .product-detail-tabs-content {
+                display: block;
+            }
+
+            .tab-content {
+                > .tab-pane {
+                    display: block;
+                    opacity: 1;
+                    padding-bottom: 30px;
+                }
+
+                //showing the badge here is not neccessary due to the visible content
+                .badge.rounded-pill {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+@if $zen-product-detail-tabs-mode == "scroller" {
+    @include media-breakpoint-up(sm) {
+        .product-detail-tabs:not(.product-detail-cross-selling) {
+            .tab-content {
+                > .tab-pane {
+                    display: block;
+                    opacity: 1;
+                    padding-bottom: 30px;
+                }
+
+                //showing the badge here is not neccessary due to the visible content
+                .badge.rounded-pill {
+                    display: none;
+                }
+            }
+        }
+    }
+}

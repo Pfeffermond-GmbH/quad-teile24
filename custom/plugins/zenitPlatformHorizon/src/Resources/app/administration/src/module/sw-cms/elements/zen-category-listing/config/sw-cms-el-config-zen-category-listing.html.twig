@@ -1,0 +1,766 @@
+{% block sw_cms_element_zen_category_listing_config %}
+    <div class="sw-cms-el-config-zen-category-listing">
+        {% block sw_cms_element_zen_category_listing_config_tabs %}
+            <mt-tabs
+                position-identifier="sw-cms-element-config-category-listing"
+                class="sw-cms-el-config-zen-category-listing__tabs"
+                :items="element?.config?.layout?.value === 'text' ? tabItems.filter(t => t.name !== 'imageSettings') : tabItems"
+                :default-item="defaultTabItem"
+                @new-item-active="setActiveTabItem"
+            />
+
+            {% block sw_cms_element_zen_category_listing_config_content %}
+                <sw-container
+                    v-if="activeTabItem === 'content'"
+                    class="sw-cms-el-config-zen-category-listing__tab-content zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_category_listing_config_content_info %}
+                        <mt-banner
+                            class="sw-cms-el-config-zen-category-listing__info"
+                            variant="info"
+                        >
+                            {{ $t('sw-cms.elements.zenCategoryListing.config.infoText.listingElement') }}
+                            <br><strong>{{ $t('sw-cms.elements.zenCategoryListing.config.infoText.navigationLevelsInfo') }}</strong>
+                        </mt-banner>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_category_listing_config_basic_settings_custom_entry_point %}
+                        <div class="sw-cms-el-config-zen-category-listing__element-border sw-cms-zen-settings-group">
+                            <mt-switch
+                                v-model="element.config.customEntryPoint.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customEntryPoint')"
+                                @input="onToggleCustomEntryPoint"
+                            />
+
+                            <template v-if="element.config.customEntryPoint.value">
+                                <sw-category-tree-field
+                                    v-model="element.config.category.value"
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customEntryPoint')"
+                                    :placeholder="$t('sw-text-editor-toolbar.link.placeholderCategory')"
+                                    :categories-collection="categoryCollection"
+                                    @selection-add="addCategoryToSelection"
+                                    @selection-remove="removeCategoryFromSelection"
+                                />
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_category_listing_config_basic_settings_custom_category_list %}
+                        <div class="sw-cms-el-config-zen-category-listing__element-border sw-cms-zen-settings-group">
+                            <mt-switch
+                                v-model="element.config.customCategoryList.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customCategoryList')"
+                                @input="onToggleCustomCategoryList"
+                            />
+
+                            <template v-if="element.config.customCategoryList.value">
+                                <sw-category-tree-field
+                                    v-model="element.config.categoryList.value"
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customCategoryList')"
+                                    :placeholder="$t('sw-text-editor-toolbar.link.placeholderCategory')"
+                                    :categories-collection="customCategoryCollection"
+                                    @selection-add="addCategoryToCustomSelection"
+                                    @selection-remove="removeCategoryFromCustomSelection"
+                                />
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_category_listing_config_settings_css_classes %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.content.headline.customClasses') }}</h3>
+                        <mt-text-field
+                            v-model="element.config.customClasses.value"
+                            :label="$t('sw-cms.elements.zenCategoryListing.config.content.label.customClasses')"
+                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.content.placeholder.customClasses')"
+                            :help-text="$t('sw-cms.elements.zenCategoryListing.config.content.label.customClassesHelpText')"
+                        />
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_category_listing_config_basic_settings %}
+                <sw-container
+                    v-if="activeTabItem === 'basicSettings'"
+                    class="sw-cms-el-config-zen-category-listing__tab-basic-settings zen-tabs-content"
+                >
+
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_category_listing_config_basic_settings_layout %}
+                            <mt-select
+                                v-model="element.config.layout.value"
+                                class="sw-cms-el-config-zen-category-listing__layout"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.layout')"
+                                :options="layoutOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_category_listing_config_basic_settings_gutter %}
+                            <mt-text-field
+                                v-model="element.config.gutter.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gutter')"
+                                :helpText="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gutterHelpText')"
+                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gutter')"
+                                @blur="onChangeGutter"
+                            />
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_category_listing_config_basic_settings_items %}
+                        <div class="sw-cms-el-config-zen-category-listing__slider sw-cms-zen-settings-group">
+                            <p>{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.items') }}</p>
+                            <div class="sw-cms-el-config-zen-category-listing__items sw-cms-zen-settings-group-grid--small">
+                                <mt-number-field
+                                    v-model="element.config.itemsXS.value"
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXS')"
+                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXS')"
+                                    :min="1"
+                                    :max="12"
+                                />
+                                <mt-number-field
+                                    v-model="element.config.itemsSM.value"
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsSM')"
+                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsSM')"
+                                    :min="1"
+                                    :max="12"
+                                />
+                                <mt-number-field
+                                    v-model="element.config.itemsMD.value"
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsMD')"
+                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsMD')"
+                                    :min="1"
+                                    :max="12"
+                                />
+                                <mt-number-field
+                                    v-model="element.config.itemsLG.value"
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsLG')"
+                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsLG')"
+                                    :min="1"
+                                    :max="12"
+                                />
+                                <mt-number-field
+                                    v-model="element.config.itemsXL.value"
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXL')"
+                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXL')"
+                                    :min="1"
+                                    :max="12"
+                                />
+                                <mt-number-field
+                                    v-model="element.config.itemsXXL.value"
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXXL')"
+                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXXL')"
+                                    :min="1"
+                                    :max="12"
+                                />
+                            </div>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_category_listing_config_basic_settings_slider %}
+                        <div class="sw-cms-el-config-zen-category-listing__slider sw-cms-zen-settings-group">
+                            <mt-switch
+                                v-model="element.config.slider.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.slider')"
+                                @update:model-value="onChangeSlider"
+                            />
+
+                            <template v-if="element.config.slider.value">
+                                <div class="sw-cms-el-config-zen-category-listing__slider-inner">
+                                    <div class="sw-cms-zen-settings-group-grid--small">
+                                        <mt-switch
+                                            v-model="element.config.sliderXS.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderXS')"
+                                        />
+                                        <mt-switch
+                                            v-model="element.config.sliderSM.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderSM')"
+                                        />
+                                        <mt-switch
+                                            v-model="element.config.sliderMD.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderMD')"
+                                        />
+                                        <mt-switch
+                                            v-model="element.config.sliderLG.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderLG')"
+                                        />
+                                        <mt-switch
+                                            v-model="element.config.sliderXL.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderXL')"
+                                        />
+                                        <mt-switch
+                                            v-model="element.config.sliderXXL.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderXXL')"
+                                        />
+                                    </div>
+
+                                    <div class="sw-cms-zen-settings-group-grid">
+                                        {% block sw_cms_element_zen_category_listing_config_basic_settings_slider_navigation_arrows %}
+                                            <mt-select
+                                                v-model="element.config.navigationArrows.value"
+                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.navigationArrows')"
+                                                @update:model-value="emitUpdateEl"
+                                                :options="navigationArrowsOptions"
+                                                hideClearableButton
+                                            />
+                                        {% endblock %}
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_category_listing_config_basic_settings_show_hidden_categories %}
+                        <div class="sw-cms-el-config-zen-category-listing__element-border sw-cms-zen-settings-group">
+                            <mt-switch
+                                v-model="element.config.showHiddenCategories.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.showHiddenCategories')"
+                                :helpText="$t('sw-cms.elements.zenCategoryListing.config.settings.label.showHiddenCategoriesHelpText')"
+                            />
+                        </div>
+                    {% endblock %}
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.styling') }}</h3>
+
+                    {% block sw_cms_element_zen_category_listing_config_basic_settings_background_color %}
+                        <mt-colorpicker
+                            v-model="element.config.elementBackgroundColor.value"
+                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBackgroundColor')"
+                            :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBackgroundColorHelpText')"
+                            :z-index="1001"
+                            :alpha="true"
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_category_listing_config_basic_settings_element_border %}
+                        <div class="sw-cms-el-config-zen-category-listing__element-border sw-cms-zen-settings-group">
+                            <mt-switch
+                                v-model="element.config.elementBorder.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorder')"
+                            />
+
+                            <template v-if="element.config.elementBorder.value">
+                                <div class="sw-cms-zen-settings-group-grid--3">
+                                    <mt-text-field
+                                        v-model="element.config.elementBorderWidth.value"
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderWidth')"
+                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderWidth')"
+                                    />
+
+                                    <mt-select
+                                        v-model="element.config.elementBorderStyle.value"
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderStyle')"
+                                        :options="elementBorderStyleOptions"
+                                        hideClearableButton
+                                    />
+
+                                    <mt-colorpicker
+                                        v-model="element.config.elementBorderColor.value"
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderColor')"
+                                        :z-index="1001"
+                                        :alpha="true"
+                                    />
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_category_listing_config_basic_settings_element_paddings %}
+                            <div class="sw-cms-el-config-zen-category-listing__element-paddings sw-cms-zen-settings-group">
+                                <mt-switch
+                                    v-model="element.config.elementPaddings.value"
+                                    bordered
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddings')"
+                                />
+
+                                <template v-if="element.config.elementPaddings.value">
+                                    <div class="sw-cms-zen-settings-group-grid--4">
+                                        <mt-text-field
+                                            v-model="element.config.elementPaddingTop.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingTop')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingTop')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.elementPaddingRight.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingRight')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingRight')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.elementPaddingBottom.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingBottom')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingBottom')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.elementPaddingLeft.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingLeft')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingLeft')"
+                                        />
+                                    </div>
+                                </template>
+                            </div>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_category_listing_config_basic_settings_element_border_radius %}
+                            <div class="sw-cms-el-config-zen-category-listing__element-border-radius sw-cms-zen-settings-group">
+                                <mt-switch
+                                    v-model="element.config.elementBorderRadius.value"
+                                    bordered
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadius')"
+                                />
+
+                                <template v-if="element.config.elementBorderRadius.value">
+                                    <div class="sw-cms-zen-settings-group-grid--2">
+                                        <mt-text-field
+                                            v-model="element.config.elementBorderRadiusTopLeft.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopLeft')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopLeft')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.elementBorderRadiusTopRight.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopRight')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopRight')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.elementBorderRadiusBottomLeft.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomLeft')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomLeft')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.elementBorderRadiusBottomRight.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomRight')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomRight')"
+                                        />
+                                    </div>
+                                </template>
+                            </div>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_category_listing_config_basic_settings_hover %}
+                        <template v-if="element.config.layout.value === 'imageText'">
+                            <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.animation') }}</h3>
+                            <div class="sw-cms-el-config-zen-category-listing__animation sw-cms-zen-settings-group-grid">
+                                <mt-select
+                                    v-model="element.config.animationIn.value"
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.animationIn')"
+                                    @update:model-value="onChangeAnimationInMode"
+                                    :options="animationInOptions"
+                                    hideClearableButton
+                                />
+
+                                <mt-select
+                                    v-model="element.config.animationOut.value"
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.animationOut')"
+                                    :disabled="element.config.animationIn.value === 'none'"
+                                    :options="animationOutOptions"
+                                    hideClearableButton
+                                />
+                            </div>
+                        </template>
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_category_listing_config_text_settings %}
+                <sw-container
+                    v-if="activeTabItem === 'textSettings' && (element.config.layout.value === 'text' || element.config.layout.value === 'imageText')"
+                    class="sw-cms-el-config-zen-category-listing__tab-text-settings zen-tabs-content"
+                >
+                    <h3>{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.typography') }}</h3>
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_font_family %}
+                            <mt-select
+                                v-model="element.config.fontFamily.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.fontFamily')"
+                                :options="fontFamilyOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_align %}
+                            <mt-select
+                                v-model="element.config.textAlign.value"
+                                :label="$t('sw-cms.elements.general.config.label.textAlign')"
+                                :options="textAlignOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+                    </div>
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_font_size %}
+                            <mt-text-field
+                                v-model="element.config.fontSize.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.fontSize')"
+                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.fontSize')"
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_font_weight %}
+                            <mt-select
+                                v-model="element.config.fontWeight.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.fontWeight')"
+                                :options="fontWeightOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+                    </div>
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.textElement') }}</h3>
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_color %}
+                            <mt-colorpicker
+                                v-model="element.config.textColor.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textColor')"
+                                :z-index="1001"
+                                :alpha="false"
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_background_color %}
+                            <mt-colorpicker
+                                v-model="element.config.textBackgroundColor.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundColor')"
+                                :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundColorHelpText')"
+                                :z-index="1001"
+                                :alpha="true"
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_background_blur %}
+                            <mt-text-field
+                                v-if="element.config.layout.value !== 'text'"
+                                v-model="element.config.textBackgroundBlur.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundBlur')"
+                                :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundBlurHelpText')"
+                            />
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_category_listing_config_text_settings_text_position %}
+                        <mt-select
+                            v-if="element.config.layout.value === 'imageText'"
+                            v-model="element.config.textPosition.value"
+                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPosition')"
+                            @update:model-value="onChangeTextPosition"
+                            :options="textPositionOptions"
+                            hideClearableButton
+                        />
+                    {% endblock %}
+
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_horizontal_align %}
+                            <mt-select
+                                v-model="element.config.textHorizontalAlign.value"
+                                :label="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                @update:model-value="onChangeHorizontalTextAlign"
+                                :options="textHorizontalAlignOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_vertical_align %}
+                            <mt-select
+                                v-if="element.config.layout.value !== 'text'"
+                                v-model="element.config.textVerticalAlign.value"
+                                :label="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                @update:model-value="onChangeVerticalTextAlign"
+                                :options="textVerticalAlignOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+                    </div>
+
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_min_width %}
+                            <mt-text-field
+                                v-model="element.config.textMinWidth.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMinWidth')"
+                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMinWidth')"
+                                :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMinWidthHelpText')"
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_max_width %}
+                            <mt-text-field
+                                v-model="element.config.textMaxWidth.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMaxWidth')"
+                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMaxWidth')"
+                                :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMaxWidthHelpText')"
+                            />
+                        {% endblock %}
+                    </div>
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.textAdvanced') }}</h3>
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_paddings %}
+                            <div class="sw-cms-el-config-zen-category-listing__text-paddings sw-cms-zen-settings-group">
+                                <mt-switch
+                                    v-model="element.config.textPaddings.value"
+                                    bordered
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddings')"
+                                />
+
+                                <template v-if="element.config.textPaddings.value">
+                                    <div class="sw-cms-zen-settings-group-grid--4">
+                                        <mt-text-field
+                                            v-model="element.config.textPaddingTop.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingTop')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingTop')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.textPaddingRight.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingRight')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingRight')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.textPaddingBottom.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingBottom')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingBottom')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.textPaddingLeft.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingLeft')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingLeft')"
+                                        />
+                                    </div>
+                                </template>
+                            </div>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_margins %}
+                            <template v-if="element.config.layout.value !== 'text'">
+                                <div class="sw-cms-el-config-zen-category-listing__text-margins sw-cms-zen-settings-group">
+                                    <mt-switch
+                                        v-model="element.config.textMargins.value"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMargins')"
+                                    />
+
+                                    <template v-if="element.config.textMargins.value">
+                                        <div class="sw-cms-zen-settings-group-grid--4">
+                                            <mt-text-field
+                                                v-model="element.config.textMarginTop.value"
+                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginTop')"
+                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginTop')"
+                                            />
+                                            <mt-text-field
+                                                v-model="element.config.textMarginRight.value"
+                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginRight')"
+                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginRight')"
+                                            />
+                                            <mt-text-field
+                                                v-model="element.config.textMarginBottom.value"
+                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginBottom')"
+                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginBottom')"
+                                            />
+                                            <mt-text-field
+                                                v-model="element.config.textMarginLeft.value"
+                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginLeft')"
+                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginLeft')"
+                                            />
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_category_listing_config_text_settings_text_border_radius %}
+                        <div class="sw-cms-el-config-zen-category-listing__text-border-radius sw-cms-zen-settings-group">
+                            <mt-switch
+                                v-model="element.config.textBorderRadius.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadius')"
+                            />
+
+                            <template v-if="element.config.textBorderRadius.value">
+                                <div class="sw-cms-zen-settings-group-grid--2">
+                                    <mt-text-field
+                                        v-model="element.config.textBorderRadiusTopLeft.value"
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopLeft')"
+                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopLeft')"
+                                    />
+                                    <mt-text-field
+                                        v-model="element.config.textBorderRadiusTopRight.value"
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopRight')"
+                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopRight')"
+                                    />
+                                    <mt-text-field
+                                        v-model="element.config.textBorderRadiusBottomLeft.value"
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomLeft')"
+                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomLeft')"
+                                    />
+                                    <mt-text-field
+                                        v-model="element.config.textBorderRadiusBottomRight.value"
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomRight')"
+                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomRight')"
+                                    />
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_category_listing_config_text_settings_text_animation %}
+                        <mt-select
+                            v-model="element.config.textHover.value"
+                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textHover')"
+                            :options="textHoverOptions"
+                            hideClearableButton
+                        />
+                    {% endblock %}
+
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_category_listing_config_image_settings %}
+                <sw-container
+                    v-if="activeTabItem === 'imageSettings' && (element.config.layout.value === 'image' || element.config.layout.value === 'imageText')"
+                    class="sw-cms-el-config-zen-category-listing__tab-image-settings zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_category_listing_config_image_settings_display_mode %}
+                        <mt-select
+                            v-model="element.config.displayMode.value"
+                            class="sw-cms-el-config-zen-category-listing__display-mode"
+                            :label="$t('sw-cms.elements.general.config.label.displayMode')"
+                            :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.displayModeHelpText')"
+                            :options="displayModeOptions"
+                            hideClearableButton
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_category_listing_config_image_settings_min_height %}
+                        <mt-text-field
+                            v-model="element.config.minHeight.value"
+                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.minHeight')"
+                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.placeholder.enterMinHeight')"
+                            @update:model-value="onChangeMinHeight"
+                        />
+                    {% endblock %}
+
+                    <h3>{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.imageAlignment') }}</h3>
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_search_banner_config_image_settings_image_horizontal_align %}
+                            <mt-select
+                                v-model="element.config.imageHorizontalAlign.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageHorizontalAlign')"
+                                :placeholder="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                :disabled="element.config.displayMode.value === 'standard' || element.config.displayMode.value === 'stretch'"
+                                :options="imageHorizontalAlignOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_search_banner_config_image_settings_image_vertical_align %}
+                            <mt-select
+                                v-model="element.config.imageVerticalAlign.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageVerticalAlign')"
+                                :placeholder="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                :disabled="element.config.displayMode.value === 'standard' || element.config.displayMode.value === 'stretch'"
+                                :options="imageVerticalAlignOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+                    </div>
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.imageAdvanced') }}</h3>
+                    <div class="sw-cms-el-config-zen-category-listing__advanced">
+                        {% block sw_cms_element_zen_category_listing_config_image_settings_overlay %}
+                            <div class="sw-cms-el-config-zen-category-listing__overlay sw-cms-zen-settings-group">
+                                <mt-switch
+                                    v-model="element.config.overlay.value"
+                                    bordered
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.overlay')"
+                                />
+
+                                <template v-if="element.config.overlay.value">
+                                    <div class="sw-cms-el-config-zen-category-listing__overlay-inner sw-cms-zen-settings-group-grid--2">
+                                        {% block sw_cms_element_zen_category_listing_config_image_settings_overlay_color %}
+                                            <mt-colorpicker
+                                                v-model="element.config.overlayColor.value"
+                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.overlayColor')"
+                                                :z-index="1001"
+                                                :alpha="false"
+                                            />
+
+                                            <mt-text-field
+                                                v-model="element.config.overlayOpacity.value"
+                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.overlayOpacity')"
+                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.overlayOpacity')"
+                                            />
+
+                                            <mt-switch
+                                                v-model="element.config.gradientOverlay.value"
+                                                bordered
+                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gradientOverlay')"
+                                            />
+
+                                            <template v-if="element.config.gradientOverlay.value">
+                                                <div class="sw-cms-el-config-zen-category-listing__gradient-overlay-inner">
+                                                    <mt-select
+                                                        v-model="element.config.gradientAngle.value"
+                                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gradientAngle')"
+                                                        :options="gradientAngleOptions"
+                                                        hideClearableButton
+                                                    />
+                                                </div>
+                                            </template>
+                                        {% endblock %}
+                                    </div>
+                                </template>
+                            </div>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_category_listing_config_image_settings_image_border_radius %}
+                            <div class="sw-cms-el-config-zen-category-listing__image-border-radius sw-cms-zen-settings-group">
+                                <mt-switch
+                                    v-model="element.config.imageBorderRadius.value"
+                                    bordered
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadius')"
+                                />
+
+                                <template v-if="element.config.imageBorderRadius.value">
+                                    <div class="sw-cms-zen-settings-group-grid--2">
+                                        <mt-text-field
+                                            v-model="element.config.imageBorderRadiusTopLeft.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopLeft')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopLeft')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.imageBorderRadiusTopRight.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopRight')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopRight')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.imageBorderRadiusBottomLeft.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomLeft')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomLeft')"
+                                        />
+                                        <mt-text-field
+                                            v-model="element.config.imageBorderRadiusBottomRight.value"
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomRight')"
+                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomRight')"
+                                        />
+                                    </div>
+                                </template>
+                            </div>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_category_listing_config_image_settings_image_animation %}
+                            <mt-select
+                                v-model="element.config.imageHover.value"
+                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageHover')"
+                                :options="imageHoverOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+                    </div>
+                </sw-container>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

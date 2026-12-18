@@ -1,0 +1,5 @@
+.filter-property-select-checkbox {
+    &:focus-visible {
+        @include focus-visible($zen-category-filter-active-color);
+    }
+}

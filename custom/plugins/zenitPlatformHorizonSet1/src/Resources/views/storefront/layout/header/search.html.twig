@@ -1,0 +1,91 @@
+{% sw_extends '@Storefront/storefront/layout/header/search.html.twig' %}
+
+{% block layout_header_search %}
+	<div class="modal fade modal-search" tabindex="-1" role="dialog" aria-hidden="true">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-body q24-search">
+					{% block layout_header_search_form %}
+						<div class="container d-flex w-100 flex-wrap">
+							<div class="row w-100 mx-0 text-center get-back d-none">
+								<a href="javascript://" class="back">Zurück</a>
+							</div>
+							<div class="row w-100 mx-0">
+								{% set previewImgParts = 'zenChild.ersatzteile.search.parts.previewImgSrc'|trans|trim %}
+								{% if previewImgParts is not empty %}
+									{# Use the provided image URL #}
+									{% set previewImgParts = previewImgParts|escape('url') %}
+								{% else %}
+									{# Use the default image URL #}
+									{% set previewImgParts = asset('/assets/img/q24-ersatzteilesuche.jpg', 'theme') %}
+								{% endif %}
+								<div class="col-xs-12 col-lg-6 kachel preview parts">
+									<a class="kachel-inner" style="background-image: url('{{ previewImgParts }}');" href="javascript://">
+										<div class="col-inner">
+											<p class="h3">
+												<span class="title">{{ 'zenChild.ersatzteile.search.parts.title'|trans|striptags }}</span>
+												<span class="img"></span>
+											</p>
+										</div>
+									</a>
+								</div>
+								<div class="col-xs-12 col-lg-6 kachel search parts">
+									<div class="kachel-inner search-form">
+										<div class="col-inner">
+											{% sw_include '@zenitPlatformHorizonSet1/storefront/page/search/search-ersatzteile.html.twig' %}
+										</div>
+									</div>
+								</div>
+								{% set previewImgClassic = 'zenChild.ersatzteile.search.classic.previewImgSrc'|trans|trim %}
+								{% if previewImgClassic is not empty %}
+									{# Use the provided image URL #}
+									{% set previewImgClassic = previewImgClassic|escape('url') %}
+								{% else %}
+									{# Use the default image URL #}
+									{% set previewImgClassic = asset('/assets/img/q24-suche.jpg', 'theme') %}
+								{% endif %}
+								<div class="col-xs-12 col-lg-6 kachel preview classic">
+									<a class="kachel-inner" style="background-image: url('{{ previewImgClassic }}');" href="javascript://">
+										<div class="col-inner">
+											<p class="h3">
+												<span class="title">{{ 'zenChild.ersatzteile.search.classic.title'|trans|striptags }}</span>
+												<span class="img"></span>
+											</p>
+										</div>
+									</a>
+								</div>
+								<div class="col-xs-12 col-lg-6 kachel search classic">
+									<div class="kachel-inner search-form">
+										<div class="col-inner">
+											<form action="{{ path('frontend.search.page') }}" method="get" data-search-widget="true" data-search-widget-options="{{ searchWidgetOptions|json_encode }}" data-url="{{ path('frontend.search.suggest') }}?search=" class="header-search-form">
+												{% block layout_header_search_input_group %}
+													<div class="input-group">
+														{% block layout_header_search_input %}
+															<input type="search" name="search" class="form-control header-search-input" autocomplete="off" autocapitalize="off" placeholder="{{ 'header.searchPlaceholder'|trans|striptags }}" aria-label="{{ 'header.searchPlaceholder'|trans|striptags }}" value="{{ page.searchTerm }}">
+														{% endblock %}
+
+														{% block layout_header_search_button %}
+															<button type="submit" class="btn header-search-btn" aria-label="{{ 'header.searchButton'|trans|striptags }}">
+																<span class="header-search-icon">
+																	{% sw_icon 'search' %}
+																</span>
+															</button>
+														{% endblock %}
+													</div>
+												{% endblock %}
+											</form>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					{% endblock %}
+				</div>
+			</div>
+			<div class="row w-100 mx-0 text-center close-modal">
+				<a href="javascript://" class="close">{{ 'zenChild.ersatzteile.search.close'|trans|striptags }}</a>
+			</div>
+		</div>
+	</div>
+	<div class="collapse" id="searchCollapse"></div>
+{% endblock %}

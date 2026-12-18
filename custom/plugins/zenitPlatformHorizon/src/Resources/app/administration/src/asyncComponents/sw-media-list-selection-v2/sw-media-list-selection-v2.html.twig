@@ -1,0 +1,12 @@
+{% block sw_media_list_selection_v2_grid_items %}
+    <sw-media-list-selection-item-v2
+        v-for="(mediaItem, i) in mediaItems"
+        :key="mediaItem?.url"
+        v-draggable="{ dragGroup: 'media-items', data: mediaItem, onDragEnter: onDeboundDragDrop }"
+        v-droppable="{ dragGroup: 'media-items', data: mediaItem }"
+        :item="mediaItem"
+        :replaceable="replaceable"
+        @item-remove="removeItem(mediaItem, i)"
+        @item-replace="replaceItem(mediaItem, i)"
+    />
+{% endblock %}

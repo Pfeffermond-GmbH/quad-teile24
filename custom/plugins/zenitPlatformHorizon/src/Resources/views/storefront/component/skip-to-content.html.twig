@@ -1,0 +1,34 @@
+{% sw_extends "@Storefront/storefront/component/skip-to-content.html.twig" %}
+
+{# shopware-block: ef17499631b0e60d43eddb18388b2d9a0984c88412fa341e5bab41407d28f404@v6.6.9.0 #}
+{% block component_skip_to_content_search %}
+    {% if theme_config('zen-search-style') == 'default' %}
+        {% set visibilityClasses = 'd-none d-sm-block' %}
+    {% else %}
+        {% set visibilityClasses = 'd-none' %}
+    {% endif %}
+
+    {% if skipToSearch %}
+        <a href="#header-main-search-input"
+           class="skip-to-content-link d-inline-flex text-decoration-underline m-1 p-2 fw-bold gap-2 {{ visibilityClasses }}">
+            {{ 'general.skipToSearch'|trans|sw_sanitize }}
+        </a>
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: e56a8fcb2c3fc58f3ccb3ca4cfdabf5158bb1ec4cd291263871431d3e2a09465@v6.6.9.0 #}
+{% block component_skip_to_content_main_nav %}
+    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+        {% set visibilityClasses = 'd-none d-lg-block' %}
+    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+        {% set visibilityClasses = 'd-none d-xl-block' %}
+    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+        {% set visibilityClasses = 'd-none' %}
+    {% endif %}
+
+    {% if skipToMainNav %}
+        <a href="#main-navigation-menu" class="skip-to-content-link d-inline-flex text-decoration-underline m-1 p-2 fw-bold gap-2 {{ visibilityClasses }}">
+            {{ 'general.skipToNavigation'|trans|sw_sanitize }}
+        </a>
+    {% endif %}
+{% endblock %}

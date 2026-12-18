@@ -1,0 +1,87 @@
+{% block sw_cms_element_zen_code_config %}
+    <div class="sw-cms-el-config-zen-code">
+
+        {% block sw_cms_element_zen_code_config_tabs %}
+            <mt-tabs
+                position-identifier="sw-cms-element-config-code"
+                class="sw-cms-el-config-zen-code__tabs"
+                :items="tabItems"
+                :default-item="defaultTabItem"
+                @new-item-active="setActiveTabItem"
+            />
+
+            {% block sw_cms_element_zen_code_config_contentHTML %}
+                <sw-container
+                    v-if="activeTabItem === 'contentHTML'"
+                    class="sw-cms-el-config-zen-code__tab-contentHTML zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_code_config_contentHTML_code_editor %}
+                        <sw-code-editor
+                            v-model:value="element.config.contentHTML.value"
+                            :label="$t('sw-cms.elements.zenCode.config.content.contentHTML.label')"
+                            :softWraps="false"
+                            mode="twig"
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_code_config_contentHTML_truncateLength %}
+                        <mt-text-field
+                            v-model="element.config.contentHTMLTruncateLength.value"
+                            class="sw-cms-el-config-zen-code__truncate-length"
+                            :label="$t('sw-cms.elements.zenCode.config.content.truncateLength.label')"
+                            :placeholder="$t('sw-cms.elements.zenCode.config.content.truncateLength.placeholder')"
+                        />
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_code_config_contentCSS %}
+                <sw-container
+                    v-if="activeTabItem === 'contentCSS'"
+                    class="sw-cms-el-config-zen-code__tab-contentCSS zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_code_config_contentCSS_code_editor %}
+                        <sw-code-editor
+                            v-model:value="element.config.contentCSS.value"
+                            :label="$t('sw-cms.elements.zenCode.config.content.contentCSS.label')"
+                            :softWraps="false"
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_code_config_contentCSS_truncateLength %}
+                        <mt-text-field
+                            v-model="element.config.contentCSSTruncateLength.value"
+                            class="sw-cms-el-config-zen-code__truncate-length"
+                            :label="$t('sw-cms.elements.zenCode.config.content.truncateLength.label')"
+                            :placeholder="$t('sw-cms.elements.zenCode.config.content.truncateLength.placeholder')"
+                        />
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_code_config_contentJS %}
+                <sw-container
+                    v-if="activeTabItem === 'contentJS'"
+                    class="sw-cms-el-config-zen-code__tab-contentJS zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_code_config_contentJS_code_editor %}
+                        <sw-code-editor
+                            v-model:value="element.config.contentJS.value"
+                            :label="$t('sw-cms.elements.zenCode.config.content.contentJS.label')"
+                            :softWraps="false"
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_code_config_contentJS_truncateLength %}
+                        <mt-text-field
+                            v-model="element.config.contentJSTruncateLength.value"
+                            class="sw-cms-el-config-zen-code__truncate-length"
+                            :label="$t('sw-cms.elements.zenCode.config.content.truncateLength.label')"
+                            :placeholder="$t('sw-cms.elements.zenCode.config.content.truncateLength.placeholder')"
+                        />
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

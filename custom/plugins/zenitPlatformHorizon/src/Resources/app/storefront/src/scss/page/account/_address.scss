@@ -1,0 +1,11 @@
+[id*='address-item-dropdown'] {
+    color: var(--#{$prefix}body-color);
+
+    .icon {
+        color: inherit;
+    }
+}
+
+.address-manager-select-address {
+    @include border-radius($zen-layout-element-radius * 1px);
+}

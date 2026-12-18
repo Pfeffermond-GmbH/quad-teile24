@@ -1,0 +1,20 @@
+{% block sw_cms_block_zen_divider_preview %}
+    <div class="sw-cms-preview-zen-divider">
+        <div class="sw-cms-preview-zen-divider__wrapper">
+            <div class="sw-cms-preview-zen-divider__placeholder">
+                {{ $t('sw-cms.blocks.zenDivider.preview.element') }}
+            </div>
+            <div class="sw-cms-preview-zen-divider__divider"></div>
+            <div class="sw-cms-preview-zen-divider__placeholder">
+                {{ $t('sw-cms.blocks.zenDivider.preview.element') }}
+            </div>
+        </div>
+
+        <div class="sw-cms-preview-zen-badge">
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/zenit-icon.svg')"
+                alt="by Zenit Design"
+            >
+        </div>
+    </div>
+{% endblock %}

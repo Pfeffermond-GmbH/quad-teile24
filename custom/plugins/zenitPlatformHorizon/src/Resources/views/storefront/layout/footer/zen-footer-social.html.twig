@@ -1,0 +1,7 @@
+{% block zen_layout_footer_social_inner %}
+    {% sw_include '@zenitPlatformHorizon/storefront/component/zen-social-icons.html.twig' with {
+        classes: 'footer-social',
+        social: social,
+        hasSocial: hasSocial
+    }%}
+{% endblock %}

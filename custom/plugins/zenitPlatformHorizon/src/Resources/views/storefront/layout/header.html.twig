@@ -1,0 +1,784 @@
+{% sw_extends '@Storefront/storefront/layout/header.html.twig' %}
+
+{% block header %}
+    {% block base_header %}
+        {# ... @zenit - single lined header #}
+        {% if theme_config('zen-header-style') == 'single-line' %}
+            {# logo left #}
+            {% if theme_config('zen-logo-position') == 'left' %}
+                {# search default #}
+                {% if theme_config('zen-search-style') == 'default'  %}
+                    {% set headerCols = ['logo', 'mainNavigation', 'mainNavigationToggle', 'search', 'actions'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-md-auto" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0 ms-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationClasses =              "d-none d-lg-flex flex-grow-2 col-lg" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-lg-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-md-auto" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0 ms-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationClasses =              "d-none d-xl-flex flex-grow-2 col-xl" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-xl-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-md-auto" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0 ms-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationClasses =              "d-none" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+                    {% endif %}
+                    {# search not default #}
+                {% elseif theme_config('zen-search-style') != 'default' %}
+                    {% set headerCols = ['logo', 'mainNavigation', 'mainNavigationToggle', 'actions', 'search'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationClasses =              "d-none d-lg-flex col-lg" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-lg-none ms-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                        {% if theme_config('zen-main-navigation-align') == 'center' %}
+                            {% set logoClasses =                    logoClasses ~ " col-xl-3" %}
+                            {% set actionClasses =                  actionClasses ~ " col-xl-3" %}
+                        {% endif %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationClasses =              "d-none d-xl-flex col-xl" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-xl-none ms-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                        {% if theme_config('zen-main-navigation-align') == 'center' %}
+                            {% set logoClasses =                    logoClasses ~ " col-xl-3" %}
+                            {% set actionClasses =                  actionClasses ~ " col-xl-3" %}
+                        {% endif %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationClasses =              "d-none" %}
+                        {% set mainNavigationToggleClasses =        "col-auto ms-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                    {% endif %}
+                {% endif %}
+
+                {# logo center #}
+            {% elseif theme_config('zen-logo-position') == 'center' %}
+                {# search default #}
+                {% if theme_config('zen-search-style') == 'default'  %}
+                    {% set headerCols = ['mainNavigation', 'mainNavigationToggle', 'logo', 'search', 'actions'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-xl-2 pos-xl-center order-first" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto ms-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationClasses =              "d-none d-lg-flex col-lg col-xl-5" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-lg-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-xl-2 pos-xl-center order-first" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto ms-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationClasses =              "d-none d-xl-flex col-xl-5" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-xl-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-lg-auto pos-lg-center order-first" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto ms-auto" %}
+                        {% set mainNavigationClasses =              "d-none" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-sm-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-sm-flex" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                        {% set headerCols = ['mainNavigation', 'mainNavigationToggle', 'search', 'logo', 'actions'] %}
+                    {% endif %}
+                    {# search not default #}
+                {% elseif theme_config('zen-search-style') != 'default' %}
+                    {% set headerCols = ['mainNavigation', 'mainNavigationToggle', 'logo', 'actions', 'search'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-md-4 col-lg-12 col-xl-2 order-first order-md-0 order-lg-first order-xl-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto ms-auto" %}
+                        {% set mainNavigationClasses =              "d-none d-lg-flex col-lg col-xl-5" %}
+                        {% set mainNavigationToggleClasses =        "col-auto col-md-4 d-lg-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-md-4 col-xl-2 order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto ms-auto" %}
+                        {% set mainNavigationClasses =              "d-none d-xl-flex col-xl-5" %}
+                        {% set mainNavigationToggleClasses =        "col-auto col-md-4 d-xl-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-md-4 col-xl-2 order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto ms-auto" %}
+                        {% set mainNavigationClasses =              "d-none" %}
+                        {% set mainNavigationToggleClasses =        "col-auto col-md-4 col-xl-5" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                    {% endif %}
+                {% endif %}
+
+                {# logo right #}
+            {% elseif theme_config('zen-logo-position') == 'right' %}
+                {# search default #}
+                {% if theme_config('zen-search-style') == 'default' %}
+                    {% set headerCols = ['actions', 'search', 'mainNavigationToggle', 'mainNavigation', 'logo'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-md-auto ms-md-auto order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto me-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto" %}
+                        {% set mainNavigationClasses =              "d-none d-lg-flex flex-grow-2 col-lg justify-content-end" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none ms-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-lg-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-md-auto ms-md-auto order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto me-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto" %}
+                        {% set mainNavigationClasses =              "d-none d-xl-flex flex-grow-2 col-lg justify-content-end" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none ms-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-xl-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-md-auto ms-md-auto order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto me-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto" %}
+                        {% set mainNavigationClasses =              "d-none" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none ms-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+                    {% endif %}
+                    {# search not default #}
+                {% elseif theme_config('zen-search-style') != 'default' %}
+                    {% set headerCols = ['actions', 'mainNavigationToggle', 'mainNavigation', 'logo', 'search'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto ms-sm-auto order-first order-sm-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto me-auto me-sm-0" %}
+                        {% set mainNavigationClasses =              "d-none d-lg-flex col-lg justify-content-end" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-lg-none me-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                        {% if theme_config('zen-main-navigation-align') == 'center' %}
+                            {% set logoClasses =                    logoClasses ~ " col-xl-3" %}
+                            {% set actionClasses =                  actionClasses ~ " col-xl-3" %}
+                        {% endif %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto ms-sm-auto order-first order-sm-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto me-auto me-sm-0" %}
+                        {% set mainNavigationClasses =              "d-none d-xl-flex col-lg justify-content-end" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-xl-none me-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                        {% if theme_config('zen-main-navigation-align') == 'center' %}
+                            {% set logoClasses =                    logoClasses ~ " col-xl-3" %}
+                            {% set actionClasses =                  actionClasses ~ " col-xl-3" %}
+                        {% endif %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto ms-sm-auto order-first order-sm-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto me-auto me-sm-0" %}
+                        {% set mainNavigationClasses =              "d-none" %}
+                        {% set mainNavigationToggleClasses =        "col-auto me-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+
+            {# ... @zenit - multi lined header #}
+        {% elseif theme_config('zen-header-style') == 'multi-line' %}
+            {# logo left #}
+            {% if theme_config('zen-logo-position') == 'left' %}
+                {# search default #}
+                {% if theme_config('zen-search-style') == 'default' %}
+                    {% set headerCols = ['logo', 'mainNavigationToggle', 'search', 'actions'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-md-auto" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto col-lg-6 ms-auto me-0 mx-lg-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-lg-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-md-auto" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto col-xl-6 ms-auto me-0 mx-xl-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-xl-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-md-auto" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto col-xl ms-auto me-0 mx-xl-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto order-3 ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+                    {% endif %}
+                    {# search not default #}
+                {% elseif theme_config('zen-search-style') != 'default' %}
+                    {% set headerCols = ['logo', 'mainNavigationToggle', 'actions', 'search'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto col-xl-3" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto col-xl-3 ms-auto ms-sm-0 ms-lg-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-lg-none ms-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto col-xl-3" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto col-xl-3 ms-auto ms-sm-0 ms-xl-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-xl-none ms-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto ms-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                    {% endif %}
+                {% endif %}
+
+                {# logo center #}
+            {% elseif theme_config('zen-logo-position') == 'center' %}
+                {# search default #}
+                {% if theme_config('zen-search-style') == 'default' %}
+                    {% set headerCols = ['mainNavigationToggle', 'search', 'logo', 'actions'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-lg-4 pos-lg-center order-first order-lg-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto col-lg-3 order-last order-sm-0 ms-auto ms-lg-0" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0 ms-lg-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-lg-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-xl-4 pos-xl-center order-first order-xl-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto col-lg-3 order-last order-sm-0 ms-auto ms-xl-0" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0 ms-xl-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-xl-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-lg-auto pos-lg-center order-first order-lg-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0 ms-auto ms-lg-0 me-lg-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-lg-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-lg-flex" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+                    {% endif %}
+                    {# search not default #}
+                {% elseif theme_config('zen-search-style') != 'default' %}
+                    {% set headerCols = ['mainNavigationToggle', 'logo', 'actions', 'search'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') is same as ('offcanvas-md') %}
+                        {% set logoClasses =                        "col-12 col-md-4 col-lg-4 pos-lg-center order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto ms-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto col-md-4 d-lg-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-md-4 pos-xl-center order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto ms-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto col-md-4 d-xl-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-md-4 order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set actionClasses =                      "col-auto ms-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto col-md-4 col-xl-4" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                    {% endif %}
+                {% endif %}
+
+                {# logo right #}
+            {% elseif theme_config('zen-logo-position') == 'right' %}
+                {# search default #}
+                {% if theme_config('zen-search-style') == 'default' %}
+                    {% set headerCols = ['actions', 'search', 'mainNavigationToggle', 'logo'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-md-auto order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto col-lg-6 me-md-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto col-lg-3" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none ms-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-lg-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-md-auto order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto col-xl-6 me-md-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto col-xl-3" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none ms-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-xl-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-md-auto order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto me-md-auto order-last order-sm-0" %}
+                        {% set actionClasses =                      "col-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none ms-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+                    {% endif %}
+                    {# search not default #}
+                {% elseif theme_config('zen-search-style') != 'default' %}
+                    {% set headerCols = ['actions', 'mainNavigationToggle', 'logo', 'search'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto order-first order-sm-0" %}
+                        {% set searchClasses =                      "col-12 order-last" %}
+                        {% set actionClasses =                      "col-auto me-lg-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-lg-none ms-auto ms-sm-0 me-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto order-first order-sm-0" %}
+                        {% set searchClasses =                      "col-12 order-last" %}
+                        {% set actionClasses =                      "col-auto me-xl-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-xl-none ms-auto ms-sm-0 me-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto order-first order-sm-0" %}
+                        {% set searchClasses =                      "col-12 order-last" %}
+                        {% set actionClasses =                      "col-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto ms-auto ms-sm-0 me-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+
+            {# ... @zenit - Two lined header #}
+        {% elseif theme_config('zen-header-style') == 'two-line' %}
+            {% set headerCols = ['logo', 'mainNavigationToggle', 'search', 'topBar', 'actions' ] %}
+
+            {# logo left #}
+            {% if theme_config('zen-logo-position') == 'left' %}
+                {# search default #}
+                {% if theme_config('zen-search-style') == 'default' %}
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-md-auto order-first" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0 ms-auto" %}
+                        {% set topBarClasses =                      "d-none d-lg-flex col-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-lg-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-md-auto order-first" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0 ms-auto" %}
+                        {% set topBarClasses =                      "d-none d-lg-flex col-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-xl-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-md-3 order-first" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0 ms-auto" %}
+                        {% set topBarClasses =                      "d-none" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+                    {% endif %}
+                    {# search not default #}
+                {% elseif theme_config('zen-search-style') != 'default' %}
+                    {% set headerCols = ['logo', 'mainNavigationToggle', 'topBar', 'actions', 'search'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto col-xl-3 order-first" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set topBarClasses =                      "d-none d-lg-flex col-auto ms-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-lg-none ms-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto col-xl-3 order-first" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set topBarClasses =                      "d-none d-xl-flex col-auto ms-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-xl-none ms-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto order-first" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set topBarClasses =                      "d-none" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto ms-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                    {% endif %}
+                {% endif %}
+
+                {# logo center #}
+            {% elseif theme_config('zen-logo-position') == 'center' %}
+                {# search default #}
+                {% if theme_config('zen-search-style') == 'default' %}
+                    {% set headerCols = ['mainNavigationToggle', 'search', 'logo',  'topBar', 'actions'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-lg-4 pos-lg-center order-first order-lg-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto col-lg-3 order-last order-sm-0 ms-auto ms-lg-0" %}
+                        {% set topBarClasses =                      "d-none d-lg-flex col-auto ms-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-lg-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-xl-4 pos-xl-center order-first order-xl-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto col-lg-3 order-last order-sm-0 ms-auto ms-xl-0" %}
+                        {% set topBarClasses =                      "d-none d-xl-flex col-auto ms-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-xl-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-lg-auto pos-lg-center order-first order-lg-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0 ms-auto ms-lg-0 me-lg-auto" %}
+                        {% set topBarClasses =                      "d-none" %}
+                        {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-lg-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-lg-flex" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+                    {% endif %}
+                    {# search not default #}
+                {% elseif theme_config('zen-search-style') != 'default'  %}
+                    {% set headerCols = ['topBar', 'mainNavigationToggle', 'logo', 'actions', 'search'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-md-4 col-lg-4 pos-lg-center order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set topBarClasses =                      "d-none d-lg-flex col-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto col-md-4 d-lg-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-md-4 pos-xl-center order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set topBarClasses =                      "d-none d-xl-flex col-auto" %}
+                        {% set actionClasses =                      "col-auto ms-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto col-md-4 d-xl-none" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-md-4 order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set topBarClasses =                      "d-none" %}
+                        {% set actionClasses =                      "col-auto ms-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto col-md-4 col-xl-4" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                    {% endif %}
+                {% endif %}
+
+                {# logo right #}
+            {% elseif theme_config('zen-logo-position') == 'right' %}
+                {# search default #}
+                {% if theme_config('zen-search-style') is same as ('default') %}
+                    {% set headerCols = ['actions', 'search', 'topBar', 'mainNavigationToggle', 'logo'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-md-auto order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0 me-md-auto me-lg-0" %}
+                        {% set topBarClasses =                      "d-none d-lg-flex col-auto me-lg-auto" %}
+                        {% set actionClasses =                      "col-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none ms-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-lg-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-md-auto order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0 me-md-auto me-xl-0" %}
+                        {% set topBarClasses =                      "d-none d-xl-flex col-auto me-xl-auto" %}
+                        {% set actionClasses =                      "col-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none ms-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex d-xl-none" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-md-auto order-first order-md-0" %}
+                        {% set searchClasses =                      "col-12 col-sm-auto order-last order-sm-0 me-md-auto" %}
+                        {% set topBarClasses =                      "d-none" %}
+                        {% set actionClasses =                      "col-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-md-none ms-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none d-md-flex" %}
+                        {% set actionSearchToggleClasses =          "d-sm-none" %}
+                    {% endif %}
+                    {# search not default #}
+                {% elseif theme_config('zen-search-style') != 'default' %}
+                    {% set headerCols = ['actions', 'topBar', 'mainNavigationToggle', 'logo', 'search'] %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto col-xl-3 order-first order-sm-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set topBarClasses =                      "d-none d-lg-flex col-auto me-lg-auto" %}
+                        {% set actionClasses =                      "col-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-lg-none ms-auto ms-sm-0 me-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto col-xl-3 order-first order-sm-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set topBarClasses =                      "d-none d-xl-flex col-auto me-xl-auto" %}
+                        {% set actionClasses =                      "col-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto d-xl-none ms-auto ms-sm-0 me-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                        {% set logoClasses =                        "col-12 col-sm-auto order-first order-sm-0" %}
+                        {% set searchClasses =                      "col-12" %}
+                        {% set topBarClasses =                      "d-none" %}
+                        {% set actionClasses =                      "col-auto" %}
+                        {% set mainNavigationToggleClasses =        "col-auto ms-auto ms-sm-0 me-sm-auto" %}
+                        {% set actionMainNavigationToggleClasses =  "d-none" %}
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+        {% endif %}
+
+        {# ... @zenit - single lined mobile headers #}
+        {% if theme_config('zen-header-style-mobile') == 'single-line' %}
+            {# logo left, search default #}
+            {% if theme_config('zen-logo-position') == 'left' and theme_config('zen-search-style') == 'default' %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto'}) %}
+                {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'d-md-none': 'd-none'}) %}
+                {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-none': 'd-flex'}) %}
+
+                {# logo left, search not default #}
+            {% elseif theme_config('zen-logo-position') == 'left' and theme_config('zen-search-style') != 'default' %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto'}) %}
+                {% set actionClasses =                      actionClasses|replace({'ms-auto': ''}) %}
+                {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'ms-sm-auto': 'ms-auto'}) %}
+
+                {# logo center, search default #}
+            {% elseif theme_config('zen-logo-position') == 'center' and theme_config('zen-search-style') == 'default' %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto', 'pos-xl-center': 'pos-center', 'pos-lg-center': 'pos-center'}) %}
+                {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'col-auto': 'd-none'}) %}
+                {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-none': 'd-flex'}) %}
+                {% set actionClasses =                      actionClasses|replace({'col-auto': 'col col-lg-auto'}) %}
+                {% set actionSearchToggleClasses =          actionSearchToggleClasses ~ " me-auto" %}
+
+                {% if theme_config('zen-header-style') == 'single-line' %}
+                    {% set searchClasses =                      searchClasses|replace({'col-sm-auto': 'col-sm-4 col-lg-auto', 'ms-auto': 'ms-xl-auto'}) %}
+                    {% set actionClasses =                      actionClasses|replace({'ms-sm-0': 'ms-xl-0'}) %}
+                    {% set mainNavigationClasses =              mainNavigationClasses|replace({'d-lg-flex': 'd-xl-flex'}) %}
+
+                    {% if theme_config('zen-main-navigation-style') != 'offcanvas-xl' %}
+                        {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-flex': 'd-xl-none'}) %}
+                    {% endif %}
+                {% elseif theme_config('zen-header-style') == 'multi-line' %}
+                    {% set searchClasses =                      searchClasses|replace({'col-sm-auto': 'col-sm-4 col-lg-auto', 'ms-auto': ''}) %}
+                    {% set actionClasses =                      actionClasses|replace({'ms-sm-0': ''}) %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-flex': 'd-lg-none'}) %}
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-flex': 'd-xl-none'}) %}
+                    {% endif %}
+                {% elseif theme_config('zen-header-style') == 'two-line' %}
+                    {% set searchClasses =                      searchClasses|replace({'col-sm-auto': 'col-sm-4 col-lg-auto', 'ms-auto': ''}) %}
+
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-flex': 'd-lg-none'}) %}
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set actionClasses =                      actionClasses|replace({'ms-sm-0': 'ms-xl-0'}) %}
+                        {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-flex': 'd-xl-none'}) %}
+                    {% endif %}
+                {% endif %}
+
+                {# logo center, search not default #}
+            {% elseif theme_config('zen-logo-position') == 'center' and theme_config('zen-search-style') != 'default' %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto pos-center', 'col-lg-12': ''}) %}
+                {% set actionClasses =                      actionClasses|replace({'col-auto': 'col col-lg-auto'}) %}
+                {% set actionSearchToggleClasses =          "me-auto" %}
+
+                {% if theme_config('zen-header-style') == 'single-line' %}
+                    {% set mainNavigationClasses =              mainNavigationClasses|replace({'d-lg-flex': 'd-xl-flex'}) %} {# ... @zenit - have to move the main navigation as offcanvas breakpoint #}
+                    {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'col-md-4': '', 'd-lg-none': 'd-xl-none'}) %} {# ... @zenit - have to move the main navigation as offcanvas breakpoint #}
+                {% else %}
+                    {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'col-md-4': ''}) %}
+                {% endif %}
+
+                {# logo right, search default #}
+            {% elseif theme_config('zen-logo-position') == 'right' and theme_config('zen-search-style') == 'default' %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto', 'order-first order-md-0': ''}) %}
+                {% set actionClasses =                      actionClasses ~ ' me-auto me-sm-0' %}
+                {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'d-md-none': 'd-none'}) %}
+                {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-none': 'd-flex'}) %}
+
+                {% if theme_config('zen-header-style') == 'multi-line' %}
+                    {% set searchClasses =                      searchClasses|replace({'me-md-auto': 'me-sm-auto '}) %}
+                {% elseif theme_config('zen-header-style') == 'two-line' %}
+                    {% set searchClasses =                      searchClasses|replace({'me-md-auto': 'me-sm-auto '}) %}
+                {% endif %}
+
+                {# logo right, search not default #}
+            {% elseif theme_config('zen-logo-position') == 'right' and theme_config('zen-search-style') != 'default' %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto', 'order-first order-sm-0': ''}) %}
+
+                {# offcanvas style #}
+                {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                    {% set actionClasses =                      actionClasses|replace({'me-lg-auto' : 'me-auto'}) %}
+                    {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'d-lg-none': 'd-none', 'd-xl-none': 'd-none'}) %}
+                    {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-none': 'd-flex d-lg-none'}) %}
+                {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                    {% set actionClasses =                      actionClasses|replace({'me-xl-auto' : 'me-auto'}) %}
+                    {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'d-lg-none': 'd-none', 'd-xl-none': 'd-none'}) %}
+                    {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-none': 'd-flex d-xl-none'}) %}
+                {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-xl' %}
+                    {% set actionClasses =                      actionClasses ~ ' me-auto' %}
+                    {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'col-auto': 'col-auto d-none'}) %}
+                    {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-none': 'd-flex'}) %}
+                {% endif %}
+
+                {% if theme_config('zen-header-style') == 'two-line' %}
+                    {# offcanvas style #}
+                    {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
+                        {% set actionClasses =                      actionClasses ~ ' me-auto me-lg-0' %}
+                    {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
+                        {% set actionClasses =                      actionClasses ~ ' me-auto me-xl-0' %}
+                    {% endif %}
+                {% endif %}
+            {% endif %}
+        {% endif %}
+
+        {# ... @zenit - modify zen-sticky-header to include the new xxl viewport #}
+        {% set stickyHeaderViewports = theme_config('zen-sticky-header') %}
+
+        {% if 'XL' in stickyHeaderViewports %}
+            {% set stickyHeaderViewports = ['XXL']|merge(stickyHeaderViewports) %}
+        {% endif %}
+
+        {% set stickyHeader = theme_config('zen-sticky-header') ? 'true' : 'false' %}
+        {% set stickyHeaderOffset = theme_config('zen-sticky-header-offset') is not null ? theme_config('zen-sticky-header-offset') : '' %}
+
+        {# ... @zenit - sticky header js options #}
+        {% set stickyHeaderOptions = {
+            viewports: stickyHeaderViewports,
+            scrollOffset: stickyHeaderOffset,
+            autoHide: theme_config('zen-sticky-header-hide')
+        } %}
+
+        {# ... @zenit - header classes array #}
+        {% set headerClasses = ['header-' ~ theme_config('zen-header-style'), 'header-' ~ theme_config('zen-header-style-mobile') ~ '-mobile', 'header-logo-' ~ theme_config('zen-logo-position')] %}
+
+        {# ... @zenit - if header is initially sticky it should not be animated #}
+        {% if stickyHeaderOffset == 0 %}
+            {% set headerClasses = ['header-sticky-offset']|merge(headerClasses) %}
+        {% endif %}
+
+        {# ... @zenit - theme script options #}
+        {% set headerTooltipOptions = {
+            tooltipPlacement: theme_config('zen-shop-navigation-tooltips-placement')
+        } %}
+
+        {% sw_include '@Storefront/storefront/utilities/staging-info.html.twig' %}
+
+        {# ... @zenit - data-zen-header-hover #}
+        {% if controllerName|lower in ['navigation','landingpage','blog'] %}
+            {% set headerBgOpacity = headerParameters.zenitPlatformHorizon.headerBgOpacity %}
+            {% set isLightHeader = headerParameters.zenitPlatformHorizon.headerContrast.lightHeader.active %}
+            {% set isDarkHeader = headerParameters.zenitPlatformHorizon.headerContrast.darkHeader.active %}
+            {% set isInvertedHeader = headerParameters.zenitPlatformHorizon.headerContrast.invertedHeader.active %}
+        {% endif %}
+
+        <header class="header-main {{ headerClasses|join(' ') }}"
+                data-zen-sticky-header="{{ stickyHeader }}"
+                data-zen-sticky-header-options="{{ stickyHeaderOptions|json_encode }}"
+                {% if headerBgOpacity or isLightHeader or isDarkHeader or isInvertedHeader %}
+                    data-zen-header-hover="true"
+                {% endif %}
+                {% if theme_config('zen-shop-navigation-tooltips') %}
+                    data-zen-header-tooltips="true"
+                    data-zen-header-tooltips-options="{{ headerTooltipOptions|json_encode }}"
+                {% endif %}>
+
+            <div class="header-inner">
+                {# shopware-block: eb7d6484933e0b83065a4331f5743ee0778a9255b131cb38ffa4d7d685b61a28@v6.7.0.0-rc2 #}
+                {% block base_header_inner %}
+                    {# ... @zenit - remove wrapping .container #}
+                    {% sw_include '@Storefront/storefront/layout/header/header.html.twig' %}
+                {% endblock %}
+
+                {# ... @zenit - multi-line header navigation #}
+                {% if theme_config('zen-header-style') != 'single-line' %}
+                    {# shopware-block: 6cf5341b32aaca2d987c751a569ae1f3c046d71e0e95fe775d670fccc83ebbc9@v6.7.0.0-rc2 #}
+                    {% block base_navigation %}
+                        <div class="nav-main">
+                            {{ sw_block('base_navigation_inner') }}
+                        </div>
+                    {% endblock %}
+                {% endif %}
+            </div>
+        </header>
+    {% endblock %}
+
+    {{ sw_block('base_offcanvas_navigation') }}
+{% endblock %}

@@ -1,0 +1,154 @@
+/*
+Top bar
+==================================================
+Contains skin styles for the offcanvas top bar located.
+The top bar contains e.g. the language switcher, the currency switcher and the service menu.
+*/
+.top-bar-offcanvas {
+    background: $zen-top-bar-bg;
+    color: $zen-top-bar-color;
+    transition: all 0.45s cubic-bezier(0.3, 0, 0.15, 1), background 0s;
+
+    .offcanvas-close {
+        @include button-variant($zen-top-bar-bg, $zen-top-bar-bg, $zen-top-bar-color, $zen-top-bar-bg, $zen-top-bar-bg, $zen-top-bar-color);
+
+        &:focus-visible {
+            @include focus-visible($zen-top-bar-color, true);
+        }
+    }
+
+    .offcanvas-body {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        overflow-x: hidden; // ... needed because of safari and display flex
+    }
+
+    // Logo
+    .top-bar-logo {
+        display: flex;
+        justify-content: center;
+        padding: 0 $grid-gutter-width;
+        margin-bottom: $spacer-xl;
+        height: px($zen-top-bar-offcanvas-logo-size); // use configured header height
+
+        .top-bar-logo-link {
+            display: block;
+            height: 100%
+        }
+
+        .top-bar-logo-main-img {
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    // Marketing Text Slider
+    .top-bar-marketing {
+        text-align: center;
+        padding: $grid-gutter-width 0;
+
+        .text-slider {
+            margin-right: auto;
+            margin-bottom: $spacer-md;
+            margin-left: auto;
+        }
+
+        .text-slider-button {
+            margin-bottom: $spacer-xl;
+        }
+    }
+
+    // top bar
+    .top-bar {
+        padding: $grid-gutter-width 0;
+        border-top: 1px solid lighten($zen-top-bar-bg, 10%);
+        margin-left: $grid-gutter-width / -2;
+        margin-right: $grid-gutter-width / -2;
+    }
+
+    // Navigation Language & Currency
+    .top-bar-nav {
+        flex-direction: column;
+        align-items: center;
+        max-width: 16.25rem;
+        margin: 0 auto;
+    }
+
+    .top-bar-nav-item {
+        display: block;
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: $spacer;
+        flex: initial;
+    }
+
+    .top-bar-nav-btn {
+        &.btn {
+            width: 100%;
+            color: $zen-top-bar-bg;
+            background: $zen-top-bar-color;
+            @include button-size($btn-padding-y, $btn-padding-x, $btn-font-size, $btn-border-radius);
+            justify-content: center;
+
+            &:hover {
+                color: $zen-top-bar-hover-bg;
+                background: $zen-top-bar-hover-color;
+            }
+        }
+    }
+
+    .top-bar-list {
+        width: 100%;
+    }
+
+    .service-menu-link {
+        &.dropdown-item {
+            color: var(--#{$prefix}dropdown-link-color);
+
+            &:hover {
+                color: var(--#{$prefix}dropdown-link-hover-color);
+            }
+        }
+    }
+
+    // service menu
+    .service-menu {
+        .service-menu-link {
+            background: $zen-top-bar-bg;
+            color: $zen-top-bar-color;
+
+            &:hover {
+                background: $zen-top-bar-hover-bg;
+                color: $zen-top-bar-hover-color;
+            }
+        }
+    }
+
+    // login register
+    .top-bar-login-register {
+        position: sticky;
+        width: auto;
+        overflow: hidden;
+        text-align: center;
+        line-height: 2.5rem;
+        color: $zen-top-bar-color;
+        background: darken($zen-top-bar-bg, 10%);
+        margin-left: $grid-gutter-width / -2;
+        margin-right: $grid-gutter-width / -2;
+        margin-bottom: $grid-gutter-width / -2;
+
+        .top-bar-login-item,
+        .top-bar-register-item {
+            color: $zen-top-bar-color;
+            padding: 0 $spacer-xs;
+
+            &:hover {
+                color: $zen-top-bar-hover-color;
+            }
+        }
+    }
+}
+

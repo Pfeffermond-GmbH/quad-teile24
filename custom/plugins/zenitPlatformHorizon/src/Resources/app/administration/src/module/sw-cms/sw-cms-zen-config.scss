@@ -1,0 +1,116 @@
+@import "~scss/variables";
+
+.zen-tabs-content {
+    padding-block: 20px;
+}
+
+.sw-cms-zen-settings-group {
+    $sw-field--switch-color-border: $color-gray-300;
+
+    p {
+        margin-bottom: 10px;
+    }
+
+    > .mt-switch {
+        &:has( ~ div) {
+            margin-bottom: 0;
+        }
+
+        & ~ div {
+            padding: 32px 16px 0;
+            margin-top: -3px;
+            background: #fff linear-gradient(to top, $color-gray-50 50%, #fff 100%);
+            border-radius: 0 0 4px 4px;
+            border: 1px solid $sw-field--switch-color-border;
+            border-top-color: #fff;
+            margin-bottom: var(--scale-size-22);
+        }
+    }
+}
+
+.sw-cms-zen-settings-group-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 0 32px;
+}
+
+.sw-cms-zen-settings-group-grid--small {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 0 32px;
+}
+
+.sw-cms-zen-settings-group-grid--2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column-gap: 16px;
+}
+
+.sw-cms-zen-settings-group-grid--3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-column-gap: 16px;
+}
+
+.sw-cms-zen-settings-group-grid--4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-column-gap: 16px;
+}
+
+// adjust link field alignment
+[class^='sw-cms-el-config-zen'] {
+    .sw-dynamic-url-field {
+        .sw-dynamic-url-field_link-category {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 0 32px;
+
+            .mt-field {
+                margin-bottom: 1rem;
+            }
+        }
+    }
+
+    .sw-dynamic-url-field__link-menu-buttons-button-remove {
+        margin-bottom: 1rem;
+    }
+}
+
+// tree view fix
+.sw-cms-el-config-zen-category-listing {
+    .sw-block-field__block {
+        background: #ffffff;
+    }
+}
+
+// fixes
+[class^='sw-cms-block-zen'] {
+    .sw-text-editor {
+        .sw-text-editor__content {
+            background: transparent;
+        }
+    }
+}
+
+.mt-field {
+    &__label {
+        label {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            line-clamp: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+}
+
+[class^='sw-cms-el-config-zen'] {
+    h1, h2, h3, h4, h5, h6 {
+        + div {
+            margin-top: 0;
+        }
+    }
+}
+

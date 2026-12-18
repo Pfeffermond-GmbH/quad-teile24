@@ -1,0 +1,908 @@
+{% sw_extends '@Storefront/storefront/layout/footer/footer.html.twig' %}
+
+{% set social = {
+    translated: {
+        facebookUrl: 'zentheme.horizon.content.socialFacebookUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialFacebookUrl')}),
+        twitterUrl: 'zentheme.horizon.content.socialTwitterUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialTwitterUrl')}),
+        youtubeUrl: 'zentheme.horizon.content.socialYoutubeUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialYoutubeUrl')}),
+        vimeoUrl: 'zentheme.horizon.content.socialVimeoUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialVimeoUrl')}),
+        pinterestUrl: 'zentheme.horizon.content.socialPinterestUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialPinterestUrl')}),
+        instagramUrl: 'zentheme.horizon.content.socialInstagramUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialInstagramUrl')}),
+        flickrUrl: 'zentheme.horizon.content.socialFlickrUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialFlickrUrl')}),
+        linkedInUrl: 'zentheme.horizon.content.socialLinkedInUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialLinkedInUrl')}),
+        xingUrl: 'zentheme.horizon.content.socialXingUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialXingUrl')}),
+        whatsappUrl: 'zentheme.horizon.content.socialWhatsappUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialWhatsappUrl')}),
+        telegramUrl: 'zentheme.horizon.content.socialTelegramUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialTelegramUrl')}),
+        amazonUrl: 'zentheme.horizon.content.socialAmazonUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialAmazonUrl')}),
+        tikTokUrl: 'zentheme.horizon.content.socialTikTokUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialTikTokUrl')}),
+        RSSUrl: 'zentheme.horizon.content.socialRSSUrl'|trans({'%placeholder%': config('zenitPlatformHorizon.config.socialRSSUrl')})
+    }
+} %}
+
+{% set hasSocial = false %}
+{% for item in social.translated %}
+    {% if item is not empty %}
+        {% set hasSocial = true %}
+    {% endif %}
+{% endfor %}
+
+{% set showServiceNavigation = theme_config('zen-footer-bottom-service-navigation')|default(false) is not same as (false) and footer.serviceMenu.elements is not empty %}
+
+{% set collapseButtons %}
+    {% if theme_config('zen-footer-col-headline-icon') == 'plusminus' %}
+        {% sw_icon 'plus' style {
+            class: 'footer-plus',
+            size: 'sm',
+        } %}
+    {% else %}
+        {% sw_icon 'arrow-head-down' style {
+            class: 'footer-plus',
+            size: 'sm',
+        } %}
+    {% endif %}
+
+    {% if theme_config('zen-footer-col-headline-icon') == 'plusminus' %}
+        {% sw_icon 'minus' style {
+            class: 'footer-minus',
+            size: 'sm',
+        } %}
+    {% else %}
+        {% sw_icon 'arrow-head-up' style {
+            class: 'footer-minus',
+            size: 'sm',
+        } %}
+    {% endif %}
+{% endset %}
+
+{# shopware-block: 1f95a54f31484590a4ab5fda7325594837e6fa074d65cd1dcb2679daf4c0997e@v6.7.4.0 #}
+{% block layout_footer_inner_container %}
+    {% if theme_config('zen-footer-logo-position') == 'newsletter' %}
+        {% set newsletterTitleHiddenClass = 'd-none' %}
+        {% set newsletterFooterLogoClass = 'has-footer-logo' %}
+    {% endif %}
+
+    {% block zen_layout_footer_newsletter %}
+        {% if theme_config('zen-footer-newsletter-position') == 'prepend' %}
+            <div class="footer-newsletter footer-newsletter-top">
+                <div class="container">
+                    <div class="footer-newsletter-row row">
+                        {% block zen_layout_footer_newsletter_logo %}
+                            {# footer logo #}
+                            {% if theme_config('zen-footer-logo-position') == 'newsletter' %}
+                                <div class="footer-logo col-12 col-md-auto">
+                                    {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-logo.html.twig' %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+
+                        <div class="footer-newsletter-col col">
+                            {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-newsletter.html.twig' with {
+                                action: 'frontend.form.newsletter.register.handle',
+                                submitText: 'newsletter.formSubmit'
+                            } %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# shopware-block: 3f17142c5a6f7261caf039d46b69902027b358e00ec1071983ad430d0dcae8be@v6.7.4.0 #}
+    {% block layout_footer_navigation %}
+        <div class="container">
+            <div
+                id="footerColumns"
+                class="row footer-columns{% if theme_config('zen-footer-col-headline-font-align') == 'center' and theme_config('zen-footer-col-font-align') == 'center' %} justify-content-center{% endif %}"
+                data-collapse-footer-columns="true"
+                role="list"
+            >
+                {% set zen_layout_footer_navigation_logo %}
+                    {% block zen_layout_footer_navigation_logo_block %}
+                        {% block zen_layout_footer_navigation_logo %}
+                            {% if theme_config('zen-footer-logo-position') == 'column' %}
+                                <div class="{{ theme_config('zen-footer-logo-col') }} {{ theme_config('zen-footer-logo-col-xl') }} footer-column footer-logo-column">
+                                    <div class="footer-logo-column-inner">
+                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-logo.html.twig' %}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                {% endset %}
+
+                {% set zen_layout_footer_navigation_newsletter %}
+                    {% block zen_layout_footer_navigation_newsletter_block %}
+                        {% block zen_layout_footer_navigation_newsletter %}
+                            {% set collapsible = theme_config('zen-footer-newsletter-collapse-state') ? false : true %}
+                            
+                            {% if theme_config('zen-footer-newsletter-position') == 'column' %}
+                                <div class="{{ theme_config('zen-footer-newsletter-col') }} {{ theme_config('zen-footer-newsletter-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-newsletter-column footer-newsletter">
+                                    <div class="footer-newsletter-column-inner">
+                                        {% if theme_config('zen-footer-logo-position') == 'newsletter' %}<div class="footer-newsletter-row row">{% endif %}
+                                            {% block zen_layout_footer_navigation_newsletter_headline_logo %}
+                                                {# footer logo #}
+                                                {% if theme_config('zen-footer-logo-position') == 'newsletter' %}
+                                                    <div class="footer-column-headline footer-headline footer-logo col-auto"
+                                                         role="listitem">
+                                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-logo.html.twig' %}
+                                                    </div>
+                                                {% endif %}
+                                            {% endblock %}
+
+                                            {% block zen_layout_footer_navigation_newsletter_headline %}
+                                                <div class="{{ newsletterTitleHiddenClass }} footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                                     id="collapseFooterNewsletterTitle"
+                                                     role="listitem">
+                                                    {{ 'zentheme.footer.newsletterHeadline'|trans|sw_sanitize }}
+
+                                                    {% block zen_layout_footer_navigation_newsletter_icons %}
+                                                        {% if collapsible %}
+                                                            <button class="footer-column-toggle btn btn-link btn-link-inline js-collapse-footer-column-trigger stretched-link"
+                                                                    data-bs-target="#collapseFooterNewsletter"
+                                                                    data-bs-toggle="collapse"
+                                                                    aria-controls="collapseFooterNewsletter"
+                                                                    aria-labelledby="collapseFooterNewsletterTitle"
+                                                                    aria-expanded="true">
+    
+                                                                {{ collapseButtons }}
+                                                            </button>
+                                                        {% endif %}
+                                                    {% endblock %}
+                                                </div>
+                                            {% endblock %}
+
+                                            {% block zen_layout_footer_navigation_newsletter_content %}
+                                                <div id="collapseFooterNewsletter"
+                                                     class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %} col"
+                                                     aria-labelledby="collapseFooterNewsletterTitle"
+                                                     role="listitem">
+                                                    <div class="footer-column-content-inner">
+                                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-newsletter.html.twig' with {
+                                                            action: 'frontend.form.newsletter.register.handle',
+                                                            submitText: 'newsletter.formSubmit'
+                                                        }%}
+                                                    </div>
+                                                </div>
+                                            {% endblock %}
+                                        {% if theme_config('zen-footer-logo-position') == 'newsletter' %}</div>{% endif %}
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                {% endset %}
+
+                {% set zen_layout_footer_navigation_social %}
+                    {% block zen_layout_footer_navigation_social_block %}
+                        {% block zen_layout_footer_navigation_social %}
+                            {% set collapsible = theme_config('zen-footer-social-collapse-state') ? false : true %}
+                            
+                            {% if theme_config('zen-footer-social-position') == 'column' and hasSocial %}
+                                <div class="{{ theme_config('zen-footer-social-col') }} {{ theme_config('zen-footer-social-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-social-column">
+                                    {# footer logo #}
+                                    {% if theme_config('zen-footer-logo-position') == 'social' %}
+                                        {% set socialHiddenClass = 'd-md-none' %}
+                                    {% endif %}
+
+                                    {% block zen_layout_footer_navigation_social_headline_logo %}
+                                        {# footer logo #}
+                                        {% if theme_config('zen-footer-logo-position') == 'social' %}
+                                            <div class="footer-column-headline footer-headline footer-logo"
+                                                 role="listitem">
+                                                {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-logo.html.twig' %}
+                                            </div>
+                                        {% endif %}
+                                    {% endblock %}
+
+                                    {% block zen_layout_footer_navigation_social_headline %}
+                                        <div class="{{ socialHiddenClass }} footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                             id="collapseFooterSocialTitle"
+                                             role="listitem">
+                                            {{ 'zentheme.footer.socialMediaHeadline'|trans|sw_sanitize }}
+
+                                            {% block zen_layout_footer_navigation_social_icons %}
+                                                {% if collapsible %}
+                                                    <button class="footer-column-toggle btn btn-link btn-link-inline js-collapse-footer-column-trigger stretched-link"
+                                                            data-bs-target="#collapseFooterSocial"
+                                                            data-bs-toggle="collapse"
+                                                            aria-controls="collapseFooterSocial"
+                                                            aria-labelledby="collapseFooterSocialTitle"
+                                                            aria-expanded="true">
+
+                                                        {{ collapseButtons }}
+                                                    </button>
+                                                {% endif %}
+                                            {% endblock %}
+                                        </div>
+                                    {% endblock %}
+
+                                    {% block zen_layout_footer_navigation_social_content %}
+                                        <div id="collapseFooterSocial"
+                                             class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %}"
+                                             aria-labelledby="collapseFooterSocialTitle"
+                                             role="listitem">
+                                            <div class="footer-column-content-inner">
+                                                {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-social.html.twig' with {
+                                                    social: social,
+                                                    hasSocial: hasSocial
+                                                } %}
+                                            </div>
+                                        </div>
+                                    {% endblock %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                {% endset %}
+
+                {% set zen_layout_footer_navigation_custom %}
+                    {% block zen_layout_footer_navigation_custom_block %}
+                        {% block zen_layout_footer_navigation_custom %}
+                            {% set collapsible = theme_config('zen-footer-custom-collapse-state') ? false : true %}
+                            
+                            {% if config('zenitPlatformHorizon.config.customColumnActive') %}
+                                {% set customColumn = {
+                                    translated: {
+                                        title: 'zentheme.horizon.content.customColumnTitle'|trans({'%placeholder%': config('zenitPlatformHorizon.config.customColumnTitle')}),
+                                        text: 'zentheme.horizon.content.customColumnText'|trans({'%placeholder%': config('zenitPlatformHorizon.config.customColumnText')})
+                                    }
+                                } %}
+
+                                {% set hasHeadline = customColumn.translated.title is not empty and customColumn.translated.title != '%placeholder%' %}
+                                {% set hasContent = customColumn.translated.text is not empty and customColumn.translated.text != '%placeholder%' %}
+
+                                <div class="{{ theme_config('zen-footer-custom-col') }} {{ theme_config('zen-footer-custom-col-xl') }} footer-column{% if hasHeadline and collapsible %} js-footer-column{% endif %} footer-custom-column">
+                                    {% block zen_layout_footer_navigation_custom_headline %}
+                                        {% if hasHeadline %}
+                                            <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                                 id="collapseFooterCustomTitle"
+                                                 role="listitem">
+                                                {{ customColumn.translated.title }}
+
+                                                {% block zen_layout_footer_navigation_custom_icons %}
+                                                    {% if collapsible %}
+                                                        <button class="footer-column-toggle btn btn-link btn-link-inline js-collapse-footer-column-trigger stretched-link"
+                                                                data-bs-target="#collapseFooterCustom"
+                                                                data-bs-toggle="collapse"
+                                                                aria-controls="collapseFooterCustom"
+                                                                aria-labelledby="collapseFooterCustomTitle"
+                                                                aria-expanded="true">
+
+                                                            {{ collapseButtons }}
+                                                        </button>
+                                                    {% endif %}
+                                                {% endblock %}
+                                            </div>
+                                        {% endif %}
+                                    {% endblock %}
+
+                                    {% block zen_layout_footer_navigation_custom_content %}
+                                        {% if hasContent %}
+                                            <div id="collapseFooterCustom"
+                                                 class="footer-column-content{% if hasHeadline %}{% if collapsible %} collapse js-footer-column-content{% endif %}{% endif %}"
+                                                {% if hasHeadline %}
+                                                    aria-labelledby="collapseFooterCustomTitle"
+                                                {% endif %}
+                                                 role="listitem">
+                                                <div class="footer-column-content-inner">
+                                                    {% set content = customColumn.translated.text|raw %}
+
+                                                    {% if config('zenitPlatformHorizon.config.twigStringLoaderExtension') %}
+                                                        {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                                                            content: content
+                                                        } %}
+                                                    {% else %}
+                                                        {{ content|raw }}
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                    {% endblock %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                {% endset %}
+
+                {% set zen_layout_footer_navigation_custom_2 %}
+                    {% block zen_layout_footer_navigation_custom_2_block %}
+                        {% block zen_layout_footer_navigation_custom_2 %}
+                            {% set collapsible = theme_config('zen-footer-custom-2-collapse-state') ? false : true %}
+                            
+                            {% if config('zenitPlatformHorizon.config.custom2ColumnActive') %}
+                                {% set customColumn = {
+                                    translated: {
+                                        title: 'zentheme.horizon.content.custom2ColumnTitle'|trans({'%placeholder%': config('zenitPlatformHorizon.config.custom2ColumnTitle')}),
+                                        text: 'zentheme.horizon.content.custom2ColumnText'|trans({'%placeholder%': config('zenitPlatformHorizon.config.custom2ColumnText')})
+                                    }
+                                } %}
+
+                                {% set hasHeadline = customColumn.translated.title is not empty and customColumn.translated.title != '%placeholder%' %}
+                                {% set hasContent = customColumn.translated.text is not empty and customColumn.translated.text != '%placeholder%' %}
+
+                                <div class="{{ theme_config('zen-footer-custom-2-col') }} {{ theme_config('zen-footer-custom-2-col-xl') }} footer-column{% if hasHeadline and collapsible %} js-footer-column{% endif %} footer-custom-2-column">
+                                    {% block zen_layout_footer_navigation_custom_2_headline %}
+                                        {% if hasHeadline %}
+                                            <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                                 id="collapseFooterCustom2Title"
+                                                 role="listitem">
+                                                {{ customColumn.translated.title }}
+
+                                                {% block zen_layout_footer_navigation_custom_2_icons %}
+                                                    {% if collapsible %}
+                                                        <button class="footer-column-toggle btn btn-link btn-link-inline js-collapse-footer-column-trigger stretched-link"
+                                                                data-bs-target="#collapseFooterCustom2"
+                                                                data-bs-toggle="collapse"
+                                                                aria-controls="collapseFooterCustom2"
+                                                                aria-labelledby="collapseFooterCustom2Title"
+                                                                aria-expanded="true">
+
+                                                            {{ collapseButtons }}
+                                                        </button>
+                                                    {% endif %}
+                                                {% endblock %}
+                                            </div>
+                                        {% endif %}
+                                    {% endblock %}
+
+                                    {% block zen_layout_footer_navigation_custom_2_content %}
+                                        {% if hasContent %}
+                                            <div id="collapseFooterCustom2"
+                                                 class="footer-column-content{% if hasHeadline %}{% if collapsible %} collapse js-footer-column-content{% endif %}{% endif %}"
+                                                {% if hasHeadline %}
+                                                    aria-labelledby="collapseFooterCustom2Title"
+                                                {% endif %}
+                                                 role="listitem">
+                                                <div class="footer-column-content-inner">
+                                                    {% set content = customColumn.translated.text|raw %}
+
+                                                    {% if config('zenitPlatformHorizon.config.twigStringLoaderExtension') %}
+                                                        {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                                                            content: content
+                                                        } %}
+                                                    {% else %}
+                                                        {{ content|raw }}
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                    {% endblock %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                {% endset %}
+
+                {% set zen_layout_footer_navigation_custom_3 %}
+                    {% block zen_layout_footer_navigation_custom_3_block %}
+                        {% block zen_layout_footer_navigation_custom_3 %}
+                            {% set collapsible = theme_config('zen-footer-custom-3-collapse-state') ? false : true %}
+                            {% if config('zenitPlatformHorizon.config.custom3ColumnActive') %}
+                                {% set customColumn = {
+                                    translated: {
+                                        title: 'zentheme.horizon.content.custom3ColumnTitle'|trans({'%placeholder%': config('zenitPlatformHorizon.config.custom3ColumnTitle')}),
+                                        text: 'zentheme.horizon.content.custom3ColumnText'|trans({'%placeholder%': config('zenitPlatformHorizon.config.custom3ColumnText')})
+                                    }
+                                } %}
+
+                                {% set hasHeadline = customColumn.translated.title is not empty and customColumn.translated.title != '%placeholder%' %}
+                                {% set hasContent = customColumn.translated.text is not empty and customColumn.translated.text != '%placeholder%' %}
+
+                                <div class="{{ theme_config('zen-footer-custom-3-col') }} {{ theme_config('zen-footer-custom-3-col-xl') }} footer-column{% if hasHeadline and collapsible %} js-footer-column{% endif %} footer-custom-3-column">
+                                    {% block zen_layout_footer_navigation_custom_3_headline %}
+                                        {% if hasHeadline %}
+                                            <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                                 id="collapseFooterCustom3Title"
+                                                 role="listitem">
+                                                {{ customColumn.translated.title }}
+
+                                                {% block zen_layout_footer_navigation_custom_3_icons %}
+                                                    {% if collapsible %}
+                                                        <button class="footer-column-toggle btn btn-link btn-link-inline js-collapse-footer-column-trigger stretched-link"
+                                                                data-bs-target="#collapseFooterCustom3"
+                                                                data-bs-toggle="collapse"
+                                                                aria-controls="collapseFooterCustom3"
+                                                                aria-labelledby="collapseFooterCustom3Title"
+                                                                aria-expanded="true">
+
+                                                            {{ collapseButtons }}
+                                                        </button>
+                                                    {% endif %}
+                                                {% endblock %}
+                                            </div>
+                                        {% endif %}
+                                    {% endblock %}
+
+                                    {% block zen_layout_footer_navigation_custom_3_content %}
+                                        {% if hasContent %}
+                                            <div id="collapseFooterCustom3"
+                                                 class="footer-column-content{% if hasHeadline %}{% if collapsible %} collapse js-footer-column-content{% endif %}{% endif %}"
+                                                {% if hasHeadline %}
+                                                    aria-labelledby="collapseFooterCustom3Title"
+                                                {% endif %}
+                                                 role="listitem">
+                                                <div class="footer-column-content-inner">
+                                                    {% set content = customColumn.translated.text|raw %}
+
+                                                    {% if config('zenitPlatformHorizon.config.twigStringLoaderExtension') %}
+                                                        {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                                                            content: content
+                                                        } %}
+                                                    {% else %}
+                                                        {{ content|raw }}
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        {% endif %}
+                                    {% endblock %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                {% endset %}
+
+                {% set zen_layout_footer_navigation_hotline %}
+                    {% block zen_layout_footer_navigation_hotline_block %}
+                        {% block zen_layout_footer_navigation_hotline %}
+                            {% set collapsible = theme_config('zen-footer-hotline-collapse-state') ? false : true %}
+                            
+                            {% if theme_config('zen-footer-hotline-position') == 'column' %}
+                                <div class="{{ theme_config('zen-footer-hotline-col') }} {{ theme_config('zen-footer-hotline-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-hotline-column">
+                                    {# footer logo #}
+                                    {% if theme_config('zen-footer-logo-position') == 'hotline' %}
+                                        {% set hotlineHiddenClass = 'd-md-none' %}
+                                    {% endif %}
+
+                                    {% block zen_layout_footer_navigation_hotline_headline_logo %}
+                                        {# footer logo #}
+                                        {% if theme_config('zen-footer-logo-position') == 'hotline' %}
+                                            <div class="footer-column-headline footer-headline footer-logo"
+                                                 role="listitem">
+                                                {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-logo.html.twig' %}
+                                            </div>
+                                        {% endif %}
+                                    {% endblock %}
+
+                                    {% block zen_layout_footer_navigation_hotline_headline %}
+                                        <div class="{{ hotlineHiddenClass }} footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                             id="collapseFooterHotlineTitle"
+                                             role="listitem">
+                                            {{ 'footer.serviceHotlineHeadline'|trans|sw_sanitize }}
+
+                                            {% block zen_layout_footer_navigation_hotline_icons %}
+                                                {% if collapsible %}
+                                                    <button class="footer-column-toggle btn btn-link btn-link-inline js-collapse-footer-column-trigger stretched-link"
+                                                            data-bs-target="#collapseFooterHotline"
+                                                            data-bs-toggle="collapse"
+                                                            aria-controls="collapseFooterHotline"
+                                                            aria-labelledby="collapseFooterHotlineTitle"
+                                                            aria-expanded="true">
+
+                                                        {{ collapseButtons }}
+                                                    </button>
+                                                {% endif %}
+                                            {% endblock %}
+                                        </div>
+                                    {% endblock %}
+
+                                    {% block zen_layout_footer_navigation_hotline_content %}
+                                        {% set cmsPath = 'frontend.cms.page.full' %}
+
+                                        <div id="collapseFooterHotline"
+                                             class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %}"
+                                             aria-labelledby="collapseFooterHotlineTitle"
+                                             role="listitem">
+
+                                            <div class="footer-column-content-inner">
+                                                <p class="footer-contact-hotline">
+                                                    {{ 'footer.serviceHotline'|trans|sw_sanitize }}
+                                                </p>
+
+                                                {# ... @zenit - move .footer-contact-form into .footer-column-content-inner #}
+                                                <div class="footer-contact-form">
+                                                    {% set contactSnippetKey = 'footer.serviceContactTextPage' %}
+                                                    {% set contactCmsPageId = config('core.basicInformation.contactPage') %}
+                                                    {% set contactUrl = contactCmsPageId ? path(cmsPath, { id: contactCmsPageId }) : '#' %}
+
+                                                    {# Check for seoUrl and use it if present #}
+                                                    {% for serviceMenuItem in footer.serviceMenu %}
+                                                        {% if serviceMenuItem.cmsPageId == contactCmsPageId and serviceMenuItem.seoUrl %}
+                                                            {% set contactUrl = serviceMenuItem.seoUrl %}
+                                                        {% endif %}
+                                                    {% endfor %}
+
+                                                    {# Check footer navigation #}
+                                                    {% if footer.navigation and footer.navigation.tree %}
+                                                        {% for footerItem in footer.navigation.tree %}
+                                                            {% if footerItem.category.cmsPageId == contactCmsPageId and footerItem.category.seoUrl %}
+                                                                {% set contactUrl = footerItem.category.seoUrl %}
+                                                            {% endif %}
+                                                        {% endfor %}
+                                                    {% endif %}
+
+                                                    {{ contactSnippetKey|trans({
+                                                        '%url%': contactUrl
+                                                    })|raw }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endblock %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                {% endset %}
+
+                {% set layout_footer_navigation_columns %}
+                    {% block zen_layout_footer_navigation_columns_block %}
+                        {# shopware-block: 011c9405f04a477359eefcd919c80a0ce1deed1f5ce8077044d55d22e95f5c09@v6.7.1.0 #}
+                        {% block layout_footer_navigation_columns %}
+                            {% set collapsible = theme_config('zen-footer-navigation-collapse-state') ? false : true %}
+
+                            {% for root in footer.navigation.tree %}
+                                {# shopware-block: 2fbb05291b8b9007585861628dfc8c3aea212c6c552aa959b970021ac0062c20@v6.7.1.0 #}
+                                {% block layout_footer_navigation_column %}
+                                    {% set hasTreeItems = root.children is empty ? false : true %}
+
+                                    {% if not hasTreeItems %}
+                                        {% set collapsible = false %}
+                                    {% endif %}
+
+                                    <div class="{{ theme_config('zen-footer-navigation-col') }} {{ theme_config('zen-footer-navigation-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %}">
+
+                                        {# shopware-block: e288a1f6f53d0d7841eb73e92dd64145dca78e2a611f35a5a7af2a2c52eeb666@v6.7.1.0 #}
+                                        {% block layout_footer_navigation_information_headline %}
+                                            <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                                 id="collapseFooterTitle{{ loop.index }}"
+                                                 role="listitem">
+
+                                                {% if root.category.type == 'folder' %}
+                                                    {{ root.category.translated.name }}
+                                                {% else %}
+
+                                                    {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'root.category.seoUrl' and 'root.category.shouldOpenInNewTab' #}
+                                                    {% set categoryUrl = root.category.seoUrl is defined and root.category.seoUrl ? root.category.seoUrl : category_url(root.category) %}
+                                                    {% set openInNewTab = root.category.shouldOpenInNewTab is defined ? root.category.shouldOpenInNewTab : category_linknewtab(root.category) %}
+
+                                                    <a href="{{ categoryUrl }}"
+                                                       {% if openInNewTab %}target="_blank"{% endif %}
+                                                       title="{{ root.category.translated.name }}">
+                                                        {{ root.category.translated.name }}
+                                                    </a>
+                                                {% endif %}
+
+                                                {# shopware-block: 21a60bde5fc369dbc0a065e1643ebb1e79d5cbdcbc809e509499a9d5659556c0@v6.7.0.0-rc2 #}
+                                                {% block layout_footer_navigation_information_icons %}
+                                                    {% if collapsible %}
+                                                        <button class="footer-column-toggle btn btn-link btn-link-inline js-collapse-footer-column-trigger stretched-link"
+                                                                data-bs-target="#collapseFooter{{ loop.index }}"
+                                                                data-bs-toggle="collapse"
+                                                                aria-controls="collapseFooter{{ loop.index }}"
+                                                                aria-labelledby="collapseFooterTitle{{ loop.index }}"
+                                                                aria-expanded="true">
+
+                                                            {{ collapseButtons }}
+                                                        </button>
+                                                    {% endif %}
+                                                {% endblock %}
+                                            </div>
+                                        {% endblock %}
+
+                                        {# shopware-block: 184a5d52c9fa7d0847b41133f5bba1d3b7a3d6a450a91803afb5fbce97b06812@v6.7.1.0 #}
+                                        {% block layout_footer_navigation_information_content %}
+                                            <div id="collapseFooter{{ loop.index }}"
+                                                 class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %}"
+                                                 aria-labelledby="collapseFooterTitle{{ loop.index }}"
+                                                 role="listitem">
+
+                                                <div class="footer-column-content-inner">
+                                                    {# shopware-block: 5843b4ff7f0913561830601968704ec03681f7fb3d28608b80c9f6fb1f607a21@v6.7.1.0 #}
+                                                    {% block layout_footer_navigation_information_links %}
+                                                        <ul class="list-unstyled">
+                                                            {% for treeItem in root.children %}
+                                                                {% set category = treeItem.category %}
+                                                                {% set name = category.translated.name %}
+
+                                                                {{ sw_block('layout_footer_navigation_information_link_item') }}
+                                                            {% endfor %}
+                                                        </ul>
+                                                    {% endblock %}
+                                                </div>
+                                            </div>
+                                        {% endblock %}
+                                    </div>
+                                {% endblock %}
+                            {% endfor %}
+                        {% endblock %}
+                    {% endblock %}
+                {% endset %}
+
+                {% set zen_layout_footer_navigation_payment_logos %}
+                    {% block zen_layout_footer_navigation_payment_logos_block %}
+                        {% block zen_layout_footer_navigation_payment_logos %}
+                            {% set footerPaymentLogos = false %}
+                            {% set collapsible = theme_config('zen-footer-payment-logos-collapse-state') ? false : true %}
+
+                            {% for paymentMethod in footer.paymentMethods %}
+                                {% if paymentMethod.media %}
+                                    {% set footerPaymentLogos = true %}
+                                {% endif %}
+                            {% endfor %}
+
+                            {% if theme_config('zen-footer-payment-logos-position') == 'column' and footerPaymentLogos %}
+                                <div class="{{ theme_config('zen-footer-payment-logos-col') }} {{ theme_config('zen-footer-payment-logos-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-payment-logos-column">
+
+                                    {% block zen_layout_footer_navigation_payment_logos_headline %}
+                                        <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                             id="collapseFooterPaymentLogosTitle"
+                                             role="listitem">
+                                            {{ 'zentheme.footer.paymentLogosHeadline'|trans|sw_sanitize }}
+
+                                            {% block zen_layout_footer_navigation_payment_logos_icons %}
+                                                {% if collapsible %}
+                                                    <button class="footer-column-toggle btn btn-link btn-link-inline js-collapse-footer-column-trigger stretched-link"
+                                                            data-bs-target="#collapseFooterPaymentLogos"
+                                                            data-bs-toggle="collapse"
+                                                            aria-controls="ccollapseFooterPaymentLogos"
+                                                            aria-labelledby="collapseFooterPaymentLogosTitle"
+                                                            aria-expanded="true">
+
+                                                        {{ collapseButtons }}
+                                                    </button>
+                                                {% endif %}
+                                            {% endblock %}
+                                        </div>
+                                    {% endblock %}
+
+                                    {% block zen_layout_footer_navigation_payment_logos_content %}
+                                        <div id="collapseFooterPaymentLogos"
+                                             class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %}"
+                                             aria-labelledby="collapseFooterPaymentLogosTitle"
+                                             role="listitem">
+                                            <div class="footer-column-content-inner">
+                                                <div class="footer-logos">
+                                                    {{ sw_block('layout_footer_payment_logos') }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endblock %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                {% endset %}
+
+                {% set zen_layout_footer_navigation_shipping_logos %}
+                    {% block zen_layout_footer_navigation_shipping_logos_block %}
+                        {% block zen_layout_footer_navigation_shipping_logos %}
+                            {% set footerShippingLogos = false %}
+                            {% set collapsible = theme_config('zen-footer-shipping-logos-collapse-state') ? false : true %}
+
+                            {% for shippingMethod in footer.shippingMethods %}
+                                {% if shippingMethod.media %}
+                                    {% set footerShippingLogos = true %}
+                                {% endif %}
+                            {% endfor %}
+
+                            {% if theme_config('zen-footer-shipping-logos-position') == 'column' and footerShippingLogos %}
+                                <div class="{{ theme_config('zen-footer-shipping-logos-col') }} {{ theme_config('zen-footer-shipping-logos-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-shipping-logos-column">
+                                    {% block zen_layout_footer_navigation_shipping_logos_headline %}
+                                        <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                             id="collapseFooterShippingLogosTitle"
+                                             role="listitem">
+                                            {{ 'zentheme.footer.shippingLogosHeadline'|trans|sw_sanitize }}
+
+                                            {% block zen_layout_footer_navigation_shipping_logos_icons %}
+                                                {% if collapsible %}
+                                                    <button class="footer-column-toggle btn btn-link btn-link-inline js-collapse-footer-column-trigger stretched-link"
+                                                            data-bs-target="#collapseFooterShippingLogos"
+                                                            data-bs-toggle="collapse"
+                                                            aria-controls="collapseFooterShippingLogos"
+                                                            aria-labelledby="collapseFooterShippingLogosTitle"
+                                                            aria-expanded="true">
+
+                                                        {{ collapseButtons }}
+                                                    </button>
+                                                {% endif %}
+                                            {% endblock %}
+                                        </div>
+                                    {% endblock %}
+
+                                    {% block zen_layout_footer_navigation_shipping_logos_content %}
+                                        <div id="collapseFooterShippingLogos"
+                                             class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %}"
+                                             aria-labelledby="collapseFooterShippingLogosTitle"
+                                             role="listitem">
+                                            <div class="footer-column-content-inner">
+                                                <div class="footer-logos">
+                                                    {{ sw_block('layout_footer_shipping_logos') }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endblock %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                {% endset %}
+
+                {% set footerCols = [
+                    {'pos': theme_config('zen-footer-logo-order'), 'block': zen_layout_footer_navigation_logo},
+                    {'pos': theme_config('zen-footer-newsletter-order'), 'block': zen_layout_footer_navigation_newsletter},
+                    {'pos': theme_config('zen-footer-social-order'), 'block': zen_layout_footer_navigation_social},
+                    {'pos': theme_config('zen-footer-custom-order'), 'block': zen_layout_footer_navigation_custom},
+                    {'pos': theme_config('zen-footer-custom-2-order'), 'block': zen_layout_footer_navigation_custom_2},
+                    {'pos': theme_config('zen-footer-custom-3-order'), 'block': zen_layout_footer_navigation_custom_3},
+                    {'pos': theme_config('zen-footer-hotline-order'), 'block': zen_layout_footer_navigation_hotline},
+                    {'pos': theme_config('zen-footer-navigation-order'), 'block': layout_footer_navigation_columns},
+                    {'pos': theme_config('zen-footer-payment-logos-order'), 'block': zen_layout_footer_navigation_payment_logos},
+                    {'pos': theme_config('zen-footer-shipping-logos-order'), 'block': zen_layout_footer_navigation_shipping_logos}
+                ] %}
+
+                {% set footerColsSorted = footerCols|sort((a, b) => a.pos <=> b.pos) %}
+
+                {% for col in footerColsSorted %}
+                    {{ col.block }}
+                {% endfor %}
+            </div>
+        </div>
+    {% endblock %}
+
+    {# shopware-block: b6fd2fc8ae517bf1880df71cfea0d9324ac5f14bddc71a42766d4de031f5d9e7@v6.7.4.0 #}
+    {% block layout_footer_bottom %}
+        <div class="footer-bottom">
+            <div class="container">
+
+                {# Social Media Icons #}
+                {% block zen_layout_footer_social_media_logos %}
+                    {% if theme_config('zen-footer-social-position') == 'bottom' %}
+                        {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-social.html.twig' with {
+                            social: social,
+                            hasSocial: hasSocial
+                        } %}
+                    {% endif %}
+                {% endblock %}
+
+                {# shopware-block: f0502eba0c73e07ea886c6d0ec47c6da77395d683f9977fa2e573461bed04b35@v6.6.10.1 #}
+                {% block layout_footer_payment_shipping_logos %}
+                    {% set footerLogos = false %}
+
+                    {% for paymentMethod in footer.paymentMethods %}
+                        {% if paymentMethod.media %}
+                            {% set footerLogos = true %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% for shippingMethod in footer.shippingMethods %}
+                        {% if shippingMethod.media %}
+                            {% set footerLogos = true %}
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if footerLogos and (theme_config('zen-footer-payment-logos-position') == 'bottom' or theme_config('zen-footer-shipping-logos-position') == 'bottom') %}
+                        <div class="footer-logos">
+                            {% if theme_config('zen-footer-payment-logos-position') == 'bottom' %}
+                                {# shopware-block: da9bcf682034ffd2079d3d0307081535b8a3e780730a67853418a58e5915dbed@v6.6.10.1 #}
+                                {% block layout_footer_payment_logos %}
+                                    {% for paymentMethod in footer.paymentMethods %}
+                                        {# shopware-block: bd367d1ccf040dbaff22a9c0e836b295884f9efc8f39086a8efc47814193cfa5@v6.6.6.1 #}
+                                        {% block layout_footer_payment_logo %}
+                                            {% if paymentMethod.media %}
+                                                <div class="footer-logo is-payment">
+                                                    {# ... @zenit - enables lazy loading for images #}
+                                                    {% set attributes = {
+                                                        class: 'img-fluid footer-logo-image',
+                                                        alt: (paymentMethod.media.translated.alt|default(paymentMethod.translated.name)),
+                                                        title: (paymentMethod.media.translated.title|default(paymentMethod.translated.name)),
+                                                        loading: config('zenitPlatformHorizon.config.lazyloading') ? 'lazy' : 'eager'
+                                                    } %}
+
+                                                    {% sw_thumbnails 'footer-payment-image-thumbnails' with {
+                                                        media: paymentMethod.media,
+                                                        sizes: {
+                                                            default: '100px'
+                                                        },
+                                                        attributes: {
+                                                            class: 'img-fluid footer-logo-image',
+                                                            alt: (paymentMethod.media.translated.alt|default(paymentMethod.translated.name)),
+                                                            title: (paymentMethod.media.translated.title|default(paymentMethod.translated.name))
+                                                        }
+                                                    } %}
+                                                </div>
+                                            {% endif %}
+                                        {% endblock %}
+                                    {% endfor %}
+                                {% endblock %}
+                            {% endif %}
+
+                            {% if theme_config('zen-footer-shipping-logos-position') == 'bottom' %}
+                                {# shopware-block: 7766e34bac0a6b612c6fea0cac1f4cad0950e448be36ecdab37d65012aa601b2@v6.6.10.1 #}
+                                {% block layout_footer_shipping_logos %}
+                                    {% for shippingMethod in footer.shippingMethods %}
+                                        {# shopware-block: 7302802ec731acd65b84b66c69c7aa6986f25957d7c1ea492d49ee7ae2a52bc1@v6.6.6.1 #}
+                                        {% block layout_footer_shipping_logo %}
+                                            {% if shippingMethod.media %}
+                                                <div class="footer-logo is-shipping">
+                                                    {# ... @zenit - enables lazy loading for images #}
+                                                    {% set attributes = {
+                                                        class: 'img-fluid footer-logo-image',
+                                                        alt: (shippingMethod.media.translated.alt|default(shippingMethod.translated.name)),
+                                                        title: (shippingMethod.media.translated.title|default(shippingMethod.translated.name)),
+                                                        loading: config('zenitPlatformHorizon.config.lazyloading') ? 'lazy' : 'eager'
+                                                    } %}
+
+                                                    {% sw_thumbnails 'footer-shipping-image-thumbnails' with {
+                                                        media: shippingMethod.media,
+                                                        sizes: {
+                                                            default: '100px'
+                                                        },
+                                                        attributes: {
+                                                            class: 'img-fluid footer-logo-image',
+                                                            alt: (shippingMethod.media.translated.alt|default(shippingMethod.translated.name)),
+                                                            title: (shippingMethod.media.translated.title|default(shippingMethod.translated.name))
+                                                        }
+                                                    } %}
+                                                </div>
+                                            {% endif %}
+                                        {% endblock %}
+                                    {% endfor %}
+                                {% endblock %}
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endblock %}
+
+                {% block zen_layout_footer_bottom_vat %}
+                    {% if showServiceNavigation and theme_config('zen-footer-bottom-vat-notice')|default(false) is not same as (false) %}
+                        {{ sw_block('layout_footer_vat') }}
+                    {% endif %}
+                {% endblock %}
+
+                {% block zen_layout_footer_bottom_row %}
+                    <div class="footer-bottom-row row align-items-center justify-content-between">
+                        {% block zen_layout_footer_bottom_left %}
+                            <div class="footer-bottom-left order-2 order-md-1 col-md-auto {% if not showServiceNavigation and theme_config('zen-footer-bottom-vat-notice')|default(false) is same as (false) %}mx-auto{% endif %}">
+                                {# shopware-block: 175e49fa7a7433bbf679a090a12b1771a80d35cf8615600302cf44271c120d01@v6.6.7.0 #}
+                                {% block layout_footer_copyright %}
+                                    <div class="footer-copyright">
+                                        {{ 'zentheme.general.copyright'|trans({
+                                            '%year%': 'now'|date('Y'),
+                                            '%shopname%': config('core.basicInformation.shopName'),
+                                            '%love%': '<span class="icon icon-heart icon-xs"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path d="M16 29.104l-1.938-1.75c-6.875-6.25-11.375-10.313-11.375-15.375 0-4.125 3.188-7.313 7.313-7.313 2.313 0 4.563 1.125 6 2.813 1.438-1.688 3.688-2.813 6-2.813 4.125 0 7.313 3.188 7.313 7.313 0 5.063-4.5 9.188-11.375 15.438z"></path></svg></span>',
+                                            '%href%': 'https://zenit.design',
+                                            '%title%': 'Made with love by Zenit Design',
+                                            '%name%': 'Zenit Design'
+                                        })|raw }}
+                                    </div>
+                                {% endblock %}
+                            </div>
+                        {% endblock %}
+
+                        {% block zen_layout_footer_bottom_right %}
+                            {% if showServiceNavigation or theme_config('zen-footer-bottom-vat-notice')|default(false) is not same as (false) %}
+                                <div class="footer-bottom-right order-1 order-md-2 col-md">
+                                    {# shopware-block: 40d39083bc55fe2902257798df1683d655c30d3836620c0ea28038d40ef0512a@v6.7.2.0 #}
+                                    {% block layout_footer_service_menu %}
+                                        {% if showServiceNavigation %}
+                                            {# shopware-block: 545c81073aac27a93818d939db5dc995bc47bcf6fd6a97ba9a163a7131de6171@v6.7.2.0 #}
+                                            {% block layout_footer_service_menu_content %}
+                                                {# ... @zenit - remove  'justify-content-center' classes #}
+                                                <ul class="footer-service-menu-list list-unstyled d-flex flex-wrap">
+                                                    {% for serviceMenuItem in footer.serviceMenu %}
+                                                        {{ sw_block('layout_footer_service_menu_item') }}
+                                                    {% endfor %}
+                                                </ul>
+                                            {% endblock %}
+                                        {% elseif theme_config('zen-footer-bottom-vat-notice')|default(false) is not same as (false) %}
+                                            {{ sw_block('layout_footer_vat') }}
+                                        {% endif %}
+                                    {% endblock %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+            </div>
+        </div>
+    {% endblock %}
+{% endblock %}

@@ -1,0 +1,42 @@
+{% block zen_component_product_documents_embed %}
+    {% set mediaCollection = searchMedia(documentsIds, context.context) %}
+
+    <div class="product-detail-documents{% if position in ['buybox', 'description'] %} mt-4 mb-4{% endif %}">
+        {% if theme_config('zen-product-documents-headline') and position in ['buybox', 'tabs'] %}
+            <div class="product-detail-documents-headline h4">{{ 'zentheme.detail.documents'|trans }}</div>
+        {% endif %}
+
+        <div class="row product-detail-documents-container">
+            <div class="col-12">
+                <div class="product-detail-documents-embed">
+                    {# @var product \Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity #}
+                    {% for documentId in documentsIds %}
+                        {% set documentMedia = mediaCollection.get(documentId) %}
+
+                        {% if documentMedia.mediaType.name == 'IMAGE' %}
+                            {% block zen_page_product_detail_documents_image %}
+                                {% sw_thumbnails 'documents-image-thumbnails' with {
+                                    media: documentMedia,
+                                    attributes: {
+                                        alt: (documentMedia.translated.alt|default(documentMedia.fileName)),
+                                        title: (documentMedia.translated.title|default(documentMedia.fileName))
+                                    }
+                                } %}
+                            {% endblock %}
+                        {% else %}
+                            {% block zen_page_product_detail_documents_embed %}
+                                <figure class="documents-embed ratio ratio-1x1">
+                                    <iframe src="{{ documentMedia.url }}"
+                                            class="embed-responsive-item"
+                                            title="{{ documentMedia.translated.title ?: documentMedia.translated.alt ?: documentMedia.fileName }}"
+                                            loading="lazy">
+                                    </iframe>
+                                </figure>
+                            {% endblock %}
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

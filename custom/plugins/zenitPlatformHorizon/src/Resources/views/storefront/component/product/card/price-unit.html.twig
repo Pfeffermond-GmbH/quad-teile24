@@ -1,0 +1,146 @@
+{% sw_extends '@Storefront/storefront/component/product/card/price-unit.html.twig' %}
+
+{# shopware-block: c9fd981e1e364034fb2619883d5a762541db43bf7ab5215a764871f660785728@v6.7.0.0-rc2 #}
+{% block component_product_box_price_unit %}
+    {# ... @zenit - add if statement #}
+    {% if theme_config('zen-product-listing-card-product-price-unit')|default(false) is not same as (false) %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: 6715c1fcab7e4c7d0387676ad7d5a9267ade4c3aec74139082cd8af0b48fd7f5@v6.7.4.0 #}
+{% block component_product_box_price %}
+    <div class="product-price-wrapper">
+        {% set price = real %}
+        {% set isListPrice = price.listPrice.percentage > 0 %}
+        {% set isRegulationPrice = price.regulationPrice != null %}
+
+        {# ... @zenit - add if statement #}
+        {% if theme_config('zen-product-listing-card-cheapest-price')|default(false) is not same as (false) %}
+            {#
+                Cheapest price display for variants. Used when the product is a single variant that is directly buy-able from the listing.
+                Example: "Variants from $120.00"
+            #}
+            {# shopware-block: c6b93f40e541ac06a1ac5f944dfce173ade32b27edb6a3a4fa854bedc0bdf1cb@v6.7.4.0 #}
+            {% block component_product_box_cheapest_price %}
+                <div class="product-cheapest-price{% if isListPrice and isRegulationPrice and not displayFrom and not displayFromVariants %} with-list-price{% endif %}{% if isRegulationPrice and not displayFrom and displayFromVariants %} with-regulation-price{% endif %}{% if displayFrom and isRegulationPrice %} with-from-price{% endif %}">
+                    {% if cheapest.unitPrice != real.unitPrice and cheapest.variantId != product.id %}
+                        {{ 'listing.cheapestPriceLabel'|trans|sw_sanitize }}<span class="product-cheapest-price-price"> {{ cheapest.unitPrice|currency }}</span>
+                    {% endif %}
+                </div>
+            {% endblock %}
+        {% endif %}
+
+        {#
+            Price label for screen readers.
+            Example with regular price: "Regular price:"
+            Example with list price: "Sale price:"
+        #}
+        {# shopware-block: 2018db832ef7fe3d0959ec883640b70923aed1ef7ad2a2a3f1b390833ad2d63e@v6.7.4.0 #}
+        {% block component_product_box_price_label %}
+            <span class="visually-hidden product-price-label">
+                {% if isListPrice and not displayFrom and not displayFromVariants %}
+                    {{ 'listing.listPriceLabel'|trans|sw_sanitize }}
+                {% else %}
+                    {{ 'listing.regularPriceLabel'|trans|sw_sanitize }}
+                {% endif %}
+            </span>
+        {% endblock %}
+
+        {# ... @zenit - add if delivery time #}
+        {% block zen_component_product_box_price_delivery_time %}
+            {% if theme_config('zen-product-listing-card-delivery-time') and theme_config('zen-product-listing-card-delivery-time-style') == 'minimal' %}
+                {% sw_include '@Storefront/storefront/component/product/card/zen-delivery-information.html.twig' with {
+                    product: product
+                } %}
+            {% endif %}
+        {% endblock %}
+
+        {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'hasRange' #}
+        {% set hasRange = hasRange is defined ? hasRange : (product.cheapestPrice.hasRange is defined ? product.cheapestPrice.hasRange : true) %}
+
+        {#
+            "From" price display. Used for advanced pricing tables or variants when the storefront presentation is set to "main variant".
+            The product is not directly buy-able from the listing.
+            Example: "From $120.00"
+        #}
+        {# shopware-block: 6303fbc1c557bb9744440766aa4b8c2c9058446ede2901f57ddbf090643f239e@v6.7.4.0 #}
+        {% block component_product_box_from_price %}
+            {% if displayFrom or (displayParent and hasDifferentPrice and hasRange and totalVariants|length > 1) %}
+                {{ 'listing.listingTextFrom'|trans|sw_sanitize }}
+            {% endif %}
+        {% endblock %}
+
+        {#
+            Main price display. Always used, can also include list prices.
+            Example: $150.00"
+            Example with list price: €400.00 <s>€500.00</s> (20% saved)"
+        #}
+        {# shopware-block: c19b52db7571e42d10d6618db7da99a21f59fda93e5e24c98a6d3e832c6e0498@v6.7.4.0 #}
+        {% block component_product_box_main_price %}
+            <span class="product-price{% if isListPrice and not displayFrom and not displayFromVariants %} with-list-price{% endif %}">
+                {{ price.unitPrice|currency }}
+
+                {% if isListPrice and not displayFrom and not displayFromVariants %}
+                    {% set afterListPriceSnippetExists = 'listing.afterListPrice'|trans|length > 0 %}
+                    {% set beforeListPriceSnippetExists = 'listing.beforeListPrice'|trans|length > 0 %}
+                    {% set hideStrikeTrough = beforeListPriceSnippetExists or afterListPriceSnippetExists %}
+
+                    <span class="list-price{% if hideStrikeTrough %} list-price-no-line-through{% endif %}">
+                        {% if beforeListPriceSnippetExists %}{{ 'listing.beforeListPrice'|trans|trim|sw_sanitize }}{% endif %}
+
+                        <span class="visually-hidden list-price-label">{{ 'listing.regularPriceLabel'|trans|sw_sanitize }}</span>
+
+                        <span class="list-price-price">{{ price.listPrice.price|currency }}</span>
+
+                        {% if afterListPriceSnippetExists %}{{ 'listing.afterListPrice'|trans|trim|sw_sanitize }}{% endif %}
+
+                        {# ... @zenit - add if statement #}
+                        {% set pricePercentage = theme_config('zen-product-listing-card-list-price-percentage')|default('default') %}
+                        {% if pricePercentage == 'default' %}
+                            <span class="list-price-percentage">{{ 'detail.listPricePercentage'|trans({'%price%': price.listPrice.percentage })|sw_sanitize }}</span>
+                        {% endif %}
+                    </span>
+                {% endif %}
+            </span>
+        {% endblock %}
+
+        {#
+            Display for previous price
+            Example: "previously €300.00"
+        #}
+        {# shopware-block: 38cbfbb9df909aacf5eb74adfa52e4a67c69a3a04ae7f70dceb10e118d1b5230@v6.7.4.0 #}
+        {% block component_product_box_regulation_price %}
+            {% if isRegulationPrice %}
+                <span class="product-price with-regulation-price">
+                    {% if isListPrice %}
+                        {# ... @zenit - remove </br> if there is no price percentage, add brackets #}
+                        {% set pricePercentage = theme_config('zen-product-listing-card-list-price-percentage')|default('default') %}
+                        {% if pricePercentage == 'default' %}
+                            <br aria-hidden="true">
+                        {% endif %}
+                    {% endif %}
+                    <span aria-hidden="true" class="regulation-price">({{ 'general.listPricePreviously'|trans({'%price%': price.regulationPrice.price|currency }) }})</span>
+                </span>
+            {% endif %}
+        {% endblock %}
+    </div>
+{% endblock %}
+
+ {% block component_product_box_price_tax_info %}
+     {% set cmsPath = 'frontend.cms.page' %}
+
+     {# ... @zenit - add product-price-tax container to align button #}
+     <div class="product-price-tax">
+         <button class="product-price-tax-link btn btn-link-inline"
+                 type="button"
+                 data-ajax-modal="true"
+                 data-url="{{ path(cmsPath, { id: config('core.basicInformation.shippingPaymentInfoPage') }) }}">
+             {% if context.taxState == 'gross' %}
+                 {{ 'general.grossTaxInformation'|trans|sw_sanitize }}
+             {% else %}
+                 {{ 'general.netTaxInformation'|trans|sw_sanitize }}
+             {% endif %}
+         </button>
+     </div>
+ {% endblock %}

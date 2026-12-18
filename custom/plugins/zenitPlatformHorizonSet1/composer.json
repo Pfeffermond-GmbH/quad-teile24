@@ -1,0 +1,45 @@
+{
+    "name": "zenit/horizon-set-1",
+    "description": "Theme Horizon by Zenit Design",
+    "version": "4.3.0",
+    "type": "shopware-platform-plugin",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Zenit Design",
+            "homepage": "https://zenit.design",
+            "role": "Manufacturer"
+        }
+    ],
+    "require": {
+        "shopware/core": "^6.5",
+        "shopware/storefront": "^6.5",
+        "zenit/horizon": ">=3.0.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "zenit\\PlatformHorizonSet1\\zenitPlatformHorizonSet1",
+        "plugin-icon": "src/Resources/config/plugin.png",
+        "copyright": "(c) by Zenit Design",
+        "label": {
+            "de-DE": "Theme HORIZON | Pro - Set 1",
+            "en-GB": "Theme HORIZON | Pro - Set 1"
+        },
+        "description": {
+            "de-DE": "Theme HORIZON | Pro - Set 1",
+            "en-GB": "Theme HORIZON | Pro - Set 1"
+        },
+        "manufacturerLink": {
+            "de-DE": "https://store.shopware.com/zenit-design.html",
+            "en-GB": "https://store.shopware.com/en/zenit-design.html"
+        },
+        "supportLink": {
+            "de-DE": "https://help.zenit.design",
+            "en-GB": "https://help.zenit.design"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "zenit\\PlatformHorizonSet1\\": "src/"
+        }
+    }
+}

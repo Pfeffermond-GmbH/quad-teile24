@@ -1,0 +1,151 @@
+/*
+Navigation dropdown
+==============================================
+Styling for navigation dropdown which opens on hover over the main navigation.
+*/
+.main-navigation-item.dropdown {
+    $flyout-full-width: if($zen-flyout-navigation-full-width == 1 and $zen-layout-padding-right == 0 and $zen-layout-padding-left == 0, true, false);
+    // Defines the visual mode of the flyout:
+    // 'attached' → seamlessly docked to the main navigation (no border radius, no spacing)
+    // 'floating' → detached dropdown style with border radius and spacing
+    $flyout-attached: $zen-layout-element-radius == 0 or
+                      ($flyout-full-width == true and $zen-header-style != "single-line") or
+                      ($flyout-full-width == true and $zen-header-style == "single-line" and $zen-layout-style != "full-width-boxed") or
+                      ($flyout-full-width == false and $zen-header-style != "single-line" and $zen-layout-style != "full-width-boxed");
+
+    .dropdown-menu {
+        --#{$prefix}dropdown-min-width: 12rem;
+        --#{$prefix}dropdown-padding-x: .5rem;
+        --#{$prefix}dropdown-padding-y: .5rem;
+        @if $flyout-attached {
+            --#{$prefix}dropdown-spacer: 0;
+            --#{$prefix}dropdown-border-radius: 0;
+        } @else {
+            --#{$prefix}dropdown-spacer: 0.25rem;
+            --#{$prefix}dropdown-border-radius: #{px($zen-layout-element-radius)};
+        }
+        @include rfs(px($zen-dropdown-navigation-font-size), --#{$prefix}dropdown-font-size);
+        --#{$prefix}dropdown-color: #{$zen-dropdown-navigation-color};
+        --#{$prefix}dropdown-bg: #{$zen-dropdown-navigation-bg};
+        --#{$prefix}dropdown-border-color: #{$zen-dropdown-navigation-list-border-color};
+        --#{$prefix}dropdown-border-width: #{if($zen-dropdown-navigation-list-border == 1, $dropdown-border-width, 0)};
+        --#{$prefix}dropdown-inner-border-radius: #{px($zen-layout-element-radius)};
+        --#{$prefix}dropdown-divider-bg: #{rgba($zen-dropdown-navigation-color, .2)};
+        --#{$prefix}dropdown-divider-margin-y: 0;
+        --#{$prefix}dropdown-link-color: #{$zen-dropdown-navigation-color};
+        --#{$prefix}dropdown-link-hover-color: #{$zen-dropdown-navigation-hover-color};
+        --#{$prefix}dropdown-link-hover-bg: #{$zen-dropdown-navigation-hover-bg};
+        --#{$prefix}dropdown-link-active-color: #{$zen-dropdown-navigation-hover-color};
+        --#{$prefix}dropdown-link-active-bg: #{$zen-dropdown-navigation-hover-bg};
+        --#{$prefix}dropdown-link-disabled-color: #{$zen-dropdown-navigation-color};
+        --#{$prefix}dropdown-item-padding-x: .5rem;
+        --#{$prefix}dropdown-item-padding-y: .5rem;
+
+        @if $zen-dropdown-navigation-animation == "swing" {
+            @extend .zen-swing-in-top-fwd;
+        } @else if $zen-dropdown-navigation-animation == "slide" {
+            @extend .zen-flyout-slide-in;
+        } @else if $zen-dropdown-navigation-animation == "slide-blurred" {
+            @extend .zen-flyout-slide-in-blurred;
+        } @else if $zen-dropdown-navigation-animation == "fade" {
+            @extend .zen-fade-in-fwd;
+        } @else if $zen-dropdown-navigation-animation == "bounce" {
+            @extend .zen-bounce-in-top;
+        }
+    }
+
+    // navigation badge
+    .navigation-dropdown-link {
+        > .navigation-badge {
+            background: var(--#{$prefix}dropdown-color);
+            color: var(--#{$prefix}dropdown-bg);
+            @include border-radius(var(--#{$prefix}dropdown-border-radius));
+        }
+    }
+}
+
+.navigation-dropdown-item {
+    --#{$prefix}dropdown-item-border-radius: #{px($zen-layout-element-radius)};
+
+    position: relative;
+
+    // hide sub items
+    > .dropdown-menu {
+        display: block;
+        visibility: hidden;
+        opacity: 0;
+        position: absolute;
+        @if $zen-dropdown-navigation-list-border == 1 {
+            top: -1px;
+        } @else {
+            top: 0;
+        }
+        transition: margin 0.3s ease-in-out 0s, opacity 0.3s;
+    }
+
+    // unfolding sub items
+    &:hover,
+    &:focus-within {
+        > .dropdown-menu {
+            display: block;
+            visibility: visible;
+            opacity: 1;
+            left: 100%; // because of not setting display: none positioning may only take place on :hover
+        }
+    }
+}
+
+.navigation-dropdown-link {
+    display: flex;
+    align-items: center;
+    color: $zen-dropdown-navigation-color;
+    font-weight: $zen-dropdown-navigation-font-weight;
+
+    &:hover,
+    &:focus,
+    &.active {
+        .navigation-dropdown-link-icon {
+            .icon {
+                color: $zen-dropdown-navigation-hover-color;
+            }
+        }
+    }
+
+    // navigation icon
+    .navigation-dropdown-link-icon-media {
+        height: rem($zen-dropdown-navigation-icon-size);
+        width: rem($zen-dropdown-navigation-icon-size);
+        object-fit: contain;
+        margin-right: .5rem;
+    }
+
+    .navigation-dropdown-link-icon {
+        margin-left: auto;
+
+        .icon {
+            // slightly lower the icon-size to prevent inconsistent dropdown heights
+            @include sw-icon-size($icon-base-size * 0.65);
+            color: $zen-dropdown-navigation-color;
+        }
+    }
+
+    @if $zen-dropdown-navigation-extern-link-icon  == 1 {
+        &[target=_blank] {
+            span:not(.badge)::after {
+                content: "";
+                display: inline-block;
+                width: .715em;
+                height: .715em;
+                position: relative;
+                margin-left: .285em;
+                -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='%23758CA3' fill-rule='evenodd' d='M12.586 2H10a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 01-2 0V3.414l-6.793 6.793a1 1 0 11-1.414-1.414L12.586 2zM6 1a1 1 0 110 2H3a1 1 0 00-1 1v9a1 1 0 001 1h8.967a1 1 0 001-.99L13 9.99a1 1 0 112 .02l-.033 3.023a3 3 0 01-3 2.967H3a3 3 0 01-3-3V4a3 3 0 013-3h3z'/%3E%3C/svg%3E");
+                -webkit-mask-repeat: no-repeat;
+                -webkit-mask-size: .715em .715em;
+                mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='%23758CA3' fill-rule='evenodd' d='M12.586 2H10a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 01-2 0V3.414l-6.793 6.793a1 1 0 11-1.414-1.414L12.586 2zM6 1a1 1 0 110 2H3a1 1 0 00-1 1v9a1 1 0 001 1h8.967a1 1 0 001-.99L13 9.99a1 1 0 112 .02l-.033 3.023a3 3 0 01-3 2.967H3a3 3 0 01-3-3V4a3 3 0 013-3h3z'/%3E%3C/svg%3E");
+                mask-repeat: no-repeat;
+                mask-size: .715em .715em;
+                background-color: $zen-dropdown-navigation-color;
+            }
+        }
+    }
+}

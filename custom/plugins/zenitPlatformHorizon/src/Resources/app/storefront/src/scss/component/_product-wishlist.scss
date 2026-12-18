@@ -1,0 +1,41 @@
+.product-box {
+    // Do not expand the Bootstrap `stretched-link` pseudo element over the entire product card.
+    // By giving it the image height, only the image itself is linked and the remaining content is still selectable.
+    &.box-wishlist .stretched-link::after {
+        height: auto;
+        aspect-ratio: if($zen-product-listing-card-img-width == 0 or $zen-product-listing-card-img-height == 0, 1 / ($zen-product-listing-card-img-padding / 100), strip-unit($zen-product-listing-card-img-width) / strip-unit($zen-product-listing-card-img-height));
+    }
+}
+
+.product-wishlist {
+    &-action {
+        @include text-color-contrast;
+
+        .icon {
+            color: inherit;
+        }
+    }
+}
+
+.product-wishlist-info {
+    &-item {
+        @include font-size(px($zen-product-listing-card-description-font-size));
+        font-weight: $zen-product-listing-card-description-font-weight;
+        color: $zen-product-listing-card-description-color;
+        text-align: $zen-product-listing-card-description-font-align;
+    }
+}
+
+@if is-not-transparent($zen-product-details-bg) {
+    .product-detail-content {
+        .product-wishlist {
+            &-action {
+                color: color-contrast($zen-product-details-bg, $sw-text-color, $zen-light-text-color);
+
+                .icon {
+                    color: color-contrast($zen-product-details-bg, $sw-text-color, $zen-light-text-color);
+                }
+            }
+        }
+    }
+}

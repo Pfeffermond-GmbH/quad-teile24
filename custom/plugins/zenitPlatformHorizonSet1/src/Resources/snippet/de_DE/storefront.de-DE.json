@@ -1,0 +1,36 @@
+{
+    "zenChild": {
+        "ersatzteile": {
+            "search": {
+                "parts": {
+                    "manufacturer": "Hersteller auswählen",
+                    "partNumber": "Teilenummer",
+                    "title": "Ersatzteile aller Marken",
+                    "previewImgSrc": ""
+                },
+                "classic": {
+                    "manufacturer": "Hersteller auswählen",
+                    "partNumber": "Teilenummer",
+                    "title": "Zubehör, Bekleidung & Co.",
+                    "previewImgSrc": ""
+                },
+                "close" : "Suche schließen"
+            },
+            "partstream" : {
+                "catalogue" : {
+                    "loader" : "Teilekatalog wird geladen ..."
+                }
+            }
+        },
+        "product" : {
+            "detail-container" : {
+                "gpsr-label" : "Hersteller"
+            }
+        },
+        "component" : {
+            "line-item" : {
+                "delivery-time-label" : "Vrstl. Lieferzeit: "
+            }
+        }
+    }
+}

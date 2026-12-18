@@ -1,0 +1,126 @@
+{
+    "zentheme": {
+        "horizon": {
+            "content": {
+                "marketingText": "%placeholder%",
+                "marketingButtonText": "%placeholder%",
+                "marketingButtonLink": "%placeholder%",
+                "customTabTitle": "%placeholder%",
+                "customTabText": "%placeholder%",
+                "customColumnTitle": "%placeholder%",
+                "customColumnText": "%placeholder%",
+                "custom2ColumnTitle": "%placeholder%",
+                "custom2ColumnText": "%placeholder%",
+                "custom3ColumnTitle": "%placeholder%",
+                "custom3ColumnText": "%placeholder%",
+                "socialFacebookUrl": "%placeholder%",
+                "socialTwitterUrl": "%placeholder%",
+                "socialYoutubeUrl": "%placeholder%",
+                "socialVimeoUrl": "%placeholder%",
+                "socialPinterestUrl": "%placeholder%",
+                "socialInstagramUrl": "%placeholder%",
+                "socialFlickrUrl": "%placeholder%",
+                "socialLinkedInUrl": "%placeholder%",
+                "socialXingUrl": "%placeholder%",
+                "socialWhatsappUrl": "%placeholder%",
+                "socialTelegramUrl": "%placeholder%",
+                "socialAmazonUrl": "%placeholder%",
+                "socialTikTokUrl": "%placeholder%",
+                "socialRSSUrl": "%placeholder%"
+            }
+        },
+        "cookie": {
+            "googleFonts": {
+                "name": "Google Fonts",
+                "description": "Lädt die benötigten Webfonts von Google Servern."
+            }
+        },
+        "layout": {
+            "breadcrumbs": {
+                "pretext": "Du bist hier:"
+            },
+            "preloader": {
+                "loading": "Ladeanimation für"
+            },
+            "forms": {
+                "passwordShow": "Passwort anzeigen",
+                "passwordHide": "Passwort verstecken"
+            }
+        },
+        "checkout": {
+            "breadcrumbs": {
+                "cart": "Warenkorb",
+                "register": "Anmelden",
+                "confirm": "Bestellung abschließen"
+            },
+            "account": {
+                "loginRegisterSeparator": "oder"
+            }
+        },
+        "general": {
+            "copyright": "© %year% %shopname% - with %love% by <a href=\"%href%\" title=\"%title%\" rel=\"dofollow noopener\" target=\"_blank\">%name%</a>",
+            "showTopBar": "Top Bar einblenden",
+            "hideTopBar": "Top Bar ausblenden"
+        },
+        "header": {
+            "serviceNavigationAriaLabel": "Service-Navigation",
+            "serviceNavigationTriggerAriaLabel": "Die Service-Navigation einblenden / ausblenden"
+        },
+        "footer": {
+            "socialMediaHeadline": "Folge uns",
+            "newsletterHeadline": "Newsletter",
+            "newsletterContent": "Abonnieren Sie den kostenlosen Newsletter und verpassen Sie keine Neuigkeit oder Aktion.",
+            "paymentLogosHeadline": "Zahlungsarten",
+            "shippingLogosHeadline": "Versandarten"
+        },
+        "detail": {
+            "reviewLinkText": "Bewerten",
+            "stockLabel": "Lagerbestand:",
+            "isCloseoutLabel": "Abverkauf",
+            "eanLabel": "EAN:",
+            "manufacturerNameLabel": "Hersteller:",
+            "manufacturerNumberLabel": "Hersteller-Nr.:",
+            "lengthLabel": "Länge:",
+            "widthLabel": "Weite:",
+            "heightLabel": "Höhe:",
+            "weightLabel": "Gewicht:",
+            "tabsDocuments": "Dokumente",
+            "tabsManufacturer": "Hersteller",
+            "tabsProperties": "Eigenschaften",
+            "tabsVideo": "Video",
+            "manufacturerWebsite": "Hersteller-Webseite",
+            "features": "Vorteile",
+            "documents": "Dokumente"
+        },
+        "listing": {
+            "selectOptions": "Optionen wählen",
+            "quickview": "Vorschau öffnen",
+            "productNumberLabel": "Prod.-Nr.:",
+            "listingCount": "{1} 1 Produkt|[0,Inf[ %count% Produkte"
+        },
+        "component": {
+            "search": {
+                "allCategories": "Alle Kategorien",
+                "categoryFilterActive": "Kategoriefilter aktiv"
+            },
+            "cms": {
+                "imageGallery": {
+                    "skipImageGallery": "Bildergalerie überspringen"
+                },
+                "categorySlider": {
+                    "skipCategoryGallery": "Kategoriegalerie überspringen"
+                }
+            }
+        },
+        "element": {
+            "cmsSearchBanner": {
+                "input": {
+                    "ariaLabelPrefix": "Suche-Banner"
+                }
+            }
+        },
+        "captcha": {
+            "basicCaptchaRefreshButton": "Captcha-Aufgabe aktualisieren"
+        }
+    }
+}

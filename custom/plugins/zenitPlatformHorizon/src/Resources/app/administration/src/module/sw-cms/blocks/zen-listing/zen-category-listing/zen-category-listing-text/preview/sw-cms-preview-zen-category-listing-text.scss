@@ -1,0 +1,20 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-category-listing {
+    &.is-text {
+        .sw-cms-preview-zen-category-listing__box {
+            height: auto;
+            border: 1px solid $color-gray-200;
+            padding: 4px;
+        }
+
+        .sw-cms-preview-zen-category-listing__label-container {
+            position: static;
+            transform: translateX(0%);
+            border-radius: 0;
+            padding: 8px 8px;
+            background: #fff;
+            justify-content: center;
+        }
+    }
+}

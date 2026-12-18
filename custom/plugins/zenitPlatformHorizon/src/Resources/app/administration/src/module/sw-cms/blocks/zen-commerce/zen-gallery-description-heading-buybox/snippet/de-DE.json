@@ -1,0 +1,9 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenGalleryDescriptionHeadingBuyBox": {
+                "label": "Galerie mit Beschreibung und Buybox mit Produktname & Hersteller-Logo"
+            }
+        }
+    }
+}

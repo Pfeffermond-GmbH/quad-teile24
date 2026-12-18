@@ -1,0 +1,143 @@
+/*
+Button
+==============================================
+Custom skin styling for bootstrap button component.
+
+https://getbootstrap.com/docs/4.3/components/buttons/
+*/
+
+@each $color, $value in $theme-colors {
+    .btn-#{$color} {
+        $background: $value;
+        $disabled-background: $background;
+        $disabled-color: color-contrast($disabled-background);
+        --#{$prefix}btn-disabled-color: #{$disabled-color}; // restore bootstrap default - overwrite shopware skin
+        box-shadow: 0 0 0 0 $value;
+
+        &:hover {
+            box-shadow: 0 0 0 .2rem var(--#{$prefix}btn-hover-bg);
+        }
+    }
+}
+
+.btn {
+    @include border-radius($zen-layout-button-radius * 1px);
+
+    .icon {
+        color: inherit;
+    }
+
+    &.btn-link-inline {
+        border-radius: 0;
+    }
+}
+
+@each $color, $value in $theme-colors {
+    .btn-outline-#{$color} {
+        --#{$prefix}btn-color: var(--#{$prefix}body-color); // improve accessibility for light primary or secondary colors with missing contrast to body-/container-bg
+        box-shadow: 0 0 0 0 $value;
+
+        &:hover {
+            box-shadow: 0 0 0 .2rem var(--#{$prefix}btn-hover-bg);
+        }
+    }
+}
+
+.btn-buy {
+    box-shadow: 0 0 0 0 $buy-btn-bg;
+
+    &.disabled,
+    &:disabled {
+        color: $zen-disabled-btn-color;
+    }
+
+    &:hover {
+        box-shadow: 0 0 0 .2rem var(--#{$prefix}btn-hover-bg);
+    }
+}
+
+.btn-link {
+    border-radius: 0;
+
+    .icon {
+        color: inherit;
+    }
+}
+
+.btn-light {
+    box-shadow: 0 0 0 0 $zen-color-light-button;
+    @include button-variant($zen-color-light-button, $zen-color-light-button, $zen-color-light-button-text);
+
+    .icon {
+        color: inherit;
+    }
+}
+
+.btn-dark {
+    box-shadow: 0 0 0 0 $zen-color-dark-button;
+    @include button-variant($zen-color-dark-button, $zen-color-dark-button, $zen-color-dark-button-text);
+
+    .icon {
+        color: inherit;
+    }
+}
+
+.input-group {
+    .btn {
+        &:hover {
+            box-shadow: none;
+        }
+    }
+}
+
+.offcanvas-close {
+    &.btn {
+        --#{$prefix}btn-focus-shadow-rgb: #{$btn-link-focus-shadow-rgb};
+    }
+}
+
+.line-item-remove-button {
+    height: $input-height;
+    width: $input-height;
+    padding: 0;
+}
+
+.btn-icon-only {
+    display: flex;
+    justify-content: center;
+    line-height: $input-height;
+    height: $input-height;
+    width: $input-height;
+    padding: 0;
+
+    &.btn-lg {
+        @include font-size($input-font-size-lg);
+        line-height: $input-height-lg;
+        height: $input-height-lg;
+        width: $input-height-lg;
+    }
+
+    &.btn-sm {
+        @include font-size($input-font-size-sm);
+        line-height: $input-height-sm;
+        height: $input-height-sm;
+        width: $input-height-sm;
+    }
+
+    .icon {
+        > svg {
+            top: 0;
+        }
+    }
+}
+
+a:not(.btn),
+.btn-link,
+.btn-link-inline {
+    text-underline-offset: .25em;
+}
+
+.btn-close {
+    --#{$prefix}btn-close-opacity: 0.75;
+    --#{$prefix}btn-close-hover-opacity: 1;
+}

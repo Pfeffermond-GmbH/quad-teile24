@@ -1,0 +1,877 @@
+{% block sw_cms_element_zen_image_slider_config %}
+<div class="sw-cms-el-config-zen-image-slider">
+    {% block sw_cms_element_zen_image_slider_config_tabs_previews %}
+        <div class="zen-image-slider-previews" style="display: none;">
+            <template v-for="(sliderItem, index) in items">
+                <sw-media-preview-v2
+                    :key="sliderItem.mediaId"
+                    :source="sliderItem.mediaId"
+                    :data-preview-index="index"
+                />
+            </template>
+        </div>
+    {% endblock %}
+
+    {% block sw_cms_element_zen_image_slider_config_tabs %}
+        <mt-tabs
+            position-identifier="sw-cms-element-config-zen-image-slider"
+            class="sw-cms-el-config-zen-image-slider__tabs"
+            :items="tabItems"
+            :default-item="defaultTabItem"
+            @new-item-active="onNewItemActive"
+        />
+
+        {% block sw_cms_element_zen_image_slider_config_content %}
+            <sw-container
+                v-if="activeTabItem === 'content'"
+                class="sw-cms-el-config-zen-image-slider__tab-content zen-tabs-content"
+            >
+                {% block sw_cms_element_zen_image_slider_config_media_selection %}
+                <sw-media-list-selection-v2
+                    :entity-media-items="mediaItems"
+                    :entity="entity"
+                    :upload-tag="uploadTag"
+                    :default-folder-name="defaultFolderName"
+                    :replaceable="replaceable"
+                    @upload-finish="onImageUpload"
+                    @item-remove="onItemRemove"
+                    @item-replace="onItemReplace"
+                    @open-sidebar="onOpenMediaModal"
+                    @item-sort="onItemSort"
+                />
+
+                    {% block sw_cms_element_zen_image_slider_config_media_selection_replace_modal %}
+                        <sw-modal
+                            v-if="replaceMediaModalIsOpen"
+                            @modal-close="onCloseReplaceMediaModal"
+                            :title="$t('sw-cms.elements.zenImageSlider.config.content.imageReplace.modal.title')"
+                            variant="small">
+
+                            <sw-media-upload-v2
+                                variant="regular"
+                                :upload-tag="uploadTag"
+                                :allow-multi-select="false"
+                                :default-folder="cmsPageState.pageEntityName"
+                                :caption="$t('sw-cms.elements.general.config.caption.mediaUpload')"
+                                @media-upload-sidebar-open="onOpenReplaceMediaUploadModal"
+                                @media-upload-remove-image="onImageRemove"
+                            />
+
+                            <template #modal-footer>
+                                <mt-button
+                                    variant="primary"
+                                    @click.prevent="onCloseReplaceMediaModal"
+                                >
+                                    {{ $t('sw-cms.elements.zenImageSlider.config.content.imageReplace.modal.done') }}
+                                </mt-button>
+                            </template>
+                        </sw-modal>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_image_slider_config_media_selection_replace_media_modal %}
+                        <sw-media-modal-v2
+                            v-if="replaceMediaUploadModalIsOpen"
+                            variant="full"
+                            :caption="$t('sw-cms.elements.general.config.caption.mediaUpload')"
+                            :entity-context="cmsPageState.entityName"
+                            :allow-multi-select="false"
+                            :initial-folder-id="cmsPageState.defaultMediaFolderId"
+                            @media-upload-remove-image="onImageRemove"
+                            @media-modal-selection-change="onMediaReplace"
+                            @modal-close="onCloseReplaceMediaUploadModal"
+                        />
+                    {% endblock %}
+                {% endblock %}
+
+                {% block sw_cms_element_zen_image_slider_config_media_modal %}
+                <sw-media-modal-v2
+                    v-if="mediaModalIsOpen"
+                    variant="full"
+                    :caption="$t('sw-cms.elements.general.config.caption.mediaUpload')"
+                    :entity-context="cmsPageState.entityName"
+                    :initial-folder-id="cmsPageState.defaultMediaFolderId"
+                    @media-upload-remove-image="onItemRemove"
+                    @media-modal-selection-change="onMediaSelectionChange"
+                    @modal-close="onCloseMediaModal"
+                />
+                {% endblock %}
+
+                {% block sw_cms_element_zen_image_slider_config_content_css_classes %}
+                    <h3>{{ $t('sw-cms.elements.zenImageSlider.config.content.headline.customClasses') }}</h3>
+
+                    <mt-text-field
+                        v-model="element.config.customClasses.value"
+                        :label="$t('sw-cms.elements.zenImageSlider.config.content.label.customClasses')"
+                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.content.placeholder.customClasses')"
+                        :help-text="$t('sw-cms.elements.zenImageSlider.config.content.label.customClassesHelpText')"
+                    />
+                {% endblock %}
+            </sw-container>
+        {% endblock %}
+
+        {% block sw_cms_element_zen_image_slider_config_settings %}
+            <sw-container
+                v-if="activeTabItem === 'settings'"
+                class="sw-cms-el-config-zen-image-slider__tab-settings zen-tabs-content"
+            >
+                <div class="sw-cms-el-config-zen-image-slider__settings-options">
+
+                    {% block sw_cms_element_image_gallery_config_settings_display_mode %}
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_image_gallery_config_settings_display_mode_select %}
+                            <mt-select
+                                v-model="element.config.displayMode.value"
+                                class="sw-cms-el-config-zen-image-slider-display-mode"
+                                :label="$t('sw-cms.elements.general.config.label.displayMode')"
+                                :help-text="$t('sw-cms.elements.imageSlider.config.helpText.displayMode')"
+                                @update:model-value="onChangeDisplayMode"
+                                :options="displayModeOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_image_gallery_config_settings_min_height %}
+                        <mt-text-field
+                            v-model="element.config.minHeight.value"
+                            :label="$t('sw-cms.elements.image.config.label.minHeight')"
+                            :placeholder="$t('sw-cms.elements.image.config.label.minHeight')"
+                            :disabled="element.config.displayMode.value !== 'cover'"
+                            @update:model-value="onChangeMinHeight"
+                        />
+                        {% endblock %}
+                    </div>
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_image_gallery_config_settings_horizontal_align %}
+                            <mt-select
+                                v-model="element.config.horizontalAlign.value"
+                                :label="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                :placeholder="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                :disabled="element.config.displayMode.value === 'cover'"
+                                :options="horizontalAlignOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_image_gallery_config_settings_vertical_align %}
+                            <mt-select
+                                v-model="element.config.verticalAlign.value"
+                                :label="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                :placeholder="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                :disabled="element.config.displayMode.value === 'cover'"
+                                :options="verticalAlignOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+                    </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_image_slider_config_settings_navigation %}
+                    <div class="sw-cms-el-config-zen-image-slider-navigations sw-cms-zen-settings-group-grid">
+                        <div class="sw-cms-el-config-zen-image-slider__settings-navigation">
+
+                            {% block sw_cms_element_zen_image_slider_config_settings_navigation_arrow_position %}
+                                <mt-select
+                                    v-model="element.config.navigationArrows.value"
+                                    :label="$t('sw-cms.elements.imageSlider.config.label.navigationArrows')"
+                                    @update:model-value="emitUpdateEl"
+                                    :options="navigationArrowOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+                        </div>
+
+                        <div class="sw-cms-el-config-zen-image-slider__settings-navigation">
+
+                            {% block sw_cms_element_zen_image_slider_config_settings_navigation_dots_position %}
+                                <mt-select
+                                    v-model="element.config.navigationDots.value"
+                                    :label="$t('sw-cms.elements.imageSlider.config.label.navigationDots')"
+                                    @update:model-value="emitUpdateEl"
+                                    :options="navigationDotsOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+                        </div>
+                    </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_image_slider_config_settings_element_border_radius %}
+                        <div class="sw-cms-el-config-zen-image-slider__element-border-radius sw-cms-zen-settings-group">
+                            <mt-switch
+                                v-model="element.config.elementBorderRadius.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.elementBorderRadius')"
+                                :help-text="$t('sw-cms.elements.zenImageSlider.config.settings.label.elementBorderRadiusHelpText')"
+                                @update:model-value="onChangeElementBorderRadiusMode"
+                            />
+
+                            <template v-if="element.config.elementBorderRadius.value">
+                                <div class="sw-cms-el-config-zen-image-slider__element-border-radius-inner sw-cms-zen-settings-group-grid--2">
+                                    <mt-text-field
+                                        v-model="element.config.elementBorderRadiusTopLeft.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.elementBorderRadiusTopLeft')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.elementBorderRadiusTopLeft')"
+                                    />
+                                    <mt-text-field
+                                        v-model="element.config.elementBorderRadiusTopRight.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.elementBorderRadiusTopRight')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.elementBorderRadiusTopRight')"
+                                    />
+                                    <mt-text-field
+                                        v-model="element.config.elementBorderRadiusBottomLeft.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.elementBorderRadiusBottomLeft')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.elementBorderRadiusBottomLeft')"
+                                    />
+                                    <mt-text-field
+                                        v-model="element.config.elementBorderRadiusBottomRight.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.elementBorderRadiusBottomRight')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.elementBorderRadiusBottomRight')"
+                                    />
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenImageSlider.config.settings.headline.rotation') }}</h3>
+                    {% block sw_cms_element_zen_image_slider_config_settings_speed %}
+                        <mt-number-field
+                            v-model="element.config.speed.value"
+                            :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.speed')"
+                            :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.speed')"
+                            :min="0"
+                            :max="3600000"
+                        />
+                    {% endblock %}
+
+                    <mt-banner
+                        class="sw-cms-el-config-zen-image-slider__setting-auto-slide-banner"
+                        variant="attention"
+                        :title="$t('sw-cms.elements.general.config.infoText.autoSlideTitle')"
+                    >
+                        <p class="sw-cms-el-config-image-slider__setting-autoplay-attention">
+                            {{ $t('sw-cms.elements.general.config.infoText.autoSlide') }}
+                        </p>
+
+                        <div class="sw-cms-el-config-zen-image-slider__setting-autoplay-container sw-cms-zen-settings-group-grid">
+                            {% block sw_cms_element_zen_image_slider_config_settings_autoplay %}
+                                <div class="sw-cms-el-config-zen-image-slider__setting-autoplay sw-cms-zen-settings-group">
+                                    <div class="sw-cms-el-config-zen-image-slider__setting-autoplay-switch">
+                                        <mt-switch
+                                            v-model="element.config.autoplay.value"
+                                            class="label-height"
+                                            bordered
+                                            :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.autoplay')"
+                                        />
+                                    </div>
+
+                                    <template v-if="element.config.autoplay.value">
+                                        <div class="sw-cms-el-config-zen-image-slider__autoplay-inner">
+                                            <mt-switch
+                                                v-model="element.config.autoplayHoverPause.value"
+                                                class="label-height"
+                                                bordered
+                                                :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.autoplayHoverPause')"
+                                            />
+
+                                            <mt-number-field
+                                                v-model="element.config.autoplayTimeout.value"
+                                                :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.autoplayTimeout')"
+                                                :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.autoplayTimeout')"
+                                                :min="0"
+                                                :max="3600000"
+                                            />
+                                        </div>
+                                    </template>
+                                </div>
+                            {% endblock %}
+                        </div>
+                    </mt-banner>
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenImageSlider.config.settings.headline.mode') }}</h3>
+                    <div class="sw-cms-el-config-zen-image-slider-mode sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_image_slider_config_settings_mode %}
+                            <mt-select
+                                v-model="element.config.mode.value"
+                                :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.mode')"
+                                @update:model-value="onChangeAxisMode"
+                                :options="modeOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_image_slider_config_settings_axis %}
+                            <template v-if="element.config.mode.value === 'carousel'">
+                                <mt-select
+                                    v-model="element.config.axis.value"
+                                    :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.axis')"
+                                    :options="axisOptions"
+                                    hideClearableButton
+                                />
+                            </template>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_image_slider_config_settings_multiple_items %}
+                        <div class="sw-cms-el-config-zen-image-slider__multiple-items sw-cms-zen-settings-group">
+                            <mt-switch
+                                v-model="element.config.multipleItems.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.multipleItems')"
+                                :helpText="$t('sw-cms.elements.zenImageSlider.config.settings.label.multipleItemsHelpText')"
+                                @update:model-value="onChangeMultipleItems"
+                            />
+
+                            <template v-if="element.config.multipleItems.value">
+                                <div class="sw-cms-el-config-zen-image-slider__multiple-items-inner sw-cms-zen-settings-group-grid--small">
+                                    <mt-number-field
+                                        v-model="element.config.itemsXS.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.itemsXS')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.itemsXS')"
+                                    />
+                                    <mt-number-field
+                                        v-model="element.config.itemsSM.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.itemsSM')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.itemsSM')"
+                                    />
+                                    <mt-number-field
+                                        v-model="element.config.itemsMD.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.itemsMD')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.itemsMD')"
+                                    />
+                                    <mt-number-field
+                                        v-model="element.config.itemsLG.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.itemsLG')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.itemsLG')"
+                                    />
+                                    <mt-number-field
+                                        v-model="element.config.itemsXL.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.itemsXL')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.itemsXL')"
+                                    />
+                                    <mt-number-field
+                                        v-model="element.config.items.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.items')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.items')"
+                                        :min="1"
+                                    />
+                                </div>
+                            </template>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_image_slider_config_settings_edge_padding %}
+                        <div class="sw-cms-el-config-zen-image-slider__edge-padding sw-cms-zen-settings-group">
+                            <mt-switch
+                                v-model="element.config.edgePadding.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePadding')"
+                                :helpText="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingHelpText')"
+                                @update:model-value="onChangeEdgePadding"
+                            />
+
+                            <template v-if="element.config.edgePadding.value">
+                                <div class="sw-cms-el-config-zen-image-slider__text-margins-inner sw-cms-zen-settings-group-grid--small">
+                                    <mt-number-field
+                                        v-model="element.config.edgePaddingXS.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingXS')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingXS')"
+                                    />
+                                    <mt-number-field
+                                        v-model="element.config.edgePaddingSM.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingSM')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingSM')"
+                                    />
+                                    <mt-number-field
+                                        v-model="element.config.edgePaddingMD.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingMD')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingMD')"
+                                    />
+                                    <mt-number-field
+                                        v-model="element.config.edgePaddingLG.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingLG')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingLG')"
+                                    />
+                                    <mt-number-field
+                                        v-model="element.config.edgePaddingXL.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingXL')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingXL')"
+                                    />
+                                    <mt-number-field
+                                        v-model="element.config.edgePaddingXXL.value"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingXXL')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.edgePaddingXXL')"
+                                    />
+                                </div>
+                            </template>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_image_slider_config_settings_gutter %}
+                        <template v-if="element.config.multipleItems.value||element.config.edgePadding.value">
+                            <mt-number-field
+                                v-model="element.config.gutter.value"
+                                :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.gutter')"
+                                :helpText="$t('sw-cms.elements.zenImageSlider.config.settings.label.gutterHelpText')"
+                                :placeholder="$t('sw-cms.elements.zenImageSlider.config.settings.label.gutter')"
+                                :min="0"
+                            />
+                        </template>
+                    {% endblock %}
+
+                    <div class="sw-cms-el-config-zen-image-slider-mode sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_image_slider_config_settings_loop %}
+                            <mt-switch
+                                v-model="element.config.loop.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.loop')"
+                                :helpText="$t('sw-cms.elements.zenImageSlider.config.settings.label.loopHelpText')"
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_image_slider_config_settings_rewind %}
+                            <mt-switch
+                                v-model="element.config.rewind.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenImageSlider.config.settings.label.rewind')"
+                                :helpText="$t('sw-cms.elements.zenImageSlider.config.settings.label.rewindHelpText')"
+                            />
+                        {% endblock %}
+                    </div>
+                </div>
+            </sw-container>
+        {% endblock %}
+
+        {% block sw_cms_element_zen_image_slider_config_item %}
+            <template
+                v-for="(sliderItem, index) in items"
+                :key="index"
+            >
+                <sw-container
+                    v-if="activeTabItem === 'item' + (index + 1)"
+                    class="sw-cms-el-config-zen-image-slider__tab-item zen-tabs-content"
+                >
+                    <div class="sw-cms-el-config-zen-image-slider__text">
+                        {% block sw_cms_element_zen_image_slider_config_item_editor %}
+                        <mt-switch
+                            v-model="sliderItem.codeEditor"
+                            bordered
+                            :label="$t('sw-cms.elements.zenImageSlider.config.item.label.codeEditor')"
+                            :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.codeEditorHelpText')"
+                            @update:model-value="onChangeEditorMode"
+                        />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_image_slider_config_item_text %}
+                            <template v-if="sliderItem.codeEditor">
+                                <sw-code-editor
+                                    v-model:value="sliderItem.text.value"
+                                    :softWraps="false"
+                                    mode="twig"
+                                    @update:value="onTextInput(sliderItem.text.value, index)"
+                                    @blur="onTextBlur(sliderItem.text.value, index)"
+                                />
+                            </template>
+
+                            <template v-else>
+                                <sw-cms-mapping-field
+                                        v-model:config="sliderItem.text"
+                                        :label="$t('sw-cms.elements.text.config.label.content')"
+                                        value-types="string"
+                                >
+                                    <sw-text-editor
+                                        v-model:value="sliderItem.text.value"
+                                        :allow-inline-data-mapping="true"
+                                        sanitize-input
+                                        @update:value="onTextInput(sliderItem.text.value, index)"
+                                        :custom-buttons="customTextEditorButtons"
+                                        @blur="onTextBlur(sliderItem.text.value, index)"
+                                    />
+
+                                    <template #preview="{ demoValue }">
+                                        <div class="sw-cms-el-config-text__mapping-preview">
+                                            <div v-html="$sanitize(demoValue)"></div>
+                                        </div>
+                                    </template>
+                                </sw-cms-mapping-field>
+                            </template>
+                        {% endblock %}
+
+                        <div class="sw-cms-el-config-zen-image-slider__editor-scale sw-cms-zen-settings-group-grid">
+                            {% block sw_cms_element_zen_image_slider_config_item_headline_scale %}
+                                <mt-switch
+                                    v-model="sliderItem.headlineScale"
+                                    :label="$t('sw-cms.elements.zenImageSlider.config.item.label.headlineScale')"
+                                />
+                            {% endblock %}
+                            {% block sw_cms_element_zen_image_slider_config_item_text_scale %}
+                                <mt-switch
+                                    v-model="sliderItem.textScale"
+                                    :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textScale')"
+                                />
+                            {% endblock %}
+                        </div>
+                    </div>
+
+                    <div class="sw-cms-el-config-zen-image-slider__link">
+                        {% block sw_cms_element_zen_image_slider_config_item_link %}
+                            <sw-dynamic-url-field
+                                v-model:value="sliderItem.url"
+                            />
+                        {% endblock %}
+
+                        <div class="sw-cms-zen-settings-group-grid">
+                            {% block sw_cms_element_zen_image_slider_config_item_link_aria_label %}
+                                {# @deprecated tag:v6.8.0 - @zenit ...
+                                'sw-cms.elements.zenImageSlider.config.item.label.ariaLabel' and
+                                'sw-cms.elements.zenImageSlider.config.item.label.ariaLabelHelpText' will be removed.
+                                Only implemented for backwards compatibility.
+                                Change to 'sw-cms.elements.image.config.label.ariaLabel' and 'sw-cms.elements.image.config.label.ariaLabelHelpText'  (was introduced in 6.7.2.0).
+                                #}
+                                <mt-text-field
+                                    v-model="sliderItem.ariaLabel"
+                                    :label="$t('sw-cms.elements.zenImageSlider.config.item.label.ariaLabel')"
+                                    :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.ariaLabelHelpText')"
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_image_slider_config_item_link_target %}
+                                <mt-switch
+                                    v-model="sliderItem.newTab"
+                                    bordered
+                                    class="sw-cms-el-config-zen-image-slider__link-tab"
+                                    :label="$t('sw-cms.elements.image.config.label.linkNewTab')"
+                                />
+                            {% endblock %}
+                        </div>
+                    </div>
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenImageSlider.config.item.headline.textElement') }}</h3>
+                    <div class="sw-cms-el-config-zen-image-slider__colors sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_image_slider_config_item_color %}
+                            <mt-colorpicker
+                                v-model="sliderItem.color"
+                                :label="$t('sw-cms.elements.zenImageSlider.config.item.label.color')"
+                                :z-index="1001"
+                                :alpha="false"
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_image_slider_config_item_background_color %}
+                            <mt-colorpicker
+                                v-model="sliderItem.backgroundColor"
+                                :label="$t('sw-cms.elements.zenImageSlider.config.item.label.backgroundColor')"
+                                :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.backgroundColorHelpText')"
+                                :z-index="1001"
+                                :alpha="true"
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_image_slider_config_item_background_blur %}
+                            <mt-text-field
+                                v-model="sliderItem.backgroundBlur"
+                                :label="$t('sw-cms.elements.zenImageSlider.config.item.label.backgroundBlur')"
+                                :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.backgroundBlurHelpText')"
+                            />
+                        {% endblock %}
+                    </div>
+
+                    <div class="sw-cms-el-config-zen-image-slider__alignment sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_image_slider_config_item_horizontal_text_align %}
+                            <mt-select
+                                    v-model="sliderItem.horizontalTextAlign"
+                                    :label="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                    :options="horizontalTextAlignOptions"
+                                    hideClearableButton
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_image_slider_config_item_vertical_text_align %}
+                            <mt-select
+                                v-model="sliderItem.verticalTextAlign"
+                                :label="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                :options="verticalTextAlignOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+                    </div>
+
+                    <div class="sw-cms-el-config-zen-image-slider__widths sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_image_slider_config_item_min_width %}
+                            <mt-text-field
+                                v-model="sliderItem.textMinWidth"
+                                :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textMinWidth')"
+                                :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textMinWidth')"
+                                :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.textMinWidthHelpText')"
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_image_slider_config_item_max_width %}
+                            <mt-text-field
+                                v-model="sliderItem.textMaxWidth"
+                                :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textMaxWidth')"
+                                :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textMaxWidth')"
+                                :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.textMaxWidthHelpText')"
+                            />
+                        {% endblock %}
+                    </div>
+
+                    <div class="sw-cms-el-config-zen-image-slider__spacings sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_image_slider_config_item_text_paddings %}
+                            <div class="sw-cms-el-config-zen-image-slider__text-paddings sw-cms-zen-settings-group">
+                                <mt-switch
+                                    v-model="sliderItem.textPaddings"
+                                    bordered
+                                    :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textPaddings')"
+                                    :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.textPaddingsHelpText')"
+                                    @update:model-value="onChangeTextPaddingsMode"
+                                />
+
+                                <template v-if="sliderItem.textPaddings">
+                                    <div class="sw-cms-el-config-zen-image-slider__text-paddings-inner sw-cms-zen-settings-group-grid--4">
+                                        <mt-text-field
+                                            v-model="sliderItem.textPaddingTop"
+                                            :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textPaddingTop')"
+                                            :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textPaddingTop')"
+                                        />
+                                        <mt-text-field
+                                            v-model="sliderItem.textPaddingRight"
+                                            :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textPaddingRight')"
+                                            :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textPaddingRight')"
+                                        />
+                                        <mt-text-field
+                                            v-model="sliderItem.textPaddingBottom"
+                                            :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textPaddingBottom')"
+                                            :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textPaddingBottom')"
+                                        />
+                                        <mt-text-field
+                                            v-model="sliderItem.textPaddingLeft"
+                                            :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textPaddingLeft')"
+                                            :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textPaddingLeft')"
+                                        />
+                                    </div>
+                                </template>
+                            </div>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_image_slider_config_item_text_margins %}
+                            <div class="sw-cms-el-config-zen-image-slider__text-margins sw-cms-zen-settings-group">
+                                <mt-switch
+                                    v-model="sliderItem.textMargins"
+                                    bordered
+                                    :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textMargins')"
+                                    :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.textMarginsHelpText')"
+                                    @update:model-value="onChangeTextMarginsMode"
+                                />
+
+                                <template v-if="sliderItem.textMargins">
+                                    <div class="sw-cms-el-config-zen-image-slider__text-margins-inner sw-cms-zen-settings-group-grid--4">
+                                        <mt-text-field
+                                            v-model="sliderItem.textMarginTop"
+                                            :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textMarginTop')"
+                                            :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textMarginTop')"
+                                        />
+                                        <mt-text-field
+                                            v-model="sliderItem.textMarginRight"
+                                            :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textMarginRight')"
+                                            :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textMarginRight')"
+                                        />
+                                        <mt-text-field
+                                            v-model="sliderItem.textMarginBottom"
+                                            :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textMarginBottom')"
+                                            :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textMarginBottom')"
+                                        />
+                                        <mt-text-field
+                                            v-model="sliderItem.textMarginLeft"
+                                            :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textMarginLeft')"
+                                            :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textMarginLeft')"
+                                        />
+                                    </div>
+                                </template>
+                            </div>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_image_slider_config_item_text_border_radius %}
+                        <div class="sw-cms-el-config-zen-image-slider__text-border-radius sw-cms-zen-settings-group">
+                            <mt-switch
+                                v-model="sliderItem.textBorderRadius"
+                                bordered
+                                :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textBorderRadius')"
+                                :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.textBorderRadiusHelpText')"
+                                @update:model-value="onChangeTextBorderRadiusMode"
+                            />
+
+                            <template v-if="sliderItem.textBorderRadius">
+                                <div class="sw-cms-el-config-zen-image-slider__text-border-radius-inner sw-cms-zen-settings-group-grid--2">
+                                    <mt-text-field
+                                        v-model="sliderItem.textBorderRadiusTopLeft"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textBorderRadiusTopLeft')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textBorderRadiusTopLeft')"
+                                    />
+                                    <mt-text-field
+                                        v-model="sliderItem.textBorderRadiusTopRight"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textBorderRadiusTopRight')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textBorderRadiusTopRight')"
+                                    />
+                                    <mt-text-field
+                                        v-model="sliderItem.textBorderRadiusBottomLeft"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textBorderRadiusBottomLeft')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textBorderRadiusBottomLeft')"
+                                    />
+                                    <mt-text-field
+                                        v-model="sliderItem.textBorderRadiusBottomRight"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.item.label.textBorderRadiusBottomRight')"
+                                        :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.textBorderRadiusBottomRight')"
+                                    />
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    <div class="sw-cms-el-config-zen-image-slider__advanced">
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenImageSlider.config.item.headline.image') }}</h3>
+                        <div class="sw-cms-el-config-zen-image-slider__advanced-inner sw-cms-zen-settings-group-grid">
+                            {% block sw_cms_element_zen_image_slider_config_item_horizontal_image_align %}
+                                <mt-select
+                                    v-model="sliderItem.horizontalImageAlign"
+                                    :label="$t('sw-cms.elements.zenImageSlider.config.item.label.horizontalImageAlign')"
+                                    :options="horizontalImageAlignOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_image_slider_config_item_vertical_image_align %}
+                                <mt-select
+                                    v-model="sliderItem.verticalImageAlign"
+                                    :label="$t('sw-cms.elements.zenImageSlider.config.item.label.verticalImageAlign')"
+                                    :options="verticalImageAlignOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+                        </div>
+
+                        <div class="sw-cms-el-config-zen-image-slider__advanced-inner">
+                            {% block sw_cms_element_zen_image_slider_config_item_overlay %}
+                                <div class="sw-cms-el-config-zen-image-slider__overlay sw-cms-zen-settings-group">
+                                    <mt-switch
+                                        v-model="sliderItem.overlay"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.item.label.overlay')"
+                                        @update:model-value="onChangeOverlayMode"
+                                    />
+
+                                    <template v-if="sliderItem.overlay">
+                                        <div class="sw-cms-el-config-zen-image-slider__overlay-inner sw-cms-zen-settings-group-grid--2">
+                                            {% block sw_cms_element_zen_image_slider_config_item_overlay_color %}
+                                                <mt-colorpicker
+                                                    v-model="sliderItem.overlayColor"
+                                                    :label="$t('sw-cms.elements.zenImageSlider.config.item.label.overlayColor')"
+                                                    :z-index="1001"
+                                                    :alpha="false"
+                                                />
+                                                <mt-text-field
+                                                    v-model="sliderItem.overlayOpacity"
+                                                    :label="$t('sw-cms.elements.zenImageSlider.config.item.label.overlayOpacity')"
+                                                    :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.overlayOpacity')"
+                                                />
+                                            {% endblock %}
+                                        </div>
+                                    </template>
+                                </div>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_image_slider_config_item_image_border_radius %}
+                                <div class="sw-cms-el-config-zen-image-slider__image-border-radius sw-cms-zen-settings-group">
+                                    <mt-switch
+                                        v-model="sliderItem.imageBorderRadius"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.item.label.imageBorderRadius')"
+                                        :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.imageBorderRadiusHelpText')"
+                                        @update:model-value="onChangeImageBorderRadiusMode"
+                                    />
+
+                                    <template v-if="sliderItem.imageBorderRadius">
+                                        <div class="sw-cms-el-config-zen-image-slider__image-border-radius-inner sw-cms-zen-settings-group-grid--2">
+                                            <mt-text-field
+                                                v-model="sliderItem.imageBorderRadiusTopLeft"
+                                                :label="$t('sw-cms.elements.zenImageSlider.config.item.label.imageBorderRadiusTopLeft')"
+                                                :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.imageBorderRadiusTopLeft')"
+                                            />
+                                            <mt-text-field
+                                                v-model="sliderItem.imageBorderRadiusTopRight"
+                                                :label="$t('sw-cms.elements.zenImageSlider.config.item.label.imageBorderRadiusTopRight')"
+                                                :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.imageBorderRadiusTopRight')"
+                                            />
+                                            <mt-text-field
+                                                v-model="sliderItem.imageBorderRadiusBottomLeft"
+                                                :label="$t('sw-cms.elements.zenImageSlider.config.item.label.imageBorderRadiusBottomLeft')"
+                                                :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.imageBorderRadiusBottomLeft')"
+                                            />
+                                            <mt-text-field
+                                                v-model="sliderItem.imageBorderRadiusBottomRight"
+                                                :label="$t('sw-cms.elements.zenImageSlider.config.item.label.imageBorderRadiusBottomRight')"
+                                                :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.label.imageBorderRadiusBottomRight')"
+                                            />
+                                        </div>
+                                    </template>
+                                </div>
+                            {% endblock %}
+
+                            <div class="sw-cms-zen-settings-group-grid">
+                                {% block sw_cms_element_zen_image_slider_config_item_image_decorative %}
+                                    <mt-switch
+                                        v-model="sliderItem.isDecorative"
+                                        bordered
+                                        :label="$t('sw-cms.elements.image.config.label.isDecorative')"
+                                        :help-text="$t('sw-cms.elements.image.config.label.isDecorativeHelpText')"
+                                        @update:model-value="onChangeIsDecorative"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_element_zen_image_slider_config_item_image_use_fetch_priority %}
+                                    <mt-switch
+                                        v-model="sliderItem.useFetchPriority"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.item.label.useFetchPriority')"
+                                        :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.useFetchPriorityHelpText')"
+                                        @update:model-value="onChangeUseFetchPriority"
+                                    />
+                                {% endblock %}
+                            </div>
+
+                            {% block sw_cms_element_zen_image_slider_config_item_animation %}
+                                <h3 class="has-border-top">{{ $t('sw-cms.elements.zenImageSlider.config.item.headline.animations') }}</h3>
+                                <div class="sw-cms-el-config-zen-image-slider__animation sw-cms-zen-settings-group-grid">
+                                    <mt-select
+                                        v-model="sliderItem.animationIn"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.item.label.animationIn')"
+                                        :options="animationInOptions"
+                                        hideClearableButton
+                                    />
+
+                                    <mt-select
+                                        v-model="sliderItem.animation"
+                                        :label="$t('sw-cms.elements.zenImageSlider.config.item.label.animation')"
+                                        :options="animationOptions"
+                                        hideClearableButton
+                                    />
+                                </div>
+                            {% endblock %}
+                        </div>
+                    </div>
+
+                    {% block sw_cms_element_zen_image_slider_config_item_css_classes %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenImageSlider.config.item.headline.customClasses') }}</h3>
+
+                        <mt-text-field
+                            v-model="sliderItem.customItemClasses"
+                            :label="$t('sw-cms.elements.zenImageSlider.config.item.label.customClasses')"
+                            :placeholder="$t('sw-cms.elements.zenImageSlider.config.item.placeholder.customClasses')"
+                            :help-text="$t('sw-cms.elements.zenImageSlider.config.item.label.customClassesHelpText')"/>
+                    {% endblock %}
+                </sw-container>
+            </template>
+        {% endblock %}
+    {% endblock %}
+</div>
+{% endblock %}

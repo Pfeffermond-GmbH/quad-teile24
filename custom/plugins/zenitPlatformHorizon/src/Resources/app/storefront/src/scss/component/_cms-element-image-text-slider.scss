@@ -1,0 +1,286 @@
+/*
+Zenit Image slider
+==============================================
+Styling for zen image slider component.
+Displays images in a reusable slider component with text.
+based on "image-slider" and "base-slider" component and "tiny-slider" (https://github.com/ganlanyuan/tiny-slider)
+*/
+.cms-element-zen-image-slider {
+    .tns-ovh {
+        //overflow: hidden; // Unable to use overflow: hidden due to tabbing issues (slides skipped)
+        border-radius: var(--#{$zen-prefix}cms-element-border-radius);
+        contain: layout paint; // Using contain instead of overflow: hidden to prevent content from breaking out of the parent element border-radius
+    }
+
+    // ... ensure slider is equal height to other elements
+    &.has-full-height {
+        &,
+        .zen-image-slider,
+        .tns-outer,
+        .tns-ovh,
+        .tns-inner,
+        .image-slider-container,
+        .image-slider-item-container,
+        .image-slider-item-inner {
+            height: 100%;
+        }
+    }
+
+    > .has-nav-outside {
+        padding-left: 50px;
+        padding-right: 50px;
+
+        .image-slider-item-container {
+            padding: 0;
+        }
+    }
+
+    .tns-carousel {
+        .image-slider-item-inner {
+            position: relative;
+            overflow: hidden;
+        }
+    }
+
+    .js-slider-initialized {
+        .image-slider-item.is-not-first {
+            display: flex;
+        }
+    }
+
+    // CLS improvements - sets image-slider-container to display `flex`
+    // to prevent vertically stacked slides while loading
+    .image-slider-container {
+        display: flex;
+    }
+
+    // CLS improvements - resets image-slider-container to display `block`
+    // after the slider ist fully initialized
+    .tns-inner .image-slider-container {
+        display: block;
+    }
+
+    // compatibility for FroshLazySizes
+    .zen-image-slider {
+        flex: 1 1 100%;
+    }
+
+    // image / media
+    .zen-image-slider-item-image-container {
+        display: flex;
+        max-width: 100%;
+
+        .image-slider-media {
+            display: block;
+            width: 100%;
+        }
+
+        &.is-contain {
+            .image-slider-media {
+                object-fit: contain;
+                height: 100%;
+            }
+        }
+
+        &.is-cover {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+
+            .image-slider-media {
+                object-fit: cover;
+                height: 100%;
+                width: 100%;
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+            }
+        }
+    }
+
+    .zen-image-slider-item-content-container {
+        display: flex;
+        height: 100%;
+
+        &.is-standard,
+        &.is-contain {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        &.is-cover {
+            position: relative;
+        }
+    }
+
+    .zen-image-slider-item-overlay {
+        display: flex;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+    }
+
+    .image-slider-link {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: var(--#{$zen-prefix}cms-element-border-radius);
+
+        &:focus-visible {
+            outline-offset: -2px; // A11y - prevent ':focus-visible' outline from being cut off by `overflow: hidden;`
+        }
+
+        ~ .zen-image-slider-item-content {
+            pointer-events: none;
+
+            a {
+                pointer-events: all;
+            }
+        }
+    }
+
+    .zen-image-slider-item-content {
+        position: relative;
+        color: $sw-text-color;
+        @include font-size($font-size-base);
+        font-weight: $font-weight-base;
+        padding: 8px 16px;
+        margin: 20px 10%;
+        border-radius: 2px;
+
+        h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p {
+            color: inherit;
+        }
+    }
+
+    .zen-image-slider-item-text-value {
+        transition: all .3s ease;
+
+        &.has-headline-lg {
+            h1, .h1 {
+                @include font-size($h1-font-size * 2.5);
+            }
+            h2, .h2 {
+                @include font-size($h2-font-size * 2.5);
+            }
+            h3, .h3 {
+                @include font-size($h3-font-size * 2.5);
+            }
+            h4, .h4 {
+                @include font-size($h4-font-size * 2.5);
+            }
+            h5, .h5 {
+                @include font-size($h5-font-size * 2.5);
+            }
+            h6, .h6 {
+                @include font-size($h6-font-size * 2.5);
+            }
+        }
+
+        &.has-text-lg {
+            @include font-size($font-size-base * 1.5);
+
+            p, div, a:not(.btn) {
+                @include font-size($font-size-base * 1.5);
+            }
+        }
+    }
+
+    // initial states for animation-in entrance animations
+    .animation-in-fade-in,
+    .animation-in-fade-in-top,
+    .animation-in-slide-in-top,
+    .animation-in-slide-in-bottom,
+    .animation-in-slide-in-left,
+    .animation-in-slide-in-right ,
+    .animation-in-slide-in-bck-center,
+    .animation-in-slide-in-blurred-top,
+    .animation-in-slide-in-blurred-bottom,
+    .animation-in-puff-in-center,
+    .animation-in-flip-in-hor-top,
+    .animation-in-flip-in-hor-bottom {
+        opacity: 0;
+    }
+
+    // triggers the animation
+    .tns-slide-active {
+        .animation-in-fade-in { @extend .zen-fade-in; }
+        .animation-in-fade-in-top { @extend .zen-fade-in-top; }
+        .animation-in-slide-in-top { @extend .zen-slide-in-top; }
+        .animation-in-slide-in-bottom { @extend .zen-slide-in-bottom; }
+        .animation-in-slide-in-left { @extend .zen-slide-in-left; }
+        .animation-in-slide-in-right { @extend .zen-slide-in-right; }
+        .animation-in-slide-in-bck-center { @extend .zen-slide-in-bck-center; }
+        .animation-in-slide-in-blurred-top { @extend .zen-slide-in-blurred-top; }
+        .animation-in-slide-in-blurred-bottom { @extend .zen-slide-in-blurred-bottom;  }
+        .animation-in-puff-in-center { @extend .zen-puff-in-center; }
+        .animation-in-flip-in-hor-top { @extend .zen-flip-in-hor-top; }
+        .animation-in-flip-in-hor-bottom { @extend .zen-flip-in-hor-bottom; }
+    }
+
+    .animation-zoom {
+        .image-slider-item {
+            .media-container-inner {
+                transition: all .3s ease;
+                transform: scale(1);
+                height: 100%;
+                width: 100%;
+            }
+        }
+
+        &:hover,
+        &:focus-within {
+            .image-slider-item {
+                .media-container-inner {
+                    @media (hover: hover) and (pointer: fine) { // prevents the first touch event from being swallowed by animations
+                        transition-duration: 1s;
+                        transform: scale(1.05);
+                    }
+                }
+            }
+        }
+    }
+
+    .animation-parallax-mousemove {
+        .zen-image-slider-item-text {
+            transform: translateX(0) translateY(0);
+        }
+    }
+
+    .animation-kenburns-bottom-left {
+        .image-slider-item {
+            overflow: hidden;
+
+            .image-slider-media {
+                animation: kenburns-bottom-left 40s ease-out infinite alternate both;
+            }
+        }
+    }
+
+    .animation-kenburns-top-right {
+        .image-slider-item {
+            overflow: hidden;
+
+            .image-slider-media {
+                animation: kenburns-top-right 40s ease-out infinite alternate both;
+            }
+        }
+    }
+
+    .zen-image-slider {
+        [tabindex="0"]:focus-visible {
+            outline-offset: -2px; // A11y - prevent ':focus-visible' outline from being cut off by `overflow: hidden;`
+        }
+    }
+}

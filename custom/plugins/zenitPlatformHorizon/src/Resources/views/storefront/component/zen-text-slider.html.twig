@@ -1,0 +1,75 @@
+{% block zen_component_text_slider %}
+    {% set marketing = {
+        translated: {
+            text: 'zentheme.horizon.content.marketingText'|trans({'%placeholder%': text})|replace({'\n': ';'})|trim|trim(';')|split(';'),
+            buttonText: 'zentheme.horizon.content.marketingButtonText'|trans({'%placeholder%': buttonText}),
+            buttonLink: 'zentheme.horizon.content.marketingButtonLink'|trans({'%placeholder%': buttonLink})
+        }
+    } %}
+
+    {% set ariaLabel = marketing.translated.text|join(';')|replace({';': ' '})|striptags %}
+    {% set isSlider = marketing.translated.text|length > 1 %}
+
+    {% block zen_component_text_slider_wrapper %}
+        {% if active %}
+            {% set textSliderOptions = {
+                interval: 4000
+            } %}
+
+            {% block zen_component_text_slider_inner %}
+                <div class="text-slider{% if not isSlider %} is-static{% endif %}"
+                    {% if isSlider %}
+                        data-zen-text-slider="true"
+                        data-zen-text-slider-options="{{ textSliderOptions|json_encode }}"
+                        aria-label="{{ ariaLabel }}"
+                        role="note"
+                    {% endif %}
+                >
+
+                    {% block zen_component_text_slider_items %}
+                        <div class="text-items text-slider-items"
+                             {% if isSlider %}aria-hidden="true"{% endif %}
+                        >
+                            {% for entry in marketing.translated.text %}
+
+                                {% block zen_component_text_slider_item %}
+                                    <div class="text-item text-slider-item">
+                                        <span class="item-entry">
+                                            {% if config('zenitPlatformHorizon.config.twigStringLoaderExtension') %}
+                                                {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                                                    content: entry
+                                                } %}
+                                            {% else %}
+                                                {{ entry|raw }}
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                {% endblock %}
+
+                            {% endfor %}
+                        </div>
+                    {% endblock %}
+                </div>
+
+                {% block zen_component_text_slider_button_wrapper %}
+                    {% if buttonText and buttonLink %}
+
+                        {% block zen_component_text_slider_button %}
+                            <div class="text-slider-button">
+                                <a href="{{ marketing.translated.buttonLink }}"
+                                   {% if buttonTarget == '_blank' %}target="_blank" rel="noopener"{% endif %}
+                                   title="{{ marketing.translated.buttonText }}"
+                                   aria-label="{{ marketing.translated.buttonText }}"
+                                   role="button"
+                                   class="btn btn-outline-top-bar btn-sm">
+                                    {{ marketing.translated.buttonText }}
+                                </a>
+                            </div>
+                        {% endblock %}
+
+                    {% endif %}
+                {% endblock %}
+            {% endblock %}
+        {% endif %}
+    {% endblock %}
+{% endblock %}

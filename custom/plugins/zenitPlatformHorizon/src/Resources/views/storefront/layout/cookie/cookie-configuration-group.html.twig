@@ -1,0 +1,17 @@
+{% sw_extends '@Storefront/storefront/layout/cookie/cookie-configuration-group.html.twig' %}
+
+{# shopware-block: 7a259f473970876d5d598b639268f1e946beb6a0a3de76730c415382b180ff08@v6.7.0.0-rc2 #}
+{% block cookie_configuration_group_collapse_button %}
+    <button type="button"
+            aria-label="{{ 'general.expand'|trans|sw_sanitize }}"
+            aria-controls="{{ cookieGroupId }}"
+            data-bs-toggle="collapse"
+            data-bs-target="#{{ cookieGroupId }}"
+            class="btn btn-link-inline offcanvas-cookie-entries-toggle">
+
+        {# ... @zenit - fix cookie configuration arrows size #}
+        {% sw_icon 'arrow-head-right' style {
+            size: 'xs',
+        } %}
+    </button>
+{% endblock %}

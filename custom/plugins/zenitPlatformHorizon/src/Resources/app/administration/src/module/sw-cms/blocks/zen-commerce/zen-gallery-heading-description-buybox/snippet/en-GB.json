@@ -1,0 +1,9 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenGalleryHeadingDescriptionBuyBox": {
+                "label": "Image gallery and buy box with product name & manufacturer logo & description"
+            }
+        }
+    }
+}

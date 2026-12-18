@@ -1,0 +1,8 @@
+{% sw_extends "@Storefront/storefront/layout/cookie/cookie-consent-offcanvas.html.twig" %}
+
+{# shopware-block: 0820c9ced0c2a3582e2e0470c413683a040003829d976a9a4abe7d012a33bf2d@v6.7.2.0 #}
+{% block utilities_offcanvas_close_text %}
+    <span data-id="off-canvas-headline" class="offcanvas-title">
+        {{ ('cookie.' ~ feature ~ '.title')|trans }}
+    </span>
+{% endblock %}

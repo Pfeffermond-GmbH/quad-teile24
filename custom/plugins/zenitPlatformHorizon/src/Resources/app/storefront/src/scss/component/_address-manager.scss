@@ -1,0 +1,17 @@
+.address-manager-modal {
+    .modal-footer {
+        @if is-transparent($zen-container-bg) {
+            background-color: $body-bg;
+        } @else {
+            background-color: $zen-container-bg;
+        }
+    }
+}
+
+.address-manager-modal-tab-navigation-list.bg-white {
+    border: 2px solid white;
+
+    .btn-outline-secondary {
+        --bs-btn-color: #{$sw-text-color};
+    }
+}

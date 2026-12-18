@@ -1,0 +1,14 @@
+{% sw_extends "@Storefront/storefront/layout/header/actions/currency-widget.html.twig" %}
+
+{# shopware-block: d2451445eecf635e4cdcf093edbed0d383d8034ebb92fba013f51156287f1a94@v6.7.0.0-rc2 #}
+{% block layout_header_actions_currency_widget_form_items %}
+    {# ... @zenit - add `shadow` class #}
+    <ul class="top-bar-list dropdown-menu dropdown-menu-end shadow"
+         aria-label="{{ 'header.currencyList'|trans|striptags }}">
+        {% for currency in header.currencies %}
+            {% set isActiveCurrency = currency.id is same as(context.currency.id) %}
+
+            {{ sw_block('layout_header_actions_currency_widget_form_items_element') }}
+        {% endfor %}
+    </ul>
+{% endblock %}

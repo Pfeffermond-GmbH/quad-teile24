@@ -1,0 +1,46 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+{% set pskey = config('LeadPartstream.config.apikey') %}
+{% block base_content %}
+   
+<script type="text/javascript" id="aripartstream" src="//services.arinet.com/PartStream/?appKey={{pskey}}"></script>
+<script>
+function partstreamAddToCart(data){
+
+    body='{"data":"' + data + '"}';
+
+	const options = {
+		method: 'POST',
+		headers: {'Content-Type': 'application/json'},
+		body: body
+    };
+
+    fetch('/partsapi', options)
+    .then(response => response.json())
+    .then(response => {
+        
+        //Add to Cart
+        uid=response.id;
+        document.getElementById("lineid").setAttribute("name", "lineItems[" + uid + "][id]"); 
+        document.getElementById("linerefid").setAttribute("name", "lineItems[" + uid + "][referencedId]"); 
+        document.getElementById("linetype").setAttribute("name", "lineItems[" + uid + "][type]"); 
+        document.getElementById("lineqty").setAttribute("name", "lineItems[" + uid + "][quantity]");
+        document.getElementById("lineid").setAttribute("value", uid); 
+        document.getElementById("linerefid").setAttribute("value",  uid); 
+        document.getElementById("lineqty").setAttribute("value", response.quantity );
+        document.getElementById("ps-btn-add").click();
+    })
+    .catch(err => console.error(err));
+}
+
+</script>
+       
+<form action="/checkout/line-item/add" method="post"  data-add-to-cart="true" id="ps-add">
+<input type="hidden" name="redirectTo" value="frontend.cart.offcanvas">
+<input id="lineid" type="hidden" name="" value="">
+<input id="linerefid" type="hidden" name="" value="">
+<input id="linetype" type="hidden" name="" value="product">
+<input id="lineqty" type="hidden" name="" value="1">
+<button  id="ps-btn-add" style="display:none"/>
+</form>
+        
+{% endblock %}

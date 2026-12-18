@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+
+    <card>
+        <title>Partstream Configuration</title>
+
+        <input-field type="text">
+            <name>apikey</name>
+            <label>Partstream API Key (Required)</label>
+            <defaultValue></defaultValue>
+        </input-field>
+        
+        <input-field type="int">
+            <name>psstock</name>
+            <label>Initial Stock (Required)</label>
+            <defaultValue>10</defaultValue>
+        </input-field>
+        
+        <component name="sw-entity-single-select">
+            <name>pstax</name>
+            <entity>tax</entity>
+            <label>Tax for new products (Required)</label>
+        </component>
+        
+        <component name="sw-entity-single-select">
+            <name>pscategory</name>
+            <entity>category</entity>
+            <label>Category for new products (Required)</label>
+        </component>
+
+        <component name="sw-entity-single-select">
+            <name>psdelivery</name>
+            <entity>delivery_time</entity>
+            <label>Delivery time for new products</label>
+        </component>
+        
+        
+    </card>
+
+
+</config>

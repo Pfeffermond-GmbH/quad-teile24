@@ -1,0 +1,81 @@
+{% block sw_cms_block_zen_gallery_description_buybox_preview %}
+    <div class="sw-cms-preview-zen-gallery-description-buybox">
+        <div class="sw-cms-preview-zen-gallery-description-buybox__left">
+            {% block sw_cms_block_zen_gallery_description_buybox_preview_gallery %}
+                <div class="sw-cms-preview-zen-gallery-description-buybox__gallery">
+                    <div class="sw-cms-preview-zen-gallery-description-buybox__images">
+                        <img
+                            :src="assetFilter('/administration/administration/static/img/cms/preview_plant_small.jpg')"
+                            alt=""
+                        >
+                        <img
+                            :src="assetFilter('/administration/administration/static/img/cms/preview_plant_small.jpg')"
+                            alt=""
+                        >
+                        <img
+                            :src="assetFilter('/administration/administration/static/img/cms/preview_plant_small.jpg')"
+                            alt=""
+                        >
+                    </div>
+
+                    <div class="sw-cms-preview-zen-gallery-description-buybox__slider">
+                        <mt-icon
+                            name="regular-chevron-left-xs"
+                            size="12px"
+                        />
+                        <img
+                            :src="assetFilter('/administration/administration/static/img/cms/preview_plant_small.jpg')"
+                            alt=""
+                        >
+                        <mt-icon
+                            name="regular-chevron-right-xs"
+                            size="12px"
+                        />
+                    </div>
+                </div>
+            {% endblock %}
+        </div>
+
+        <div class="sw-cms-preview-zen-gallery-description-buybox__right">
+            <div class="sw-cms-preview-zen-gallery-description-buybox__right-top">
+                {% block sw_cms_block_zen_gallery_description_buybox_preview_buybox %}
+                    <div class="sw-cms-preview-zen-gallery-description-buybox__buybox">
+                        <sw-cms-el-preview-buy-box />
+                    </div>
+                {% endblock %}
+            </div>
+
+            <div class="sw-cms-preview-zen-gallery-description-buybox__right-bottom">
+                {% block sw_cms_block_zen_gallery_description_buybox_preview_product_description_review %}
+                    <div class="sw-cms-preview-zen-gallery-description-buybox-product-description-reviews">
+                        {% block sw_cms_block_zen_gallery_description_buybox_preview_product_description_review_tabs %}
+                            <div class="sw-cms-preview-zen-gallery-description-buybox-product-description-reviews__tabs">
+                                <p class="sw-cms-preview-zen-gallery-description-buybox-product-description-reviews__tab-description">
+                                    {{ $t('sw-cms.blocks.commerce.productDescriptionReviews.preview.label.description') }}
+                                </p>
+                                <p class="sw-cms-preview-zen-gallery-description-buybox-product-description-reviews__tab-reviews">
+                                    {{ $t('sw-cms.blocks.commerce.productDescriptionReviews.preview.label.reviews') }}
+                                </p>
+                            </div>
+                        {% endblock %}
+
+                        {% block sw_cms_block_zen_gallery_description_buybox_preview_product_description_review_content %}
+                            <div class="sw-cms-preview-zen-gallery-description-buybox-product-description-reviews__placeholder">
+                                <div></div>
+                                <div></div>
+                                <div></div>
+                            </div>
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+            </div>
+        </div>
+
+        <div class="sw-cms-preview-zen-badge">
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/zenit-icon.svg')"
+                alt="by Zenit Design"
+            >
+        </div>
+    </div>
+{% endblock %}

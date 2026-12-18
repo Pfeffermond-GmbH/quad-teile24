@@ -1,0 +1,86 @@
+@import "~scss/variables";
+
+.sw-cms-el-zen-category-listing {
+    display: flex;
+    height: 100%;
+
+    &.is--text-over-image {
+        .sw-cms-el-zen-category-listing__image-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+    }
+
+    img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-gap: 10px;
+        width: 100%;
+    }
+
+    &__col {
+        overflow: hidden; // ... because of border-radius
+        height: 100%;
+        width: 100%;
+    }
+
+    &__inner {
+        display: flex;
+        position: relative;
+        height: 100%;
+    }
+
+    &__image-container {
+        width: 100%;
+        display: flex;
+        position: relative;
+
+        img {
+            display: block;
+            max-width: 100%;
+
+            &.is--cover,
+            &.is--contain {
+                height: 100%;
+                width: 100%;
+            }
+
+            &.is--cover {
+                object-fit: cover;
+            }
+
+            &.is--contain {
+                object-fit: contain;
+            }
+        }
+    }
+
+    &__overlay {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+    }
+
+    &__label-container {
+        display: flex;
+        position: relative;
+        width: 100%;
+    }
+
+    &__label {
+        font-size: #{"clamp( var(--zen-font-size-min), var(--zen-font-size-scale), var(--zen-font-size-max))"};
+    }
+}

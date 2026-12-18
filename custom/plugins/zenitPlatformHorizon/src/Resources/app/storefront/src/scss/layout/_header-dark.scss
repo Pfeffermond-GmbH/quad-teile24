@@ -1,0 +1,5 @@
+// @deprecated tag:v6.8.0 - Body class `is-ctl-*` will be removed, use active route classes starting with `is-active-route-frontend-*` instead.
+.is-ctl-navigation,
+.is-ctl-landingpage {
+    @include header-contrast-colors(dark, $white, $black, $white, shade-color($white, 20%), tint-color($black, 20%), shade-color($white, 20%));
+}

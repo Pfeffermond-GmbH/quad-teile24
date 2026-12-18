@@ -1,0 +1,184 @@
+/*
+Sticky elements
+==================================================
+Contains the sticky styles added by Sticky Plugin
+*/
+
+.js-sticky {
+    --#{$zen-prefix}sticky-header-height: 0px;
+    --#{$zen-prefix}main-navigation-height: 0px;
+    --#{$zen-prefix}top-bar-height: 0px;
+    --#{$zen-prefix}sticky-offset: #{remToPx($spacer-lg)};
+
+    // if the header is sticky, the variables should change its value
+    .js-header-sticky ~ .content-main & {
+        --#{$zen-prefix}sticky-header-height: #{if($zen-sticky-header-size == 1, px($zen-sticky-header-height), px($zen-header-height))};
+        --#{$zen-prefix}main-navigation-height: #{px($zen-main-navigation-height)};
+        --#{$zen-prefix}top-bar-height: #{px($zen-top-bar-height)};
+    }
+
+    $breakpoint-up: null;
+    @if $zen-main-navigation-style == "offcanvas-md" {
+        $breakpoint-up: lg;
+    } @else if $zen-main-navigation-style == "offcanvas-lg" {
+        $breakpoint-up: xl;
+    }
+
+    top: $spacer-lg;
+
+    body:not(.modal-open) & { // needed to prevent issue with modals in inner context
+        position: sticky;
+    }
+
+    &:not(.js-has-minimal-header) {
+        @include transition();
+        top: calc(var(--#{$zen-prefix}sticky-header-height) + var(--#{$zen-prefix}sticky-offset));
+
+        .js-top-bar-open &,
+        .is-tb-default & {
+            top: calc(
+                    var(--#{$zen-prefix}sticky-header-height)
+                    + var(--#{$zen-prefix}top-bar-height)
+                    + var(--#{$zen-prefix}sticky-offset)
+            );
+        }
+
+        .js-header-sticky-hide.js-header-sticky-down ~ .content-main & {
+            top: $spacer-lg;
+        }
+
+        // multi line headers
+        @if $zen-header-style != "single-line" and $zen-main-navigation-style != "offcanvas-xl" {
+            @include media-breakpoint-up($breakpoint-up) {
+                top: calc(
+                        var(--#{$zen-prefix}sticky-header-height)
+                        + var(--#{$zen-prefix}main-navigation-height)
+                        + var(--#{$zen-prefix}sticky-offset)
+                );
+
+                .js-top-bar-open &,
+                .is-tb-default & {
+                    top: calc(
+                            var(--#{$zen-prefix}sticky-header-height)
+                            + var(--#{$zen-prefix}top-bar-height)
+                            + var(--#{$zen-prefix}main-navigation-height)
+                            + var(--#{$zen-prefix}sticky-offset)
+                    );
+                }
+
+                .js-header-sticky-hide.js-header-sticky-down ~ .content-main & {
+                    top: calc(var(--#{$zen-prefix}sticky-header-height) + var(--#{$zen-prefix}sticky-offset));
+
+                    .js-top-bar-open &,
+                    .is-tb-default & {
+                        top: calc(
+                                var(--#{$zen-prefix}sticky-header-height)
+                                + var(--#{$zen-prefix}top-bar-height)
+                                + var(--#{$zen-prefix}sticky-offset)
+                        );
+                    }
+                }
+            }
+        }
+
+        // sticky sidebar
+        &.cms-section-sidebar-sidebar-content-inner {
+            --#{$zen-prefix}sticky-offset: 0px; // no offset needed because of cms layout margins
+            max-height: calc(
+                    100vh - (
+                    var(--#{$zen-prefix}sticky-header-height)
+                    + var(--#{$zen-prefix}top-bar-height)
+                    + var(--#{$zen-prefix}sticky-offset)
+                    )
+            );
+            overflow-y: auto;
+            overflow-x: hidden;
+            -ms-overflow-style: none;
+            scrollbar-color: transparent transparent;
+            scrollbar-width: thin;
+            z-index: 1;
+            padding-bottom: $spacer-xl;
+
+            .js-top-bar-open &,
+            .is-tb-default & {
+                max-height: calc(
+                        100vh - (
+                        var(--#{$zen-prefix}sticky-header-height)
+                        + var(--#{$zen-prefix}top-bar-height)
+                        + var(--#{$zen-prefix}sticky-offset)
+                        )
+                );
+            }
+
+            .js-header-sticky-hide.js-header-sticky-down ~ .content-main & {
+                max-height: calc(100vh - #{$spacer-lg});
+            }
+
+            // multi line headers
+            @if $zen-header-style != "single-line" and $zen-main-navigation-style != "offcanvas-xl" {
+                @include media-breakpoint-up($breakpoint-up) {
+                    max-height: calc(
+                            100vh - (
+                            var(--#{$zen-prefix}sticky-header-height)
+                            + var(--#{$zen-prefix}main-navigation-height)
+                            + var(--#{$zen-prefix}sticky-offset)
+                            )
+                    );
+
+                    .js-top-bar-open &,
+                    .is-tb-default & {
+                        max-height: calc(
+                                100vh - (
+                                var(--#{$zen-prefix}sticky-header-height)
+                                + var(--#{$zen-prefix}top-bar-height)
+                                + var(--#{$zen-prefix}main-navigation-height)
+                                + var(--#{$zen-prefix}sticky-offset)
+                                )
+                        );
+                    }
+
+                    .js-header-sticky-hide.js-header-sticky-down ~ .content-main & {
+                        max-height: calc(
+                                100vh - (
+                                var(--#{$zen-prefix}sticky-header-height)
+                                + var(--#{$zen-prefix}sticky-offset)
+                                )
+                        );
+
+                        .js-top-bar-open &,
+                        .is-tb-default & {
+                            max-height: calc(
+                                    100vh - (
+                                    var(--#{$zen-prefix}sticky-header-height)
+                                    + var(--#{$zen-prefix}top-bar-height)
+                                    + var(--#{$zen-prefix}sticky-offset)
+                                    )
+                            );
+                        }
+                    }
+                }
+            }
+
+            &::-webkit-scrollbar {
+                width: 6px;
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background-color: transparent;
+                border-radius: 3px;
+            }
+
+            &::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            &:hover {
+                scrollbar-color: $sw-border-color transparent;
+            }
+
+            &:hover::-webkit-scrollbar-thumb {
+                background-color: $sw-border-color;
+            }
+        }
+    }
+}

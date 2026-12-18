@@ -1,0 +1,253 @@
+{% sw_extends '@Storefront/storefront/base.html.twig' %}
+
+{# ... @zenit - custom fields #}
+{% set zenCustomFields = {
+    category: page.category.translated.customFields ?: page.landingPage.translated.customFields,
+    product: product.translated.customFields|default(page.product.translated.customFields)
+} %}
+
+{# ... @zenit - body classes #}
+{% set bodyClasses = [
+    'is-lo-' ~ theme_config('zen-layout-style'),
+    'is-tb-' ~ theme_config('zen-top-bar-style'),
+    'is-srch-' ~ theme_config('zen-search-style'),
+    'is-mn-' ~ theme_config('zen-main-navigation-style')
+] %}
+
+{% if page.cmsPage or page.landingPage.cmsPage %}
+    {% set bodyClasses = ['is-cms']|merge(bodyClasses) %}
+{% else %}
+    {% set bodyClasses = ['is-not-cms']|merge(bodyClasses) %}
+{% endif %}
+
+{% if zenCustomFields.category.zenit_horizon_category_classes is not empty %}
+    {% set bodyClasses = [zenCustomFields.category.zenit_horizon_category_classes]|merge(bodyClasses) %}
+{% endif %}
+
+{% if theme_config('zen-flyout-navigation-full-width') %}
+    {% set bodyClasses = ['is-flyout-fullscreen']|merge(bodyClasses) %}
+{% endif %}
+
+{% if theme_config('zen-layout-forms-floating-labels') %}
+    {% set bodyClasses = ['has-lbl-floating']|merge(bodyClasses) %}
+{% endif %}
+
+{% if theme_config('zen-layout-forms-password-toggle') %}
+    {% set bodyClasses = ['has-pw-toggle']|merge(bodyClasses) %}
+{% endif %}
+
+{% if config('zenitPlatformHorizon.config.marketingActive') %}
+    {% set bodyClasses = ['has-marketing-slider']|merge(bodyClasses) %}
+{% endif %}
+
+{% if theme_config('zen-product-listing-card-action-btn') or config('core.listing.allowBuyInListing') %}
+    {% set bodyClasses = ['has-product-actions']|merge(bodyClasses) %}
+{% endif %}
+
+{% set headerOpacityCustomField = zenCustomFields.category.zenit_horizon_category_header_bg_opacity|replace({'%': ''}) %}
+{% set headerOpacityThemeConfig = theme_config('zen-category-header-bg-opacity') %}
+{% set navigationOpacityCustomField = zenCustomFields.category.zenit_horizon_category_nav_main_opacity|replace({'%': ''}) %}
+{% set navigationOpacityThemeConfig = theme_config('zen-category-nav-main-opacity') %}
+{% set headerPositionCustomField = zenCustomFields.category.zenit_horizon_category_header_position %}
+{% set headerPositionThemeConfig = theme_config('zen-category-header-position') %}
+{% set headerContrastCustomField = zenCustomFields.category.zenit_horizon_category_header_contrast %}
+{% set headerContrastThemeConfig = theme_config("zen-category-header-contrast") %}
+
+{# ... @zenit - header classes array #}
+{% set bodyHeaderClasses = [] %}
+{% if (controllerName|lower in ['navigation','landingpage','blog'])
+    and (headerPositionCustomField is empty or headerPositionCustomField == 'inherit') %}
+    {% set bodyHeaderClasses = ['header-pos-' ~ headerPositionThemeConfig]|merge(bodyHeaderClasses) %}
+{% elseif (controllerName|lower in ['navigation','landingpage','blog']) %}
+    {% set bodyHeaderClasses = ['header-pos-' ~ headerPositionCustomField]|merge(bodyHeaderClasses) %}
+{% endif %}
+
+{% if (headerContrastCustomField == 'light-header')
+    or (headerContrastThemeConfig == 'light-header' and (headerContrastCustomField is empty or headerContrastCustomField == 'inherit')) %}
+    {% set bodyHeaderClasses = ['header-light']|merge(bodyHeaderClasses) %}
+{% endif %}
+
+{% if (headerContrastCustomField == 'dark-header')
+    or (headerContrastThemeConfig == 'dark-header' and (headerContrastCustomField is empty or headerContrastCustomField == 'inherit')) %}
+    {% set bodyHeaderClasses = ['header-dark']|merge(bodyHeaderClasses) %}
+{% endif %}
+
+{% if (headerContrastCustomField == 'inverted-header')
+    or (headerContrastThemeConfig == 'inverted-header' and (headerContrastCustomField is empty or headerContrastCustomField == 'inherit')) %}
+    {% set bodyHeaderClasses = ['header-inverted']|merge(bodyHeaderClasses) %}
+{% endif %}
+
+{# ... @zenit - checks if header got any opacity settings #}
+{% if controllerName|lower in ['navigation','landingpage','blog'] %}
+    {% if ( headerOpacityCustomField is not empty and headerOpacityCustomField != 'inherit' and headerOpacityCustomField != '100' )
+        or ( navigationOpacityCustomField is not empty and navigationOpacityCustomField != 'inherit' and navigationOpacityCustomField != '100' ) %}
+        {% set bodyHeaderClasses = ['header-bg-opacity']|merge(bodyHeaderClasses) %}
+    {% elseif headerOpacityThemeConfig != '100'
+        or navigationOpacityThemeConfig != '100' %}
+        {% set bodyHeaderClasses = ['header-bg-opacity']|merge(bodyHeaderClasses) %}
+    {% endif %}
+{% endif %}
+
+{% if (controllerName|lower in ['navigation','landingpage','blog']) %}
+    {% if (headerOpacityCustomField is empty or headerOpacityCustomField == 'inherit') %}
+        {% set bodyHeaderClasses = ['header-bg-opacity-' ~ headerOpacityThemeConfig]|merge(bodyHeaderClasses)  %}
+    {% else %}
+        {% set bodyHeaderClasses = ['header-bg-opacity-' ~ headerOpacityCustomField]|merge(bodyHeaderClasses) %}
+    {% endif %}
+{% endif %}
+
+{# ... @zenit - nav main classes array #}
+{% set bodyMainNavigationClasses = [] %}
+{% if (controllerName|lower in ['navigation','landingpage','blog'])
+    and (navigationOpacityCustomField is empty or navigationOpacityCustomField == 'inherit') %}
+    {% set bodyMainNavigationClasses = ['main-navigation-bg-opacity-' ~ navigationOpacityThemeConfig]|merge(bodyMainNavigationClasses) %}
+{% elseif (controllerName|lower in ['navigation','landingpage','blog']) %}
+    {% set bodyMainNavigationClasses = ['main-navigation-bg-opacity-' ~ navigationOpacityCustomField]|merge(bodyMainNavigationClasses) %}
+{% endif %}
+
+{% if theme_config('zen-main-navigation-scroll') %}
+    {% set bodyMainNavigationClasses = ['main-navigation-scroller']|merge(bodyMainNavigationClasses) %}
+{% endif %}
+
+{# ... @zenit - gallery slider mode #}
+{% if zenCustomFields.product.zenit_horizon_gallery_mode is empty or zenCustomFields.product.zenit_horizon_gallery_mode == 'inherit' %}
+    {% set galleryMode = theme_config("zen-product-gallery-mode") %}
+{% else %}
+    {% set galleryMode = zenCustomFields.product.zenit_horizon_gallery_mode %}
+{% endif %}
+
+{# shopware-block: 4a7a2aa078d837402ad7c2ea2e575df8bd912b269260c912db2d448d0dffd791@v6.7.3.0 #}
+{% block base_body_classes %}{{ parent() }} {{ bodyClasses|join(' ') }} {{ bodyHeaderClasses|join(' ') }} {{ bodyMainNavigationClasses|join(' ') }}{% endblock %}
+
+{# shopware-block: e8689552d5b126f9dc6eeb7e9393c895b512a1d576bac7cb1fc473fb4ef66a39@v6.7.1.0 #}
+{% block base_body_inner %}
+
+    {% block base_noscript %}
+        {{ parent() }}
+
+        <noscript class="noscript-main">
+            <style>
+                [data-zen-scroll-cms-animation] .zen-animate,
+                [data-zen-scroll-listing-animation] .zen-animate-listing {
+                    visibility: visible;
+                }
+            </style>
+        </noscript>
+    {% endblock %}
+
+    {% block zen_base_preloader %}
+        {% sw_include '@zenitPlatformHorizon/storefront/layout/zen-preloader.html.twig' %}
+    {% endblock %}
+
+    {# ... @zenit - add wrapper #}
+    <div class="page-wrapper">
+        {# shopware-block: 7eff14f4a211900b7cdc80f0befd211b97ca1af1b32c330889faac73884e9417@v6.7.1.0 #}
+        {% block base_esi_header %}
+            {% set headerBgOpacity = headerBgOpacity|default(false) %}
+            {% set isLightHeader = isLightHeader|default(false) %}
+            {% set isDarkHeader = isDarkHeader|default(false) %}
+            {% set isInvertedHeader = isInvertedHeader|default(false) %}
+
+            {% if (headerContrastCustomField == 'light-header')
+                or (headerContrastThemeConfig == 'light-header' and (headerContrastCustomField is empty or headerContrastCustomField == 'inherit')) %}
+                {% set isLightHeader = true %}
+            {% endif %}
+
+            {% if (headerContrastCustomField == 'dark-header')
+                or (headerContrastThemeConfig == 'dark-header' and (headerContrastCustomField is empty or headerContrastCustomField == 'inherit')) %}
+                {% set isDarkHeader = true %}
+            {% endif %}
+
+            {% if (headerContrastCustomField == 'inverted-header')
+                or (headerContrastThemeConfig == 'inverted-header' and (headerContrastCustomField is empty or headerContrastCustomField == 'inherit')) %}
+                {% set isInvertedHeader = true %}
+            {% endif %}
+
+            {# ... @zenit - checks if header got any opacity settings #}
+            {% if (headerOpacityCustomField is not empty and headerOpacityCustomField != 'inherit' and headerOpacityCustomField != '100')
+                or (navigationOpacityCustomField is not empty and navigationOpacityCustomField != 'inherit' and navigationOpacityCustomField != '100') %}
+                {% set headerBgOpacity = true %}
+            {% elseif headerOpacityThemeConfig != '100'
+                or navigationOpacityThemeConfig != '100' %}
+                {% set headerBgOpacity = true %}
+            {% endif %}
+
+            {% set headerParameters = headerParameters|merge({ 'zenitPlatformHorizon': {
+                'headerBgOpacity': headerBgOpacity,
+                'headerContrast': {
+                    'lightHeader': {
+                        'active': isLightHeader ?: false,
+                        'logoUrl': isLightHeader and theme_config('zen-logo-light-header-desktop') ? theme_config('zen-logo-light-header-desktop')|sw_encode_url : null
+                    },
+                    'darkHeader': {
+                        'active': isDarkHeader ?: false,
+                        'logoUrl': isDarkHeader and theme_config('zen-logo-dark-header-desktop') ? theme_config('zen-logo-dark-header-desktop')|sw_encode_url : null
+                    },
+                    'invertedHeader': {
+                        'active': isInvertedHeader ?: false,
+                        'logoUrl': isInvertedHeader and theme_config('zen-logo-inverted-desktop') ? theme_config('zen-logo-inverted-desktop')|sw_encode_url : null
+                    }
+                }
+            } }) %}
+
+            {{ parent() }}
+        {% endblock %}
+
+        {# @deprecated tag:v6.8.0 - Block will be removed. The active styling class `.active` is set by navbar.plugin.js. #}
+        {{ sw_block('base_navigation_styling') }}
+
+        {{ sw_block('base_main') }}
+
+        {{ sw_block('base_esi_footer') }}
+    </div>
+{% endblock %}
+
+{# ... @zenit - checks if custom zen-breadcrumb is in use #}
+{% set cmsPageSections = page.landingPage ? page.landingPage.cmsPage.sections : page.cmsPage.sections %}
+{% set defaultBreadcrumbs = true %}
+{% for section in cmsPageSections %}
+    {% for block in section.blocks %}
+        {% if block.type == 'zen-breadcrumb' %}
+            {% set defaultBreadcrumbs = false %}
+        {% endif %}
+    {% endfor %}
+{% endfor %}
+
+{# shopware-block: 06549d619d640deb9c8c9204fab8c432f2d7d7537d66ebc1330f7d3fc727bfed@v6.6.10.1 #}
+{% block base_breadcrumb %}
+    {% if defaultBreadcrumbs %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: f95e11b30a9714495dd05062954c5efac3307c15f7d49c933a1f874f9b8239d9@v6.6.6.1 #}
+{% block base_body_script %}
+    {{ parent() }}
+
+    {% block zen_base_theme_js_files %}
+        {% if config('zenitPlatformHorizon.config.customJsFilesActive') %}
+            {{ config('zenitPlatformHorizon.config.customJsFiles')|raw }}
+        {% endif %}
+    {% endblock %}
+
+    {% block zen_base_theme_js_custom %}
+        {% if config('zenitPlatformHorizon.config.customJsActive') %}
+            <script data-plugin="zenitHorizonCustomJs">
+                {{ config('zenitPlatformHorizon.config.customJs')|replace({'<script>': '','</script>': ''})|raw }}
+            </script>
+        {% endif %}
+    {% endblock %}
+
+    {% block zen_base_theme_script %}
+        <script data-plugin="zenitHorizon">
+            window.zenCookieBannerStyle = '{{ theme_config('zen-cookie-banner-style') }}';
+
+            {% if theme_config('zen-layout-forms-password-toggle') %}
+                const snippets = {
+                    passwordShow: "{{ 'zentheme.layout.forms.passwordShow'|trans }}",
+                    passwordHide: "{{ 'zentheme.layout.forms.passwordHide'|trans }}"
+                };
+            {% endif %}
+        </script>
+    {% endblock %}
+{% endblock %}

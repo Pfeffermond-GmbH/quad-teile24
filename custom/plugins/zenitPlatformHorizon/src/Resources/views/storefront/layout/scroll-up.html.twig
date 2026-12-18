@@ -1,0 +1,11 @@
+{% sw_extends '@Storefront/storefront/layout/scroll-up.html.twig' %}
+
+{# shopware-block: 5b036693ff96ff2142362b3d6874e15063a174aa731ede69c6a82684a29d7301@v6.7.0.0-rc2 #}
+{% block layout_scroll_up_button %}
+    <div class="scroll-up-button js-scroll-up-button">
+        {# ... @zenit - changes class `btn-primary` to `.btn-scroll-up-button` #}
+        <button class="btn btn-scroll-up-button" aria-label="{{ 'general.scrollUpBtn'|trans|striptags }}">
+            {{ sw_block('layout_scroll_up_button_icon') }}
+        </button>
+    </div>
+{% endblock %}

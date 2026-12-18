@@ -1,0 +1,56 @@
+{% block zen_component_product_documents_list %}
+    {% set mediaCollection = searchMedia(documentsIds, context.context) %}
+
+    <div class="product-detail-documents{% if position in ['buybox', 'description'] %} mt-4 mb-4{% endif %}">
+        {% if theme_config('zen-product-documents-headline') and position in ['buybox', 'tabs'] %}
+            <div class="product-detail-documents-headline h4">{{ 'zentheme.detail.documents'|trans }}</div>
+        {% endif %}
+
+        <div class="row product-detail-documents-container">
+            <div class="col-md-10 col-lg-6">
+                <ul class="list-group list-group-flush product-detail-documents-list">
+                    {# @var product \Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity #}
+                    {% for documentId in documentsIds %}
+                        {% set documentMedia = mediaCollection.get(documentId) %}
+
+                        {% block zen_component_product_documents_list_item %}
+                            {# ... @zenit - use existing shopware snippet here to reduce the amount of own not translated snippets #}
+                            {% set documentLabel = 'account.documentFileButton'|trans|sw_sanitize %}
+
+                            <li class="list-group-item documents-item bg-transparent">
+                                {% block zen_component_product_documents_list_item_media_type %}
+                                    <span class="documents-media-type me-2">
+                                        {% if documentMedia.mediaType.name == 'DOCUMENT' %}
+                                            {% sw_icon 'file' style { size: 'xs' } %}
+                                        {% elseif documentMedia.mediaType.name == 'IMAGE' %}
+                                            {% sw_icon 'image' style { size: 'xs' } %}
+                                        {% endif %}
+                                    </span>
+                                {% endblock %}
+
+                                <a href="{{ documentMedia.url }}"
+                                   class="btn btn-link-inline"
+                                   aria-label="{{ documentLabel }}"
+                                   target="_blank"
+                                   document
+                                >
+                                    {% block zen_component_product_documents_list_item_label %}
+                                        <span class="documents-label">
+                                            {{ documentMedia.translated.title ?: documentMedia.translated.alt ?: documentMedia.fileName }}
+                                        </span>
+                                    {% endblock %}
+
+                                    {% block zen_component_product_documents_list_item_labe_file_extension %}
+                                        <span class="documents-file-extension">
+                                            ({{ documentMedia.fileExtension|upper }})
+                                        </span>
+                                    {% endblock %}
+                                </a>
+                            </li>
+                        {% endblock %}
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% block sw_cms_el_zen_search_banner %}
+    <div
+        class="sw-cms-el-zen-search-banner"
+        :style="horizontalAlign"
+    >
+        <div
+            class="sw-cms-el-zen-search-banner__container"
+            :class="displayModeClass"
+            :style="elemStyles"
+        >
+            {% block sw_cms_el_zen_search_banner_content %}
+                {% block sw_cms_el_zen_search_banner_content_img %}
+                    <div
+                        class="sw-cms-el-zen-search-banner__image-container"
+                        :class="displayModeClass"
+                    >
+                        <!-- eslint-disable-next-line vuejs-accessibility/media-has-caption -->
+                        <video
+                            v-if="mediaType === 'VIDEO'"
+                            class="sw-cms-el-zen-search-banner__video"
+                            :src="mediaUrl"
+                            :style="imgStyles"
+                        >
+                            {{ $t('global.sw-media-preview-v2.fallbackVideoTagSupport') }}
+                        </video>
+                        <img
+                            v-else
+                            class="sw-cms-el-zen-search-banner__image"
+                            :src="mediaUrl"
+                            :style="imgStyles"
+                            alt
+                        >
+                    </div>
+                {% endblock %}
+
+                {% block sw_cms_el_zen_search_banner_content_overlay %}
+                    <div
+                        class="sw-cms-el-zen-search-banner__overlay"
+                        v-if="element.config.overlay.value"
+                        :style="overlayStyles"
+                    >
+                    </div>
+                {% endblock %}
+
+                {% block sw_cms_el_zen_search_banner_content_text_before %}
+                    <div
+                        class="sw-cms-el-zen-search-banner__content-container"
+                        :class="displayModeClass"
+                        :style="contentContainerStyles"
+                    >
+                        <div
+                            class="sw-cms-el-zen-search-banner__content"
+                            :style="contentStyles"
+                        >
+                            <div
+                                v-if="element.config.textBefore.source === 'mapped'"
+                                class="sw-cms-el-text__mapping-preview content-editor"
+                                v-html="$sanitize(textBeforeDemoValue)"
+                            ></div>
+                            <sw-text-editor
+                                v-else
+                                v-model:value="element.config.textBefore.value"
+                                :class="textBeforeEditorClasses"
+                                :disabled="disabled"
+                                :allow-inline-data-mapping="true"
+                                :is-inline-edit="true"
+                                sanitize-input
+                                :style="editorStyles"
+                                :custom-buttons="customTextEditorButtons"
+                                @blur="onBlurTextBefore"
+                                @update:value="onInputTextBefore"
+                            />
+                            <div class="search-input-group input-group">
+                                <input
+                                    type="search"
+                                    name="search"
+                                    class="form-control search-input"
+                                    :class="formLarge"
+                                    :placeholder="$t('sw-cms.elements.zenSearchBanner.searchPlaceholder')"
+                                    :style="searchStyles"
+                                />
+                                <button
+                                    type="submit"
+                                    class="btn search-btn"
+                                    aria-label="Suchen"
+                                    :style="searchStyles"
+                                >
+                                    <span class="search-icon">
+                                        <span
+                                            class="icon icon-search"
+                                            :style="searchIconStyles">
+                                            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="24" height="24" viewBox="0 0 24 24"><defs><path d="M10 2.5a7.5 7.5 0 0 1 5.964 12.048l4.743 4.745a1 1 0 0 1-1.32 1.497l-.094-.083-4.745-4.743A7.5 7.5 0 1 1 10 2.5Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" id="icons-fluent-solid-search"></path></defs><use xlink:href="#icons-fluent-solid-search"></use></svg>
+                                        </span>
+                                    </span>
+                                </button>
+                            </div>
+                            <div
+                                v-if="element.config.textAfter.source === 'mapped'"
+                                class="sw-cms-el-text__mapping-preview content-editor"
+                                v-html="$sanitize(textAfterDemoValue)"
+                            ></div>
+                            <sw-text-editor
+                                v-else
+                                v-model:value="element.config.textAfter.value"
+                                :class="textAfterEditorClasses"
+                                :disabled="disabled"
+                                :allow-inline-data-mapping="true"
+                                :is-inline-edit="true"
+                                sanitize-input
+                                :style="editorStyles"
+                                :custom-buttons="customTextEditorButtons"
+                                @blur="onBlurTextAfter"
+                                @update:value="onInputTextAfter"
+                            />
+                        </div>
+                    </div>
+                {% endblock %}
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

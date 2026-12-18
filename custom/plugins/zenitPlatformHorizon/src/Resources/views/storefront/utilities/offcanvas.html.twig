@@ -1,0 +1,17 @@
+{% sw_extends '@Storefront/storefront/utilities/offcanvas.html.twig' %}
+
+{# shopware-block: 3f62c27c82cdd44206c7fdfadbd9d53fe965da602f3ccbfb57edf6c5b8bc45d8@v6.7.0.0-rc2 #}
+{% block utilities_offcanvas_close %}
+    {# ... @zenit - move text to aria-label #}
+    {# shopware-block: f26dc653cef602635e8fb063cd1749b54b848a935daefe0f455b16da0cb8963d@v6.6.10.1 #}
+    {%- block utilities_offcanvas_close_text -%}{%- endblock -%}
+
+    {# ... @zenit - remove `btn-secondary' class and add `stretched-link` class; add aria-label #}
+    <button class="btn offcanvas-close js-offcanvas-close stretched-link" aria-label="{{ 'general.offcanvasCloseMenu'|trans|striptags }}">
+        {# shopware-block: bbe556d07ea46076805b7fdb4aede72c69bf26f0ac0bf74d38eb659de80fe180@v6.6.6.1 #}
+        {% block utilities_offcanvas_close_icon %}
+            {# ... @zenit - change size to 'md' #}
+            {% sw_icon 'x' style { size: 'md' } %}
+        {% endblock %}
+    </button>
+{% endblock %}

@@ -1,0 +1,33 @@
+/*
+Typography
+==============================================
+Custom styling for bootstrap typography.
+
+https://getbootstrap.com/docs/4.3/content/typography/
+*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+    @include headline-color-contrast;
+    line-height: 1.2;
+}
+
+// prevent iOS from zooming in on input fields
+@include media-breakpoint-down(md) {
+    .input-group-text,
+    .form-control,
+    .form-select,
+    #header-main-search-input,
+    .container-main .cms-element-zen-search-banner .cms-search-form .form-control-lg {
+        font-size: max(1rem, $input-font-size);
+    }
+}

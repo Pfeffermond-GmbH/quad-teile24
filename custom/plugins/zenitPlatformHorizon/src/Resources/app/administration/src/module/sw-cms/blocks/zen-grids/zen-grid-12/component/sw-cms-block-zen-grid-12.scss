@@ -1,0 +1,9 @@
+@import "~scss/variables";
+
+.sw-cms-block-zen-grid-12 {
+    &__row {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-gap: 40px;
+    }
+}

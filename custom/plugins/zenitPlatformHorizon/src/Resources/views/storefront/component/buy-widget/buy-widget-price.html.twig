@@ -1,0 +1,23 @@
+{% sw_extends "@Storefront/storefront/component/buy-widget/buy-widget-price.html.twig" %}
+
+{# shopware-block: 0c9b95feecfef329262575397f42d7b09d4cefbcea706d042dfb681c0758ee51@v6.7.2.0 #}
+{% block buy_widget_was_price_wrapper %}
+    <span class="product-detail-list-price-wrapper">
+        {% if beforeListPriceSnippetExists %}{{'listing.beforeListPrice'|trans|trim}}{% endif %}
+
+        <span{% if not (afterListPriceSnippetExists or beforeListPriceSnippetExists) %} class="list-price-price"{% endif %}>{{ listPrice.price|currency }}</span>
+
+        {% if afterListPriceSnippetExists %}
+            {{'listing.afterListPrice'|trans|trim}}
+        {% endif %}
+
+        {# @zenit ... add percentage rounding #}
+        {% if theme_config('zen-product-details-price-discount-rounded') %}
+            {% set listPricePercentage = listPrice.percentage|round %}
+        {% else %}
+            {% set listPricePercentage = listPrice.percentage %}
+        {% endif %}
+
+        <span class="list-price-percentage">{{ 'detail.listPricePercentage'|trans({'%price%': listPricePercentage })|sw_sanitize }}</span>
+    </span>
+{% endblock %}

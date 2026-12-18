@@ -1,0 +1,20 @@
+{% block sw_cms_element_zen_breadcrumbs %}
+    <div
+        class="sw-cms-el-zen-breadcrumb"
+        :style="horizontalAlignStyle"
+    >
+        <div class="sw-cms-el-zen-breadcrumb__wrapper">
+            <div class="sw-cms-el-zen-breadcrumb__element"></div>
+            {% for i in 0..3 %}
+                <div class="sw-cms-el-zen-breadcrumb__divider">
+                    <mt-icon
+                        name="regular-chevron-right-s"
+                        class="sw-cms-el-zen-breadcrumb__icon"
+                        size="12px"
+                    />
+                </div>
+                <div class="sw-cms-el-zen-breadcrumb__element"></div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

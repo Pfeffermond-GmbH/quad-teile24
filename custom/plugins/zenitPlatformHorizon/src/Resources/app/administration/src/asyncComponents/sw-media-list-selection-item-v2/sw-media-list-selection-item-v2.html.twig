@@ -1,0 +1,21 @@
+{% block sw_media_list_selection_item_v2_context %}
+    {% block sw_media_list_selection_item_v2_context_replace_action %}
+        <sw-context-menu-item
+            v-if="replaceable"
+            variant="ghost"
+            @click="$emit('item-replace')"
+        >
+            {{ $t('global.sw-media-media-item.labelContextMenuReplace') }}
+        </sw-context-menu-item>
+    {% endblock %}
+
+    {% block sw_media_list_selection_item_v2_context_delete_action %}
+        <!-- not using parent to prevent duplicate entries when multiple themes are installed -->
+        <sw-context-menu-item
+            variant="danger"
+            @click="$emit('item-remove')"
+        >
+            {{ $t('global.sw-media-list-selection-item-v2.buttonRemove') }}
+        </sw-context-menu-item>
+    {% endblock %}
+{% endblock %}

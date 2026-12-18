@@ -1,0 +1,76 @@
+{% block sw_cms_el_zen_category_listing %}
+    <div
+        class="sw-cms-el-zen-category-listing"
+        :class="[textPositionClass]"
+    >
+        <div
+            class="sw-cms-el-zen-category-listing__row"
+            :style="gridStyles"
+        >
+            <template v-for="(item, index) in maxItems">
+                <div
+                    class="sw-cms-el-zen-category-listing__col"
+                    :class="displayModeClass"
+                    :style="elemStyles"
+                >
+                    <div
+                        class="sw-cms-el-zen-category-listing__inner"
+                        :style="innerStyles"
+                    >
+                        {% block sw_cms_el_zen_category_listing_content %}
+                            <template
+                                v-if="element.config.layout.value === 'imageText' || element.config.layout.value === 'image'"
+                            >
+                                {% block sw_cms_el_zen_category_listing_content_img %}
+                                    <div
+                                        class="sw-cms-el-zen-category-listing__image-container"
+                                        :style="imgContainerStyles"
+                                    >
+                                        <img
+                                            :src="assetFilter(getImageSrc(index))"
+                                            :class="displayModeClass"
+                                            :style="imgStyles"
+                                            alt
+                                        />
+                                        {% block sw_cms_el_zen_category_listing_content_overlay %}
+                                        <div
+                                            class="sw-cms-el-zen-category-listing__overlay"
+                                            v-if="element.config.overlay.value"
+                                            :style="overlayStyles"
+                                        >
+                                        </div>
+                                    {% endblock %}
+                                </div>
+                                {% endblock %}
+                            </template>
+
+                            {% block sw_cms_el_zen_category_listing_content_text %}
+                                <div
+                                    v-if="element.config.layout.value === 'imageText' || element.config.layout.value === 'text'"
+                                    class="sw-cms-el-zen-category-listing__label-container"
+                                    :class="displayModeClass"
+                                    :style="labelContainerStyles"
+                                >
+                                    <span
+                                        class="sw-cms-el-zen-category-listing__label"
+                                        :style="labelStyles"
+                                    >
+                                        <template v-if="index === maxItems - 1">
+                                            {{ $t('sw-cms.elements.zenCategoryListing.component.categoryNamePlaceholder') }}
+                                            ...
+                                        </template>
+
+                                        <template v-else>
+                                            {{ $t('sw-cms.elements.zenCategoryListing.component.categoryNamePlaceholder') }}
+                                            {{ index + 1 }}
+                                        </template>
+                                    </span>
+                                </div>
+                            {% endblock %}
+                        {% endblock %}
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+{% endblock %}

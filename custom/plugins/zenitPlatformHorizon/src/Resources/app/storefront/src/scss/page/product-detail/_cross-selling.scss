@@ -1,0 +1,34 @@
+.product-detail-cross-selling {
+    .card {
+        margin-top: 0;
+    }
+
+    .product-detail-tabs-content {
+        @include media-breakpoint-down(md) {
+            padding-top: px($zen-product-listing-card-padding * .5);
+        }
+
+        padding-top: px($zen-product-listing-card-padding);
+    }
+}
+
+// prevents horizontal scrolling on cross-selling
+// on cms pages the .cms-block element has already overflow hidden
+// so we have should only affect non cms pages
+.product-detail { // make sure it's not a cms page
+    .product-detail-cross-selling {
+        @if $zen-product-slider-style != "expanded" {
+            overflow: hidden;
+        }
+    }
+}
+
+// hides empty cross-selling sections including their
+// layout margins and/or section background colors
+.cms-section {
+    &:has(> .cms-section-default > .cms-block-cross-selling:only-child) {
+        &:not(:has(.product-detail-cross-selling)) {
+            display: none;
+        }
+    }
+}

@@ -1,0 +1,917 @@
+@import "~scss/variables";
+
+@mixin addUnitBadge($unit) {
+    position: relative;
+
+    &::after {
+        content: $unit;
+        position: absolute;
+        top: 50%;
+        right: 16px;
+        transform: translateY(-50%);
+        pointer-events: none;
+        opacity: 0.5;
+        font-size: 14px;
+        font-weight: 500;
+        color: #52667a;
+    }
+}
+
+@mixin addIconBadge($iconName, $icon) {
+    position: relative;
+
+    &::before {
+        content: url($icon);
+        position: absolute;
+        top: 50%;
+        left: -5px;
+        pointer-events: none;
+        font-size: 12px;
+        font-weight: 500;
+        color: inherit;
+        background: #ffffff;
+        border-radius: 100%;
+        border: 6px solid #fff;
+        @if $iconName == "exclamation" {
+            transform: translateY(-60%);
+            width: 11px;
+            height: 11px;
+        } @else {
+            transform: translateY(-50%);
+            width: 13px;
+            height: 13px;
+        }
+    }
+}
+
+@mixin addBadge($content) {
+    position: relative;
+
+    &::after {
+        content: $content;
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        pointer-events: none;
+        font-size: 12px;
+        font-weight: 500;
+        color: inherit;
+        background: #f0f2f5;
+        @if $content == "offcanvas" {
+            padding: 3px 9px;
+        } @else {
+            padding: 3px 8px;
+        }
+        border-radius: 4px;
+    }
+}
+
+@mixin addStatusBadge($content) {
+    position: relative;
+
+    &::after {
+        content: $content;
+        position: absolute;
+        top: 50%;
+        right: -7px;
+        transform: translateY(-50%);
+        pointer-events: none;
+        font-size: 12px;
+        font-weight: 500;
+        color: inherit;
+        background: #f0f2f5;
+        padding: 2px 3px;
+        border-radius: 7px;
+        border: 3px solid #ffffff;
+    }
+}
+
+// preset import
+.sw-theme-manager-detail {
+    .smart-bar__actions {
+        .mt-button {
+            &.zen-theme-horizon-theme-manager__preset-import {
+                //border radius needs to be redefined
+                border-top-right-radius: 4px;
+                border-bottom-right-radius: 4px;
+            }
+
+            &.sw_theme_manager_detail__save-action {
+                //absolute loader needs to be binded to the save button
+                position: relative;
+            }
+        }
+    }
+}
+
+.sw-modal {
+    .sw-modal__body {
+        .zen-theme-horizon-theme-manager__grid-container {
+            gap: 30px;
+
+            .zen-link {
+                font-size: unset;
+            }
+
+            .sw-field--select {
+                margin-bottom: 20px;
+            }
+
+            .zen-theme-horizon-theme-manager__select-container {
+                align-content: baseline;
+            }
+
+            .zen-theme-horizon-theme-manager__preview-container {
+                position: relative;
+
+                &.zen-bordered {
+                    border-radius: 4px;
+                    border: 1px solid #d1d9e0;
+                    padding: 15px 15px 0 15px;
+                }
+
+                &::after {
+                    content: '';
+                    position: absolute;
+                    bottom: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 40%;
+                    background: linear-gradient(180deg, hsla(0, 0%, 100%, 0), hsla(0, 0%, 100%, 0.6), #fff)
+                }
+
+                .zen-theme-horizon-theme-manager__preview-image {
+                    max-width: 100%;
+                }
+            }
+        }
+
+    }
+}
+
+// theme configuration styling/improvements
+// @deprecated .sw-tabs
+.zenit {
+    // sticky tabs
+    .sw-theme-manager-detail__content {
+        > .sw-tabs .sw-tabs__content,
+        > .mt-tabs {
+            position: sticky;
+            top: 0;
+            z-index: 101;
+            background: var(--color-elevation-surface-sunken, $color-gray-50);
+            box-shadow: 0 0 0 4px var(--color-elevation-surface-sunken, $color-gray-50);
+        }
+    }
+
+    // TOC
+    .zen-theme-manager-detail__inner {
+        display: flex;
+        grid-gap: 20px;
+
+        @media screen and (min-width: 1401px) {
+            transform: translateX(-200px);
+        }
+
+        .zen-theme-manager-detail__cards {
+            flex: 1 0 100%;
+        }
+
+        .zen-theme-manager-detail-toc {
+            position: sticky;
+            top: 16px;
+            width: 180px;
+
+            @media screen and (max-width: 1400px) {
+                display: none;
+            }
+
+            .zen-theme-manager-detail-toc__item {
+                white-space: normal;
+                text-overflow: ellipsis;
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                max-height: 45px;
+                padding: 10px;
+                border-left: 2px solid $color-gray-200;
+                transition: .3s all ease-in-out;
+                text-decoration: none;
+                color: $color-darkgray-200;
+
+                &.active {
+                    border-color: $color-shopware-brand-500;
+                    color: $color-darkgray-100;
+                    font-weight: $font-weight-semi-bold;
+                }
+            }
+        }
+    }
+
+    // remove the technicalName from the label
+    .zen-label-technical-name {
+        display: none;
+    }
+
+    .zen-welcome-content {
+        background: none;
+        border: none;
+        text-align: center;
+
+        .mt-card__header {
+            padding: 0;
+            border: none;
+            justify-content: center;
+
+            .mt-card__avatar,
+            .mt-card__titles-right-slot {
+                display: none;
+            }
+        }
+    }
+
+    // fixes
+    .sw-theme-manager-detail {
+        .sw-theme-manager-detail__content {
+            .sw-theme-manager-detail__area {
+                .mt-card__content {
+                    padding: 0;
+                }
+            }
+        }
+
+        .sw-theme-manager-detail__content--section_field {
+            :not(div.sw-media-upload) {
+                .mt-field {
+                    margin: 0;
+                }
+            }
+        }
+    }
+
+    .sw-field--switch {
+        margin-block: 0;
+
+        .sw-help-text {
+            margin-left: auto;
+        }
+
+        .sw-field--switch__content {
+            height: 48px;
+            border-radius: 4px;
+            border: 1px solid #d1d9e0;
+            padding: 0 16px;
+
+            .sw-field__label {
+                label {
+                    display: none;
+                }
+            }
+        }
+    }
+
+    .mt-colorpicker {
+        .mt-field__label {
+            position: relative;
+            top: -28px;
+            margin-bottom: -24px;
+            z-index: 99;
+            height: 24px;
+        }
+    }
+
+    // welcome section
+    .sw-theme-manager-detail__area:has(#default-layout) {
+        border: 1px solid #303a4f;
+
+        .mt-card__header {
+            background: #303a4f;
+            border-bottom-color: #52667a;
+
+            .mt-card__title {
+                --color-text-primary-default: #fff;
+            }
+        }
+
+        .mt-card__content {
+            color: #fff;
+            background: #303a4f;
+        }
+
+        .sw-field__label,
+        .sw-inherit-wrapper__inheritance-label,
+        .sw-inherit-wrapper__toggle-wrapper {
+            color: #f2d2aa;
+        }
+
+        // @deprecated tag:v6.8.0 - Remove selector `.sw-theme-manager-detail__content--section_title`
+        .sw-theme-manager-detail__content--section_title,
+        .sw-theme-manager-detail__content-section-title {
+            background-color: #1f2533;
+        }
+
+        .sw-select {
+            .sw-select__selection-indicators {
+                color: $color-darkgray-200;
+            }
+        }
+    }
+
+    // @deprecated tag:v6.8.0 - Remove selector `.sw-theme-manager-detail__content--section_title`
+    .sw-theme-manager-detail__content--section_title,
+    .sw-theme-manager-detail__content-section-title {
+        border-radius: 4px;
+        font-size: 14px;
+        background-color: #f0f2f5;
+        padding: 10px;
+        font-weight: 500;
+    }
+
+    .sw-theme-manager-detail__content--section_sub_title {
+        font-size: 13px;
+        margin-bottom: 32px;
+    }
+
+    // modify dynamic width of fields
+    // @deprecated tag:v6.8.0 - Remove selector `.sw-container.sw-theme-manager-detail__content--section_field`
+    .sw-container.sw-theme-manager-detail__content--section_field,
+    .sw-container.sw-theme-manager-detail__content-section-field {
+        display: flex;
+        flex-wrap: wrap;
+
+        // @deprecated tag:v6.8.0 - Remove selector `> .sw-theme-manager-detail__content--section_field`
+        > .sw-theme-manager-detail__content--section_field,
+        > .sw-theme-manager-detail__content-section-field {
+            display: flex;
+            flex: 1;
+
+            > div:not(.sw-inherit-wrapper) {
+                display: flex;
+                flex: 1;
+            }
+
+            // 1 col - full width
+            // @deprecated tag:v6.8.0 - Remove selector `&.sw-theme-manager-detail__content--section_field-full-width`
+            &.sw-theme-manager-detail__content--section_field-full-width,
+            &.sw-theme-manager-detail__content-section-field-full-width{
+                .sw-inherit-wrapper {
+                    width: 900px;
+                }
+
+                // 3 cols - overwrite full width
+                .sw-field-id-zen-header-border-bottom,
+                .sw-field-id-zen-header-shadow,
+                .sw-field-id-zen-header-hover-shadow,
+                .sw-field-id-zen-header-sticky-shadow,
+                .sw-field-id-zen-shop-navigation-border,
+                .sw-field-id-zen-shop-navigation-cart-border,
+                .sw-field-id-zen-flyout-navigation-category-images,
+                .sw-field-id-zen-flyout-navigation-category-images-style,
+                .sw-field-id-zen-flyout-navigation-category-images-gap,
+                .sw-field-id-zen-flyout-navigation-category-images-border,
+                .sw-field-id-zen-flyout-navigation-category-images-border-color,
+                .sw-field-id-zen-flyout-navigation-category-images-border-width,
+                .sw-field-id-zen-flyout-navigation-category-images-border-hover,
+                .sw-field-id-zen-flyout-navigation-category-images-border-hover-color,
+                .sw-field-id-zen-flyout-navigation-category-images-border-hover-width,
+                .sw-field-id-zen-flyout-navigation-category-images-align-vertical,
+                .sw-field-id-zen-flyout-navigation-category-images-align-horizontal,
+                .sw-field-id-zen-flyout-navigation-category-images-aspect-ratio,
+                .sw-field-id-zen-flyout-navigation-category-images-shadow,
+                .sw-field-id-zen-flyout-navigation-category-images-shadow-color,
+                .sw-field-id-zen-flyout-navigation-category-images-shadow-width,
+                .sw-field-id-zen-flyout-navigation-category-images-shadow-hover,
+                .sw-field-id-zen-flyout-navigation-category-images-shadow-hover-color,
+                .sw-field-id-zen-flyout-navigation-category-images-shadow-hover-width,
+                .sw-field-id-zen-header-sticky-shadow,
+                .sw-field-id-zen-header-minimal-shadow,
+                .sw-field-id-zen-header-minimal-border-bottom,
+                .sw-field-id-zen-sidebar-navigation-border
+                {
+                    width: 250px;
+                }
+            }
+
+            // 2 cols (default)
+            .sw-inherit-wrapper {
+                width: 350px;
+                flex: 1;
+            }
+
+            // 3 cols
+            .sw-field-id-zen-header-border-bottom-color,
+            .sw-field-id-zen-header-border-bottom-width,
+            .sw-field-id-zen-header-shadow-color,
+            .sw-field-id-zen-header-shadow-width,
+            .sw-field-id-zen-header-hover-shadow-color,
+            .sw-field-id-zen-header-hover-shadow-width,
+            .sw-field-id-zen-header-sticky-shadow-color,
+            .sw-field-id-zen-header-sticky-shadow-width,
+            .sw-field-id-zen-header-minimal-shadow-color,
+            .sw-field-id-zen-header-minimal-shadow-width,
+            .sw-field-id-zen-header-minimal-border-bottom-color,
+            .sw-field-id-zen-header-minimal-border-bottom-width,
+            .sw-field-id-zen-shop-navigation-border-color,
+            .sw-field-id-zen-shop-navigation-border-hover-color,
+            .sw-field-id-zen-shop-navigation-cart-border-color,
+            .sw-field-id-zen-shop-navigation-cart-border-hover-color,
+            .sw-field-id-zen-sidebar-navigation-bg,
+            .sw-field-id-zen-sidebar-navigation-hover-bg,
+            .sw-field-id-zen-sidebar-navigation-active-bg,
+            .sw-field-id-zen-sidebar-navigation-color,
+            .sw-field-id-zen-sidebar-navigation-hover-color,
+            .sw-field-id-zen-sidebar-navigation-active-color,
+            .sw-field-id-zen-sidebar-navigation-border-color,
+            .sw-field-id-zen-sidebar-navigation-border-hover-color,
+            .sw-field-id-zen-category-filter-bg,
+            .sw-field-id-zen-category-filter-hover-bg,
+            .sw-field-id-zen-category-filter-active-bg,
+            .sw-field-id-zen-category-filter-color,
+            .sw-field-id-zen-category-filter-hover-color,
+            .sw-field-id-zen-category-filter-active-color,
+            .sw-field-id-zen-product-details-stock,
+            .sw-field-id-zen-product-details-closeout,
+            .sw-field-id-zen-product-details-ordernumber,
+            .sw-field-id-zen-product-details-ean,
+            .sw-field-id-zen-product-details-manufacturer-name,
+            .sw-field-id-zen-product-details-manufacturer-link,
+            .sw-field-id-zen-product-details-manufacturer-number,
+            .sw-field-id-zen-product-details-length,
+            .sw-field-id-zen-product-details-width,
+            .sw-field-id-zen-product-details-height,
+            .sw-field-id-zen-product-details-weight
+            {
+                width: 250px;
+            }
+
+            // 4 cols
+            .sw-field-id-zen-layout-padding-top-mobile,
+            .sw-field-id-zen-layout-padding-right-mobile,
+            .sw-field-id-zen-layout-padding-bottom-mobile,
+            .sw-field-id-zen-layout-padding-left-mobile,
+            .sw-field-id-zen-layout-padding-top,
+            .sw-field-id-zen-layout-padding-right,
+            .sw-field-id-zen-layout-padding-bottom,
+            .sw-field-id-zen-layout-padding-left,
+            .sw-field-id-zen-header-border-top-left-radius,
+            .sw-field-id-zen-header-border-top-right-radius,
+            .sw-field-id-zen-header-border-bottom-left-radius,
+            .sw-field-id-zen-header-border-bottom-right-radius,
+            .sw-field-id-zen-layout-container-spacing-top,
+            .sw-field-id-zen-layout-container-spacing-right,
+            .sw-field-id-zen-layout-container-spacing-bottom,
+            .sw-field-id-zen-layout-container-spacing-left
+            {
+                width: 200px;
+            }
+
+            // 5 cols
+            .sw-field-id-zen-layout-button-radius,
+            .sw-field-id-zen-layout-input-radius,
+            .sw-field-id-zen-layout-element-radius,
+            .sw-field-id-zen-category-filter-border-color,
+            .sw-field-id-zen-category-filter-border-hover-color,
+            .sw-field-id-zen-category-filter-border-active-color,
+            .sw-field-id-zen-footer-logo-col,
+            .sw-field-id-zen-footer-hotline-col,
+            .sw-field-id-zen-footer-social-col,
+            .sw-field-id-zen-footer-newsletter-col,
+            .sw-field-id-zen-footer-custom-col,
+            .sw-field-id-zen-footer-custom-2-col,
+            .sw-field-id-zen-footer-custom-3-col,
+            .sw-field-id-zen-footer-navigation-col,
+            .sw-field-id-zen-footer-payment-logos-col,
+            .sw-field-id-zen-footer-shipping-logos-col,
+            .sw-field-id-zen-footer-logo-col-xl,
+            .sw-field-id-zen-footer-hotline-col-xl,
+            .sw-field-id-zen-footer-social-col-xl,
+            .sw-field-id-zen-footer-newsletter-col-xl,
+            .sw-field-id-zen-footer-custom-col-xl,
+            .sw-field-id-zen-footer-custom-2-col-xl,
+            .sw-field-id-zen-footer-custom-3-col-xl,
+            .sw-field-id-zen-footer-navigation-col-xl,
+            .sw-field-id-zen-footer-payment-logos-col-xl,
+            .sw-field-id-zen-footer-shipping-logos-col-xl,
+            .sw-field-id-zen-footer-logo-order,
+            .sw-field-id-zen-footer-hotline-order,
+            .sw-field-id-zen-footer-social-order,
+            .sw-field-id-zen-footer-newsletter-order,
+            .sw-field-id-zen-footer-custom-order,
+            .sw-field-id-zen-footer-custom-2-order,
+            .sw-field-id-zen-footer-custom-3-order,
+            .sw-field-id-zen-footer-navigation-order,
+            .sw-field-id-zen-footer-payment-logos-order,
+            .sw-field-id-zen-footer-shipping-logos-order,
+            .sw-field-id-zen-footer-logo-collapse-state,
+            .sw-field-id-zen-footer-hotline-collapse-state,
+            .sw-field-id-zen-footer-social-collapse-state,
+            .sw-field-id-zen-footer-newsletter-collapse-state,
+            .sw-field-id-zen-footer-custom-collapse-state,
+            .sw-field-id-zen-footer-custom-2-collapse-state,
+            .sw-field-id-zen-footer-custom-3-collapse-state,
+            .sw-field-id-zen-footer-navigation-collapse-state,
+            .sw-field-id-zen-footer-payment-logos-collapse-state,
+            .sw-field-id-zen-footer-shipping-logos-collapse-state
+            {
+                width: 150px;
+            }
+
+            // 6 cols
+            .sw-field-id-zen-h1-font-size,
+            .sw-field-id-zen-h2-font-size,
+            .sw-field-id-zen-h3-font-size,
+            .sw-field-id-zen-h4-font-size,
+            .sw-field-id-zen-h5-font-size,
+            .sw-field-id-zen-h6-font-size,
+            .sw-field-id-zen-product-listing-columns-xs,
+            .sw-field-id-zen-product-listing-columns-sm,
+            .sw-field-id-zen-product-listing-columns-md,
+            .sw-field-id-zen-product-listing-columns-lg,
+            .sw-field-id-zen-product-listing-columns-xl,
+            .sw-field-id-zen-product-listing-columns-sidebar-xs,
+            .sw-field-id-zen-product-listing-columns-sidebar-sm,
+            .sw-field-id-zen-product-listing-columns-sidebar-md,
+            .sw-field-id-zen-product-listing-columns-sidebar-lg,
+            .sw-field-id-zen-product-listing-columns-sidebar-xl,
+            .sw-field-id-zen-product-listing-card-img-size-xs,
+            .sw-field-id-zen-product-listing-card-img-size-sm,
+            .sw-field-id-zen-product-listing-card-img-size-md,
+            .sw-field-id-zen-product-listing-card-img-size-lg,
+            .sw-field-id-zen-product-listing-card-img-size-xl
+            {
+                width: 100px;
+            }
+        }
+    }
+
+    // modify fields
+    .sw-help-text {
+        margin-left: auto;
+    }
+
+    .sw-inherit-wrapper .sw-inherit-wrapper__toggle-wrapper label {
+        flex: 0 1 auto;
+    }
+
+    // @deprecated tag:v6.8.0 - Remove selector `.sw-theme-manager-detail__content--section_field >`
+    .sw-theme-manager-detail__content--section_field >,
+    .sw-theme-manager-detail__content-section-field > {
+
+        // @deprecated tag:v6.8.0 - Remove selector `.sw-theme-manager-detail__content--section_field >`
+        .sw-theme-manager-detail__content--section_field,
+        .sw-theme-manager-detail__content-section-field {
+
+            // add 'px' into input field
+            [class*="-padding"],
+            [class*="-margin"],
+            [class*="-border-"],
+            [class*="-width"],
+            [class*="-height"],
+            [class*="-offset"],
+            [class*="-gap"],
+            [class*="-spacing"],
+            [class*="-font-size"],
+            [class*="-pv"],
+            [class*="-mb"],
+            .sw-field-id-zen-top-bar-offcanvas-logo-size,
+            .sw-field-id-zen-main-navigation-padding,
+            .sw-field-id-zen-product-listing-card-padding,
+            .sw-field-id-zen-backdrop-blur
+            {
+                .sw-field--number,
+                .sw-field--text {
+                    @include addUnitBadge('px');
+                }
+            }
+
+            // add 'vh' into input field
+            .sw-field-id-zen-flyout-navigation-max-height
+            {
+                .sw-field--number {
+                    @include addUnitBadge('vh');
+                }
+            }
+
+            // add '%' into input field
+            .sw-field-id-zen-logo-size-mobile,
+            .sw-field-id-zen-logo-size,
+            .sw-field-id-zen-search-width-mobile,
+            .sw-field-id-zen-search-width {
+                .sw-field--number {
+                    @include addUnitBadge('%');
+                }
+            }
+
+            // add 's' into input field
+            [class*="-duration"],
+            [class*="-delay"] {
+                .sw-field--number,
+                .sw-field--text {
+                    @include addUnitBadge('s');
+                }
+            }
+
+            // add 'ms' into input field
+            .sw-field-id-zen-layout-preloader-timeout {
+                .sw-field--number,
+                .sw-field--text {
+                    @include addUnitBadge('ms');
+                }
+            }
+
+            // add '⚠' into input field
+            .sw-field-id-zen-layout-container-width,
+            .sw-field-id-zen-header-style,
+            .sw-field-id-zen-top-bar-style,
+            .sw-field-id-zen-product-listing-card-img-padding,
+            .sw-field-id-zen-product-listing-card-img-width,
+            .sw-field-id-zen-product-listing-card-img-height,
+            .sw-field-id-zen-meta-theme-color,
+            .sw-field-id-zen-search-width-mobile,
+            .sw-field-id-zen-search-width,
+            .sw-field-id-zen-search-focus-bg,
+            .sw-field-id-zen-search-focus-color,
+            .sw-field-id-zen-search-focus-border,
+            .sw-field-id-zen-flyout-navigation-max-depth,
+            .sw-field-id-zen-flyout-navigation-cols,
+            .sw-field-id-zen-flyout-navigation-category-images-align-vertical,
+            .sw-field-id-zen-flyout-navigation-category-images-align-horizontal,
+            .sw-field-id-zen-flyout-navigation-category-images-aspect-ratio,
+            .sw-field-id-zen-dropdown-navigation-max-depth,
+            .sw-field-id-zen-footer-custom-col,
+            .sw-field-id-zen-footer-custom-2-col,
+            .sw-field-id-zen-footer-custom-3-col,
+            .sw-field-id-zen-footer-custom-col-xl,
+            .sw-field-id-zen-footer-custom-2-col-xl,
+            .sw-field-id-zen-footer-custom-3-col-xl,
+            .sw-field-id-zen-footer-custom-order,
+            .sw-field-id-zen-footer-custom-2-order,
+            .sw-field-id-zen-footer-custom-3-order,
+            .sw-field-id-zen-footer-newsletter-field-bg,
+            .sw-field-id-zen-footer-newsletter-field-focus-bg,
+            .sw-field-id-zen-image-slider-controls-show-hover,
+            .sw-field-id-zen-gallery-slider-controls-show-hover,
+            .sw-field-id-zen-product-slider-controls-show-hover,
+            .sw-field-id-zen-category-listing-slider-controls-show-hover,
+            .sw-field-id-zen-breadcrumbs-align,
+            .sw-field-id-zen-sidebar-category-navigation-toggle-icon,
+            .sw-field-id-zen-category-filter-hide-empty-filter-options,
+            .sw-field-id-zen-product-listing-card-big-img-height,
+            .sw-field-id-zen-product-listing-card-img-sizes-custom,
+            .sw-field-id-zen-product-listing-card-img-size-xs,
+            .sw-field-id-zen-product-listing-card-img-size-sm,
+            .sw-field-id-zen-product-listing-card-img-size-md,
+            .sw-field-id-zen-product-listing-card-img-size-lg,
+            .sw-field-id-zen-product-listing-card-img-size-xl,
+            .sw-field-id-zen-product-listing-card-product-price-unit,
+            .sw-field-id-zen-product-listing-card-actions-wishlist,
+            .sw-field-id-zen-product-listing-card-action-btn-main-product-variant,
+            .sw-field-id-zen-product-listing-card-action-btn-single-product-variant,
+            .sw-field-id-zen-product-listing-card-action-btn-advanced-prices-product,
+            .sw-field-id-zen-product-details-bg,
+            .sw-field-id-zen-product-details-buybox-sticky,
+            .sw-field-id-zen-product-details-manufacturer-link,
+            .sw-field-id-zen-product-gallery-grid-cover-full-width,
+            .sw-field-id-zen-product-gallery-grid-dynamic,
+            .sw-field-id-zen-product-gallery-sticky,
+            .sw-field-id-zen-product-gallery-slider-image-ratio,
+            .sw-field-id-zen-product-gallery-slider-min-height-mobile,
+            .sw-field-id-zen-product-gallery-slider-min-height-tablet,
+            .sw-field-id-zen-product-gallery-slider-gallery-image-ratio,
+            .sw-field-id-zen-product-detail-tabs-bg,
+            .sw-field-id-zen-product-tabs-bg,
+            .sw-field-id-zen-product-tabs-hover-bg,
+            .sw-field-id-zen-product-documents-tab-threshold
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    @include addIconBadge('exclamation', 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16" viewBox="0 0 16 16"><defs><path id="icons-solid-exclamationmark" d="M8 13c-.5523 0-1-.4477-1-1s.4477-1 1-1 1 .4477 1 1-.4477 1-1 1zM8 3c.5523 0 1 .4477 1 1v5c0 .5523-.4477 1-1 1s-1-.4477-1-1V4c0-.5523.4477-1 1-1z" /></defs><use xlink:href="%23icons-solid-exclamationmark" fill="%23189eff" fill-rule="evenodd" /></svg>');
+                }
+            }
+
+            // color adjustments
+            // add '⚠' into input field
+            .sw-field-id-zen-layout-container-width,
+            .sw-field-id-zen-header-style,
+            .sw-field-id-zen-top-bar-style
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    &::before {
+                        background: #303A4F;
+                        border-color: #303A4F;
+                    }
+                }
+            }
+
+            // add 'category svg' into input field
+            .sw-field-id-zen-main-navigation-subnavigation-style,
+            .sw-field-id-zen-main-navigation-icon,
+            .sw-field-id-zen-main-navigation-offcanvas-icon,
+            .sw-field-id-zen-flyout-navigation-category-images,
+            .sw-field-id-zen-flyout-navigation-icon,
+            .sw-field-id-zen-dropdown-navigation-icon,
+            .sw-field-id-zen-sidebar-navigation-icon,
+            .sw-field-id-zen-category-header-position,
+            .sw-field-id-zen-category-header-bg-opacity,
+            .sw-field-id-zen-category-nav-main-opacity,
+            .sw-field-id-zen-category-header-contrast,
+            .sw-field-id-zen-category-hero,
+            .sw-field-id-zen-category-image-contrast,
+            .sw-field-id-zen-category-image-opacity,
+            .sw-field-id-zen-category-image-attachment,
+            .sw-field-id-zen-category-image-position,
+            .sw-field-id-zen-product-listing-columns-xs,
+            .sw-field-id-zen-product-listing-columns-sm,
+            .sw-field-id-zen-product-listing-columns-md,
+            .sw-field-id-zen-product-listing-columns-lg,
+            .sw-field-id-zen-product-listing-columns-xl,
+            .sw-field-id-zen-product-listing-columns-sidebar-xs,
+            .sw-field-id-zen-product-listing-columns-sidebar-sm,
+            .sw-field-id-zen-product-listing-columns-sidebar-md,
+            .sw-field-id-zen-product-listing-columns-sidebar-lg,
+            .sw-field-id-zen-product-listing-columns-sidebar-xl,
+            .sw-field-id-zen-product-gallery-mode
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    @include addIconBadge('category', 'data:image/svg+xml,<svg id="meteor-icon-kit__regular-products" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 9C9.44771 9 9 9.44771 9 10V21C9 21.5523 9.44771 22 10 22H21C21.5523 22 22 21.5523 22 21V10C22 9.44771 21.5523 9 21 9H10ZM15 7V3C15 2.44772 14.5523 2 14 2H3C2.44772 2 2 2.44772 2 3V14C2 14.5523 2.44772 15 3 15H7V10C7 8.34315 8.34315 7 10 7H15ZM17 7H21C22.6569 7 24 8.34315 24 10V21C24 22.6569 22.6569 24 21 24H10C8.34315 24 7 22.6569 7 21V17H3C1.34315 17 0 15.6569 0 14V3C0 1.34315 1.34315 0 3 0H14C15.6569 0 17 1.34315 17 3V7Z" fill="%2357d9a3"></path></svg>');
+                }
+            }
+
+            // add 'mobile' badge into input field
+            .sw-field-id-zen-header-style-mobile,
+            .sw-field-id-zen-layout-padding-top-mobile,
+            .sw-field-id-zen-layout-padding-right-mobile,
+            .sw-field-id-zen-layout-padding-bottom-mobile,
+            .sw-field-id-zen-layout-padding-left-mobile,
+            .sw-field-id-zen-logo-size-mobile,
+            .sw-field-id-zen-header-height-mobile,
+            .sw-field-id-zen-header-padding-top-mobile,
+            .sw-field-id-zen-header-padding-bottom-mobile,
+            .sw-field-id-zen-search-width-mobile,
+            .sw-field-id-zen-service-navigation-mobile,
+            .sw-field-id-zen-main-navigation-offcanvas-icon,
+            .sw-field-id-zen-main-navigation-offcanvas-icon-size,
+            .sw-field-id-zen-footer-padding-top-mobile,
+            .sw-field-id-zen-footer-padding-bottom-mobile,
+            .sw-field-id-zen-product-gallery-slider-min-height-mobile,
+            .sw-field-id-zen-product-listing-card-actions-mobile,
+            .sw-field-id-zen-max-items-to-show-mobile-nav,
+            .sw-field-id-zen-product-detail-tabs-mode-mobile
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    @include addBadge('mobile');
+                }
+            }
+
+            // add 'offcanvas' badge into input field
+            .sw-field-id-zen-top-bar-offcanvas-logo-size
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    @include addBadge('offcanvas');
+                }
+            }
+
+            // color adjustments
+            // add 'mobile' badge into input field
+            .sw-field-id-zen-header-style-mobile,
+            .sw-field-id-zen-layout-padding-top-mobile,
+            .sw-field-id-zen-layout-padding-right-mobile,
+            .sw-field-id-zen-layout-padding-bottom-mobile,
+            .sw-field-id-zen-layout-padding-left-mobile,
+            .sw-field-id-zen-footer-col-headline-icon
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    &::after {
+                        background: #1f2533;
+                    }
+                }
+            }
+
+            // add 'tablet' badge into input field
+            .sw-field-id-zen-product-gallery-slider-min-height-tablet
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    @include addBadge('tablet');
+                }
+            }
+
+            // add ':hover' badge into input field
+            .sw-field-id-zen-header-hover-shadow,
+            .sw-field-id-zen-top-bar-hover-bg,
+            .sw-field-id-zen-top-bar-hover-color,
+            .sw-field-id-zen-shop-navigation-hover-bg,
+            .sw-field-id-zen-shop-navigation-hover-color,
+            .sw-field-id-zen-shop-navigation-cart-border-hover-color,
+            .sw-field-id-zen-shop-navigation-border-hover-color,
+            .sw-field-id-zen-shop-navigation-cart-hover-bg,
+            .sw-field-id-zen-shop-navigation-cart-hover-color,
+            .sw-field-id-zen-main-navigation-hover-bg,
+            .sw-field-id-zen-main-navigation-hover-color,
+            .sw-field-id-zen-flyout-navigation-category-hover-color,
+            .sw-field-id-zen-flyout-navigation-category-images-hover-bg,
+            .sw-field-id-zen-flyout-navigation-category-images-text-hover-color,
+            .sw-field-id-zen-flyout-navigation-category-images-border-hover,
+            .sw-field-id-zen-flyout-navigation-category-images-shadow-hover,
+            .sw-field-id-zen-dropdown-navigation-hover-bg,
+            .sw-field-id-zen-dropdown-navigation-hover-color,
+            .sw-field-id-zen-footer-hover-color,
+            .sw-field-id-zen-footer-hotline-column-hover-color,
+            .sw-field-id-zen-footer-social-column-hover-color,
+            .sw-field-id-zen-footer-newsletter-hover-color,
+            .sw-field-id-zen-footer-custom-column-hover-color,
+            .sw-field-id-zen-footer-custom-2-column-hover-color,
+            .sw-field-id-zen-footer-custom-3-column-hover-color,
+            .sw-field-id-zen-footer-payment-logos-column-hover-color,
+            .sw-field-id-zen-footer-shipping-logos-column-hover-color,
+            .sw-field-id-zen-footer-bottom-hover-color,
+            .sw-field-id-zen-sidebar-navigation-hover-bg,
+            .sw-field-id-zen-sidebar-navigation-hover-color,
+            .sw-field-id-zen-sidebar-navigation-border-hover-color,
+            .sw-field-id-zen-base-slider-controls-outside-hover-bg,
+            .sw-field-id-zen-base-slider-controls-outside-hover-color,
+            .sw-field-id-zen-base-slider-controls-dots-outside-hover-color,
+            .sw-field-id-zen-base-slider-controls-inside-hover-bg,
+            .sw-field-id-zen-base-slider-controls-inside-hover-color,
+            .sw-field-id-zen-base-slider-controls-dots-inside-hover-color,
+            .sw-field-id-zen-image-slider-controls-outside-hover-bg,
+            .sw-field-id-zen-image-slider-controls-outside-hover-color,
+            .sw-field-id-zen-image-slider-controls-dots-outside-hover-color,
+            .sw-field-id-zen-image-slider-controls-inside-hover-bg,
+            .sw-field-id-zen-image-slider-controls-inside-hover-color,
+            .sw-field-id-zen-image-slider-controls-dots-inside-hover-color,
+            .sw-field-id-zen-product-slider-controls-hover-bg,
+            .sw-field-id-zen-product-slider-controls-hover-color,
+            .sw-field-id-zen-pagination-hover-bg,
+            .sw-field-id-zen-pagination-hover-color,
+            .sw-field-id-zen-pagination-hover-border-color,
+            .sw-field-id-zen-breadcrumbs-hover-color,
+            .sw-field-id-zen-category-filter-hover-bg,
+            .sw-field-id-zen-category-filter-hover-color,
+            .sw-field-id-zen-category-filter-border-hover-color,
+            .sw-field-id-zen-product-listing-card-hover-shadow-color,
+            .sw-field-id-zen-product-listing-card-hover-shadow,
+            .sw-field-id-zen-product-listing-card-name-hover-color,
+            .sw-field-id-zen-product-configurator-hover-bg,
+            .sw-field-id-zen-product-configurator-hover-color,
+            .sw-field-id-zen-product-configurator-border-hover-color,
+            .sw-field-id-zen-product-tabs-hover-bg,
+            .sw-field-id-zen-product-tabs-hover-color
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    @include addStatusBadge(':hover');
+                }
+            }
+
+            // add ':focus' badge into input field
+            .sw-field-id-zen-search-focus-bg,
+            .sw-field-id-zen-search-focus-color,
+            .sw-field-id-zen-search-focus-border,
+            .sw-field-id-zen-footer-newsletter-field-focus-bg,
+            .sw-field-id-zen-footer-newsletter-field-focus-color,
+            .sw-field-id-zen-footer-newsletter-field-focus-border,
+            .sw-field-id-zen-input-focus-bg,
+            .sw-field-id-zen-input-focus-color,
+            .sw-field-id-zen-input-focus-border-color
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    @include addStatusBadge(':focus');
+                }
+            }
+
+            // add ':active' badge into input field
+            .sw-field-id-zen-main-navigation-active-font-weight,
+            .sw-field-id-zen-sidebar-navigation-font-weight-hover,
+            .sw-field-id-zen-category-filter-active-color,
+            .sw-field-id-zen-category-filter-border-active-color,
+            .sw-field-id-zen-category-filter-font-weight-active,
+            .sw-field-id-zen-category-filter-active-bg,
+            .sw-field-id-zen-pagination-active-bg,
+            .sw-field-id-zen-pagination-active-color,
+            .sw-field-id-zen-pagination-active-border-color
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    @include addStatusBadge(':active');
+                }
+            }
+
+            // add ':disabled' badge into input field
+            .sw-field-id-zen-pagination-disabled-bg,
+            .sw-field-id-zen-pagination-disabled-color,
+            .sw-field-id-zen-pagination-disabled-border-color
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    @include addStatusBadge(':disabled');
+                }
+            }
+
+            // add 'sticky' badge into input field
+            .sw-field-id-zen-header-sticky-shadow
+            {
+                .sw-inherit-wrapper__inheritance-label {
+                    @include addStatusBadge(':sticky');
+                }
+            }
+        }
+    }
+}

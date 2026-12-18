@@ -1,0 +1,10 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenFooterNavigation": {
+                "label": "Footer navigation",
+                "title": "Footer navigation"
+            }
+        }
+    }
+}

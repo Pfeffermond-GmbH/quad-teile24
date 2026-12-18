@@ -1,0 +1,17 @@
+.filter-rating-select-radio {
+    &:focus-visible ~ .filter-rating-select-item-label {
+        box-shadow: 0 0 $focus-ring-blur $focus-ring-width color-contrast($zen-category-filter-active-bg, $sw-color-brand-primary, $sw-text-color);
+
+        .filter-rating-select-item-label-text {
+            color: color-contrast($zen-category-filter-active-bg, $sw-color-brand-primary, $sw-text-color);
+        }
+    }
+}
+
+.filter-rating-select-item-label {
+    &:hover {
+        .filter-rating-select-item-label-text {
+            color: color-contrast($zen-category-filter-active-bg, $sw-color-brand-primary, $sw-text-color);
+        }
+    }
+}

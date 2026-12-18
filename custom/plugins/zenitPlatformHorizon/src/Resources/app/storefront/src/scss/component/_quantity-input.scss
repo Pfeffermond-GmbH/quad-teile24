@@ -1,0 +1,236 @@
+// quantity -/+ input style "default"
+.quantity-selector-group {
+    .quantity-selector-group-input {
+        min-width: 30px;
+        line-height: inherit;
+
+        @if $zen-layout-forms-style == "underlined" {
+            &:focus {
+                ~ .input-group-text {
+                    background-color: transparent;
+                }
+            }
+        }
+    }
+
+    // has pack-unit
+    &:has(.input-group-text) {
+        > .quantity-selector-group-input {
+            text-align: right;
+        }
+    }
+
+    .input-group-text {
+        color: $input-color;
+        background-color: $input-bg;
+        border: $input-border-width solid $input-border-color;
+        border-left: none;
+        overflow: hidden; // needed for ellipsis
+        flex: 1 1 auto;
+        width: 1%;
+
+        @if $zen-layout-forms-style == "underlined" {
+            border-radius: 0;
+            border-top: none;
+            border-right: none;
+            border-left: none;
+            border-bottom-width: 1px;
+            background-color: transparent;
+        }
+    }
+
+    .input-group-text-ellipsis {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        white-space: nowrap;
+    }
+
+    .input-group-text,
+    .quantity-selector-group-input {
+        @include transition($btn-transition);
+    }
+
+    .btn-outline-light {
+        --#{$prefix}btn-bg: #{$input-bg};
+        --#{$prefix}btn-color: #{$input-color};
+        --#{$prefix}btn-border-color: #{$input-border-color};
+        --#{$prefix}btn-hover-bg: #{if($zen-layout-forms-style == "underlined", transparent, $input-focus-bg)};
+        --#{$prefix}btn-hover-color: #{$input-focus-color};
+        --#{$prefix}btn-hover-border-color: #{$input-focus-border-color};
+        --#{$prefix}btn-active-bg: #{if($zen-layout-forms-style == "underlined", transparent, $input-focus-bg)};
+        --#{$prefix}btn-active-color: #{$input-focus-color};
+        --#{$prefix}btn-active-border-color: #{$input-focus-border-color};
+        @include border-radius($zen-layout-input-radius * 1px);
+        text-overflow: unset;
+        flex-shrink: 0; // prevent button from shrinking when packunit has long text
+
+        @if $zen-layout-forms-style == "underlined" {
+            border-radius: 0;
+            border-top: none;
+            border-right: none;
+            border-left: none;
+            border-bottom-width: 1px;
+            background-color: transparent;
+        }
+
+        .icon {
+            color: inherit;
+        }
+
+        &:hover,
+        &:active {
+            .icon {
+                color: var(--#{$prefix}btn-active-color);
+            }
+        }
+    }
+
+    &:hover,
+    &:has(input:focus) {
+        input:not(:disabled) {
+            background-color: if($zen-layout-forms-style == "underlined", transparent, $input-focus-bg);
+            color: $input-focus-color;
+            border-color: $input-focus-border-color;
+
+            ~ .input-group-text {
+                background-color: if($zen-layout-forms-style == "underlined", transparent, $input-focus-bg);
+                color: $input-focus-color;
+                border-color: $input-focus-border-color;
+            }
+        }
+
+        .btn-outline-light {
+            --#{$prefix}btn-bg: #{if($zen-layout-forms-style == "underlined", transparent, $input-focus-bg)};
+            --#{$prefix}btn-color: #{$input-focus-color};
+            --#{$prefix}btn-border-color: #{$input-focus-border-color};
+
+            .icon {
+                color: var(--#{$prefix}btn-active-color);
+            }
+        }
+    }
+}
+
+// quantity -/+ input style "input"
+@if $zen-buy-quantity-style == "input" {
+    .quantity-selector-group {
+        .quantity-selector-group-input {
+            @if $zen-layout-forms-style != "underlined" {
+                border: $input-border-width solid $input-border-color;
+            }
+        }
+
+        .input-group-text {
+            z-index: 10; // overlay input border
+        }
+
+        .btn-outline-light {
+            $contrast-color: if(is-transparent($zen-container-bg),
+                    color-contrast($body-bg, $sw-text-color, $zen-light-text-color),
+                    color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color));
+
+            --#{$prefix}btn-bg: transparent;
+            --#{$prefix}btn-color: #{$contrast-color};
+            --#{$prefix}btn-border-color: transparent;
+            --#{$prefix}btn-hover-bg: transparent;
+            --#{$prefix}btn-hover-color: #{$contrast-color};
+            --#{$prefix}btn-hover-border-color: transparent;
+            --#{$prefix}btn-active-bg: transparent;
+            --#{$prefix}btn-active-color: #{$contrast-color};
+            --#{$prefix}btn-active-border-color: transparent;
+            z-index: unset;
+
+            &:hover,
+            &:active {
+                .icon {
+                    color: var(--#{$prefix}btn-active-color);
+                }
+            }
+        }
+
+        @if $zen-layout-forms-style != "underlined" {
+            $validation-messages: "";
+            @each $state in map-keys($form-validation-states) {
+                $validation-messages: $validation-messages + ":not(." + unquote($state) + "-tooltip)" + ":not(." + unquote($state) + "-feedback)";
+            }
+
+            > .quantity-selector-group-input {
+                &:not(:first-child):not(.dropdown-menu)#{$validation-messages} {
+                    @include border-radius($zen-layout-input-radius * 1px);
+                }
+            }
+
+            // has pack-unit
+            &:has(.input-group-text) {
+                > .quantity-selector-group-input {
+                    &:not(:first-child):not(.dropdown-menu)#{$validation-messages} {
+                        @include border-end-radius(0);
+                    }
+                }
+            }
+
+            > .input-group-text {
+                &:not(:first-child):not(.dropdown-menu)#{$validation-messages} {
+                    @include border-end-radius($zen-layout-input-radius * 1px);
+                }
+            }
+        }
+
+        &:hover {
+            input:not(:disabled) {
+                background-color: if($zen-layout-forms-style == "underlined", transparent, $input-bg);
+                color: $input-color;
+                border-color: $input-border-color;
+
+                ~ .input-group-text {
+                    background-color: if($zen-layout-forms-style == "underlined", transparent, $input-bg);
+                    color: $input-color;
+                    border-color: $input-border-color;
+                }
+            }
+
+            .btn-outline-light {
+                $contrast-color: if(is-transparent($zen-container-bg),
+                        color-contrast($body-bg, $sw-text-color, $zen-light-text-color),
+                        color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color));
+
+                --#{$prefix}btn-bg: transparent;
+                --#{$prefix}btn-color: #{$contrast-color};
+                --#{$prefix}btn-border-color: transparent;
+
+                .icon {
+                    color: var(--#{$prefix}btn-color);
+                }
+            }
+        }
+
+        &:has(input:focus) {
+            input:not(:disabled) {
+                background-color: if($zen-layout-forms-style == "underlined", transparent, $input-focus-bg);
+                color: $input-focus-color;
+                border-color: $input-focus-border-color;
+
+                ~ .input-group-text {
+                    background-color: if($zen-layout-forms-style == "underlined", transparent, $input-focus-bg);
+                    color: $input-focus-color;
+                    border-color: $input-focus-border-color;
+                }
+            }
+
+            .btn-outline-light {
+                $contrast-color: if(is-transparent($zen-container-bg),
+                        color-contrast($body-bg, $sw-text-color, $zen-light-text-color),
+                        color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color));
+
+                --#{$prefix}btn-bg: transparent;
+                --#{$prefix}btn-color: #{$contrast-color};
+                --#{$prefix}btn-border-color: transparent;
+
+                .icon {
+                    color: var(--#{$prefix}btn-color);
+                }
+            }
+        }
+    }
+}

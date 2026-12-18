@@ -1,0 +1,13 @@
+{% sw_extends '@Storefront/storefront/component/review/review.html.twig' %}
+
+{% block utilities_offcanvas_close_text %}
+    <h4 data-id="off-canvas-headline" class="offcanvas-title">
+        {{ 'detail.tabsReview'|trans|sw_sanitize }}
+
+        {% if reviews %}
+            <span class="badge rounded-pill">
+                {{ reviews.total }}
+            </span>
+        {% endif %}
+    </h4>
+{% endblock %}

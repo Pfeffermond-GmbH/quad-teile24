@@ -1,0 +1,72 @@
+{% sw_extends '@Storefront/storefront/block/cms-block-gallery-buybox.html.twig' %}
+
+{# shopware-block: 56306a53bf932b793958fdb3bfd8ce560e8e1be8f7e34ae0e01c95d4c408b990@v6.6.6.1 #}
+{% block block_gallery_buybox %}
+    {% set galleryWidthConfig = theme_config('zen-product-gallery-slider-width')|default(7) %}
+    {% set buyboxWidthConfig = theme_config('zen-product-gallery-slider-width') ? 12 - theme_config('zen-product-gallery-slider-width') : 5 %}
+
+    {% set stickyGallery = theme_config('zen-product-gallery-sticky') %}
+    {% set stickyGalleryForced = theme_config('zen-product-gallery-sticky-forced') %}
+    {% set stickyBuybox = theme_config('zen-product-details-buybox-sticky') %}
+    {% set stickyBuyboxForced = theme_config('zen-product-details-buybox-sticky-forced') %}
+
+    {% if galleryWidthConfig > 6 %}
+        {% set columns = 1 %}
+    {% else %}
+        {% set columns = 2 %}
+    {% endif %}
+
+    {# shopware-block: bce1133930155fde27551a15af40011dfdb8dc0ae519ff601e449b519e4c49a1@v6.6.6.1 #}
+    {% block block_gallery_buybox_column_left %}
+        {% set element = block.slots.getSlot('left') %}
+        {% set config = element.fieldConfig.elements %}
+
+        {# ... @zenit - sticky js options #}
+        {% set stickyOptions = {
+            forced: stickyGalleryForced,
+            checkHeight: (stickyGallery and stickyBuybox) ? false : true
+        } %}
+
+        <div class="col-lg-7 col-xl-{{ galleryWidthConfig }} product-detail-media"
+            {% if stickyGallery %}
+                data-zen-sticky="true"
+                data-zen-sticky-options="{{ stickyOptions|json_encode }}"
+            {% endif %}
+             data-cms-element-id="{{ element.id }}">
+            {# ... @zenit - add fallbackImageTitle #}
+            {# shopware-block: bfc384b611f481cce4c325b4620eab1b7f9b54b40b88d4c158048b344fd8a53d@v6.6.6.1 #}
+            {% block block_gallery_buybox_column_left_inner %}
+                {% set product = product ?? page.product %}
+
+                {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing
+                    with {
+                    isProduct: config.sliderItems.value == 'product.media' and config.sliderItems.source == 'mapped',
+                    startIndexThumbnails: 1,
+                    startIndexSlider: 1,
+                    fallbackImageTitle: product.translated.name
+                } %}
+            {% endblock %}
+        </div>
+    {% endblock %}
+
+    {# shopware-block: efcea48dd3d26e26d37020ca2aaa489be516350dff2e2bd0dfb403f831b6dbd6@v6.6.6.1 #}
+    {% block block_gallery_buybox_column_right %}
+        {% set element = block.slots.getSlot('right') %}
+
+        {# ... @zenit - sticky js options #}
+        {% set stickyOptions = {
+            forced: stickyBuyboxForced,
+            checkHeight: (stickyGallery and stickyBuybox) ? false : true
+        } %}
+
+        <div class="col-lg-5 col-xl-{{ buyboxWidthConfig }} product-detail-buy"
+             data-cms-element-id="{{ element.id }}"
+             {% if stickyBuybox %}
+                data-zen-sticky="true"
+                data-zen-sticky-options="{{ stickyOptions|json_encode }}"
+             {% endif %}
+        >
+            {{ sw_block('block_gallery_buybox_column_right_inner') }}
+        </div>
+    {% endblock %}
+{% endblock %}

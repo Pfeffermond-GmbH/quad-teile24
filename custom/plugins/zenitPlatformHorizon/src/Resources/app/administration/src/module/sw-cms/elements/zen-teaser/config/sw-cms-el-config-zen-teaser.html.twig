@@ -1,0 +1,582 @@
+{% block sw_cms_element_zen_teaser_config %}
+    <div class="sw-cms-el-config-zen-teaser">
+        {% block sw_cms_element_zen_teaser_config_tabs %}
+            <mt-tabs
+                position-identifier="sw-cms-element-config-teaser"
+                class="sw-cms-el-config-zen-teaser__tabs"
+                :items="tabItems"
+                :default-item="defaultTabItem"
+                @new-item-active="setActiveTabItem"
+            />
+
+            {% block sw_cms_element_zen_teaser_config_content %}
+                <sw-container
+                v-if="activeTabItem === 'content'"
+                class="sw-cms-el-config-zen-teaser__tab-content zen-tabs-content"
+            >
+
+                {% block sw_cms_element_zen_teaser_config_content_text %}
+                <mt-text-field
+                    v-model="element.config.text.value"
+                    :label="$t('sw-cms.elements.zenTeaser.config.content.label.text')"
+                    :placeholder="$t('sw-cms.elements.zenTeaser.config.content.placeholder.text')"
+                />
+                {% endblock %}
+
+                {% block sw_cms_element_zen_teaser_config_content_media_upload %}
+                <sw-cms-mapping-field
+                    v-model:config="element.config.media"
+                    :label="$t('sw-cms.elements.zenTeaser.config.content.label.image')"
+                    value-types="entity"
+                    entity="media"
+                >
+                    <sw-media-upload-v2
+                        variant="regular"
+                        :upload-tag="uploadTag"
+                        :source="previewSource"
+                        :allow-multi-select="false"
+                        :default-folder="cmsPageState.pageEntityName"
+                        :caption="$t('sw-cms.elements.general.config.caption.mediaUpload')"
+                        @media-upload-sidebar-open="onOpenMediaModal"
+                        @media-upload-remove-image="onImageRemove"
+                    />
+
+                    <template #preview="{ demoValue }">
+                        <div class="sw-cms-el-config-zen-teaser__mapping-preview">
+                            <img
+                                v-if="demoValue.url"
+                                :src="demoValue.url"
+                                alt=""
+                            >
+                            <mt-banner
+                                v-else
+                                variant="info"
+                                class="sw-cms-el-config-zen-teaser__preview-info"
+                            >
+                                {{ $t('sw-cms.detail.label.mappingEmptyPreview') }}
+                            </mt-banner>
+                        </div>
+                    </template>
+                </sw-cms-mapping-field>
+
+                <sw-upload-listener
+                    :upload-tag="uploadTag"
+                    auto-upload
+                    @media-upload-finish="onImageUpload"
+                />
+                {% endblock %}
+
+                {% block sw_cms_element_zen_teaser_config_content_media_loading %}
+                    <mt-select
+                        v-model="element.config.lazyLoading.value"
+                        :label="$t('sw-cms.elements.zenTeaser.config.content.label.lazyLoading')"
+                        :help-text="$t('sw-cms.elements.zenTeaser.config.content.label.lazyLoadingHelpText')"
+                        :options="lazyLoadingOptions"
+                        hideClearableButton
+                    />
+                {% endblock %}
+
+                <div class="sw-cms-el-config-zen-teaser__media-options sw-cms-zen-settings-group-grid">
+                    {% block sw_cms_element_zen_teaser_config_content_media_decorative %}
+                        <mt-switch
+                            v-model="element.config.isDecorative.value"
+                            bordered
+                            :label="$t('sw-cms.elements.image.config.label.isDecorative')"
+                            :help-text="$t('sw-cms.elements.image.config.label.isDecorativeHelpText')"
+                            @update:model-value="onChangeIsDecorative"
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_teaser_config_content_media_use_fetch_priority %}
+                        <mt-switch
+                            v-model="element.config.useFetchPriority.value"
+                            bordered
+                            :label="$t('sw-cms.elements.zenTeaser.config.content.label.useFetchPriority')"
+                            :help-text="$t('sw-cms.elements.zenTeaser.config.content.label.useFetchPriorityHelpText')"
+                            @update:model-value="onChangeUseFetchPriority"
+                        />
+                    {% endblock %}
+                </div>
+
+                {% block sw_cms_element_zen_teaser_config_content_link %}
+                    <div class="sw-cms-el-config-zen-teaser__link">
+                        <sw-dynamic-url-field
+                            v-model:value="element.config.url.value"
+                        />
+
+                        <div class="sw-cms-zen-settings-group-grid">
+                            {# @deprecated tag:v6.8.0 - @zenit ...
+                            'sw-cms.elements.zenTeaser.config.content.label.ariaLabel' and
+                            'sw-cms.elements.zenTeaser.config.content.label.ariaLabelHelpText' will be removed.
+                            Only implemented for backwards compatibility.
+                            Change to 'sw-cms.elements.image.config.label.ariaLabel' and 'sw-cms.elements.image.config.label.ariaLabelHelpText'  (was introduced in 6.7.2.0).
+                            #}
+                            <mt-text-field
+                                v-model="element.config.ariaLabel.value"
+                                :label="$t('sw-cms.elements.zenTeaser.config.content.label.ariaLabel')"
+                                :help-text="$t('sw-cms.elements.zenTeaser.config.content.label.ariaLabelHelpText')"
+                            />
+
+                            <mt-switch
+                                v-model="element.config.newTab.value"
+                                bordered
+                                class="sw-cms-el-config-zen-teaser-default__link-tab"
+                                :label="$t('sw-cms.elements.zenTeaser.config.content.label.linkNewTab')"
+                            />
+                        </div>
+                    </div>
+                {% endblock %}
+
+                {% block sw_cms_element_zen_teaser_config_content_media_modal %}
+                <sw-media-modal-v2
+                    v-if="mediaModalIsOpen"
+                    variant="full"
+                    :caption="$t('sw-cms.elements.general.config.caption.mediaUpload')"
+                    :entity-context="cmsPageState.entityName"
+                    :allow-multi-select="false"
+                    :initial-folder-id="cmsPageState.defaultMediaFolderId"
+                    @media-upload-remove-image="onImageRemove"
+                    @media-modal-selection-change="onSelectionChanges"
+                    @modal-close="onCloseModal"
+                />
+                {% endblock %}
+
+                {% block sw_cms_element_zen_teaser_config_settings_hover %}
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTeaser.config.settings.headline.animation') }}</h3>
+                    <div class="sw-cms-el-config-zen-teaser__animation sw-cms-zen-settings-group-grid">
+                        <mt-select
+                            v-model="element.config.animationIn.value"
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.animationIn')"
+                            @update:model-value="onChangeAnimationInMode"
+                            :options="animationInOptions"
+                            hideClearableButton
+                        />
+
+                        <mt-select
+                            v-model="element.config.animationOut.value"
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.animationOut')"
+                            :disabled="element.config.animationIn.value === 'none'"
+                            :options="animationOutOptions"
+                            hideClearableButton
+                        />
+                    </div>
+                {% endblock %}
+
+                {% block sw_cms_element_zen_teaser_config_content_css_classes %}
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTeaser.config.content.headline.customClasses') }}</h3>
+                    <mt-text-field
+                        v-model="element.config.customClasses.value"
+                        :label="$t('sw-cms.elements.zenTeaser.config.content.label.customClasses')"
+                        :placeholder="$t('sw-cms.elements.zenTeaser.config.content.placeholder.customClasses')"
+                        :help-text="$t('sw-cms.elements.zenTeaser.config.content.label.customClassesHelpText')"
+                    />
+                {% endblock %}
+
+            </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_teaser_config_text_settings %}
+                <sw-container
+                    v-if="activeTabItem === 'contentSettings'"
+                    class="sw-cms-el-config-zen-teaser__tab-text-settings zen-tabs-content"
+                >
+
+                <h3>{{ $t('sw-cms.elements.zenTeaser.config.settings.headline.typography') }}</h3>
+                <div class="sw-cms-el-config-zen-teaser__font sw-cms-zen-settings-group-grid">
+                    {% block sw_cms_element_zen_teaser_config_settings_font_family %}
+                        <mt-select
+                            v-model="element.config.fontFamily.value"
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.fontFamily')"
+                            :options="fontFamilyOptions"
+                            hideClearableButton
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_teaser_config_settings_text_align %}
+                    <mt-select
+                        v-model="element.config.textAlign.value"
+                        :label="$t('sw-cms.elements.general.config.label.textAlign')"
+                        :options="textAlignOptions"
+                        hideClearableButton
+                    />
+                    {% endblock %}
+                </div>
+                <div class="sw-cms-el-config-zen-teaser__font sw-cms-zen-settings-group-grid">
+                    {% block sw_cms_element_zen_teaser_config_settings_font_size %}
+                    <mt-text-field
+                        v-model="element.config.fontSize.value"
+                        :label="$t('sw-cms.elements.zenTeaser.config.settings.label.fontSize')"
+                        :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.fontSize')"
+                    />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_teaser_config_settings_font_weight %}
+                    <mt-select
+                        v-model="element.config.fontWeight.value"
+                        :label="$t('sw-cms.elements.zenTeaser.config.settings.label.fontWeight')"
+                        :options="fontWeightOptions"
+                        hideClearableButton
+                    />
+                    {% endblock %}
+                </div>
+
+                <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTeaser.config.settings.headline.textElement') }}</h3>
+                <div class="sw-cms-el-config-zen-teaser__colors sw-cms-zen-settings-group-grid">
+                    {% block sw_cms_element_zen_teaser_config_settings_color %}
+                    <mt-colorpicker
+                        v-model="element.config.color.value"
+                        :label="$t('sw-cms.elements.zenTeaser.config.settings.label.color')"
+                        :z-index="1001"
+                        :alpha="false"
+                    />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_teaser_config_settings_background_color %}
+                    <mt-colorpicker
+                        v-model="element.config.backgroundColor.value"
+                        :label="$t('sw-cms.elements.zenTeaser.config.settings.label.backgroundColor')"
+                        :help-text="$t('sw-cms.elements.zenTeaser.config.settings.label.backgroundColorHelpText')"
+                        :z-index="1001"
+                        :alpha="true"
+                    />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_teaser_config_settings_background_blur %}
+                        <mt-text-field
+                            v-model="element.config.backgroundBlur.value"
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.backgroundBlur')"
+                            :help-text="$t('sw-cms.elements.zenTeaser.config.settings.label.backgroundBlurHelpText')"
+                        />
+                    {% endblock %}
+                </div>
+
+                <div class="sw-cms-el-config-zen-teaser__alignment sw-cms-zen-settings-group-grid">
+                    {% block sw_cms_element_zen_teaser_config_settings_horizontal_text_align %}
+                    <mt-select
+                        v-model="element.config.horizontalTextAlign.value"
+                        :label="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                        :options="horizontalTextAlignOptions"
+                        hideClearableButton
+                    />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_teaser_config_settings_vertical_text_align %}
+                        <mt-select
+                            v-model="element.config.verticalTextAlign.value"
+                            :label="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                            :options="verticalTextAlignOptions"
+                            hideClearableButton
+                        />
+                    {% endblock %}
+                </div>
+
+                <div class="sw-cms-el-config-zen-teaser__widths sw-cms-zen-settings-group-grid">
+                    {% block sw_cms_element_zen_teaser_config_settings_min_width %}
+                        <mt-text-field
+                            v-model="element.config.textMinWidth.value"
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textMinWidth')"
+                            :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textMinWidth')"
+                            :help-text="$t('sw-cms.elements.zenTeaser.config.settings.label.textMinWidthHelpText')"
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_teaser_config_settings_max_width %}
+                        <mt-text-field
+                            v-model="element.config.textMaxWidth.value"
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textMaxWidth')"
+                            :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textMaxWidth')"
+                            :help-text="$t('sw-cms.elements.zenTeaser.config.settings.label.textMaxWidthHelpText')"
+                        />
+                    {% endblock %}
+                </div>
+
+                <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTeaser.config.settings.headline.textAdvanced') }}</h3>
+                <div class="sw-cms-el-config-zen-teaser__spacings sw-cms-zen-settings-group-grid">
+                    {% block sw_cms_element_zen_teaser_config_settings_text_paddings %}
+                    <div class="sw-cms-el-config-zen-teaser__text-paddings sw-cms-zen-settings-group">
+                        <mt-switch
+                            v-model="element.config.textPaddings.value"
+                            bordered
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textPaddings')"
+                            :help-text="$t('sw-cms.elements.zenTeaser.config.settings.label.textPaddingsHelpText')"
+                            @update:model-value="onChangeTextPaddingsMode"
+                        />
+
+                        <template v-if="element.config.textPaddings.value">
+                            <div class="sw-cms-el-config-zen-teaser__text-paddings-inner sw-cms-zen-settings-group-grid--4">
+                                <mt-text-field
+                                    v-model="element.config.textPaddingTop.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textPaddingTop')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textPaddingTop')"
+                                />
+                                <mt-text-field
+                                    v-model="element.config.textPaddingRight.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textPaddingRight')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textPaddingRight')"
+                                />
+                                <mt-text-field
+                                    v-model="element.config.textPaddingBottom.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textPaddingBottom')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textPaddingBottom')"
+                                />
+                                <mt-text-field
+                                    v-model="element.config.textPaddingLeft.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textPaddingLeft')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textPaddingLeft')"
+                                />
+                            </div>
+                        </template>
+                    </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_teaser_config_settings_text_margins %}
+                    <div class="sw-cms-el-config-zen-teaser__text-margins sw-cms-zen-settings-group">
+                        <mt-switch
+                            v-model="element.config.textMargins.value"
+                            bordered
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textMargins')"
+                            :help-text="$t('sw-cms.elements.zenTeaser.config.settings.label.textMarginsHelpText')"
+                            @update:model-value="onChangeTextMarginsMode"
+                        />
+
+                        <template v-if="element.config.textMargins.value">
+                            <div class="sw-cms-el-config-zen-teaser__text-margins-inner sw-cms-zen-settings-group-grid--4">
+                                <mt-text-field
+                                    v-model="element.config.textMarginTop.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textMarginTop')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textMarginTop')"
+                                />
+                                <mt-text-field
+                                    v-model="element.config.textMarginRight.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textMarginRight')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textMarginRight')"
+                                />
+                                <mt-text-field
+                                    v-model="element.config.textMarginBottom.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textMarginBottom')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textMarginBottom')"
+                                />
+                                <mt-text-field
+                                    v-model="element.config.textMarginLeft.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textMarginLeft')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textMarginLeft')"
+                                />
+                            </div>
+                        </template>
+                    </div>
+                    {% endblock %}
+                </div>
+
+                {% block sw_cms_element_zen_teaser_config_settings_text_border_radius %}
+                <div class="sw-cms-el-config-zen-teaser__text-border-radius sw-cms-zen-settings-group">
+                    <mt-switch
+                        v-model="element.config.textBorderRadius.value"
+                        bordered
+                        :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textBorderRadius')"
+                        @@update:model-value="onChangeTextBorderRadiusMode"
+                    />
+
+                    <template v-if="element.config.textBorderRadius.value">
+                        <div class="sw-cms-el-config-zen-teaser__text-border-radius-inner sw-cms-zen-settings-group-grid--2">
+                            <mt-text-field
+                                v-model="element.config.textBorderRadiusTopLeft.value"
+                                :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textBorderRadiusTopLeft')"
+                                :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textBorderRadiusTopLeft')"
+                            />
+                            <mt-text-field
+                                v-model="element.config.textBorderRadiusTopRight.value"
+                                :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textBorderRadiusTopRight')"
+                                :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textBorderRadiusTopRight')"
+                            />
+                            <mt-text-field
+                                v-model="element.config.textBorderRadiusBottomLeft.value"
+                                :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textBorderRadiusBottomLeft')"
+                                :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textBorderRadiusBottomLeft')"
+                            />
+                            <mt-text-field
+                                v-model="element.config.textBorderRadiusBottomRight.value"
+                                :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textBorderRadiusBottomRight')"
+                                :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.textBorderRadiusBottomRight')"
+                            />
+                        </div>
+                    </template>
+                </div>
+                {% endblock %}
+
+                <div class="sw-cms-el-config-zen-teaser__text-animation sw-cms-zen-settings-group-grid">
+                    {% block sw_cms_element_zen_teaser_config_settings_text_animation %}
+                    <mt-select
+                        v-model="element.config.textHover.value"
+                        :label="$t('sw-cms.elements.zenTeaser.config.settings.label.textHover')"
+                        :options="textHoverOptions"
+                        hideClearableButton
+                    />
+                    {% endblock %}
+                </div>
+
+            </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_teaser_config_image_settings %}
+                <sw-container
+                    v-if="activeTabItem === 'basicSettings'"
+                    class="sw-cms-el-config-zen-teaser__tab-image-settings zen-tabs-content"
+                >
+
+                {% block sw_cms_element_zen_teaser_config_settings_display_mode %}
+                    <mt-select
+                        v-model="element.config.displayMode.value"
+                        class="sw-cms-el-config-zen-teaser__display-mode"
+                        :label="$t('sw-cms.elements.general.config.label.displayMode')"
+                        :help-text="$t('sw-cms.elements.general.config.helpText.displayMode')"
+                        @update:model-value="onChangeDisplayMode"
+                        :options="displayModeOptions"
+                        hideClearableButton
+                    />
+                {% endblock %}
+
+                <template v-if="element.config.displayMode.value === 'cover'">
+                    {% block sw_cms_element_zen_teaser_config_settings_min_height %}
+                        <mt-text-field
+                            v-model="element.config.minHeight.value"
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.minHeight')"
+                            :placeholder="$t('sw-cms.elements.zenTeaser.config.content.placeholder.enterMinHeight')"
+                            @update:model-value="onChangeMinHeight"
+                        />
+                    {% endblock %}
+                </template>
+
+                <h3>{{ $t('sw-cms.elements.zenTeaser.config.settings.headline.imageAlignment') }}</h3>
+                <div class="sw-cms-el-config-zen-teaser__image-alignment sw-cms-zen-settings-group-grid">
+                    {% block sw_cms_element_zen_search_banner_config_settings_horizontal_image_align %}
+                        <mt-select
+                            v-model="element.config.horizontalImageAlign.value"
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.horizontalImageAlign')"
+                            :placeholder="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                            :disabled="element.config.displayMode.value === 'standard' || element.config.displayMode.value === 'stretch'"
+                            :options="horizontalImageAlignOptions"
+                            hideClearableButton
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_search_banner_config_settings_vertical_image_align %}
+                        <mt-select
+                            v-model="element.config.verticalImageAlign.value"
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.verticalImageAlign')"
+                            :placeholder="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                            :disabled="element.config.displayMode.value === 'standard' || element.config.displayMode.value === 'stretch'"
+                            :options="verticalImageAlignOptions"
+                            hideClearableButton
+                        />
+                    {% endblock %}
+                </div>
+
+                <h3>{{ $t('sw-cms.elements.zenTeaser.config.settings.headline.elementAlignment') }}</h3>
+                <div class="sw-cms-el-config-zen-teaser__element-alignment sw-cms-zen-settings-group-grid">
+                {% block sw_cms_element_zen_teaser_config_settings_horizontal_align %}
+                    <mt-select
+                        v-model="element.config.horizontalAlign.value"
+                        :label="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                        :placeholder="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                        :disabled="element.config.displayMode.value === 'cover'"
+                        :options="horizontalAlignOptions"
+                        hideClearableButton
+                    />
+                {% endblock %}
+
+                {% block sw_cms_element_zen_teaser_config_settings_vertical_image_align %}
+                    <mt-select
+                        v-model="element.config.verticalAlign.value"
+                        :label="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                        :placeholder="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                        :disabled="element.config.displayMode.value === 'cover'"
+                        :options="verticalAlignOptions"
+                        hideClearableButton
+                    />
+                {% endblock %}
+                </div>
+
+                <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTeaser.config.settings.headline.imageAdvanced') }}</h3>
+                <div class="sw-cms-el-config-zen-teaser__advanced">
+                    {% block sw_cms_element_zen_teaser_config_settings_overlay %}
+                    <div class="sw-cms-el-config-zen-teaser__overlay sw-cms-zen-settings-group">
+                        <mt-switch
+                            v-model="element.config.overlay.value"
+                            bordered
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.overlay')"
+                            @update:model-value="onChangeOverlayMode"
+                        />
+
+                        <template v-if="element.config.overlay.value">
+                            <div class="sw-cms-el-config-zen-teaser__overlay-inner sw-cms-zen-settings-group-grid">
+                                {% block sw_cms_element_zen_teaser_config_settings_overlay_color %}
+                                    <mt-colorpicker
+                                        v-model="element.config.overlayColor.value"
+                                        :label="$t('sw-cms.elements.zenTeaser.config.settings.label.overlayColor')"
+                                        :z-index="1001"
+                                        :alpha="false"
+                                    />
+                                    <mt-text-field
+                                        v-model="element.config.overlayOpacity.value"
+                                        :label="$t('sw-cms.elements.zenTeaser.config.settings.label.overlayOpacity')"
+                                        :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.overlayOpacity')"
+                                    />
+                                {% endblock %}
+                            </div>
+                        </template>
+                    </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_teaser_config_settings_image_border_radius %}
+                    <div class="sw-cms-el-config-zen-teaser__image-border-radius sw-cms-zen-settings-group">
+                        <mt-switch
+                            v-model="element.config.imageBorderRadius.value"
+                            bordered
+                            :label="$t('sw-cms.elements.zenTeaser.config.settings.label.imageBorderRadius')"
+                            :help-text="$t('sw-cms.elements.zenTeaser.config.settings.label.imageBorderRadiusHelpText')"
+                            @update:model-value="onChangeImageBorderRadiusMode"
+                        />
+
+                        <template v-if="element.config.imageBorderRadius.value">
+                            <div class="sw-cms-el-config-zen-teaser__image-border-radius-inner sw-cms-zen-settings-group-grid--2">
+                                <mt-text-field
+                                    v-model="element.config.imageBorderRadiusTopLeft.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.imageBorderRadiusTopLeft')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.imageBorderRadiusTopLeft')"
+                                />
+                                <mt-text-field
+                                    v-model="element.config.imageBorderRadiusTopRight.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.imageBorderRadiusTopRight')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.imageBorderRadiusTopRight')"
+                                />
+                                <mt-text-field
+                                    v-model="element.config.imageBorderRadiusBottomLeft.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.imageBorderRadiusBottomLeft')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.imageBorderRadiusBottomLeft')"
+                                />
+                                <mt-text-field
+                                    v-model="element.config.imageBorderRadiusBottomRight.value"
+                                    :label="$t('sw-cms.elements.zenTeaser.config.settings.label.imageBorderRadiusBottomRight')"
+                                    :placeholder="$t('sw-cms.elements.zenTeaser.config.settings.label.imageBorderRadiusBottomRight')"
+                                />
+                            </div>
+                        </template>
+                    </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_teaser_config_settings_image_animation %}
+                        <div class="sw-cms-el-config-zen-teaser__image-animation">
+                            <mt-select
+                                v-model="element.config.imageHover.value"
+                                :label="$t('sw-cms.elements.zenTeaser.config.settings.label.imageHover')"
+                                :options="imageHoverOptions"
+                                hideClearableButton
+                            />
+                        </div>
+                    {% endblock %}
+                </div>
+            </sw-container>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

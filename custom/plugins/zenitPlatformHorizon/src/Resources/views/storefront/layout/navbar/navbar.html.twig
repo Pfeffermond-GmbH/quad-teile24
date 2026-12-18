@@ -1,0 +1,252 @@
+{% sw_extends "@Storefront/storefront/layout/navbar/navbar.html.twig" %}
+
+{# shopware-block: 43c08f3f242724ac004df4bfc11cd29df91d0b19b5644e0108f3f8df47e7dcca@v6.7.3.0 #}
+{% block layout_navbar %}
+    {# ... @zenit - search category icon media #}
+    {% set showMainNavigationIcon = theme_config('zen-main-navigation-icon') %}
+    {% set showDropdownNavigationIcon = theme_config('zen-dropdown-navigation-icon') %}
+    {% set showFlyoutNavigationIcon = theme_config('zen-flyout-navigation-icon') %}
+    {% set showCategoryIcon = showMainNavigationIcon or showDropdownNavigationIcon or showFlyoutNavigationIcon %}
+
+    {% if showCategoryIcon %}
+        {% set iconMediaCollection = context.context.extensions['zenitPlatformHorizon'].categoryIconMediaCollection ?? context.context.extensions['horizonCategoryIconMediaCollection'] %} {# ... @zenit - fallback app #}
+    {% endif %}
+
+    {% set navScrollerOptions = {
+        activeRootId: shopware.navigation.pathIdList[0] ?: shopware.navigation.id,
+    } %}
+
+    <div class="main-navigation"
+        {% if theme_config('zen-main-navigation-scroll') %}
+            data-zen-nav-scroller="true"
+            data-zen-nav-scroller-options="{{ navScrollerOptions|json_encode }}"
+        {% endif %}>
+        <div class="container">
+            {% set navbarOptions = {
+                pathIdList: shopware.navigation.pathIdList
+            } %}
+
+            {% block zen_layout_navbar_control_prev %}
+                {% if theme_config('zen-main-navigation-scroll') %}
+                    <button class="main-navigation-scroller-controls-prev" aria-label="{{ 'general.previous'|trans|striptags }}">
+                        {% block zen_layout_navbar_control_prev_icon %}
+                            {% sw_icon 'arrow-head-left' style { size: 'xs' } %}
+                        {% endblock %}
+                    </button>
+                {% endif %}
+            {% endblock %}
+
+            {# shopware-block: 309ff4eb1185bb93f2ca5c85e79f799b2e959a55a294758e1e0938b06c8a3402@v6.7.3.0 #}
+            {% block layout_navbar_nav_element %}
+                <nav class="navbar navbar-expand-lg main-navigation-menu"
+                     id="main-navigation-menu"
+                     itemscope="itemscope"
+                     itemtype="https://schema.org/SiteNavigationElement"
+                     data-navbar="true"
+                     data-navbar-options="{{ navbarOptions|json_encode }}"
+                     aria-label="{{ 'header.navigationAriaLabel'|trans|striptags }}">
+                    <div class="collapse navbar-collapse" id="main_nav">
+                        <ul class="navbar-nav main-navigation-menu-list{% if theme_config('zen-main-navigation-scroll') == 0 %} flex-wrap{% endif %}">
+                            {% set homeLabel = context.salesChannel.translated.homeName|default('general.homeLink'|trans) %}
+
+                            {# shopware-block: ebdfa6b8f00985b46818c2c9680343e655c1de6544acb76ba29ca51ddc772ffb@v6.7.0.0-rc4 #}
+                            {% block layout_navbar_menu_home %}
+                                {% if theme_config('zen-main-navigation-home') is same as (true) %}
+                                    {% if context.salesChannel.translated.homeEnabled %}
+                                        {# ... @zenit - remove unnecessary title tag because its same as conent #}
+                                        <li class="main-navigation-item">
+                                            <div class="nav-item nav-item-{{ context.salesChannel.navigationCategoryId }}">
+                                                <a class="nav-link main-navigation-link home-link root nav-item-{{ context.salesChannel.navigationCategoryId }}-link"
+                                                   href="{{ path('frontend.home.page') }}"
+                                                   itemprop="url"
+                                                   title="{{ homeLabel|striptags }}">
+
+                                                    {# ... @zenit - add data-hover for hover animations #}
+                                                    <div class="main-navigation-link-text{% if treeItem.children|length > 0 %} has-children{% endif %}" data-hover="{{ homeLabel|striptags }}">
+                                                        <span class="main-navigation-link-name" itemprop="name" data-hover="{{ homeLabel|striptags }}">{{ homeLabel|sw_sanitize }}</span>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        </li>
+                                    {% endif %}
+                                {% endif %}
+                            {% endblock %}
+
+                            {{ sw_block('layout_navbar_menu_items') }}
+                        </ul>
+                    </div>
+                </nav>
+            {% endblock %}
+
+            {% block zen_layout_navbar_control_next %}
+                {% if theme_config('zen-main-navigation-scroll') %}
+                    <button class="main-navigation-scroller-controls-next" aria-label="{{ 'general.next'|trans|striptags }}">
+                        {% block zen_layout_navbar_control_nexticon %}
+                            {% sw_icon 'arrow-head-right' style { size: 'xs' } %}
+                        {% endblock %}
+                    </button>
+                {% endif %}
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}
+
+{# shopware-block: 66150f1f512d3e2abbef95eed3d7b7c082d7e56c9a826071376954ec77f291ca@v6.7.3.0 #}
+{% block layout_navbar_menu_item %}
+    {% if not itemSkipped %}
+        {% set treeItemCustomFields = treeItem.category.translated.customFields %}
+        {% set subnavigationMode = treeItemCustomFields.zenit_horizon_navigation_subnavigation_style is empty or treeItemCustomFields.zenit_horizon_navigation_subnavigation_style == 'inherit'
+            ? theme_config('zen-main-navigation-subnavigation-style')
+            : treeItemCustomFields.zenit_horizon_navigation_subnavigation_style %}
+
+        {% set itemArrow %}
+            {% block zen_layout_navbar_menu_item_arrow_definition %}
+                {% if theme_config('zen-main-navigation-arrow') and treeItem.children|length > 0 %}
+                    {% sw_icon 'arrow-medium-down' style {
+                        pack: 'solid', size: 'xs', class: 'main-navigation-link-toggle'
+                    } %}
+                {% endif %}
+            {% endblock %}
+        {% endset %}
+
+        {% set itemBadge %}
+            {% block zen_layout_navbar_menu_item_badge_definition %}
+                {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {
+                    category: category,
+                } only %}
+            {% endblock %}
+        {% endset %}
+
+        {# ... @zenit - add navigation divider #}
+        {% block zen_layout_navbar_menu_item_divider %}
+            {% if (theme_config('zen-main-navigation-divider') != 0) %}
+                {% if ( theme_config('zen-main-navigation-home') is same as (true) and loop.index == 1 and context.salesChannel.translated.homeEnabled ) or loop.index > 1 %}
+                    <li class="main-navigation-divider" role="separator" aria-hidden="true"></li>
+                {% endif %}
+            {% endif %}
+        {% endblock %}
+
+        {# check if flyout images should be rendered #}
+        {% set showFlyoutImages = subnavigationMode == 'flyout' %}
+
+        {% if showFlyoutImages %}
+            {% set flyoutImageActive = treeItem.category.translated.customFields['zenit_horizon_navigation_flyout_category_media'] %}
+            {% set showFlyoutImages = (flyoutImageActive not in ['inherit', null])
+                ? (flyoutImageActive == 'active')
+                : theme_config('zen-flyout-navigation-category-images') %}
+        {% endif %}
+
+        <li class="main-navigation-item {{ subnavigationMode }}">
+            {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
+            {% if category.type != 'folder' %}
+                {% set seoUrl = category.seoUrl is defined and category.seoUrl ? category.seoUrl : seoUrl('frontend.navigation.page', { navigationId: category.id }) %}
+            {% endif %}
+
+            {% set openInNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
+
+            <div class="nav-item nav-item-{{ id }} {% if hasChildren %}dropdown position-static{% endif %}">
+                {# shopware-block: 501780511d4100e1f381475e98af94bf5399c066e39eb2302647fe8b2b4212d0@v6.7.3.0 #}
+                {% block layout_navbar_menu_item_link %}
+                    {# ... @zenit - changed category.type 'folder' item to div with tabindex="0" #}
+                    {% if category.type == 'folder' %}
+                        <div class="nav-link nav-item-{{ id }}-link root main-navigation-link{% if hasChildren %} dropdown-toggle{% endif %}"
+                            {% if hasChildren %}data-bs-toggle="dropdown"{% endif %}
+                            title="{{ name }}"
+                            tabindex="0"
+                        >
+                    {% else %}
+                        <a class="nav-link nav-item-{{ id }}-link root main-navigation-link{% if hasChildren %} dropdown-toggle{% endif %}"
+                            href="{{ seoUrl ?: '#' }}"
+                            {% if hasChildren %}data-bs-toggle="dropdown"{% endif %}
+                            {% if openInNewTab %}target="_blank"{% endif %}
+                            itemprop="url"
+                            title="{{ name }}"
+                        >
+                    {% endif %}
+
+                    {# shopware-block: 0cbb6903dac4d6166b413cf880cf75fe82c6684581cc19095c421d562226a36b@v6.7.3.0 #}
+                        {% block layout_navbar_menu_item_link_content %}
+                            {# ... @zenit - add data-hover for hover animations #}
+                            <div class="main-navigation-link-text{% if treeItem.children|length > 0 %} has-children{% endif %}" data-hover="{{ name }}">
+                                {# ... @zenit - add category icon media #}
+                                {% block zen_layout_navbar_menu_item_media_icon %}
+                                    {% if showMainNavigationIcon %}
+                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-icon.html.twig' with {
+                                            mediaCollection: iconMediaCollection,
+                                            id: treeItem.category.translated.customFields.zenit_horizon_navigation_icon_media,
+                                            class: 'main-navigation-link-icon-media',
+                                            size: theme_config('zen-main-navigation-icon-size')
+                                        } only %}
+                                    {% endif %}
+                                {% endblock %}
+
+                                <span class="main-navigation-link-name" data-hover="{{ name }}" itemprop="name">{{ name }}</span>
+
+                                {# ... @zenit - add navigation arrow #}
+                                {% block zen_layout_navbar_menu_item_arrow %}
+                                    {{ itemArrow }}
+                                {% endblock %}
+
+                                {# ... @zenit - add badge #}
+                                {% block zen_layout_navbar_menu_item_badge %}
+                                    {{ itemBadge }}
+                                {% endblock %}
+                            </div>
+                        {% endblock %}
+
+                    {% if category.type != 'folder' %}
+                        </a>
+                    {% else %}
+                        </div>
+                    {% endif %}
+                {% endblock %}
+
+                {% if hasChildren %}
+                    {# shopware-block: 4f9a7b299d4b0d6113cce57e1b7d2cf31d14f00cf0206b956a855ed70d8cd1d1@v6.7.3.0 #}
+                    {% block layout_navbar_menu_item_children %}
+                        {% if subnavigationMode == 'flyout' %}
+                            {# ... @zenit - changed p-4 to py-0 because of container and overflow cutting shadows #}
+                            <div class="dropdown-menu js-flyout w-100 py-0 shadow">
+                                {% set navigationMaxDepth = (theme_config('zen-flyout-navigation-max-depth') is not null) ? theme_config('zen-flyout-navigation-max-depth') : context.salesChannel.navigationCategoryDepth %}
+
+                                {% if navigationMaxDepth > 0 %}
+                                    {% sw_include '@Storefront/storefront/layout/navbar/content.html.twig' with {
+                                        themeIconConfig: themeIconConfig,
+                                        navigationTree: treeItem,
+                                        level: level+1,
+                                        page: page,
+                                        showCategoryIcon: showFlyoutNavigationIcon,
+                                        iconMediaCollection: iconMediaCollection,
+                                        showFlyoutImages: showFlyoutImages
+                                    } only %}
+                                {% endif %}
+                            </div>
+                        {% endif %}
+
+                        {# ... @zenit - add dropdown menu #}
+                        {% block zen_layout_navbar_menu_dropdown %}
+                            {% if subnavigationMode == 'dropdown' %}
+                                <ul class="dropdown-menu js-dropdown is-level-0 shadow">
+                                    {% set navigationMaxDepth = (theme_config('zen-dropdown-navigation-max-depth') is not null) ? theme_config('zen-dropdown-navigation-max-depth') : context.salesChannel.navigationCategoryDepth %}
+
+                                    {% if navigationMaxDepth > 0 %}
+                                        {% block zen_layout_navbar_menu_dropdown_include %}
+                                            {% sw_include '@zenitPlatformHorizon/storefront/layout/navbar/zen-dropdown-content.html.twig' with {
+                                                themeIconConfig: themeIconConfig,
+                                                navigationTree: treeItem,
+                                                level: level+1,
+                                                page: page,
+                                                showCategoryIcon: showDropdownNavigationIcon,
+                                                iconMediaCollection: iconMediaCollection
+                                            } only %}
+                                        {% endblock %}
+                                    {% endif %}
+                                </ul>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                {% endif %}
+            </div>
+        </li>
+    {% endif %}
+{% endblock %}

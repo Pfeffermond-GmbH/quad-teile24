@@ -1,0 +1,10 @@
+.magnifier-zoom-image {
+    @if is-not-transparent($zen-product-details-bg) {
+        background-color: $zen-product-details-bg;
+    } @else if is-not-transparent($zen-container-bg) {
+        background-color: $zen-container-bg;
+    } @else {
+        background-color: $sw-background-color;
+    }
+}
+

@@ -1,0 +1,14 @@
+{% block sw_cms_block_zen_grid_24_24_24_24_24 %}
+    <div class="sw-cms-block-zen-grid-24-24-24-24-24">
+        <div
+            class="sw-cms-block-zen-grid-24-24-24-24-24__row"
+            :style="style"
+        >
+            <slot name="col1">{% block sw_cms_block_zen_grid_24_24_24_24_24_col_1 %}{% endblock %}</slot>
+            <slot name="col2">{% block sw_cms_block_zen_grid_24_24_24_24_24_col_2 %}{% endblock %}</slot>
+            <slot name="col3">{% block sw_cms_block_zen_grid_24_24_24_24_24_col_3 %}{% endblock %}</slot>
+            <slot name="col4">{% block sw_cms_block_zen_grid_24_24_24_24_24_col_4 %}{% endblock %}</slot>
+            <slot name="col5">{% block sw_cms_block_zen_grid_24_24_24_24_24_col_5 %}{% endblock %}</slot>
+        </div>
+    </div>
+{% endblock %}

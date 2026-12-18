@@ -1,0 +1,10 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenGridPlaceholder": {
+                "label": "Placeholder",
+                "addElement": "Add element"
+            }
+        }
+    }
+}

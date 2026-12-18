@@ -1,0 +1,3 @@
+@function ensure-contrast($bg, $preferred, $min, $alt) {
+    @return if(contrast-ratio($bg, $preferred) >= $min, $preferred, $alt);
+}

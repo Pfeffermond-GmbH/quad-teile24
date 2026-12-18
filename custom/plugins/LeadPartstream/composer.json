@@ -1,0 +1,27 @@
+{
+    "name": "lead/lead-partstream",
+    "description": "Partstream Integration",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "shopware/core": "^6.6 || ^6.7"
+    },
+    "extra": {
+        "shopware-plugin-class": "Lead\\Partstream\\LeadPartstream",
+        "label": {
+            "de-DE": "Partstream Integration",
+            "en-GB": "Partstream Integration"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Lead\\Partstream\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Lead\\Partstream\\Tests\\": "tests/"
+        }
+    }
+}

@@ -1,0 +1,276 @@
+.card-tabs {
+    .product-detail-tab-navigation {
+        padding: 0;
+    }
+
+    .product-detail-tab-navigation-icon {
+        .icon {
+            @include text-color-contrast;
+        }
+    }
+}
+
+// video
+.product-video {
+    margin-bottom: $spacer-lg;
+    max-width: px($zen-layout-container-width);
+
+    .product-detail-video-placeholder {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        border: 0 none;
+        background: $gray-500;
+
+        .element-loader-backdrop {
+            p {
+                color: $sw-text-color;
+            }
+        }
+    }
+}
+
+.product-detail-video-placeholder-element {
+    .product-detail-video-placeholder-img {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        object-fit: cover;
+    }
+
+    .icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: $white;
+    }
+
+    .icon-fluid {
+        max-width: 15%;
+    }
+}
+
+.video-backdrop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: $spacer;
+
+    @include media-breakpoint-up(lg) {
+        padding: $spacer-xl;
+    }
+
+    > div {
+        background: rgba(255, 255, 255, 0.9);
+        max-width: 800px;
+        padding: $spacer;
+        @include border-radius($zen-layout-element-radius * 1px);
+
+        @include media-breakpoint-up(lg) {
+            padding: $spacer-xl;
+        }
+    }
+
+    p {
+        @include media-breakpoint-down(sm) {
+            @include font-size($font-size-sm);
+        }
+    }
+}
+
+// documents
+.product-detail-documents {
+    > img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .documents-embed {
+        margin-bottom: $spacer-xl;
+
+        &::before {
+            padding-top: 75vh;
+        }
+    }
+}
+
+.product-detail-documents-embed-placeholder {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border: 0 none;
+    background: $gray-500;
+}
+
+.product-detail-documents-embed-placeholder-element {
+    .icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: $white;
+    }
+
+    .icon-fluid {
+        max-width: 15%;
+    }
+}
+
+.product-detail-documents-embed__backdrop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: $spacer;
+
+    @include media-breakpoint-up(lg) {
+        padding: $spacer-xl;
+    }
+
+    > div {
+        background: rgba(255, 255, 255, 0.5);
+        padding: $spacer;
+        max-width: 800px;
+        @include border-radius($zen-layout-element-radius * 1px);
+    }
+
+    p {
+        @include media-breakpoint-down(sm) {
+            @include font-size($font-size-sm);
+        }
+    }
+}
+
+// documents
+.product-detail-documents {
+    margin-bottom: $spacer;
+}
+
+.product-detail-documents-card {
+    // set contrastBackground
+    $contrastBackground: if(is-not-transparent($zen-container-bg), $zen-container-bg, $body-bg);
+    $contrastBackground: if(is-not-transparent($zen-product-detail-tabs-bg), $zen-product-detail-tabs-bg, $contrastBackground);
+    $contrastBackground: if(is-not-transparent($zen-product-tabs-content-bg), $zen-product-tabs-content-bg, $contrastBackground);
+    $contrastColor: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
+
+    --#{$prefix}card-spacer-y: .5rem;
+    --#{$prefix}card-spacer-x: .5rem;
+    --#{$prefix}card-color: #{$contrastColor};
+
+    @if (contrast-ratio($contrastBackground, $white) >= $min-contrast-ratio) {
+        --#{$zen-prefix}card-bg: rgba(255,255,255,.05);
+        --#{$zen-prefix}card-hover-bg: rgba(255,255,255,.075);
+    } @else {
+        --#{$zen-prefix}card-bg: rgba(0,0,0,.05);
+        --#{$zen-prefix}card-hover-bg: rgba(0,0,0,.075);
+    }
+
+    @include transition($btn-transition);
+    background: var(--#{$zen-prefix}card-bg);
+    box-shadow: 0 0 0 0 var(--#{$zen-prefix}card-bg);
+    color: var(--#{$prefix}card-color);
+
+    .icon {
+        color: inherit;
+    }
+
+    &:hover {
+        background: var(--#{$zen-prefix}card-hover-bg);
+        box-shadow: 0 0 0 .2rem var(--#{$zen-prefix}card-hover-bg);
+    }
+
+    .card-body {
+        padding-top: var(--#{$prefix}card-spacer-y);
+    }
+}
+
+.product-detail-documents-list {
+    // set contrastBackground
+    $contrastBackground: if(is-not-transparent($zen-container-bg), $zen-container-bg, $body-bg);
+    $contrastBackground: if(is-not-transparent($zen-product-detail-tabs-bg), $zen-product-detail-tabs-bg, $contrastBackground);
+    $contrastBackground: if(is-not-transparent($zen-product-tabs-content-bg), $zen-product-tabs-content-bg, $contrastBackground);
+    $contrastColor: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
+
+    --#{$prefix}list-group-color: #{$contrastColor};
+
+    .icon {
+        color: inherit;
+
+        > svg {
+            top: 0;
+        }
+    }
+}
+
+.product-detail-documents-table {
+    // set contrastBackground
+    $contrastBackground: if(is-not-transparent($zen-container-bg), $zen-container-bg, $body-bg);
+    $contrastBackground: if(is-not-transparent($zen-product-detail-tabs-bg), $zen-product-detail-tabs-bg, $contrastBackground);
+    $contrastBackground: if(is-not-transparent($zen-product-tabs-content-bg), $zen-product-tabs-content-bg, $contrastBackground);
+    $contrastColor: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
+
+    --#{$prefix}emphasis-color-rgb: #{to-rgb($contrastColor)};
+    --#{$prefix}table-bg: #{$contrastBackground};
+    --#{$prefix}table-color: #{$contrastColor};
+    --#{$prefix}table-striped-color: #{$contrastColor};
+    word-break: initial;
+
+    .icon {
+        color: inherit;
+    }
+
+    td {
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .documents-label {
+        width: 100%;
+        white-space: normal;
+    }
+}
+
+// manufacturer
+.product-detail-manufacturer {
+    display: flex;
+    flex-direction: column;
+
+    @include media-breakpoint-up(md) {
+        flex-direction: row;
+    }
+}
+
+// properties
+.product-detail-properties-table {
+    // set contrastBackground
+    $contrastBackground: if(is-not-transparent($zen-container-bg), $zen-container-bg, $body-bg);
+    $contrastBackground: if(is-not-transparent($zen-product-detail-tabs-bg), $zen-product-detail-tabs-bg, $contrastBackground);
+    $contrastBackground: if(is-not-transparent($zen-product-tabs-content-bg), $zen-product-tabs-content-bg, $contrastBackground);
+    $contrastColor: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
+
+    --#{$prefix}emphasis-color-rgb: #{to-rgb($contrastColor)};
+    --#{$prefix}table-bg: #{$contrastBackground};
+    --#{$prefix}table-color: #{$contrastColor};
+    --#{$prefix}table-striped-color: #{$contrastColor};
+    word-break: initial;
+}
+
+@include media-breakpoint-up(sm) {
+    .product-detail-tabs .offcanvas-title {
+        display: none;
+    }
+}

@@ -1,0 +1,18 @@
+{% sw_extends '@Storefront/storefront/layout/footer/footer-minimal.html.twig' %}
+
+{% block zen_layout_footer_bottom_vat %}
+    {% if footer.serviceMenu.elements is not empty and theme_config('zen-footer-bottom-vat-notice')|default(false) is not same as (false)%}
+        {{ sw_block('layout_footer_vat') }}
+    {% endif %}
+{% endblock %}
+
+{% block layout_footer_service_menu %}
+    {% if footer.serviceMenu.elements is not empty %}
+        {{ sw_block('layout_footer_service_menu_content') }}
+    {% elseif theme_config('zen-footer-bottom-vat-notice') is not same as (false) %}
+        {{ sw_block('layout_footer_vat') }}
+    {% endif %}
+{% endblock %}
+
+{% block layout_footer_payment_shipping_logos %}
+{% endblock %}

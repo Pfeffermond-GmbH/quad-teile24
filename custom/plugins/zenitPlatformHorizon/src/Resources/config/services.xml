@@ -1,0 +1,89 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <service id="zenit\PlatformHorizon\Subscriber\StorefrontRenderSubscriber">
+            <argument type="service" id="Shopware\Storefront\Theme\ThemeConfigValueAccessor" />
+            <argument type="service" id="zenit\PlatformHorizon\Service\CategoryIconMediaService"/>
+            <argument type="service" id="category.repository"/>
+            <argument type="service" id="theme.repository"/>
+            <argument type="service" id="sales_channel.repository"/>
+            <argument type="service" id="zenit\PlatformHorizon\Twig\GetCategoryById"/>
+
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Subscriber\ProductListingSubscriber">
+            <argument type="service" id="Shopware\Storefront\Theme\ThemeConfigValueAccessor" />
+            <argument type="service" id="theme.repository"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Subscriber\UnusedMediaSubscriber">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Subscriber\QuickViewSubscriber">
+            <argument type="service" id="Shopware\Core\Content\Product\SalesChannel\Detail\ProductDetailRoute"/>
+            <argument type="service" id="Swag\PayPal\Checkout\ExpressCheckout\Service\PayPalExpressCheckoutDataService" on-invalid="null"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Subscriber\SearchCategoryFilterSubscriber">
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Framework\Cookie\CustomCookieProvider"
+                 decorates="Shopware\Storefront\Framework\Cookie\CookieProviderInterface">
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService" />
+            <argument type="service" id="zenit\PlatformHorizon\Framework\Cookie\CustomCookieProvider.inner" />
+        </service>
+
+        <service id="zenit\PlatformHorizon\Storefront\Controller\QuickViewController" public="true">
+            <argument type="service" id="Shopware\Storefront\Page\Product\QuickView\MinimalQuickViewPageLoader"/>
+            <argument type="service" id="Shopware\Core\Content\Product\SalesChannel\FindVariant\FindProductVariantRoute"/>
+
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+
+            <tag name="controller.service_arguments"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Core\Content\Code\Cms\CodeCmsElementDataResolver" public="true">
+            <argument type="service" id="Shopware\Core\Content\Cms\DataResolver\Element\HtmlCmsElementResolver"/>
+            <tag name="shopware.cms.data_resolver" />
+        </service>
+
+        <service id="zenit\PlatformHorizon\Administration\Controller\ThemeConfigPresetController" public="true">
+            <argument type="service" id="media.repository"/>
+            <argument type="service" id="media_folder.repository"/>
+            <argument type="service" id="Shopware\Core\Content\Media\File\FileSaver"/>
+            <argument>%kernel.project_dir%</argument>
+        </service>
+
+        <service id="Twig\Extension\StringLoaderExtension">
+            <tag name="twig.extension"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Twig\GetCategoryById" public="true">
+            <argument type="service" id="category.repository"/>
+            <argument type="service" id="sales_channel.repository"/>
+            <argument type="service" id="swag_dynamic_access_category_rule.repository" on-invalid="null"/>
+            <tag name="twig.extension"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Twig\GetCustomFieldNameById" public="true">
+            <argument type="service" id="custom_field.repository"/>
+            <tag name="twig.extension"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\CategoryIconMediaService" public="true">
+            <argument type="service" id="media.repository" />
+        </service>
+    </services>
+</container>

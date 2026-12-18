@@ -1,0 +1,45 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenCode": {
+                "label": "Code",
+                "preview": {
+                    "label": "HTML/Twig, CSS, JS"
+                },
+                "component": {
+                    "contentHTML": {
+                        "label": "HTML/Twig"
+                    },
+                    "contentCSS": {
+                        "label": "CSS"
+                    },
+                    "contentJS": {
+                        "label": "JS"
+                    }
+                },
+                "config": {
+                    "tab": {
+                        "contentHTML": "HTML/Twig",
+                        "contentCSS": "CSS",
+                        "contentJS": "JS"
+                    },
+                    "content": {
+                        "truncateLength": {
+                            "label": "Preview character length",
+                            "placeholder": "Truncates the preview in the administration based on the specified length."
+                        },
+                        "contentHTML": {
+                            "label": "HTML/Twig"
+                        },
+                        "contentCSS": {
+                            "label": "CSS"
+                        },
+                        "contentJS": {
+                            "label": "JS"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

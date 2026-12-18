@@ -1,0 +1,31 @@
+/*
+Theme variables
+==================================================
+Contains the overrides to all variables that the theme uses.
+*/
+
+/*
+ * Variables, Mixins, Functions
+ * ---------------------------- */
+@import '~vendor/bootstrap/scss/functions'; // needed to use bootstraps contrast functions in overrides
+@import 'abstract/utilities/is-transparent';
+@import 'abstract/utilities/is-not-transparent';
+@import 'abstract/utilities/strip-unit'; // order! will be used in the following imports!
+@import 'abstract/utilities/percent';
+@import 'abstract/utilities/rem';
+@import 'abstract/utilities/px';
+@import 'abstract/utilities/vh';
+@import 'abstract/utilities/rem-to-px';
+@import 'abstract/utilities/opacity';
+@import 'abstract/utilities/to-string';
+@import 'abstract/utilities/str-replace';
+@import 'abstract/utilities/str-split';
+@import 'abstract/utilities/get-fontstyles';
+@import 'abstract/utilities/get-fontfamilies';
+@import 'abstract/utilities/get-fontname';
+@import 'abstract/utilities/font-face';
+@import 'abstract/utilities/ensure-contrast';
+
+@import 'abstract/overrides/theme';
+@import 'abstract/overrides/custom';
+@import 'abstract/overrides/dark';

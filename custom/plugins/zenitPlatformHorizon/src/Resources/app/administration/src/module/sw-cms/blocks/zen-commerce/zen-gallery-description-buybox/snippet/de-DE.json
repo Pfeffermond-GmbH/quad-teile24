@@ -1,0 +1,9 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenGalleryDescriptionBuyBox": {
+                "label": "Galerie und Buybox mit Beschreibung"
+            }
+        }
+    }
+}

@@ -1,0 +1,81 @@
+{% sw_extends "@Storefront/storefront/layout/navbar/content.html.twig" %}
+
+{% block layout_navbar_content %}
+    {% set category = navigationTree.category %}
+    {% set name = category.translated.name %}
+
+    {# ... @zenit - added container #}
+    <div class="container">
+        {# shopware-block: bec85c2e44501e69afec5f20d5bea8cd354ea12a8b8ea3550246d86f409fc6e9@v6.7.0.0-rc3 #}
+        {% block layout_navbar_content_row %}
+            <div class="row navigation-flyout-bar{% if not theme_config('zen-flyout-navigation-header') %} zen-visually-hidden-focusable{% endif %}">
+                {{ sw_block('layout_navbar_content_row_category') }}
+
+                {{ sw_block('layout_navbar_content_row_close') }}
+            </div>
+        {% endblock %}
+
+        {# shopware-block: ef497b62382f9ace490f1a1b216090cc7fc47284ae3155c45eeec669159a9e22@v6.7.1.0 #}
+        {% block layout_navbar_content_row_content %}
+            {# ... @zenit - we need tabindex="-1" because the content may be scrollable, but it should not be focused as a whole #}
+            <div class="row navigation-flyout-content py-4" tabindex="-1">
+                {# shopware-block: a9a3d18851316805f7c4112b0b90f08432f3d7e15188ee6c5cdd127f316dd5dd@v6.7.0.0-rc3 #}
+                {% block layout_navbar_content_row_content_categories %}
+                    <div class="{% if category.media and theme_config('zen-flyout-navigation-teaser') %}col-8 col-xl-9{% else %}col{% endif %}">
+                        <div class="navigation-flyout-categories">
+                            {# shopware-block: fa783f635dc5d2b9818aef0d673fc05c6b6b42d4df7e0729f0d0b2d726252951@v6.7.0.0-rc3 #}
+                            {% block layout_navbar_content_row_content_categories_recoursion %}
+                                {# ... @zenit - add showCategoryIcon and iconMediaCollection #}
+                                {% sw_include '@Storefront/storefront/layout/navbar/categories.html.twig' with {
+                                    navigationTree: navigationTree.children,
+                                    navigationMedia: category.media,
+                                    category: category,
+                                    page: page,
+                                    showCategoryIcon: showCategoryIcon,
+                                    iconMediaCollection: iconMediaCollection,
+                                    showFlyoutImages: showFlyoutImages
+                                } only %}
+                            {% endblock %}
+                        </div>
+                    </div>
+                {% endblock %}
+
+                {# shopware-block: 4d4c3272cb53eeb1ee2f55ec40f69523bf9d1916e9204197d1e4cf138538f800@v6.7.1.0 #}
+                {% block layout_navbar_content_row_content_teaser %}
+                    {% if theme_config('zen-flyout-navigation-teaser') %}
+                        {{ parent() }}
+                    {% endif %}
+                {% endblock %}
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}
+
+{# shopware-block: c60e616e97b21c0c95ec10a29d51fa9fed2be79f0add9f0c6ebbe1dde3957625@v6.7.1.0 #}
+{% block layout_navbar_content_row_content_teaser_image %}
+    {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
+    {% set categoryUrl = category.seoUrl is defined and category.seoUrl ? category.seoUrl : category_url(category) %}
+    {% set openInNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
+
+    {# ... @zenit - enables lazy loading for images #}
+    <a class="navigation-flyout-teaser-image-container"
+       href="{{ categoryUrl }}"
+       {% if openInNewTab %}target="_blank"
+       {% if category.linkType == 'external' %}rel="noopener noreferrer"{% endif %}
+        {% endif %}
+       title="{{ name }}">
+        {% sw_thumbnails 'navigation-flyout-teaser-image-thumbnails' with {
+            media: category.media,
+            sizes: {
+                default: '310px'
+            },
+            attributes: {
+                class: 'navigation-flyout-teaser-image img-fluid',
+                alt: (category.media.translated.alt|default(category.media.fileName)),
+                title: (category.media.translated.title|default(category.media.fileName)),
+                'data-object-fit': 'cover',
+                loading: config('zenitPlatformHorizon.config.lazyloading') ? 'lazy' : 'eager'
+            }
+        } %}
+    </a>
+{% endblock %}

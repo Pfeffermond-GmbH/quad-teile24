@@ -1,0 +1,23 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-product-listing.html.twig' %}
+
+{# shopware-block: 811d2f03e69260a6de1ccffb38a108e2346d5fcddef134ebab7a2365a547c61c@v6.6.6.1 #}
+{% block element_product_listing_wrapper %}
+    {# ... @zenit - add scroll listing animaton here instead in listing.html.twig
+    to prevent invisible products if any other extension uses listing.html.twig in another context #}
+    {% if theme_config('zen-layout-scroll-listing-animation') %}
+        {% set scrollAnimationClasses = 'zen-animate-listing' %}
+    {% endif %}
+
+    {# ... @zenit - add scrollAnimationClasses #}
+    {% sw_include '@Storefront/storefront/component/product/listing.html.twig' with {
+        searchResult: searchResult,
+        dataUrl: dataUrl,
+        filterUrl: filterUrl,
+        params: params,
+        sidebar: sidebar,
+        boxLayout: element.translated.config.boxLayout.value,
+        displayMode: element.translated.config.displayMode.value,
+        ariaLiveUpdates: true,
+        scrollAnimationClasses: scrollAnimationClasses
+    } %}
+{% endblock %}

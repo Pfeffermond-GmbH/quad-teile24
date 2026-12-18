@@ -1,0 +1,29 @@
+{% block sw_cms_element_zen_code_preview %}
+    <div class="sw-cms-el-preview-zen-code">
+        <h4 class="sw-cms-el-preview-zen-code-headline">
+            {{ $t('sw-cms.elements.zenCode.preview.label') }}
+        </h4>
+        <div class="sw-cms-el-preview-zen-code__wrapper">
+            <div class="sw-cms-el-preview-zen-code__icon_col">
+                <mt-icon
+                    name="regular-code"
+                    class="sw-cms-el-preview-zen-code__icon"
+                    size="32px"
+                />
+            </div>
+            <div class="sw-cms-el-preview-zen-code__text_col">
+                <div class="sw-cms-el-preview-zen-code__placeholder">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+        </div>
+        <div class="sw-cms-preview-zen-badge">
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/zenit-icon.svg')"
+                alt="by Zenit Design"
+            >
+        </div>
+    </div>
+{% endblock %}

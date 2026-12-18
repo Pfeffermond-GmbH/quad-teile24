@@ -1,0 +1,46 @@
+{% sw_extends '@Storefront/storefront/layout/header/search.html.twig' %}
+
+{% set iconSize = (theme_config('zen-shop-navigation-icon-size') ? theme_config('zen-shop-navigation-icon-size') : 'md') %}
+
+{# shopware-block: 2983401327ae2e4046897477688d3bfb27c55e329c5257805aa6c64d7e8e088c@v6.7.0.0-rc2 #}
+{% block layout_header_search_input_group %}
+    {# ... @zenit - add `has-validation` class to fit bootstrap styles for border-radius #}
+    <div class="input-group has-validation"
+         {% if theme_config('zen-search-category-filter') %}data-zen-search-category-filter="true"{% endif %}
+    >
+        {% block zen_layout_header_search_category_filter_wrapper %}
+            {% if theme_config('zen-search-category-filter') %}
+                {% sw_include '@Storefront/storefront/component/search/zen-category-filter.html.twig' with {
+                    position: 'header',
+                    categories: header.navigation.tree
+                } %}
+            {% endif %}
+        {% endblock %}
+
+        {{ sw_block('layout_header_search_input') }}
+
+        {# shopware-block: fb98468b2b37df27bfdf674df9bb3e591961247b38f8030fe699b6bd26b9e1e3@v6.7.2.0 #}
+        {% block layout_header_search_button %}
+            {# ... @zenit - add size to icon #}
+            <button type="submit"
+                    class="btn header-search-btn"
+                    aria-label="{{ 'header.searchButton'|trans|striptags }}">
+                <span class="header-search-icon">
+                    {% sw_icon 'search' style { size: iconSize } %}
+                </span>
+            </button>
+        {% endblock %}
+
+        {# shopware-block: 92deab7fc0e4f3120b11aa981c45b0bdc7db3a35b46866adaad4cbfeaccc4639@v6.7.2.0 #}
+        {% block layout_header_close_button %}
+            {# ... @zenit - add size to icon #}
+            <button class="btn header-close-btn js-search-close-btn d-none"
+                    type="button"
+                    aria-label="{{ 'header.searchCloseButton'|trans|striptags }}">
+                <span class="header-close-icon">
+                    {% sw_icon 'x' style { size: iconSize } %}
+                </span>
+            </button>
+        {% endblock %}
+    </div>
+{% endblock %}

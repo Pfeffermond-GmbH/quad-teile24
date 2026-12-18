@@ -1,0 +1,279 @@
+// zenit text-banner element
+.cms-element-zen-text-banner {
+    position: relative;
+    height: 100%;
+    word-break: break-word;
+
+    &.has-vertical-alignment {
+        display: flex;
+        height: 100%;
+    }
+
+    .cms-element-alignment {
+        &.is-stretch {
+            width: 100%; // is needed so that the image could be stretched to full width
+        }
+    }
+
+    .cms-text-banner-inner {
+        overflow: hidden; // ... because of zoom animation & border-radius
+        position: relative;
+        display: block;
+        border-radius: var(--#{$zen-prefix}cms-element-border-radius);
+
+        &.is-cover {
+            height: 100%;
+        }
+    }
+
+    // image
+    .cms-text-banner-media-container {
+        display: block;
+        max-width: 100%;
+
+        &.is-standard,
+        &.is-stretch {
+            position: relative;
+        }
+
+        &.is-cover {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+
+            .cms-text-banner-media {
+                object-fit: cover;
+                height: 100%;
+                width: 100%;
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                border-radius: var(--#{$zen-prefix}cms-media-border-radius);
+            }
+        }
+
+        &.is-cover,
+        &.is-stretch {
+            .cms-text-banner-media {
+                width: 100%;
+            }
+        }
+    }
+
+    .cms-text-banner-media {
+        transition: all .3s ease;
+        display: block;
+        max-width: 100%;
+    }
+
+    .cms-text-banner-media-inner {
+        display: block;
+        height: 100%;
+    }
+
+    .cms-text-banner-media-link {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: var(--#{$zen-prefix}cms-link-border-radius);
+
+        &:focus-visible {
+            outline-offset: -2px; // A11y - prevent ':focus-visible' outline from being cut off by `overflow: hidden;`
+        }
+
+        &:hover {
+            text-decoration: none;
+        }
+
+        ~ .cms-text-banner-content-container {
+            pointer-events: none;
+
+            a {
+                pointer-events: all;
+            }
+        }
+    }
+
+    // content
+    .cms-text-banner-content-container {
+        height: 100%;
+
+        &.is-standard,
+        &.is-stretch {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        &.is-cover {
+            position: relative;
+        }
+    }
+
+    .cms-text-banner-content-container,
+    .cms-text-banner-inner-container {
+        display: flex;
+    }
+
+    .cms-text-banner-overlay {
+        display: flex;
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        border-radius: var(--#{$zen-prefix}cms-overlay-border-radius);
+    }
+
+    .cms-text-banner-content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        column-gap: $spacer-lg;
+        row-gap: $spacer-lg;
+        color: $sw-text-color;
+        @include font-size($font-size-base);
+        font-weight: $font-weight-base;
+        padding: 8px 16px;
+        margin: 20px;
+        border-radius: 2px;
+
+        h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, p {
+            color: inherit;
+        }
+    }
+
+    .cms-text-banner-text {
+        transition: all .3s ease;
+
+        &.has-headline-lg {
+            h1, .h1 {
+                @include font-size($h1-font-size * 2.5);
+            }
+            h2, .h2 {
+                @include font-size($h2-font-size * 2.5);
+            }
+            h3, .h3 {
+                @include font-size($h3-font-size * 2.5);
+            }
+            h4, .h4 {
+                @include font-size($h4-font-size * 2.5);
+            }
+            h5, .h5 {
+                @include font-size($h5-font-size * 2.5);
+            }
+            h6, .h6 {
+                @include font-size($h6-font-size * 2.5);
+            }
+        }
+
+        &.has-text-lg {
+            @include font-size($font-size-base * 1.5);
+
+            p, div, a:not(.btn) {
+                @include font-size($font-size-base * 1.5);
+            }
+        }
+    }
+
+    // initial states for animation-in entrance animations
+    .animation-in-fade-in,
+    .animation-in-fade-in-top,
+    .animation-in-slide-in-top,
+    .animation-in-slide-in-bottom,
+    .animation-in-slide-in-left,
+    .animation-in-slide-in-right ,
+    .animation-in-slide-in-bck-center,
+    .animation-in-slide-in-blurred-top,
+    .animation-in-slide-in-blurred-bottom,
+    .animation-in-puff-in-center,
+    .animation-in-flip-in-hor-top,
+    .animation-in-flip-in-hor-bottom {
+        opacity: 0;
+    }
+
+    // triggers the opposite animation
+    .js-animation-in {
+        .animation-in-fade-out { @extend .zen-fadeout }
+        .animation-in-fade-out-top { @extend .zen-fadeout-top }
+        .animation-in-slide-out-top { @extend .zen-slide-out-top }
+        .animation-in-slide-out-bottom { @extend .zen-slide-out-bottom }
+        .animation-in-slide-out-left { @extend .zen-slide-out-left }
+        .animation-in-slide-out-right { @extend .zen-slide-out-right }
+        .animation-in-slide-out-bck-center { @extend .zen-slide-out-bck-center }
+        .animation-in-slide-out-blurred-top { @extend .zen-slide-out-blurred-top }
+        .animation-in-slide-out-blurred-bottom { @extend .zen-slide-out-blurred-bottom }
+        .animation-in-puff-out-center { @extend .zen-puff-out-center }
+        .animation-in-flip-out-hor-top { @extend .zen-flip--out-hor-top }
+        .animation-in-flip-out-hor-bottom { @extend .zen-flip--out-hor-bottom }
+        .animation-in-fade-in { @extend .zen-fade-in }
+        .animation-in-fade-in-top { @extend .zen-fade-in-top }
+        .animation-in-slide-in-top { @extend .zen-slide-in-top }
+        .animation-in-slide-in-bottom { @extend .zen-slide-in-bottom }
+        .animation-in-slide-in-left { @extend .zen-slide-in-left }
+        .animation-in-slide-in-right { @extend .zen-slide-in-right }
+        .animation-in-slide-in-bck-center { @extend .zen-slide-in-bck-center }
+        .animation-in-slide-in-blurred-top { @extend .zen-slide-in-blurred-top }
+        .animation-in-slide-in-blurred-bottom { @extend .zen-slide-in-blurred-bottom }
+        .animation-in-puff-in-center { @extend .zen-puff-in-center }
+        .animation-in-flip-in-hor-top { @extend .zen-flip-in-hor-top }
+        .animation-in-flip-in-hor-bottom { @extend .zen-flip-in-hor-bottom }
+    }
+
+    .js-animation-out {
+        .animation-out-fade-out { @extend .zen-fadeout }
+        .animation-out-fade-out-top { @extend .zen-fadeout-top }
+        .animation-out-slide-out-top { @extend .zen-slide-out-top }
+        .animation-out-slide-out-bottom { @extend .zen-slide-out-bottom }
+        .animation-out-slide-out-left { @extend .zen-slide-out-left }
+        .animation-out-slide-out-right { @extend .zen-slide-out-right }
+        .animation-out-slide-out-bck-center { @extend .zen-slide-out-bck-center }
+        .animation-out-slide-out-blurred-top { @extend .zen-slide-out-blurred-top }
+        .animation-out-slide-out-blurred-bottom { @extend .zen-slide-out-blurred-bottom }
+        .animation-out-puff-out-center { @extend .zen-puff-out-center }
+        .animation-out-flip-out-hor-top { @extend .zen-flip--out-hor-top }
+        .animation-out-flip-out-hor-bottom { @extend .zen-flip--out-hor-bottom }
+        .animation-out-fade-in { @extend .zen-fade-in }
+        .animation-out-fade-in-top { @extend .zen-fade-in-top }
+        .animation-out-slide-in-top { @extend .zen-slide-in-top }
+        .animation-out-slide-in-bottom { @extend .zen-slide-in-bottom }
+        .animation-out-slide-in-left { @extend .zen-slide-in-left }
+        .animation-out-slide-in-right { @extend .zen-slide-in-right }
+        .animation-out-slide-in-bck-center { @extend .zen-slide-in-bck-center }
+        .animation-out-slide-in-blurred-top { @extend .zen-slide-in-blurred-top }
+        .animation-out-slide-in-blurred-bottom { @extend .zen-slide-in-blurred-bottom }
+        .animation-out-puff-in-center { @extend .zen-puff-in-center }
+        .animation-out-flip-in-hor-top { @extend .zen-flip-in-hor-top }
+        .animation-out-flip-in-hor-bottom { @extend .zen-flip-in-hor-bottom }
+    }
+
+    &.hover-image-zoom {
+        .media-container-inner {
+            transition: all .3s ease;
+            height: 100%;
+            width: 100%;
+        }
+
+        &:hover,
+        &:focus-within {
+            .media-container-inner {
+                @media (hover: hover) and (pointer: fine) { // prevents the first touch event from being swallowed by animations
+                    transition-duration: 1s;
+                    transform: scale(1.1);
+                }
+            }
+        }
+    }
+
+    [tabindex="0"]:focus-visible {
+        outline-offset: -2px; // A11y - prevent ':focus-visible' outline from being cut off by `overflow: hidden;`
+    }
+}

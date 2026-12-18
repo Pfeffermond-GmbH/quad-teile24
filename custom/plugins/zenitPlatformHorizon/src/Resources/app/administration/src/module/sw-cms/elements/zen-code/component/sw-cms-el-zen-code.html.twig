@@ -1,0 +1,58 @@
+{% block sw_cms_element_zen_code %}
+    <div class="sw-cms-el-zen-code">
+        <div class="sw-cms-el-zen-code__wrapper">
+            <div class="sw-cms-el-zen-code__icon_col">
+                <mt-icon
+                    name="regular-code"
+                    class="sw-cms-el-zen-code__icon"
+                    size="24px"
+                />
+            </div>
+            <div class="sw-cms-el-zen-code__text_col">
+                <div
+                    class="sw-cms-el-zen-code__text"
+                    v-if="contentHTMLPreview"
+                >
+                    <h5 class="sw-cms-el-zen-code__text_headline">
+                        {{ $t('sw-cms.elements.zenCode.component.contentHTML.label') }}
+                    </h5>
+                    <div class="sw-cms-el-zen-code__text_inner">
+                        <pre>{{ contentHTMLPreview }}</pre>
+                    </div>
+                </div>
+                <div
+                    class="sw-cms-el-zen-code__text"
+                    v-if="contentCSSPreview"
+                >
+                    <h5 class="sw-cms-el-zen-code__text_headline">
+                        {{ $t('sw-cms.elements.zenCode.component.contentCSS.label') }}
+                    </h5>
+                    <div class="sw-cms-el-zen-code__text_inner">
+                        <pre>{{ contentCSSPreview }}</pre>
+                    </div>
+                </div>
+                <div
+                    class="sw-cms-el-zen-code__text"
+                    v-if="contentJSPreview"
+                >
+                    <h5 class="sw-cms-el-zen-code__text_headline">
+                        {{ $t('sw-cms.elements.zenCode.component.contentJS.label') }}
+                    </h5>
+                    <div class="sw-cms-el-zen-code__text_inner">
+                        <pre>{{ contentJSPreview }}</pre>
+                    </div>
+                </div>
+                <div
+                    class="sw-cms-el-zen-code__placeholder"
+                    v-if="isEmpty"
+                >
+                    <div class="sw-cms-el-zen-code__text_inner">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,40 @@
+<form id="q24-ersatzteile-search">
+	<select id="q24-ersatzteile-manufacturer" name="manufacturer" class="form-control mb-3 h4 q24-ersatzteile-manufacturer" aria-label="{{ 'zenChild.ersatzteile.search.parts.manufacturer'|trans|striptags }}" required>
+		<option value="" selected disabled>{{ 'zenChild.ersatzteile.search.parts.manufacturer'|trans|striptags }}</option>
+	</select>
+
+	<div class="input-group">
+		<input type="text" id="q24-ersatzteile-part-number" name="part-number" class="form-control h4" placeholder="{{ 'zenChild.ersatzteile.search.parts.partNumber'|trans|striptags }}" aria-label="{{ 'zenChild.ersatzteile.search.parts.partNumber'|trans|striptags }}" required>
+		<button type="submit" class="btn btn-primary" aria-label="{{ 'header.searchButton'|trans|striptags }}">
+			<span class="header-search-icon">
+				{% sw_icon 'search' %}
+			</span>
+		</button>
+	</div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Populate the dropdowns with the manufacturer options
+        fetch("{{ asset('/assets/data/q24manufacturer.json', 'theme') }}").then(response => response.json()).then(data => {
+            const selectFields = document.querySelectorAll('.q24-ersatzteile-manufacturer');
+            selectFields.forEach(selectField => {
+                // Keep the initial option
+                const initialOption = selectField.querySelector('option[value=""]');
+                // Clear existing options
+                selectField.innerHTML = '';
+                // Add the initial option back
+                if (initialOption) {
+                    selectField.add(initialOption);
+                }
+                // Add new options
+                data.forEach(option => {
+                    const optionElement = document.createElement('option');
+                    optionElement.text = option.label;
+                    optionElement.value = option.value;
+                    selectField.add(optionElement);
+                });
+            });
+        }).catch(error => console.error('Error loading manufacturer options:', error));
+    });
+</script>

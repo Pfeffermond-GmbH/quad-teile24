@@ -1,0 +1,11 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenFooterNavigation": {
+                "label": "Footer navigation",
+                "title": "Footer navigation",
+                "configInfo": "This element's data is automatically loaded by the category associated with this layout. The content just shows a sample preview."
+            }
+        }
+    }
+}

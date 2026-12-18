@@ -1,0 +1,8 @@
+{% sw_extends "@Storefront/storefront/layout/cookie/cookie-configuration.html.twig" %}
+
+{# shopware-block: 958d0fbe0055df0c27784543f01f87eb858ef884a22cc1913f95931b54306168@v6.7.2.0 #}
+{% block utilities_offcanvas_close_text %}
+    <span data-id="off-canvas-headline" class="offcanvas-title">
+        {{ 'cookie.headline'|trans|sw_sanitize }}
+    </span>
+{% endblock %}

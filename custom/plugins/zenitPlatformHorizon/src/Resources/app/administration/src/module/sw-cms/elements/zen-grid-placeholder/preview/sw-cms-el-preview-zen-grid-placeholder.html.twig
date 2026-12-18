@@ -1,0 +1,22 @@
+{% block sw_cms_el_preview_zen_grid_placeholder %}
+    <div class="sw-cms-el-preview-zen-grid-placeholder">
+        <div class="sw-cms-el-preview-zen-grid-placeholder__inner">
+            <div class="sw-cms-el-preview-zen-grid-placeholder__empty">
+                <mt-icon
+                    name="regular-plus-circle"
+                    class="sw-cms-el-preview-zen-grid-placeholder__icon"
+                    size="24px"
+                />
+                <p>
+                    {{ $t('sw-cms.elements.zenGridPlaceholder.label') }}
+                </p>
+            </div>
+        </div>
+        <div class="sw-cms-preview-zen-badge">
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/zenit-icon.svg')"
+                alt="by Zenit Design"
+            >
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,192 @@
+.navigation-flyout-categories:has(.navigation-flyout-category-image) {
+    //even spacing
+    &:not(.is-level-0) {
+        margin-left: 0;
+    }
+
+    &.is-level-0 {
+        .navbar & {
+            display: grid;
+            grid-template-columns: repeat($zen-flyout-navigation-cols, 1fr);
+            gap: px($zen-flyout-navigation-category-images-gap);
+
+            @if $zen-flyout-navigation-full-width == 0 {
+                &.has-navigation-flyout-teaser-image {
+                    grid-template-columns: repeat($zen-flyout-navigation-cols - 1, 1fr);
+                }
+            }
+        }
+
+        //even spacing
+        > .navigation-flyout-col {
+            .navbar & {
+                padding-bottom: 0;
+            }
+        }
+    }
+
+    .navigation-flyout-category-image {
+        padding: 0;
+        height: 100%;
+
+        .navigation-flyout-category-image-box {
+            height: 100%;
+            justify-content: space-between;
+            padding: px($zen-flyout-navigation-category-images-padding);
+            @include border-radius($zen-layout-element-radius * 1px);
+            background: $zen-flyout-navigation-category-images-bg;
+            transition: all .3s;
+
+            @if $zen-flyout-navigation-category-images-style == 'text-next-to-image' {
+                display: flex;
+                flex-direction: row;
+            }
+
+            &:hover {
+                background: $zen-flyout-navigation-category-images-hover-bg;
+
+                .navigation-flyout-category-image-name-container {
+                    .navigation-flyout-category-image-name {
+                        .navigation-flyout-category-image-name {
+                            color: $zen-flyout-navigation-category-images-text-hover-color;
+                        }
+                    }
+                }
+            }
+
+            @if $zen-flyout-navigation-category-images-border == 1 {
+                border: px($zen-flyout-navigation-category-images-border-width) solid $zen-flyout-navigation-category-images-border-color;
+            }
+
+            @if $zen-flyout-navigation-category-images-border-hover == 1 {
+                &:hover {
+                    border: px($zen-flyout-navigation-category-images-border-hover-width) solid $zen-flyout-navigation-category-images-border-hover-color;
+                }
+            }
+
+            @if $zen-flyout-navigation-category-images-shadow == 1 {
+                box-shadow: 0 px($zen-flyout-navigation-category-images-shadow-width * .25) px($zen-flyout-navigation-category-images-shadow-width) $zen-flyout-navigation-category-images-shadow-color;
+
+                &:hover {
+                    box-shadow: 0 0 0 $zen-flyout-navigation-category-images-shadow-color;
+                }
+            }
+
+            @if $zen-flyout-navigation-category-images-shadow-hover == 1 {
+                &:hover {
+                    box-shadow: 0 px($zen-flyout-navigation-category-images-shadow-hover-width * .25) px($zen-flyout-navigation-category-images-shadow-hover-width) $zen-flyout-navigation-category-images-shadow-hover-color;
+                }
+            }
+
+            @if $zen-flyout-navigation-category-images-hover-animation == 'image-zoom' {
+                &:hover {
+                    .navigation-flyout-category-image-media {
+                        @media (hover: hover) and (pointer: fine) { // prevents the first touch event from being swallowed by animations
+                            transform: scale(1.05);
+                        }
+                    }
+                }
+            }
+
+            .navigation-flyout-category-image-media-container {
+                $radius: $zen-layout-element-radius;
+
+                @if $zen-layout-element-radius - $zen-flyout-navigation-category-images-padding * .5 < $zen-layout-element-radius * .25 {
+                    $radius: $zen-layout-element-radius;
+                } @else if $zen-layout-element-radius - $zen-flyout-navigation-category-images-padding * .5 < $zen-layout-element-radius * .5 {
+                    $radius: $zen-layout-element-radius * .5;
+                } @else {
+                    $radius: $zen-layout-element-radius - $zen-flyout-navigation-category-images-padding * .5;
+                }
+
+                @include border-radius($radius * 1px);
+                display: flex;
+                overflow: hidden;
+                max-height: px($zen-flyout-navigation-category-images-height);
+
+                &.is-cover {
+                    aspect-ratio: $zen-flyout-navigation-category-images-aspect-ratio;
+
+                    // Fix for Safari: without a definite width, aspect-ratio doesn't apply
+                    @if $zen-flyout-navigation-category-images-style == 'text-below-image' {
+                        width: 100%;
+                    }
+                }
+
+                @if $zen-flyout-navigation-category-images-style == 'text-next-to-image' {
+                    width: 50%;
+                }
+
+                .navigation-flyout-category-image-media {
+                    transition: all .3s ease;
+
+                    &.is-cover {
+                        width: 100%;
+                        object-fit: cover;
+                        object-position: $zen-flyout-navigation-category-images-align-horizontal $zen-flyout-navigation-category-images-align-vertical;
+                    }
+
+                    &.is-contain {
+                        width: 100%;
+                        object-fit: contain;
+                    }
+                }
+
+                .navigation-flyout-category-image-media-placeholder {
+                    width: 100%;
+                    height: 100%;
+                    padding: $spacer-sm;
+                }
+            }
+
+            .navigation-flyout-category-image-link {
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                @include border-radius($zen-layout-element-radius * 1px);
+
+                &:hover {
+                    text-decoration: none;
+                }
+
+                ~ .navigation-flyout-category-image-name-container {
+                    pointer-events: none;
+                }
+            }
+
+            .navigation-flyout-category-image-name-container {
+                display: flex;
+                max-width: 100%;
+                justify-content: center;
+                line-height: 1.25;
+                text-align: center;
+
+                @if $zen-flyout-navigation-category-images-style == 'text-next-to-image' {
+                    width: 50%;
+                } @else {
+                    padding-top: px($zen-flyout-navigation-category-images-padding);
+                }
+
+                .navigation-flyout-category-image-name {
+                    display: flex;
+                    max-width: 100%;
+                    margin-block: auto;
+
+                    .navigation-flyout-category-image-name {
+                        color: $zen-flyout-navigation-category-images-text-color;
+                    }
+                }
+            }
+        }
+    }
+
+    // navigation icon
+    .navigation-flyout-category-icon-media {
+        height: rem($zen-flyout-navigation-icon-size);
+        width: rem($zen-flyout-navigation-icon-size);
+        object-fit: contain;
+        margin-right: .5rem;
+    }
+}

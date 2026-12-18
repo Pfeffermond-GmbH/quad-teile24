@@ -1,0 +1,38 @@
+{% sw_extends '@Storefront/storefront/layout/header/logo.html.twig' %}
+
+{# shopware-block: 8c09504835781644b22f93a9a94e6818bfeafaa3afffe8d8d8fb08435e4e1226@v6.6.10.1 #}
+{% block layout_header_logo_image %}
+    {% block zen_layout_header_logo_image_inverted %}
+        {% if (controllerName|lower == 'navigation' or controllerName|lower == 'landingpage') %}
+            {% set lightHeaderConfig = zenHeaderContrastConfig.lightHeader %}
+            {% set darkHeaderConfig = zenHeaderContrastConfig.darkHeader %}
+            {% set invertedHeaderConfig = zenHeaderContrastConfig.invertedHeader %}
+
+            {% if lightHeaderConfig.active and lightHeaderConfig.logoUrl %}
+                <picture class="header-logo-picture header-logo-picture-light-header m-auto">
+                    <img src="{{ lightHeaderConfig.logoUrl }}"
+                         alt="{{ 'header.logoLink'|trans|striptags }}"
+                         class="img-fluid header-logo-main-img">
+                </picture>
+            {% endif %}
+
+            {% if darkHeaderConfig.active and darkHeaderConfig.logoUrl %}
+                <picture class="header-logo-picture header-logo-picture-dark-header m-auto">
+                    <img src="{{ darkHeaderConfig.logoUrl }}"
+                         alt="{{ 'header.logoLink'|trans|striptags }}"
+                         class="img-fluid header-logo-main-img">
+                </picture>
+            {% endif %}
+
+            {% if invertedHeaderConfig.active and invertedHeaderConfig.logoUrl %}
+                <picture class="header-logo-picture header-logo-picture-inverted m-auto">
+                    <img src="{{ invertedHeaderConfig.logoUrl }}"
+                         alt="{{ 'header.logoLink'|trans|striptags }}"
+                         class="img-fluid header-logo-main-img">
+                </picture>
+            {% endif %}
+        {% endif %}
+    {% endblock %}
+
+    {{ parent() }}
+{% endblock %}

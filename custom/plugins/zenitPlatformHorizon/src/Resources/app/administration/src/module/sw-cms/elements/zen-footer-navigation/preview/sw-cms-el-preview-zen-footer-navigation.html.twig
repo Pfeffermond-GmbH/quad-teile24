@@ -1,0 +1,21 @@
+{% block sw_cms_element_zen_footer_navigation_preview %}
+    <div class="sw-cms-el-preview-zen-footer-navigation">
+        <p>
+            {{ $t('sw-cms.elements.zenFooterNavigation.title') }}
+        </p>
+        <hr class="sw-cms-el-zen-footer-navigation__divider"/>
+        <div class="sw-cms-el-zen-footer-placeholder-listing">
+            <div class="sw-cms-el-zen-footer-navigation__placeholder"></div>
+            <hr class="sw-cms-el-zen-footer-navigation__divider">
+            <div class="sw-cms-el-zen-footer-navigation__placeholder"></div>
+            <div class="sw-cms-el-zen-footer-navigation__placeholder--subcategory"></div>
+            <div class="sw-cms-el-zen-footer-navigation__placeholder--subcategory"></div>
+        </div>
+        <div class="sw-cms-preview-zen-badge">
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/zenit-icon.svg')"
+                alt="by Zenit Design"
+            >
+        </div>
+    </div>
+{% endblock %}

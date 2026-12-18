@@ -1,0 +1,15 @@
+.filter-multi-select-list-item {
+    .form-check-input {
+        &:focus-visible {
+            @include focus-visible($zen-category-filter-active-color);
+        }
+    }
+
+    &.disabled {
+        opacity: 0.5;
+
+        @if $zen-category-filter-hide-empty-filter-options == 1 {
+            display: none;
+        }
+    }
+}

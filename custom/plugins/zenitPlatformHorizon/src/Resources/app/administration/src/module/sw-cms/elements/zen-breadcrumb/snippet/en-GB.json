@@ -1,0 +1,10 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenBreadcrumb": {
+                "label": "Breadcrumb-Navigation",
+                "disabledConfigInfoTextKey": "This element is filled automatically. The content shows only an approximate preview."
+            }
+        }
+    }
+}

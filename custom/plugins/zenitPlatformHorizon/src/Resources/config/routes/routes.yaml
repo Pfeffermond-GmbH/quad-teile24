@@ -1,0 +1,9 @@
+frontend.checkout.product.add-by-number:
+  path: '/checkout/add-by-number'
+  controller: 'Shopware\Storefront\Controller\CartLineItemController::addProductByNumber'
+  methods: [POST]
+  defaults:
+    _routeScope: ['storefront']
+    XmlHttpRequest: true
+  options:
+    seo: false

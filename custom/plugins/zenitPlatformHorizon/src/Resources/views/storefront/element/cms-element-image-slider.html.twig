@@ -1,0 +1,79 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-image-slider.html.twig' %}
+
+{# shopware-block: 09df7a9d9e5d685da68f7c7590d8917ca3ba6bf6f2ab48fef5a553d716dd4375@v6.7.2.0 #}
+{% block element_image_slider %}
+    {# TODO: @zenit - Check again as soon as Shopware solves the 'config.verticalAlign.value' bug in the original code itself. #}
+    {% if not config %}
+        {% set config = element.fieldConfig.elements %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+{# shopware-block: 6d83cea5a579553ec6771518661e827f244292ce630b9a7582eeb1bc1f0cbaf2@v6.7.2.0 #}
+{% block element_image_slider_inner %}
+    {{ sw_block('element_image_slider_skip_slider') }}
+
+    <div class="image-slider-container"
+         data-base-slider-container="true">
+        {% for image in element.data.sliderItems %}
+
+            {% set imageElement %}
+                <div class="image-slider-item{% if loop.first != true %} is-not-first{% endif %} is-{{ sliderConfig.displayMode.value }}"{% if sliderConfig.minHeight.value and sliderConfig.displayMode.value == "cover" %} style="min-height: {{ sliderConfig.minHeight.value|trim|replace({' ':''}) }}"{% endif %}>
+                    {% set attributes = {
+                        class: 'img-fluid image-slider-image',
+                        alt: element.config.isDecorative.value ? '' : (image.media.translated.alt|default(image.media.fileName)),
+                        title: element.config.isDecorative.value ? '' : (image.media.translated.title|default(image.media.fileName)),
+                        tabindex: (image.url ? '-1' : '0')
+                    } %}
+
+                    {% if element.config.displayMode.value == 'cover' or element.config.displayMode.value == 'contain' %}
+                        {% set attributes = attributes|merge({ 'data-object-fit': element.config.displayMode.value }) %}
+                    {% endif %}
+
+                    {# ... @zenit - enables lazy loading for images,
+                    but only on cover mode, because of JS height calculation #}
+                    {% if element.config.displayMode.value == 'cover' %}
+                        {% if config('zenitPlatformHorizon.config.lazyloading') %}
+                            {% set attributes = attributes|merge({ loading: 'lazy' }) %}
+                        {% endif %}
+                    {% endif %}
+
+                    {% if loop.first and sliderConfig.useFetchPriorityOnFirstItem.value is true %}
+                        {% set attributes = attributes|merge({ fetchpriority: 'high' }) %}
+                    {% endif %}
+
+                    {% sw_thumbnails 'cms-image-slider-thumbnails' with {
+                        media: image.media
+                    } %}
+                </div>
+            {% endset %}
+
+            {{ sw_block('element_image_slider_inner_item') }}
+        {% endfor %}
+    </div>
+
+    {{ sw_block('element_image_slider_controls') }}
+{% endblock %}
+
+{# shopware-block: 58f2367e539a3a3bacb192e45550a308803e1730a1b5ae4c2c64b7a1194e4e6a@v6.6.6.1 #}
+{% block element_image_slider_controls_items_arrows %}
+    <button
+        class="base-slider-controls-prev image-slider-controls-prev{% if sliderConfig.navigationArrows.value == "outside" %} is-nav-prev-outside{% elseif sliderConfig.navigationArrows.value == "inside" %} is-nav-prev-inside{% endif %}"
+        aria-label="{{ 'general.previous'|trans|striptags }}"
+    >
+        {# shopware-block: 66b35647cf95fe7f803b44e6a7de63fd1c136e5891944f7b34c44e0193d50d52@v6.6.6.1 #}
+        {% block element_image_slider_controls_items_prev_icon %}
+            {% sw_icon 'arrow-head-left' %}
+        {% endblock %}
+    </button>
+    <button
+        class="base-slider-controls-next image-slider-controls-next{% if sliderConfig.navigationArrows.value == "outside" %} is-nav-next-outside{% elseif sliderConfig.navigationArrows.value == "inside" %} is-nav-next-inside{% endif %}"
+        aria-label="{{ 'general.next'|trans|striptags }}"
+    >
+        {# shopware-block: bbb48d706a0b2227ad2cf1f314267922910ddb6d469fd35bf925b9c9c173645b@v6.6.6.1 #}
+        {% block element_image_slider_controls_items_next_icon %}
+            {% sw_icon 'arrow-head-right' %}
+        {% endblock %}
+    </button>
+{% endblock %}

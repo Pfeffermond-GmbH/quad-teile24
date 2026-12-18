@@ -1,0 +1,28 @@
+{% block zen_element_code %}
+
+    {# ... @zenit - use element.data here because entity variables are added by data resolver #}
+    {% set content = element.data.contentHTML %}
+
+    {% block zen_element_code_contentCSS %}
+        {% if element.config.contentCSS.value %}
+            <style>
+                {{ element.config.contentCSS.value|raw }}
+            </style>
+        {% endif %}
+    {% endblock %}
+
+    {% block zen_element_code_contentHTML %}
+        {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+            content: content
+        } %}
+    {% endblock %}
+
+    {% block zen_element_code_contentJS %}
+        {% if element.config.contentJS.value %}
+            <script>
+                {{ element.config.contentJS.value|raw }}
+            </script>
+        {% endif %}
+    {% endblock %}
+
+{% endblock %}

@@ -1,0 +1,11 @@
+{% sw_extends '@Storefront/storefront/component/line-item/element/delivery-date.html.twig' %}
+
+{# replace date with standard delivery time label #}
+{% block component_line_item_delivery_date_inner %}
+{% set deliveryTime = deliveryPosition.lineItem.deliveryInformation.deliveryTime.name %}
+	{% if deliveryTime %}
+		<div class="line-item-delivery-date">
+			{{ 'zenChild.component.line-item.delivery-time-label'|trans|striptags }}{{ deliveryTime|sw_sanitize }}
+		</div>
+	{% endif %}
+{% endblock %}

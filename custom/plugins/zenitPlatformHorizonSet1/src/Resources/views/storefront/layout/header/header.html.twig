@@ -1,0 +1,13 @@
+{% sw_extends '@zenitPlatformHorizon/storefront/layout/header/header.html.twig' %}
+
+
+{% block layout_header_search_toggle %}
+	<div class="col-auto{% if theme_config('zen-search-style') is same as('default') %} d-sm-none{% endif %}{% if theme_config('zen-header-style-mobile') is same as ('single-line') and theme_config('zen-logo-position') is same as ('center') %} me-auto{% endif %}">
+		<div class="search-toggle" data-zen-tooltip-title="{{ 'header.searchButton'|trans|striptags }}">
+			<button class="btn header-actions-btn search-toggle-btn" type="button" data-bs-toggle="modal" data-bs-target=".modal-search" aria-label="{{ 'header.searchButton'|trans|striptags }}">
+				{% sw_icon 'search' %}
+				{% sw_icon 'x' style { class: 'search-close d-none' } %}
+			</button>
+		</div>
+	</div>
+{% endblock %}

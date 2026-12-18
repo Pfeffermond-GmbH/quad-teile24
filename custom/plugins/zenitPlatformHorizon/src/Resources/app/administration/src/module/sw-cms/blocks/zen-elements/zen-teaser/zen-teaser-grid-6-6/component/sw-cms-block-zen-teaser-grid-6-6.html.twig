@@ -1,0 +1,11 @@
+{% block sw_cms_block_zen_teaser_grid_6_6 %}
+    <div class="sw-cms-block-zen-teaser-grid-6-6">
+        <div
+            class="sw-cms-block-zen-teaser-grid-6-6__row"
+            :style="style"
+        >
+            <slot name="col1">{% block sw_cms_block_zen_teaser_grid_6_6_col_1 %}{% endblock %}</slot>
+            <slot name="col2">{% block sw_cms_block_zen_teaser_grid_6_6_col_2 %}{% endblock %}</slot>
+        </div>
+    </div>
+{% endblock %}

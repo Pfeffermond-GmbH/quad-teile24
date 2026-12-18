@@ -1,0 +1,41 @@
+{% block zen_layout_navbar_dropdown_content %}
+    {% set category = navigationTree.category %}
+    {% set name = category.translated.name %}
+
+    {% block zen_layout_navbar_dropdown_content_lists %}
+        {% block zen_layout_navbar_dropdown_content_parent_item %}
+            {% if category.type == 'page' %}
+                <li class="navigation-dropdown-item navigation-dropdown-bar is-current-category zen-visually-hidden-focusable">
+                    {% block zen_layout_navbar_dropdown_content_parent_item_link %}
+                        <a class="dropdown-item navigation-dropdown-link"
+                           href="{{ seoUrl('frontend.navigation.page', { navigationId: category.id }) }}"
+                           itemprop="url"
+                           title="{{ name }}">
+                                <span itemprop="name">
+                                    {{ 'general.showCategory'|trans({'%category%': name})|sw_sanitize }}
+                                </span>
+
+                            {# ... @zenit - add badge #}
+                            {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {
+                                category: category,
+                            } only %}
+                        </a>
+                    {% endblock %}
+
+                    <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+                </li>
+            {% endif %}
+        {% endblock %}
+
+        {% block zen_layout_navbar_dropdown_content_recoursion %}
+            {% sw_include '@zenitPlatformHorizon/storefront/layout/navbar/zen-dropdown-categories.html.twig' with {
+                id: category.id,
+                navigationTree: navigationTree.children,
+                page: page,
+                trigger: trigger,
+                showCategoryIcon: showCategoryIcon,
+                iconMediaCollection: iconMediaCollection
+            } only %}
+        {% endblock %}
+    {% endblock %}
+{% endblock %}

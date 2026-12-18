@@ -1,0 +1,10 @@
+{% sw_extends "@Storefront/storefront/page/account/index.html.twig" %}
+
+{# shopware-block: 3932734c819d8c87de89af9c8ead37a9ab1e420783b169581f4c7d2eff70a0ae@v6.7.3.1 #}
+{% block page_account_overview_newsletter %}
+    {% set showNewsletterRegister = theme_config('zen-account-newsletter-register') %}
+
+    {% if showNewsletterRegister %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

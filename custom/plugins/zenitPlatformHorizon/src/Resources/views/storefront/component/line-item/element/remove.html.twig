@@ -1,0 +1,13 @@
+{% sw_extends "@Storefront/storefront/component/line-item/element/remove.html.twig" %}
+
+{# shopware-block: bc8f66d6409f5c05ca5a9dbacecec984dbe30b454a2fc7ce28f7785a0a4c664c@v6.6.8.1 #}
+{% block component_line_item_remove_button %}
+    {# ... @zenit - add replace btn-outline-secondary with btn-light #}
+    <button type="submit"
+            aria-label="{{ 'checkout.removeLineItem'|trans({ '%lineItemLabel%': label })|striptags }}"
+            title="{{ 'global.default.remove'|trans }}"
+            data-product-id="{{ lineItem.id }}"
+            class="btn btn-light btn-sm line-item-remove-button">
+        {% sw_icon 'x' style { size: 'sm' } %}
+    </button>
+{% endblock %}

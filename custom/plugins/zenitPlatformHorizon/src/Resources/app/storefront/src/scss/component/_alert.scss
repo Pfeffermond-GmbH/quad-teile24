@@ -1,0 +1,23 @@
+.alert {
+    --#{$prefix}alert-border-radius: #{px($zen-layout-element-radius)};
+
+    &.alert-info {
+        --#{$prefix}alert-color: #{color-contrast(saturate(tint-color($sw-color-info, 90%), 40%), $black, $white)};
+    }
+
+    &.alert-warning {
+        --#{$prefix}alert-color: #{color-contrast(saturate(tint-color($sw-color-warning, 90%), 40%), $black, $white)};
+    }
+
+    &.alert-success {
+        --#{$prefix}alert-color: #{color-contrast(saturate(tint-color($sw-color-success, 90%), 40%), $black, $white)};
+    }
+
+    &.alert-danger {
+        --#{$prefix}alert-color: #{color-contrast(saturate(tint-color($sw-color-danger, 90%), 40%), $black, $white)};
+    }
+
+    .alert-content-container {
+        @include border-end-radius(var(--#{$prefix}alert-border-radius));
+    }
+}

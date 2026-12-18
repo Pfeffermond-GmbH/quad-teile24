@@ -1,0 +1,147 @@
+.header-minimal {
+    position: relative;
+    background-color: $zen-header-bg;
+    color: $zen-header-color;
+    margin-top: px($zen-header-padding-top-mobile);
+    margin-bottom: px($zen-header-padding-bottom-mobile);
+
+    @if $zen-header-minimal-border-bottom == 1 {
+        border-bottom: px($zen-header-minimal-border-bottom-width) solid $zen-header-minimal-border-bottom-color;
+    }
+
+    @if $zen-header-minimal-shadow == 1 {
+        box-shadow: 0 0 px($zen-header-minimal-shadow-width) $zen-header-minimal-shadow-color;
+    }
+
+    @include media-breakpoint-up(lg) {
+        margin-top: px($zen-header-padding-top);
+        margin-bottom: px($zen-header-padding-bottom);
+    }
+
+    @if $zen-header-border-top-left-radius > 0 or $zen-header-border-top-right-radius > 0 or $zen-header-border-bottom-left-radius > 0 or $zen-header-border-bottom-right-radius > 0 {
+        --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-top-left-radius))};
+        --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-top-right-radius))};
+        --#{$zen-prefix}bottom-right: #{if($zen-header-border-bottom-right-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-bottom-right-radius))};
+        --#{$zen-prefix}bottom-left: #{if($zen-header-border-bottom-left-radius > $zen-header-height-mobile / 2, px($zen-header-height-mobile / 2), px($zen-header-border-bottom-left-radius))};
+
+        border-radius: var(--#{$zen-prefix}top-left) var(--#{$zen-prefix}top-right) var(--#{$zen-prefix}bottom-right) var(--#{$zen-prefix}bottom-left);
+
+        @include media-breakpoint-up(lg) {
+            --#{$zen-prefix}top-left: #{if($zen-header-border-top-left-radius > $zen-header-height / 2, px($zen-header-height / 2), px($zen-header-border-top-left-radius))};
+            --#{$zen-prefix}top-right: #{if($zen-header-border-top-right-radius > $zen-header-height / 2, px($zen-header-height / 2), px($zen-header-border-top-right-radius))};
+            --#{$zen-prefix}bottom-right: #{if($zen-header-border-bottom-right-radius > $zen-header-height / 2, px($zen-header-height / 2), px($zen-header-border-bottom-right-radius))};
+            --#{$zen-prefix}bottom-left: #{if($zen-header-border-bottom-left-radius > $zen-header-height / 2, px($zen-header-height / 2), px($zen-header-border-bottom-left-radius))};
+        }
+    }
+}
+
+.header-minimal-logo {
+    height: px($zen-header-height-mobile);
+
+    @include media-breakpoint-up(lg) {
+        height: px($zen-header-height);
+    }
+
+    @if $zen-logo-size-mobile > 100 {
+        align-items: flex-start; // ensures that logos over 100% align on the top edge
+        align-self: flex-start;
+    } @else {
+        align-items: center; // ensures that logos under 100% align to the middle
+    }
+
+    @include media-breakpoint-up(lg) {
+        @if $zen-logo-position == "left" {
+            justify-content: flex-start;
+        } @else if $zen-logo-position == "center" {
+            justify-content: center;
+        } @else if $zen-logo-position == "right" {
+            justify-content: flex-end;
+        }
+    }
+
+    @include media-breakpoint-up(lg) {
+        @if $zen-logo-size > 100 {
+            align-items: flex-start; // ensures that logos over 100% align on the top edge
+            align-self: flex-start;
+        } @else {
+            align-items: center; // ensures that logos under 100% align to the middle
+        }
+    }
+}
+
+.header-minimal-contact {
+    a {
+        color: $zen-header-color;
+    }
+}
+
+.header-minimal-back-to-shop-button {
+    --#{$prefix}btn-color: #{$zen-shop-navigation-color};
+    --#{$prefix}btn-bg: #{$zen-shop-navigation-bg};
+    --#{$prefix}btn-hover-color: #{$zen-shop-navigation-hover-color};
+    --#{$prefix}btn-hover-bg: #{$zen-shop-navigation-hover-bg};
+    --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($zen-shop-navigation-bg)};
+    --#{$prefix}btn-active-color: #{$zen-shop-navigation-hover-color};
+    --#{$prefix}btn-active-bg: #{$zen-shop-navigation-hover-bg};
+    --#{$prefix}btn-disabled-color: #{$zen-shop-navigation-color};
+    --#{$prefix}btn-disabled-bg: #{$zen-shop-navigation-bg};
+
+    @if $zen-shop-navigation-border == 1 {
+        --#{$prefix}btn-border-color: #{$zen-shop-navigation-border-color};
+        --#{$prefix}btn-hover-border-color: #{$zen-shop-navigation-border-hover-color};
+        --#{$prefix}btn-active-border-color: #{$zen-shop-navigation-border-hover-color};
+        --#{$prefix}btn-disabled-border-color: #{$zen-shop-navigation-border-color};
+    } @else {
+        --#{$prefix}btn-border-color: transparent;
+        --#{$prefix}btn-hover-border-color: transparent;
+        --#{$prefix}btn-active-border-color: transparent;
+        --#{$prefix}btn-disabled-border-color: transparent;
+    }
+
+    background: var(--#{$prefix}btn-bg);
+    color: var(--#{$prefix}btn-color);
+
+    span {
+        vertical-align: middle;
+    }
+
+    @if $zen-shop-navigation-border == 1 {
+        @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
+            box-shadow: 0 0 0 0 $zen-shop-navigation-bg;
+        }
+    } @else {
+        box-shadow: 0 0 0 0 $zen-shop-navigation-bg;
+    }
+
+    &:focus-visible {
+        @include focus-visible($zen-shop-navigation-color);
+    }
+
+    &:hover,
+    &:active {
+        @if $zen-shop-navigation-border == 1 {
+            @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
+                box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+            }
+        } @else {
+            box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+        }
+    }
+}
+
+// fix, because shopware make more use of Bootstrap tooling and remove !important from Bootstrap CSS utils
+.header-minimal-back-to-shop {
+    &.justify-content-start {
+        justify-content: start;
+    }
+
+    &.justify-content-center {
+        justify-content: center;
+    }
+
+    @include media-breakpoint-up(md) {
+        &.justify-content-md-end {
+            justify-content: flex-end;
+        }
+    }
+}

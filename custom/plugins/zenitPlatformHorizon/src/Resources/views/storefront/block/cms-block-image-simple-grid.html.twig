@@ -1,0 +1,49 @@
+{# shopware-block: e845050a18b0aaa5641383019e0e607cc5e8628630f309fc7189054481b863d9@v6.6.6.1 #}
+{% block block_image_simple_grid %}
+    {% set columns = 2 %}
+    {% set customFields = block.getCustomFields() %}
+    {% set gridGap = (customFields and customFields['zenit_grid_gap'] is defined) ? customFields['zenit_grid_gap'] : '' %}
+
+    {# shopware-block: c853453f851766a45ed7ef154fba85a13a4e8ef939da4f4a32f8cfa1c61c2b5a@v6.6.6.1 #}
+    {% block block_image_simple_grid_left %}
+        <div class="col-md-6">
+            {# ... @zenit - add inner cms-row for grid gutter purposes #}
+            <div class="cms-row row"{% if gridGap is not empty %} style="--zen-gutter-x: {{ gridGap }}; --zen-gutter-y: {{ gridGap }};"{% endif %}>
+                <div class="col-12">
+                    {# shopware-block: a60f338d41ba0818ddbb015ab527e5cb08e39fbc0da8a6fd2f680d2dfd4e0ea0@v6.6.6.1 #}
+                    {% block block_image_simple_grid_left_top %}
+                        {% set element = block.slots.getSlot('left-top') %}
+
+                        <div class="left-top" data-cms-element-id="{{ element.id }}">
+                            {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+                        </div>
+                    {% endblock %}
+                </div>
+                <div class="col-12">
+                    {# shopware-block: 7d843d3341cbc944099c4c52edc255ef318387788ec8e15a80da2bdc579c216a@v6.6.6.1 #}
+                    {% block block_image_simple_grid_left_bottom %}
+                        {% set element = block.slots.getSlot('left-bottom') %}
+
+                        <div class="left-bottom" data-cms-element-id="{{ element.id }}">
+                            {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+                        </div>
+                    {% endblock %}
+                </div>
+            </div>
+        </div>
+    {% endblock %}
+
+    {# shopware-block: bf0d97dfaa4f59b525d0f121c35afa7e2d350e29ae62ae01532d221139b07d5c@v6.6.6.1 #}
+    {% block block_image_simple_grid_right %}
+        <div class="col-md-6">
+            {# shopware-block: cefce455bfdd28797738c80a565cded2ff9c1a3b5fa6cc0bef3f79f8646ec46f@v6.6.6.1 #}
+            {% block block_image_simple_grid_right_inner %}
+                {% set element = block.slots.getSlot('right') %}
+
+                <div class="right" data-cms-element-id="{{ element.id }}">
+                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing %}
+                </div>
+            {% endblock %}
+        </div>
+    {% endblock %}
+{% endblock %}

@@ -1,0 +1,85 @@
+{% sw_extends '@Storefront/storefront/block/cms-block-product-heading.html.twig' %}
+
+{# shopware-block: b94df98543da43e0387bb1e1a27d6be33ac90de29e22330f29605c3c6e431f6a@v6.6.6.1 #}
+{% block block_product_heading %}
+    {% set product = product ?? page.product %}
+    {% set productDetailManufacturerPosition = theme_config('zen-product-details-manufacturer-position')|default('default') %}
+    {% set productDetailRatingPosition = theme_config('zen-product-details-rating-position')|default('default') %}
+    {% set productDetailRatingMode = theme_config('zen-product-details-rating-mode')|default('default') %}
+    {% set mobileDefaultTabMode = (theme_config('zen-product-detail-tabs-mode-mobile') == 'standard') ? true : false %}
+
+    {# ... @zenit - get totalReviews from gallery-buybox element #}
+    {% set totalReviews = null %}
+    {% for section in cmsPage.sections %}
+        {% for element in section.blocks.elements %}
+            {% if element.type == 'gallery-buybox' %}
+                {% for slot in element.slots %}
+                    {% if slot.type == 'buy-box' %}
+                        {% set totalReviews = slot.data.totalReviews %}
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+
+    {% if productDetailRatingPosition == 'headline' %}
+        {% set remoteClickOptions = {
+            selector: '#review-tab-' ~ product.id,
+            scrollToElement: true
+        } %}
+
+        {% set reviewTabHref = "#review-tab-" ~ product.id ~ "-pane" %}
+
+        {% set reviewTabContent = 'review-tab-' ~ product.id ~ '-pane' %}
+
+        {% block block_zen_gallery_heading_buybox_product_name_inner_review %}
+            {% if (product.ratingAverage > 0 and config('core.listing.showReview'))
+                or (productDetailRatingMode == 'placeholder' and config('core.listing.showReview')) %}
+                <div class="col-12 product-detail-reviews-container">
+                    <div class="product-detail-reviews">
+                        {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+                            points: product.ratingAverage,
+                            style: 'text-primary'
+                        } %}
+                        <a
+                            class="product-detail-reviews-link"
+                            {% if mobileDefaultTabMode %}data-off-canvas-tabs="true"{% endif %}
+                            data-remote-click="true"
+                            data-remote-click-options='{{ remoteClickOptions|json_encode }}'
+                            href="{{ reviewTabHref }}"
+                            aria-controls="{{ reviewTabContent }}"
+                        >
+
+                            {% if totalReviews > 0 %}
+                                {{ totalReviews }}
+                                {{ 'detail.reviewLinkText'|trans({'%count%': totalReviews})|sw_sanitize }}
+                            {% else %}
+                                {{ 'zentheme.detail.reviewLinkText'|trans }}
+                            {% endif %}
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endif %}
+
+   {{ parent() }}
+
+    {# ... @zenit - add short description #}
+    {% block block_product_heading_product_short_description %}
+        {% if product.translated.metaDescription and theme_config('zen-product-details-short-description') %}
+            <div class="col-12 product-detail-short-description-container">
+                <div class="product-detail-short-description">
+                    {{ product.translated.metaDescription|raw }}
+                </div>
+            </div>
+        {% endif %}
+    {% endblock %}
+{% endblock %}
+
+{# shopware-block: d44e642ffcadcc7e13181dea084e65ac231dff298925f221844077afa7a58dfa@v6.6.6.1 #}
+{% block block_product_heading_product_manufacturer_logo_element %}
+    {% if productDetailManufacturerPosition != 'none' %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

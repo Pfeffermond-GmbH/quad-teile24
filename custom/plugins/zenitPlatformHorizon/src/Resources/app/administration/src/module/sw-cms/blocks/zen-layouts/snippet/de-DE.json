@@ -1,0 +1,44 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenLayouts": {
+                "simple": {
+                    "label": "Einfaches Layout - 6/6"
+                },
+                "simple-4-8": {
+                    "label": "Einfaches Layout - 4/8"
+                },
+                "simple-8-4": {
+                    "label": "Einfaches Layout - 8/4"
+                },
+                "simple-reversed": {
+                    "label": "Einfaches Layout umgekehrt - 6/6"
+                },
+                "simple-4-8-reversed": {
+                    "label": "Einfaches Layout umgekehrt - 4/8"
+                },
+                "simple-8-4-reversed": {
+                    "label": "Einfaches Layout umgekehrt - 8/4"
+                },
+                "simple-teaser": {
+                    "label": "Einfaches Teaser Layout - 6/6"
+                },
+                "simple-teaser-reversed": {
+                    "label": "Einfaches Teaser Layout umgekehrt - 6/6"
+                },
+                "advanced-grid-5-7": {
+                    "label": "Erweitertes Layout - 5/7"
+                },
+                "advanced-grid-5-7-reversed": {
+                    "label": "Erweitertes Layout umgekehrt - 5/7"
+                },
+                "advanced-grid-6-6": {
+                    "label": "Erweitertes Layout - 6/6"
+                },
+                "advanced-grid-6-6-reversed": {
+                    "label": "Erweitertes Layout umgekehrt - 6/6"
+                }
+            }
+        }
+    }
+}

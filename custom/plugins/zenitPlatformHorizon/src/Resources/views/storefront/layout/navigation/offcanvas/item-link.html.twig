@@ -1,0 +1,34 @@
+{% sw_extends '@Storefront/storefront/layout/navigation/offcanvas/item-link.html.twig' %}
+
+{# shopware-block: 1491bf334a9329bcd8a2e4d5ebb4b7615ac83e31e27bdd0aa298cdc9ba8d9ab8@v6.7.4.0 #}
+{% block layout_navigation_offcanvas_navigation_categories_list_category_item_link_text %}
+    <span class="nav-link-name" itemprop="name">
+        {# ... @zenit - add category icon media #}
+        {% block zen_layout_navigation_offcanvas_navigation_categories_list_category_item_link_media_icon %}
+            {% if showCategoryIcon %}
+                {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-icon.html.twig' with {
+                    mediaCollection: iconMediaCollection,
+                    id: item.category.translated.customFields.zenit_horizon_navigation_icon_media,
+                    class: 'navigation-offcanvas-link-icon-media',
+                    size: theme_config('zen-main-navigation-offcanvas-icon-size')
+                } only %}
+            {% endif %}
+        {% endblock %}
+
+        {{ name }}
+
+        {# ... @zenit - add badge #}
+        {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {
+            category: item.category,
+        } only %}
+    </span>
+
+    {% if hasChildren %}
+        {# shopware-block: 5308e10fb29398dc0248bf78552e25f82daafc179282e40d25ef2ca7ddbdcbe6@v6.7.4.0 #}
+        {% block layout_navigation_offcanvas_navigation_categories_list_category_item_link_icon %}
+            <span class="navigation-offcanvas-link-icon js-navigation-offcanvas-loading-icon">
+                {% sw_icon 'arrow-medium-right' style { pack: 'solid', size: 'sm' } %}
+            </span>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

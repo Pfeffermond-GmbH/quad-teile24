@@ -1,0 +1,118 @@
+{
+  "sw-cms": {
+    "elements": {
+      "zenSearchBanner": {
+        "label": "Suche Banner",
+        "searchPlaceholder": "Suchbegriff eingeben ...",
+        "config": {
+          "tab": {
+            "content": "Inhalt",
+            "contentSettings": "Inhalt Einstellungen",
+            "basicSettings": "Grundeinstellungen"
+          },
+          "content": {
+            "headline": {
+              "customClasses": "Benutzerdefinierte Klassen"
+            },
+            "label": {
+              "image": "Hintergrund",
+              "lazyLoading": "Lazy Loading",
+              "lazyLoadingHelpText": "<b>Vererbt</b><br>Du findest die Einstellung unter \"Erweiterungen\" > \"Meiner Erweiterungen\" > Tab: \"Themes\" > \"Konfigurieren\" > \"Nicht sichtbare Bilder aufschieben\"<br><br><b>eager</b><br>Lädt das Bild sofort, unabhängig davon, ob sich das Bild derzeit im sichtbaren Viewport befindet oder nicht.<br><br><b>lazy</b><br>Verzögert das Laden des Bildes, bis es einen berechneten Abstand vom Viewport erreicht, der vom Browser definiert wird. Die Absicht besteht darin, die für die Verarbeitung des Bildes erforderliche Netzwerk- und Speicherbandbreite zu vermeiden, bis hinreichend sicher ist, dass sie benötigt wird.",
+              "useFetchPriority": "Hohe Ladepriorität",
+              "useFetchPriorityHelpText": "Setze diese Option, wenn das Bild das erste Bild auf der Seite ist. Diesem Bild wird dann das Attribut 'fetchpriority=\"high\"' hinzugefügt, was dem Browser mitteilt, dass das Bild mit höherer Priorität geladen werden soll, was den Largest Contentful Paint (LCP) verbessern kann.",
+              "customClasses": "CSS-Klassen",
+              "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen."
+            },
+            "placeholder": {
+              "customClasses": ""
+            }
+          },
+          "settings": {
+            "headline": {
+              "animation": "Hover",
+              "searchField": "Suchfeld",
+              "contentAdvanced": "Erweiterte Einstellungen",
+              "imageAlignment": "Bild-Ausrichtung",
+              "elementAlignment": "Element-Ausrichtung"
+            },
+            "label": {
+              "codeEditor": "Verwende Code Editor",
+              "codeEditorHelpText": "Verwende den Code Editor, um zu verhindern, dass Code bereinigt und automatisch aus dem Editor entfernt wird.",
+              "headlineScale": "Überschriften vergrößern",
+              "textScale": "Texte vergrößern",
+              "textBefore": "Text vor Suche",
+              "textAfter": "Text nach Suche",
+              "textColor": "Text Farbe",
+              "backgroundColor": "Hintergrund",
+              "backgroundColorHelpText": "Über den Alpha-Kanal im Color-Picker können auch transparente und teil-transparente Hintergründe eingestellt werden.",
+              "backgroundBlur": "Hintergrund weichzeichnen (px)",
+              "backgroundBlurHelpText": "Ist die Hintergrundfarbe transparent oder teiltransparent kann der dahinterliegende Hintergrund weichgezeichnet werden.",
+              "contentMinWidth": "Minimale Breite (px, %)",
+              "contentMinWidthHelpText": "Darf leer sein. Setze den Wert auf 100%, um das Textelement auf die gesamte Breite darzustellen. Achte dabei darauf, dass keine maximal Breite gesetzt ist.",
+              "contentMaxWidth": "Maximale Breite (px, %)",
+              "contentMaxWidthHelpText": "Darf leer sein. Setze eine maximale Breite für das Textelement. Der Text bricht automatisch um.",
+              "searchLarge": "Großes Suchfeld",
+              "hideHeaderSearch": "Suche im Header für diese Seite ausblenden",
+              "customSearchField": "Suchfeld Styling",
+              "customSearchFieldHelpText": "Wenn aktiv, kannst Du das Suchfeld von den Theme-Einstellungen abweichend gestalten. Wenn inaktiv, wird das Suchfeld so gestylt, wie im Theme vorgegeben.",
+              "searchBackgroundColor": "Background",
+              "searchFocusBackgroundColor": "Background:focus",
+              "searchColor": "Text",
+              "searchFocusColor": "Text:focus",
+              "searchBorderColor": "Border",
+              "searchFocusBorderColor": "Border:focus",
+              "overlay": "Hintergrundbild mit Farbe überlagern",
+              "overlayColor": "Farbe",
+              "overlayOpacity": "Sichtbarkeit (%)",
+              "contentBorderRadius": "Abgerundete Ecken",
+              "contentBorderRadiusTopLeft": "Oben links",
+              "contentBorderRadiusTopRight": "Oben rechts",
+              "contentBorderRadiusBottomRight": "Unten rechts",
+              "contentBorderRadiusBottomLeft": "Unten links",
+              "contentPaddings": "Indiv. Innenabstände (px)",
+              "contentPaddingsHelpText": "Wenn aktiv, werden die Standard-Definition der Innenabstände des Textelementes überschrieben.",
+              "contentPaddingTop": "Oben",
+              "contentPaddingRight": "Rechts",
+              "contentPaddingBottom": "Unten",
+              "contentPaddingLeft": "Links",
+              "contentMargins": "Indiv. Außenabstände (px, %)",
+              "contentMarginsHelpText": "Wenn aktiv, werden die Standard-Definition der Außenabstände des Textelementes überschrieben.",
+              "contentMarginTop": "Oben",
+              "contentMarginRight": "Rechts",
+              "contentMarginBottom": "Unten",
+              "contentMarginLeft": "Links",
+              "minHeight": "Minimale Höhe",
+              "verticalImageAlign": "Vertikale Bildausrichtung",
+              "horizontalImageAlign": "Horizontale Bildausrichtung",
+              "imageBorderRadius": "Abgerundete Ecken",
+              "imageBorderRadiusHelpText": "Wenn aktiv, werden die Standard-Definition der abgerundeten Ecken des Bildes überschrieben.",
+              "imageBorderRadiusTopLeft": "Oben links",
+              "imageBorderRadiusTopRight": "Oben rechts",
+              "imageBorderRadiusBottomRight": "Unten rechts",
+              "imageBorderRadiusBottomLeft": "Unten links",
+              "textHover": "Text Mouse-Over",
+              "imageHover": "Bild Mouse-Over"
+            },
+            "placeholder": {
+              "enterMinHeight": "Minimale Höhe eingeben ..."
+            },
+            "options": {
+              "none": "Keine",
+              "inherit": "Vererbt aus Konfiguration",
+              "imageZoom": "Bild Zoom",
+              "leftTop": "Links Oben",
+              "leftCenter": "Links Mitte",
+              "leftBottom": "Links Unten",
+              "centerTop": "Mitte Oben",
+              "centerCenter": "Mitte Mitte",
+              "centerBottom": "Mitte Unten",
+              "rightTop": "Rechts Oben",
+              "rightCenter": "Rechts Mitte",
+              "rightBottom": "Rechts Unten"
+            }
+          }
+        }
+      }
+    }
+  }
+}

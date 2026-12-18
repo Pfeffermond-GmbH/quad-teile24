@@ -1,0 +1,36 @@
+.sw-cms-block-zen-grid-4-4-4-el-2 {
+    &__row {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-content: stretch;
+        align-items: start;
+        grid-gap: 40px;
+
+        .is--tablet-landscape & {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .is--desktop & {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &__col {
+        display: grid;
+        grid-gap: 40px;
+    }
+
+    .sw-cms-slot {
+        + .sw-cms-slot {
+            margin-top: 2px;
+        }
+    }
+
+    &__side-elements {
+        height: 100%;
+    }
+
+    &__top {
+        margin-bottom: 40px;
+    }
+}

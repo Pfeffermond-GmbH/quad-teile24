@@ -1,0 +1,75 @@
+{% sw_extends '@Storefront/storefront/utilities/offcanvas.html.twig' %}
+
+{# shopware-block: c35cac9cc41f797c77c99e550155ab6aef050fd560ab30871ddf4e71d95b325d@v6.6.6.1 #}
+{% block utilities_offcanvas_close %}
+    <button class="btn offcanvas-close js-offcanvas-close stretched-link" aria-label="{{ 'zentheme.general.hideTopBar'|trans|striptags }}">
+        {# shopware-block: bbe556d07ea46076805b7fdb4aede72c69bf26f0ac0bf74d38eb659de80fe180@v6.6.6.1 #}
+        {% block utilities_offcanvas_close_icon %}
+            {% sw_icon 'x' style { size: 'md' } %}
+        {% endblock %}
+    </button>
+{% endblock %}
+
+{% block utilities_offcanvas_content %}
+    {% block zen_layout_header_top_bar_offcanvas_header %}
+        {% block zen_layout_header_top_bar_offcanvas_logo %}
+            <div class="top-bar-logo">
+                {% block zen_layout_header_top_bar_offcanvas_logo_link %}
+                    <a class="top-bar-logo-link"
+                       href="{{ path('frontend.home.page') }}"
+                       title="{{ 'header.logoLink'|trans|striptags }}">
+                        {% block layout_header_top_bar_offcanvas_logo_image %}
+                            <picture>
+                                {% block zen_layout_header_top_bar_offcanvas_logo_image_tablet %}
+                                    {% if theme_config('zen-logo-offcanvas-tablet') %}
+                                        <source srcset="{{ theme_config('zen-logo-offcanvas-tablet') |sw_encode_url }}"
+                                                media="(min-width: {{ theme_config('breakpoint.md') }}px) and (max-width: {{ theme_config('breakpoint.lg') - 1 }}px)">
+                                    {% endif %}
+                                {% endblock %}
+
+                                {% block zen_layout_header_top_bar_offcanvas_logo_image_mobile %}
+                                    {% if theme_config('zen-logo-offcanvas-mobile') %}
+                                        <source srcset="{{ theme_config('zen-logo-offcanvas-mobile') |sw_encode_url }}"
+                                                media="(max-width: {{ theme_config('breakpoint.md') - 1 }}px)">
+                                    {% endif %}
+                                {% endblock %}
+
+                                {% block zen_layout_header_top_bar_offcanvas_logo_image_default %}
+                                    {% if theme_config('zen-logo-offcanvas-desktop') %}
+                                        <img src="{{ theme_config('zen-logo-offcanvas-desktop') |sw_encode_url }}"
+                                             alt="{{ 'header.logoLink'|trans|striptags }}"
+                                             class="img-fluid top-bar-logo-main-img"/>
+                                    {% endif %}
+                                {% endblock %}
+                            </picture>
+
+                        {% endblock %}
+                    </a>
+                {% endblock %}
+            </div>
+        {% endblock %}
+
+        {% block zen_layout_header_top_bar_offcanvas_marketing %}
+            {% if config('zenitPlatformHorizon.config.marketingActive') %}
+                <div class="top-bar-marketing">
+                    {% sw_include '@zenitPlatformHorizon/storefront/component/zen-text-slider.html.twig' with {
+                        active: config('zenitPlatformHorizon.config.marketingActive'),
+                        text: config('zenitPlatformHorizon.config.marketingText'),
+                        buttonText: config('zenitPlatformHorizon.config.marketingButtonText'),
+                        buttonLink: config('zenitPlatformHorizon.config.marketingButtonLink'),
+                        buttonTarget: config('zenitPlatformHorizon.config.marketingButtonTarget')
+                    } %}
+                </div>
+            {% endif %}
+        {% endblock %}
+
+    {% endblock %}
+
+    {% block zen_layout_header_top_bar_offcanvas_content %}
+        {% sw_include '@Storefront/storefront/layout/header/top-bar.html.twig' %}
+    {% endblock %}
+
+    {% block zen_layout_header_top_bar_offcanvas_footer %}
+        {% sw_include '@zenitPlatformHorizon/storefront/component/zen-login-register.html.twig' %}
+    {% endblock %}
+{% endblock %}

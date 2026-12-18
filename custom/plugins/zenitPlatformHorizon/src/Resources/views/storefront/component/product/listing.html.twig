@@ -1,0 +1,149 @@
+{% sw_extends '@Storefront/storefront/component/product/listing.html.twig' %}
+
+{# shopware-block: 09ce2d42e5cfffcf482f8e4dc61450ff3ef13749f1619d2351525acc2113ad61@v6.7.0.0-rc2 #}
+{% block product_listing %}
+    {# ... @zenit - calculate the height of the header for scrollOffset #}
+    {% set scrollOffset = (theme_config('zen-header-height') > 56 ? theme_config('zen-header-height') : 56) + theme_config('zen-main-navigation-height') + 16 %}
+
+    {% if theme_config('zen-top-bar-style') in ['default', 'collapsible', 'expandable'] %}
+        {% set scrollOffset = scrollOffset + 42 %}
+    {% endif %}
+
+    {% set listingPagination = listingPagination|replace_recursive({
+        scrollOffset: scrollOffset
+    }) %}
+
+    {# ... @zenit - calculate the cols for scroll listing animation #}
+    {% set breakpoints = ['XS', 'SM', 'MD', 'LG', 'XL', 'XXL'] %}
+
+    {% set defaultConfigs = {
+        XS: 'zen-product-listing-columns-xs',
+        SM: 'zen-product-listing-columns-sm',
+        MD: 'zen-product-listing-columns-md',
+        LG: 'zen-product-listing-columns-lg',
+        XL: 'zen-product-listing-columns-xl',
+        XXL: 'zen-product-listing-columns-xl'
+    } %}
+
+    {% set sidebarConfigs = {
+        XS: 'zen-product-listing-columns-sidebar-xs',
+        SM: 'zen-product-listing-columns-sidebar-sm',
+        MD: 'zen-product-listing-columns-sidebar-md',
+        LG: 'zen-product-listing-columns-sidebar-lg',
+        XL: 'zen-product-listing-columns-sidebar-xl',
+        XXL: 'zen-product-listing-columns-sidebar-xl'
+    } %}
+
+    {% set customFieldConfigs = {
+        XS: 'zenit_horizon_product_listing_columns_xs',
+        SM: 'zenit_horizon_product_listing_columns_sm',
+        MD: 'zenit_horizon_product_listing_columns_md',
+        LG: 'zenit_horizon_product_listing_columns_lg',
+        XL: 'zenit_horizon_product_listing_columns_xl',
+        XXL: 'zenit_horizon_product_listing_columns_xl'
+    } %}
+
+    {% set listingCols = {} %}
+    {% set themeConfigListingCols = {} %}
+
+    {% for breakpoint in breakpoints %}
+        {% set configKey = section and section.type == 'sidebar' ? sidebarConfigs[breakpoint] : defaultConfigs[breakpoint] %}
+        {% set customField = zenCustomFields.category[customFieldConfigs[breakpoint]] %}
+
+        {# ... @zenit - generate listing column classes from theme config only for zen-listing-columns plugin #}
+        {% set themeConfigListingCols = themeConfigListingCols|merge({(breakpoint): theme_config(configKey)|replace({'.': '_'})}) %}
+
+        {% if customField is empty or customField == 'inherit' %}
+            {% set listingCols = listingCols|merge({(breakpoint): theme_config(configKey)|replace({'.': '_'})}) %}
+        {% else %}
+            {% set listingCols = listingCols|merge({(breakpoint): customField|replace({'.': '_'})}) %}
+        {% endif %}
+    {% endfor %}
+
+    {# ... @zenit - generate listing column classes array from listingCols #}
+    {% set listingColArray = [] %}
+    {% for key, value in listingCols %}
+        {% set colClass = 12 / value %}
+
+        {% if key == 'XS' %}
+            {% set listingColArray = listingColArray|merge(['col-' ~ colClass]) %}
+        {% else %}
+            {% set listingColArray = listingColArray|merge(['col-' ~ key|lower ~ '-' ~ colClass]) %}
+        {% endif %}
+    {% endfor %}
+
+    {# ... @zenit - generate listing column classes array from themeConfigListingCols  #}
+    {% set themeConfigListingColArray = [] %}
+    {% for key, value in themeConfigListingCols %}
+        {% set colClass = 12 / value %}
+
+        {% if key == 'XS' %}
+            {% set themeConfigListingColArray = themeConfigListingColArray|merge(['col-' ~ colClass]) %}
+        {% else %}
+            {% set themeConfigListingColArray = themeConfigListingColArray|merge(['col-' ~ key|lower ~ '-' ~ colClass]) %}
+        {% endif %}
+    {% endfor %}
+    
+    {# ... @zenit - zenScrollListingAnimation js options #}
+    {% set scrollListingAnimationOptions = {
+        animationDuration: theme_config('zen-layout-scroll-animation-duration') ? theme_config('zen-layout-scroll-animation-duration') * 1000 : 1000,
+        animationDelay: theme_config('zen-layout-scroll-animation-delay') ? theme_config('zen-layout-scroll-animation-delay') * 1000 : 250,
+        cols: listingCols
+    } %}
+
+    {# ... @zenit - zenListingColumns js options #}
+    {% if listingColArray != themeConfigListingColArray %}
+        {% set listingColumnsOptions = {
+            customFieldsCols: listingColArray,
+            themeConfigCols: themeConfigListingColArray
+        } %}
+    {% endif %}
+
+    {% set listingColumns = listingColArray|join(' ')|replace({'.': '_'}) %}
+
+    {# ... @zenit - add .no-filter and .no-sorting classes to control .cms-element-product-listing-actions styling #}
+    <div class="cms-element-product-listing-wrapper{% if filterUrl is empty %} no-filter{% endif %}{% if searchResult.availableSortings is empty and searchResult.sorting is empty %} no-sorting{% endif %}"
+         data-listing-pagination="true"
+         data-listing-pagination-options="{{ paginationConfig|json_encode }}"
+         data-listing="true"
+         data-listing-options='{{ listingPagination|json_encode }}'
+        {% if theme_config('zen-layout-scroll-listing-animation') and scrollAnimationClasses %}
+            data-zen-scroll-listing-animation="true"
+            data-zen-scroll-listing-animation-options="{{ scrollListingAnimationOptions|json_encode }}"
+        {% endif %}
+        {% if listingColArray != themeConfigListingColArray  %}
+             data-zen-listing-columns="true"
+             data-zen-listing-columns-options="{{ listingColumnsOptions|json_encode }}"
+        {% endif %}
+    >
+        {{ sw_block('element_product_listing_wrapper_content') }}
+    </div>
+{% endblock %}
+
+{# shopware-block: 1f4bf311db232e7994fa672f97f4a66231f44700dc8fb2b2c48912dbedde14c9@v6.6.6.1 #}
+{% block element_product_listing_col %}
+    {% for product in searchResult %}
+        <div class="cms-listing-col {{ listingColumns }} {{ scrollAnimationClasses }}" role="listitem">
+            {{ sw_block('element_product_listing_box') }}
+        </div>
+    {% endfor %}
+{% endblock %}
+
+{# shopware-block: 1c667293ed387ad2cb668035cfadef3db65195b29c8d5a356af3113ccd6a5b5c@v6.7.3.1 #}
+{% block element_product_listing_pagination_nav_actions %}
+    <div class="cms-element-product-listing-actions row justify-content-between">
+        <div class="col-md-auto">
+            {{ sw_block('element_product_listing_pagination_nav_top') }}
+        </div>
+
+        <div class="col-md-auto d-flex align-items-center gap-3">
+            {% block zen_element_product_listing_count %}
+                {% sw_include '@Storefront/storefront/component/listing/zen-listing-count.html.twig' with {
+                    searchResult: searchResult,
+                } only %}
+            {% endblock %}
+
+            {{ sw_block('element_product_listing_sorting') }}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% sw_extends '@Storefront/storefront/utilities/icon.html.twig' %}
+
+{# shopware-block: 2429fda9238be19573bfc7f3b787f78140f4f6cf1d3ffd0549e6224dc649dc78@v6.7.0.0-rc2 #}
+{% block utilities_icon %}
+    {# ... @zenit - change icons without extending every block #}
+    {% set icons = [
+        'heart',
+        'heart-fill',
+        'avatar',
+        'bag',
+        'help',
+        'stack',
+        'search',
+        'x',
+        'eye-open',
+        'envelope'
+    ] %}
+    {% set themepacks = [
+        'entypo',
+        'feather',
+        'featherold',
+        'fluent-outline',
+        'fluent-solid',
+        'heroicons-outline',
+        'heroicons-solid',
+        'iconic',
+        'iconly-broken',
+        'iconly-bulk',
+        'iconly-light-outline',
+        'ionicons-outline',
+        'ionicons-solid',
+        'material',
+        'simple',
+        'social',
+        'theme',
+        'tonicons'
+    ] %}
+    {% set styles = [ size, color, rotation, flip, class ] %}
+
+    {% if pack is not defined and theme_config('zen-icon-set') != 'default' %}
+        {% if name in icons %}
+            {% set pack = theme_config('zen-icon-set') %}
+            {% set namespace = 'zenitPlatformHorizon' %}
+        {% else %}
+            {% set pack = 'default' %}
+        {% endif %}
+    {% endif %}
+
+    {# .. if context is cloud app #}
+    {% if context.context.extensions['zenitPlatformHorizon'].system is not defined and pack in themepacks %}
+        {% block zen_utilities_icon_cloud_packs %}
+            {%- if ariaHidden is not defined -%}
+                {% set ariaHidden = true %}
+            {%- endif -%}
+
+            {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-icons-cloud.html.twig' with {
+                namespace: namespace,
+                icons: icons,
+                styles: styles,
+                pack: pack,
+                ariaHidden: ariaHidden
+            } %}
+        {% endblock %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

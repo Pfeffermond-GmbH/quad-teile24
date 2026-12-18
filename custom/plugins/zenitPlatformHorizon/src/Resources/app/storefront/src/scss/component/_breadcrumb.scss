@@ -1,0 +1,138 @@
+// affects only not cms breadcrumbs
+.breadcrumb-container {
+    @include layout-container-vertical-margin(px($zen-breadcrumbs-spacing-top), px($zen-breadcrumbs-spacing-bottom));
+
+    @if $zen-breadcrumbs-fullwidth == 1 {
+        background: $zen-breadcrumbs-bg;
+    }
+
+    @if $zen-layout-style == "full-width-header" or $zen-layout-style == "full-width-header-footer" {
+        > .container {
+            max-width: none;
+        }
+    }
+}
+
+.breadcrumb-wrap {
+    display: flex;
+
+    .breadcrumb {
+        --#{$prefix}breadcrumb-padding-y: #{px(($zen-breadcrumbs-height - $zen-breadcrumbs-font-size) * .5)};
+        margin-bottom: 0;
+        row-gap: .5rem;
+
+        @if $zen-breadcrumbs-fullwidth == 0 {
+            background: $zen-breadcrumbs-bg;
+        }
+
+        @if is-not-transparent($zen-breadcrumbs-bg) and $zen-breadcrumbs-fullwidth == 0 {
+            --#{$prefix}breadcrumb-padding-x: #{$spacer-md};
+            @include border-radius($zen-layout-button-radius * 1px);
+        }
+    }
+
+    .breadcrumb-item,
+    .breadcrumb-link,
+    .breadcrumb-pretext {
+        color: $zen-breadcrumbs-color;
+        font-weight: $zen-breadcrumbs-font-weight;
+        @include font-size(px($zen-breadcrumbs-font-size));
+        text-transform: $zen-breadcrumbs-text-transform;
+    }
+
+    .breadcrumb-pretext {
+        margin-right: $spacer-sm;
+    }
+
+    .breadcrumb-placeholder {
+        .icon {
+            display: flex;
+            align-items: center;
+            color: $zen-breadcrumbs-color;
+        }
+
+        //overrides Shopware default '3px' due to icon offset
+        svg {
+            top: 0;
+        }
+    }
+
+    a:not(.breadcrumb-steps-text) {
+        position: relative;
+        color: $zen-breadcrumbs-color;
+        text-decoration: none;
+
+        &::after {
+            @include transition($transition-base);
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: $zen-breadcrumbs-hover-color;
+            height: 1px;
+            transform: scaleX(0);
+        }
+
+        // ... reset to default styling
+        &.is-active {
+            color: $zen-breadcrumbs-color;
+            font-weight: $zen-breadcrumbs-font-weight;
+        }
+
+        &:hover {
+            color: $zen-breadcrumbs-hover-color;
+            font-weight: $zen-breadcrumbs-font-weight;
+            text-decoration: none;
+
+            &::after {
+                transform: scaleX(1);
+            }
+        }
+    }
+}
+
+// stretch cms breadcrumb to fullwidth in boxed sections
+@if $zen-breadcrumbs-fullwidth == 1 {
+    .cms-section {
+        .cms-block-container {
+            &:has(.zen-breadcrumb) {
+                background-color: $zen-breadcrumbs-bg;
+
+                @if $zen-layout-style == "boxed" or $zen-layout-style == "full-width-boxed" {
+                    padding-inline: 0;
+                }
+            }
+        }
+
+        &.boxed {
+            .zen-breadcrumb {
+                @if $zen-layout-style == "boxed" or $zen-layout-style == "full-width-boxed" {
+                    max-width: px($zen-layout-container-width);
+                    margin-inline: auto;
+                    @include layout-container-horizontal-padding(px($zen-layout-container-spacing-left), px($zen-layout-container-spacing-right));
+                }
+            }
+
+            .cms-block-zen-breadcrumb {
+                margin-right: calc(50% - 50dvw + #{px($zen-layout-padding-right)} + (var(--#{$zen-prefix}scrollbar-width, 15px) / 2));
+                margin-left: calc(50% - 50dvw + #{px($zen-layout-padding-left)} + (var(--#{$zen-prefix}scrollbar-width, 15px) / 2));
+
+                @include media-breakpoint-down(xl) {
+                    margin-right: calc(50% - 50dvw + (var(--#{$zen-prefix}scrollbar-width, 15px) / 2));
+                    margin-left: calc(50% - 50dvw + (var(--#{$zen-prefix}scrollbar-width, 15px) / 2));
+                }
+
+                @include media-breakpoint-down(md) {
+                    margin-right: calc(50% - 50dvw + var(--#{$zen-prefix}scrollbar-width, 15px) / 2);
+                    margin-left: calc(50% - 50dvw + var(--#{$zen-prefix}scrollbar-width, 15px) / 2);
+                }
+
+                @include media-breakpoint-down(sm) {
+                    margin-right: calc(50% - 50dvw + var(--#{$zen-prefix}scrollbar-width, 15px) / 2);
+                    margin-left: calc(50% - 50dvw + var(--#{$zen-prefix}scrollbar-width, 15px) / 2);
+                }
+            }
+        }
+    }
+}

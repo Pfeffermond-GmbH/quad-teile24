@@ -1,0 +1,21 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zen-category-listing": {
+                "label": "Category listing - Default"
+            },
+            "zen-category-listing-classic": {
+                "label": "Category listing - Classic"
+            },
+            "zen-category-listing-modern": {
+                "label": "Category listing - Modern"
+            },
+            "zen-category-listing-inline": {
+                "label": "Category listing - Inline"
+            },
+            "zen-category-listing-text": {
+                "label": "Category listing - Text"
+            }
+        }
+    }
+}

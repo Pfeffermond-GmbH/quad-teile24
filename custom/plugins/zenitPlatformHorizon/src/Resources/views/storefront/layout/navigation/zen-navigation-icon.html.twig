@@ -1,0 +1,19 @@
+{% block zen_navigation_icon %}
+    {% set iconMedia = mediaCollection ? mediaCollection.get(id) : '' %}
+
+    {% block zen_navigation_icon_media %}
+        {% if iconMedia %}
+            {% sw_thumbnails 'category-icon-media' with {
+                media: iconMedia,
+                sizes: {'default': size ~ 'px'},
+                attributes: {
+                    class: class,
+                    alt: (iconMedia.alt|default(iconMedia.fileName)),
+                    title: (iconMedia.title|default(iconMedia.fileName)),
+                    'data-object-fit': 'contain',
+                    'loading': 'eager'
+                }
+            } %}
+        {% endif %}
+    {% endblock %}
+{% endblock %}

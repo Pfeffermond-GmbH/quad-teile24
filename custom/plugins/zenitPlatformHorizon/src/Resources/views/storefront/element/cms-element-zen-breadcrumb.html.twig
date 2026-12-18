@@ -1,0 +1,19 @@
+{% set categoryId = page.product.seoCategory ? null : shopware.navigation.id %}
+{% set category = page.product.seoCategory %}
+
+{% block zen_element_breadcrumb %}
+    {% set config = element.fieldConfig.elements %}
+    {% set horizontalAlign = config.horizontalAlign.value %}
+
+    {% block zen_element_breadcrumb_element %}
+        <div id="cms-element-{{ element.type }}-{{ element.id }}"
+             class="cms-element-{{ element.type }} cms-element-{{ element.type }}-{{ element.id }} breadcrumb-wrap zen-cms-breadcrumb{% if horizontalAlign == "center" %} justify-content-center{% elseif horizontalAlign == "flex-end" %} justify-content-end{% else %} justify-content-start{% endif %}">
+            {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
+                context: context,
+                category: category,
+                categoryId: categoryId,
+                cmsBreadcrumbs: true
+            } only %}
+        </div>
+    {% endblock %}
+{% endblock %}

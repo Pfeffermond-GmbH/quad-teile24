@@ -1,0 +1,7 @@
+{% set showCount = theme_config('zen-product-listing-product-count') %}
+
+{% if showCount and searchResult.total > 0 %}
+    <span class="zen-listing-count d-none d-md-inline">
+        {{ 'zentheme.listing.listingCount'|trans({'%count%': searchResult.total}) }}
+    </span>
+{% endif %}

@@ -1,0 +1,10 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenCategoryNavigation": {
+                "label": "Category-Navigation",
+                "title": "Category-Navigation"
+            }
+        }
+    }
+}

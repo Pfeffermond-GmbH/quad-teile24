@@ -1,0 +1,106 @@
+// reveal animation
+@if $zen-layout-reveal-animation == 1 {
+    .main-navigation-menu {
+        .nav-item {
+            > .dropdown-menu {
+                &.show {
+                    .navigation-flyout-content  .navigation-flyout-categories > div,
+                    .navigation-dropdown-item {
+                        --animation-duration: #{$zen-layout-reveal-animation-duration}s;
+                        --animation-delay: #{$zen-layout-reveal-animation-delay}s;
+                        @extend .zen-dropdown-fade-in;
+
+
+                        @for $i from 1 through 25 {
+                            &:nth-child(#{$i}) {
+                                // we need less delay on navigation, so we will start initially with -0.15s, but we should not have negative delay
+                                animation-delay: max(0s, calc(-0.15s + var(--animation-delay) + #{$i * .05}s));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .account-menu-dropdown {
+        &.show {
+            .account-menu-login > *,
+            .list-group > * {
+                --animation-duration: #{$zen-layout-reveal-animation-duration}s;
+                --animation-delay: #{$zen-layout-reveal-animation-delay}s;
+                @extend .zen-dropdown-fade-in;
+
+
+                @for $i from 1 through 25 {
+                    &:nth-child(#{$i}) {
+                        // we need less delay on navigation, so we will start initially with -0.15s, but we should not have negative delay
+                        animation-delay: max(0s, calc(-0.15s + var(--animation-delay) + #{$i * .05}s));
+                    }
+                }
+            }
+        }
+    }
+
+
+    .offcanvas {
+        // exclude cart offcanvas because ajax reloads
+        &:not(.cart-offcanvas) {
+            .offcanvas-body {
+                a,
+                > * > :not(:has(.dropdown)), // exclude dropdowns because of stacking context
+                .account-menu-login > *,
+                .navigation-offcanvas-headline,
+                .navigation-offcanvas-list-item,
+                .navigation-offcanvas-link,
+                .navigation-offcanvas-controls,
+                .service-menu-list-item,
+                &.navigation-offcanvas .top-bar-nav-item {
+                    --animation-duration: #{$zen-layout-reveal-animation-duration}s;
+                    --animation-delay: #{$zen-layout-reveal-animation-delay}s;
+                    @extend .zen-dropdown-fade-in;
+
+                    @for $i from 1 through 25 {
+                        &:nth-child(#{$i}) {
+                            animation-delay: calc(var(--animation-delay) + #{$i * .05}s);
+                        }
+                    }
+                }
+
+                // prevent animation on login/register because of scrollbars
+                .top-bar-login-register {
+                    animation: none;
+                }
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .main-navigation-menu {
+            .nav-item {
+                > .dropdown-menu {
+                    &.show {
+                        .navigation-flyout-content  .navigation-flyout-categories > div,
+                        .navigation-dropdown-item {
+                            animation: none;
+                        }
+                    }
+                }
+            }
+        }
+
+        .offcanvas {
+            .offcanvas-body {
+                > *,
+                > * > *,
+                .navigation-offcanvas-list-item,
+                .service-menu-list-item,
+                .dropdown,
+                .line-item-product {
+                    animation: none;
+                }
+            }
+        }
+    }
+}
+

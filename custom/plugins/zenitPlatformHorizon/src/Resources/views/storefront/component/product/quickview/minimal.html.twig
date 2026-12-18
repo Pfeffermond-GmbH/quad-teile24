@@ -1,0 +1,291 @@
+{% sw_extends '@Storefront/storefront/component/product/quickview/minimal.html.twig' %}
+
+{# @var product \Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity #}
+{% set product = product ?? page.product %}
+
+{# shopware-block: 081d98a4cd2bc8f6fefac7cb02307d4c36b02862e0bff441a6bb9618a43a84c3@v6.7.0.0-rc2 #}
+{% block component_product_quickview_minimal %}
+    {% if theme_config('zen-product-listing-card-actions-quickview') %}
+        {% set name = product.translated.name %}
+        {% set manufacturer = product.manufacturer %}
+
+        {# ... @zenit - fallbacks for older child-themes without these configs #}
+        {% set productDetailRatingPosition = theme_config('zen-product-details-rating-position')|default('default') %}
+        {% set productDetailRatingMode = theme_config('zen-product-details-rating-mode')|default('default') %}
+        {% set productDetailWishlistPosition = theme_config('zen-product-details-wishlist-position')|default('default') %}
+        {% set productDetailManufacturerPosition = theme_config('zen-quickview-manufacturer-position')|default('default') %}
+        {% set detailHeadlinePosition = (theme_config('zen-quickview-product-name-position') is not null) ? theme_config('zen-quickview-product-name-position') : 'buybox' %}
+
+        {% set quickviewConfig = {
+            elementId: 'zenitQuickview'
+        } %}
+
+        {% set isAvailable = not product.isCloseout or (product.stock >= product.minPurchase) %}
+        {% set displayBuyButton = isAvailable and product.childCount <= 0 %}
+
+        {# ... @zenit - add compatibility with thirdparty extensions #}
+        {% set bstConfig = context.context.extensions.BstCatalogMode6 %}
+
+        {% set isPriceHidden = (product.translated.customFields['price_on_request_six_group'] not in [0, null] and config('SwpPriceOnRequestSix').config.channelActive)
+            or (product.extensions['priceOnRequest'].active and config('NetzhirschPriceOnRequest').config.activeForSalesChannel)
+            or page.netiAMblockedPrices
+        %}
+
+        {% set hasConfigurator = (config('Neon6Configurator').config.cartOptionDivider is defined and product.translated.customFields['neon_configurator_products_config'])
+            or config('SwpProductOptionsSix').config.channelActive
+        %}
+
+        {% if isPriceHidden or hasConfigurator %}
+            {% set displayBuyButton = false %}
+        {% endif %}
+
+        {# ...@zenit - app system only can not change variants. So variants should have details button,
+                            if variants are configurated to be displayed with a detail button #}
+        {% if context.context.extensions['zenitPlatformHorizon'].system is not defined %}
+            {% if page.configuratorSettings|length > 0 %}
+                {% set displayBuyButton = false %}
+            {% endif %}
+        {% endif %}
+
+        <div id="zenitQuickview"
+             class="quickview-minimal-container container"
+             data-zen-quickview="true"
+             data-zen-quickview-variant-switch="true"
+             data-zen-quickview-variant-switch-options='{{ quickviewConfig|json_encode }}'>
+
+            {% if detailHeadlinePosition == 'default' %}
+                {% block zen_component_product_quickview_minimal_product_detail_headline %}
+                    <div class="row product-detail-headline">
+
+                        {% if productDetailRatingPosition == 'headline' %}
+                            {% block zen_component_product_quickview_minimal_product_detail_reviews %}
+                                {% if config('core.listing.showReview') %}
+                                    {% if productDetailRatingMode == 'placeholder' %}
+                                        <div class="{% if productDetailRatingPosition == 'headline' %}{% if productDetailManufacturerPosition == 'top' %}col-auto {% else%}col-12 {% endif %}{% endif %}product-detail-review-container">
+                                            <span class="product-detail-reviews">
+                                                {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+                                                    points: product.ratingAverage,
+                                                    style: 'text-primary'
+                                                } %}
+                                            </span>
+                                        </div>
+                                    {% else %}
+                                        {% if product.ratingAverage %}
+                                            <div class="{% if productDetailManufacturerPosition == 'top' %}col-auto {% else%}col-12 {% endif %}product-detail-review-container">
+                                                <span class="product-detail-reviews">
+                                                    {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+                                                        points: product.ratingAverage,
+                                                        style: 'text-primary'
+                                                    } %}
+                                                </span>
+                                            </div>
+                                        {% endif %}
+                                    {% endif %}
+                                {% endif %}
+                            {% endblock %}
+                        {% endif %}
+
+                        {% if productDetailManufacturerPosition == 'top' %}
+                            {# shopware-block: 0c811967ae98a05993e2af2bd95ec3513913b1020ba2b3ed2fee6f48cb2fb295@v6.6.6.1 #}
+                            {% block component_product_quickview_minimal_product_manufacturer %}
+                                {% if manufacturer %}
+                                    {% set manufacturerElement %}
+                                        {% if manufacturer.media %}
+                                            {% sw_thumbnails 'quickview-minimal-product-manufacturer-logo' with {
+                                                media: manufacturer.media,
+                                                sizes: {
+                                                    'default': '200px'
+                                                },
+                                                attributes: {
+                                                    class: 'quickview-minimal-product-manufacturer-logo',
+                                                    alt: manufacturer.translated.name
+                                                }
+                                            } %}
+                                        {% else %}
+                                            {{ manufacturer.translated.name }}
+                                        {% endif %}
+                                    {% endset %}
+
+                                    <div class="col-auto product-detail-manufacturer">
+                                        {% if manufacturer.link %}
+                                            <a href="{{ manufacturer.link }}"
+                                               {% if '://' in manufacturer.link %}target="_blank" rel="noreferrer noopener"{% endif %}
+                                               title="{{ manufacturer.translated.name }}"
+                                               class="quickview-minimal-product-manufacturer">
+                                                {{ manufacturerElement }}
+                                            </a>
+                                        {% else %}
+                                            {{ manufacturerElement }}
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            {% endblock %}
+                        {% endif %}
+
+                        {# shopware-block: 912e89f7c18d577506e1b1524c596d599718002aa83fe4efc64cee33c703c33d@v6.6.6.1 #}
+                        {% block component_product_quickview_minimal_product_name %}
+                            <div class="{% if productDetailManufacturerPosition == 'default' %}col {% else%}col-12 {% endif %}product-detail-name-container">
+                                <div class="h4 quickview-minimal-product-name">
+                                    {{ name }}
+                                </div>
+
+                                {# ... @zenit - add variant characteristics #}
+                                {% block component_product_quickview_minimal_variant_characteristics %}
+                                    {% if theme_config('zen-product-details-variant-characteristics') %}
+                                        <div class="product-variant-characteristics product-detail-variant-characteristics">
+                                            {% for variation in product.variation %}
+                                                {{ variation.group }}:
+                                                <span class="product-variant-characteristics-option">
+                                                    {{ variation.option }}
+                                                </span>
+
+                                                {% if product.variation|last != variation %}
+                                                    <span aria-hidden="true">|</span>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                {% endblock %}
+                            </div>
+                        {% endblock %}
+
+                        {% if productDetailManufacturerPosition == 'default' %}
+                            {{ sw_block('component_product_quickview_minimal_product_manufacturer') }}
+                        {% endif %}
+                    </div>
+                {% endblock %}
+            {% endif %}
+
+            {# shopware-block: 797dee252419fcb97b937490cbc0ab4f7bbcf766aff0b2fa9721825f8ec9ddfe@v6.7.0.0-rc2 #}
+            {% block component_product_quickview_minimal_top %}
+                <div class="row quickview-minimal-top">
+                    {# shopware-block: df8f144fa9b4d4aeb7d50395d6f6465330645c9df2a23886dff9a10ce3d68c43@v6.7.0.0-rc2 #}
+                    {% block component_product_quickview_minimal_img %}
+                        <div class="col-12 col-lg-7 quickview-minimal-image">
+                            {% if product.media %}
+                                {% set mediaItems = product.media.media %}
+
+                                {# ... @zenit - these settings are only available on default product-pages (non-cms product pages) #}
+                                {% set displayModeConfig = theme_config('zen-product-gallery-slider-display-mode')|default('contain') %}
+
+                                {% sw_include '@Storefront/storefront/element/cms-element-image-gallery.html.twig' with {
+                                    mediaItems: mediaItems,
+                                    zoom: theme_config('zen-quickview-gallery-zoom'),
+                                    zoomModal: false,
+                                    displayMode: displayModeConfig,
+                                    gutter: 10,
+                                    minHeight: '430px',
+                                    navigationArrows: 'inside',
+                                    navigationDots: 'inside',
+                                    galleryPosition: 'left',
+                                    isProduct: true,
+                                    fallbackImageTitle: product.translated.name,
+                                    startIndexThumbnails: product.cover.position + 1,
+                                    startIndexSlider: product.cover.position + 1
+                                } %}
+                            {% endif %}
+                        </div>
+                    {% endblock %}
+
+                    {# shopware-block: 5106738ca2a96020e8de8176fcf34d6b567dae92645db91153b56c1e062c9340@v6.6.6.1 #}
+                    {% block component_product_quickview_minimal_product %}
+                        <div class="col-12 col-lg-5 quickview-minimal-product js-magnifier-zoom-image-container">
+
+                            {% if detailHeadlinePosition == 'buybox' %}
+                                {{ sw_block('zen_component_product_quickview_minimal_product_detail_headline') }}
+                            {% endif %}
+
+                            {# shopware-block: a5aa168ead45da418a9060f56ec361bcaf4032e4a8ece5a8ec5a55b73bb8c012@v6.6.6.1 #}
+                            {% block component_product_quickview_minimal_product_number %}{% endblock %}
+
+                            {% block zen_component_product_quickview_minimal_product_description %}
+                                {% if product.translated.description %}
+                                    <p class="quickview-minimal-product-short-description">
+                                        {{ product.translated.description|raw|striptags|sw_sanitize|u.truncate(180, '…') }}
+                                    </p>
+                                {% endif %}
+                            {% endblock %}
+
+                            {% block zen_component_product_quickview_minimal_product_detail_price %}
+                                {% if not isPriceHidden %}
+                                    {{ sw_block('buy_widget_price', '@storefront/storefront/component/buy-widget/buy-widget.html.twig')|raw  }}
+                                {% endif %}
+                            {% endblock %}
+
+                            {% block zen_component_product_quickview_minimal_product_tax %}
+                                {% if not isPriceHidden %}
+                                    {{ sw_block('buy_widget_tax', '@storefront/storefront/component/buy-widget/buy-widget.html.twig')|raw  }}
+                                {% endif %}
+                            {% endblock %}
+
+                            {% if productDetailRatingPosition == 'default' %}
+                                {{ sw_block('zen_component_product_quickview_minimal_product_detail_reviews') }}
+                            {% endif %}
+
+                            {% block zen_component_product_quickview_minimal_product_delivery_informations %}
+                                {% if not isPriceHidden %}
+                                    {{ sw_block('buy_widget_delivery_informations', '@storefront/storefront/component/buy-widget/buy-widget.html.twig')|raw  }}
+                                {% endif %}
+                            {% endblock %}
+
+                            {% if context.context.extensions['zenitPlatformHorizon'].system is defined %}
+                                {% set quickviewContext = true %}
+                                {% set configuratorSettings = page.configuratorSettings %}
+
+                                {{ sw_block('buy_widget_configurator_include', '@storefront/storefront/component/buy-widget/buy-widget.html.twig')|raw  }}
+                            {% endif %}
+
+                            {% if displayBuyButton is same as (false) %}
+                                {% block zen_component_product_quickview_minimal_variant_detail %}
+                                    <div class="product-detail-form-container d-grid">
+                                        <a href="{{ seoUrl('frontend.detail.page', {'productId': product.id}) }}"
+                                           class="btn btn-primary btn-detail"
+                                           title="{{ 'listing.boxProductDetails'|trans|striptags }}">
+                                            {{ 'listing.boxProductDetails'|trans|sw_sanitize }}
+                                        </a>
+                                    </div>
+                                {% endblock %}
+                            {% else %}
+                                {% block zen_component_product_quickview_minimal_product_detail_buy_form %}
+                                    {# ... @zenit - include custom zen-quickview-buy-widget-form.html.twig because of checkout add to cart redirect #}
+                                    {% set quickviewBuybox = theme_config('zen-quickview-buy-widget') %}
+                                    {% set quickviewContext = true %}
+
+                                    {% if quickviewBuybox %}
+                                        {{ sw_block('buy_widget_buy_form', '@storefront/storefront/component/buy-widget/buy-widget.html.twig')|raw  }}
+                                    {% endif %}
+                                {% endblock %}
+                            {% endif %}
+
+                            {% if config('core.cart.wishlistEnabled') %}
+                                {% block zen_component_product_quickview_minimal_product_detail_wishlist %}
+                                    {% if productDetailWishlistPosition == 'default' %}
+                                        {{ sw_block('buy_widget_wishlist', '@storefront/storefront/component/buy-widget/buy-widget.html.twig')|raw  }}
+                                    {% endif %}
+                                {% endblock %}
+                            {% endif %}
+                        </div>
+                    {% endblock %}
+                </div>
+            {% endblock %}
+
+            {# shopware-block: fea26a2360f52a6215141d13d18e09cc7c685084ba0e243f0205315bee92acf0@v6.6.6.1 #}
+            {% block component_product_quickview_minimal_footer %}
+                {# we do not need two detail buttons so only show when a buy button is displayed #}
+                {% if displayBuyButton is same as (true) %}
+                    <div class="quickview-minimal-footer d-grid">
+                        {% block zen_component_product_quickview_minimal_action_detail %}
+                            <a href="{{ seoUrl('frontend.detail.page', {'productId': product.id}) }}"
+                               class="btn btn-light btn-detail"
+                               title="{{ 'listing.boxProductDetails'|trans|striptags }}">
+                                {{ 'listing.boxProductDetails'|trans|sw_sanitize }}
+                            </a>
+                        {% endblock %}
+                    </div>
+                {% endif %}
+            {% endblock %}
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

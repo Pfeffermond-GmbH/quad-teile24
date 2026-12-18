@@ -1,0 +1,99 @@
+<div class="nav-item nav-link navigation-flyout-category-image"
+     title="{{ name }}">
+    <div class="card navigation-flyout-category-image-box">
+        {% block zen_navigation_category_image_container %}
+            <div class="navigation-flyout-category-image-media-container is-{{ theme_config('zen-flyout-navigation-category-images-display-mode') }}">
+                {% block zen_navigation_category_image_media %}
+                    {% set alternativeMedia = flyoutNavigationImagesAlternativeMediaCollection.elements ? flyoutNavigationImagesAlternativeMediaCollection.elements[flyoutNavigationImagesAlternativeMediaId] : null %}
+                    {% set media = alternativeMedia ? alternativeMedia : treeItem.category.media %}
+
+                    {% if media %}
+                        {% set attributes = {
+                            class: 'navigation-flyout-category-image-media is-' ~ theme_config("zen-flyout-navigation-category-images-display-mode"),
+                            'data-object-fit': theme_config("zen-flyout-navigation-category-images-display-mode"),
+                            title: (name|default(media.fileName)),
+                            alt: (name|default(media.fileName))
+                        } %}
+
+                        {% set columns = theme_config('zen-flyout-navigation-cols')|default(4) %}
+
+                        {% if theme_config('zen-flyout-navigation-full-width') and theme_config('zen-flyout-navigation-teaser') and hasCategoryTeaser %}
+                            {% set columns = columns + 1 %}
+                        {% endif %}
+
+                        {% if media.getMediaType().getName() == 'VIDEO' %}
+                            {% set attributes = attributes|merge({
+                                autoplay: true,
+                                loop: true,
+                                muted: true
+                            }) %}
+
+                            {% block zen_navigation_category_image_video %}
+                                {% sw_include '@Storefront/storefront/utilities/video.html.twig' with {
+                                    media: media,
+                                    attributes: attributes
+                                } %}
+                            {% endblock %}
+                        {% else %}
+                            {% block zen_navigation_category_image_media_thumbnail %}
+                                {% sw_thumbnails 'navigation-flyout-category-image-thumbnails' with {
+                                    media: media
+                                } %}
+                            {% endblock %}
+                        {% endif %}
+                    {% else %}
+                        {% block zen_navigation_category_image_media_image_placeholder %}
+                            <div class="navigation-flyout-category-image-media-placeholder">
+                                {% sw_icon 'placeholder' style {
+                                    size: 'fluid'
+                                } %}
+                            </div>
+                        {% endblock %}
+                    {% endif %}
+                {% endblock %}
+            </div>
+        {% endblock %}
+
+        {% if link %}
+            {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'treeItem.category.shouldOpenInNewTabb' #}
+            {% set openInNewTab = treeItem.category.shouldOpenInNewTab is defined ? treeItem.category.shouldOpenInNewTab : category_linknewtab(treeItem.category) %}
+
+            <a href="{{ link }}"
+               class="navigation-flyout-category-image-link"
+               itemprop="url"
+               {% if openInNewTab %}target="_blank"
+               {% if treeItem.category.linkType == 'external' %}rel="noopener noreferrer"{% endif %}
+                    {% endif %}
+               title="{{ name|striptags }}"></a>
+        {% endif %}
+
+        {% block zen_navigation_category_image_content_container %}
+            <div class="navigation-flyout-category-image-name-container">
+                {% if name %}
+                    <div class="navigation-flyout-category-image-name">
+                        {# ... @zenit - add category icon media #}
+                        {% block zen_layout_navigation_offcanvas_navigation_categories_list_category_item_link_media_icon %}
+                            {% if showCategoryIcon %}
+                                {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-icon.html.twig' with {
+                                    mediaCollection: iconMediaCollection,
+                                    id: treeItem.category.translated.customFields.zenit_horizon_navigation_icon_media,
+                                    class: 'navigation-flyout-category-icon-media',
+                                    size: theme_config('zen-flyout-navigation-icon-size')
+                                } only %}
+                            {% endif %}
+                        {% endblock %}
+
+                        <span class="navigation-flyout-category-image-name">
+                            {{ name|raw }}
+                        </span>
+
+                        {# ... @zenit - add badge #}
+                        {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {
+                            category: treeItem.category,
+                        } only %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endblock %}
+    </div>
+</div>

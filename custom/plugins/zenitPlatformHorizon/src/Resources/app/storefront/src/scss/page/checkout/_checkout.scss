@@ -1,0 +1,219 @@
+// @deprecated tag:v6.8.0 - Body class `is-ctl-*` will be removed, use active route classes starting with `is-active-route-frontend-*` instead.
+// @deprecated tag:v6.8.0 - Body class `is-act-*` will be removed, use active route class `is-active-route-frontend-*` instead.
+.is-ctl-checkout,
+.is-act-checkoutregisterpage {
+    .footer-minimal .footer-service-menu-list {
+        display: flex; // overwrite default because we use 'flex' and 'column-gap' for better wrapping
+    }
+}
+
+@if $zen-checkout-layout == "two-column" {
+    // @deprecated tag:v6.8.0 - Body class `is-ctl-*` will be removed, use active route classes starting with `is-active-route-frontend-*` instead.
+    .is-ctl-checkout {
+
+        // ... ensure content fills remaining height of the page
+        .content-main {
+            display: flex;
+            flex-direction: column;
+
+            > .container,
+            > .container > .container-main {
+                display: flex;
+                flex-grow: 1;
+                flex-direction: column;
+            }
+        }
+
+        .checkout {
+            display: flex;
+            //flex-wrap: wrap; // because of alerts // removed because of cbax crossselling in cart
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .checkout,
+        .checkout-container {
+            flex-grow: 1;
+        }
+    }
+
+    // @deprecated tag:v6.8.0 - Body class `is-act-*` will be removed, use active route class `is-active-route-frontend-*` instead.
+    .is-act-checkoutregisterpage,
+    .is-act-confirmpage,
+    .is-act-finishpage,
+    .is-act-editorder,
+    .is-act-cartpage {
+        .checkout {
+            padding: 0;
+
+            .checkout-container {
+                min-height: 50vh;
+                @include layout-container-negative-horizontal-margin(px($zen-layout-container-spacing-left), px($zen-layout-container-spacing-right));
+
+                &:first-child {
+                    // ... make sure grid .row negative margin is not larger than gutter
+                    $margin-top-mobile: if($zen-layout-container-spacing-top / 2 < $zen-grid-gutter-single-width, $zen-grid-gutter-single-width, $zen-layout-container-spacing-top / 2);
+                    $margin-bottom-mobile: if($zen-layout-container-spacing-bottom / 2 < $zen-grid-gutter-single-width, $zen-grid-gutter-single-width, $zen-layout-container-spacing-bottom / 2);
+
+                    margin-top: px($margin-top-mobile * -1);
+                    margin-bottom: px($margin-bottom-mobile * -1);
+
+                    @include media-breakpoint-up(lg) {
+                        margin-top: px($zen-layout-container-spacing-top * -1);
+                        margin-bottom: px($zen-layout-container-spacing-bottom * -1);
+                    }
+                }
+            }
+
+            .checkout-main {
+                @include make-col(12);
+                @include layout-container-vertical-padding(px($zen-layout-container-spacing-top), px($zen-layout-container-spacing-bottom));
+                @include layout-container-horizontal-padding(px($zen-layout-container-spacing-left), px($zen-layout-container-spacing-right));
+                margin: 0;
+
+                @include media-breakpoint-up(xl) {
+                    @include make-col(7);
+                }
+            }
+
+            .checkout-aside {
+                @include make-col(12);
+                @include layout-container-vertical-padding(px($zen-layout-container-spacing-top), px($zen-layout-container-spacing-bottom));
+                @include layout-container-horizontal-padding(px($zen-layout-container-spacing-left), px($zen-layout-container-spacing-right));
+                margin: 0;
+                border-top: 1px solid $sw-border-color;
+
+                @include media-breakpoint-up(xl) {
+                    border-top: none;
+                    border-left: 1px solid $sw-border-color;
+                    @include make-col(5);
+                }
+
+                .checkout-aside-container {
+                    z-index: 1;
+
+                    &:not([data-zen-sticky]) {
+                        position: unset;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@if $zen-checkout-steps == 1 {
+    .checkout-breadcrumb {
+        display: block;
+
+        .breadcrumb-steps {
+            margin-bottom: $spacer-xl;
+        }
+
+        .breadcrumb-steps-item {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            position: relative;
+            text-align: center;
+            line-height: rem($zen-breadcrumbs-height);
+
+            + .breadcrumb-steps-item {
+                padding-left: 0;
+
+                &::before {
+                    content: "";
+                    height: 1px;
+                    background-color: rgba($zen-breadcrumbs-color, .25);
+                    left: -40%;
+                    top: 18px;
+                    width: 80%;
+                    position: absolute;
+                    z-index: 0;
+                    padding-top: 0; // overwrite default breadcrumb padding
+                }
+
+                &.completed,
+                &.active {
+                    &::before {
+                        background-color: $zen-breadcrumbs-hover-color;
+                    }
+                }
+            }
+        }
+
+        .breadcrumb-steps-title {
+            position: relative;
+            font-size: unset;
+
+            &.active {
+                border-bottom: none;
+                color: $zen-breadcrumbs-hover-color;
+                font-weight: $zen-breadcrumbs-font-weight;
+                text-transform: $zen-breadcrumbs-text-transform;
+
+                .breadcrumb-steps-indicator {
+                    background: transparent;
+                    color: color-contrast($zen-breadcrumbs-hover-color, $sw-text-color, $zen-light-text-color);
+                    box-shadow: 0 0 0 0.1rem $zen-breadcrumbs-hover-color;
+                }
+
+                .breadcrumb-steps-text {
+                    font-weight: $font-weight-bold;
+                }
+            }
+
+            &:hover {
+                border-bottom: none;
+            }
+
+            &.completed {
+                .breadcrumb-steps-indicator {
+                    background: $zen-breadcrumbs-hover-color;
+                    box-shadow: 0 0 0 0 $zen-breadcrumbs-hover-color;
+                }
+
+                &:hover {
+                    .breadcrumb-steps-indicator {
+                        box-shadow: 0 0 0 .2rem $zen-breadcrumbs-hover-color;
+                    }
+                }
+            }
+        }
+
+        .breadcrumb-steps-indicator {
+            display: inline-block;
+            position: relative;
+            width: $spacer;
+            height: $spacer;
+            margin: auto;
+            padding: 0;
+            z-index: 10;
+            @include transition($btn-transition);
+            background: transparent;
+            color: color-contrast($zen-breadcrumbs-hover-color, $sw-text-color, $zen-light-text-color);
+            box-shadow: 0 0 0 0.1rem rgba($zen-breadcrumbs-color, .25);
+
+            // ensure consistent styling when hovering over the indicator
+            &:has(+ a) {
+                cursor: pointer;
+
+                &:hover + a {
+                    color: $sw-color-brand-primary;
+                }
+            }
+        }
+
+        .breadcrumb-steps-text {
+            display: inline-block;
+            width: 100%;
+            line-height: 1;
+            padding: 0 $spacer-sm;
+            @include font-size(px($zen-breadcrumbs-font-size));
+            color: inherit;
+        }
+
+        a.breadcrumb-steps-text:hover {
+            text-decoration: underline;
+        }
+    }
+}

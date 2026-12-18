@@ -1,0 +1,30 @@
+// @deprecated tag:v6.8.0 - Body class `is-act-*` will be removed, use active route class `is-active-route-frontend-*` instead.
+.is-act-finishpage {
+    .finish-header {
+        max-width: 480px;
+        margin: $spacer-lg auto;
+    }
+
+    .finish-checkmark {
+        width: 80px;
+        margin: 0 auto;
+    }
+
+    .svg-path {
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 0;
+        @extend .zen-dash;
+    }
+
+    .svg-fill {
+        transform-origin: center;
+        @extend .zen-scale-in-center;
+    }
+
+    .svg-pulse {
+        opacity: 0;
+        transform-origin: center;
+        animation-delay: 1s;
+        @extend .zen-pulse-fade;
+    }
+}

@@ -1,0 +1,22 @@
+[
+    {
+        "label" : "Can-AM (Alle)",
+        "value" : "ari_BRP"
+    },
+    {
+        "label" : "Can-Am Sea-Doo",
+        "value" : "ari_BRP_SEA"   
+    },
+    {
+        "label" : "Can-Am Ski-Doo",
+        "value" : "ari_BRP_SKI"   
+    },
+    {
+        "label" : "Kymco",
+        "value" : "ari_KYG"   
+    },
+    {
+        "label" : "Yamaha",
+        "value" : "ari_YAM"   
+    }
+]

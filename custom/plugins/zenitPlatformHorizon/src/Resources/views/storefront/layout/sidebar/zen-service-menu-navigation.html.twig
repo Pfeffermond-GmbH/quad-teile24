@@ -1,0 +1,54 @@
+{% sw_extends '@Storefront/storefront/layout/sidebar/category-navigation.html.twig' %}
+
+{% set activeId = shopware.navigation.id %}
+{% set activePath = shopware.navigation.pathIdList %}
+
+{% block layout_navigation_categories_list_entry %}
+    <li class="category-navigation-entry">
+        {% if (item.id in activeId) or (item.id in activePath) %}
+            {% if item.type == 'folder' %}
+                {% block layout_navigation_categories_folder_children %}
+                    <span class="category-navigation-link">{{ item.translated.name }}</span>
+                {% endblock %}
+            {% else %}
+                {% block layout_navigation_categories_link_children %}
+                    {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
+                    {% set categoryUrl = item.seoUrl is defined and item.seoUrl ? item.seoUrl : category_url(item) %}
+                    {% set openInNewTab = item.shouldOpenInNewTab is defined ? item.shouldOpenInNewTab : category_linknewtab(item) %}
+
+                    <a class="category-navigation-link{% if item.id is same as(activeId) %} is-active{% endif %}{% if item.id in activePath %} in-path{% endif %}"
+                       href="{{ categoryUrl }}"
+                       {% if openInNewTab %}target="_blank"{% endif %}>
+                        {% block layout_navigation_categories_link_children_name %}
+                            {{ item.translated.name }}
+                        {% endblock %}
+                    </a>
+                {% endblock %}
+            {% endif %}
+
+            {% block layout_navigation_categories_recoursion %}
+                {# ... @zenit - header.serviceMenu.elements does not display children #}
+            {% endblock %}
+        {% else %}
+            {% if item.type == 'folder' %}
+                {% block layout_navigation_categories_text %}
+                    <span class="category-navigation-link">{{ item.translated.name }}</span>
+                {% endblock %}
+            {% else %}
+                {% block layout_navigation_categories_link %}
+                    {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
+                    {% set categoryUrl = item.seoUrl is defined and item.seoUrl ? item.seoUrl : category_url(item) %}
+                    {% set openInNewTab = item.shouldOpenInNewTab is defined ? item.shouldOpenInNewTab : category_linknewtab(item) %}
+
+                    <a class="category-navigation-link{% if item.id is same as(activeId) %} is-active{% endif %}"
+                       href="{{ categoryUrl }}"
+                       {% if openInNewTab %}target="_blank"{% endif %}>
+                        {% block layout_navigation_categories_link_name %}
+                            {{ item.translated.name }}
+                        {% endblock %}
+                    </a>
+                {% endblock %}
+            {% endif %}
+        {% endif %}
+    </li>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% sw_extends '@Storefront/storefront/section/cms-section-block-container.html.twig' %}
+
+{# shopware-block: 595e6541ce411a61d2d3c6fba9d2207181c1531f637017b76ef0d72b70f03d12@v6.6.6.1 #}
+{% block section_content_block_container %}
+    {# ... @zenit - add auto settings as fallback #}
+    {# ... @zenit - if null or auto, use value from the css stylesheet! #}
+    {% set top = block.marginTop|length ? block.marginTop : 'auto' %}
+    {% set right = block.marginRight|length ? block.marginRight : 'auto' %}
+    {% set bottom = block.marginBottom|length ? block.marginBottom : 'auto' %}
+    {% set left = block.marginLeft|length ? block.marginLeft : 'auto' %}
+
+    {# ... @zenit - set horizontal auto spacings for locked cms product_detail default page #}
+    {% if cmsPage.type == 'product_detail' and cmsPage.locked is same as (true) %}
+        {% if block.marginLeft == '0' %}
+            {% set left = 'auto' %}
+        {% endif %}
+        {% if block.marginRight == '0' %}
+            {% set right = 'auto' %}
+        {% endif %}
+    {% endif %}
+
+    {# ... @zenit - set horizontal auto spacings for locked cms product_list default page #}
+    {% if cmsPage.type == 'product_list' and cmsPage.locked is same as (true) %}
+        {% if block.marginLeft == '20px' %}
+            {% set left = 'auto' %}
+        {% endif %}
+        {% if block.marginRight == '20px' %}
+            {% set right = 'auto' %}
+        {% endif %}
+    {% endif %}
+
+    {# ... @zenit - split padding into separeted properties #}
+    {# ... @zenit - using padding instead of margins to prevent collapsing margins #}
+    {% set blockStyles = [] %}
+
+    {% if top != 'auto' %}
+        {% set blockStyles = blockStyles|merge(['padding-top: ' ~ top]) %}
+    {% endif %}
+    {% if right != 'auto' %}
+        {% set blockStyles = blockStyles|merge(['padding-right: ' ~ right]) %}
+        {% set blockStyles = blockStyles|merge(['--zen-block-container-padding-right: ' ~ (right == '0' ? '0px' : right)]) %}
+    {% endif %}
+    {% if bottom != 'auto' %}
+        {% set blockStyles = blockStyles|merge(['padding-bottom: ' ~ bottom]) %}
+    {% endif %}
+    {% if left != 'auto' %}
+        {% set blockStyles = blockStyles|merge(['padding-left: ' ~ left]) %}
+        {% set blockStyles = blockStyles|merge(['--zen-block-container-padding-left: ' ~ (left == '0' ? '0px' : left)]) %}
+    {% endif %}
+
+    <div class="cms-block-container" style="{{ blockStyles|join('; ') }}">
+        {# shopware-block: 6829f75859c98fa951498b1e07b73a0369a84966e08e97b973c30cc2cb3c3be9@v6.6.6.1 #}
+        {% block section_content_block_row %}
+            {# ... @zenit - set grid gap from block #}
+            {% set customFields = block.getCustomFields() %}
+            {% set gridGap = (customFields and customFields['zenit_grid_gap'] is defined) ? customFields['zenit_grid_gap'] : '' %}
+
+            <div class="cms-block-container-row row cms-row {{ sidebarClasses }}"
+                {% if gridGap is not empty %} style="--zen-gutter-x: {{ gridGap }}; --zen-gutter-y: {{ gridGap }};"{% endif %}>
+
+            {% sw_include '@Storefront/storefront/block/cms-block-' ~ block.type ~ '.html.twig' ignore missing %}
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

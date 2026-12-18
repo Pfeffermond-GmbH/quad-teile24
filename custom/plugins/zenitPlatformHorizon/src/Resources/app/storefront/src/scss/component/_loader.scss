@@ -1,0 +1,112 @@
+/*
+Loader
+==============================================
+Defines the loader icon
+*/
+
+.loader {
+    // improves loader in btn - e.g. checkout button
+    .btn & {
+        color: var(--#{$prefix}btn-hover-color);
+        width: var(--#{$prefix}btn-font-size);
+        height: var(--#{$prefix}btn-font-size);
+    }
+}
+
+.has-element-loader .cms-element-product-listing {
+    .product-box {
+        .product-image-wrapper,
+        .product-rating,
+        .product-name,
+        .product-variant-characteristics,
+        .product-description,
+        .product-price-unit,
+        .product-cheapest-price-price,
+        .product-ordernumber,
+        .product-price-tax-link,
+        .product-variant-characteristics .product-variant-characteristics-text,
+        .product-price-info .product-price-unit,
+        .product-price-info .product-price,
+        .product-price-info .product-price.with-list-price,
+        .product-price-info .regulation-price {
+            transition: none;
+            color: transparent;
+            @include border-radius($zen-layout-element-radius * 1px);
+            animation: skeletonShimmer 1.5s linear 0s infinite normal forwards running;
+            @if is-not-transparent($zen-product-listing-card-bg) and contrast-ratio($zen-product-listing-card-bg, $black) < $min-contrast-ratio {
+                background: linear-gradient(to right, $gray-700 8%, $gray-900 18%, $gray-700 28%);
+            } @else {
+                background: linear-gradient(to right, $gray-300 8%, $gray-100 18%, $gray-300 28%);
+            }
+            background-size: 800px 100px;
+        }
+
+        // prevent skeleton shimmer animation over skeleton shimmer animation
+        .product-price-info .product-cheapest-price {
+            background: none;
+        }
+
+        // prevent skeleton shimmer animation over skeleton shimmer animation
+        .product-price-info .product-price-wrapper,
+        .product-price-info .list-price {
+            transition: none;
+            color: transparent;
+        }
+
+        .product-price-info .product-price-wrapper {
+            font-size: 0; // hide "from" text
+        }
+
+        @if $zen-product-listing-card-delivery-time-style == 'minimal' {
+            .product-price-wrapper:has(.delivery-information) {
+                padding-left: 0;
+            }
+
+            .product-delivery-information .delivery-information {
+                visibility: hidden;
+            }
+        } @else {
+            .product-delivery-information .delivery-status-indicator {
+                transition: none;
+                color: transparent;
+                @include border-radius($zen-layout-element-radius * 1px);
+                animation: skeletonShimmer 1.5s linear 0s infinite normal forwards running;
+                @if is-not-transparent($zen-product-listing-card-bg) and contrast-ratio($zen-product-listing-card-bg, $black) < $min-contrast-ratio {
+                    background: linear-gradient(to right, $gray-700 8%, $gray-900 18%, $gray-700 28%);
+                } @else {
+                    background: linear-gradient(to right, $gray-300 8%, $gray-100 18%, $gray-300 28%);
+                }
+                background-size: 800px 100px;
+
+                &::before {
+                    display: none;
+                }
+            }
+
+            .delivery-status-text {
+                transition: none;
+                color: transparent;
+            }
+        }
+    }
+}
+
+.element-loader-backdrop {
+    @if is-transparent($zen-container-bg) {
+        @if (contrast-ratio($body-bg, $white) >= $min-contrast-ratio) {
+            background-color: $zen-element-backdrop-bg-dark;
+            box-shadow: 0 0 11px 7px $zen-element-backdrop-bg-dark;
+        }
+    } @else {
+        @if (contrast-ratio($zen-container-bg, $white) >= $min-contrast-ratio) {
+            background-color: $zen-element-backdrop-bg-dark;
+            box-shadow: 0 0 11px 7px $zen-element-backdrop-bg-dark;
+        }
+    }
+}
+
+.wishlist-page {
+    .element-loader-backdrop {
+        position: fixed;
+    }
+}

@@ -1,0 +1,375 @@
+/*
+Main navigation
+==============================================
+Custom styling for main navigation on larger screens.
+
+Based on bootstrap nav:
+https://getbootstrap.com/docs/4.3/components/navs/
+*/
+
+//one line header
+.header-single-line {
+    .main-navigation {
+        > .container {
+            padding: 0;
+        }
+    }
+}
+
+// main navigation
+.nav-main {
+    @if $zen-header-style == "single-line" {
+        .main-navigation {
+            background: $zen-main-navigation-bg;
+
+            // transition is needed for header-hover
+            body:not(.header-bg-opacity) & {
+                transition: background-color 0.3s;
+            }
+
+            .header-bg-opacity .js-header-sticky &,
+            .header-bg-opacity .js-header-hover &,
+            .header-bg-opacity .js-search-open & {
+                transition: background-color 0.3s;
+                transition-delay: .3s;
+            }
+        }
+    } @else {
+        transition: background-color 0.3s;
+        background: $zen-main-navigation-bg;
+    }
+
+    .main-navigation-menu-list {
+        //nav-item alignment
+        width: 100%;
+
+        .nav-item {
+            padding-inline: unset;
+        }
+    }
+
+    //navbar-collapse has flex !important so we need to change the direction to make alignment work
+    .navbar-collapse {
+        flex-direction: column;
+    }
+}
+
+// transparent header classes
+@include media-breakpoint-up(lg) {
+    $i: 0;
+    @while $i < 100 {
+        .main-navigation-bg-opacity-#{$i} {
+            .header-main {
+                &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
+                    .nav-main {
+                        @if $zen-header-style == "single-line" {
+                            .main-navigation {
+                                background-color: rgba($zen-main-navigation-bg, 0.01 * $i);
+                            }
+                        } @else {
+                            background-color: rgba($zen-main-navigation-bg, 0.01 * $i);
+                        }
+                    }
+                }
+            }
+        }
+
+        $i: $i + 5;
+    }
+}
+
+.main-navigation {
+    width: 100%;
+    position: relative; // needed for flyout-menu positioning
+
+    @if $zen-main-navigation-border-top == 1 and $zen-main-navigation-border-top-full-width == 1 {
+        border-top: px($zen-main-navigation-border-top-width) solid $zen-main-navigation-border-top-color;
+    }
+
+    // display flyout/dropdown bar if accessed via keyboard
+    &:not(:has(.nav-link:focus-visible, .navigation-dropdown-link:focus-visible)):not(:has(.nav-link.js-show-bar)) .zen-visually-hidden-focusable {
+        @include visually-hidden-focusable();
+    }
+
+    .main-navigation-link {
+        $padding-x: if(
+            $zen-main-navigation-hover-animation != "hover-3" and $zen-main-navigation-hover-animation != "hover-4",
+            #{px($zen-main-navigation-padding)},
+            0
+        );
+
+        --#{$prefix}navbar-nav-link-padding-x: #{$padding-x};
+        --#{$prefix}nav-link-padding-x: #{$padding-x};
+        --#{$prefix}nav-link-padding-y: 0;
+
+        display: flex;
+        flex-flow: nowrap;
+        align-items: center;
+
+        /* remove default arrow because we add our own
+        but do not overwrite after for 'hover-1' */
+        @if $zen-main-navigation-hover-animation != 'hover-1' {
+            &.dropdown-toggle::after {
+                display: none;
+            }
+        } @else {
+            &.dropdown-toggle::after {
+                border: none;
+                vertical-align: initial;
+            }
+        }
+    }
+
+    // navigation badge
+    .main-navigation-link-text {
+        > .navigation-badge {
+            background: $zen-main-navigation-color;
+            color: $zen-main-navigation-bg;
+            @include border-radius($zen-layout-button-radius * 1px);
+        }
+    }
+}
+
+// navigation badge
+.navigation-badge {
+    --#{$prefix}badge-font-size: #{$zen-badge-font-size};
+    text-transform: uppercase;
+    height: 1rem;
+    line-height: 1rem; // different fonts align different...
+    vertical-align: middle;
+}
+
+// navigation icon
+.main-navigation-link-icon-media {
+    height: rem($zen-main-navigation-icon-size);
+    width: rem($zen-main-navigation-icon-size);
+    object-fit: contain;
+    margin-right: .5rem;
+}
+
+@include media-breakpoint-up(md) {
+    .main-navigation-menu-list {
+        overflow-x: clip;
+
+        > .main-navigation-item {
+            margin: 0;
+
+            // ... pulls first item to left, so that it is in line with the logo
+            @if $zen-header-style != "single-line" or ($zen-header-style == "single-line" and $zen-logo-position == "center") {
+                @if $zen-main-navigation-hover-animation == "hover-1"
+                    or $zen-main-navigation-hover-animation == "hover-2"
+                    or $zen-main-navigation-hover-animation == "hover-6"
+                    or $zen-main-navigation-hover-animation == "hover-7"
+                    or $zen-main-navigation-hover-animation == "hover-8"
+                    or $zen-main-navigation-hover-animation == "hover-9"
+                    or $zen-main-navigation-hover-animation == "hover-11"
+                    or $zen-main-navigation-hover-animation == "hover-12"
+                    or $zen-main-navigation-hover-animation == "hover-13"
+                    or $zen-main-navigation-hover-animation == "hover-14" {
+
+                    // ... make sure negative margin is not larger than container padding
+                    $negative-margin-sm: if($zen-layout-container-spacing-left / 2 < $zen-main-navigation-padding, $zen-layout-container-spacing-left, $zen-main-navigation-padding);
+                    $negative-margin: if($zen-layout-container-spacing-left < $zen-main-navigation-padding, $zen-layout-container-spacing-left, $zen-main-navigation-padding);
+
+                    @if $zen-main-navigation-align == "flex-start" {
+                        &:first-child {
+                            margin-left: px(-$negative-margin-sm);
+
+                            @include media-breakpoint-up(lg) {
+                                margin-left: px(-$negative-margin);
+                            }
+                        }
+                    }
+
+                    @if $zen-main-navigation-align == "space-between" {
+                        &:first-child {
+                            margin-left: px(-$negative-margin-sm);
+
+                            @include media-breakpoint-up(lg) {
+                                margin-left: px(-$negative-margin);
+                            }
+                        }
+
+                        &:last-child {
+                            margin-right: px(-$negative-margin-sm);
+
+                            @include media-breakpoint-up(lg) {
+                                margin-right: px(-$negative-margin);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        .main-navigation-link {
+            @if $zen-main-navigation-hover-animation == "hover-0" {
+                @include border-radius($zen-layout-button-radius * 1px);
+            }
+        }
+
+        // do not use justify-content with active nav-scroller
+        @if $zen-main-navigation-scroll != 1 {
+            justify-content: $zen-main-navigation-align;
+        } @else {
+            @if $zen-main-navigation-align == "center" {
+                > .main-navigation-item:first-child {
+                    margin-left: auto;
+                }
+
+                > .main-navigation-item:last-child {
+                    margin-right: auto;
+                }
+            } @else if $zen-main-navigation-align == "flex-end" {
+                > .main-navigation-item:first-child {
+                    margin-left: auto;
+                }
+            } @else {
+                justify-content: $zen-main-navigation-align;
+            }
+
+            @if $zen-main-navigation-border-top == 1 and $zen-main-navigation-border-top-full-width == 0 {
+                border-top: px($zen-main-navigation-border-top-width) solid $zen-main-navigation-border-top-color;
+            }
+        }
+    }
+
+    .main-navigation-link {
+        position: relative;
+        @include font-size(px($zen-main-navigation-font-size));
+        font-weight: $zen-main-navigation-font-weight;
+        line-height: rem($zen-main-navigation-height);
+        text-transform: $zen-main-navigation-text-transform;
+        color: $zen-main-navigation-color;
+        @include main-navigation-hover($zen-main-navigation-hover-animation, $zen-main-navigation-color, $zen-main-navigation-bg, $zen-main-navigation-hover-color, $zen-main-navigation-hover-bg);
+
+        @if $zen-main-navigation-font-family == "headline" {
+            font-family: $headings-font-family;
+        }
+
+        // sets cursor to default for structuring elements
+        &:not(a) {
+            cursor: default;
+        }
+
+        @if $zen-main-navigation-extern-link-icon == 1 {
+            &[target=_blank] {
+                .main-navigation-link-name::after {
+                    content: "";
+                    display: inline-block;
+                    width: .715em;
+                    height: .715em;
+                    position: relative;
+                    margin-left: .285em;
+                    -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='%23758CA3' fill-rule='evenodd' d='M12.586 2H10a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 01-2 0V3.414l-6.793 6.793a1 1 0 11-1.414-1.414L12.586 2zM6 1a1 1 0 110 2H3a1 1 0 00-1 1v9a1 1 0 001 1h8.967a1 1 0 001-.99L13 9.99a1 1 0 112 .02l-.033 3.023a3 3 0 01-3 2.967H3a3 3 0 01-3-3V4a3 3 0 013-3h3z'/%3E%3C/svg%3E");
+                    -webkit-mask-repeat: no-repeat;
+                    -webkit-mask-size: .715em .715em;
+                    mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='%23758CA3' fill-rule='evenodd' d='M12.586 2H10a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 01-2 0V3.414l-6.793 6.793a1 1 0 11-1.414-1.414L12.586 2zM6 1a1 1 0 110 2H3a1 1 0 00-1 1v9a1 1 0 001 1h8.967a1 1 0 001-.99L13 9.99a1 1 0 112 .02l-.033 3.023a3 3 0 01-3 2.967H3a3 3 0 01-3-3V4a3 3 0 013-3h3z'/%3E%3C/svg%3E");
+                    mask-repeat: no-repeat;
+                    mask-size: .715em .715em;
+                    background-color: $zen-main-navigation-color;
+                }
+            }
+        }
+
+        .main-navigation-link-text {
+            border-bottom: none;
+            padding-bottom: 0;
+            display: flex;
+            gap: $spacer-xs;
+            align-items: center;
+        }
+
+        .icon {
+            color: inherit;
+
+            > svg {
+                top: 0;
+            }
+        }
+
+        &.active {
+            font-weight: $zen-main-navigation-active-font-weight;
+        }
+
+        &:focus {
+            color: inherit;
+        }
+
+        &:focus-visible {
+            @include focus-visible($zen-main-navigation-color, true);
+
+            @if $zen-main-navigation-hover-animation == "hover-3" {
+                .main-navigation-link-text {
+                    span:not(.icon):not(.badge)::before {
+                        // focus-ring should dominate the hover-background
+                        background: transparent;
+                    }
+                }
+            }
+
+            @if $zen-main-navigation-hover-animation == "hover-4" {
+                .main-navigation-link-text::before {
+                    transform: none;
+                    // focus-ring should dominate the hover-background
+                    background: transparent;
+                }
+
+                .main-navigation-link-name {
+                    opacity: 0
+                }
+            }
+        }
+    }
+
+    .main-navigation-divider {
+        position: relative;
+        line-height: rem($zen-main-navigation-height);
+        color: $zen-main-navigation-color;
+
+        &::after {
+            position: absolute;
+            right: 0;
+            top: 0;
+            line-height: rem($zen-main-navigation-height);
+            transform: translateX(50%);
+            z-index: 1;
+
+            @if $zen-main-navigation-divider == 1 {
+                content: '/';
+            }
+
+            @if $zen-main-navigation-divider == 2 {
+                content: '|';
+            }
+
+            @if $zen-main-navigation-divider == 3 {
+                content: '-';
+            }
+
+            @if $zen-main-navigation-divider == 4 {
+                content: '+';
+            }
+        }
+    }
+}
+
+@include media-breakpoint-up(lg) {
+    .main-navigation {
+        display: none;
+    }
+
+    .is-mn-offcanvas-md {
+        .main-navigation {
+            display: inherit;
+        }
+    }
+}
+
+@include media-breakpoint-up(xl) {
+    .is-mn-offcanvas-lg {
+        .main-navigation {
+            display: inherit;
+        }
+    }
+}

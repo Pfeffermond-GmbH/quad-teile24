@@ -1,0 +1,32 @@
+{% sw_extends '@Storefront/storefront/page/checkout/_page.html.twig' %}
+
+{# shopware-block: dbe7009703f1ef90afd2f1b6dfef16ba53b07932548f3b449bbd016b1c4a6df9@v6.7.0.0-rc2 #}
+{% block page_checkout_container %}
+    <div class="checkout-container">
+        {{ sw_block('page_checkout_main') }}
+
+        {# ... @zenit - add conditional to block 'page_checkout_additional' #}
+        {% if theme_config('zen-checkout-layout') != 'two-column' %}
+            {{ sw_block('page_checkout_additional') }}
+        {% endif %}
+
+        {# shopware-block: a09013aa3a692f39ce4b956c2ab330338c0b0b3cc2d5beb388b8d6a3c74d19ff@v6.7.0.0-rc2 #}
+        {% block page_checkout_aside %}
+            <div class="checkout-aside {% if sw_block('page_checkout_additional')|trim %}checkout-aside-no-offset{% endif %}">
+                {# shopware-block: 8640385114e9472707e5042b69b934a5878229a6cc8212c018c7b07d131264e2@v6.6.6.1 #}
+                {% block page_checkout_aside_container %}
+                    <div class="checkout-aside-container" {% if theme_config('zen-checkout-sticky') %}data-zen-sticky="true"{% endif %}>
+                        {{ sw_block('page_checkout_aside_summary') }}
+
+                        {# ... @zenit - add conditional to block 'page_checkout_additional' and move inside checkout aside #}
+                        {% if theme_config('zen-checkout-layout') == 'two-column' %}
+                            {{ sw_block('page_checkout_additional') }}
+                        {% endif %}
+
+                        {{ sw_block('page_checkout_aside_actions') }}
+                    </div>
+                {% endblock %}
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% block sw_cms_block_zen_gallery_description_buybox %}
+<div
+    class="sw-cms-block-zen-gallery-description-buybox"
+    :class="currentDeviceViewClass"
+>
+    <div class="sw-cms-block-zen-gallery-description-buybox__left">
+        <slot name="left">
+            {% block sw_cms_block_zen_gallery_description_buybox_slot_left %}{% endblock %}
+        </slot>
+    </div>
+
+    <div class="sw-cms-block-zen-gallery-description-buybox__right">
+        <div class="sw-cms-block-zen-gallery-description-buybox__right-top">
+            <slot name="right-top">
+                {% block sw_cms_block_zen_gallery_description_buybox_slot_right_top %}{% endblock %}
+            </slot>
+        </div>
+        <div class="sw-cms-block-zen-gallery-description-buybox__right-bottom">
+            <slot name="right-bottom">
+                {% block sw_cms_block_zen_gallery_description_buybox_slot_right_bottom %}{% endblock %}
+            </slot>
+        </div>
+    </div>
+</div>
+{% endblock %}

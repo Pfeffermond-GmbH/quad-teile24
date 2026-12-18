@@ -1,0 +1,41 @@
+{% block sw_cms_element_zen_features %}
+    <div class="sw-cms-el-zen-features">
+        <div class="sw-cms-el-zen-features__wrapper">
+            <template v-if="features.length > 0">
+                <template v-for="(feature, index) in features">
+                    <div
+                        v-if="feature"
+                        class="sw-cms-el-zen-features__element"
+                        :style="elemStyles"
+                    >
+                        <div
+                            v-if="icons[index] != 'none'"
+                            v-html="getIconSVG(icons[index])"
+                            class="sw-cms-el-zen-features__icon"
+                            :style="iconStyles"
+                        ></div>
+                        <div
+                            class="sw-cms-el-zen-features__text"
+                            :style="textStyles"
+                        >
+                            <span v-html="feature"></span>
+                        </div>
+                    </div>
+                </template>
+            </template>
+
+            <template v-else>
+                {% for i in 0..3 %}
+                <div class="sw-cms-el-zen-features__element">
+                    <div
+                        v-html="getIconSVG('checkmark')"
+                        class="sw-cms-el-zen-features__icon"
+                    >
+                    </div>
+                    <div class="sw-cms-el-zen-features__text"></div>
+                </div>
+                {% endfor %}
+            </template>
+        </div>
+    </div>
+{% endblock %}

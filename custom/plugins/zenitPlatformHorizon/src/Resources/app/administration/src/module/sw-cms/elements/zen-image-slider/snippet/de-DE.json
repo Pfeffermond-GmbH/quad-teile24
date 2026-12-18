@@ -1,0 +1,151 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenImageSlider": {
+                "label": "Bild Text Slider",
+                "config": {
+                    "tab": {
+                        "item": "#"
+                    },
+                    "settings": {
+                        "headline": {
+                            "rotation": "Rotation",
+                            "mode": "Modus"
+                        },
+                        "label": {
+                            "autoplay": "Automatischer Bildwechsel",
+                            "autoplayTimeout": "Verzögerung (in ms)",
+                            "autoplayTimeoutHelpText": "Zeit zwischen 2 Autoplay-Slides (in ms).",
+                            "autoplayHoverPause": "Pause bei Mouse-Over",
+                            "speed": "Animationsdauer (in ms)",
+                            "mode": "Modus",
+                            "axis": "Achse",
+                            "multipleItems": "Mehrere Slides anzeigen",
+                            "multipleItemsHelpText": "Definiere in den folgenden Feldern die Anzahl der im Slider angezeigten Elemente. Wenn Anzahl kleiner oder gleich der Elementen, wird der Slider nicht initialisiert.",
+                            "items": "XXL",
+                            "itemsXL": "XL",
+                            "itemsLG": "LG",
+                            "itemsMD": "MD",
+                            "itemsSM": "SM",
+                            "itemsXS": "XS",
+                            "edgePadding": "Randabstand (in px)",
+                            "edgePaddingHelpText": "Der Randabstand legt fest, wie viel Platz zwischen dem äußeren Rand des Sliders und den sichtbaren Elementen im Slider bleibt. Dies ermöglicht es, einen Teil des nächsten oder vorherigen Elements bereits am Rand des Sliders sichtbar zu machen, was dem Nutzer zeigt, dass weitere Inhalte vorhanden sind, durch die er navigieren kann",
+                            "edgePaddingXXL": "XXL",
+                            "edgePaddingXL": "XL",
+                            "edgePaddingLG": "LG",
+                            "edgePaddingMD": "MD",
+                            "edgePaddingSM": "SM",
+                            "edgePaddingXS": "XS",
+                            "gutter": "Abstand (in px)",
+                            "gutterHelpText": "Abstand zwischen den Slides (in px)",
+                            "loop": "Schleife",
+                            "loopHelpText": "Bewegt sich nahtlos durch alle Slides. Hierzu werden die einzelnen Slides geklont.",
+                            "rewind": "Zurückspulen",
+                            "rewindHelpText": "Bewegt sich beim Erreichen des ersten oder letzten Slides zur gegenüberliegenden Seite - wirkt wie ein Vor- oder Zurückspulen.",
+                            "elementBorderRadius": "Abgerundete Ecken",
+                            "elementBorderRadiusHelpText": "Wenn aktiv, werden die Standard-Definition der abgerundeten Ecken des Elements überschrieben.",
+                            "elementBorderRadiusTopLeft": "Oben links",
+                            "elementBorderRadiusTopRight": "Oben rechts",
+                            "elementBorderRadiusBottomRight": "Unten rechts",
+                            "elementBorderRadiusBottomLeft": "Unten links"
+                        },
+                        "options": {
+                            "horizontal": "Horizontal",
+                            "vertical": "Vertikal",
+                            "carousel": "Karussell",
+                            "gallery": "Galerie"
+                        }
+                    },
+                    "content": {
+                        "imageReplace": {
+                            "modal": {
+                                "title": "Datei austauschen",
+                                "done": "Fertig"
+                            }
+                        },
+                        "headline": {
+                            "customClasses": "Benutzerdefinierte Klassen"
+                        },
+                        "label": {
+                            "customClasses": "CSS-Klassen",
+                            "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen."
+                        },
+                        "placeholder": {
+                            "customClasses": ""
+                        }
+                    },
+                    "item": {
+                        "headline": {
+                            "textElement": "Text Element",
+                            "image": "Bild Einstellungen",
+                            "animations": "Animationen",
+                            "customClasses": "Benutzerdefinierte Klassen"
+                        },
+                        "label": {
+                            "codeEditor": "Verwende Code Editor",
+                            "codeEditorHelpText": "Verwende den Code Editor, um zu verhindern, dass Code bereinigt und automatisch aus dem Editor entfernt wird.",
+                            "headlineScale": "Überschriften vergrößern",
+                            "textScale": "Texte vergrößern",
+                            "ariaLabel": "Link-Beschreibung",
+                            "ariaLabelHelpText": "Dieser Text wird beim Auslesen des Links von Screenreadern vorgelesen.",
+                            "color": "Farbe",
+                            "backgroundColor": "Hintergrund",
+                            "backgroundColorHelpText": "Über den Alpha-Kanal im Color-Picker können auch transparente und teil-transparente Hintergründe eingestellt werden.",
+                            "backgroundBlur": "Hintergrund weichzeichnen (px)",
+                            "backgroundBlurHelpText": "Ist die Hintergrundfarbe transparent oder teiltransparent kann der dahinterliegende Hintergrund weichgezeichnet werden.",
+                            "textMinWidth": "Minimale Breite (px, %)",
+                            "textMinWidthHelpText": "Darf leer sein. Setze den Wert auf 100%, um das Textelement auf die gesamte Breite darzustellen. Achte dabei darauf, dass keine maximal Breite gesetzt ist.",
+                            "textMaxWidth": "Maximale Breite (px, %)",
+                            "textMaxWidthHelpText": "Darf leer sein. Setze eine maximale Breite für das Textelement. Der Text bricht automatisch um.",
+                            "textBorderRadius": "Abgerundete Ecken",
+                            "textBorderRadiusHelpText": "Wenn aktiv, werden die Standard-Definition der abgerundeten Ecken des Textelementes überschrieben.",
+                            "textBorderRadiusTopLeft": "Oben links",
+                            "textBorderRadiusTopRight": "Oben rechts",
+                            "textBorderRadiusBottomRight": "Unten rechts",
+                            "textBorderRadiusBottomLeft": "Unten links",
+                            "textPaddings": "Indiv. Innenabstände (px)",
+                            "textPaddingsHelpText": "Wenn aktiv, werden die Standard-Definition der Innenabstände des Textelementes überschrieben.",
+                            "textPaddingTop": "Oben",
+                            "textPaddingRight": "Rechts",
+                            "textPaddingBottom": "Unten",
+                            "textPaddingLeft": "Links",
+                            "textMargins": "Indiv. Außenabstände (px, %)",
+                            "textMarginsHelpText": "Wenn aktiv, werden die Standard-Definition der Außenabstände des Textelementes überschrieben.",
+                            "textMarginTop": "Oben",
+                            "textMarginRight": "Rechts",
+                            "textMarginBottom": "Unten",
+                            "textMarginLeft": "Links",
+                            "verticalImageAlign": "Vertikale Bildausrichtung",
+                            "horizontalImageAlign": "Horizontale Bildausrichtung",
+                            "overlay": "Hintergrundbild mit Farbe überlagern",
+                            "overlayColor": "Farbe",
+                            "overlayOpacity": "Sichtbarkeit (%)",
+                            "imageBorderRadius": "Abgerundete Ecken",
+                            "imageBorderRadiusHelpText": "Wenn aktiv, werden die Standard-Definition der abgerundeten Ecken des Textelementes überschrieben.",
+                            "imageBorderRadiusTopLeft": "Oben links",
+                            "imageBorderRadiusTopRight": "Oben rechts",
+                            "imageBorderRadiusBottomRight": "Unten rechts",
+                            "imageBorderRadiusBottomLeft": "Unten links",
+                            "useFetchPriority": "Hohe Ladepriorität",
+                            "useFetchPriorityHelpText": "Setze diese Option, wenn das Bild das erste Bild auf der Seite ist. Diesem Bild wird dann das Attribut 'fetchpriority=\"high\"' hinzugefügt, was dem Browser mitteilt, dass das Bild mit höherer Priorität geladen werden soll, was den Largest Contentful Paint (LCP) verbessern kann.",
+                            "animationIn": "Eingangsanimation",
+                            "animation": "Animation",
+                            "customClasses": "CSS-Klassen",
+                            "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen."
+                        },
+                        "placeholder": {
+                            "customClasses": ""
+                        },
+                        "options": {
+                            "none": "Keine",
+                            "imageZoom": "Bild Zoom (bei Mouse-Over)",
+                            "parallaxMouseMove": "Parallax (bei Mouse-Move)",
+                            "kenburnsBottomLeft": "Ken-Burns unten links",
+                            "kenburnsTopRight": "Ken-Burns oben rechts"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

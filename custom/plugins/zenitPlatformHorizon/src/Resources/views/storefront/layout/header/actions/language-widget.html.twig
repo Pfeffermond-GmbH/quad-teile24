@@ -1,0 +1,76 @@
+{% sw_extends '@Storefront/storefront/layout/header/actions/language-widget.html.twig' %}
+
+{# shopware-block: 71a60e1710b5aa365809b2be1b334cff380b373c1067905a9bdc82d749f17191@v6.7.0.0-rc2 #}
+{% block layout_header_actions_language_widget_content %}
+    {% set isoCode = context.languageInfo.localeCode|lower|split('-') %}
+    {% set language = isoCode[0] %}
+    {% set country = isoCode[1] %}
+    
+    {% set languageText = theme_config('zen-top-bar-language-widget-text')|default('standard') %}
+    {% set languageFlag = theme_config('zen-top-bar-language-widget-flag') %}
+
+    <div class="languages-menu dropdown">
+        <button class="btn dropdown-toggle top-bar-nav-btn"
+            type="button"
+            id="languagesDropdown-{{ position }}"
+            data-bs-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-label="{{ 'header.languageTrigger'|trans({ '%lang%': context.languageInfo.name })|striptags }}">
+
+            {% if languageFlag %}
+                <span aria-hidden="true" class="top-bar-list-icon language-flag country-{{ country }} language-{{ language }}"></span>
+            {% endif %}
+
+            {% if languageText == 'isoCodeShortCountry' %}
+                <span class="top-bar-nav-text d-none d-md-inline">{{ country|upper }}</span>
+            {% elseif languageText == 'isoCodeShort' %}
+                <span class="top-bar-nav-text d-none d-md-inline">{{ language|upper }}</span>
+            {% elseif languageText == 'isoCodeFull' %}
+                <span class="top-bar-nav-text d-none d-md-inline">{{ country }}-{{ language|upper }}</span>
+            {% elseif languageText == 'standard' %}
+                <span class="top-bar-nav-text d-none d-md-inline">{{ context.languageInfo.name }}</span>
+            {% endif %}
+        </button>
+
+        {# shopware-block: 70e51657f54fc8fa84a86dc0cebb134b4b23944f46932dd388efc147f46c650b@v6.7.0.0-rc2 #}
+        {% block layout_header_actions_languages_widget_form_items %}
+            {# ... @zenit - add `shadow` class #}
+            <ul class="top-bar-list dropdown-menu dropdown-menu-end shadow"
+                aria-label="{{ 'header.languageList'|trans|striptags }}">
+                {% for language in header.languages %}
+                    {% set isActiveLanguage = language.id is same as(context.context.languageId) %}
+
+                    <li class="top-bar-list-item{% if isActiveLanguage %} active{% endif %}">
+                        {# shopware-block: 7e919342b837a76ce82bf38650f668789b2fd653b24a3745e21a8fe7951ee354@v6.7.0.0-rc2 #}
+                        {% block layout_header_actions_languages_widget_form_items_flag %}
+                            {% set isoCode = language.translationCode.code|lower|split('-') %}
+                            {% set flagLanguage = isoCode[0] %}
+                            {% set flagCountry = isoCode[1] %}
+
+                            <button class="dropdown-item d-flex align-items-center gap-2{% if isActiveLanguage %} active{% endif %}" type="submit" name="languageId" id="{{ position }}-{{ language.id }}" value="{{ language.id }}">
+                                {% if languageFlag %}
+                                    <span aria-hidden="true" class="top-bar-list-icon language-flag country-{{ flagCountry }} language-{{ flagLanguage }}"></span>
+                                {% endif %}
+
+                                {% if languageText == 'isoCodeShortCountry' %}
+                                    {{ flagCountry|upper }}
+                                {% elseif languageText == 'isoCodeShort' %}
+                                    {{ flagLanguage|upper }}
+                                {% elseif languageText == 'isoCodeFull' %}
+                                    {{ flagCountry }}-{{ flagLanguage|upper }}
+                                {% else %}
+                                    {{ language.name }}
+                                {% endif %}
+                            </button>
+
+                            {% if app.request.attributes.get('_route_params')['_locale'] %}
+                                <input type="hidden" name="languageCode_{{ language.id }}" value="{{ language.translationCode.code }}">
+                            {% endif %}
+                        {% endblock %}
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endblock %}
+    </div>
+{% endblock %}

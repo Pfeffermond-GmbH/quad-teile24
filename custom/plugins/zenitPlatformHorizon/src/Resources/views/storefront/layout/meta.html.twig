@@ -1,0 +1,130 @@
+{% sw_extends '@Storefront/storefront/layout/meta.html.twig' %}
+
+{# shopware-block: bc22ababae2ab7d5cd8032eeab47d0136f92bed5a6c7c71b677081255f96a9c7@v6.6.6.1 #}
+{% block layout_head_meta_tags_theme %}
+    {% if theme_config('zen-meta-theme-color') %}
+        <meta name="theme-color"
+              content="{{ theme_config('zen-meta-theme-color') }}">
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: 0c7e4a568c649042b5e2bdc87a767c9d53b18a1cd21dd6ef2fdd70b4861877ed@v6.6.6.1 #}
+{% block layout_head_stylesheet %}
+    {{ parent() }}
+
+    {% block zen_layout_head_custom_css_files %}
+        {% if config('zenitPlatformHorizon.config.customCssFilesActive') %}
+            {{ config('zenitPlatformHorizon.config.customCssFiles')|raw }}
+        {% endif %}
+    {% endblock %}
+
+    {% block zen_layout_head_custom_css_styles %}
+        {% if config('zenitPlatformHorizon.config.customCssActive') %}
+            <style data-plugin="zenitHorizonCustomCss">
+                {{- config('zenitPlatformHorizon.config.customCss')|replace({'<style>': '','</style>': ''})|raw -}}
+            </style>
+        {% endif %}
+    {% endblock %}
+{% endblock %}
+
+{# shopware-block: 4c897528568fcb544fc7acd09362e4724d5055181e8e24887c0642b71c193d43@v6.6.6.1 #}
+{% block layout_head_javascript_tracking %}
+    {{ parent() }}
+
+    {% block zen_layout_head_theme_js_files %}
+        {% if config('zenitPlatformHorizon.config.customHeadJsFilesActive') %}
+            {{ config('zenitPlatformHorizon.config.customHeadJsFiles')|raw }}
+        {% endif %}
+    {% endblock %}
+
+    {% block zen_layout_head_theme_js_custom %}
+        {% if config('zenitPlatformHorizon.config.customHeadJsActive') %}
+            <script data-plugin="zenitHorizonCustomHeadJs">
+                {{ config('zenitPlatformHorizon.config.customHeadJs')|replace({'<script>': '','</script>': ''})|raw }}
+            </script>
+        {% endif %}
+    {% endblock %}
+
+    {% block zen_base_webfont %}
+        {# ... @zenit - Fonts implementation checks if has custom fonts to load #}
+        {% set hasCustomBaseFont = theme_config('zen-font-family-base-default') is null or theme_config('zen-font-family-base-default') == 'custom' %}
+        {% set hasCustomHeadlineFont = theme_config('zen-font-family-headline-default') is null or theme_config('zen-font-family-headline-default') == 'custom' %}
+
+        {% if theme_config('sw-font-family-base') and hasCustomBaseFont %}
+            {% set fontFamilyBase = theme_config('sw-font-family-base')|replace({'"':'', '\'':'', ' ':'+'})|split(',')[0] ~ ':' ~ theme_config('zen-font-family-base-weight')|join(',') %}
+        {% endif %}
+
+        {% if theme_config('sw-font-family-headline') and hasCustomHeadlineFont %}
+            {% set fontFamilyHeadline = theme_config('sw-font-family-headline')|replace({'"':'', '\'':'', ' ':'+'})|split(',')[0] ~ ':' ~ theme_config('zen-font-family-headline-weight')|join(',') %}
+        {% endif %}
+
+        {# ... @zenit - Avoid double implementation when base and headline fonts are the same #}
+        {% if theme_config('sw-font-family-base') == theme_config('sw-font-family-headline') %}
+            {% if hasCustomBaseFont %}
+                {% set fontFamilyHeadline = '' %}
+            {% elseif hasCustomHeadlineFont %}
+                {% set fontFamilyBase = '' %}
+            {% endif %}
+
+            {% for weight in theme_config('zen-font-family-headline-weight') %}
+                {% if weight not in theme_config('zen-font-family-base-weight') %}
+                    {% set fontFamilyBase = fontFamilyBase ~ ',' ~ weight %}
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+        {# ... @zenit - Google Webfont Loader #}
+        {% block zen_base_webfont_loader %}
+            {% if theme_config('zen-font-family-import') and (hasCustomBaseFont or hasCustomHeadlineFont) %}
+                {# ... @zenit - check if it is app environment or not #}
+                {% if context.context.extensions['zenitPlatformHorizon'].system is not defined %}
+                    {% set loader = asset('/assets/font/webfont.js', 'theme') %}
+                {% else %}
+                    {% set loader = asset('bundles/zenitplatformhorizon/storefront/assets/font/webfont.js') %}
+                {% endif %}
+
+                {# ... @zenit - theme script options #}
+                {% set googleFontsOptions = {
+                    checkCookie: config('zenitPlatformHorizon.config.googleFontsCookie'),
+                    webfontLoaderUrl: loader,
+                    zenthemeFontFamilyBase: fontFamilyBase,
+                    zenthemeFontFamilyHeadline: fontFamilyHeadline
+                } %}
+
+                {% if config('zenitPlatformHorizon.config.googleFontsCookie') %}
+                    <template data-zen-google-fonts="true" data-zen-google-fonts-options="{{ googleFontsOptions|json_encode }}"></template>
+                {% else %}
+                    <script data-plugin="zenitHorizonFonts">
+                        const zenthemeFonts = [],
+                            zenthemeFontFamilyBase = '{{ fontFamilyBase }}',
+                            zenthemeFontFamilyHeadline = '{{ fontFamilyHeadline }}';
+                        fontDisplay = '&display=swap';
+
+                        zenthemeFontFamilyBase ? zenthemeFonts.push( zenthemeFontFamilyBase.replace('&amp;','&') ) : '';
+                        zenthemeFontFamilyHeadline ? zenthemeFonts.push( zenthemeFontFamilyHeadline.replace('&amp;','&') ) : '';
+                        zenthemeFonts.push( fontDisplay.replace('&amp;','&') );
+
+                        WebFontConfig = {
+                            google: {
+                                families: zenthemeFonts,
+                                timeout: 2000,
+                            },
+                            active: function () {
+                                let event = new Event('webfontsloaded');
+                                document.dispatchEvent(event);
+                            },
+                        };
+
+                        (function(d) {
+                            const wf = d.createElement('script'), s = d.scripts[0];
+                            wf.src = '{{ loader }}';
+                            wf.async = true;
+                            s.parentNode.insertBefore(wf, s);
+                        })(document);
+                    </script>
+                {% endif %}
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+
+{% endblock %}

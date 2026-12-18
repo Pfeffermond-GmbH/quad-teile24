@@ -1,0 +1,19 @@
+{% sw_extends '@Storefront/storefront/component/listing/filter/filter-range.html.twig' %}
+
+{# shopware-block: 8a1be5275010a3cf63964918827843d863441e8f5e2fe490afeec9c6efdf5350@v6.6.6.1 #}
+{% block component_filter_range_toggle_icon %}
+    {% if theme_config('zen-category-filter-icon') == 'plus' %}
+        {% sw_icon 'plus' style {
+            pack: 'solid', size: 'xs', class: 'filter-panel-item-toggle'
+        } %}
+    {% elseif theme_config('zen-category-filter-icon') == 'plusminus' %}
+        {% sw_icon 'plus' style {
+            pack: 'solid', size: 'xs', class: 'filter-panel-item-toggle'
+        } %}
+        {% sw_icon 'minus' style {
+            pack: 'solid', size: 'xs', class: 'filter-panel-item-toggle'
+        } %}
+    {% elseif theme_config('zen-category-filter-icon') == 'arrow' %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-image.html.twig' %}
+
+{# shopware-block: cbe2ef6ac185bf3657809dafb5422546f9e5a7c3d2c389edd9f4baa92dca786e@v6.7.4.0 #}
+{% block element_image_media %}
+    {# ... @zenit - enables lazy loading for images #}
+    {% set attributes = {
+        class: 'cms-image',
+        alt: element.translated.config.isDecorative.value ? '' : (element.data.media.translated.alt|default(image.media.fileName)),
+        title: element.translated.config.isDecorative.value ? '' : (element.data.media.translated.title|default(element.data.media.fileName)),
+    } %}
+
+    {% if isCover or element.translated.config.displayMode.value == 'contain' %}
+        {% set attributes = attributes|merge({ 'data-object-fit': element.translated.config.displayMode.value }) %}
+    {% endif %}
+
+    {% if element.translated.config.fetchPriorityHigh is defined and element.translated.config.fetchPriorityHigh.value %}
+        {% set attributes = attributes|merge({ 'fetchpriority': 'high' }) %}
+    {% else %}
+        {% set attributes = attributes|merge({ 'loading': config('zenitPlatformHorizon.config.lazyloading') ? 'lazy' : 'eager' }) %}
+    {% endif %}
+
+    {% sw_thumbnails 'cms-image-thumbnails' with {
+        media: element.data.media
+    } %}
+{% endblock %}

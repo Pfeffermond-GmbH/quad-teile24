@@ -1,0 +1,24 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenCategoryNavigation": {
+                "label": "Kategorie-Navigation",
+                "title": "Kategorie-Navigation",
+                "config": {
+                    "settings": {
+                        "label": {
+                            "mode": "Modus",
+                            "customEntryPoint": "Einstiegspunkt"
+                        },
+                        "options": {
+                            "default": "Standard",
+                            "customEntryPoint": "Individueller Einstiegspunkt",
+                            "inPathOnly": "Nur aktiver Pfad",
+                            "subcategoriesOnly": "Nur Unterkategorien"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

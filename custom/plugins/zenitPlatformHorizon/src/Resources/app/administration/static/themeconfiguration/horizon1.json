@@ -1,0 +1,2230 @@
+{
+    "config": {
+        "fields": {
+            "zen-layout-style": {
+                "value": "full-width-boxed"
+            },
+            "zen-layout-container-width": {
+                "value": 1400
+            },
+            "zen-header-style-mobile": {
+                "value": "multi-line"
+            },
+            "zen-header-style": {
+                "value": "two-line"
+            },
+            "zen-search-style": {
+                "value": "expandable"
+            },
+            "zen-top-bar-style": {
+                "value": "default"
+            },
+            "zen-icon-set": {
+                "value": "feather"
+            },
+            "zen-main-navigation-style": {
+                "value": "offcanvas-md"
+            },
+            "zen-buy-quantity-style": {
+                "value": "select"
+            },
+            "zen-layout-padding-top-mobile": {
+                "value": 0
+            },
+            "zen-layout-padding-right-mobile": {
+                "value": 0
+            },
+            "zen-layout-padding-bottom-mobile": {
+                "value": 0
+            },
+            "zen-layout-padding-left-mobile": {
+                "value": 0
+            },
+            "zen-layout-padding-top": {
+                "value": 0
+            },
+            "zen-layout-padding-right": {
+                "value": 0
+            },
+            "zen-layout-padding-bottom": {
+                "value": 0
+            },
+            "zen-layout-padding-left": {
+                "value": 0
+            },
+            "zen-layout-container-spacing-top": {
+                "value": 36
+            },
+            "zen-layout-container-spacing-right": {
+                "value": 36
+            },
+            "zen-layout-container-spacing-bottom": {
+                "value": 36
+            },
+            "zen-layout-container-spacing-left": {
+                "value": 36
+            },
+            "zen-layout-button-radius": {
+                "value": "0"
+            },
+            "zen-layout-input-radius": {
+                "value": "0"
+            },
+            "zen-layout-element-radius": {
+                "value": "0"
+            },
+            "zen-product-listing-card-img-padding": {
+                "value": "133.33"
+            },
+            "zen-product-listing-card-img-width": {
+                "value": ""
+            },
+            "zen-product-listing-card-img-height": {
+                "value": ""
+            },
+            "zen-product-listing-card-img-bg": {
+                "value": "#f7f7f8"
+            },
+            "zen-product-listing-card-img-color-overlay": {
+                "value": false
+            },
+            "zen-search-product-box-layout-type": {
+                "value": "minimal"
+            },
+            "zen-wishlist-product-box-layout-type": {
+                "value": "wishlist"
+            },
+            "zen-layout-bg-img": {
+                "type": "media",
+                "value": ""
+            },
+            "zen-layout-bg-img-repeat": {
+                "value": "repeat"
+            },
+            "zen-layout-bg-img-attachment": {
+                "value": "scroll"
+            },
+            "zen-layout-bg-img-position": {
+                "value": "center top"
+            },
+            "zen-layout-bg-img-size": {
+                "value": "auto"
+            },
+            "zen-layout-preloader-display": {
+                "value": "home"
+            },
+            "zen-layout-preloader-style": {
+                "value": "preloader-5"
+            },
+            "zen-layout-preloader-exit": {
+                "value": "fade-out"
+            },
+            "zen-layout-preloader-timeout": {
+                "value": 300
+            },
+            "zen-layout-preloader-bg": {
+                "value": "#ffffff"
+            },
+            "zen-layout-preloader-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-layout-border-top-width": {
+                "value": 0
+            },
+            "zen-layout-border-top-color": {
+                "value": "#0f1f33"
+            },
+            "zen-layout-scroll-animation-duration": {
+                "value": 1
+            },
+            "zen-layout-scroll-animation-delay": {
+                "value": 0.25
+            },
+            "zen-layout-scroll-listing-animation": {
+                "value": false
+            },
+            "zen-layout-reveal-animation": {
+                "value": true
+            },
+            "zen-layout-reveal-animation-duration": {
+                "value": 0.3
+            },
+            "zen-layout-reveal-animation-delay": {
+                "value": 0.15
+            },
+            "sw-logo-desktop": {
+                "type": "media",
+                "value": "app/storefront/dist/assets/logo/demo-horizon-set-1-logo.svg"
+            },
+            "sw-logo-tablet": {
+                "type": "media",
+                "value": "app/storefront/dist/assets/logo/demo-horizon-set-1-logo.svg"
+            },
+            "sw-logo-mobile": {
+                "type": "media",
+                "value": "app/storefront/dist/assets/logo/demo-horizon-set-1-logo.svg"
+            },
+            "zen-logo-light-header-desktop": {
+                "type": "media",
+                "value": ""
+            },
+            "zen-logo-dark-header-desktop": {
+                "type": "media",
+                "value": ""
+            },
+            "zen-logo-inverted-desktop": {
+                "type": "media",
+                "value": ""
+            },
+            "zen-logo-footer-desktop": {
+                "type": "media",
+                "value": "app/storefront/dist/assets/logo/demo-horizon-set-1-logo-vertical.svg"
+            },
+            "zen-logo-footer-tablet": {
+                "type": "media",
+                "value": "app/storefront/dist/assets/logo/demo-horizon-set-1-logo-vertical.svg"
+            },
+            "zen-logo-footer-mobile": {
+                "type": "media",
+                "value": "app/storefront/dist/assets/logo/demo-horizon-set-1-logo-vertical.svg"
+            },
+            "zen-logo-offcanvas-desktop": {
+                "type": "media",
+                "value": "app/storefront/dist/assets/logo/demo-horizon-set-1-logo-vertical.svg"
+            },
+            "zen-logo-offcanvas-tablet": {
+                "type": "media",
+                "value": "app/storefront/dist/assets/logo/demo-horizon-set-1-logo-vertical.svg"
+            },
+            "zen-logo-offcanvas-mobile": {
+                "type": "media",
+                "value": "app/storefront/dist/assets/logo/demo-horizon-set-1-logo-vertical.svg"
+            },
+            "sw-logo-share": {
+                "type": "media",
+                "value": ""
+            },
+            "sw-logo-favicon": {
+                "type": "media",
+                "value": "app/storefront/dist/assets/logo/demo-horizon-set-1-favicon.png"
+            },
+            "zen-min-contrast-ratio": {
+                "value": 4.5
+            },
+            "sw-color-brand-primary": {
+                "value": "#000000"
+            },
+            "sw-color-brand-secondary": {
+                "value": "#111111"
+            },
+            "sw-border-color": {
+                "value": "#e8e7e8"
+            },
+            "sw-background-color": {
+                "value": "#ffffff"
+            },
+            "zen-container-bg": {
+                "value": "transparent"
+            },
+            "zen-meta-theme-color": {
+                "value": "#ffffff"
+            },
+            "zen-link-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "sw-color-success": {
+                "value": "#007e4e"
+            },
+            "sw-color-info": {
+                "value": "#005b99"
+            },
+            "sw-color-warning": {
+                "value": "#9b6a08"
+            },
+            "sw-color-danger": {
+                "value": "#c20017"
+            },
+            "zen-font-family-base-default": {
+                "value": "'Josefin Sans', sans-serif [300, 300italic, regular, italic, 500, 500italic, 600, 600italic, 700, 700italic]"
+            },
+            "zen-font-family-headline-default": {
+                "value": "'Josefin Sans', sans-serif [300, 300italic, regular, italic, 500, 500italic, 600, 600italic, 700, 700italic]"
+            },
+            "sw-font-family-base": {
+                "value": "'Josefin Sans', sans-serif"
+            },
+            "zen-font-family-base-weight": {
+                "value": [
+                    "200",
+                    "300",
+                    "400",
+                    "600",
+                    "700"
+                ]
+            },
+            "sw-font-family-headline": {
+                "value": "'Josefin Sans', sans-serif"
+            },
+            "zen-font-family-headline-weight": {
+                "value": [
+                    "300",
+                    "400",
+                    "700"
+                ]
+            },
+            "zen-font-family-import": {
+                "value": false
+            },
+            "sw-text-color": {
+                "value": "#000000"
+            },
+            "zen-light-text-color": {
+                "value": "#ffffff"
+            },
+            "sw-headline-color": {
+                "value": "#0e0f21"
+            },
+            "zen-light-headline-color": {
+                "value": "#ffffff"
+            },
+            "zen-font-size-base": {
+                "value": 14
+            },
+            "zen-h1-font-size": {
+                "value": 36
+            },
+            "zen-h2-font-size": {
+                "value": 28
+            },
+            "zen-h3-font-size": {
+                "value": 24
+            },
+            "zen-h4-font-size": {
+                "value": 20
+            },
+            "zen-h5-font-size": {
+                "value": 16
+            },
+            "zen-h6-font-size": {
+                "value": 14
+            },
+            "zen-font-weight-base": {
+                "value": "400"
+            },
+            "zen-headings-font-weight": {
+                "value": "500"
+            },
+            "zen-color-light-button": {
+                "value": "#ededed"
+            },
+            "zen-color-light-button-text": {
+                "value": "#000000"
+            },
+            "zen-color-dark-button": {
+                "value": "#212529"
+            },
+            "zen-color-dark-button-text": {
+                "value": "#ffffff"
+            },
+            "sw-color-price": {
+                "value": "#000000"
+            },
+            "sw-color-buy-button": {
+                "value": "$sw-color-brand-primary"
+            },
+            "sw-color-buy-button-text": {
+                "value": "#ffffff"
+            },
+            "zen-header-bg": {
+                "value": "#ffffff"
+            },
+            "zen-header-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-logo-position": {
+                "value": "left"
+            },
+            "zen-logo-size-mobile": {
+                "value": 50
+            },
+            "zen-logo-size": {
+                "value": 50
+            },
+            "zen-header-height-mobile": {
+                "value": 60
+            },
+            "zen-header-height": {
+                "value": 70
+            },
+            "zen-header-padding-top-mobile": {
+                "value": 0
+            },
+            "zen-header-padding-top": {
+                "value": 0
+            },
+            "zen-header-padding-bottom-mobile": {
+                "value": 0
+            },
+            "zen-header-padding-bottom": {
+                "value": 0
+            },
+            "zen-header-border-top-left-radius": {
+                "value": 0
+            },
+            "zen-header-border-top-right-radius": {
+                "value": 0
+            },
+            "zen-header-border-bottom-left-radius": {
+                "value": 0
+            },
+            "zen-header-border-bottom-right-radius": {
+                "value": 0
+            },
+            "zen-header-border-bottom": {
+                "value": false
+            },
+            "zen-header-border-bottom-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-header-border-bottom-width": {
+                "value": 1
+            },
+            "zen-header-shadow": {
+                "value": false
+            },
+            "zen-header-shadow-color": {
+                "value": "rgba(0,0,0,0.1)"
+            },
+            "zen-header-shadow-width": {
+                "value": 10
+            },
+            "zen-header-hover-shadow": {
+                "value": false
+            },
+            "zen-header-hover-shadow-color": {
+                "value": "rgba(0,0,0,0.1)"
+            },
+            "zen-header-hover-shadow-width": {
+                "value": 10
+            },
+            "zen-header-sticky-shadow": {
+                "value": false
+            },
+            "zen-header-sticky-shadow-color": {
+                "value": "rgba(0,0,0,0.1)"
+            },
+            "zen-header-sticky-shadow-width": {
+                "value": 10
+            },
+            "zen-sticky-header": {
+                "value": [
+                    "XS",
+                    "SM",
+                    "MD",
+                    "LG",
+                    "XL"
+                ]
+            },
+            "zen-sticky-header-offset": {
+                "value": ""
+            },
+            "zen-sticky-header-hide": {
+                "value": true
+            },
+            "zen-sticky-header-size": {
+                "value": false
+            },
+            "zen-sticky-header-height": {
+                "value": 100
+            },
+            "zen-header-minimal-shadow": {
+                "value": true
+            },
+            "zen-header-minimal-shadow-color": {
+                "value": "rgba(0,0,0,0.1)"
+            },
+            "zen-header-minimal-shadow-width": {
+                "value": 10
+            },
+            "zen-header-minimal-border-bottom": {
+                "value": false
+            },
+            "zen-header-minimal-border-bottom-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-header-minimal-border-bottom-width": {
+                "value": 1
+            },
+            "zen-search-width-mobile": {
+                "value": 40
+            },
+            "zen-search-width": {
+                "value": 20
+            },
+            "zen-search-category-filter": {
+                "value": false
+            },
+            "zen-search-bg": {
+                "value": "#000000"
+            },
+            "zen-search-focus-bg": {
+                "value": "#000000"
+            },
+            "zen-search-color": {
+                "value": "#ffffff"
+            },
+            "zen-search-focus-color": {
+                "value": "#ffffff"
+            },
+            "zen-search-border": {
+                "value": "#000000"
+            },
+            "zen-search-focus-border": {
+                "value": "#000000"
+            },
+            "zen-top-bar-bg": {
+                "value": "#222222"
+            },
+            "zen-top-bar-hover-bg": {
+                "value": "#111111"
+            },
+            "zen-top-bar-color": {
+                "value": "#ffffff"
+            },
+            "zen-top-bar-hover-color": {
+                "value": "lighten(saturate($sw-color-brand-primary, 7%), 15%)"
+            },
+            "zen-top-bar-font-size": {
+                "value": 14
+            },
+            "zen-top-bar-font-weight": {
+                "value": "400"
+            },
+            "zen-top-bar-language-widget-text": {
+                "value": "standard"
+            },
+            "zen-top-bar-language-widget-flag": {
+                "value": "true"
+            },
+            "zen-top-bar-offcanvas-logo-size": {
+                "value": 50
+            },
+            "zen-top-bar-service-navigation": {
+                "value": true
+            },
+            "zen-top-bar-border-bottom": {
+                "value": false
+            },
+            "zen-top-bar-border-bottom-full-width": {
+                "value": false
+            },
+            "zen-top-bar-border-bottom-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-top-bar-border-bottom-width": {
+                "value": 1
+            },
+            "zen-shop-navigation-bg": {
+                "value": "transparent"
+            },
+            "zen-shop-navigation-hover-bg": {
+                "value": "transparent"
+            },
+            "zen-shop-navigation-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-shop-navigation-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-shop-navigation-badge-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-shop-navigation-border": {
+                "value": false
+            },
+            "zen-shop-navigation-border-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-shop-navigation-border-hover-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-shop-navigation-font-size": {
+                "value": 14
+            },
+            "zen-shop-navigation-font-weight": {
+                "value": "400"
+            },
+            "zen-shop-navigation-tooltips": {
+                "value": true
+            },
+            "zen-shop-navigation-tooltips-placement": {
+                "value": "left"
+            },
+            "zen-shop-navigation-badges-minimized": {
+                "value": true
+            },
+            "zen-shop-navigation-icon-size": {
+                "value": "md"
+            },
+            "zen-shop-navigation-cart-bg": {
+                "value": "transparent"
+            },
+            "zen-shop-navigation-cart-hover-bg": {
+                "value": "transparent"
+            },
+            "zen-shop-navigation-cart-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-shop-navigation-cart-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-shop-navigation-cart-font-size": {
+                "value": 16
+            },
+            "zen-shop-navigation-cart-font-weight": {
+                "value": "600"
+            },
+            "zen-shop-navigation-cart-badge-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-shop-navigation-cart-border": {
+                "value": false
+            },
+            "zen-shop-navigation-cart-border-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-shop-navigation-cart-border-hover-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-main-navigation-bg": {
+                "value": "#ffffff"
+            },
+            "zen-main-navigation-hover-bg": {
+                "value": "#000000"
+            },
+            "zen-main-navigation-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-main-navigation-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-main-navigation-home": {
+                "value": true
+            },
+            "zen-main-navigation-home-status": {
+                "value": false
+            },
+            "zen-main-navigation-align": {
+                "value": "flex-end"
+            },
+            "zen-main-navigation-divider": {
+                "value": "3"
+            },
+            "zen-main-navigation-hover-animation": {
+                "value": "hover-14"
+            },
+            "zen-main-navigation-scroll": {
+                "value": true
+            },
+            "zen-main-navigation-subnavigation-style": {
+                "value": "flyout"
+            },
+            "zen-service-navigation-mobile": {
+                "value": true
+            },
+            "zen-main-navigation-border-top": {
+                "value": false
+            },
+            "zen-main-navigation-border-top-full-width": {
+                "value": false
+            },
+            "zen-main-navigation-border-top-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-main-navigation-border-top-width": {
+                "value": 1
+            },
+            "zen-main-navigation-arrow": {
+                "value": false
+            },
+            "zen-main-navigation-extern-link-icon": {
+                "value": false
+            },
+            "zen-main-navigation-padding": {
+                "value": 20
+            },
+            "zen-main-navigation-height": {
+                "value": 60
+            },
+            "zen-main-navigation-font-family": {
+                "value": "base"
+            },
+            "zen-main-navigation-font-size": {
+                "value": 24
+            },
+            "zen-main-navigation-font-weight": {
+                "value": "400"
+            },
+            "zen-main-navigation-active-font-weight": {
+                "value": "600"
+            },
+            "zen-main-navigation-text-transform": {
+                "value": "none"
+            },
+            "zen-main-navigation-icon": {
+                "value": true
+            },
+            "zen-main-navigation-icon-size": {
+                "value": 24
+            },
+            "zen-main-navigation-offcanvas-icon": {
+                "value": true
+            },
+            "zen-main-navigation-offcanvas-icon-size": {
+                "value": 24
+            },
+            "zen-flyout-navigation-bg": {
+                "value": "#ffffff"
+            },
+            "zen-flyout-navigation-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-flyout-navigation-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-flyout-navigation-full-width": {
+                "value": false
+            },
+            "zen-flyout-navigation-header": {
+                "value": false
+            },
+            "zen-flyout-navigation-teaser": {
+                "value": true
+            },
+            "zen-flyout-navigation-extern-link-icon": {
+                "value": false
+            },
+            "zen-flyout-navigation-animation": {
+                "value": "swing"
+            },
+            "zen-flyout-navigation-grouping": {
+                "value": true
+            },
+            "zen-flyout-navigation-max-depth": {
+                "value": 2
+            },
+            "zen-flyout-navigation-cols": {
+                "value": 4
+            },
+            "zen-flyout-navigation-dynamic-cols": {
+                "value": true
+            },
+            "zen-flyout-navigation-scrollable": {
+                "value": true
+            },
+            "zen-flyout-navigation-max-height": {
+                "value": 75
+            },
+            "zen-flyout-navigation-font-size": {
+                "value": 16
+            },
+            "zen-flyout-navigation-font-weight": {
+                "value": "400"
+            },
+            "zen-flyout-navigation-category-images": {
+                "value": false
+            },
+            "zen-flyout-navigation-category-images-style": {
+                "value": "text-below-image"
+            },
+            "zen-flyout-navigation-category-images-gap": {
+                "value": 16
+            },
+            "zen-flyout-navigation-category-images-bg": {
+                "value": "$sw-background-color"
+            },
+            "zen-flyout-navigation-category-images-hover-bg": {
+                "value": "$sw-background-color"
+            },
+            "zen-flyout-navigation-category-images-text-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-flyout-navigation-category-images-text-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-flyout-navigation-category-images-border": {
+                "value": true
+            },
+            "zen-flyout-navigation-category-images-border-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-flyout-navigation-category-images-border-width": {
+                "value": 1
+            },
+            "zen-flyout-navigation-category-images-border-hover": {
+                "value": true
+            },
+            "zen-flyout-navigation-category-images-border-hover-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-flyout-navigation-category-images-border-hover-width": {
+                "value": 1
+            },
+            "zen-flyout-navigation-category-images-shadow": {
+                "value": false
+            },
+            "zen-flyout-navigation-category-images-shadow-color": {
+                "value": "rgba(0,0,0,.1)"
+            },
+            "zen-flyout-navigation-category-images-shadow-width": {
+                "value": 20
+            },
+            "zen-flyout-navigation-category-images-shadow-hover": {
+                "value": true
+            },
+            "zen-flyout-navigation-category-images-shadow-hover-color": {
+                "value": "rgba(0,0,0,.1)"
+            },
+            "zen-flyout-navigation-category-images-shadow-hover-width": {
+                "value": 20
+            },
+            "zen-flyout-navigation-category-images-height": {
+                "value": 200
+            },
+            "zen-flyout-navigation-category-images-display-mode": {
+                "value": "cover"
+            },
+            "zen-flyout-navigation-category-images-align-vertical": {
+                "value": "center"
+            },
+            "zen-flyout-navigation-category-images-align-horizontal": {
+                "value": "center"
+            },
+            "zen-flyout-navigation-category-images-aspect-ratio": {
+                "value": "4 / 3"
+            },
+            "zen-flyout-navigation-category-images-padding": {
+                "value": 16
+            },
+            "zen-flyout-navigation-category-images-hover-animation": {
+                "value": "image-zoom"
+            },
+            "zen-flyout-navigation-icon": {
+                "value": true
+            },
+            "zen-flyout-navigation-icon-size": {
+                "value": 24
+            },
+            "zen-dropdown-navigation-bg": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-dropdown-navigation-hover-bg": {
+                "value": "darken($sw-color-brand-primary, 5%)"
+            },
+            "zen-dropdown-navigation-color": {
+                "value": "#ffffff"
+            },
+            "zen-dropdown-navigation-hover-color": {
+                "value": "#ffffff"
+            },
+            "zen-dropdown-navigation-list-border": {
+                "value": false
+            },
+            "zen-dropdown-navigation-list-border-color": {
+                "value": "transparent"
+            },
+            "zen-dropdown-navigation-max-depth": {
+                "value": 5
+            },
+            "zen-dropdown-navigation-animation": {
+                "value": "swing"
+            },
+            "zen-dropdown-navigation-extern-link-icon": {
+                "value": false
+            },
+            "zen-dropdown-navigation-font-size": {
+                "value": 14
+            },
+            "zen-dropdown-navigation-font-weight": {
+                "value": "400"
+            },
+            "zen-dropdown-navigation-icon": {
+                "value": true
+            },
+            "zen-dropdown-navigation-icon-size": {
+                "value": 24
+            },
+            "zen-footer-bg": {
+                "value": "#f7f7f8"
+            },
+            "zen-footer-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-footer-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-footer-border-top": {
+                "value": false
+            },
+            "zen-footer-border-top-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-footer-padding-top": {
+                "value": 0
+            },
+            "zen-footer-padding-top-mobile": {
+                "value": 0
+            },
+            "zen-footer-padding-bottom": {
+                "value": 0
+            },
+            "zen-footer-padding-bottom-mobile": {
+                "value": 0
+            },
+            "zen-footer-logo-position": {
+                "value": "newsletter"
+            },
+            "zen-footer-hotline-position": {
+                "value": "column"
+            },
+            "zen-footer-social-position": {
+                "value": "bottom"
+            },
+            "zen-footer-newsletter-position": {
+                "value": "column"
+            },
+            "zen-footer-payment-logos-position": {
+                "value": "bottom"
+            },
+            "zen-footer-shipping-logos-position": {
+                "value": "bottom"
+            },
+            "zen-footer-col-headline-font-size": {
+                "value": 24
+            },
+            "zen-footer-col-headline-font-family": {
+                "value": "base"
+            },
+            "zen-footer-col-headline-font-weight": {
+                "value": "600"
+            },
+            "zen-footer-col-headline-font-align": {
+                "value": "left"
+            },
+            "zen-footer-col-headline-text-transform": {
+                "value": "none"
+            },
+            "zen-footer-col-headline-icon": {
+                "value": "plusminus"
+            },
+            "zen-footer-col-headline-style": {
+                "value": "underlined"
+            },
+            "zen-footer-col-font-size": {
+                "value": 18
+            },
+            "zen-footer-col-font-family": {
+                "value": "base"
+            },
+            "zen-footer-col-font-weight": {
+                "value": "200"
+            },
+            "zen-footer-col-font-align": {
+                "value": "left"
+            },
+            "zen-footer-logo-col": {
+                "value": "col-md-2"
+            },
+            "zen-footer-hotline-col": {
+                "value": "col-md-2"
+            },
+            "zen-footer-social-col": {
+                "value": "col-md-2"
+            },
+            "zen-footer-newsletter-col": {
+                "value": "col-md-4"
+            },
+            "zen-footer-custom-col": {
+                "value": "col-md-6"
+            },
+            "zen-footer-custom-2-col": {
+                "value": "col-md-6"
+            },
+            "zen-footer-custom-3-col": {
+                "value": "col-md-6"
+            },
+            "zen-footer-navigation-col": {
+                "value": "col-md-3"
+            },
+            "zen-footer-payment-logos-col": {
+                "value": "col-md-2"
+            },
+            "zen-footer-shipping-logos-col": {
+                "value": "col-md-2"
+            },
+            "zen-footer-logo-col-xl": {
+                "value": "col-xl-inherit"
+            },
+            "zen-footer-hotline-col-xl": {
+                "value": "col-xl-inherit"
+            },
+            "zen-footer-social-col-xl": {
+                "value": "col-xl-inherit"
+            },
+            "zen-footer-newsletter-col-xl": {
+                "value": "col-xl-inherit"
+            },
+            "zen-footer-custom-col-xl": {
+                "value": "col-xl-inherit"
+            },
+            "zen-footer-custom-2-col-xl": {
+                "value": "col-xl-inherit"
+            },
+            "zen-footer-custom-3-col-xl": {
+                "value": "col-xl-inherit"
+            },
+            "zen-footer-navigation-col-xl": {
+                "value": "col-xl-inherit"
+            },
+            "zen-footer-payment-logos-col-xl": {
+                "value": "col-xl-inherit"
+            },
+            "zen-footer-shipping-logos-col-xl": {
+                "value": "col-xl-inherit"
+            },
+            "zen-footer-logo-order": {
+                "value": 5
+            },
+            "zen-footer-hotline-order": {
+                "value": 2
+            },
+            "zen-footer-social-order": {
+                "value": 8
+            },
+            "zen-footer-newsletter-order": {
+                "value": 2
+            },
+            "zen-footer-custom-order": {
+                "value": 10
+            },
+            "zen-footer-custom-2-order": {
+                "value": 11
+            },
+            "zen-footer-custom-3-order": {
+                "value": 12
+            },
+            "zen-footer-navigation-order": {
+                "value": 3
+            },
+            "zen-footer-payment-logos-order": {
+                "value": 9
+            },
+            "zen-footer-shipping-logos-order": {
+                "value": 9
+            },
+            "zen-footer-hotline-collapse-state": {
+                "value": false
+            },
+            "zen-footer-social-collapse-state": {
+                "value": false
+            },
+            "zen-footer-newsletter-collapse-state": {
+                "value": false
+            },
+            "zen-footer-custom-collapse-state": {
+                "value": false
+            },
+            "zen-footer-custom-2-collapse-state": {
+                "value": false
+            },
+            "zen-footer-custom-3-collapse-state": {
+                "value": false
+            },
+            "zen-footer-navigation-collapse-state": {
+                "value": false
+            },
+            "zen-footer-payment-logos-collapse-state": {
+                "value": false
+            },
+            "zen-footer-shipping-logos-collapse-state": {
+                "value": false
+            },
+            "zen-footer-logo-column-bg": {
+                "value": "transparent"
+            },
+            "zen-footer-logo-column-valign": {
+                "value": "center"
+            },
+            "zen-footer-hotline-font-size": {
+                "value": 20
+            },
+            "zen-footer-hotline-font-weight": {
+                "value": "700"
+            },
+            "zen-footer-hotline-column-bg": {
+                "value": "transparent"
+            },
+            "zen-footer-hotline-column-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-footer-hotline-column-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-footer-social-column-bg": {
+                "value": "transparent"
+            },
+            "zen-footer-social-column-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-footer-social-column-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-footer-newsletter-column-bg": {
+                "value": "transparent"
+            },
+            "zen-footer-newsletter-column-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-footer-newsletter-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-footer-newsletter-field-bg": {
+                "value": "#000000"
+            },
+            "zen-footer-newsletter-field-focus-bg": {
+                "value": "#000000"
+            },
+            "zen-footer-newsletter-field-color": {
+                "value": "#ffffff"
+            },
+            "zen-footer-newsletter-field-focus-color": {
+                "value": "#ffffff"
+            },
+            "zen-footer-newsletter-field-border": {
+                "value": "#000000"
+            },
+            "zen-footer-newsletter-field-focus-border": {
+                "value": "#000000"
+            },
+            "zen-footer-custom-column-bg": {
+                "value": "transparent"
+            },
+            "zen-footer-custom-column-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-footer-custom-column-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-footer-custom-2-column-bg": {
+                "value": "transparent"
+            },
+            "zen-footer-custom-2-column-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-footer-custom-2-column-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-footer-custom-3-column-bg": {
+                "value": "transparent"
+            },
+            "zen-footer-custom-3-column-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-footer-custom-3-column-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-footer-payment-logos-column-bg": {
+                "value": "transparent"
+            },
+            "zen-footer-payment-logos-column-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-footer-payment-logos-column-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-footer-shipping-logos-column-bg": {
+                "value": "transparent"
+            },
+            "zen-footer-shipping-logos-column-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-footer-shipping-logos-column-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-footer-bottom-bg": {
+                "value": "#f7f7f8"
+            },
+            "zen-footer-bottom-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-footer-bottom-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-footer-bottom-vat-notice": {
+                "value": true
+            },
+            "zen-footer-bottom-service-navigation": {
+                "value": true
+            },
+            "zen-footer-bottom-font-size": {
+                "value": 14
+            },
+            "zen-footer-bottom-font-weight": {
+                "value": "400"
+            },
+            "zen-sidebar-sticky": {
+                "value": true
+            },
+            "zen-sidebar-sticky-forced": {
+                "value": true
+            },
+            "zen-sidebar-navigation-bg": {
+                "value": "#ffffff"
+            },
+            "zen-sidebar-navigation-hover-bg": {
+                "value": "#ffffff"
+            },
+            "zen-sidebar-navigation-active-bg": {
+                "value": "#ffffff"
+            },
+            "zen-sidebar-navigation-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-sidebar-navigation-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-sidebar-navigation-active-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-sidebar-navigation-border": {
+                "value": false
+            },
+            "zen-sidebar-navigation-border-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-sidebar-navigation-border-hover-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-sidebar-navigation-font-size": {
+                "value": 18
+            },
+            "zen-sidebar-navigation-text-transform": {
+                "value": "none"
+            },
+            "zen-sidebar-navigation-font-weight": {
+                "value": "400"
+            },
+            "zen-sidebar-navigation-font-weight-hover": {
+                "value": "400"
+            },
+            "zen-sidebar-navigation-pv": {
+                "value": 10
+            },
+            "zen-sidebar-navigation-mb": {
+                "value": 2
+            },
+            "zen-sidebar-navigation-arrow": {
+                "value": false
+            },
+            "zen-sidebar-navigation-mode": {
+                "value": "expandable"
+            },
+            "zen-sidebar-category-navigation-toggle-icon": {
+                "value": "arrow"
+            },
+            "zen-sidebar-navigation-hover-animation": {
+                "value": "underlined"
+            },
+            "zen-sidebar-navigation-icon": {
+                "value": true
+            },
+            "zen-sidebar-navigation-icon-size": {
+                "value": 24
+            },
+            "zen-input-bg": {
+                "value": "#ffffff"
+            },
+            "zen-input-focus-bg": {
+                "value": "#ffffff"
+            },
+            "zen-input-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-input-focus-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-input-border-color": {
+                "value": "darken($sw-border-color, 35%)"
+            },
+            "zen-input-focus-border-color": {
+                "value": "darken($sw-border-color, 45%)"
+            },
+            "zen-input-font-size": {
+                "value": 14
+            },
+            "zen-input-font-weight": {
+                "value": "600"
+            },
+            "zen-layout-forms-style": {
+                "value": "default"
+            },
+            "zen-layout-forms-floating-labels": {
+                "value": true
+            },
+            "zen-layout-forms-password-toggle": {
+                "value": true
+            },
+            "zen-layout-forms-focus-ring": {
+                "value": false
+            },
+            "zen-base-slider-controls-outside-bg": {
+                "value":  "$sw-color-brand-primary"
+            },
+            "zen-base-slider-controls-outside-hover-bg": {
+                "value": "#ffffff"
+            },
+            "zen-base-slider-controls-outside-color": {
+                "value": "#ffffff"
+            },
+            "zen-base-slider-controls-outside-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-base-slider-controls-dots-outside-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-base-slider-controls-dots-outside-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-base-slider-controls-inside-bg": {
+                "value": "transparent"
+            },
+            "zen-base-slider-controls-inside-hover-bg": {
+                "value": "transparent"
+            },
+            "zen-base-slider-controls-inside-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-base-slider-controls-inside-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-base-slider-controls-dots-inside-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-base-slider-controls-dots-inside-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-image-slider-controls-outside-bg": {
+                "value": "#ffffff"
+            },
+            "zen-image-slider-controls-outside-hover-bg": {
+                "value": "#ffffff"
+            },
+            "zen-image-slider-controls-outside-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-image-slider-controls-outside-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-image-slider-controls-dots-outside-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-image-slider-controls-dots-outside-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-image-slider-controls-inside-bg": {
+                "value": "transparent"
+            },
+            "zen-image-slider-controls-inside-hover-bg": {
+                "value": "transparent"
+            },
+            "zen-image-slider-controls-inside-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-image-slider-controls-inside-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-image-slider-controls-dots-inside-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-image-slider-controls-dots-inside-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-image-slider-controls-style": {
+                "value": "alternate"
+            },
+            "zen-image-slider-controls-dots-style": {
+                "value": "default"
+            },
+            "zen-image-slider-controls-show-hover": {
+                "value": true
+            },
+            "zen-gallery-slider-controls-show-hover": {
+                "value": true
+            },
+            "zen-product-slider-controls-bg": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-product-slider-controls-hover-bg": {
+                "value": "#ffffff"
+            },
+            "zen-product-slider-controls-color": {
+                "value": "#ffffff"
+            },
+            "zen-product-slider-controls-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-product-slider-style": {
+                "value": "default"
+            },
+            "zen-product-slider-controls-show-hover": {
+                "value": false
+            },
+            "zen-category-listing-slider-controls-bg": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-category-listing-slider-controls-hover-bg": {
+                "value": "#ffffff"
+            },
+            "zen-category-listing-slider-controls-color": {
+                "value": "#ffffff"
+            },
+            "zen-category-listing-slider-controls-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-category-listing-slider-controls-show-hover": {
+                "value": false
+            },
+            "zen-pagination-bg": {
+                "value": "#ffffff"
+            },
+            "zen-pagination-hover-bg": {
+                "value": "#ededed"
+            },
+            "zen-pagination-active-bg": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-pagination-disabled-bg": {
+                "value": "#ededed"
+            },
+            "zen-pagination-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-pagination-hover-color": {
+                "value": "darken($sw-color-brand-primary, 15%)"
+            },
+            "zen-pagination-active-color": {
+                "value": "#ffffff"
+            },
+            "zen-pagination-disabled-color": {
+                "value": "#b3b3b3"
+            },
+            "zen-pagination-border-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-pagination-hover-border-color": {
+                "value": "#f3f3f3"
+            },
+            "zen-pagination-active-border-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-pagination-disabled-border-color": {
+                "value": "#f3f3f3"
+            },
+            "zen-layout-pagination-style": {
+                "value": "pills"
+            },
+            "zen-layout-pagination-border": {
+                "value": false
+            },
+            "zen-layout-pagination-hide-disabled": {
+                "value": true
+            },
+            "zen-breadcrumbs-bg": {
+                "value": "transparent"
+            },
+            "zen-breadcrumbs-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-breadcrumbs-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-breadcrumbs-font-size": {
+                "value": 14
+            },
+            "zen-breadcrumbs-text-transform": {
+                "value": "none"
+            },
+            "zen-breadcrumbs-font-weight": {
+                "value": "400"
+            },
+            "zen-breadcrumbs-align": {
+                "value": "center"
+            },
+            "zen-breadcrumbs-fullwidth": {
+                "value": false
+            },
+            "zen-breadcrumbs-home": {
+                "value": false
+            },
+            "zen-breadcrumbs-pretext": {
+                "value": false
+            },
+            "zen-breadcrumbs-spacing-top": {
+                "value": 36
+            },
+            "zen-breadcrumbs-spacing-bottom": {
+                "value": 0
+            },
+            "zen-cookie-banner-style": {
+                "value": "widget"
+            },
+            "zen-cookie-banner-legal": {
+                "value": true
+            },
+            "zen-offcanvas-margin": {
+                "value": 0
+            },
+            "zen-offcanvas-width": {
+                "value": 400
+            },
+            "zen-backdrop-bg": {
+                "value": "rgba(0, 0, 0, .5)"
+            },
+            "zen-backdrop-bg-accent": {
+                "value": "transparent"
+            },
+            "zen-backdrop-blur": {
+                "value": 4
+            },
+            "zen-scroll-up-button-bg": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-scroll-up-button-position": {
+                "value": "right"
+            },
+            "zen-scroll-up-button-spacing-vertical": {
+                "value": 24
+            },
+            "zen-scroll-up-button-spacing-horizontal": {
+                "value": 24
+            },
+            "zen-category-header-position": {
+                "value": "relative"
+            },
+            "zen-category-header-bg-opacity": {
+                "value": "100"
+            },
+            "zen-category-nav-main-opacity": {
+                "value": "100"
+            },
+            "zen-category-header-contrast": {
+                "value": "default-header"
+            },
+            "zen-category-hero": {
+                "value": false
+            },
+            "zen-category-image-contrast": {
+                "value": "light-text"
+            },
+            "zen-category-image-opacity": {
+                "value": "100"
+            },
+            "zen-category-image-attachment": {
+                "value": "scroll"
+            },
+            "zen-category-image-position": {
+                "value": "center center"
+            },
+            "zen-category-image-content-max-width": {
+                "value": 1024
+            },
+            "zen-category-image-content-align": {
+                "value": "center"
+            },
+            "zen-category-filter-bg": {
+                "value": "#ffffff"
+            },
+            "zen-category-filter-hover-bg": {
+                "value": "#ffffff"
+            },
+            "zen-category-filter-active-bg": {
+                "value": "#ffffff"
+            },
+            "zen-category-filter-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-category-filter-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-category-filter-active-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-category-filter-border": {
+                "value": false
+            },
+            "zen-category-filter-border-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-category-filter-border-hover-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-category-filter-border-active-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-category-filter-font-size": {
+                "value": 14
+            },
+            "zen-category-filter-text-transform": {
+                "value": "none"
+            },
+            "zen-category-filter-font-weight": {
+                "value": "400"
+            },
+            "zen-category-filter-font-weight-active": {
+                "value": "400"
+            },
+            "zen-category-filter-icon": {
+                "value": "plus"
+            },
+            "zen-category-filter-separator": {
+                "value": false
+            },
+            "zen-category-filter-hide-empty-filter-options": {
+                "value": false
+            },
+            "zen-category-filter-open": {
+                "value": false
+            },
+            "zen-category-filter-open-elements": {
+                "value": ""
+            },
+            "zen-category-filter-pv": {
+                "value": 10
+            },
+            "zen-category-filter-mb": {
+                "value": 0
+            },
+            "zen-product-listing-actions-border-top": {
+                "value": false
+            },
+            "zen-product-listing-actions-border-top-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-product-listing-actions-border-bottom": {
+                "value": false
+            },
+            "zen-product-listing-actions-border-bottom-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-product-listing-product-count": {
+                "value": true
+            },
+            "zen-product-listing-card-bg": {
+                "value": "#ffffff"
+            },
+            "zen-product-listing-columns-xs": {
+                "value": "1"
+            },
+            "zen-product-listing-columns-sm": {
+                "value": "2"
+            },
+            "zen-product-listing-columns-md": {
+                "value": "2"
+            },
+            "zen-product-listing-columns-lg": {
+                "value": "3"
+            },
+            "zen-product-listing-columns-xl": {
+                "value": "4"
+            },
+            "zen-product-listing-columns-sidebar-xs": {
+                "value": "1"
+            },
+            "zen-product-listing-columns-sidebar-sm": {
+                "value": "2"
+            },
+            "zen-product-listing-columns-sidebar-md": {
+                "value": "2"
+            },
+            "zen-product-listing-columns-sidebar-lg": {
+                "value": "2"
+            },
+            "zen-product-listing-columns-sidebar-xl": {
+                "value": "3"
+            },
+            "zen-product-listing-card-border": {
+                "value": false
+            },
+            "zen-product-listing-card-border-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-product-listing-card-shadow": {
+                "value": false
+            },
+            "zen-product-listing-card-shadow-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-product-listing-card-hover-shadow": {
+                "value": false
+            },
+            "zen-product-listing-card-hover-shadow-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-product-listing-card-padding": {
+                "value": 40
+            },
+            "zen-product-listing-card-list-price-percentage": {
+                "value": "badge"
+            },
+            "zen-product-listing-card-attention-animation": {
+                "value": true
+            },
+            "zen-product-listing-card-img-switch": {
+                "value": "switch"
+            },
+            "zen-product-listing-card-img-display-bg": {
+                "value": true
+            },
+            "zen-product-listing-card-img-border": {
+                "value": false
+            },
+            "zen-product-listing-card-img-border-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-product-listing-card-big-img-height": {
+                "value": "332"
+            },
+            "zen-product-listing-card-img-sizes-custom": {
+                "value": false
+            },
+            "zen-product-listing-card-img-size-xs": {
+                "value": "500"
+            },
+            "zen-product-listing-card-img-size-sm": {
+                "value": "315"
+            },
+            "zen-product-listing-card-img-size-md": {
+                "value": "390"
+            },
+            "zen-product-listing-card-img-size-lg": {
+                "value": "350"
+            },
+            "zen-product-listing-card-img-size-xl": {
+                "value": "280"
+            },
+            "zen-product-listing-card-rating-position": {
+                "value": "overlay-top-right"
+            },
+            "zen-product-listing-card-rating-mode": {
+                "value": "placeholder"
+            },
+            "zen-product-listing-card-name-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-product-listing-card-name-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-product-listing-card-name-font-size": {
+                "value": 28
+            },
+            "zen-product-listing-card-name-font-family": {
+                "value": "base"
+            },
+            "zen-product-listing-card-name-font-weight": {
+                "value": "600"
+            },
+            "zen-product-listing-card-name-font-align": {
+                "value": "left"
+            },
+            "zen-product-listing-card-name-text-transform": {
+                "value": "none"
+            },
+            "zen-product-listing-card-name-clamp": {
+                "value": true
+            },
+            "zen-product-listing-card-name-lines": {
+                "value": 2
+            },
+            "zen-product-listing-card-description-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-product-listing-card-description-font-size": {
+                "value": 16
+            },
+            "zen-product-listing-card-description-font-weight": {
+                "value": "400"
+            },
+            "zen-product-listing-card-description-font-align": {
+                "value": "left"
+            },
+            "zen-product-listing-card-meta-description": {
+                "value": false
+            },
+            "zen-product-listing-card-ordernumber": {
+                "value": "none"
+            },
+            "zen-product-listing-card-ordernumber-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-product-listing-card-ordernumber-font-size": {
+                "value": 12
+            },
+            "zen-product-listing-card-ordernumber-font-weight": {
+                "value": "400"
+            },
+            "zen-product-listing-card-ordernumber-font-align": {
+                "value": "left"
+            },
+            "zen-product-listing-card-ordernumber-label": {
+                "value": false
+            },
+            "zen-product-listing-card-variant-characteristics": {
+                "value": false
+            },
+            "zen-product-listing-card-variant-characteristics-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-product-listing-card-variant-characteristics-font-size": {
+                "value": 12
+            },
+            "zen-product-listing-card-variant-characteristics-font-weight": {
+                "value": "400"
+            },
+            "zen-product-listing-card-variant-characteristics-font-align": {
+                "value": "left"
+            },
+            "zen-product-listing-card-cheapest-price": {
+                "value": true
+            },
+            "zen-product-listing-card-cheapest-price-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-product-listing-card-cheapest-price-font-size": {
+                "value": 12
+            },
+            "zen-product-listing-card-cheapest-price-font-weight": {
+                "value": "400"
+            },
+            "zen-product-listing-card-cheapest-price-font-align": {
+                "value": "left"
+            },
+            "zen-product-listing-card-product-price-unit": {
+                "value": true
+            },
+            "zen-product-listing-card-product-price-unit-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-product-listing-card-product-price-unit-font-size": {
+                "value": 12
+            },
+            "zen-product-listing-card-product-price-unit-font-weight": {
+                "value": "400"
+            },
+            "zen-product-listing-card-product-price-unit-font-align": {
+                "value": "left"
+            },
+            "zen-product-listing-card-price-color": {
+                "value": "$sw-color-price"
+            },
+            "zen-product-listing-card-price-font-size": {
+                "value": 16
+            },
+            "zen-product-listing-card-price-font-weight": {
+                "value": "700"
+            },
+            "zen-product-listing-card-price-font-align": {
+                "value": "left"
+            },
+            "zen-product-listing-card-delivery-time": {
+                "value": false
+            },
+            "zen-product-listing-card-delivery-time-style": {
+                "value": "minimal"
+            },
+            "zen-product-listing-card-delivery-time-font-align": {
+                "value": "left"
+            },
+            "zen-product-listing-card-actions": {
+                "value": "overlayinfo"
+            },
+            "zen-product-listing-card-actions-mobile": {
+                "value": "hidden"
+            },
+            "zen-product-listing-card-actions-wishlist": {
+                "value": true
+            },
+            "zen-product-listing-card-actions-quantity-select": {
+                "value": true
+            },
+            "zen-product-listing-card-action-btn": {
+                "value": true
+            },
+            "zen-product-listing-card-action-btn-main-product-variant": {
+                "value": "selectOptions"
+            },
+            "zen-product-listing-card-action-btn-single-product-variant": {
+                "value": "selectOptions"
+            },
+            "zen-product-listing-card-action-btn-advanced-prices-product": {
+                "value": "selectOptions"
+            },
+            "zen-product-listing-card-actions-quickview": {
+                "value": true
+            },
+            "zen-quickview-product-name-position": {
+                "value": "buybox"
+            },
+            "zen-quickview-manufacturer-position": {
+                "value": "top"
+            },
+            "zen-quickview-buy-widget": {
+                "value": "true"
+            },
+            "zen-quickview-gallery-zoom": {
+                "value": "true"
+            },
+            "zen-product-details-bg": {
+                "value": "transparent"
+            },
+            "zen-product-details-name-position": {
+                "value": "buybox"
+            },
+            "zen-product-details-short-description": {
+                "value": true
+            },
+            "zen-product-details-variant-characteristics": {
+                "value": false
+            },
+            "zen-product-details-rating-position": {
+                "value": "default"
+            },
+            "zen-product-details-rating-mode": {
+                "value": "placeholder"
+            },
+            "zen-product-details-wishlist-position": {
+                "value": "gallery"
+            },
+            "zen-product-details-manufacturer-position": {
+                "value": "top"
+            },
+            "zen-product-details-buy-quantity": {
+                "value": true
+            },
+            "zen-delivery-status-indicator-style": {
+                "value": "badge"
+            },
+            "zen-product-details-spacing-top": {
+                "value": 20
+            },
+            "zen-product-details-spacing-right": {
+                "value": "auto"
+            },
+            "zen-product-details-spacing-bottom": {
+                "value": 20
+            },
+            "zen-product-details-spacing-left": {
+                "value": "auto"
+            },
+            "zen-product-details-buybox-sticky": {
+                "value": true
+            },
+            "zen-product-details-buybox-sticky-forced": {
+                "value": true
+            },
+            "zen-product-details-name-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-product-details-name-font-size": {
+                "value": 56
+            },
+            "zen-product-details-name-font-family": {
+                "value": "headline"
+            },
+            "zen-product-details-name-font-weight": {
+                "value": "700"
+            },
+            "zen-product-details-name-text-transform": {
+                "value": "none"
+            },
+            "zen-product-details-price-color": {
+                "value": "$sw-color-price"
+            },
+            "zen-product-details-price-font-size": {
+                "value": 36
+            },
+            "zen-product-details-price-font-family": {
+                "value": "base"
+            },
+            "zen-product-details-price-font-weight": {
+                "value": "700"
+            },
+            "zen-product-details-price-discount-rounded": {
+                "value": true
+            },
+            "zen-product-configurator-bg": {
+                "value": "#ffffff"
+            },
+            "zen-product-configurator-hover-bg": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-product-configurator-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-product-configurator-hover-color": {
+                "value": "#ffffff"
+            },
+            "zen-product-configurator-border-color": {
+                "value": "$sw-border-color"
+            },
+            "zen-product-configurator-border-hover-color": {
+                "value": "$sw-color-brand-primary"
+            },
+            "zen-product-configurator-not-combinable-cross-out": {
+                "value": true
+            },
+            "zen-product-configurator-not-combinable-dashed-border": {
+                "value": false
+            },
+            "zen-product-configurator-not-combinable-opacity": {
+                "value": "50"
+            },
+            "zen-product-details-configurator-tooltips": {
+                "value": true
+            },
+            "zen-product-details-stock": {
+                "value": false
+            },
+            "zen-product-details-closeout": {
+                "value": false
+            },
+            "zen-product-details-ordernumber": {
+                "value": false
+            },
+            "zen-product-details-ean": {
+                "value": false
+            },
+            "zen-product-details-manufacturer-name": {
+                "value": false
+            },
+            "zen-product-details-manufacturer-link": {
+                "value": false
+            },
+            "zen-product-details-manufacturer-number": {
+                "value": false
+            },
+            "zen-product-details-length": {
+                "value": false
+            },
+            "zen-product-details-width": {
+                "value": false
+            },
+            "zen-product-details-height": {
+                "value": false
+            },
+            "zen-product-details-weight": {
+                "value": false
+            },
+            "zen-product-details-features": {
+                "value": true
+            },
+            "zen-product-details-features-style": {
+                "value": "standard"
+            },
+            "zen-product-details-features-position": {
+                "value": "bottom"
+            },
+            "zen-product-details-features-icon": {
+                "value": "checkmark"
+            },
+            "zen-product-details-features-headline": {
+                "value": true
+            },
+            "zen-product-gallery-slider-display-mode": {
+                "value": "contain"
+            },
+            "zen-product-gallery-mode": {
+                "value": "slider"
+            },
+            "zen-product-gallery-grid-cover-full-width": {
+                "value": false
+            },
+            "zen-product-gallery-grid-dynamic": {
+                "value": true
+            },
+            "zen-product-gallery-img-bg": {
+                "value": "#f7f7f8"
+            },
+            "zen-product-gallery-img-color-overlay": {
+                "value": false
+            },
+            "zen-product-gallery-fallback-image-title": {
+                "value": "default"
+            },
+            "zen-product-gallery-sticky": {
+                "value": true
+            },
+            "zen-product-gallery-sticky-forced": {
+                "value": true
+            },
+            "zen-product-gallery-slider-width": {
+                "value": "7"
+            },
+            "zen-product-gallery-slider-image-ratio": {
+                "value": true
+            },
+            "zen-product-gallery-slider-min-height-mobile": {
+                "value": 300
+            },
+            "zen-product-gallery-slider-min-height-tablet": {
+                "value": 300
+            },
+            "zen-product-gallery-slider-navigation-arrows": {
+                "value": "inside"
+            },
+            "zen-product-gallery-slider-navigation-dots": {
+                "value": "inside"
+            },
+            "zen-product-gallery-slider-gallery-image-ratio": {
+                "value": true
+            },
+            "zen-product-gallery-slider-gallery-position": {
+                "value": "left"
+            },
+            "zen-product-gallery-slider-gallery-style": {
+                "value": "alternate"
+            },
+            "zen-max-items-to-show-mobile-nav": {
+                "value": 5
+            },
+            "zen-max-items-to-show-nav": {
+                "value": 8
+            },
+            "zen-product-gallery-slider-zoom": {
+                "value": true
+            },
+            "zen-product-gallery-slider-zoom-factor": {
+                "value": 3
+            },
+            "zen-product-gallery-slider-keep-aspect-ratio-on-zoom": {
+                "value": false
+            },
+            "zen-product-gallery-slider-magnifier-over-gallery": {
+                "value": false
+            },
+            "zen-product-gallery-slider-zoom-modal": {
+                "value": true
+            },
+            "zen-product-detail-tabs-bg": {
+                "value": "transparent"
+            },
+            "zen-product-detail-tabs-position": {
+                "value": "default"
+            },
+            "zen-product-detail-tabs-mode-mobile": {
+                "value": "offcanvas"
+            },
+            "zen-product-detail-tabs-mode": {
+                "value": "tabs"
+            },
+            "zen-product-tabs-bg": {
+                "value": "#ffffff"
+            },
+            "zen-product-tabs-hover-bg": {
+                "value": "#ffffff"
+            },
+            "zen-product-tabs-color": {
+                "value": "lighten($sw-text-color, 45%)"
+            },
+            "zen-product-tabs-hover-color": {
+                "value": "$sw-text-color"
+            },
+            "zen-product-tabs-style": {
+                "value": "pills"
+            },
+            "zen-product-tabs-align": {
+                "value": "center"
+            },
+            "zen-product-tabs-font-size": {
+                "value": 32
+            },
+            "zen-product-tabs-font-weight": {
+                "value": "600"
+            },
+            "zen-product-tabs-text-transform": {
+                "value": "none"
+            },
+            "zen-product-tabs-font-align": {
+                "value": "center"
+            },
+            "zen-product-tabs-margin": {
+                "value": 16
+            },
+            "zen-product-tabs-manufacturer": {
+                "value": true
+            },
+            "zen-product-tabs-properties": {
+                "value": true
+            },
+            "zen-product-tabs-content-bg": {
+                "value": "transparent"
+            },
+            "zen-product-tabs-content-product-description-title": {
+                "value": true
+            },
+            "zen-product-tabs-content-product-description-title-mode": {
+                "value": "default"
+            },
+            "zen-product-documents-mode": {
+                "value": "embed"
+            },
+            "zen-product-documents-position": {
+                "value": "tab"
+            },
+            "zen-product-documents-tab-threshold": {
+                "value": 4
+            },
+            "zen-product-documents-headline": {
+                "value": true
+            },
+            "zen-account-newsletter-register": {
+                "value": true
+            },
+            "zen-cart-count-type": {
+                "value":"products"
+            },
+            "zen-cart-shipping-costs-collapse-state": {
+                "value": false
+            },
+            "zen-cart-product-number-input": {
+                "value": "default"
+            },
+            "zen-cart-offcanvas-prevent": {
+                "value": false
+            },
+            "zen-cart-product-number-input-offcanvas": {
+                "value": "default"
+            },
+            "zen-cart-offcanvas-line-item-product-number": {
+                "value": true
+            },
+            "zen-cart-offcanvas-line-item-delivery-date": {
+                "value": true
+            },
+            "zen-cart-offcanvas-actions-promotion-input": {
+                "value": true
+            },
+            "zen-checkout-layout": {
+                "value": "two-column"
+            },
+            "zen-checkout-sticky": {
+                "value": true
+            },
+            "zen-checkout-steps": {
+                "value": true
+            },
+            "zen-checkout-confirm-tos-position": {
+                "value": "close-to-confirm-order-button"
+            }
+        }
+    }
+}

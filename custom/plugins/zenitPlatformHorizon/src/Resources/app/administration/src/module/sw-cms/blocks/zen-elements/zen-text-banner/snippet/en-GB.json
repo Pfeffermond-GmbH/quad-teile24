@@ -1,0 +1,9 @@
+{
+  "sw-cms": {
+    "blocks": {
+      "zenTextBanner": {
+        "label": "Text banner"
+      }
+    }
+  }
+}

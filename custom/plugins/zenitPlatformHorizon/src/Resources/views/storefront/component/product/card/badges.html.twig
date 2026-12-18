@@ -1,0 +1,42 @@
+{% sw_extends '@Storefront/storefront/component/product/card/badges.html.twig' %}
+
+{# shopware-block: 67b4840fee327c58d05b607482eafd7cb620b103549dc52ebbe5f755a4294d4a@v6.7.0.0-rc2 #}
+{% block component_product_badges_discount %}
+     {% set price = product.calculatedPrice %}
+     {% if product.calculatedPrices.count > 0 %}
+         {% set price = product.calculatedPrices.last %}
+     {% endif %}
+
+     {% set listPrice = price.listPrice.percentage > 0 %}
+     {% set hasRange = product.calculatedPrices.count > 1 %}
+
+     {% set displayParent = product.variantListingConfig.displayParent and product.parentId == null %}
+     {% if displayParent %}
+         {% set displayFromVariants = displayParent and price.unitPrice != product.calculatedCheapestPrice.unitPrice %}
+     {% endif %}
+
+     {% if listPrice and not hasRange and not displayFromVariants %}
+
+         {# ... @zenit - add rounded #}
+         {% set pricePercentage = theme_config('zen-product-listing-card-list-price-percentage')|default('default') %}
+
+         {% if pricePercentage == 'badge-rounded' %}
+             {% set pricePercentageValue = price.listPrice.percentage|round %}
+         {% elseif pricePercentage == 'badge' %}
+             {% set pricePercentageValue = price.listPrice.percentage %}
+         {% endif %}
+
+         <span class="badge bg-danger badge-discount"
+             {% if pricePercentage in ['badge', 'badge-rounded'] %}
+                 aria-label="{{ 'detail.listPricePercentage'|trans({'%price%': pricePercentageValue })|sw_sanitize }}"
+             {% endif %}
+         >
+             {% if pricePercentage in ['badge', 'badge-rounded'] %}
+                 {{ pricePercentageValue }}
+             {% else %}
+                 <span class="visually-hidden">{{ 'listing.boxLabelDiscount'|trans|sw_sanitize }}</span>
+             {% endif %}
+             <span aria-hidden="true">&#37;</span>
+         </span>
+     {% endif %}
+ {% endblock %}

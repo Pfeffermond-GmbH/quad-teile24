@@ -1,0 +1,3 @@
+@function is-transparent($color) {
+    @return $color == transparent or alpha($color) == 0;
+}

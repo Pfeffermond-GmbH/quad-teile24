@@ -1,0 +1,25 @@
+{
+  "base": "/bundles/zenitplatformhorizon/administration/",
+  "entryPoints": {
+    "zenit-platform-horizon": {
+      "css": [
+        "/bundles/zenitplatformhorizon/administration/assets/zenit-platform-horizon-CWqBP_cW.css"
+      ],
+      "dynamic": [],
+      "js": [
+        "/bundles/zenitplatformhorizon/administration/assets/zenit-platform-horizon-DjgFfnQ-.js"
+      ],
+      "legacy": false,
+      "preload": []
+    }
+  },
+  "legacy": false,
+  "metadatas": {},
+  "version": [
+    "7.1.0",
+    7,
+    1,
+    0
+  ],
+  "viteServer": null
+}

@@ -1,0 +1,352 @@
+{% sw_extends '@Storefront/storefront/component/buy-widget/buy-widget.html.twig' %}
+
+{% set product = product ?? page.product %}
+
+{# ... @zenit - custom fields
+... required here again because of the placement of the CMS buy-box element on landings, listings and shop page layouts. #}
+{% set zenCustomFields = {
+    product: product.translated.customFields|default(product.translated.customFields)
+} %}
+
+{# shopware-block: 4b392ea2309c4fb2d2bfab0869046783804c083b0d8b9e141bb9f8c35186c564@v6.7.1.0 #}
+{% block buy_widget %}
+    {# ... @zenit - fallbacks for older child-themes without these configs #}
+    {% set productDetailRatingPosition = theme_config('zen-product-details-rating-position')|default('default') %}
+    {% set productDetailRatingMode = theme_config('zen-product-details-rating-mode')|default('default') %}
+    {% set productDetailWishlistPosition = theme_config('zen-product-details-wishlist-position')|default('default') %}
+    {% set mobileDefaultTabMode = (theme_config('zen-product-detail-tabs-mode-mobile') == 'standard') ? true : false %}
+
+    {% if theme_config('zen-product-details-features-position') == 'top' %}
+        {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-product-features.html.twig' %}
+    {% endif %}
+
+    {{ parent() }}
+
+    {% if theme_config('zen-product-details-features-position') == 'bottom' %}
+        {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-product-features.html.twig' %}
+    {% endif %}
+
+    {# ... @zenit - product documents #}
+    {% if theme_config('zen-product-documents-position') == 'buybox' %}
+        {% set product = element.data.product %}
+        {% set productCustomFields = zenCustomFields.product ?? product.translated.customFields %}{# ... @zenit - zenCustomFields might be null if a buybox is placed outside a product detail page #}
+        {% set productDocumentsCustomFields = config('zenitPlatformHorizon.config.productDatasheetsCustomFields') %}
+
+        {% if productDocumentsCustomFields %}
+            {% set customFieldsNames = searchCustomFieldNames(productDocumentsCustomFields, context.context) %}
+        {% endif %}
+
+        {% set documents = [] %}
+
+        {% for key, value in productCustomFields %}
+            {% set hasPlatformCustomFieldName = customFieldsNames[key] is defined and customFieldsNames[key]['type'] == 'media'  %}
+            {% set hasAppCustomFieldName = key in customFieldsNames  %}
+
+            {% if hasPlatformCustomFieldName or hasAppCustomFieldName %}
+                {% set documents = documents|merge([value])  %}
+            {% endif %}
+        {% endfor %}
+
+        {% set documents = documents | filter(item => item is not null and item is not empty) %}
+
+        {% if documents and documents|length < theme_config('zen-product-documents-tab-threshold') %}
+            {% if theme_config('zen-product-documents-mode') == 'cards' %}
+                {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-cards.html.twig' with { documentsIds: documents, position: 'buybox' } %}
+            {% elseif theme_config('zen-product-documents-mode') == 'list' %}
+                {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-list.html.twig' with { documentsIds: documents, position: 'buybox' } %}
+            {% elseif theme_config('zen-product-documents-mode') == 'table' %}
+                {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-table.html.twig' with { documentsIds: documents, position: 'buybox' } %}
+            {% else %}
+                {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-embed.html.twig' with { documentsIds: documents, position: 'buybox' } %}
+            {% endif %}
+        {% endif %}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: b44a61cae66a80dcd10c556b8d79fe77ac40604e002aa26b9bed975061aff893@v6.7.1.0 #}
+{% block buy_widget_reviews %}
+    {% if productDetailRatingPosition == 'default' %}
+        {% if productDetailRatingMode == 'placeholder' %}
+            {% if config('core.listing.showReview') %}
+
+                {% if remoteClickOptions is not defined %}
+                    {% set remoteClickOptions = {
+                        selector: '#review-tab-' ~ product.id,
+                        scrollToElement: true
+                    } %}
+                {% endif %}
+
+                {% if reviewTabHref is not defined %}
+                    {% set reviewTabHref = '#review-tab-' ~ product.id ~ '-pane' %}
+                {% endif %}
+
+                {% set reviewTabContent = 'review-tab-' ~ product.id ~ '-pane' %}
+
+                <div class="product-detail-reviews">
+                    {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+                        points: product.ratingAverage,
+                        style: 'text-primary'
+                    } %}
+                    <a
+                        class="product-detail-reviews-link"
+                        {% if mobileDefaultTabMode %}data-off-canvas-tabs="true"{% endif %}
+                        data-remote-click="true"
+                        data-remote-click-options='{{ remoteClickOptions|json_encode }}'
+                        href="{{ reviewTabHref }}"
+                        aria-controls="{{ reviewTabContent }}"
+                    >
+                        {% if product.ratingAverage > 0 and totalReviews %}
+                            {{ totalReviews }}
+                            {{ 'detail.reviewLinkText'|trans({'%count%': totalReviews})|sw_sanitize }}
+                        {% else %}
+                            {{ 'zentheme.detail.reviewLinkText'|trans }}
+                        {% endif %}
+                    </a>
+                </div>
+            {% endif %}
+        {% else %}
+            {{ parent() }}
+        {% endif %}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: 84f57d4b6e22bf348ccd5c9d35b39756432aef10c13b7476ecb8066116751511@v6.6.6.1 #}
+{% block buy_widget_wishlist %}
+    {% if productDetailWishlistPosition == 'default' %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: 7907adf5867920a24b45c23eb50f85445b31a450431c7a1cb1901a0595f7a132@v6.6.6.1 #}
+{% block buy_widget_ordernumber_container %}
+    {# stock #}
+    {% block zen_buy_widget_stock_container %}
+        {% if theme_config('zen-product-details-stock') and product.stock %}
+            <div class="product-detail-container product-detail-stock-container">
+                {% block zen_buy_widget_stock_label %}
+                    <span class="product-detail-label product-detail-stock-label">
+                        {{ 'zentheme.detail.stockLabel'|trans|sw_sanitize }}
+                    </span>
+                {% endblock %}
+
+                {% block zen_buy_widget_stock %}
+                    <span class="product-detail-stock">
+                        {% if product.stock <= 0 %}
+                            0
+                        {% else %}
+                            {{ product.stock }}
+                        {% endif %}
+                    </span>
+                {% endblock %}
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# isCloseout #}
+    {% block zen_buy_widget_closeout_container %}
+        {% if theme_config('zen-product-details-closeout') and product.isCloseout %}
+            <div class="product-detail-container product-detail-closeout-container">
+                {% block zen_buy_widget_closeout_label %}
+                    <span class="product-detail-label product-detail-closeout-label">
+                        {{ 'zentheme.detail.isCloseoutLabel'|trans|sw_sanitize }}
+                    </span>
+                {% endblock %}
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# ordernumber #}
+    {% if theme_config('zen-product-details-ordernumber') and product.productNumber %}
+        <div class="product-detail-container product-detail-ordernumber-container">
+            {# shopware-block: cac2f0a39215ebd060abd53e45381b03357964fbfa8ec013ca2afb8a8fb12e52@v6.6.6.1 #}
+            {% block buy_widget_ordernumber_label %}
+                <span class="product-detail-label product-detail-ordernumber-label">
+                    {{ 'detail.ordernumberLabel'|trans|sw_sanitize }}
+                </span>
+            {% endblock %}
+
+            {# shopware-block: 006dec0d973f7e20c282491be131ec46251737fc7a42704a8a13920754ddcd43@v6.6.6.1 #}
+            {% block buy_widget_ordernumber %}
+                <meta itemprop="productID"
+                      content="{{ product.id }}">
+                <span class="product-detail-ordernumber"
+                      itemprop="sku">
+                        {{ product.productNumber }}
+                </span>
+            {% endblock %}
+        </div>
+    {% endif %}
+
+    {# ean #}
+    {% block zen_buy_widget_ean_container %}
+        {% if theme_config('zen-product-details-ean') and product.ean %}
+            <div class="product-detail-container product-detail-ean-container">
+                {% block zen_buy_widget_ean_label %}
+                    <span class="product-detail-label product-detail-ean-label">
+                        {{ 'zentheme.detail.eanLabel'|trans|sw_sanitize }}
+                    </span>
+                {% endblock %}
+
+                {% block zen_buy_widget_ean %}
+                    <span class="product-detail-ean">
+                        {{ product.ean }}
+                    </span>
+                {% endblock %}
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# manufacturer name #}
+    {% block zen_buy_widget_manufacturer_name_container %}
+        {% if theme_config('zen-product-details-manufacturer-name') and product.manufacturer.translated.name %}
+            <div class="product-detail-container product-detail-manufacturer-name-container">
+                {% block zen_buy_widget_manufacturer_name_label %}
+                    <span class="product-detail-label product-detail-manufacturer-name-label">
+                        {{ 'zentheme.detail.manufacturerNameLabel'|trans|sw_sanitize }}
+                    </span>
+                {% endblock %}
+
+                {% block zen_buy_widget_manufacturer_name %}
+                    <span class="product-detail-manufacturer-name">
+                        {% if theme_config('zen-product-details-manufacturer-link') and product.manufacturer.link %}
+                            <a href="{{ product.manufacturer.link }}" title="{{ product.manufacturer.translated.name }}"
+                               {% if '://' in product.manufacturer.link %}target="_blank" rel="noreferrer noopener"{% endif %}
+                               rel="noopener">
+                                {{ product.manufacturer.translated.name }}
+                            </a>
+                        {% else %}
+                            {{ product.manufacturer.translated.name }}
+                        {% endif %}
+                    </span>
+                {% endblock %}
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# manufacturer number #}
+    {% block zen_buy_widget_manufacturer_number_container %}
+        {% if theme_config('zen-product-details-manufacturer-number') and product.manufacturerNumber %}
+            <div class="product-detail-container product-detail-manufacturer-number-container">
+                {% block zen_buy_widget_manufacturer_number_label %}
+                    <span class="product-detail-label product-detail-manufacturer-number-label">
+                        {{ 'zentheme.detail.manufacturerNumberLabel'|trans|sw_sanitize }}
+                    </span>
+                {% endblock %}
+
+                {% block zen_buy_widget_manufacturer_number %}
+                    <span class="product-detail-manufacturer-number">
+                        {{ product.manufacturerNumber }}
+                    </span>
+                {% endblock %}
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# length #}
+    {% block zen_buy_widget_length_container %}
+        {% if theme_config('zen-product-details-length') and product.length %}
+            <div class="product-detail-container product-detail-length-container">
+                {% block zen_buy_widget_length_label %}
+                    <span class="product-detail-label product-detail-length-label">
+                        {{ 'zentheme.detail.lengthLabel'|trans|sw_sanitize }}
+                    </span>
+                {% endblock %}
+
+                {% block zen_buy_widget_length %}
+                    <span class="product-detail-length">
+                        {{ product.length }} mm
+                    </span>
+                {% endblock %}
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# width #}
+    {% block zen_buy_widget_width_container %}
+        {% if theme_config('zen-product-details-width') and product.width %}
+            <div class="product-detail-container product-detail-width-container">
+                {% block zen_buy_widget_width_label %}
+                    <span class="product-detail-label product-detail-width-label">
+                        {{ 'zentheme.detail.widthLabel'|trans|sw_sanitize }}
+                    </span>
+                {% endblock %}
+
+                {% block zen_buy_widget_width %}
+                    <span class="product-detail-width">
+                        {{ product.width }} mm
+                    </span>
+                {% endblock %}
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# height #}
+    {% block zen_buy_widget_height_container %}
+        {% if theme_config('zen-product-details-height') and product.height %}
+            <div class="product-detail-container product-detail-height-container">
+                {% block zen_buy_widget_height_label %}
+                    <span class="product-detail-label product-detail-height-label">
+                        {{ 'zentheme.detail.heightLabel'|trans|sw_sanitize }}
+                    </span>
+                {% endblock %}
+
+                {% block zen_buy_widget_height %}
+                    <span class="product-detail-height">
+                        {{ product.height }} mm
+                    </span>
+                {% endblock %}
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# weight #}
+    {% block zen_buy_widget_weight_container %}
+        {% if theme_config('zen-product-details-weight') and product.weight %}
+            <div class="product-detail-container product-detail-weight-container">
+                {% block zen_buy_widget_weight_label %}
+                    <span class="product-detail-label product-detail-weight-label">
+                        {{ 'zentheme.detail.weightLabel'|trans|sw_sanitize }}
+                    </span>
+                {% endblock %}
+
+                {% block zen_buy_widget_weight %}
+                    <span class="product-detail-weight">
+                        {{ product.weight }} kg
+                    </span>
+                {% endblock %}
+            </div>
+        {% endif %}
+    {% endblock %}
+
+    {# custom details #}
+    {% block zen_buy_widget_custom_details %}
+        {% set productCustomFields = zenCustomFields.product ?? product.translated.customFields %} {# ... @zenit - zenCustomFields might be null if a buybox is placed outside a product detail page #}
+        {% set productDetailsCustomFields = config('zenitPlatformHorizon.config.productDetailsCustomFields') %}
+
+        {% if productDetailsCustomFields %}
+            {% set customFieldsNames = searchCustomFieldNames(productDetailsCustomFields, context.context) %}
+        {% endif %}
+
+        {% for key, value in productCustomFields %}
+            {% set hasPlatformCustomFieldName = customFieldsNames[key] is defined %}
+            {% set hasAppCustomFieldName = key in customFieldsNames  %}
+
+            {% if (hasPlatformCustomFieldName or hasAppCustomFieldName) and value %}
+                <div class="product-detail-container product-detail-custom-detail-container">
+                    {% block zen_buy_widget_custom_detail_label %}
+                        <span class="product-detail-label product-detail-custom-detail-label">
+                            {% set label = 'customFields.' ~ key %}
+                            {{ label|trans|sw_sanitize }}
+                        </span>
+                    {% endblock %}
+
+                    {% block zen_buy_widget_custom_detail %}
+                        <span class="product-detail-custom-detail">
+                            {{ value|raw }}
+                        </span>
+                    {% endblock %}
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endblock %}
+{% endblock %}

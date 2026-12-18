@@ -1,0 +1,79 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenFeatures": {
+                "label": "Features",
+                "config": {
+                    "tab": {
+                        "content": "Content",
+                        "settings": "Settings"
+                    },
+                    "content": {
+                        "iconsPreview": "In our demo you will find an overview of all available icons - ",
+                        "iconsPreviewLinkText": "open icon overview",
+                        "headline": {
+                            "feature1": "Feature 1",
+                            "feature2": "Feature 2",
+                            "feature3": "Feature 3",
+                            "feature4": "Feature 4"
+                        },
+                        "input": {
+                            "label": "Text"
+                        },
+                        "icon": {
+                            "label": "Icon"
+                        },
+                        "options": {
+                            "none": "-- None --"
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "typography": "Typography",
+                            "appearance": "Appearance",
+                            "icon": "Icons",
+                            "customClasses": "Custom Classes"
+                        },
+                        "label": {
+                            "appearance": "Appearance",
+                            "fontFamily": "Font-family",
+                            "fontSize": "Font size",
+                            "iconSize": "Icon size",
+                            "fontWeight": "Font weight",
+                            "textColor": "Color",
+                            "iconColor": "Color",
+                            "alignment": "Alignment",
+                            "textAlignment": "Alignment",
+                            "customClasses": "CSS classes",
+                            "customClassesHelpText": "Multiple classes can be added by separating them with a space. No dots before class names."
+                        },
+                        "placeholder": {
+                            "customClasses": ""
+                        },
+                        "options": {
+                            "iconsLeft": "Icons left",
+                            "iconsTop": "Icons top",
+                            "fontFamilyBase": "Text font",
+                            "fontFamilyHeadline": "Headline font",
+                            "fw100": "Thin - 100",
+                            "fw200": "Extra Light - 200",
+                            "fw300": "Light - 300",
+                            "fw400": "Regular - 400",
+                            "fw500": "Medium - 500",
+                            "fw600": "Semi-bold - 600",
+                            "fw700": "Bold - 700",
+                            "fw800": "Extra Bold - 800",
+                            "fw900": "Black - 900",
+                            "alignStart": "Left",
+                            "alignCenter": "Center",
+                            "alignEnd": "Right",
+                            "textAlignStart": "Left",
+                            "textAlignCenter": "Center",
+                            "textAlignEnd": "Right"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

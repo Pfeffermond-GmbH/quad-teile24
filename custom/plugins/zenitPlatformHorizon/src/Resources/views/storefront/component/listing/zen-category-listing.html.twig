@@ -1,0 +1,233 @@
+{% block zen_category_listing %}
+    <div class="cms-element-category-listing-wrapper">
+        {% block zen_category_listing_style %}
+            <style>
+                {% if rowStyles %}
+                    .cms-element-{{ element.type }}-{{ element.id }} .cms-listing-row,
+                    .cms-element-{{ element.type }}-{{ element.id }} .category-listing-slider {
+                        {% for property, value in rowStyles %}
+                            {{ property }}: {{ value }};
+                        {% endfor %}
+                    }
+                {% endif %}
+
+                {% if boxStyles %}
+                    .cms-element-{{ element.type }}-{{ element.id }} .category-listing-box {
+                        {% for property, value in boxStyles %}
+                            {{ property }}: {{ value }};
+                        {% endfor %}
+                    }
+                {% endif %}
+
+                {% if cardStyles %}
+                    .cms-element-{{ element.type }}-{{ element.id }} .category-listing-box .card-body {
+                        {% for property, value in cardStyles %}
+                            {{ property }}: {{ value }};
+                        {% endfor %}
+                    }
+                {% endif %}
+
+                {% if imgContainerStyles %}
+                    .cms-element-{{ element.type }}-{{ element.id }} .category-listing-media-container {
+                        {% for property, value in imgContainerStyles %}
+                            {{ property }}: {{ value }};
+                        {% endfor %}
+                    }
+                {% endif %}
+
+                {% if imgStyles %}
+                    .cms-element-{{ element.type }}-{{ element.id }} .category-listing-media {
+                        {% for property, value in imgStyles %}
+                            {{ property }}: {{ value }};
+                        {% endfor %}
+                    }
+                {% endif %}
+
+                {% if overlayStyles %}
+                    .cms-element-{{ element.type }}-{{ element.id }} .category-listing-overlay {
+                        {% for property, value in overlayStyles %}
+                            {{ property }}: {{ value }};
+                        {% endfor %}
+                    }
+                {% endif %}
+
+                {% if linkStyles %}
+                    .cms-element-{{ element.type }}-{{ element.id }} .category-listing-link {
+                        {% for property, value in linkStyles %}
+                            {{ property }}: {{ value }};
+                        {% endfor %}
+                    }
+                {% endif %}
+
+                {% if labelContainerStyles %}
+                    .cms-element-{{ element.type }}-{{ element.id }} .category-listing-label-container {
+                        {% for property, value in labelContainerStyles %}
+                            {{ property }}: {{ value }};
+                        {% endfor %}
+                    }
+                {% endif %}
+
+                {% if labelStyles %}
+                    .cms-element-{{ element.type }}-{{ element.id }} .category-listing-label {
+                        {% for property, value in labelStyles %}
+                            {{ property }}: {{ value }};
+                        {% endfor %}
+                    }
+                {% endif %}
+
+                .cms-element-{{ element.type }}-{{ element.id }} .icon-category-listing {
+                    width: {{ config.fontSize.value }};
+                    height: {{ config.fontSize.value }};
+                    color: {{ config.textColor.value }};
+                }
+
+                .cms-element-{{ element.type }}-{{ element.id }} .hover-text-distance-arrow .category-listing-name {
+                    padding-right: {{ config.fontSize.value }};
+                }
+
+                .cms-element-{{ element.type }}-{{ element.id }} .hover-text-distance-arrow .icon-category-listing {
+                    left: calc(100% - {{ config.fontSize.value }} - {{ config.textPaddingRight.value }})
+                }
+
+                {% for state in ['hover', 'focus-within'] %}
+                    .cms-element-{{ element.type }}-{{ element.id }} .hover-text-distance-arrow:{{ state }} .category-listing-name {
+                        padding-right: calc( {{ config.fontSize.value }} + 10px );
+                    }
+
+                    .cms-element-{{ element.type }}-{{ element.id }} .hover-text-show-arrow:{{ state }} .category-listing-name {
+                        padding-right: {{ config.fontSize.value }};
+                    }
+
+                    .cms-element-{{ element.type }}-{{ element.id }} .hover-text-show-arrow:{{ state }} .icon-category-listing {
+                        left: calc(100% - {{ config.fontSize.value }} - {{ config.textPaddingRight.value }})
+                    }
+                {% endfor %}
+            </style>
+        {% endblock %}
+
+        <div id="cms-element-{{ element.type }}-{{ element.id }}"
+             class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }}{% if config.verticalAlign.value %} has-vertical-alignment{% endif %}{% if config.horizontalAlign.value == "center" %} justify-content-center{% elseif config.horizontalAlign.value == "flex-end" %} justify-content-end{% else %} justify-content-start{% endif %} {{ customClasses }}">
+
+            {% block zen_element_category_listing_wrapper_content %}
+                <div class="cms-element-category-listing">
+
+                    {% set categorySliderOptions = {
+                        viewports: viewports,
+                        slider: {
+                            gutter: gutterNumber,
+                            autoplayButtonOutput: false,
+                            nav: false,
+                            controls: config.navigationArrows.value|default('outside') != 'none' ? true : false,
+                            mouseDrag: true,
+                            ariaLive: true,
+                            speed: 300,
+                            preventScrollOnTouch: 'auto',
+                            swipeAngle: 45
+                        }
+                    } %}
+
+                    {% set categorySliderOptions = categorySliderOptions|replace_recursive({
+                        slider: {
+                            responsive: {
+                                xs: {
+                                    items: config.itemsXS.value|default(1)
+                                },
+                                sm: {
+                                    items: config.itemsSM.value|default(2)
+                                },
+                                md: {
+                                    items: config.itemsMD.value|default(3)
+                                },
+                                lg: {
+                                    items: config.itemsLG.value|default(3)
+                                },
+                                xl: {
+                                    items: config.itemsXL.value|default(4)
+                                },
+                                xxl: {
+                                    items: config.itemsXXL.value|default(4)
+                                }
+                            },
+                        }
+                    }) %}
+
+                    <div class="base-slider category-listing-slider has-nav {{ viewports | map(viewport => 'has-slider-' ~ viewport|lower) | join(' ') }} {{ fractionalViewports | map(fractionalViewport => 'has-slider-fractional-items-' ~ fractionalViewport|lower) | join(' ') }}"
+                         style="{% for key, value in items %}--zen-slider-items-{{ key }}: {{ value }}; {% endfor %}"
+                         data-zen-category-slider="true"
+                         data-zen-category-slider-options="{{ categorySliderOptions|json_encode }}"
+                         tabindex="0"
+                    >
+
+                        {% block zen_element_category_listing_skip_slider %}
+                            {% sw_include '@Storefront/storefront/component/skip-target.html.twig' with {
+                                targetId: blockId,
+                                snippet: 'zentheme.component.cms.categorySlider.skipCategoryGallery',
+                            } %}
+                        {% endblock %}
+
+                        {% block zen_element_category_listing_row %}
+                            <div class="row cms-listing-row category-listing-slider-container"
+                                 data-category-listing-slider-container="true">
+                                {% block zen_element_category_listing_col %}
+                                    {% for treeItem in navigationTree %}
+                                        {% if treeItem and treeItem.type != 'folder' %}
+                                            <div class="cms-category-listing-col {{ listingColumns }}">
+                                                {% block zen_element_category_listing_box %}
+                                                    {% sw_include '@zenitPlatformHorizon/storefront/component/listing/zen-category-listing-box.html.twig' with {
+                                                        category: treeItem,
+                                                        listingColumns: listingColumns
+                                                    } %}
+                                                {% endblock %}
+                                            </div>
+                                        {% endif %}
+                                    {% endfor %}
+                                {% endblock %}
+                            </div>
+                        {% endblock %}
+
+                        {% if config.navigationArrows.value|default('outside') != 'none' %}
+                            <div class="category-listing-slider-controls-container">
+                                <div class="base-slider-controls"
+                                     role="navigation"
+                                     data-category-listing-slider-controls="true">
+                                    {% block zen_element_category_listing_slider_controls_items %}
+
+                                        {% set positionClassesPrev = '' %}
+                                        {% set positionClassesNext = '' %}
+                                        {% if config.navigationArrows.value is not null %}
+                                            {% set positionClassesPrev = ' is-nav-prev-' ~ config.navigationArrows.value %}
+                                            {% set positionClassesNext = ' is-nav-next-' ~ config.navigationArrows.value %}
+                                        {% endif %}
+
+                                        {% block zen_element_category_listing_slider_controls_items_arrows %}
+                                            <button
+                                                class="base-slider-controls-prev category-listing-slider-controls-prev{{ positionClassesPrev }}"
+                                                aria-label="{{ 'general.previous'|trans|striptags }}"
+                                            >
+                                                {% block zen_element_category_listing_slider_controls_items_prev_icon %}
+                                                    {% sw_icon 'arrow-head-left' %}
+                                                {% endblock %}
+                                            </button>
+                                            <button
+                                                class="base-slider-controls-next category-listing-slider-controls-next{{ positionClassesNext }}"
+                                                aria-label="{{ 'general.next'|trans|striptags }}"
+                                            >
+                                                {% block zen_element_category_listing_slider_controls_items_next_icon %}
+                                                    {% sw_icon 'arrow-head-right' %}
+                                                {% endblock %}
+                                            </button>
+                                        {% endblock %}
+                                    {% endblock %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endblock %}
+        </div>
+    </div>
+
+    {% block zen_element_category_listing_slider_target_after_slider %}
+        <div id="content-after-target-{{ blockId }}"></div>
+    {% endblock %}
+{% endblock %}

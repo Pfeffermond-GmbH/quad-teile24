@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services
+           http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <!-- Register the Order Confirmation Document Renderer -->
+        <service id="Pf\OrderConfirmation\Core\Checkout\Document\Renderer\OrderConfirmationDocumentRenderer"
+                 class="Pf\OrderConfirmation\Core\Checkout\Document\Renderer\OrderConfirmationDocumentRenderer">
+            <argument type="service" id="order.repository" />
+            <argument type="service" id="Shopware\Core\Checkout\Document\Service\DocumentConfigLoader" />
+            <argument type="service" id="event_dispatcher" />
+            <argument type="service" id="Shopware\Core\System\NumberRange\ValueGenerator\NumberRangeValueGeneratorInterface"/>
+            <argument type="service" id="Doctrine\DBAL\Connection" />                        
+            <argument type="service" id="Shopware\Core\Checkout\Document\Service\DocumentFileRendererRegistry"/>
+            <argument type="service" id="validator"/>
+            <tag name="document.renderer" documentType="order_confirmation" />
+        </service>
+    </services>
+</container>

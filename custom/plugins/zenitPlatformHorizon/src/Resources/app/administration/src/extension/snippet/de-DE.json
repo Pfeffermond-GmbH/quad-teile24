@@ -1,0 +1,70 @@
+{
+    "zen-theme-horizon": {
+        "extension": {
+            "general": {
+                "updateNotificationTitle": "Update Guide",
+                "updateNotificationMessage": "Solltest Du beim Update des Themes Version 2.11.0 übersprungen haben, folge bitte unserem <a href=\"https://themedocs-sw6.zenit.design/update-guides/theme-2.11.0\" target=\"_blank\" rel=\"noreferrer noopener\">Update Guide</a>.",
+                "updateNotificationPriority": {
+                    "info": "optional",
+                    "warning": "erforderlich"
+                },
+                "updateAvailable": "Update verfügbar",
+                "updateAvailableChildThemeTitle": "Child-Theme Update ({updatePriority})",
+                "updateAvailableChildThemeMessage": "Child-Theme Update auf Version <b>{updateVersion}</b> verfügbar. Dieses Update-Paket ist kumulativ und beinhaltet Fehler-Korrekturen und neue Features in der Theme-Konfiguration. <br><br>Besuche <a href=\"https://themes.zenit.design/#demos\" class=\"btn\" target=\"_blank\" rel=\"noreferrer noopener\">Downloads</a> um die aktuellen Child-Themes kostenlos herunterzuladen. <br><br>Besuche unseren <a href=\"https://childtheme-update.zenit.design\" target=\"_blank\" rel=\"noreferrer noopener\">Update Guide</a> um mehr über Child-Theme Updates zu erfahren.",
+                "updateAvailableChildThemePriority": {
+                    "info": "optional",
+                    "warning": "erforderlich"
+                },
+                "mainMenuItemGeneral": "Theme Horizon",
+                "descriptionTextModule": "Themes bearbeiten.",
+                "footerText": "made with love by"
+            },
+            "detail": {
+                "presetSelection": {
+                    "openModal": "Vorlage auswählen",
+                    "modal": {
+                        "title": "Vorlage auswählen",
+                        "heading": "Vorlage",
+                        "warning": "<b>Achtung:</b> Wenn Du die gewählte Konfiguration speicherst, wird deine bisherige Konfiguration überschrieben.",
+                        "import": "Importieren",
+                        "importSave": "Importieren und speichern",
+                        "demoData": {
+                            "beforeText": "Zusätzlich kannst Du mit unserem kostenlosen",
+                            "beforeTextInstalled": "Zusätzlich kannst Du die passende Startseite",
+                            "afterText": "die passende Startseite und weitere Demo-Daten importieren",
+                            "demoDataPlugin": "Demodaten-Plugin",
+                            "importHere": "importieren"
+                        }
+                    }
+                },
+                "heroTitle": "Grundeinstellungen",
+                "heroText": "Grundlegende Einstellungen werden für den schnellen Einstieg im folgenden Bereich 'Grundlayout' vorgenommen. Hier findest Du alle Einstellungen, die das Aussehen des Shops <strong>grundlegend</strong> verändern. Tiefergehende Anpassungen kannst Du in den weiteren Reitern vornehmen."
+            },
+            "sw-cms": {
+                "detail": {
+                    "label": {
+                        "blockGridGapField": "Innerer Abstand"
+                    },
+                    "helpText": {
+                        "blockGridGapField": "Setze einen Abstand zwischen den Blöcken im Grid fest."
+                    }
+                }
+            }
+        }
+    },
+    "apps": {
+        "sw-cms": {
+            "detail": {
+                "label": {
+                    "blockCategory": {
+                        "blockCategoryZenHorizonElements": "Elemente (Zenit)",
+                        "blockCategoryZenHorizonCommerce": "Commerce (Zenit)",
+                        "blockCategoryZenHorizonListing": "Kategorie (Zenit)",
+                        "blockCategoryZenHorizonGrids": "Spalten (Zenit)",
+                        "blockCategoryZenHorizonLayouts": "Layouts (Zenit)"
+                    }
+                }
+            }
+        }
+    }
+}

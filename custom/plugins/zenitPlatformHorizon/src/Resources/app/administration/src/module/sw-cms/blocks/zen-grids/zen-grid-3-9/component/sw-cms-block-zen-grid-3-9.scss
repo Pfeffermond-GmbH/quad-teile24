@@ -1,0 +1,17 @@
+@import "~scss/variables";
+
+.sw-cms-block-zen-grid-3-9 {
+    &__row {
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-gap: 40px;
+
+        .is--tablet-landscape & {
+            grid-template-columns: 3fr 9fr;
+        }
+
+        .is--desktop & {
+            grid-template-columns: 3fr 9fr;
+        }
+    }
+}

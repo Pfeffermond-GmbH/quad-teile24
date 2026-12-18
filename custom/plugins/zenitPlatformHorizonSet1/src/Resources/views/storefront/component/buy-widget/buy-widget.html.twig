@@ -1,0 +1,25 @@
+{% sw_extends '@zenitPlatformHorizon/storefront/component/buy-widget/buy-widget.html.twig' %}
+
+{% block buy_widget_ordernumber_container %}
+	{# parent #}
+    {{ parent() }}
+
+	{# GPSR #}
+    {% set gpsr_cf = page.product.manufacturer.customFields.custom_gpsr_ %}
+    {% if (gpsr_cf) %}
+	<div class="product-detail-container product-detail-gpsr-container">
+		{% block zen_buy_widget_length_label %}
+			<span class="product-detail-label product-detail-gpsr-label">
+				{{ 'zenChild.product.detail-container.gpsr-label'|trans|striptags }}:
+			</span>
+		{% endblock %}
+
+		{% block zen_buy_widget_length %}
+			<span class="product-detail-length">
+				{{ gpsr_cf|raw }}
+			</span>
+		{% endblock %}
+	</div>
+    {% endif %}
+
+{% endblock %}

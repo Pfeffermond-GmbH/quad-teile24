@@ -1,0 +1,116 @@
+{
+  "sw-cms": {
+    "elements": {
+      "zenTextBanner": {
+        "label": "Text Banner",
+        "config": {
+          "tab": {
+            "content": "Inhalt",
+            "contentSettings": "Inhalt Einstellungen",
+            "basicSettings": "Grundeinstellungen"
+          },
+          "content": {
+            "headline": {
+              "customClasses": "Benutzerdefinierte Klassen"
+            },
+            "label": {
+              "content": "Banner Text",
+              "image": "Banner Bild",
+              "lazyLoading": "Lazy Loading",
+              "lazyLoadingHelpText": "<b>Vererbt</b><br>Du findest die Einstellung unter \"Erweiterungen\" > \"Meiner Erweiterungen\" > Tab: \"Themes\" > \"Konfigurieren\" > \"Nicht sichtbare Bilder aufschieben\"<br><br><b>eager</b><br>Lädt das Bild sofort, unabhängig davon, ob sich das Bild derzeit im sichtbaren Viewport befindet oder nicht.<br><br><b>lazy</b><br>Verzögert das Laden des Bildes, bis es einen berechneten Abstand vom Viewport erreicht, der vom Browser definiert wird. Die Absicht besteht darin, die für die Verarbeitung des Bildes erforderliche Netzwerk- und Speicherbandbreite zu vermeiden, bis hinreichend sicher ist, dass sie benötigt wird.",
+              "useFetchPriority": "Hohe Ladepriorität",
+              "useFetchPriorityHelpText": "Setze diese Option, wenn das Bild das erste Bild auf der Seite ist. Diesem Bild wird dann das Attribut 'fetchpriority=\"high\"' hinzugefügt, was dem Browser mitteilt, dass das Bild mit höherer Priorität geladen werden soll, was den Largest Contentful Paint (LCP) verbessern kann.",
+              "ariaLabel": "Link-Beschreibung",
+              "ariaLabelHelpText": "Dieser Text wird beim Auslesen des Links von Screenreadern vorgelesen.",
+              "linkNewTab": "Link in neuem Tab öffnen",
+              "customClasses": "CSS-Klassen",
+              "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen."
+            },
+            "placeholder": {
+              "text": "Text auf dem Banner",
+              "customClasses": ""
+            }
+          },
+          "settings": {
+            "headline": {
+              "animation": "Hover",
+              "contentAdvanced": "Erweiterte Einstellungen",
+              "imageAdvanced": "Erweiterte Einstellungen",
+              "imageAlignment": "Bild-Ausrichtung",
+              "elementAlignment": "Element-Ausrichtung"
+            },
+            "label": {
+              "codeEditor": "Verwende Code Editor",
+              "codeEditorHelpText": "Verwende den Code Editor, um zu verhindern, dass Code bereinigt und automatisch aus dem Editor entfernt wird.",
+              "headlineScale": "Überschriften vergrößern",
+              "textScale": "Texte vergrößern",
+              "color": "Farbe",
+              "backgroundColor": "Hintergrund",
+              "backgroundColorHelpText": "Über den Alpha-Kanal im Color-Picker können auch transparente und teil-transparente Hintergründe eingestellt werden.",
+              "backgroundBlur": "Hintergrund weichzeichnen (px)",
+              "backgroundBlurHelpText": "Ist die Hintergrundfarbe transparent oder teiltransparent kann der dahinterliegende Hintergrund weichgezeichnet werden.",
+              "contentMinWidth": "Minimale Breite (px, %)",
+              "contentMinWidthHelpText": "Darf leer sein. Setze den Wert auf 100%, um das Textelement auf die gesamte Breite darzustellen. Achte dabei darauf, dass keine maximal Breite gesetzt ist.",
+              "contentMaxWidth": "Maximale Breite (px, %)",
+              "contentMaxWidthHelpText": "Darf leer sein. Setze eine maximale Breite für das Textelement. Der Text bricht automatisch um.",
+              "overlay": "Hintergrundbild mit Farbe überlagern",
+              "overlayColor": "Farbe",
+              "overlayOpacity": "Sichtbarkeit (%)",
+              "contentBorderRadius": "Abgerundete Ecken",
+              "contentBorderRadiusTopLeft": "Oben links",
+              "contentBorderRadiusTopRight": "Oben rechts",
+              "contentBorderRadiusBottomRight": "Unten rechts",
+              "contentBorderRadiusBottomLeft": "Unten links",
+              "contentPaddings": "Indiv. Innenabstände (px)",
+              "contentPaddingsHelpText": "Wenn aktiv, werden die Standard-Definition der Innenabstände des Textelementes überschrieben.",
+              "contentPaddingTop": "Oben",
+              "contentPaddingRight": "Rechts",
+              "contentPaddingBottom": "Unten",
+              "contentPaddingLeft": "Links",
+              "contentMargins": "Indiv. Außenabstände (px, %)",
+              "contentMarginsHelpText": "Wenn aktiv, werden die Standard-Definition der Außenabstände des Textelementes überschrieben.",
+              "contentMarginTop": "Oben",
+              "contentMarginRight": "Rechts",
+              "contentMarginBottom": "Unten",
+              "contentMarginLeft": "Links",
+              "minHeight": "Minimale Höhe",
+              "verticalImageAlign": "Vertikale Bildausrichtung",
+              "horizontalImageAlign": "Horizontale Bildausrichtung",
+              "imageBorderRadius": "Abgerundete Ecken",
+              "imageBorderRadiusHelpText": "Wenn aktiv, werden die Standard-Definition der abgerundeten Ecken des Bildes überschrieben.",
+              "imageBorderRadiusTopLeft": "Oben links",
+              "imageBorderRadiusTopRight": "Oben rechts",
+              "imageBorderRadiusBottomRight": "Unten rechts",
+              "imageBorderRadiusBottomLeft": "Unten links",
+              "contentHover": "Text Mouse-Over",
+              "imageHover": "Bild Mouse-Over",
+              "animationIn": "Mouse-Over Effekt",
+              "animationOut": "Mouse-Out Effekt"
+            },
+            "placeholder": {
+              "enterMinHeight": "Minimale Höhe eingeben ..."
+            },
+            "options": {
+              "fontFamilyBase": "Schriftart Text",
+              "fontFamilyHeadline": "Schriftart Überschriften",
+              "fw100": "Thin - 100",
+              "fw200": "Extra Light - 200",
+              "fw300": "Light - 300",
+              "fw400": "Regular - 400",
+              "fw500": "Medium - 500",
+              "fw600": "Semi-bold - 600",
+              "fw700": "Bold - 700",
+              "fw800": "Extra Bold - 800",
+              "fw900": "Black - 900",
+              "none": "Keine",
+              "inherit": "Vererbt aus Konfiguration",
+              "showArrow": "Zeige Pfeil",
+              "distanceArrow": "Pfeilanimation",
+              "imageZoom": "Bild Zoom"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{% block sw_cms_block_zen_layout_simple_teaser_reversed %}
+    <div
+        class="sw-cms-block-zen-layout-simple-teaser-reversed"
+        :style="style"
+    >
+        <slot name="left"></slot>
+        <div
+            class="sw-cms-block-zen-layout-simple-teaser-reversed__side-images"
+            :style="style"
+        >
+            <div class="sw-cms-block-zen-layout-simple-teaser-reversed__image-top">
+                <slot name="right-top"></slot>
+            </div>
+            <div class="sw-cms-block-zen-layout-simple-teaser-reversed__image-bottom">
+                <slot name="right-bottom"></slot>
+            </div>
+        </div>
+    </div>
+{% endblock %}

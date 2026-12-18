@@ -1,0 +1,87 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenDivider": {
+                "label": "Trenner",
+                "preview": {
+                    "element": "Element"
+                },
+                "config": {
+                    "tab": {
+                        "content": "Inhalt",
+                        "textSettings": "Einstellungen"
+                    },
+                    "content": {
+                        "headline": {
+                            "customClasses": "Benutzerdefinierte Klassen"
+                        },
+                        "label": {
+                            "dividerStyle": "Trenner Aussehen",
+                            "text": "Trenner Text (optional)",
+                            "hTag": "H-Tag (SEO)",
+                            "customClasses": "CSS-Klassen",
+                            "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen."
+                        },
+                        "placeholder": {
+                            "text": "Text auf dem Trenner",
+                            "customClasses": ""
+                        },
+                        "options": {
+                            "solid": "Linie",
+                            "dotted": "Gepunktet",
+                            "dashed": "Gestichelt",
+                            "none": "Keine",
+                            "h1": "H1",
+                            "h2": "H2",
+                            "h3": "H3",
+                            "h4": "H4",
+                            "h5": "H5",
+                            "h6": "H6"
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "typography": "Typografie",
+                            "divider": "Trenner"
+                        },
+                        "label": {
+                            "color": "Farbe",
+                            "fontFamily": "Schriftart",
+                            "fontSize": "Schriftgröße",
+                            "fontWeight": "Schriftgewicht",
+                            "dividerColor": "Farbe",
+                            "verticalAlign": "Vertikale Ausrichtung",
+                            "verticalAlignTop": "Oben",
+                            "verticalAlignCenter": "Mitte",
+                            "verticalAlignBottom": "Unten",
+                            "horizontalAlign": "Horizontale Ausrichtung",
+                            "horizontalAlignStart": "Links",
+                            "horizontalAlignCenter": "Mitte",
+                            "horizontalAlignEnd": "Rechts",
+                            "textAlign": "Text Ausrichtung",
+                            "textAlignStart": "Links",
+                            "textAlignCenter": "Mitte",
+                            "textAlignEnd": "Rechts",
+                            "dividerWidth": "Weite",
+                            "dividerHeight": "Höhe"
+                        },
+                        "options": {
+                            "fontFamilyBase": "Schriftart Text",
+                            "fontFamilyHeadline": "Schriftart Überschriften",
+                            "fw100": "Thin - 100",
+                            "fw200": "Extra Light - 200",
+                            "fw300": "Light - 300",
+                            "fw400": "Regular - 400",
+                            "fw500": "Medium - 500",
+                            "fw600": "Semi-bold - 600",
+                            "fw700": "Bold - 700",
+                            "fw800": "Extra Bold - 800",
+                            "fw900": "Black - 900",
+                            "none": "Keine"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

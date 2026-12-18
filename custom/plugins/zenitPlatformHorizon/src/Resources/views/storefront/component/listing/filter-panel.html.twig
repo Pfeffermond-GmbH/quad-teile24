@@ -1,0 +1,40 @@
+{% sw_extends '@Storefront/storefront/component/listing/filter-panel.html.twig' %}
+
+{# shopware-block: f90755ef7992badb35bb08df974973f745716c3982c0906aac0abe70795430e7@v6.7.0.0-rc2 #}
+{% block component_filter_panel_header %}
+    {# ... @zenit - match filter close with offcanvas close #}
+    <div class="filter-panel-offcanvas-header">
+        <h2 data-id="off-canvas-headline" class="filter-panel-offcanvas-only filter-panel-offcanvas-title">
+            {{ "listing.filterTitleText"|trans }}
+        </h2>
+
+        <button type="button" class="btn offcanvas-close filter-panel-offcanvas-only filter-panel-offcanvas-close js-offcanvas-close stretched-link" aria-label="{{ 'listing.filterClose'|trans|striptags }}">
+            {% sw_icon 'x' style { size: 'md' } %}
+        </button>
+    </div>
+{% endblock %}
+
+{# shopware-block: aa6464d2f1b695d04b1ecdd833410117488149e3e4bcab25b1f6c9f890b3982e@v6.7.0.0-rc2 #}
+{% block component_filter_panel_element %}
+    {% set openFilterOptions = {
+        elements: theme_config('zen-category-filter-open-elements'),
+    } %}
+
+    {% if theme_config('zen-category-filter-open') and sidebar %}
+        <div class="filter-panel{% if sidebar %} is--sidebar{% endif %}"
+             aria-label="{{ 'listing.filterTitleText'|trans|sw_sanitize }}"
+             data-zen-open-filter="true"
+             data-zen-open-filter-options="{{ openFilterOptions|json_encode }}">
+
+            {{ sw_block('component_filter_panel_items_container') }}
+
+            {{ sw_block('component_filter_panel_active_container') }}
+
+            {# Aria live region to tell the screen reader how many product results are shown after a filter was selected or deselected. #}
+            {{ sw_block('component_filter_panel_aria_live') }}
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+

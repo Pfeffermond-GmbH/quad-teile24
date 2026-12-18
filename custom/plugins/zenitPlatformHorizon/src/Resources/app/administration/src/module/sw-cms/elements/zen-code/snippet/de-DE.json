@@ -1,0 +1,45 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenCode": {
+                "label": "Code",
+                "preview": {
+                    "label": "HTML/Twig, CSS, JS"
+                },
+                "component": {
+                    "contentHTML": {
+                        "label": "HTML/Twig"
+                    },
+                    "contentCSS": {
+                        "label": "CSS"
+                    },
+                    "contentJS": {
+                        "label": "JS"
+                    }
+                },
+                "config": {
+                    "tab": {
+                        "contentHTML": "HTML/Twig",
+                        "contentCSS": "CSS",
+                        "contentJS": "JS"
+                    },
+                    "content": {
+                        "truncateLength": {
+                            "label": "Vorschau Zeichenlänge",
+                            "placeholder": "Kürzt die Vorschau in der Administration anhand der angegebenen Länge ab."
+                        },
+                        "contentHTML": {
+                            "label": "HTML/Twig"
+                        },
+                        "contentCSS": {
+                            "label": "CSS"
+                        },
+                        "contentJS": {
+                            "label": "JS"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

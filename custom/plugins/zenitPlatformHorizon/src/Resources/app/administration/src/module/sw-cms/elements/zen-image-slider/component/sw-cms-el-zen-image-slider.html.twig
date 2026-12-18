@@ -1,0 +1,179 @@
+{% block sw_cms_element_zen_image_slider %}
+    <div
+        class="sw-cms-el-zen-image-slider"
+        :class="[outsideNavArrows, outsideNavDots]"
+        :style="[imageSliderStyles]"
+    >
+        <div
+            v-for="(i, index) in slidesToShow"
+            :key="index"
+            class="sw-cms-el-zen-image-slider__container"
+            :style="elemStyles"
+        >
+            {% block sw_cms_element_zen_image_slider_img %}
+                <div
+                    class="sw-cms-el-zen-image-slider__image-container"
+                    :class="[displayModeClass, navDotsClass]"
+                    :style="[imageWidthStyles, imageMinHeightStyles]"
+                >
+                    <!-- eslint-disable-next-line vuejs-accessibility/media-has-caption -->
+                    <template v-if="sliderItems?.length > 0 && sliderItems[sliderPos + index]">
+                        <video
+                            v-if="mediaType === 'VIDEO'"
+                            class="sw-cms-el-zen-image-slider__video"
+                            :src="sliderItems[sliderPos + index].media.url"
+                            :style="imageStyles[sliderPos + index]"
+                        >
+                            {{ $t('global.sw-media-preview-v2.fallbackVideoTagSupport') }}
+                        </video>
+                        <img
+                            v-else
+                            class="sw-cms-el-zen-image-slider__image"
+                            :src="sliderItems[sliderPos + index].media.url"
+                            :style="imageStyles[sliderPos + index]"
+                            alt
+                        >
+                    </template>
+
+                    <template v-else-if="sliderItems?.length > 0">
+                        <div class="sw-cms-el-zen-image-slider__empty" :style="imageMinHeightStyles"></div>
+                    </template>
+
+                    <template v-else>
+                        <template v-if="index === 0">
+                            <img
+                                class="sw-cms-el-zen-image-slider__image"
+                                :src="mediaUrl"
+                                :style="imageMinHeightStyles"
+                                alt
+                            >
+                        </template>
+                        <template v-else>
+                            <div class="sw-cms-el-zen-image-slider__empty" :style="imageMinHeightStyles"></div>
+                        </template>
+                    </template>
+                </div>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_image_slider_overlay %}
+                <div
+                    class="sw-cms-el-zen-image-slider__overlay"
+                    :style="overlayStyles[sliderPos + index]"
+                >
+                </div>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_image_slider_text %}
+                <div
+                    class="sw-cms-el-zen-image-slider__content-container"
+                    :class="[displayModeClass, navDotsClass]"
+                    :style="[contentContainerStyles[sliderPos + index], imageMinHeightStyles]"
+                >
+                    <div
+                        v-if="textValue[sliderPos + index]"
+                        class="sw-cms-el-zen-image-slider__text"
+                        :style="textStyles[sliderPos + index]"
+                    >
+                        <sw-text-editor
+                            v-model:value="textValue[sliderPos + index]"
+                            :class="editorClasses[sliderPos + index]"
+                            :disabled="disabled"
+                            :allow-inline-data-mapping="true"
+                            :is-inline-edit="true"
+                            sanitize-input
+                            :style="editorStyles[sliderPos + index]"
+                            :custom-buttons="customTextEditorButtons"
+                            @blur="onTextBlur($event, sliderPos + index)"
+                            @update:value="onTextInput($event, sliderPos + index)"
+                        />
+                    </div>
+                    <div
+                        v-else
+                        class="sw-cms-el-zen-image-slider__text is-placeholder"
+                        :style="textStyles[sliderPos + index]"
+                    >
+                        <div class="sw-cms-el-zen-image-slider__placeholder">
+                            <div :style="placeholderStyles[sliderPos + index]"></div>
+                            <div :style="placeholderStyles[sliderPos + index]"></div>
+                            <div :style="placeholderStyles[sliderPos + index]"></div>
+                        </div>
+                    </div>
+                </div>
+            {% endblock %}
+        </div>
+
+        <template v-if="element.data !== null">
+            {% block sw_cms_element_zen_image_slider_nav %}
+                <div class="sw-cms-el-zen-image-slider__navigation">
+                    {% block sw_cms_element_zen_image_slider_nav_dots %}
+                        <div
+                            v-if="element.config.navigationDots.value !== 'none'"
+                            class="sw-cms-el-zen-image-slider__navigation-dots"
+                            :class="navDotsClass"
+                        >
+                            <div class="sw-cms-el-zen-image-slider__navigation-buttons">
+                                <template v-if="sliderItems?.length > 0">
+                                    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
+                                    <div
+                                        v-for="(sliderItem, index) in sliderItems"
+                                        :key="index"
+                                        :class="activeButtonClass(sliderItem.media.url)"
+                                        class="sw-cms-el-zen-image-slider__navigation-button"
+                                        @click="setSliderItem(sliderItem.media, index)"
+                                        @keydown.enter="setSliderItem(sliderItem.media, index)"
+                                    ></div>
+                                </template>
+
+                                <template v-else>
+                                    <div class="sw-cms-el-zen-image-slider__navigation-button is--active"></div>
+                                    <div class="sw-cms-el-zen-image-slider__navigation-button"></div>
+                                    <div class="sw-cms-el-zen-image-slider__navigation-button"></div>
+                                </template>
+                            </div>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_image_slider_nav_arrows %}
+                        <div
+                            v-if="element.config.navigationArrows.value !== 'none'"
+                            class="sw-cms-el-zen-image-slider__navigation-arrows"
+                            :class="[navArrowsClass, navDotsClass]"
+                        >
+                            <mt-icon
+                                name="regular-chevron-left-s"
+                                class="sw-cms-el-zen-image-slider__navigation-button"
+                                size="24px"
+                                @click="setSliderArrowItem(-1)"
+                            />
+                            <mt-icon
+                                name="regular-chevron-right-s"
+                                class="sw-cms-el-zen-image-slider__navigation-button"
+                                size="24px"
+                                @click="setSliderArrowItem()"
+                            />
+                        </div>
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        </template>
+
+        <template v-else>
+            {% block sw_cms_element_zen_image_slider_nav_default %}
+                <div class="sw-cms-el-zen-image-slider__navigation">
+                    <div class="sw-cms-el-zen-image-slider__navigation-arrows is--nav-outside">
+                        <mt-icon
+                            name="regular-chevron-left-s"
+                            class="sw-cms-el-zen-image-slider__navigation-button"
+                            size="24px"
+                        />
+                        <mt-icon
+                            name="regular-chevron-right-s"
+                            class="sw-cms-el-zen-image-slider__navigation-button"
+                            size="24px"
+                        />
+                    </div>
+                </div>
+            {% endblock %}
+        </template>
+    </div>
+{% endblock %}

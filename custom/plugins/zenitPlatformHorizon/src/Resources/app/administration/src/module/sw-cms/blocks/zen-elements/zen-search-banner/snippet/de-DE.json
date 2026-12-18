@@ -1,0 +1,9 @@
+{
+  "sw-cms": {
+    "blocks": {
+      "zenSearchBanner": {
+        "label": "Suche Banner"
+      }
+    }
+  }
+}

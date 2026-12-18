@@ -1,0 +1,264 @@
+{% block sw_cms_element_zen_features_config %}
+    <div class="sw-cms-el-config-zen-features">
+
+        {% block sw_cms_element_zen_features_config_tabs %}
+            <mt-tabs
+                position-identifier="sw-cms-element-config-features"
+                class="sw-cms-el-config-zen-features__tabs"
+                :items="tabItems"
+                :default-item="defaultTabItem"
+                @new-item-active="setActiveTabItem"
+            />
+
+            {% block sw_cms_element_zen_features_config_content %}
+                <sw-container
+                    v-if="activeTabItem === 'content'"
+                    class="sw-cms-el-config-zen-features__tab-content zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_features_config_content_icons_preview %}
+                        <mt-banner
+                            variant="info"
+                            class="sw-cms-el-config-zen-features__info"
+                        >
+                            {{ $t('sw-cms.elements.zenFeatures.config.content.iconsPreview') }}
+                            <a href="https://horizon-cms-element-features-icons.zenit.design" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
+                                {{ $t('sw-cms.elements.zenFeatures.config.content.iconsPreviewLinkText') }}
+                            </a>
+                        </mt-banner>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_features_config_content_feature1 %}
+                        <h3>{{ $t('sw-cms.elements.zenFeatures.config.content.headline.feature1') }}</h3>
+                        <div class="sw-cms-el-config-zen-features__content-option">
+                            {% block sw_cms_element_zen_features_config_content_icon1 %}
+                                <mt-select
+                                    v-model="element.config.feature1Icon.value"
+                                    class="sw-cms-el-config-zen-features__icon-1"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.content.icon.label')"
+                                    :options="featureIconOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_features_config_content_icon_preview1 %}
+                                <div class="sw-cms-el-config-zen-features__icon" v-html="getIconSVG(element.config.feature1Icon.value)"></div>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_features_config_content_label1 %}
+                                <mt-text-field
+                                    v-model="element.config.feature1.value"
+                                    class="sw-cms-el-config-zen-features__title-input"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
+                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
+                                />
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_features_config_content_feature2 %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenFeatures.config.content.headline.feature2') }}</h3>
+                        <div class="sw-cms-el-config-zen-features__content-option">
+                            {% block sw_cms_element_zen_features_config_content_icon2 %}
+                                <mt-select
+                                    v-model="element.config.feature2Icon.value"
+                                    class="sw-cms-el-config-zen-features__icon-2"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.content.icon.label')"
+                                    :options="featureIconOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_features_config_content_icon_preview2 %}
+                                <div class="sw-cms-el-config-zen-features__icon" v-html="getIconSVG(element.config.feature2Icon.value)"></div>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_features_config_content_label2 %}
+                                <mt-text-field
+                                    v-model="element.config.feature2.value"
+                                    class="sw-cms-el-config-zen-features__title-input"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
+                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
+                                />
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_features_config_content_feature3 %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenFeatures.config.content.headline.feature3') }}</h3>
+                        <div class="sw-cms-el-config-zen-features__content-option">
+                            {% block sw_cms_element_zen_features_config_content_icon3 %}
+                                <mt-select
+                                    v-model="element.config.feature3Icon.value"
+                                    class="sw-cms-el-config-zen-features__icon-3"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.content.icon.label')"
+                                    :options="featureIconOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_features_config_content_icon_preview3 %}
+                                <div class="sw-cms-el-config-zen-features__icon" v-html="getIconSVG(element.config.feature3Icon.value)"></div>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_features_config_content_label3 %}
+                                <mt-text-field
+                                    v-model="element.config.feature3.value"
+                                    class="sw-cms-el-config-zen-features__title-input"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
+                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
+                                />
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_features_config_content_feature4 %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenFeatures.config.content.headline.feature4') }}</h3>
+                        <div class="sw-cms-el-config-zen-features__content-option">
+                            {% block sw_cms_element_zen_features_config_content_icon4 %}
+                                <mt-select
+                                    v-model="element.config.feature4Icon.value"
+                                    class="sw-cms-el-config-zen-features__icon-4"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.content.icon.label')"
+                                    :options="featureIconOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_features_config_content_icon_preview4 %}
+                                <div class="sw-cms-el-config-zen-features__icon" v-html="getIconSVG(element.config.feature4Icon.value)"></div>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_features_config_content_label4 %}
+                                <mt-text-field
+                                    v-model="element.config.feature4.value"
+                                    class="sw-cms-el-config-zen-features__title-input"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
+                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
+                                />
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_features_config_settings %}
+                <sw-container
+                    v-if="activeTabItem === 'settings'"
+                    class="sw-cms-el-config-zen-features__tab-settings zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_features_config_settings_basic_settings %}
+                        <h3>{{ $t('sw-cms.elements.zenFeatures.config.settings.headline.appearance') }}</h3>
+                        <div class="sw-cms-el-config-zen-features__font sw-cms-el-config-zen-features__setting-option">
+                            {% block sw_cms_element_zen_features_config_settings_appearance %}
+                                <mt-select
+                                    v-model="element.config.appearance.value"
+                                    class="sw-cms-el-config-zen-features__appearance"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.settings.label.appearance')"
+                                    :options="appearanceOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_features_config_settings_text_align %}
+                                <mt-select
+                                    v-model="element.config.alignment.value"
+                                    class="sw-cms-el-config-zen-features__alignment"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.settings.label.alignment')"
+                                    :options="alignmentOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_features_config_settings_typography %}
+                        <h3>{{ $t('sw-cms.elements.zenFeatures.config.settings.headline.typography') }}</h3>
+                        <div class="sw-cms-el-config-zen-features__font sw-cms-el-config-zen-features__setting-option">
+                            {% block sw_cms_element_zen_features_config_settings_font_family %}
+                                <mt-select
+                                    v-model="element.config.fontFamily.value"
+                                    class="sw-cms-el-config-zen-features__font-family"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.settings.label.fontFamily')"
+                                    :options="fontFamilyOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_features_config_settings_font_weight %}
+                                <mt-select
+                                    v-model="element.config.fontWeight.value"
+                                    class="sw-cms-el-config-zen-features__font-weight"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.settings.label.fontWeight')"
+                                    :options="fontWeightOptions"
+                                    hideClearableButton
+                                />
+                            {% endblock %}
+                        </div>
+
+                        <div class="sw-cms-el-config-zen-features__font sw-cms-el-config-zen-features__setting-option">
+                            {% block sw_cms_element_zen_features_config_settings_font_size %}
+                                <mt-text-field
+                                    v-model="element.config.fontSize.value"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.settings.label.fontSize')"
+                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.settings.label.fontSize')"
+                                />
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_features_config_settings_text_color %}
+                                <mt-colorpicker
+                                    v-model="element.config.textColor.value"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.settings.label.textColor')"
+                                    :z-index="1001"
+                                    :alpha="false"
+                                />
+                            {% endblock %}
+                        </div>
+
+                        {% block sw_cms_element_zen_features_config_settings_font_align %}
+                            <mt-select
+                                v-model="element.config.textAlignment.value"
+                                class="sw-cms-el-config-zen-features__font-alignment"
+                                :label="$t('sw-cms.elements.zenFeatures.config.settings.label.textAlignment')"
+                                :options="textAlignmentOptions"
+                                hideClearableButton
+                            />
+                        {% endblock %}
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_features_config_settings_icon %}
+                    <h3>{{ $t('sw-cms.elements.zenFeatures.config.settings.headline.icon') }}</h3>
+                    <div class="sw-cms-el-config-zen-features__font sw-cms-el-config-zen-features__setting-option">
+                        {% block sw_cms_element_zen_features_config_settings_icon_size %}
+                            <mt-text-field
+                                v-model="element.config.iconSize.value"
+                                :label="$t('sw-cms.elements.zenFeatures.config.settings.label.iconSize')"
+                                :placeholder="$t('sw-cms.elements.zenFeatures.config.settings.label.iconSize')"
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_features_config_settings_icon_color %}
+                            <mt-colorpicker
+                                v-model="element.config.iconColor.value"
+                                :label="$t('sw-cms.elements.zenFeatures.config.settings.label.iconColor')"
+                                :z-index="1001"
+                                :alpha="false"
+                            />
+                        {% endblock %}
+                    </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_features_config_settings_css_classes %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenFeatures.config.settings.headline.customClasses') }}</h3>
+                        <mt-text-field
+                            v-model="element.config.customClasses.value"
+                            :label="$t('sw-cms.elements.zenFeatures.config.settings.label.customClasses')"
+                            :placeholder="$t('sw-cms.elements.zenFeatures.config.settings.placeholder.customClasses')"
+                            :help-text="$t('sw-cms.elements.zenFeatures.config.settings.label.customClassesHelpText')"
+                        />
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

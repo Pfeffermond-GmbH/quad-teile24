@@ -1,0 +1,47 @@
+{% sw_extends '@Storefront/storefront/page/checkout/confirm/index.html.twig' %}
+
+{% block base_breadcrumb %}{% endblock %}
+
+{% block base_flashbags_checkout %}
+    {% if theme_config('zen-checkout-steps') %}
+        {% sw_include '@zenitPlatformHorizon/storefront/page/checkout/zen-checkout-breadcrumb.html.twig' with {
+            completed: ['cartPage', 'checkoutRegisterPage']
+        } %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+{# shopware-block: 61a16a890d3a0d92333f861f37a3d226649369b1947780543bc6cc3f6f95f3fa@v6.7.1.0 #}
+{% block page_checkout_confirm %}
+    {% if theme_config('zen-checkout-confirm-tos-position') == 'close-to-confirm-order-button' %}
+        {{ sw_block('page_checkout_confirm_header') }}
+
+        {{ sw_block('page_checkout_confirm_alerts') }}
+
+        {# ... @zenit - remove tos here an move to aside
+        {{ sw_block('page_checkout_confirm_tos') }} #}
+
+        {{ sw_block('page_checkout_confirm_address') }}
+
+        {{ sw_block('page_checkout_confirm_payment_shipping') }}
+
+        {{ sw_block('page_checkout_confirm_product_table') }}
+
+        {{ sw_block('page_checkout_confirm_hidden_line_items_information') }}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: f8b637570771c8cb46d2ee8d4b138f060d515b2706857b77a957c036b4a3e9ee@v6.6.6.1 #}
+{% block page_checkout_aside_actions %}
+    {% if theme_config('zen-checkout-confirm-tos-position') == 'close-to-confirm-order-button' %}
+        <div class="checkout-aside-summary">
+            {{ sw_block('page_checkout_confirm_tos') }}
+        </div>
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+

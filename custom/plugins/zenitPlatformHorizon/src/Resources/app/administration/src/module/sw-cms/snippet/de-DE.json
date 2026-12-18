@@ -1,0 +1,27 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "general": {
+                "placeholder": {
+                    "addElement": "Element hinzufügen"
+                }
+            }
+        },
+        "elements": {
+            "general": {
+                "config": {
+                    "label": {
+                        "horizontalAlign": "Horizontale Ausrichtung",
+                        "horizontalAlignStart": "Links",
+                        "horizontalAlignCenter": "Mitte",
+                        "horizontalAlignEnd": "Rechts",
+                        "textAlign": "Text Ausrichtung",
+                        "textAlignLeft": "Links",
+                        "textAlignCenter": "Mitte",
+                        "textAlignRight": "Rechts"
+                    }
+                }
+            }
+        }
+    }
+}

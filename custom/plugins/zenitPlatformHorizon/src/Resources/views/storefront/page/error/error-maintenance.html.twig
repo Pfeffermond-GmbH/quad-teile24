@@ -1,0 +1,37 @@
+{% sw_extends '@Storefront/storefront/page/error/error-maintenance.html.twig' %}
+
+{# shopware-block: 8eecc9b4bafd1c50de20a312e08aad457d01ded7242ae6a09063698d533dc993@v6.6.6.1 #}
+{% block error_maintenance_header %}
+    {# ... @zenit - remove .mt-3 #}
+    <header class="header-main">
+        {{ block ('error_maintenance_header_inner') }}
+    </header>
+{% endblock %}
+
+{# shopware-block: d0d4437290f5644dae16fe1da3eec6ed086344aeeea0ef831f58a6a50d4f8295@v6.6.6.1 #}
+{% block error_maintenance_footer %}
+    {# ... @zenit - remove .w-75 .mx-auto #}
+    <footer class="footer-main mt-5">
+        {# shopware-block: 1b5b1d14419bbc1e8eeabd571f151e60d2a23074fd7aec59652f31bc50d92033@v6.6.6.1 #}
+        {% block error_maintenance_footer_content %}
+            {# ... @zenit - add .mb-3 #}
+            <div class="container mt-3 mb-3 text-center">
+                {% if config('core.basicInformation.imprintPage') is not null %}
+                    <a href="{{ seoUrl('frontend.maintenance.singlepage', { id: config('core.basicInformation.imprintPage') }) }}"
+                       title="{{ 'general.imprintLink'|trans|sw_sanitize }}"
+                       class="ps-2 pe-2">
+                        {{ 'general.imprintLink'|trans|sw_sanitize }}
+                    </a>
+                {% endif %}
+
+                {% if config('core.basicInformation.privacyPage') is not null %}
+                    <a href="{{ seoUrl('frontend.maintenance.singlepage', { id: config('core.basicInformation.privacyPage') }) }}"
+                       title="{{ 'general.privacyLink'|trans|sw_sanitize }}"
+                       class="ps-2 pe-2">
+                        {{ 'general.privacyLink'|trans|sw_sanitize }}
+                    </a>
+                {% endif %}
+            </div>
+        {% endblock %}
+    </footer>
+{% endblock %}

@@ -1,0 +1,17 @@
+.zen-font-family-base {
+    font-family: $sw-font-family-base;
+}
+
+.zen-font-family-headline {
+    font-family: $sw-font-family-headline;
+}
+
+.js-overflow-hidden {
+    @extend .overflow-hidden;
+}
+
+// helper class to prevent transition on e.g. collapse elements
+// set by scripts
+.js-no-transition {
+    transition: none;
+}

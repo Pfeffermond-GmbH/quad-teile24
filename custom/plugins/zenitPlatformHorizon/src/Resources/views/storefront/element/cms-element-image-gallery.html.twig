@@ -1,0 +1,288 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-image-gallery.html.twig' %}
+
+{# shopware-block: df3fd1d36505ebc03715274219a5d2196cb1446cd5de0d20203b16d04d8b4907@v6.7.3.0 #}
+{% block element_image_gallery %}
+    {# TODO: @zenit - Check again as soon as Shopware solves the 'config.verticalAlign.value' bug in the original code itself. #}
+    {% if element.fieldConfig is defined and element.data is defined %}
+        {% if not config %}
+            {% set config = element.fieldConfig.elements %}
+        {% endif %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+{# shopware-block: 31bcf1a9f4d2d625622454711929e1a603c5febf49031f4db5a6b23e03eb87b2@v6.7.3.0 #}
+{% block element_image_gallery_alignment %}
+    {% set magnifierOptions = magnifierOptions|merge({
+        zoomFactor: theme_config('zen-product-gallery-slider-zoom-factor')|default(3)
+    }) %}
+
+    {{ parent() }}
+{% endblock %}
+
+{# shopware-block: eba1562ed8bf69ea85bf37b13a2be32137f214ffe0bb3646221a77156b0f4713@v6.7.3.0 #}
+{% block element_image_gallery_inner %}
+    {# ... @zenit - check if SolidProductVideos is active and mediaItem of type video is available #}
+    {% for mediaItem in mediaItems %}
+        {% if config('SolidProductVideos')|length and ((mediaItem.source and mediaItem.videoId) or mediaItem.media.mimeType|split('/')[0] == 'video') %}
+            {% set galleryMode = 'slider' %}
+        {% endif %}
+    {% endfor %}
+
+    {% if not galleryMode %}
+        {% set galleryMode = 'slider' %}
+    {% endif %}
+
+    {# ... @zenit - add nav to false, otherwise the tns-nav would appear when there are no thumbnails, add swipeAngle #}
+    {% set gallerySliderOptions = gallerySliderOptions|replace_recursive({
+        slider: {
+            nav: hideThumbnails is same as (true) ? false : true,
+            swipeAngle: 45
+        }
+    }) %}
+
+    {# ... @zenit - too many underneath thumbs or slider dots make them hard to see #}
+    {% set maxItemsToShowMobileNav = theme_config('zen-max-items-to-show-mobile-nav')|default(5) %}
+    {% set maxItemsToShowNav = theme_config('zen-max-items-to-show-nav')|default(8) %}
+
+    {% set layoutRadius = theme_config('zen-layout-element-radius') %}
+
+    {% set galleryImageBorderRadiusOptions = {
+        radius: layoutRadius
+    } %}
+
+    {{ sw_block('element_image_gallery_inner_skip_gallery') }}
+
+    <div class="row gallery-slider-row{% if imageCount == 1 %} is-single-image{% else %} is-loading{% endif %} js-gallery-zoom-modal-container is-{{ displayMode }} is-gallery-{{ galleryMode }} has-thumbnails-{{ galleryPosition }}"
+        {% if layoutRadius > 0 %}
+            data-zen-gallery-image-border-radius="true"
+            data-zen-gallery-image-border-radius-options="{{ galleryImageBorderRadiusOptions|json_encode }}"
+        {% endif %}
+        {# ... @zenit - set loadingHeight as css-variabel to make it overwriteable without important tag #}
+        {% if minHeight %} style="--zen-loading-height: {{ minHeight }}"{% endif %}
+        {% if zoom %}
+            data-magnifier="true"
+        {% endif %}
+        {% if magnifierOptions|length > 0 %}
+            data-magnifier-options='{{ magnifierOptions|json_encode|escape('js') }}'
+        {% endif %}
+        {% if imageCount > 1 %}
+            data-gallery-slider="true"
+            data-gallery-slider-options='{{ gallerySliderOptions|json_encode }}'
+        {% endif %}
+        {# ... @zenit - add galleryMode #}
+        {% if isProduct and imageCount > 1 and galleryMode == 'scroller' %}
+            data-zen-gallery-scroller="true"
+        {% endif %}
+        {% if isProduct and imageCount > 1 and galleryMode == 'grid' %}
+            data-zen-gallery-grid="true"
+        {% endif %}
+         role="region"
+         aria-label="{{ 'component.cms.imageGallery.ariaLabel'|trans({ '%total%': imageCount })|sw_sanitize }}"
+         tabindex="0"
+    >
+
+        {{ sw_block('element_image_gallery_inner_col') }}
+
+        {{ sw_block('element_image_gallery_inner_thumbnails_col') }}
+
+        {{ sw_block('element_image_gallery_inner_zoom_modal_wrapper') }}
+    </div>
+{% endblock %}
+
+{# shopware-block: 34666cf6490e83f5a9948e5223ed3114de8c14fa3c2234f95e72fe68cdb15ba1@v6.7.2.0 #}
+{% block element_image_gallery_inner_wrapper %}
+    {% set product = product ?? page.product %}
+
+    {% if config('core.cart.wishlistEnabled') and product.id is not empty %}
+        {# ... @zenit - fallback for older child-themes without this config #}
+        {% set productDetailWishlistPosition = theme_config('zen-product-details-wishlist-position')|default('default') %}
+        {% if productDetailWishlistPosition == 'gallery' %}
+            {% sw_include '@Storefront/storefront/component/product/card/wishlist.html.twig' with {
+                showText: false,
+                size: 'xl',
+                productId: product.id,
+                tooltip: true,
+                tooltipPlacement: 'left'
+            } %}
+        {% endif %}
+    {% endif %}
+
+    {# ... @zenit - add gallery modes #}
+    {% if isProduct and imageCount > 1 and (galleryMode == 'scroller' or galleryMode == 'grid') %}
+        {% set gridCoverFullWidth = theme_config('zen-product-gallery-grid-cover-full-width') %}
+        {% set gridDynamic = theme_config('zen-product-gallery-grid-dynamic') %}
+
+        {% if galleryMode == 'grid' %}
+            {% set gallerContainerClasses = 'row' %}
+        {% endif %}
+
+        {% block zen_element_image_gallery_inner_multiple_slides %}
+            <div class="gallery-{{ galleryMode }} d-none d-lg-block">
+                {% block zen_element_image_gallery_inner_container %}
+                    <div class="gallery-{{ galleryMode }}-container {{ gallerContainerClasses }}">
+                        {% block zen_element_image_gallery_inner_items %}
+                            {% for image in mediaItems %}
+                                {% if galleryMode == 'grid' %}
+                                    {% set itemClasses = 'col-6' %}
+
+                                    {# First image and cover full width #}
+                                    {% if gridCoverFullWidth and loop.first %}
+                                        {% set itemClasses = 'col-12' %}
+                                    {% endif %}
+
+                                    {# Dynamic grid #}
+                                    {% if gridDynamic %}
+
+                                        {# Only two images and last image #}
+                                        {% if loop.length == 2 and loop.last %}
+                                            {% set itemClasses = gridCoverFullWidth ? 'col-12' : 'col-6' %}
+                                        {% endif %}
+
+                                        {# No full width cover, odd number of items, at least 5 images, last 2 items #}
+                                        {% if not gridCoverFullWidth and loop.length is odd and loop.length >= 5 and loop.index > loop.length - 3 %}
+                                            {% set itemClasses = 'col-4' %}
+                                            {# Full width cover, even number of items, at least 4 images, last 2 items #}
+                                        {% elseif gridCoverFullWidth and loop.length is even and loop.length >= 4 and loop.index > loop.length - 3 %}
+                                            {% set itemClasses = 'col-4' %}
+                                        {% endif %}
+                                    {% endif %}
+                                {% endif %}
+
+                                {% block zen_element_image_gallery_inner_item %}
+                                    {% if config('SolidProductVideos')|length %}
+                                        {% set image = image.media ? image.media : image %}
+                                    {% endif %}
+
+                                    <div class="gallery-{{ galleryMode }}-item-container {{ itemClasses }}">
+                                        {# ... @zenit - class .gallery-slider-single-image is needed for SpatialProductSliderRenderUtil singleImageGallerySelector #}
+                                        <div class="gallery-slider-item gallery-slider-single-image is-{{ displayMode }} js-magnifier-container"
+                                            {# ... @zenit - set minHeight as css-variabel to make it overwriteable without important tag #}
+                                            {% if minHeight and (displayMode == "cover" or displayMode == "contain" ) %} style="--zen-min-height: {{ minHeight }}"{% endif %}
+                                            {% if (displayMode == "standard" and image.isSpatialObject()) %} style="min-height: 240px"{% endif %}>
+                                            {% set attributes = {
+                                                class: 'img-fluid gallery-slider-image',
+                                                alt: (image.translated.alt|default(fallbackImageTitle)),
+                                                title: (image.translated.title|default(fallbackImageTitle))
+                                            } %}
+
+                                            {% if image.isSpatialObject() %}
+                                                {# @experimental stableVersion:v6.8.0 feature:SPATIAL_BASES #}
+                                                {{ sw_block('element_image_gallery_inner_item_spatial') }}
+                                            {% elseif image.getMediaType().getName() == 'VIDEO' %}
+                                                {{ sw_block('element_image_gallery_inner_item_video') }}
+                                            {% else %}
+                                                {{ sw_block('element_image_gallery_inner_item_image') }}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                {% endblock %}
+                            {% endfor %}
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+            </div>
+        {% endblock %}
+
+        <div class="gallery-slider-mobile d-block d-lg-none">
+            {{ parent() }}
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: 5c856085cd472821c7fffa3b2b79ae6195e751cb3ecbba5e3cfcf968b464a6f7@v6.7.2.0 #}
+{% block element_image_gallery_inner_item %}
+    <div class="gallery-slider-item-container">
+        {# ... @zenit - add fallback image title #}
+        {% if theme_config('zen-product-gallery-fallback-image-title') != 'default' %}
+            {% set fallbackImageTitle = image.fileName %}
+        {% endif %}
+
+        <div class="gallery-slider-item is-{{ displayMode }} js-magnifier-container"
+            {# ... @zenit - set minHeight as css-variabel to make it overwriteable without important tag #}
+            {% if minHeight and (displayMode == "cover" or displayMode == "contain" ) %} style="--zen-min-height: {{ minHeight }}"{% endif %}
+            {% if (displayMode == "standard" and image.isSpatialObject()) %} style="min-height: 240px"{% endif %}>
+            {% set attributes = {
+                class: 'img-fluid gallery-slider-image',
+                alt: (image.translated.alt|default(fallbackImageTitle)),
+                title: (image.translated.title|default(fallbackImageTitle))
+            } %}
+
+            {# @experimental stableVersion:v6.8.0 feature:SPATIAL_BASES #}
+            {% if image.isSpatialObject() %}
+                {{ sw_block('element_image_gallery_inner_item_spatial') }}
+            {% elseif image.getMediaType().getName() == 'VIDEO' %}
+                {{ sw_block('element_image_gallery_inner_item_video') }}
+            {% else %}
+                {{ sw_block('element_image_gallery_inner_item_image') }}
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{# shopware-block: f6b978a84603de9f5c3c4073718de54e66bafe0d72e604411862ba38a22e83f2@v6.7.2.0 #}
+{% block element_image_gallery_inner_single %}
+    <div class="gallery-slider-single-image is-{{ displayMode }}{% if imageCount <= 0 %} is-placeholder{% endif %} js-magnifier-container"
+        {# ... @zenit - set minHeight as css-variabel to make it overwriteable without important tag #}
+        {% if minHeight %} style="--zen-min-height: {{ imageCount > 0 ? minHeight : '430px' }}"{% endif %}>
+        {% if theme_config('zen-product-gallery-fallback-image-title') != 'default' %}
+            {% set fallbackImageTitle = mediaItems|first.fileName %}
+        {% endif %}
+
+        {% if imageCount > 0 %}
+            {% set attributes = {
+                class: 'img-fluid gallery-slider-image',
+                alt: (mediaItems|first.translated.alt|default(fallbackImageTitle)),
+                title: (mediaItems|first.translated.title|default(fallbackImageTitle))
+            } %}
+
+            {# ... @zenit - add fetchpriority #}
+            {% set attributes = attributes|merge({ fetchpriority: 'high' }) %}
+
+            {% for image in mediaItems %}
+                {# @experimental stableVersion:v6.8.0 feature:SPATIAL_BASES #}
+                {% if image.isSpatialObject() %}
+                    {{ sw_block('element_image_gallery_inner_single_spatial') }}
+                {% elseif mediaItems|first.getMediaType().getName() == 'VIDEO' %}
+                    {{ sw_block('element_image_gallery_inner_single_video') }}
+                {% else %}
+                    {{ sw_block('element_image_gallery_inner_single_image') }}
+                {% endif %}
+            {% endfor %}
+        {% else %}
+            {% sw_icon 'placeholder' style {
+                size: 'fluid'
+            } %}
+        {% endif %}
+    </div>
+{% endblock %}
+
+{# shopware-block: 2647063ff10a8c8fabffbf975702dcea1dc601205abbeccfbcc92358edef2c53@v6.7.1.0 #}
+{% block element_image_gallery_inner_thumbnails_col %}
+    {% if hideThumbnails is not same as (true) %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: f0db3af6a63eca0a0d6679e55eab355f7a454318800b5d67b8f21a780dbf83bb@v6.7.1.0 #}
+{% block element_image_gallery_inner_thumbnails_item_inner %}
+    {# ... @zenit - add fallback image title #}
+    {% if theme_config('zen-product-gallery-fallback-image-title') != 'default' %}
+        {% set fallbackImageTitle = image.fileName %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+{# shopware-block: 571d714942ac5665b0c8728142c982902f8287e8a1b43e9a9e618d28b38893ce@v6.7.0.0-rc2 #}
+{% block element_image_gallery_inner_zoom_modal_slider_item_image %}
+    {# ... @zenit - add fallback image title #}
+    {% if theme_config('zen-product-gallery-fallback-image-title') != 'default' %}
+        {% set fallbackImageTitle = image.fileName %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}

@@ -1,0 +1,20 @@
+.cms-block-zen-gallery-description-heading-buybox,
+.cms-block-zen-gallery-description-heading-buybox-component {
+    @include media-breakpoint-up(lg) {
+        .cms-block-container-row {
+            display: flow-root;
+        }
+
+        .product-detail-media,
+        .product-detail-description-reviews {
+            float: left;
+            clear: left;
+            width: calc(#{$zen-product-gallery-slider-width} / 12 * 100%);
+        }
+
+        .product-detail-buy {
+            float: right;
+            width: calc((12 - #{$zen-product-gallery-slider-width}) / 12 * 100%);
+        }
+    }
+}

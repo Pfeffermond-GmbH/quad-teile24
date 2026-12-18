@@ -1,0 +1,37 @@
+{% sw_extends '@Storefront/storefront/component/pagination.html.twig' %}
+
+{% set hideDisabled = theme_config('zen-layout-pagination-hide-disabled') ?: false %}
+
+{# shopware-block: aa819bcc547291aed5e3374026859a8a017a9292e7352597e4f7bd5c4d4ffcb9@v6.7.1.0 #}
+{% block component_pagination_first %}
+    {# ... @compatibility - hide only because of tanmar infinite scrolling #}
+    <li class="page-item page-first{% if currentPage == 1 %} disabled{% if hideDisabled %} d-none{% endif %}{% endif %}">
+        {{ sw_block('component_pagination_first_link_element') }}
+    </li>
+{% endblock %}
+
+{# shopware-block: 228e7d719ee364608a587f1e094e96571df28c00e9f110ac1c314cf9856b9599@v6.7.2.0 #}
+{% block component_pagination_prev %}
+    {# ... @compatibility - hide only because of tanmar infinite scrolling #}
+    <li class="page-item page-prev{% if currentPage == 1 %} disabled{% if hideDisabled %} d-none{% endif %}{% endif %}">
+        {% set prevPageNumber = currentPage <= 1 ? 1 : (currentPage - 1) %}
+
+        {{ sw_block('component_pagination_prev_link_element') }}
+    </li>
+{% endblock %}
+
+{# shopware-block: a5160ab7eefc5cf070599d844415e9eaaa8b2b1f4cceb3c8b419505e17c19b58@v6.7.2.0 #}
+{% block component_pagination_next %}
+    {# ... @compatibility - hide only because of tanmar infinite scrolling #}
+    <li class="page-item page-next{% if currentPage == totalPages %} disabled{% if hideDisabled %} d-none{% endif %}{% endif %}">
+        {{ sw_block('component_pagination_next_link_element') }}
+    </li>
+{% endblock %}
+
+{# shopware-block: e758702635615a721d6beccb8216fe1ec65094be1afeee4bd6537f90e0d394cf@v6.7.0.0-rc2 #}
+{% block component_pagination_last %}
+    {# ... @compatibility - hide only because of tanmar infinite scrolling #}
+    <li class="page-item page-last{% if currentPage == totalPages %} disabled{% if hideDisabled %} d-none{% endif %}{% endif %}">
+        {{ sw_block('component_pagination_last_link_element') }}
+    </li>
+{% endblock %}

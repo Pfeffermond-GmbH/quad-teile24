@@ -1,0 +1,62 @@
+{% block sw_cms_el_zen_teaser %}
+    <div
+        class="sw-cms-el-zen-teaser"
+        :style="horizontalAlign"
+    >
+        <div
+            class="sw-cms-el-zen-teaser__container"
+            :class="displayModeClass"
+            :style="elemStyles"
+        >
+            {% block sw_cms_el_zen_teaser_content %}
+                {% block sw_cms_el_zen_teaser_content_img %}
+                    <div
+                        class="sw-cms-el-zen-teaser__image-container"
+                        :class="displayModeClass"
+                    >
+                        <!-- eslint-disable-next-line vuejs-accessibility/media-has-caption -->
+                        <video
+                            v-if="mediaType === 'VIDEO'"
+                            class="sw-cms-el-zen-teaser__video"
+                            :src="mediaUrl"
+                            :style="imgStyles"
+                        >
+                            {{ $t('global.sw-media-preview-v2.fallbackVideoTagSupport') }}
+                        </video>
+                        <img
+                            v-else
+                            class="sw-cms-el-zen-teaser__image"
+                            :src="mediaUrl"
+                            :style="imgStyles"
+                            alt=""
+                        >
+                    </div>
+                {% endblock %}
+
+                {% block sw_cms_el_zen_teaser_content_overlay %}
+                    <div
+                        class="sw-cms-el-zen-teaser__overlay"
+                        v-if="element.config.overlay.value"
+                        :style="overlayStyles"
+                    >
+                    </div>
+                {% endblock %}
+
+                {% block sw_cms_el_zen_teaser_content_text %}
+                    <div
+                        class="sw-cms-el-zen-teaser__content-container"
+                        :class="displayModeClass"
+                        :style="textContainerStyles"
+                    >
+                        <span
+                            class="sw-cms-el-zen-teaser__text"
+                            :style="textStyles"
+                        >
+                            {{ element.config.text.value }}
+                        </span>
+                    </div>
+                {% endblock %}
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

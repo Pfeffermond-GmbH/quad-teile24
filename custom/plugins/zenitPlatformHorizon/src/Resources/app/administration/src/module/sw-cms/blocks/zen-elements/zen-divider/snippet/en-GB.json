@@ -1,0 +1,12 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenDivider": {
+                "label": "Divider",
+                "preview": {
+                    "element": "Element"
+                }
+            }
+        }
+    }
+}

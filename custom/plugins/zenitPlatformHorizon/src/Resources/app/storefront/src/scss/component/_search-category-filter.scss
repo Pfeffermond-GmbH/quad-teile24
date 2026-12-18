@@ -1,0 +1,177 @@
+// category filter
+@if $zen-search-category-filter == 1 {
+    .search-category-toggle-btn {
+        @include button-size($input-padding-y, $input-padding-x, $input-font-size, px($zen-layout-input-radius));
+        --#{$prefix}btn-disabled-opacity: 1;
+        --#{$prefix}btn-focus-box-shadow: #{$input-btn-focus-box-shadow};
+        --#{$prefix}btn-font-weight: #{$input-font-weight};
+        --#{$prefix}btn-line-height: #{$input-line-height};
+        border-right: none;
+        display: flex;
+        align-items: center;
+
+        @if $zen-layout-forms-style == "underlined" {
+            @include button-variant(transparent, $zen-search-border, $zen-search-color, transparent, $zen-search-border, $zen-search-color, transparent, $zen-search-border, $zen-search-color);
+
+            border-radius: 0;
+            border-top: none;
+            border-right: none;
+            border-left: none;
+            border-bottom-width: 1px;
+        } @else {
+            @include button-variant($zen-search-bg, $zen-search-border, $zen-search-color, $zen-search-bg, $zen-search-border, $zen-search-color, $zen-search-bg, $zen-search-border, $zen-search-color);
+            @include border-start-radius($zen-layout-input-radius * 1px);
+        }
+
+        .icon {
+            color: inherit;
+        }
+
+        ~ .form-control {
+            border-left: none;
+        }
+
+        &:has(~ .form-control:focus) {
+            @if $zen-layout-forms-style == "underlined" {
+                @include button-variant(transparent, $zen-search-focus-border, $zen-search-focus-color, transparent, $zen-search-focus-border, $zen-search-focus-color, transparent, $zen-search-focus-border, $zen-search-focus-color);
+            } @else {
+                @include button-variant($zen-search-focus-bg, $zen-search-focus-border, $zen-search-focus-color, $zen-search-focus-bg, $zen-search-focus-border, $zen-search-focus-color, $zen-search-focus-bg, $zen-search-focus-border, $zen-search-focus-color);
+            }
+
+            .icon {
+                color: inherit;
+            }
+        }
+
+        // cms element form-large option
+        &:has(~ .form-control-lg) {
+            --#{$prefix}btn-padding-x: 1.5rem;
+        }
+    }
+
+    .search-category-dropdown-list {
+        --#{$prefix}dropdown-item-border-radius: #{px($zen-layout-element-radius)};
+        max-height: 50vh;
+        max-width: 100%;
+        z-index: $zen-search-suggest-zindex + 1; // dropdown should overlay suggest search
+        overflow: auto;
+        scrollbar-color: rgba(0,0,0,.1) transparent;
+        scrollbar-width: thin;
+
+        &::-webkit-scrollbar {
+            width: 6px
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: rgba(0,0,0,.1);
+            border-radius: 3px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        &:hover {
+            scrollbar-color: $sw-border-color transparent;
+        }
+
+        &:hover::-webkit-scrollbar-thumb {
+            background-color: $sw-border-color;
+        }
+    }
+
+    .search-category-item {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .header-search-form,
+    .cms-search-form {
+        .search-category-toggle-btn {
+            max-width: max(25%, 160px);
+
+            @if $zen-layout-forms-style == "underlined" {
+                border-radius: 0;
+            }
+        }
+    }
+
+    .search-category-toggle-btn-text {
+        display: inline-block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .search-category-toggle-btn-icon {
+        display: none;
+    }
+
+    // cms search container query
+    .cms-search-form {
+        container-name: cms-search-form;
+        container-type: inline-size;
+    }
+
+    @container cms-search-form (width < 360px) {
+        .cms-search-form .search-category-toggle-btn::after,
+        .cms-search-form .search-category-toggle-btn-text {
+            display: none;
+        }
+
+        .cms-search-form .search-category-toggle-btn-icon {
+            display: inline-block;
+        }
+    }
+
+    // header search container query
+    .header-search-form {
+        container-name: header-search-form;
+        container-type: inline-size;
+    }
+
+    @container header-search-form (width < 360px) {
+        .header-search-form .search-category-toggle-btn::after,
+        .header-search-form .search-category-toggle-btn-text {
+            display: none;
+
+            &::after {
+                display: none;
+            }
+        }
+
+        .header-search-form .search-category-toggle-btn-icon {
+            display: inline-block;
+        }
+    }
+
+    // Bring the .vr to the top of "active" form control
+    .vr {
+        z-index: 6;
+    }
+
+    // overlay search
+    .js-overlay {
+        .search-category-toggle-btn {
+            background: transparent;
+            color: $zen-search-color;
+            border: none;
+            font-size: calc(20px + 0.25vw);
+            height: $input-height;
+            max-width: max(25%, 320px);
+
+            // calc btn-height with reference to the font size by em in Calculation
+            @include media-breakpoint-up(sm) {
+                font-size: calc(32px + 0.25vw);
+                height: $input-height;
+            }
+
+            .icon > svg {
+                top: 0;
+            }
+        }
+
+        .search-category-toggle-btn-text {
+            max-width: none;
+        }
+    }
+}

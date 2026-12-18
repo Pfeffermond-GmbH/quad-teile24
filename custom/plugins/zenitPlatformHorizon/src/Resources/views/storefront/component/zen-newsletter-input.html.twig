@@ -1,0 +1,85 @@
+{% block zen_element_form_input %}
+    {% if feature('ACCESSIBILITY_TWEAKS') %}
+        {% block zen_newsletter_input %}
+            {% set id = "#{formPrefix}-#{fieldName}" %}
+            {% set feedbackId = "#{id}-feedback" %}
+            {% set areaDescribedBy = "#{feedbackId}" %}
+
+            <div class="form-group {{ additionalClass }}">
+                {% block zen_element_form_input_label %}
+                    <label class="form-label visually-hidden" for="{{ id }}">
+                        {{- label|trans -}}{% if required %} {{- 'general.required'|trans -}}{% endif %}
+                    </label>
+                {% endblock %}
+
+                {% block zen_element_form_input_input %}
+                    <div class="input-group">
+                        <input name="{{ fieldName }}"
+                               type="{{ type ?? 'text'}}"
+                               id="{{ id }}"
+                               aria-describedby="{{ areaDescribedBy }}"
+                               {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+                               placeholder="{{ placeholder|trans }}"
+                               {% if validationRules is not empty %}data-validation="{{ validationRules }}"{% endif %}
+                               {% if required  %}aria-required="true"{% endif %}
+                               class="form-control {{ id }}">
+
+                        {% block zen_form_newsletter_icon %}
+                            {% sw_icon 'envelope' style { class: 'newsletter-input', size: 'sm' }%}
+                        {% endblock %}
+
+                        {% block zen_form_newsletter_submit %}
+                            <button type="submit" class="btn btn-primary"
+                                    aria-label="{{ 'newsletter.formSubmit'|trans|striptags }}">
+                                {% sw_icon 'arrow-head-right' %}
+                            </button>
+                        {% endblock %}
+
+                        {% if formViolations.getViolations( '/' ~ fieldName ) is not empty %}
+                            {% sw_include '@Storefront/storefront/utilities/form-violation.html.twig' with {
+                                violationPath: ('/' ~ fieldName)
+                            } %}
+                        {% endif %}
+                    </div>
+                {% endblock %}
+
+                <div id="{{ feedbackId }}" class="form-field-feedback">
+                    {% block zen_element_form_input_feedback_violations %}
+                        {% if violationPath is not empty and formViolations.getViolations(violationPath) is not empty %}
+                            {% sw_include '@Storefront/storefront/utilities/form-violation.html.twig' %}
+                        {% endif %}
+                    {% endblock %}
+                </div>
+            </div>
+        {% endblock %}
+    {% else %}
+        {% block cms_element_form_input_label %}
+            <label class="form-label visually-hidden" for="{{ formPrefix }}-{{ fieldName }}">
+                {{- label|trans -}}{% if required %} {{- 'general.required'|trans -}}{% endif %}
+            </label>
+        {% endblock %}
+
+        {% block cms_element_form_input_input %}
+            <div class="input-group">
+                <input name="{{ fieldName }}"
+                       type="{{ type ?? 'text'}}"
+                       id="{{ formPrefix }}-{{ fieldName }}"
+                       {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}
+                       placeholder="{{ placeholder|trans }}"
+                    {% if required %}required="required"{% endif %}
+                       class="form-control {{ formPrefix }}-{{ fieldName }}">
+
+                {% block cms_form_newsletter_icon %}
+                    {% sw_icon 'envelope' style { class: 'newsletter-input', size: 'sm' } %}
+                {% endblock %}
+
+                {% block cms_form_newsletter_submit %}
+                    <button type="submit" class="btn btn-primary"
+                            aria-label="{{ 'newsletter.formSubmit'|trans|striptags }}">
+                        {% sw_icon 'arrow-head-right' %}
+                    </button>
+                {% endblock %}
+            </div>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

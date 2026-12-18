@@ -1,0 +1,105 @@
+{% sw_extends '@Storefront/storefront/page/checkout/cart/index.html.twig' %}
+
+{% block zen_checkout_cart_add_product %}
+    {# ... @zenit - changed class to col-md-6 #}
+    <div class="col-md-6 cart-add-product-container">
+        <form action="{{ path('frontend.checkout.product.add-by-number') }}"
+              class="cart-add-product"
+              method="post">
+            {{ sw_block('page_checkout_cart_add_product_redirect') }}
+
+            {{ sw_block('page_checkout_cart_add_product_label') }}
+
+            {{ sw_block('page_checkout_cart_add_product_input_group') }}
+        </form>
+    </div>
+{% endblock %}
+
+{# shopware-block: d00f26e57c69828d7c00237915f99b0d9dc1a5f1ea6878e74994f13cd528edf7@v6.6.6.1 #}
+{% block page_checkout_container %}
+    {{ parent() }}
+
+    {% if theme_config('zen-cart-product-number-input') == 'always' and page.cart.lineItems.count is same as(0) %}
+        {{ sw_block('zen_checkout_cart_add_product') }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: 5cec11fed35e580fc6649517dfa1ebf73721b07f0dd993ef7cbc739724722e48@v6.7.0.0 #}
+{% block page_checkout_cart_add_product %}
+    {% if theme_config('zen-cart-product-number-input') != 'hidden' %}
+        {{ sw_block('zen_checkout_cart_add_product') }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: 31e37dee2f43e819bd2c8914c7ab5484c3a0f2a82f07105263ecd7f909aa44e8@v6.7.0.0 #}
+{% block page_checkout_cart_shipping_costs %}
+    {# ... @zenit - add shipping costs collapsible functionality  #}
+    {% set shippingCostsCollapseState = theme_config('zen-cart-shipping-costs-collapse-state') %}
+
+    {# ... @zenit - changed class to col-md-6 #}
+    <div class="col-md-6 cart-shipping-costs-container">
+        <form name="precalc"
+              method="post"
+              action="{{ path('frontend.checkout.configure') }}"
+              data-form-auto-submit="true">
+
+            <div class="accordion" id="accordionExample">
+                <div class="accordion-item">
+                    {# shopware-block: 9149e8c95c7840819aaf78617bd2eb9bfe8cf898c03fec68470a96a079c86e9b@v6.7.0.0-rc2 #}
+                    {% block page_checkout_cart_shipping_costs_trigger %}
+                        {% set PHYSICAL_STATE = constant('Shopware\\Core\\Content\\Product\\State::IS_PHYSICAL') %}
+                        {% if page.cart.lineItems.hasLineItemWithState(PHYSICAL_STATE) %}
+                            <div class="accordion-header">
+                                <button class="cart-shipping-costs-btn accordion-button{% if not shippingCostsCollapseState %} collapsed{% endif %}"
+                                   data-bs-toggle="collapse"
+                                   href="#collapseShippingCost"
+                                   type="button"
+                                   aria-expanded="false"
+                                   aria-controls="collapseExample">
+                                    {{ 'checkout.shippingCosts'|trans|sw_sanitize }}
+                                </button>
+                            </div>
+                        {% endif %}
+                    {% endblock %}
+
+                    {# shopware-block: c928f5d1726bb219cd9fcb32b41be706964ad5737021159338eb1e9005fb8e5b@v6.6.6.1 #}
+                    {% block page_checkout_cart_shipping_costs_form_group %}
+                        <div class="accordion-collapse collapse{% if shippingCostsCollapseState %} show{% endif %}" id="collapseShippingCost">
+                            <div class="accordion-body">
+                                {{ sw_block('page_checkout_cart_shipping_costs_form_group_country') }}
+
+                                {{ sw_block('page_checkout_cart_shipping_costs_form_group_payment_method') }}
+
+                                {{ sw_block('page_checkout_cart_shipping_costs_form_group_shipping_method') }}
+                            </div>
+
+                            <input type="hidden" name="redirectTo" value="frontend.checkout.cart.page">
+                        </div>
+                    {% endblock %}
+                </div>
+            </div>
+        </form>
+    </div>
+{% endblock %}
+
+{# shopware-block: 46b8f58d4f87a838bb451430d917e4864c385c55dd9cabd7e97b597e375739d5@v6.6.8.2 #}
+{% block page_checkout_cart_add_product_submit %}
+    {# ... @zenit - change btn-outline-secondary to btn-secondary #}
+    <button class="btn btn-secondary add-product-button"
+            type="submit"
+            aria-labelledby="addProductInput"
+            id="addProductButton">
+        {% sw_icon 'checkmark' %}
+    </button>
+{% endblock %}
+
+{# shopware-block: f910d3b823790f7152bc826706793737e4f4311cb4f5b475e65c10b91fe58bd2@v6.6.8.2 #}
+{% block page_checkout_cart_add_promotion_submit %}
+    {# ... @zenit - change btn-outline-secondary to btn-secondary #}
+    <button class="btn btn-secondary checkout-aside-add-promotion-button"
+            type="submit"
+            aria-labelledby="addPromotionInput"
+            id="addPromotion">
+        {% sw_icon 'checkmark' %}
+    </button>
+{% endblock %}

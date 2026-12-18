@@ -1,0 +1,171 @@
+{
+  "sw-cms": {
+    "elements": {
+      "zenCategoryListing": {
+        "label": "Category listing",
+        "component": {
+          "categoryNamePlaceholder": "Category"
+        },
+        "config": {
+          "infoText": {
+            "listingElement": "This element's data is automatically loaded by the category associated with this layout. The content just shows a sample preview.",
+            "navigationLevelsInfo": "Note: The display of categories depends on the number of \"Navigation levels\" configured in the sales channel."
+          },
+          "tab": {
+            "content": "Content",
+            "basicSettings": "Basic settings",
+            "textSettings": "Text settings",
+            "imageSettings": "Image settings"
+          },
+          "content": {
+            "headline": {
+              "customClasses": "Custom Classes"
+            },
+            "label": {
+              "customClasses": "CSS classes",
+              "customClassesHelpText": "Multiple classes can be added by separating them with a space. No dots before class names."
+            },
+            "placeholder": {
+              "text": "Text",
+              "customClasses": ""
+            }
+          },
+          "settings": {
+            "headline": {
+              "items": "Categories per row",
+              "styling": "Styling",
+              "animation": "Hover",
+              "typography": "Typography",
+              "textElement": "Text element",
+              "textAdvanced": "Advanced settings",
+              "imageAdvanced": "Advanced settings",
+              "imageAlignment": "Image alignment"
+            },
+            "label": {
+              "customEntryPoint": "Custom entry points",
+              "customCategoryList": "Custom categories",
+              "category": "Entry points",
+              "layout": "Layout",
+              "itemsXS": "XS",
+              "itemsSM": "SM",
+              "itemsMD": "MD",
+              "itemsLG": "LG",
+              "itemsXL": "XL",
+              "itemsXXL": "XXL",
+              "slider": "Slider (per Viewport)",
+              "sliderXS": "XS",
+              "sliderSM": "SM",
+              "sliderMD": "MD",
+              "sliderLG": "LG",
+              "sliderXL": "XL",
+              "sliderXXL": "XXL",
+              "gutter": "Gutter (in px)",
+              "gutterHelpText": "Space between elements (in px)",
+              "showHiddenCategories": "Show hidden categories",
+              "showHiddenCategoriesHelpText": "Categories that are hidden from the navigation are displayed in the category listing.",
+              "elementBackgroundColor": "Background",
+              "elementBackgroundColorHelpText": "Transparent and partially transparent backgrounds can also be set using the alpha channel in the color picker.",
+              "elementBorderRadius": "Border radius",
+              "elementBorderRadiusTopLeft": "Top left",
+              "elementBorderRadiusTopRight": "Top right",
+              "elementBorderRadiusBottomRight": "Bottom right",
+              "elementBorderRadiusBottomLeft": "Bottom left",
+              "elementPaddings": "Paddings (px)",
+              "elementPaddingTop": "Top",
+              "elementPaddingRight": "Right",
+              "elementPaddingBottom": "Bottom",
+              "elementPaddingLeft": "Left",
+              "elementBorder": "Border",
+              "elementBorderWidth": "Border width",
+              "elementBorderStyle": "Border style",
+              "elementBorderColor": "Border color",
+              "fontFamily": "Font-family",
+              "fontSize": "Font size",
+              "fontWeight": "Font weight",
+              "textColor": "Color",
+              "textBackgroundColor": "Background",
+              "textBackgroundColorHelpText": "Transparent and partially transparent backgrounds can also be set using the alpha channel in the color picker.",
+              "textBackgroundBlur": "Background blur (px)",
+              "textBackgroundBlurHelpText": "Is the background color transparent or partially transparent you can blur the background behind.",
+              "textPosition": "Position",
+              "textMinWidth": "Min width (px, %)",
+              "textMinWidthHelpText": "May be empty. Set the value to 100% to stretch the text element to the full width. Make sure that no maximum width is set.",
+              "textMaxWidth": "Max width (px, %)",
+              "textMaxWidthHelpText": "May be empty. Set a maximum width for the text element. The text wraps automatically.",
+              "overlay": "Overlay background image with color",
+              "overlayColor": "Color",
+              "overlayOpacity": "Opacity (%)",
+              "gradientOverlay": "Overlay as gradient to transparent",
+              "gradientAngle": "Angle",
+              "textBorderRadius": "Border radius",
+              "textBorderRadiusTopLeft": "Top left",
+              "textBorderRadiusTopRight": "Top right",
+              "textBorderRadiusBottomRight": "Bottom right",
+              "textBorderRadiusBottomLeft": "Bottom left",
+              "textPaddings": "Paddings (px)",
+              "textPaddingTop": "Top",
+              "textPaddingRight": "Right",
+              "textPaddingBottom": "Bottom",
+              "textPaddingLeft": "Left",
+              "textMargins": "Margins (px, %)",
+              "textMarginTop": "Top",
+              "textMarginRight": "Right",
+              "textMarginBottom": "Bottom",
+              "textMarginLeft": "Left",
+              "minHeight": "Minimum height",
+              "imageVerticalAlign": "Vertical image align",
+              "imageHorizontalAlign": "Horizontal image align",
+              "imageBorderRadius": "Border radius",
+              "imageBorderRadiusTopLeft": "Top left",
+              "imageBorderRadiusTopRight": "Top right",
+              "imageBorderRadiusBottomRight": "Bottom right",
+              "imageBorderRadiusBottomLeft": "Bottom left",
+              "textHover": "Text hover",
+              "imageHover": "Image hover",
+              "animationIn": "Mouse-Over effect",
+              "animationOut": "Mouse-Out effect",
+              "displayModeHelpText": "<strong>Fixed height:</strong> The images are displayed in their original resolution or shrunk down to the configured height.<br><br><strong>Cropped:</strong> The images are scaled to the current CMS page's width. Any vertical overflow is cropped to the configured height.",
+              "navigationArrows": "Arrow navigation",
+              "navigationPositionNone": "None",
+              "navigationPositionInside": "Inside",
+              "navigationPositionOutside": "Outside"
+            },
+            "placeholder": {
+              "enterMinHeight": "Enter a minimum height..."
+            },
+            "options": {
+              "imageText": "Image + text",
+              "image": "Image",
+              "text": "Text",
+              "button": "Button",
+              "solid": "Solid",
+              "dotted": "Dotted",
+              "dashed": "Dashed",
+              "over-image": "Over image",
+              "next-to-image": "Next to image",
+              "fontFamilyBase": "Text font",
+              "fontFamilyHeadline": "Headline font",
+              "fw100": "Thin - 100",
+              "fw200": "Extra Light - 200",
+              "fw300": "Light - 300",
+              "fw400": "Regular - 400",
+              "fw500": "Medium - 500",
+              "fw600": "Semi-bold - 600",
+              "fw700": "Bold - 700",
+              "fw800": "Extra Bold - 800",
+              "fw900": "Black - 900",
+              "none": "None",
+              "showArrow": "Show arrow",
+              "distanceArrow": "Arrow animation",
+              "imageZoom": "Image zoom",
+              "toTop": "To top",
+              "toRight": "To right",
+              "toBottom": "To bottom",
+              "toLeft": "To left"
+            }
+          }
+        }
+      }
+    }
+  }
+}

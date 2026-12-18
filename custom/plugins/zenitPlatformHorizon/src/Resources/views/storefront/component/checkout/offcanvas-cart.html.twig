@@ -1,0 +1,166 @@
+{% sw_extends '@Storefront/storefront/component/checkout/offcanvas-cart.html.twig' %}
+
+{% block utilities_offcanvas_close %}
+    {% set isCartNotEmpty = (page.cart.lineItems|length > 0) %}
+
+    <h4 data-id="off-canvas-headline"
+        class="offcanvas-title"
+        {% if isCartNotEmpty %}
+            aria-label="{{ 'checkout.cartHeader'|trans|sw_sanitize }} - {{ 'checkout.itemCounter'|trans({'%count%': checkoutItemCounter})|striptags }}"
+        {% endif %}
+    >
+        {# shopware-block: fe796177e0281e29ef9bcf7491a613c65286cf50609eb873056483f5ee4706cc@v6.6.6.1 #}
+        {% block utilities_offcanvas_close_text %}
+            {{ 'checkout.cartHeader'|trans|sw_sanitize }}
+
+            {# shopware-block: 8ecac4eb4f054083de01183d27349a915915881656f8688456b779522762f2dd@v6.7.0.0-rc2 #}
+            {% block component_offcanvas_cart_header_item_counter %}
+                {% if isCartNotEmpty %}
+                    {% set cartItemCount = 0 %}
+
+                    {% if theme_config('zen-cart-count-type') == 'products' %}
+                        {% for lineItem in page.cart.lineItems %}
+                            {% set cartItemCount = (cartItemCount + (lineItem.quantity ?? 0)) %}
+                        {% endfor %}
+                    {% else %}
+                        {% set cartItemCount = page.cart.lineItems|length %}
+                    {% endif %}
+
+                    <span class="badge rounded-pill">
+                        {{ cartItemCount }}
+                    </span>
+                {% endif %}
+            {% endblock %}
+        {% endblock %}
+    </h4>
+
+    <button class="btn offcanvas-close js-offcanvas-close stretched-link" aria-label="{{ 'checkout.continueShopping'|trans|striptags }}">
+        {# shopware-block: b4554de29e04f4eac12fc0715d5136335e3ee5f4866e57c605ed125f2460d772@v6.6.9.0 #}
+        {% block utilities_offcanvas_close_icon %}
+            {% sw_icon 'x' style { size: 'md' } %}
+        {% endblock %}
+    </button>
+{% endblock %}
+
+{# shopware-block: 29d82c6e2dfbe04cdf8b14d74f071e3f5c0b367f56b4eaf889b7efdc9e8cb0bb@v6.7.0.0-rc2 #}
+{% block component_offcanvas_cart %}
+    {% set isCartNotEmpty = (page.cart.lineItems|length > 0) %}
+
+    {# ... @zenit - added offcanvasCartClasses to control offcanvas-cart-scroll functionality #}
+    {% set offcanvasCartClasses = [] %}
+    {% set offcanvasCartClasses = (page.extensions.SwagAmazonPayButton is not null or expressSettings.offCanvasEnabled) ? ['offcanvas-cart-btns']|merge(offcanvasCartClasses) : ['offcanvas-cart-scroll']|merge(offcanvasCartClasses) %}
+
+    <div class="offcanvas-cart {{ offcanvasCartClasses|join(' ') }}">
+        {# ... @zenit - removed block component_offcanvas_cart_header #}
+
+        {{ sw_block('component_offcanvas_cart_flashbags') }}
+
+        {% if isCartNotEmpty %}
+            {{ sw_block('component_offcanvas_cart_items') }}
+        {% else %}
+            {{ sw_block('component_offcanvas_cart_empty') }}
+        {% endif %}
+
+        {% if isCartNotEmpty %}
+            {{ sw_block('component_offcanvas_summary') }}
+        {% endif %}
+
+        {{ sw_block('component_offcanvas_cart_actions') }}
+    </div>
+
+    {{ sw_block('component_offcanvas_cart_hidden_line_items_information') }}
+{% endblock %}
+
+{# shopware-block: 3a437100b578460cc3bafe40d95371808e5d10094b580508c75d6952535b0b8a@v6.7.0.0-rc2 #}
+{% block component_offcanvas_cart_items %}
+    {{ sw_block('zen_offcanvas_cart_add_product') }}
+
+    {{ parent() }}
+{% endblock %}
+
+{# shopware-block: 67c88de61a7c9d0133fd951f606ab254855d20e504d6fa586c05c4d9f333f7a9@v6.6.6.1 #}
+{% block component_offcanvas_cart_empty %}
+    {{ sw_block('zen_offcanvas_cart_add_product') }}
+
+    {{ parent() }}
+{% endblock %}
+
+{% block zen_offcanvas_cart_add_product %}
+    {% if theme_config('zen-cart-product-number-input-offcanvas') == 'always'
+    or (theme_config('zen-cart-product-number-input-offcanvas') == 'filled' and page.cart.lineItems is not empty) %}
+
+        {% set labelPrefix = 'checkout.cartTitle' %}
+        {% set label = 'checkout.addProductLabel' %}
+
+        <div class="cart-add-product-container">
+            <form action="{{ path('frontend.checkout.product.add-by-number') }}"
+                  class="cart-add-product"
+                  data-zen-add-by-number-offcanvas="true"
+                  method="post">
+
+                {% block zen_offcanvas_cart_add_product_input_group %}
+                    <div class="input-group">
+                        {% block zen_offcanvas_cart_add_product_label %}
+                            <label class="visually-hidden" for="addProductInput-offcanvas">
+                                {{ 'checkout.addProductLabel'|trans|sw_sanitize }}
+                            </label>
+                        {% endblock %}
+
+                        {% block zen_offcanvas_cart_add_product_input %}
+                            <input type="text"
+                                   name="number"
+                                   class="form-control"
+                                   id="addProductInput-offcanvas"
+                                   placeholder="{{ 'checkout.addProductPlaceholder'|trans|striptags }}"
+                                   aria-label="{{ labelPrefix|trans|striptags }} {{ label|trans|striptags }}"
+                                   aria-describedby="addProductButton"
+                                   required="required">
+                        {% endblock %}
+
+                        {% block zen_offcanvas_cart_add_product_submit %}
+                            <button class="btn btn-secondary"
+                                    type="submit"
+                                    id="addProductButton">
+                                {% sw_icon 'checkmark' %}
+                            </button>
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+            </form>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: eb1c121ad94e1df2b98b558ac95bf048be30a64304e840f3c1c816eeaa8b1950@v6.7.3.1 #}
+{% block component_offcanvas_cart_actions_promotion %}
+    {% set showPromotion = theme_config('zen-cart-offcanvas-actions-promotion-input') %}
+
+    {% if showPromotion %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: c23e3e2101509147797be64b523f463e517391ad1355aa7fce3407ba500a0824@v6.7.3.1 #}
+{% block component_offcanvas_cart_actions_promotion_form %}
+    {# ... @zenit - added class form-group to enable floating labels #}
+    <form action="{{ path('frontend.checkout.promotion.add') }}"
+          class="offcanvas-cart-promotion-form js-offcanvas-cart-add-promotion form-group"
+          method="post">
+        {{ sw_block('component_offcanvas_cart_actions_promotion_redirect') }}
+
+        {{ sw_block('component_offcanvas_cart_actions_promotion_label') }}
+
+        {{ sw_block('component_offcanvas_cart_actions_promotion_input_group') }}
+    </form>
+{% endblock %}
+
+{# shopware-block: bbbfbb4bf758c9a7bfc0da6143e69941c87a5b39cb31d30f6dd70d24b513dea4@v6.6.9.0 #}
+{% block component_offcanvas_cart_actions_promotion_submit %}
+    {# ... @zenit - change btn-outline-secondary to btn-secondary #}
+    <button class="btn btn-secondary offcanvas-cart-promotion-button"
+            type="submit"
+            id="addPromotionOffcanvasCart"
+            aria-labelledby="addPromotionOffcanvasCartInput">
+        {% sw_icon 'checkmark' %}
+    </button>
+{% endblock %}

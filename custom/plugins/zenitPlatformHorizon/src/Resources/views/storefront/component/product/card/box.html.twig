@@ -1,0 +1,156 @@
+{% sw_extends '@Storefront/storefront/component/product/card/box.html.twig' %}
+
+{# shopware-block: 4bb70c62463892709667d8d153294274f29c5680dba14fd11c950ffbebdd8887@v6.6.6.1 #}
+{% block component_product_box_include %}
+    {# Includes a custom product-box template defined by the layout variable.
+       The standard template is used if no custom layout is set. #}
+
+    {% if layout is empty %}
+        {% set layout = 'standard' %}
+    {% endif %}
+
+    {# ... @zenit -  set fallback image size for every viewport #}
+    {% set sizes = {
+        xs: '500px',
+        sm: '315px',
+        md: '390px',
+        lg: '350px',
+        xl: '280px'
+    } %}
+
+    {% if layout == 'image' %}
+        {% set sizes = {
+            xs: '500px',
+            sm: '500px',
+            md: '390px',
+            lg: '350px',
+            xl: '280px'
+        } %}
+    {% endif %}
+
+    {# ... @zenit - set custom image size for every viewport #}
+    {% if theme_config('zen-product-listing-card-img-sizes-custom') is same as true %}
+        {% set sizes = {
+            xs: "#{theme_config('zen-product-listing-card-img-size-xs')}px",
+            sm: "#{theme_config('zen-product-listing-card-img-size-sm')}px",
+            md: "#{theme_config('zen-product-listing-card-img-size-md')}px",
+            lg: "#{theme_config('zen-product-listing-card-img-size-lg')}px",
+            xl: "#{theme_config('zen-product-listing-card-img-size-xl')}px",
+        } %}
+    {% elseif element.type == 'product-box' %}
+        {% set sizes = {
+            xs: '500px',
+            sm: '315px',
+            md: '390px',
+            lg: '350px',
+            xl: '401px'
+        } %}
+    {% else %}
+        {# ... @zenit - calculating the block margins #}
+        {% if block.marginLeft is empty or block.marginLeft == 'auto' %}
+            {% set blockMarginsMobile = (theme_config('zen-layout-container-spacing-left') * 0.5 + theme_config('zen-layout-container-spacing-right') * 0.5) > 40 ?: 40 %}
+            {% set blockMargins = theme_config('zen-layout-container-spacing-left') + theme_config('zen-layout-container-spacing-right') %}
+        {% else %}
+            {% set blockMarginsMobile = block.marginLeft|number_format + block.marginRight|number_format %}
+            {% set blockMargins = blockMarginsMobile %}
+        {% endif %}
+
+        {# ... @zenit - set the biggest possible container width
+            before next breakpoint e.g. 576 - 1 Pixel #}
+        {% set breakpointDownXS = (theme_config('breakpoint.sm') - 1) %}
+        {% set breakpointDownSM = (theme_config('breakpoint.md') - 1) %}
+        {% set breakpointDownMD = (theme_config('breakpoint.lg') - 1) %}
+        {% set breakpointDownLG = (theme_config('breakpoint.xl') - 1) %}
+        {% set breakpointDownXL = theme_config("zen-layout-container-width")|default(1400) %}
+
+        {# ... @zenit - sidebar sections #}
+        {% if section.type == 'sidebar' %}
+            {% set breakpointDownLG = breakpointDownLG * 0.666666666667 %}
+            {% set breakpointDownXL = breakpointDownXL * 0.75 %}
+        {% endif %}
+
+        {# ... @zenit - calculate the available content widths from
+            breakpointDowns, blockMargins and layout paddings #}
+        {% set widthXS = breakpointDownXS - blockMarginsMobile - (theme_config('zen-layout-padding-left-mobile') * 0.25) - (theme_config('zen-layout-padding-right-mobile') * 0.25) %}
+        {% set widthSM = breakpointDownSM - blockMarginsMobile - (theme_config('zen-layout-padding-left-mobile') * 0.5) - (theme_config('zen-layout-padding-right-mobile') * 0.5) %}
+        {% set widthMD = breakpointDownMD - blockMarginsMobile - theme_config('zen-layout-padding-left-mobile') - theme_config('zen-layout-padding-right-mobile') %}
+        {% set widthLG = breakpointDownLG - blockMargins - (theme_config('zen-layout-padding-left') * 0.5) - (theme_config('zen-layout-padding-right') * 0.5) %}
+        {% set widthXL = breakpointDownXL - blockMargins %}
+        {% set gutter = theme_config('zen-product-listing-card-padding') %}
+
+        {# ... @zenit - different cols calculation for product sliders based on elMinWidth #}
+        {% if element.type == 'product-slider' and sliderConfig.elMinWidth.value %}
+            {% set listingCols = {
+                XS: widthXS / (sliderConfig.elMinWidth.value|number_format + gutter),
+                SM: widthSM / (sliderConfig.elMinWidth.value|number_format + gutter),
+                MD: widthMD / (sliderConfig.elMinWidth.value|number_format + gutter),
+                LG: widthLG / (sliderConfig.elMinWidth.value|number_format + gutter),
+                XL: widthXL / (sliderConfig.elMinWidth.value|number_format + gutter)
+            } %}
+        {% endif %}
+
+        {# ... @zenit - prevent warning division by zero, if sliderConfig.elMinwidth is higher than width #}
+        {% set listingCols = {
+            XS: (listingCols.XS >= 1) ? listingCols.XS : 1,
+            SM: (listingCols.SM >= 1) ? listingCols.SM : 1,
+            MD: (listingCols.MD >= 1) ? listingCols.MD : 1,
+            LG: (listingCols.LG >= 1) ? listingCols.LG : 1,
+            XL: (listingCols.XL >= 1) ? listingCols.XL : 1
+        } %}
+
+        {# ... @zenit - calculates sizes by configurated product listing columns #}
+        {% if listingCols.XS and listingCols.SM and listingCols.MD and listingCols.LG and listingCols.XL and gutter is not null %}
+            {% set sizeXS = widthXS / listingCols.XS|round(0,'floor') - (gutter * (listingCols.XS - 1) / listingCols.XS) %}
+            {% set sizeSM = widthSM / listingCols.SM|round(0,'floor') - (gutter * (listingCols.SM - 1) / listingCols.SM) %}
+            {% set sizeMD = widthMD / listingCols.MD|round(0,'floor') - (gutter * (listingCols.MD - 1) / listingCols.MD) %}
+            {% set sizeLG = widthLG / listingCols.LG|round(0,'floor') - (gutter * (listingCols.LG - 1) / listingCols.LG) %}
+            {% set sizeXL = widthXL / listingCols.XL|round(0,'floor') - (gutter * (listingCols.XL - 1) / listingCols.XL) %}
+
+            {# ... @zenit - consider portrait images, because the width of the thumbnail is less than the
+                calculated thumbnail specification #}
+            {% set imageAspectRatio = theme_config('zen-product-listing-card-img-padding') / 100 %}
+            {% set imageHeight = theme_config('zen-product-listing-card-img-height')|intval %}
+            {% set imageWidth = theme_config('zen-product-listing-card-img-width')|intval %}
+
+            {% if imageHeight > 0 and imageWidth > 0 %}
+                {% set imageAspectRatio = imageHeight / imageWidth %}
+            {% endif %}
+
+            {% if imageAspectRatio > 1 %}
+                {% set sizeXS = sizeXS * imageAspectRatio %}
+                {% set sizeSM = sizeSM * imageAspectRatio %}
+                {% set sizeMD = sizeMD * imageAspectRatio %}
+                {% set sizeLG = sizeLG * imageAspectRatio %}
+                {% set sizeXL = sizeXL * imageAspectRatio %}
+            {% endif %}
+
+            {% set sizes = {
+                xs: "#{sizeXS}px",
+                sm: "#{sizeSM}px",
+                md: "#{sizeMD}px",
+                lg: "#{sizeLG}px",
+            } %}
+
+            {# ... @zenit - set image size for largest viewport depending on the cms block sizing mode (boxed or full-width) #}
+            {% if section.sizingMode == 'full_width' %}
+                {% set container = 100 %}
+                {% set sizes = sizes|merge({ xl: (container / listingCols.XL)|round(0, 'ceil') ~'vw'}) %}
+            {% else %}
+                {% set sizes = sizes|merge({ xl: "#{sizeXL}px"}) %}
+            {% endif %}
+        {% endif %}
+    {% endif %}
+
+    {% if layout == 'standard' %}
+        {% sw_include '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
+    {% elseif layout == 'image' %}
+        {% sw_include '@Storefront/storefront/component/product/card/box-image.html.twig' %}
+    {% elseif layout == 'minimal' %}
+        {% sw_include '@Storefront/storefront/component/product/card/box-minimal.html.twig' %}
+    {% elseif layout == 'wishlist' %}
+        {% sw_include '@Storefront/storefront/component/product/card/box-wishlist.html.twig' %}
+    {% else %}
+        {% set template = "@Storefront/storefront/component/product/card/box-" ~ layout ~ '.html.twig' %}
+        {% sw_include template ignore missing %}
+    {% endif %}
+{% endblock %}

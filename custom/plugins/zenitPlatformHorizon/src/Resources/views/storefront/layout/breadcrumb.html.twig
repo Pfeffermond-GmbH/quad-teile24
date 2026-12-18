@@ -1,0 +1,78 @@
+{% sw_extends '@Storefront/storefront/layout/breadcrumb.html.twig' %}
+
+{# shopware-block: 5f4d9eb72247ff74d90f06becf5f260a786335bdfc1a5e40756bfff3f94a43ef@v6.7.2.0 #}
+{% block layout_breadcrumb_list %}
+    {% if not cmsBreadcrumbs %}
+        <div class="breadcrumb-container">
+            <div class="container">
+                <div class="breadcrumb-wrap{% if not cmsBreadcrumbs %} base-breadcrumb{% endif %} justify-content-{{ theme_config('zen-breadcrumbs-align')|replace({'flex-': ''}) }}">
+    {% endif %}
+
+    <ol class="breadcrumb"
+        itemscope
+        itemtype="https://schema.org/BreadcrumbList">
+
+        {# ... @zenit - add pretext #}
+        {% block zen_layout_breadcrumb_list_pretext %}
+            {% if theme_config('zen-breadcrumbs-pretext') %}
+                <li class="breadcrumb-pretext">
+                    <span class="breadcrumb-title">{{ 'zentheme.layout.breadcrumbs.pretext'|trans|sw_sanitize }}</span>
+                </li>
+            {% endif %}
+        {% endblock %}
+
+        {# ... @zenit - add home link #}
+        {% block zen_layout_breadcrumb_list_home %}
+            {% if theme_config('zen-breadcrumbs-home') %}
+                {% set homeLabel = context.salesChannel.translated.homeName|default( 'general.homeLink'|trans) %}
+
+                <li class="breadcrumb-item home-link"
+                    itemprop="itemListElement"
+                    itemscope
+                    itemtype="https://schema.org/ListItem">
+
+                    <a href="{{ path('frontend.home.page') }}"
+                       class="breadcrumb-link{% if controllerAction is same as('home') %} is-active{% endif %}"
+                       title="{{ homeLabel|striptags }}"
+                       itemprop="item">
+                        <link itemprop="url"
+                              href="{{ path('frontend.home.page') }}">
+                        <span class="breadcrumb-title" itemprop="name">{{ homeLabel|sw_sanitize }}</span>
+                    </a>
+                    <meta itemprop="position" content="0">
+                </li>
+
+                {# @deprecated tag:v6.8.0 - Block will be removed, the separator has been moved to a CSS only solution - Extend the `layout_breadcrumb_list_item` block if needed #}
+                {{ sw_block('layout_breadcrumb_placeholder') }}
+            {% endif %}
+        {% endblock %}
+
+        {% for breadcrumbCategory in breadcrumbCategories %}
+            {% set key = breadcrumbCategory.id %}
+            {% set name = breadcrumbCategory.translated.name %}
+            {% set categoryUrl = breadcrumbCategory.seoUrl %}
+
+            {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'breadcrumbCategory.seoUrl' #}
+            {% set categoryUrl = categoryUrl is defined and categoryUrl ? categoryUrl : category_url(breadcrumbCategory) %}
+
+            {{ sw_block('layout_breadcrumb_list_item') }}
+
+            {# @deprecated tag:v6.8.0 - Block will be removed, the separator has been moved to a CSS only solution - Extend the `layout_breadcrumb_list_item` block if needed #}
+            {# shopware-block: 25a1d3321aa65ef044cdaef6ed7f9b999366604bdb555c5efe4977a9895452d0@v6.7.2.0 #}
+            {% block layout_breadcrumb_placeholder %}
+                {% if key != breadcrumbKeys|last %}
+                    {# ... @zenit - change div to li #}
+                    <li class="breadcrumb-placeholder" aria-hidden="true">
+                        {% sw_icon 'arrow-medium-right' style { size: 'fluid', pack: 'solid' } %}
+                    </li>
+                {% endif %}
+            {% endblock %}
+        {% endfor %}
+    </ol>
+
+    {% if not cmsBreadcrumbs %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}

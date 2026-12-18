@@ -1,0 +1,12 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenCode": {
+                "label": "Code",
+                "preview": {
+                    "label": "HTML/Twig, CSS, JS"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,29 @@
+.product-detail-headline,
+.cms-block-product-heading {
+    .product-detail-reviews {
+        margin-bottom: 0;
+    }
+
+    .product-review-rating {
+        display: inline-block;
+        white-space: nowrap; // Safari fix
+    }
+}
+
+.product-detail-review-filter {
+    --#{$prefix}gutter-x: #{$grid-gutter-width * .5};
+}
+
+.product-detail-review-progressbar-container {
+    @include border-radius($zen-layout-element-radius * 1px);
+}
+
+.product-detail-review-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacer-sm;
+
+    .product-detail-review-cancel {
+        margin: 0;
+    }
+}

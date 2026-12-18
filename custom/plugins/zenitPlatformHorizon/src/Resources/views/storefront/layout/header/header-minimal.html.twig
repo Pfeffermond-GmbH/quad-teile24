@@ -1,0 +1,53 @@
+{% sw_extends '@Storefront/storefront/layout/header/header-minimal.html.twig' %}
+
+{# shopware-block: 1bdd49a9a7b29d98090577e49733b8079b3dc8dc900082dc082f4cd1a834f15a@v6.6.6.1 #}
+{% block layout_header %}
+    {% if theme_config('zen-logo-position') == 'left' %}
+        {% set minimalLogoClasses =                        'order-1 col-6 col-md-4' %}
+        {% set minimalContactClasses =                     'order-2 col-md-4 py-2 justify-content-center text-center' %}
+        {% set minimalButtonClasses =                      'order-3 col-6 col-md-4' %}
+        {% set minimalButtonTextClasses =                  'd-none d-sm-inline-block' %}
+    {% elseif theme_config('zen-logo-position') == 'center' %}
+        {% set minimalLogoClasses =                        'order-2 col-12 col-md-4 justify-content-center' %}
+        {% set minimalContactClasses =                     'order-1 col-md-4 py-2' %}
+        {% set minimalButtonClasses =                      'order-3 col-12 col-md-4 justify-content-center justify-content-md-end' %}
+        {% set minimalButtonTextClasses =                  '' %}
+    {% elseif theme_config('zen-logo-position') == 'right' %}
+        {% set minimalLogoClasses =                        'order-3 col-6 col-md-4 justify-content-end' %}
+        {% set minimalContactClasses =                     'order-2 col-md-4 py-2 justify-content-center text-center' %}
+        {% set minimalButtonClasses =                      'order-1 col-6 col-md-4 justify-content-start' %}
+        {% set minimalButtonTextClasses =                  'd-none d-sm-inline-block' %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}
+
+{# shopware-block: fbf9ca326b921ab6572ac7a6e8948077b562734e6ab7153fac4c83f3e4f0f182@v6.6.6.1 #}
+{% block layout_header_minimal_logo %}
+    <div class="header-minimal-logo {{ minimalLogoClasses }}">
+        {% sw_include '@Storefront/storefront/layout/header/logo.html.twig' %}
+    </div>
+{% endblock %}
+
+{# shopware-block: 62409e3e9df19f2a8bac262b209c2605f9cb61fa6e2073d0a2cd4117a4f9de1c@v6.6.6.1 #}
+{% block layout_header_minimal_contact %}
+    <div class="header-minimal-contact {{ minimalContactClasses }}">
+        {{ 'header.supportInfo'|trans|sw_sanitize }}
+    </div>
+{% endblock %}
+
+{# shopware-block: b430f3ab85b73df415eeb9828725a04cb5ec348c7e5eaea5c1b2ddcfb11e8c91@v6.6.6.1 #}
+{% block layout_header_minimal_button %}
+    <div class="header-minimal-back-to-shop {{ minimalButtonClasses }}">
+        {#  ... @zenit -  removed `.btn-outline-primary`, add icon, add span, add `minimalButtonTextClasses` #}
+        <a href="{{ path('frontend.home.page') }}"
+           class="btn header-minimal-back-to-shop-button"
+           title="{{ 'checkout.finishButtonBackToShop'|trans|striptags }}">
+            {% sw_icon 'arrow-medium-left' style {
+                size: 'sm',
+                pack: 'solid'
+            } %}
+            <span class="{{ minimalButtonTextClasses }}">{{ 'checkout.finishButtonBackToShop'|trans|striptags }}</span>
+        </a>
+    </div>
+{% endblock %}

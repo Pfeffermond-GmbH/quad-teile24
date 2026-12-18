@@ -1,0 +1,59 @@
+{% block layout_header_actions_service_menu_widget %}
+    {% set serviceNavigation = context.context.extensions['zenitPlatformHorizon'].serviceNavigation ?? context.context.extensions['horizonServiceNavigation'] %}
+
+    {% if serviceNavigation.children is not empty %}
+        {% if position is empty %}
+            {% set position = 'top-bar' %}
+        {% endif %}
+
+        {% set prefix = position == 'top-bar' ? 'top-bar' : 'service-menu'%}
+
+        <div class="top-bar-nav-item top-bar-menu">
+            {% block layout_header_actions_service_menu_list %}
+                <div class="service-menu dropdown">
+                    {% if position in ['top-bar', 'header-actions'] %}
+                        <button class="btn dropdown-toggle top-bar-nav-btn"
+                                type="button"
+                                id="serviceMenuDropdown-{{ position }}"
+                                data-bs-toggle="dropdown"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                                aria-label="{{ 'zentheme.header.serviceNavigationTriggerAriaLabel'|trans|sw_sanitize }}">
+                            {% sw_icon 'help' style { size: 'sm' } %}
+                            <span class="top-bar-nav-text">{{ 'header.indexLinkService'|trans|sw_sanitize }}</span>
+                        </button>
+                    {% endif %}
+                    {% block layout_header_actions_service_menu_items %}
+                        {% set positions = ['top-bar-offcanvas', 'navigation-offcanvas'] %}
+
+                        {# ... @zenit - add shadow #}
+                        <ul class="{{- prefix -}}-list dropdown-menu {% if position not in positions %}dropdown-menu-right shadow{% endif %}"
+                            {% if position in positions %}
+                                aria-label="{{ 'zentheme.header.serviceNavigationAriaLabel'|trans|sw_sanitize }}"
+                            {% else %}
+                                aria-labelledby="serviceMenuDropdown-{{ position }}"
+                            {% endif %}
+                        >
+                            {% for category in serviceNavigation.children %}
+                                {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
+                                {% set categoryUrl = category.seoUrl is defined and category.seoUrl ? category.seoUrl : category_url(category) %}
+                                {% set openInNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
+
+                                <li class="{{- prefix -}}-list-item">
+                                    <a class="{{- prefix -}}-link dropdown-item"
+                                       href="{{ categoryUrl }}"
+                                       {% if openInNewTab %}
+                                           target="_blank"
+                                       {% endif %}
+                                       title="{{ category.translated.name }}">
+                                        {{ category.translated.name }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% sw_extends '@Storefront/storefront/section/cms-section-sidebar.html.twig' %}
+
+{# shopware-block: 83dbf53e84a8671365b2f0cb135530ef910aec6401118be5113f1366c01bc254@v6.7.0.0-rc2 #}
+{% block page_content_section_sidebar %}
+    {% set sectionMobileBehaviorClass = 'cms-section-sidebar-mobile-' ~ section.mobileBehavior %}
+    {# ludtwig-ignore twig-hash-key-no-quotes #}
+    {% set layout = section.sizingMode ? section.sizingMode|replace({'_': '-'}) : 'container' %}
+
+    <div class="cms-section-sidebar {{ sectionMobileBehaviorClass }} {{ layout }}">
+        {% block page_content_section_sidebar_row %}
+            {# ... @zenit - add no-gutters #}
+            <div class="row g-0">
+
+                {% set sidebarBlocks = section.blocks.filterBySectionPosition('sidebar') %}
+                {% set mainContentBlocks = section.blocks.filterBySectionPosition('main') %}
+
+                {# shopware-block: 1ddeee894a14fed94f5097007d5fadb1803c2f7c254a900319b1ddbdd8a17712@v6.7.0.0-rc2 #}
+                {% block section_sidebar_content %}
+                    {% set stickySidebar = theme_config('zen-sidebar-sticky') %}
+                    {% set stickySidebarForced = theme_config('zen-sidebar-sticky-forced') %}
+
+                    {# ... @zenit - sticky js options #}
+                    {% set stickyOptions = {
+                        forced: stickySidebarForced,
+                        checkHeight: false
+                    } %}
+
+                    <div class="cms-section-sidebar-sidebar-content col-lg-4 col-xl-3">
+                        {% if stickySidebar %}
+                            <div class="cms-section-sidebar-sidebar-content-inner"
+                                 data-zen-sticky="true"
+                                 data-zen-sticky-options="{{ stickyOptions|json_encode }}"
+                            >
+                        {% endif %}
+
+                            {% for block in sidebarBlocks %}
+                                {{ sw_block('section_sidebar_content_block') }}
+                            {% endfor %}
+
+                        {% if stickySidebar %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endblock %}
+
+                {{ sw_block('section_main_content') }}
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% block block_zen_grid_4_4_4 %}
+    {% block block_zen_grid_4_4_4_inner %}
+        {% sw_include '@zenitPlatformHorizon/storefront/block/cms-block-zen-grid.html.twig' with {
+            elements: block.slots,
+            cols: {
+                md: [4,4,4]
+            },
+            columns: 3
+        } %}
+    {% endblock %}
+{% endblock %}

@@ -1,0 +1,37 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-category-listing {
+    &.is-inline {
+        .sw-cms-preview-zen-category-listing__box {
+            display: flex;
+            align-items: center;
+            border: 1px solid $color-gray-200;
+            padding: 4px;
+            height: 40px;
+        }
+
+        .sw-cms-preview-zen-category-listing__img {
+            flex: 0 1 auto;
+            border-radius: 3px;
+        }
+
+        .sw-cms-preview-zen-category-listing__label-container {
+            display: flex;
+            flex-direction: column;
+            position: static;
+            transform: translateX(0%);
+            border-radius: 0;
+            padding: 8px 8px;
+            justify-content: center;
+            max-width: 50%;
+        }
+
+        .sw-cms-preview-zen-category-listing__text {
+            margin: 1px 0;
+
+            ~.sw-cms-preview-zen-category-listing__text {
+                margin-left: 0;
+            }
+        }
+    }
+}

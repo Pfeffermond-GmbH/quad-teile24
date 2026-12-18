@@ -1,0 +1,50 @@
+{% sw_extends '@Storefront/storefront/layout/header/search-suggest.html.twig' %}
+
+{# shopware-block: e6e17a867277f93e72215acc7033ae593c9b9f5d3cca4496c832cf94cf72f4e5@v6.7.1.0 #}
+{% block layout_search_suggest_container %}
+    {# ... @zenit - add wrapping .search-suggest-container container #}
+    <div class="search-suggest-container">
+        <ul class="search-suggest-list"
+            id="search-suggest-listbox"
+            aria-label="{{ 'header.searchDropdownTitle'|trans|striptags }}"
+            role="listbox">
+            {{ sw_block('layout_search_suggest_results') }}
+
+            {{ sw_block('layout_search_suggest_result_total') }}
+        </ul>
+    </div>
+{% endblock %}
+
+{# shopware-block: 4f34c2e69da1c697508d47b2a5e5750b8df269666ce95ed62a1672c7aaef6efa@v6.7.0.0-rc2 #}
+{% block layout_search_suggest_result_total_result %}
+    <li class="js-result search-suggest-total" role="option">
+        {# ... @zenit - changed class g-0 to g-2 #}
+        <div class="row align-items-center g-2">
+
+            {# ... @zenit - changed order of layout_search_suggest_result_total_count and layout_search_suggest_result_total_link #}
+            {# shopware-block: 10ec7b0c27de77dd320902e348693a9c9a37e7b26bc28ed5eb474d0fa8dfd057@v6.7.0.0-rc2 #}
+            {% block layout_search_suggest_result_total_count %}
+                <div class="col search-suggest-total-count" id="search-suggest-result-info">
+                    {{ 'header.searchResults'|trans({
+                        '%count%': page.searchResult.total,
+                    })|sw_sanitize }}
+                </div>
+            {% endblock %}
+
+            {# shopware-block: 3caf04d7a8c9647092a8bebfc3826c8a3e905238d12766c6ec6d98d6b8f0fdb2@v6.6.7.0 #}
+            {% block layout_search_suggest_result_total_link %}
+                <div class="col-auto">
+                    {# ... @zenit - added classes `btn btn-primary btn-sm` #}
+                    <a href="{{ path('frontend.search.page') }}?search={{ page.searchTerm }}"
+                       title="{{ 'header.searchAllResults'|trans|striptags }}"
+                       aria-label="{{ 'header.searchAllResults'|trans|striptags }}"
+                       class="search-suggest-total-link btn btn-primary btn-sm">
+                        {# ... @zenit - changed arrow icon and order #}
+                        {{ 'header.searchAllResults'|trans|sw_sanitize }}
+                        {% sw_icon 'arrow-right' style { size: 'xs' } %}
+                    </a>
+                </div>
+            {% endblock %}
+        </div>
+    </li>
+{% endblock %}

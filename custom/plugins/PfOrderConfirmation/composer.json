@@ -1,0 +1,27 @@
+{
+    "name": "pf/order-confirmation",
+    "description": "Adds Order Confirmation Document",
+    "type": "shopware-platform-plugin",
+    "version": "1.1.0",
+    "license": "MIT",
+    "require": {
+        "shopware/core": "^6.7"
+    },
+    "extra": {
+        "shopware-plugin-class": "Pf\\OrderConfirmation\\PfOrderConfirmation",
+        "label": {
+            "de-DE": "Auftragsbestätigung",
+            "en-GB": "Order Confirmation"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Pf\\OrderConfirmation\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Pf\\OrderConfirmation\\Tests\\": "tests/"
+        }
+    }
+}

@@ -1,0 +1,311 @@
+/*
+Navigation flyout
+==============================================
+Custom styling for navigation flyout which opens on hover over the main navigation.
+*/
+
+@if $zen-header-style == "single-line" or ($zen-header-style != "single-line" and $zen-layout-style == "full-width-boxed") {
+    .is-flyout-fullscreen {
+        .navbar {
+            .main-navigation-item.flyout {
+                .dropdown-menu {
+                    position: fixed;
+                    top: var(--flyout-top, auto);
+                    left: ($zen-layout-padding-left-mobile * .25px);
+                    right: ($zen-layout-padding-right-mobile * .25px);
+
+                    @if $zen-header-style != "single-line" or
+                    ($zen-header-style == "single-line" and $zen-layout-style != "boxed" and $zen-layout-style != "full-width-boxed") {
+                        --#{$prefix}dropdown-border-radius: 0;
+                        --#{$prefix}dropdown-inner-border-radius: 0;
+                    }
+
+                    @if $zen-header-style != "single-line" {
+                        max-width: none;
+                    }
+
+                    @include media-breakpoint-up(sm) {
+                        left: ($zen-layout-padding-left-mobile * .5px);
+                        right: ($zen-layout-padding-right-mobile * .5px);
+                    }
+
+                    @include media-breakpoint-up(md) {
+                        left: ($zen-layout-padding-left-mobile * 1px);
+                        right: ($zen-layout-padding-right-mobile * 1px);
+                    }
+
+                    @include media-breakpoint-up(lg) {
+                        left: ($zen-layout-padding-left * .5px);
+                        right: ($zen-layout-padding-right * .5px);
+                    }
+
+                    @include media-breakpoint-up(xl) {
+                        left: ($zen-layout-padding-left * 1px);
+                        right: ($zen-layout-padding-right * 1px);
+                    }
+                }
+            }
+        }
+    }
+}
+
+.navbar {
+    position: static;
+    padding: 0;
+
+    .main-navigation-item.flyout {
+        // Defines the visual appearance of the flyout:
+        // 'full-width' → the flyout fills the width from edge to edge
+        $flyout-full-width: if($zen-flyout-navigation-full-width == 1 and $zen-layout-padding-right == 0 and $zen-layout-padding-left == 0, true, false);
+
+        // Defines the visual mode of the flyout:
+        // 'attached' → seamlessly docked to the main navigation (no border radius, no spacing)
+        // 'floating' → detached dropdown style with border radius and spacing
+        $flyout-attached: $zen-layout-element-radius == 0 or
+                          ($flyout-full-width == true and $zen-header-style != "single-line") or
+                          ($flyout-full-width == true and $zen-header-style == "single-line" and $zen-layout-style != "full-width-boxed") or
+                          ($flyout-full-width == false and $zen-header-style != "single-line" and $zen-layout-style != "full-width-boxed");
+
+        .dropdown-menu {
+            --#{$prefix}dropdown-padding-x: 0;
+            --#{$prefix}dropdown-padding-y: 0.5rem;
+            @if $flyout-attached {
+                --#{$prefix}dropdown-spacer: 0;
+                --#{$prefix}dropdown-border-radius: 0;
+            } @else {
+                --#{$prefix}dropdown-spacer: 0.25rem;
+                --#{$prefix}dropdown-border-radius: #{px($zen-layout-element-radius)};
+            }
+            --#{$prefix}dropdown-color: var(--bs-body-color);
+            --#{$prefix}dropdown-bg: #{$zen-flyout-navigation-bg};
+            --#{$prefix}dropdown-border-color: transparent;
+            --#{$prefix}dropdown-border-width: 0;
+            --#{$prefix}dropdown-inner-border-radius: calc(#{px($zen-layout-element-radius)} - var(--bs-border-width));
+            --#{$prefix}dropdown-divider-bg: #{$zen-flyout-navigation-color};
+            --#{$prefix}dropdown-divider-margin-y: 0.5rem;
+            --#{$prefix}dropdown-link-color: #{$zen-flyout-navigation-color};
+            --#{$prefix}dropdown-link-hover-color: #{ $zen-flyout-navigation-hover-color};
+            --#{$prefix}dropdown-link-hover-bg: transparent;
+            --#{$prefix}dropdown-link-active-color: #{$zen-flyout-navigation-hover-color};
+            --#{$prefix}dropdown-link-active-bg: transparent;
+            --#{$prefix}dropdown-link-disabled-color: #{$zen-flyout-navigation-color};
+            --#{$prefix}dropdown-item-padding-x: 1rem;
+            --#{$prefix}dropdown-item-padding-y: 0.25rem;
+            --#{$prefix}dropdown-header-color: #{$zen-flyout-navigation-bg};
+            --#{$prefix}dropdown-header-padding-x: 1rem;
+
+            left: 0;
+            right: 0;
+            width: auto;
+            margin-inline: auto;
+
+            @if $zen-layout-style == "full-width-boxed" {
+                max-width: px($zen-layout-container-width - $zen-layout-container-spacing-right - $zen-layout-container-spacing-left);
+            } @else if $zen-layout-style == "boxed" {
+                max-width: px($zen-layout-container-width);
+            }
+
+            @if $zen-flyout-navigation-animation == "swing" {
+                @extend .zen-swing-in-top-fwd;
+            } @else if $zen-flyout-navigation-animation == "slide" {
+                @extend .zen-flyout-slide-in;
+            } @else if $zen-flyout-navigation-animation == "slide-blurred" {
+                @extend .zen-flyout-slide-in-blurred;
+            } @else if $zen-flyout-navigation-animation == "fade" {
+                @extend .zen-fade-in-fwd;
+            } @else if $zen-flyout-navigation-animation == "bounce" {
+                @extend .zen-bounce-in-top;
+            }
+        }
+
+        // navigation badge
+        .navigation-flyout-link-name,
+        .navigation-flyout-category-image-name {
+            flex-wrap: wrap;
+            justify-content: center;
+            row-gap: px($zen-flyout-navigation-category-images-padding * 0.25);
+
+            @if $zen-sidebar-navigation-icon == 1 {
+                align-items: center;
+            }
+
+            > .navigation-badge {
+                background: $zen-flyout-navigation-color;
+                color: $zen-flyout-navigation-bg;
+                @include border-radius($zen-layout-button-radius * 1px);
+            }
+        }
+
+        // navigation icon
+        .navigation-flyout-link-icon-media {
+            height: rem($zen-flyout-navigation-icon-size);
+            width: rem($zen-flyout-navigation-icon-size);
+            object-fit: contain;
+            margin-right: .5rem;
+        }
+
+        @if $zen-flyout-navigation-scrollable == 1 {
+            .navigation-flyout-content {
+                max-height: vh($zen-flyout-navigation-max-height);
+                overflow-y: auto;
+                overflow-x: hidden;
+                -ms-overflow-style: none;
+                scrollbar-color: transparent transparent;
+                scrollbar-width: thin;
+                z-index: 1;
+                padding-bottom: $spacer-xl;
+
+                &::-webkit-scrollbar {
+                    width: 6px
+                }
+
+                &::-webkit-scrollbar-thumb {
+                    background-color: transparent;
+                    border-radius: 3px;
+                }
+
+                &::-webkit-scrollbar-track {
+                    background: transparent;
+                }
+
+                &:hover {
+                    scrollbar-color: rgba($zen-flyout-navigation-color, .5) transparent;
+                }
+
+                &:hover::-webkit-scrollbar-thumb {
+                    background-color: rgba($zen-flyout-navigation-color, .5);
+                }
+            }
+        }
+    }
+
+    .navigation-flyout-close {
+        @if (contrast-ratio(rgba($zen-flyout-navigation-bg, 1), $white) >= $min-contrast-ratio) {
+            background: transparent escape-svg($zen-light-close-bg) center / $btn-close-width auto no-repeat; // include transparent for button elements
+        }
+    }
+
+    .navigation-flyout-category-link {
+        a {
+            color: $zen-flyout-navigation-color;
+            font-weight: $zen-flyout-navigation-font-weight;
+
+            &:hover {
+                color: $zen-flyout-navigation-hover-color;
+            }
+
+            &:focus-visible {
+                @include focus-visible($zen-flyout-navigation-color, true);
+            }
+        }
+    }
+
+    .navigation-flyout-categories {
+        &.is-level-0 {
+            @if $zen-flyout-navigation-dynamic-cols == 1 {
+                display: block;
+                column-count: $zen-flyout-navigation-cols;
+                column-gap: $spacer;
+
+                @if $zen-flyout-navigation-full-width == 0 {
+                    &.has-navigation-flyout-teaser-image {
+                        column-count: $zen-flyout-navigation-cols - 1;
+                    }
+                }
+
+                .navigation-flyout-col {
+                    width: auto;
+                    break-inside: avoid;
+                }
+
+                > .navigation-flyout-col {
+                    // ... use padding instead of margin fixes safari bug with column-count, where .navigation-flyout-col does not vertical align correctly
+                    margin-bottom: 0;
+                    padding-bottom: $grid-gutter-width;
+
+                    &:has(.navigation-flyout-category-image) {
+                        &::before {
+                            display: none;
+                        }
+                    }
+
+                    &::before {
+                        height: auto;
+                        bottom: $grid-gutter-width; // ... because of padding instead of margin
+                    }
+                }
+            }
+
+            @if $zen-flyout-navigation-grouping == 0 {
+                > .navigation-flyout-col {
+                    &::before {
+                        display: none;
+                    }
+
+                    .navigation-flyout-link {
+                        margin-inline: 0;
+                    }
+                }
+            }
+        }
+    }
+
+    .navigation-flyout-link {
+        display: flex;
+        color: $zen-flyout-navigation-color;
+        @include font-size(px($zen-flyout-navigation-font-size));
+        margin: 0 $spacer-sm;
+
+        &:hover {
+            padding-left: 5px;
+        }
+
+        // sets cursor to default for structuring elements
+        &:not(a) {
+            cursor: default;
+        }
+
+        @if $zen-flyout-navigation-extern-link-icon  == 1 {
+            &[target=_blank] {
+                span:not(.badge)::after {
+                    content: "";
+                    display: inline-block;
+                    width: .715em;
+                    height: .715em;
+                    position: relative;
+                    margin-left: .285em;
+                    -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='%23758CA3' fill-rule='evenodd' d='M12.586 2H10a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 01-2 0V3.414l-6.793 6.793a1 1 0 11-1.414-1.414L12.586 2zM6 1a1 1 0 110 2H3a1 1 0 00-1 1v9a1 1 0 001 1h8.967a1 1 0 001-.99L13 9.99a1 1 0 112 .02l-.033 3.023a3 3 0 01-3 2.967H3a3 3 0 01-3-3V4a3 3 0 013-3h3z'/%3E%3C/svg%3E");
+                    -webkit-mask-repeat: no-repeat;
+                    -webkit-mask-size: .715em .715em;
+                    mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath fill='%23758CA3' fill-rule='evenodd' d='M12.586 2H10a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 01-2 0V3.414l-6.793 6.793a1 1 0 11-1.414-1.414L12.586 2zM6 1a1 1 0 110 2H3a1 1 0 00-1 1v9a1 1 0 001 1h8.967a1 1 0 001-.99L13 9.99a1 1 0 112 .02l-.033 3.023a3 3 0 01-3 2.967H3a3 3 0 01-3-3V4a3 3 0 013-3h3z'/%3E%3C/svg%3E");
+                    mask-repeat: no-repeat;
+                    mask-size: .715em .715em;
+                    background-color: $zen-flyout-navigation-color;
+                }
+            }
+        }
+
+        &.is-level-0 {
+            font-weight: $zen-flyout-navigation-font-weight;
+        }
+
+        &.is-level-2 {
+            @include font-size(px($zen-flyout-navigation-font-size - 2));
+        }
+
+        &.active {
+            color: $zen-flyout-navigation-hover-color;
+            font-weight: $font-weight-bold;
+        }
+
+        &:hover,
+        &:focus {
+            //color: $zen-flyout-navigation-hover-color;
+        }
+
+        &:focus-visible {
+            color: $zen-flyout-navigation-color;
+            @include focus-visible($zen-flyout-navigation-color, true);
+        }
+    }
+}

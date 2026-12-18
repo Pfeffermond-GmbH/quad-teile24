@@ -1,0 +1,69 @@
+{% block element_zen_category_navigation %}
+    {% set customEntryPoint = element.config.category.value %}
+    {% set activeResultId = shopware.navigation.id %}
+    {% set activePathIds = shopware.navigation.pathIdList %}
+    {% set customNavigationTree = [] %}
+
+    {# ... @zenit - getCategoryById is needed because not every category is present in the navigation tree  #}
+    {% if element.config.mode.value == 'customEntryPoint' and customEntryPoint %}
+        {% set customNavigationTree = getCategoryById(customEntryPoint, context) %}
+    {% elseif element.config.mode.value == 'subcategoriesOnly' %}
+        {% if controllerAction != 'home' %}
+            {% set customNavigationTree = getCategoryById(activeResultId, context) %}
+        {% else %}
+            {% set navigationTree = getCategoryById(activeResultId, context) %}
+            {% set customNavigationTree = navigationTree %}
+        {% endif %}
+    {% elseif element.config.mode.value == 'inPathOnly' %}
+        {% set headerNavigationTree = getCategoryById(context.saleschannel.navigationCategoryId, context) %}
+
+        {% if controllerAction != 'home' %}
+            {# ... @zenit - search in the navigation tree #}
+            {% set activeCategoryNavigationCategory = headerNavigationTree|filter(item => item.category.id == activeResultId) %}
+            {% set inPathCategoryNavigationCategory = headerNavigationTree|filter(item => item.category.id in activePathIds) %}
+            {% set customNavigationTree = activeCategoryNavigationCategory ?: inPathCategoryNavigationCategory %}
+            {% set customNavigationTree = customNavigationTree %}
+
+            {# ... @zenit - search in the footer navigation tree #}
+            {% if customNavigationTree is empty %}
+                {% set footerNavigationTree = getCategoryById(context.saleschannel.footerCategoryId, context) %}
+                {% set activeCategoryNavigationCategory = footerNavigationTree|filter(item => item.category.id == activeResultId) %}
+                {% set inPathCategoryNavigationCategory = footerNavigationTree|filter(item => item.category.id in activePathIds) %}
+                {% set customNavigationTree = activeCategoryNavigationCategory ?: inPathCategoryNavigationCategory %}
+                {% set customNavigationTree = customNavigationTree %}
+            {% endif %}
+
+            {# ... @zenit - avoid searching in the service menu, because it has no submenu #}
+
+        {% else %}
+            {% set customNavigationTree = headerNavigationTree %}
+        {% endif %}
+    {% else %}
+        {% set headerNavigationTree = getCategoryById(context.saleschannel.navigationCategoryId, context) %}
+        {% set customNavigationTree = headerNavigationTree %}
+    {% endif %}
+
+    {# ... @zenit - search category icon media #}
+    {% set showCategoryIcon = theme_config('zen-sidebar-navigation-icon') %}
+    {% if showCategoryIcon %}
+        {% set iconMediaCollection = context.context.extensions['zenitPlatformHorizon'].categoryIconMediaCollection ?? context.context.extensions['horizonCategoryIconMediaCollection'] %} {# ... @zenit - fallback app # #}
+    {% endif %}
+
+    {% block element_zen_category_navigation_element %}
+        <div id="cms-element-{{ element.type }}-{{ element.id }}"
+             class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }}">
+            {% block element_zen_category_navigation_element_inner %}
+                <div class="category-navigation-box">
+                    {% block element_zen_category_navigation_box %}
+                        {% sw_include '@Storefront/storefront/layout/sidebar/category-navigation.html.twig' with {
+                            navigationTree: customNavigationTree,
+                            showCategoryIcon: showCategoryIcon,
+                            iconMediaCollection: iconMediaCollection,
+                            elementId: element.id
+                        } only %}
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        </div>
+    {% endblock %}
+{% endblock %}

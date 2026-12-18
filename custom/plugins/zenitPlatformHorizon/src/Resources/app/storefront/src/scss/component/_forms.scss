@@ -1,0 +1,340 @@
+/*
+Form
+==============================================
+Custom skin styling for bootstrap forms.
+
+https://getbootstrap.com/docs/4.3/components/forms/
+*/
+
+@if $zen-layout-forms-focus-ring == 0 {
+    .was-validated .form-control,
+    .was-validated .form-select,
+    .form-control,
+    .form-select {
+        &:invalid:focus,
+        &.is-invalid:focus,
+        &:valid:focus,
+        &.is-valid:focus {
+            box-shadow: none;
+        }
+    }
+}
+
+input {// increase priority level
+    &.form-control {
+        height: auto; // needed, because some extension define a fix height for forms.
+    }
+}
+
+.form-control {
+    @if $zen-layout-forms-style == "underlined" {
+        border-radius: 0;
+        border-top: none;
+        border-right: none;
+        border-left: none;
+        border-bottom-width: 1px;
+        background-color: transparent;
+    } @else {
+        @include border-radius($zen-layout-input-radius * 1px);
+    }
+
+    &:focus {
+        @if $zen-layout-forms-style == "underlined" {
+            background-color: transparent;
+        }
+
+        &::placeholder {
+            color: $zen-input-focus-placeholder-color;
+        }
+
+        /* Workaround for missing placeholder color in chrome */
+        /* stylelint-disable-next-line selector-no-vendor-prefix */
+        &::-webkit-input-placeholder {
+            color: $zen-input-focus-placeholder-color;
+        }
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+    }
+}
+
+.form-group {
+    #personalPassword-description {
+        display: inline-block;
+        margin-top: 0.4rem;
+    }
+}
+
+.form-check-input {
+    border-color: $zen-input-border-color;
+}
+
+@if $zen-layout-forms-style != "underlined" and $zen-layout-input-radius == 100 {
+    textarea {
+        &.form-control {
+            @include border-radius(25px);
+        }
+    }
+}
+
+// floating labels
+@if $zen-layout-forms-floating-labels == 1 {
+    .has-lbl-floating { // needed because older child-themes use `"scss": false` on `$zen-layout-forms-floating-labels`
+        .content-main,
+        .offcanvas,
+        .js-pseudo-modal {
+            $allowed-types-selector: 'input[type="range"], input[type="date"], input[type="datetime-local"], input[type="email"], input[type="month"], input[type="number"], input[type="password"], input[type="search"], input[type="tel"], input[type="text"], input[type="time"], input[type="url"], input[type="week"], select, textarea';
+            $forbidden-forms-selector: '.pickware-dhl-packstation-address-form .form-group, .pickware-dhl-post-office-address-form .form-group, .pickware-dhl-paketshop-address-form .form-group';
+
+            .cms-section-hero {
+                &.light-text {
+                    .cms-element-form {
+                        @if $zen-layout-forms-style == "underlined" {
+                            .form-group:not(.js-label-floating-prevent) {
+                                &:has(#{$allowed-types-selector}) {
+                                    label {
+                                        color: $zen-light-text-color;
+                                    }
+
+                                    &:has(label) {
+                                        input,
+                                        textarea {
+                                            &::placeholder {
+                                                color: transparent;
+                                            }
+                                        }
+
+                                        select.form-select {
+                                            color: transparent;
+
+                                            option { //needed to fix a firefox issue where options are transparent when <select> is not focused while clicking
+                                                color: $zen-light-text-color;
+
+                                                &[disabled='disabled'] {
+                                                    color: $zen-light-text-color;
+                                                }
+                                            }
+                                        }
+
+                                        &.js-floated,
+                                        &.js-label-floating:has(:-webkit-autofill) {
+                                            label {
+                                                color: $zen-light-text-color;
+                                            }
+
+                                            select.form-select {
+                                                color: $zen-light-text-color;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                &.dark-text {
+                    .cms-element-form {
+                        @if $zen-layout-forms-style == "underlined" {
+                            .form-group:not(.js-label-floating-prevent) {
+                                &:has(#{$allowed-types-selector}) {
+                                    label {
+                                        color: $sw-text-color;
+                                    }
+
+                                    &:has(label) {
+                                        input,
+                                        textarea {
+                                            &::placeholder {
+                                                color: transparent;
+                                            }
+                                        }
+
+                                        select.form-select {
+                                            color: transparent;
+
+                                            option { //needed to fix a firefox issue where options are transparent when <select> is not focused while clicking
+                                                color: $sw-text-color;
+
+                                                &[disabled='disabled'] {
+                                                    color: $sw-text-color;
+                                                }
+                                            }
+                                        }
+
+                                        &.js-floated,
+                                        &.js-label-floating:has(:-webkit-autofill) {
+                                            label {
+                                                color: $sw-text-color;
+                                            }
+
+                                            select.form-select {
+                                                color: $sw-text-color;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            .form-group:not(.js-label-floating-prevent, :where(#{$forbidden-forms-selector})) {
+                &:has(#{$allowed-types-selector}) {
+                    label {
+                        position: absolute;
+                        margin-bottom: 0;
+                        pointer-events: none;
+                        cursor: text;
+                        transition: top .1s ease-in-out, left .1s ease-in-out, right .1s ease-in-out;
+                        line-height: $input-line-height;
+                        @include font-size($input-font-size);
+                        color: lighten($zen-input-color, 10%);
+                        font-weight: $zen-input-font-weight;
+                        white-space: nowrap;
+                        overflow: hidden;
+                        text-overflow: ellipsis;
+                        z-index: 6;
+
+                        // prevent iOS from zooming in on input fields
+                        @include media-breakpoint-down(md) {
+                            font-size: max(1rem, $input-font-size);
+                        }
+
+                        @if $zen-layout-forms-style == "underlined" {
+                            top: $input-padding-y;
+                            left: $input-padding-x;
+                            right: $input-padding-x;
+                        } @else {
+                            top: calc(#{$input-padding-y} + var(--#{$prefix}border-width));
+                            left: calc(#{$input-padding-x} + var(--#{$prefix}border-width));
+                            right: calc(#{$input-padding-x} + var(--#{$prefix}border-width));
+                        }
+                    }
+
+                    &[class*="col-"],
+                    &[class*="col "],
+                    &[class*=" col"] {
+                        label {
+                            margin-inline: calc((var(--#{$prefix}gutter-x) * .5)); // ... margin is required in this case because (var(--#{$prefix}gutter-x) * 0.5) can cause the left/right calc values to evaluate to 0 in some scenarios. e.g. by row with `g-0` class
+                        }
+                    }
+
+                    &:has(label) {
+                        position: relative;
+
+                        input,
+                        textarea {
+                            &::placeholder {
+                                color: transparent;
+                            }
+                        }
+
+                        select.form-select {
+                            color: transparent;
+                        }
+
+                        &.js-floated,
+                        &.js-label-floating:has(:-webkit-autofill) {
+                            label {
+                                top: $input-padding-y - rem(4px);
+                                @include font-size(10px);
+                                color: rgba($zen-input-color, 70%);
+                            }
+
+                            input,
+                            .form-control {
+                                padding-top: $input-padding-y + rem(6px);
+                                padding-bottom: $input-padding-y - rem(6px);
+                            }
+
+                            select.form-select {
+                                color: $form-select-color;
+                                padding-top: $form-select-padding-y + rem(6px);
+                                padding-bottom: $form-select-padding-y - rem(6px);
+                            }
+                        }
+
+                        &.js-focus {
+                            label {
+                                color: $zen-input-focus-color;
+                            }
+
+                            select.form-select {
+                                color: $form-select-color;
+                            }
+                        }
+
+                        &.js-hover {
+                            label {
+                                color: $zen-input-focus-color;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@if $zen-layout-forms-password-toggle == 1 {
+    .has-pw-toggle {
+        .form-group {
+            .form-label {
+                z-index: 1;
+            }
+
+            .password-toggle-container {
+                position: relative;
+
+                .form-control {
+                    padding-right: calc(#{$input-padding-y} * 2 + #{$input-font-size} * #{$input-line-height})
+                }
+
+                // prevent overlaying validation icon
+                .was-validated .form-control:invalid,
+                .form-control.is-invalid {
+                    + .password-toggle {
+                        display: none;
+                    }
+                }
+
+                .password-toggle {
+                    --#{$prefix}bs-btn-color: #{$zen-input-color};
+                    --#{$prefix}bs-btn-hover-color: #{$zen-input-color};
+                    position: absolute;
+                    padding: 0;
+
+                    @if $zen-layout-forms-style == "underlined" {
+                        top: $input-padding-y;
+                        right: $input-padding-x;
+                    } @else {
+                        top: calc(#{$input-padding-y} + var(--#{$prefix}border-width));
+                        right: calc(#{$input-padding-x} + var(--#{$prefix}border-width));
+                    }
+
+                    .password-toggle-icon {
+                        vertical-align: middle;
+                        color: $zen-input-color;
+
+                        &.d-none {
+                            display: none;
+                        }
+
+                        > svg {
+                            top: 0;
+                        }
+                    }
+                }
+
+                &:has(input[type=password]:focus) {
+                    .password-toggle-icon {
+                        color: $zen-input-focus-color;
+                    }
+                }
+            }
+        }
+    }
+}

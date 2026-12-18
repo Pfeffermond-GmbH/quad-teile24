@@ -1,0 +1,29 @@
+{% block sw_cms_block_zen_image_slider_preview %}
+    <div class="sw-cms-preview-zen-image-slider">
+        <div class="sw-cms-preview-zen-image-slider__inner">
+            <mt-icon
+                name="regular-chevron-left-s"
+                size="20px"
+            />
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/preview_two_small.webp')"
+                alt
+            />
+            <mt-icon
+                name="regular-chevron-right-s"
+                size="20px"
+            />
+            <div class="sw-cms-preview-zen-image-slider__placeholder">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </div>
+        <div class="sw-cms-preview-zen-badge">
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/zenit-icon.svg')"
+                alt="by Zenit Design"
+            >
+        </div>
+    </div>
+{% endblock %}

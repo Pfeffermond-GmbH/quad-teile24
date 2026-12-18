@@ -1,0 +1,26 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-wishlist-listing.html.twig' %}
+
+{# shopware-block: fe024ef161f530167bfcdb432308dfae59d6440faf7792998f1011232613eb7d@v6.6.6.1 #}
+{% block element_wishlist_listing_wrapper %}
+    {# ... @zenit - add boxLayout #}
+    {% set boxLayout = theme_config("zen-wishlist-product-box-layout-type")|default('wishlist') %}
+
+    {# ... @zenit - add scroll listing animaton here instead in listing.html.twig
+    to prevent invisible products if any other extension uses listing.html.twig in another context #}
+    {% if theme_config('zen-layout-scroll-listing-animation') %}
+        {% set scrollAnimationClasses = 'zen-animate-listing' %}
+    {% endif %}
+
+    {# ... @zenit - add scrollAnimationClasses #}
+    {% sw_include '@Storefront/storefront/component/wishlist/listing.html.twig' with {
+        searchResult: searchResult,
+        dataUrl: dataUrl,
+        filterUrl: filterUrl,
+        disableEmptyFilter: false,
+        params: params,
+        sidebar: sidebar,
+        boxLayout: boxLayout,
+        displayMode: displayMode,
+        scrollAnimationClasses: scrollAnimationClasses
+    } %}
+{% endblock %}

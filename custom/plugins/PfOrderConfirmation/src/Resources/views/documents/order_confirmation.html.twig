@@ -1,0 +1,13 @@
+{# Copy of invoice.html.twig with individual document headline and title_tag #}
+{% sw_extends '@Framework/documents/invoice.html.twig' %}
+
+{% block document_title_tag %}
+    {% trans with {'%orderConfirmationNumber%': config.documentNumber} %}document.orderConfirmationHeadline{% endtrans %}
+{% endblock %}
+
+{% block document_headline %}
+    <h1 class="headline">
+        {% trans with {'%orderConfirmationNumber%': config.documentNumber} %}document.orderConfirmationHeadline{% endtrans %}
+    </h1>
+{% endblock %}
+

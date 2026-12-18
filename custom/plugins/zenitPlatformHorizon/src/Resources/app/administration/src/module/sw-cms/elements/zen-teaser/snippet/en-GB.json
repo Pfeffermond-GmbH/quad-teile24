@@ -1,0 +1,115 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenTeaser": {
+                "label": "Teaser",
+                "config": {
+                    "tab": {
+                        "content": "Content",
+                        "contentSettings": "Content settings",
+                        "basicSettings": "Basic settings"
+                    },
+                    "content": {
+                        "headline": {
+                            "customClasses": "Custom Classes"
+                        },
+                        "label": {
+                            "text": "Teaser text",
+                            "image": "Teaser image",
+                            "lazyLoading": "Lazy Loading",
+                            "lazyLoadingHelpText": "<b>Inherit</b><br>You can find the setting in \"Extensions\" > \"My Extensions\" > Tab: \"Themes\" > \"Configure\" > \"Images Lazy-loading\"<br><br><b>eager</b><br>Loads the image immediately, regardless of whether or not the image is currently within the visible viewport.<br><br><b>lazy</b><br>Defers loading the image until it reaches a calculated distance from the viewport, as defined by the browser. The intent is to avoid the network and storage bandwidth needed to handle the image until it's reasonably certain that it will be needed.",
+                            "useFetchPriority": "Fetch priority high",
+                            "useFetchPriorityHelpText": "Activate this option if the image is the first one on the page. The image will then be assigned the attribute 'fetchpriority=\"high\"', telling the browser to load it with higher priority. This can help improve the Largest Contentful Paint (LCP).",
+                            "ariaLabel": "Link description",
+                            "ariaLabelHelpText": "This text will be read out by screen readers as link text.",
+                            "linkNewTab": "Open link in new tab",
+                            "customClasses": "CSS classes",
+                            "customClassesHelpText": "Multiple classes can be added by separating them with a space. No dots before class names."
+                        },
+                        "placeholder": {
+                            "text": "Text on teaser",
+                            "enterMinHeight": "Enter a minimum height...",
+                            "customClasses": ""
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "animation": "Hover",
+                            "typography": "Typography",
+                            "textElement": "Text element",
+                            "textAdvanced": "Advanced settings",
+                            "imageAdvanced": "Advanced settings",
+                            "imageAlignment": "Image alignment",
+                            "elementAlignment": "Element alignment"
+                        },
+                        "label": {
+                            "fontFamily": "Font-family",
+                            "fontSize": "Font size",
+                            "fontWeight": "Font weight",
+                            "color": "Color",
+                            "backgroundColor": "Background",
+                            "backgroundColorHelpText": "Transparent and partially transparent backgrounds can also be set using the alpha channel in the color picker.",
+                            "backgroundBlur": "Background blur (px)",
+                            "backgroundBlurHelpText": "Is the background color transparent or partially transparent you can blur the background behind.",
+                            "textMinWidth": "Min width (px, %)",
+                            "textMinWidthHelpText": "May be empty. Set the value to 100% to stretch the text element to the full width. Make sure that no maximum width is set.",
+                            "textMaxWidth": "Max width (px, %)",
+                            "textMaxWidthHelpText": "May be empty. Set a maximum width for the text element. The text wraps automatically.",
+                            "overlay": "Overlay background image with color",
+                            "overlayColor": "Color",
+                            "overlayOpacity": "Opacity (%)",
+                            "textBorderRadius": "Border radius",
+                            "textBorderRadiusTopLeft": "Top left",
+                            "textBorderRadiusTopRight": "Top right",
+                            "textBorderRadiusBottomRight": "Bottom right",
+                            "textBorderRadiusBottomLeft": "Bottom left",
+                            "textPaddings": "Custom paddings (px)",
+                            "textPaddingsHelpText": "If active, the default definition of the padding of the text element will be overwritten.",
+                            "textPaddingTop": "Top",
+                            "textPaddingRight": "Right",
+                            "textPaddingBottom": "Bottom",
+                            "textPaddingLeft": "Left",
+                            "textMargins": "Custom margins (px, %)",
+                            "textMarginsHelpText": "If active, the default definition of the margins of the text element will be overwritten.",
+                            "textMarginTop": "Top",
+                            "textMarginRight": "Right",
+                            "textMarginBottom": "Bottom",
+                            "textMarginLeft": "Left",
+                            "minHeight": "Minimum height",
+                            "verticalImageAlign": "Vertical image align",
+                            "horizontalImageAlign": "Horizontal image align",
+                            "imageBorderRadius": "Border radius",
+                            "imageBorderRadiusHelpText": "If active, the default definition of the border-radius of the image will be overwritten.",
+                            "imageBorderRadiusTopLeft": "Oben links",
+                            "imageBorderRadiusTopRight": "Oben rechts",
+                            "imageBorderRadiusBottomRight": "Unten rechts",
+                            "imageBorderRadiusBottomLeft": "Unten links",
+                            "textHover": "Text hover",
+                            "imageHover": "Image hover",
+                            "animationIn": "Mouse-Over effect",
+                            "animationOut": "Mouse-Out effect"
+                        },
+                        "options": {
+                            "fontFamilyBase": "Text font",
+                            "fontFamilyHeadline": "Headline font",
+                            "fw100": "Thin - 100",
+                            "fw200": "Extra Light - 200",
+                            "fw300": "Light - 300",
+                            "fw400": "Regular - 400",
+                            "fw500": "Medium - 500",
+                            "fw600": "Semi-bold - 600",
+                            "fw700": "Bold - 700",
+                            "fw800": "Extra Bold - 800",
+                            "fw900": "Black - 900",
+                            "none": "None",
+                            "inherit": "Inherit from configuration",
+                            "showArrow": "Show arrow",
+                            "distanceArrow": "Arrow animation",
+                            "imageZoom": "Image zoom"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

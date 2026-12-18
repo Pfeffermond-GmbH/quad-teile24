@@ -1,0 +1,71 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenGrids": {
+                "zen-grid-12": {
+                    "label": "Eine Spalte"
+                },
+                "zen-grid-6-6": {
+                    "label": "Zwei Spalten"
+                },
+                "zen-grid-4-4-4": {
+                    "label": "Drei Spalten"
+                },
+                "zen-grid-3-3-3-3": {
+                    "label": "Vier Spalten"
+                },
+                "zen-grid-24-24-24-24-24": {
+                    "label": "Fünf Spalten"
+                },
+                "zen-grid-2-2-2-2-2-2": {
+                    "label": "Sechs Spalten"
+                },
+                "zen-grid-9-3": {
+                    "label": "Zwei Spalten - 9/3"
+                },
+                "zen-grid-3-9": {
+                    "label": "Zwei Spalten - 3/9"
+                },
+                "zen-grid-8-4": {
+                    "label": "Zwei Spalten - 8/4"
+                },
+                "zen-grid-4-8": {
+                    "label": "Zwei Spalten - 4/8"
+                },
+                "zen-grid-7-5": {
+                    "label": "Zwei Spalten - 7/5"
+                },
+                "zen-grid-5-7": {
+                    "label": "Zwei Spalten - 5/7"
+                },
+                "zen-grid-6-3-3": {
+                    "label": "Drei Spalten - 6/3/3"
+                },
+                "zen-grid-3-3-6": {
+                    "label": "Drei Spalten - 3/3/6"
+                },
+                "zen-grid-3-6-3": {
+                    "label": "Drei Spalten - 3/6/3"
+                },
+                "zen-grid-2-8-2": {
+                    "label": "Drei Spalten - 2/8/2"
+                },
+                "zen-grid-6-6-el-2": {
+                    "label": "Zwei Spalten / zwei Elemente"
+                },
+                "zen-grid-4-4-4-el-2": {
+                    "label": "Drei Spalten / zwei Elemente"
+                },
+                "zen-grid-3-3-3-3-el-2": {
+                    "label": "Vier Spalten / zwei Elemente"
+                },
+                "zen-grid-24-24-24-24-24-el-2": {
+                    "label": "Fünf Spalten / zwei Elemente"
+                },
+                "zen-grid-2-2-2-2-2-2-el-2": {
+                    "label": "Sechs Spalten / zwei Elemente"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenBreadcrumb": {
+                "label": "Breadcrumb-Navigation",
+                "preview": {
+                    "label": "Breadcrumbs"
+                }
+            }
+        }
+    }
+}

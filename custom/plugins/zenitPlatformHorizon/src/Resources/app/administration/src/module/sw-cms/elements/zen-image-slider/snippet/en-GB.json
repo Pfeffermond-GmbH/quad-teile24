@@ -1,0 +1,152 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenImageSlider": {
+                "label": "Image Text Slider",
+                "config": {
+                    "tab": {
+                        "item": "#"
+                    },
+                    "settings": {
+                        "headline": {
+                            "rotation": "Rotation",
+                            "mode": "Mode"
+                        },
+                        "label": {
+                            "autoplay": "Automatic image transition",
+                            "autoplayTimeout": "Delay (in ms)",
+                            "autoplayTimeoutHelpText": "Time between 2 autoplay slides change (in ms).",
+                            "autoplayHoverPause": "Pause on mouseover",
+                            "speed": "Animation duration (in ms)",
+                            "mode": "Mode",
+                            "axis": "Axis",
+                            "multipleItems": "Display multiple slides",
+                            "multipleItemsHelpText": "Define in the following inputs the number of slides being displayed in the viewport. If slides less or equal than items, the slider won't be initialized.",
+                            "items": "XXL",
+                            "itemsXL": "XL",
+                            "itemsLG": "LG",
+                            "itemsMD": "MD",
+                            "itemsSM": "SM",
+                            "itemsXS": "XS",
+                            "edgePadding": "Edge Padding (in px)",
+                            "edgePaddingHelpText": "Margin spacing determines how much space remains between the outer edge of the slider and the visible elements in the slider. This makes it possible to make part of the next or previous element already visible at the edge of the slider, showing the user that there is additional content to navigate through.",
+                            "edgePaddingXXL": "XXL",
+                            "edgePaddingXL": "XL",
+                            "edgePaddingLG": "LG",
+                            "edgePaddingMD": "MD",
+                            "edgePaddingSM": "SM",
+                            "edgePaddingXS": "XS",
+                            "gutter": "Gutter (in px)",
+                            "gutterHelpText": "Space between slides (in px)",
+                            "loop": "Loop",
+                            "loopHelpText": "Moves throughout all the slides seamlessly. Therefor the individual slides are cloned.",
+                            "rewind": "Rewind",
+                            "rewindHelpText": "Moves to the opposite edge when reaching the first or last slide.",
+                            "elementBorderRadius": "Border radius",
+                            "elementBorderRadiusHelpText": "If active, the default definition of the border-radius of the element will be overwritten.",
+                            "elementBorderRadiusTopLeft": "Top left",
+                            "elementBorderRadiusTopRight": "Top right",
+                            "elementBorderRadiusBottomRight": "Bottom right",
+                            "elementBorderRadiusBottomLeft": "Bottom left"
+                        },
+                        "options": {
+                            "horizontal": "Horizontal",
+                            "vertical": "Vertical",
+                            "carousel": "Carousel",
+                            "gallery": "Gallery"
+                        }
+                    },
+                    "content": {
+                        "imageReplace": {
+                            "modal": {
+                                "title": "Replace file",
+                                "done": "Done"
+                            }
+                        },
+                        "headline": {
+                            "customClasses": "Custom Classes"
+                        },
+                        "label": {
+                            "customClasses": "CSS classes",
+                            "customClassesHelpText": "Multiple classes can be added by separating them with a space. No dots before class names."
+                        },
+                        "placeholder": {
+                            "customClasses": ""
+                        }
+                    },
+                    "item": {
+                        "headline": {
+                            "textElement": "Text element",
+                            "image": "Image settings",
+                            "animations": "Animations",
+                            "customClasses": "Custom classes"
+                        },
+                        "label": {
+                            "codeEditor": "Use Code Editor",
+                            "codeEditorHelpText": "Use the code editor to prevent code from being automatically sanitised and removed from the editor.",
+                            "headlineScale": "Enlarge headings",
+                            "textScale": "Enlarge texts",
+                            "ariaLabel": "Link description",
+                            "ariaLabelHelpText": "This text will be read out by screen readers as link text.",
+                            "color": "Color",
+                            "backgroundColor": "Background",
+                            "backgroundColorHelpText": "Transparent and partially transparent backgrounds can also be set using the alpha channel in the color picker.",
+                            "backgroundBlur": "Background blur (px)",
+                            "backgroundBlurHelpText": "Is the background color transparent or partially transparent you can blur the background behind.",
+                            "textMinWidth": "Min width (px, %)",
+                            "textMinWidthHelpText": "May be empty. Set the value to 100% to stretch the text element to the full width. Make sure that no maximum width is set.",
+                            "textMaxWidth": "Max width (px, %)",
+                            "textMaxWidthHelpText": "May be empty. Set a maximum width for the text element. The text wraps automatically.",
+                            "textBorderRadius": "Border radius",
+                            "textBorderRadiusHelpText": "If active, the default definition of the border-radius of the text element will be overwritten.",
+                            "textBorderRadiusTopLeft": "Top left",
+                            "textBorderRadiusTopRight": "Top right",
+                            "textBorderRadiusBottomRight": "Bottom right",
+                            "textBorderRadiusBottomLeft": "Bottom left",
+                            "textPaddings": "Custom paddings (px)",
+                            "textPaddingsHelpText": "If active, the default definition of the padding of the text element will be overwritten.",
+                            "textPaddingTop": "Top",
+                            "textPaddingRight": "Right",
+                            "textPaddingBottom": "Bottom",
+                            "textPaddingLeft": "Left",
+                            "textMargins": "Custom margins (px, %)",
+                            "textMarginsHelpText": "If active, the default definition of the margins of the text element will be overwritten.",
+                            "textMarginTop": "Top",
+                            "textMarginRight": "Right",
+                            "textMarginBottom": "Bottom",
+                            "textMarginLeft": "Left",
+                            "verticalImageAlign": "Vertical image align",
+                            "horizontalImageAlign": "Horizontal image align",
+                            "imageAlignHelpText": "Only available in \"cover\" display mode.",
+                            "overlay": "Overlay background image with color",
+                            "overlayColor": "Color",
+                            "overlayOpacity": "Opacity (%)",
+                            "imageBorderRadius": "Border radius",
+                            "imageBorderRadiusHelpText": "If active, the default definition of the border-radius of the text element will be overwritten.",
+                            "imageBorderRadiusTopLeft": "Top left",
+                            "imageBorderRadiusTopRight": "Top right",
+                            "imageBorderRadiusBottomRight": "Bottom right",
+                            "imageBorderRadiusBottomLeft": "Bottom left",
+                            "useFetchPriority": "Fetch priority high",
+                            "useFetchPriorityHelpText": "Activate this option if the image is the first one on the page. The image will then be assigned the attribute 'fetchpriority=\"high\"', telling the browser to load it with higher priority. This can help improve the Largest Contentful Paint (LCP).",
+                            "animationIn": "Entrance-Animation",
+                            "animation": "Animation",
+                            "customClasses": "CSS classes",
+                            "customClassesHelpText": "Multiple classes can be added by separating them with a space. No dots before class names."
+                        },
+                        "placeholder": {
+                            "customClasses": ""
+                        },
+                        "options": {
+                            "none": "None",
+                            "imageZoom": "Image zoom (on mouseover)",
+                            "parallaxMouseMove": "Parallax (on mousemove)",
+                            "kenburnsBottomLeft": "Ken-Burns bottom left",
+                            "kenburnsTopRight": "Ken-Burns top right"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,79 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenFeatures": {
+                "label": "Features",
+                "config": {
+                    "tab": {
+                        "content": "Inhalt",
+                        "settings": "Einstellungen"
+                    },
+                    "content": {
+                        "iconsPreview": "In unserer Demo findest Du eine Übersicht aller verfügbaren Icons - ",
+                        "iconsPreviewLinkText": "zur Icons Übersicht",
+                        "headline": {
+                            "feature1": "Feature 1",
+                            "feature2": "Feature 2",
+                            "feature3": "Feature 3",
+                            "feature4": "Feature 4"
+                        },
+                        "input": {
+                            "label": "Text"
+                        },
+                        "icon": {
+                            "label": "Icon"
+                        },
+                        "options": {
+                            "none": "-- Kein Icon --"
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "appearance": "Aussehen",
+                            "typography": "Typografie",
+                            "icon": "Icons",
+                            "customClasses": "Benutzerdefinierte Klassen"
+                        },
+                        "label": {
+                            "appearance": "Aussehen",
+                            "fontFamily": "Schriftart",
+                            "fontSize": "Schriftgröße",
+                            "iconSize": "Icongröße",
+                            "fontWeight": "Schriftgewicht",
+                            "textColor": "Farbe",
+                            "iconColor": "Farbe",
+                            "alignment": "Ausrichtung",
+                            "textAlignment": "Ausrichtung",
+                            "customClasses": "CSS-Klassen",
+                            "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen."
+                        },
+                        "placeholder": {
+                            "customClasses": ""
+                        },
+                        "options": {
+                            "iconsLeft": "Icons links",
+                            "iconsTop": "Icons oben",
+                            "fontFamilyBase": "Schriftart Text",
+                            "fontFamilyHeadline": "Schriftart Überschriften",
+                            "fw100": "Thin - 100",
+                            "fw200": "Extra Light - 200",
+                            "fw300": "Light - 300",
+                            "fw400": "Regular - 400",
+                            "fw500": "Medium - 500",
+                            "fw600": "Semi-bold - 600",
+                            "fw700": "Bold - 700",
+                            "fw800": "Extra Bold - 800",
+                            "fw900": "Black - 900",
+                            "alignStart": "Links",
+                            "alignCenter": "Mitte",
+                            "alignEnd": "Rechts",
+                            "textAlignStart": "Links",
+                            "textAlignCenter": "Mitte",
+                            "textAlignEnd": "Rechts"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

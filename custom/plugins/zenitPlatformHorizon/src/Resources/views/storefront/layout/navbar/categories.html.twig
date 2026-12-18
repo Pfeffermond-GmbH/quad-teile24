@@ -1,0 +1,151 @@
+{% sw_extends "@Storefront/storefront/layout/navbar/categories.html.twig" %}
+
+{# shopware-block: 35b7ca6c69daed64d66e721efb425f06e5f2f0150264caf47519562729c13a13@v6.7.1.0 #}
+{% block layout_navbar_categories %}
+    {# ... @zenit - override navigation MaxDepth, taking into account that the flyout menu starts
+    counting the level without top categories level, unlike the sidebar categories or the dropdown.
+    So we have to reduce zen-flyout-navigation-max-depth and context.salesChannel.navigationCategoryDepth by one #}
+    {% set navigationMaxDepth = theme_config('zen-flyout-navigation-max-depth') ? theme_config('zen-flyout-navigation-max-depth') - 1 : context.salesChannel.navigationCategoryDepth - 1 %}
+    {% set hasCategoryTeaser = category.media is not empty %}
+
+    {% if not level %}
+        {% set level = 0 %}
+    {% endif %}
+
+    {# ... @zenit - check for alternative category media for flyout navigation images #}
+    {% set flyoutNavigationImagesAlternativeMediaIds = [] %}
+
+    {% for treeItem in navigationTree %}
+        {% set treeItemCustomFields = treeItem.category.translated.customFields %}
+        {% set flyoutNavigationImagesAlternativeMediaId = treeItemCustomFields ? treeItemCustomFields.zenit_horizon_navigation_flyout_category_media_media : null %}
+        {% set flyoutNavigationImagesAlternativeMediaIds = flyoutNavigationImagesAlternativeMediaId ? flyoutNavigationImagesAlternativeMediaIds|merge([flyoutNavigationImagesAlternativeMediaId]) : flyoutNavigationImagesAlternativeMediaIds %}
+    {% endfor %}
+
+    {% set flyoutNavigationImagesAlternativeMediaCollection = searchMedia(flyoutNavigationImagesAlternativeMediaIds, context.context) %}
+    {% set flyoutNavigationImagesActive = showFlyoutImages and not preventFlyoutNavigationImages %}
+
+    <div class="{% if level == 0 and not flyoutNavigationImagesActive %}row {% endif %}navigation-flyout-categories is-level-{{ level }}{% if navigationMedia %} has-navigation-flyout-teaser-image{% endif %}">
+        {% for treeItem in navigationTree %}
+            {% set category = treeItem.category %}
+            {% set id = category.id %}
+            {% set name = category.translated.name %}
+            {% set link = category.seoUrl %}
+
+            {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
+            {% set link = category.seoUrl is defined and category.seoUrl ? category.seoUrl : category_url(category) %}
+            {% set openInNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
+
+            {# shopware-block: fdde13c15ee7c4da74e3666e45227d172dcd4c9ae396a2a2222d15c07f58d523@v6.7.1.0 #}
+            {% block layout_navbar_categories_item %}
+                {% if not theme_config('zen-flyout-navigation-dynamic-cols') %}
+                    {# ... @zenit - add navigation cols from config #}
+                    {% set navigationCols = theme_config('zen-flyout-navigation-cols') ? theme_config('zen-flyout-navigation-cols') : '4' %}
+                    {% set navigationColsMedia = theme_config('zen-flyout-navigation-cols') ? theme_config('zen-flyout-navigation-cols') - 1 : '3' %}
+
+                    {% set colClass %}
+                        {% if navigationMedia and navigationColsMedia != 0 %}
+                            col-{{ (12 / navigationColsMedia)|replace({'.': '_'}) }}
+                        {% else %}
+                            col-{{ (12 / navigationCols)|replace({'.': '_'}) }}
+                        {% endif %}
+                    {% endset %}
+                {% endif %}
+
+                <div class="navigation-flyout-col{% if level == 0 %} {{ colClass }}{% endif %}">
+                    {# shopware-block: 342f3b996372e5147bb459d5c2a1c373b56daf47579bd4af0cf74563eb299e52@v6.7.1.0 #}
+                    {% block layout_navbar_categories_item_link %}
+                        {% if flyoutNavigationImagesActive %}
+                            {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-category-images.html.twig' with {
+                                treeItem: treeItem,
+                                name: name,
+                                link: link,
+                                showCategoryIcon: showCategoryIcon,
+                                iconMediaCollection: iconMediaCollection,
+                                flyoutNavigationImagesAlternativeMediaCollection: flyoutNavigationImagesAlternativeMediaCollection,
+                                flyoutNavigationImagesAlternativeMediaId: category.translated.customFields.zenit_horizon_navigation_flyout_category_media_media,
+                                hasCategoryTeaser: hasCategoryTeaser
+                            } only %}
+                        {% else %}
+                            {% if category.type == 'folder' %}
+                                <div class="nav-item nav-item-{{ id }} nav-link nav-item-{{ id }}-link navigation-flyout-link is-level-{{ level }}"
+                                     title="{{ name }}">
+                                    {# ... @zenit - add category icon media #}
+                                    {% block zen_layout_navbar_categories_item_link_folder_media_icon %}
+                                        {% if showCategoryIcon %}
+                                            <div class="navigation-flyout-link-icon">
+                                                {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-icon.html.twig' with {
+                                                    mediaCollection: iconMediaCollection,
+                                                    id: category.translated.customFields.zenit_horizon_navigation_icon_media,
+                                                    class: 'navigation-flyout-link-icon-media',
+                                                    size: theme_config('zen-flyout-navigation-icon-size')
+                                                } only %}
+                                            </div>
+                                        {% endif %}
+                                    {% endblock %}
+
+                                    <div class="navigation-flyout-link-name">
+                                        <span itemprop="name">{{ name }}</span>
+
+                                        {# ... @zenit - add badge #}
+                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {
+                                            category: category
+                                        } only %}
+                                    </div>
+                                </div>
+                            {% else %}
+                                <a class="nav-item nav-item-{{ id }} nav-link nav-item-{{ id }}-link navigation-flyout-link is-level-{{ level }}"
+                                   href="{{ link }}"
+                                   itemprop="url"
+                                   {% if openInNewTab %}target="_blank"
+                                   {% if category.linkType == 'external' %}rel="noopener noreferrer"{% endif %}
+                                    {% endif %}
+                                   title="{{ name }}">
+
+                                    {# ... @zenit - add category icon media #}
+                                    {% block zen_layout_navbar_categories_item_link_media_icon %}
+                                        {% if showCategoryIcon %}
+                                            <div class="navigation-flyout-link-icon">
+                                                {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-icon.html.twig' with {
+                                                    mediaCollection: iconMediaCollection,
+                                                    id: category.translated.customFields.zenit_horizon_navigation_icon_media,
+                                                    class: 'navigation-flyout-link-icon-media',
+                                                    size: theme_config('zen-flyout-navigation-icon-size')
+                                                } only %}
+                                            </div>
+                                        {% endif %}
+                                    {% endblock %}
+
+                                    <div class="navigation-flyout-link-name">
+                                        <span itemprop="name">{{ name }}</span>
+
+                                        {# ... @zenit - add badge #}
+                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {
+                                            category: category
+                                        } only %}
+                                    </div>
+                                </a>
+                            {% endif %}
+                        {% endif %}
+                    {% endblock %}
+
+                    {% if not flyoutNavigationImagesActive %}
+                        {# shopware-block: 151c6177ece5096d777f887604b1beceb6ec595ae74cff59ac8e1fd9b758fcd0@v6.7.0.0-rc4 #}
+                        {% block layout_navbar_categories_recoursion %}
+                            {% if level < navigationMaxDepth and treeItem.children %}
+                                {# ... @zenit - add showCategoryIcon and iconMediaCollection #}
+                                {% sw_include '@Storefront/storefront/layout/navbar/categories.html.twig' with {
+                                    navigationTree: treeItem.children,
+                                    level: level + 1,
+                                    page: page,
+                                    showCategoryIcon: showCategoryIcon,
+                                    iconMediaCollection: iconMediaCollection,
+                                    preventFlyoutNavigationImages: true
+                                } only %}
+                            {% endif %}
+                        {% endblock %}
+                    {% endif %}
+                </div>
+            {% endblock %}
+        {% endfor %}
+    </div>
+{% endblock %}

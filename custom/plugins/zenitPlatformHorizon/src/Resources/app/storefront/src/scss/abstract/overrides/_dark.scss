@@ -1,0 +1,19 @@
+// Dark color mode variables
+//
+// Custom variables for the `$zen-theme-mode == 'dark'` theme.
+
+//
+// We overwrite the global colors, which are defined in the theme-configuration
+//
+
+$body-color-dark:                   $zen-light-text-color !default;
+$body-bg-dark:                      $sw-background-color !default;
+$body-secondary-color-dark:         rgba($zen-light-text-color, .75) !default;
+$body-tertiary-color-dark:          rgba($body-color-dark, .5) !default;
+
+$border-color-dark:                 $sw-border-color !default;
+
+$link-color-dark:                   $zen-link-color !default;
+
+$link-shade-percentage:             20% !default;
+$link-hover-color-dark:             shift-color($zen-link-color, -$link-shade-percentage) !default;

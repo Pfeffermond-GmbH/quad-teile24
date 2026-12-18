@@ -1,0 +1,19 @@
+{% sw_extends "@Storefront/storefront/component/line-item/type/product.html.twig" %}
+
+{# shopware-block: 97ba73ca6f8ab60d634d6d1dd3a8333b57ca523cc75b33fee044aeb068aabe2c@v6.7.3.1 #}
+{% block component_line_item_type_product_number %}
+    {% set showProductNumber = displayMode !== 'offcanvas' ? true : theme_config('zen-cart-offcanvas-line-item-product-number') %}
+
+    {% if showProductNumber %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: 8892f3708ee2c7f5f267a0f4832c4e34bd56e8c7e4de67d35816ec4207da8afc@v6.7.3.1 #}
+{% block component_line_item_type_product_delivery_date %}
+    {% set showDeliveryDate = displayMode !== 'offcanvas' ? true : theme_config('zen-cart-offcanvas-line-item-delivery-date') %}
+
+    {% if showDeliveryDate %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

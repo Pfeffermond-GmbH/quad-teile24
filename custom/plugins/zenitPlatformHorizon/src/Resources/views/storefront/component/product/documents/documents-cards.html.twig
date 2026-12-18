@@ -1,0 +1,79 @@
+{% block zen_component_product_documents_cards %}
+    {% set mediaCollection = searchMedia(documentsIds, context.context) %}
+
+    <div class="product-detail-documents{% if position in ['buybox', 'description'] %} mt-4 mb-4{% endif %}">
+        {% if theme_config('zen-product-documents-headline') and position in ['buybox', 'tabs'] %}
+            <div class="product-detail-documents-headline h4">{{ 'zentheme.detail.documents'|trans }}</div>
+        {% endif %}
+
+        <div class="row g-2 product-detail-documents-container product-detail-documents-cards">
+
+            {# @var product \Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity #}
+            {% for documentId in documentsIds %}
+                {% set documentMedia = mediaCollection.get(documentId) %}
+
+                {% block zen_component_product_documents_card_item %}
+                    <div class="col-auto">
+                        <div class="card product-detail-documents-card h-100 justify-content-center">
+                            <div class="row g-0">
+                                <div class="col-auto d-flex flex-column justify-content-center text-center">
+                                    {% block zen_component_product_documents_cards_item_media_type %}
+                                        <div class="documents-media-type my-2 mx-3">
+                                            {% if documentMedia.mediaType.name == 'DOCUMENT' %}
+                                                {% sw_icon 'file' style { size: 'md' } %}
+                                            {% elseif documentMedia.mediaType.name == 'IMAGE' %}
+                                                {% sw_icon 'image' style { size: 'md' } %}
+                                            {% else %}
+                                                {{ documentMedia.fileExtension }}
+                                            {% endif %}
+                                        </div>
+                                    {% endblock %}
+                                </div>
+                                <div class="col">
+                                    <div class="card-body">
+                                        {% block zen_component_product_documents_cards_item_label %}
+                                            <h6 class="documents-label mb-1">
+                                                {{ documentMedia.translated.title ?: documentMedia.translated.alt ?: documentMedia.fileName }}
+                                            </h6>
+                                        {% endblock %}
+
+                                        <div class="card-text d-flex justify-content-between align-items-center">
+                                            <small>
+                                                {% block zen_component_product_documents_cards_item_file_extension %}
+                                                    <span class="documents-file-extension opacity-75">
+                                                        {{ documentMedia.fileExtension|upper }}
+                                                    </span>
+                                                {% endblock %}
+
+                                                {% block zen_component_product_documents_cards_item_value %}
+                                                    <span class="documents-size opacity-75">
+                                                       ({{ (documentMedia.fileSize / 1024 / 1024)|number_format(2, '.', '') }} MB)
+                                                    </span>
+                                                {% endblock %}
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-auto d-flex flex-column justify-content-center text-center">
+                                    {% block zen_component_product_documents_cards_item_btn %}
+                                        {# ... @zenit - use existing shopware snippet here to reduce the amount of own not translated snippets #}
+                                        {% set documentLabel = 'account.documentFileButton'|trans|sw_sanitize %}
+
+                                        <a href="{{ documentMedia.url }}"
+                                           class="btn btn-sm btn-link stretched-link"
+                                           aria-label="{{ documentLabel }}"
+                                           target="_blank"
+                                           document
+                                        >
+                                            {% sw_icon 'circle-download' style { size: 'sm' } %}
+                                        </a>
+                                    {% endblock %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endblock %}
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% sw_extends '@Storefront/storefront/utilities/offcanvas.html.twig' %}
+
+{% set product = product ?? page.product %}
+
+{% block utilities_offcanvas_content %}
+    {% block zen_page_product_detail_manufacturer_container %}
+        <div class="product-detail-manufacturer tab-pane-container">
+            <div class="row product-detail-manufacturer-content">
+                <div class="col-auto product-detail-manufacturer-logo-col">
+                    {% block zen_page_product_detail_manufacturer_conent_logo %}
+                        {% if product.manufacturer.media|sw_encode_media_url %}
+                            <img src="{{ product.manufacturer.media|sw_encode_media_url }}"
+                                 class="product-detail-manufacturer-logo align-self-start mb-2"
+                                 alt="{{ product.manufacturer.translated.name }}"/>
+                        {% endif %}
+                    {% endblock %}
+                </div>
+                <div class="col product-detail-manufacturer-content-col">
+                    {% block zen_page_product_detail_manufacturer_title %}
+                        <h2 class="product-detail-manufacturer-title">
+                            {{ product.manufacturer.translated.name }}
+                        </h2>
+                    {% endblock %}
+
+                    {% block zen_page_product_detail_manufacturer_content %}
+                        {% block zen_page_product_detail_manufacturer_content_text %}
+                            <div class="product-detail-manufacturer-text mb-3">
+                                {{ product.manufacturer.translated.description|raw }}
+                            </div>
+                        {% endblock %}
+
+                        {% block zen_page_product_detail_manufacturer_content_links %}
+                            {% if product.manufacturer.link %}
+                                <a class="btn btn-primary" href="{{ product.manufacturer.link }}"
+                                   role="button"
+                                   {% if '://' in product.manufacturer.link %}target="_blank" rel="noreferrer noopener"{% endif %}
+                                   title="{{ product.manufacturer.translated.name }} - {{ 'zentheme.detail.manufacturerWebsite'|trans }}">
+                                    {{ 'zentheme.detail.manufacturerWebsite'|trans }}
+                                </a>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                </div>
+            </div>
+        </div>
+    {% endblock %}
+{% endblock %}
+
+{% block utilities_offcanvas_close_text %}
+    <h4 data-id="off-canvas-headline" class="offcanvas-title">
+        {{ 'zentheme.detail.tabsManufacturer'|trans|sw_sanitize }}
+    </h4>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% block zen_component_product_box_action_quickview_toggle_inner %}
+    {# ... needed here after sorting #}
+    {% set dataBsPlacementAttr = 'data-bs-placement' %}
+
+    <div class="quickview-toggle">
+        <button
+           class="btn btn-block btn-quickview btn-icon-only"
+           data-ajax-modal="true"
+           data-modal-class="quickview-modal"
+           data-url="{{ path('widgets.quickview.minimal', { 'productId': product.id }) }}"
+           data-zen-focus-id="{{ product.id }}"
+           {% if tooltip %}
+               data-zen-toggle="tooltip"
+               data-bs-placement="{{ tooltipPlacement|default('left') }}"
+           {% endif %}
+           title="{{ 'zentheme.listing.quickview'|trans }}"
+           aria-label="{{ product.translated.name }} - {{ 'zentheme.listing.quickview'|trans }}">
+            {% sw_icon 'eye-open' %}
+        </button>
+    </div>
+{% endblock %}

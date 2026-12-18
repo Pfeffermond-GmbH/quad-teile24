@@ -1,0 +1,54 @@
+{% sw_extends '@Storefront/storefront/component/product/description.html.twig' %}
+
+{# shopware-block: a8b815b017141e2ed1649a03c87ef2ccaafd35d1e6467d7435abd1ad6f47bc8d@v6.6.6.1 #}
+{% block component_product_description_title %}
+    {# ... @zenit - fallbacks for older child-themes without these configs #}
+    {% set productDescriptionTitle = theme_config('zen-product-tabs-content-product-description-title') %}
+    {% set productDescriptionTitleMode = theme_config('zen-product-tabs-content-product-description-title-mode') ?: 'default' %}
+
+    {% set descriptionTitle %}
+        {% if productDescriptionTitleMode == 'title' %}
+            {{ 'detail.descriptionTitle'|trans|sw_sanitize }}
+        {% elseif productDescriptionTitleMode == 'product-name' %}
+            {{ product.translated.name }}
+        {% else %}
+            {{ 'detail.descriptionTitle'|trans|sw_sanitize }} "{{ product.translated.name }}"
+        {% endif %}
+    {% endset %}
+
+    {% if productDescriptionTitle %}
+        <h2 class="product-detail-description-title">
+            {{ descriptionTitle }}
+        </h2>
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: ff1c70af4c70c8bc64f1308c7348dcbceb05e734d91d777610dbdf4fcdb21838@v6.7.3.0 #}
+{% block component_product_description_content_text %}
+    {{ parent() }}
+
+    {% if documents and theme_config('zen-product-documents-position') == 'description' and documents|length < theme_config('zen-product-documents-tab-threshold') %}
+        {% if theme_config('zen-product-documents-mode') == 'cards' %}
+            {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-cards.html.twig' with { documentsIds: documents, position: 'description' } %}
+        {% elseif theme_config('zen-product-documents-mode') == 'list' %}
+            {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-list.html.twig' with { documentsIds: documents, position: 'description' } %}
+        {% elseif theme_config('zen-product-documents-mode') == 'table' %}
+            {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-table.html.twig' with { documentsIds: documents, position: 'description' } %}
+        {% else %}
+            {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-embed.html.twig' with { documentsIds: documents, position: 'description' } %}
+        {% endif %}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: f5919e668cef8f8bf92e3887c668155fee07a95a674bbad7de5fedd7fb23010a@v6.6.6.1 #}
+{% block component_product_description_content_properties %}
+    {% if theme_config('zen-product-tabs-properties')|default(false) is same as (false) %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block utilities_offcanvas_close_text %}
+    <h4 data-id="off-canvas-headline" class="offcanvas-title">
+        {{ 'detail.tabsDescription'|trans|sw_sanitize }}
+    </h4>
+{% endblock %}

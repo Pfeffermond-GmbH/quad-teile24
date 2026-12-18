@@ -1,0 +1,75 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-form/form-types/newsletter-form.html.twig' %}
+
+{% block cms_form_newsletter %}
+    <div class="newsletter-block cms-block">
+        <div class="cms-element-form"> {# ... @zenit - class is needed for FormCmsHandler #}
+            <div class="footer-newsletter-content footer-newsletter-row row" data-newsletter-privacy="true">
+                {# ... @zenit - content will be overwritten by success message #}
+                <div class="newsletter-inner-text col-auto">
+                    <span>{{ 'zentheme.footer.newsletterContent'|trans }}</span>
+                </div>
+
+                <div class="newsletter-inner-form col">
+                    {% set formPrefix = 'zen-footer-form-newsletter' %}
+                    <form action="{{ path(action) }}"
+                          method="post"
+                          data-form-handler="true"
+                          aria-label="{{ 'newsletter.headline'|trans }}"
+                          id="{{ formPrefix }}">
+
+                        <div class="form-content" data-zen-newsletter-additional="true">
+                            <div class="newsletter-form-row footer-newsletter-row row g-2">
+                                <div class="footer-newsletter-column-input-email input-group col-12">
+                                    {% block cms_form_newsletter_input_email %}
+                                        {% set fieldName = 'email' %}
+                                        {% sw_include '@zenitPlatformHorizon/storefront/component/zen-newsletter-input.html.twig'
+                                            with {
+                                                fieldName: fieldName,
+                                                autocomplete: fieldName,
+                                                type: fieldName,
+                                                violationPath: '/' ~ fieldName,
+                                                validationRules: 'required,email',
+                                                required: true,
+                                                additionalClass: 'flex-fill',
+                                                label: 'newsletter.labelMail',
+                                                placeholder: 'newsletter.placeholderMail'
+                                            }
+                                        %}
+                                    {% endblock %}
+                                </div>
+
+                                {% block cms_form_newsletter_additional_fields %}{% endblock %}
+
+                                {% block cms_form_newsletter_privacy %}
+                                    <div class="footer-column-newsletter-privacy footer-column-newsletter-additional col-12">
+                                        {% sw_include '@Storefront/storefront/element/cms-element-form/form-components/cms-element-form-privacy.html.twig' with {
+                                            _key: 'footer'
+                                        } %}
+                                    </div>
+                                {% endblock %}
+
+                                {% block cms_form_newsletter_captcha %}
+                                    <div class="footer-column-newsletter-captcha footer-column-newsletter-additional col-12">
+                                        {% sw_include '@Storefront/storefront/component/captcha/base.html.twig' %}
+                                    </div>
+                                {% endblock %}
+
+                                {% block cms_form_newsletter_required_fields_info %}
+                                    <div class="footer-column-newsletter-info-required footer-column-newsletter-additional col-12">
+                                        {% sw_include '@Storefront/storefront/element/cms-element-form/form-components/cms-element-form-info-required.html.twig' %}
+                                    </div>
+                                {% endblock %}
+                            </div>
+                        </div>
+
+                        {% block cms_form_newsletter_hidden_fields %}
+                            <div class="form-hidden-fields">
+                                <input type="hidden" name="option" value="{{ constant('Shopware\\Storefront\\Controller\\FormController::SUBSCRIBE') }}">
+                            </div>
+                        {% endblock %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

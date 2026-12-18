@@ -1,0 +1,21 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zen-category-listing": {
+                "label": "Kategorie Listing - Standard"
+            },
+            "zen-category-listing-classic": {
+                "label": "Kategorie Listing - Klassisch"
+            },
+            "zen-category-listing-modern": {
+                "label": "Kategorie Listing - Modern"
+            },
+            "zen-category-listing-inline": {
+                "label": "Kategorie Listing - Inline"
+            },
+            "zen-category-listing-text": {
+                "label": "Kategorie Listing - Text"
+            }
+        }
+    }
+}

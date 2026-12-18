@@ -1,0 +1,26 @@
+{% block sw_cms_block_zen_breadcrumb_preview %}
+    <div class="sw-cms-preview-zen-breadcrumb">
+        <h4 class="sw-cms-preview-zen-breadcrumb-headline">
+            {{ $t('sw-cms.blocks.zenBreadcrumb.preview.label') }}
+        </h4>
+        <div class="sw-cms-preview-zen-breadcrumb__wrapper">
+            <div class="sw-cms-preview-zen-breadcrumb__element"></div>
+            {% for i in 0..2 %}
+                <div class="sw-cms-preview-zen-breadcrumb__divider">
+                    <mt-icon
+                        name="regular-chevron-right-s"
+                        class="sw-cms-preview-zen-breadcrumb__icon"
+                        size="8px"
+                    />
+                </div>
+                <div class="sw-cms-preview-zen-breadcrumb__element"></div>
+            {% endfor %}
+        </div>
+        <div class="sw-cms-preview-zen-badge">
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/zenit-icon.svg')"
+                alt="by Zenit Design"
+            >
+        </div>
+    </div>
+{% endblock %}

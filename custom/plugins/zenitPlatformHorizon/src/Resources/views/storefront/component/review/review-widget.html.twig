@@ -1,0 +1,34 @@
+{% sw_extends '@Storefront/storefront/component/review/review-widget.html.twig' %}
+
+{# shopware-block: 608ad2e632b4fd16bf3e3ee57ce080d50fdb3e702a993f7b60888d0c49958ce2@v6.6.6.1 #}
+{% block component_review_filter_checkbox %}
+    <div class="col-5 col-sm-12 col-xl-5 product-detail-review-checkbox">
+        <div class="form-check">
+            {{ sw_block('component_review_filter_checkbox_input') }}
+
+            {{ sw_block('component_review_filter_checkbox_label') }}
+        </div>
+    </div>
+{% endblock %}
+
+{# ... @zenit - remove d-none d-lg-block #}
+{# shopware-block: 7a720679abcc6325bc802fee20b34c6fd21c9c5832c3ad52a737211082bcbfd8@v6.6.6.1 #}
+{% block component_review_filter_progressbar %}
+    <div class="col col-sm-12 col-md-8 col-xl product-detail-review-progressbar-col">
+        <div class="progress product-detail-review-progressbar-container">
+            <div class="progress-bar product-detail-review-progressbar-bar"
+                 role="progressbar"
+                 style="width: {{ matrix.percent }}%;"
+                 aria-valuenow="{{ matrix.percent }}"
+                 aria-valuemin="0"
+                 aria-valuemax="100"></div>
+        </div>
+    </div>
+{% endblock %}
+
+{# shopware-block: b2ce10f245bd9a36a5c3e533379a90151fc1d8f7fbe2f8dc038314fc69cfd4f4@v6.6.6.1 #}
+{% block component_review_filter_share %}
+    <div class="col-3 col-sm-12 col-md-3 col-xl-3 product-detail-review-share">
+        <p><small>{{ matrix.percent|round }}%</small></p>
+    </div>
+{% endblock %}

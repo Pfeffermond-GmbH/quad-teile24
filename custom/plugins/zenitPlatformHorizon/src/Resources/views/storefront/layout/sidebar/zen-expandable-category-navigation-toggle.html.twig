@@ -1,0 +1,34 @@
+{% if navigationMode == 'expandable' %}
+    {% set elementId = elementId ?: '' %}
+    {% set category = item.category ?? item %}
+    {% set navigationCategoryDepth = context.salesChannel.navigationCategoryDepth %}
+
+    {% if item.children|length > 0 and level < navigationCategoryDepth %}
+        <a class="category-navigation-toggle{% if category.id not in activeResult.pathIdList and category.id != activeResult.id %} collapsed{% endif %}"
+           href="#collapse-{{ category.id }}-{{ elementId }}"
+           data-bs-toggle="collapse"
+           data-bs-target="#collapse-{{ category.id }}-{{ elementId }}"
+           aria-expanded="{% if category.id in activeResult.pathIdList or category.id is same as(activeResult.id) %}true{% else %}false{% endif %}"
+           aria-controls="collapse-{{ category.id }}-{{ elementId }}"
+           aria-labelledby="item-{{ category.id }}"
+           role="button">
+
+            {% if theme_config('zen-sidebar-category-navigation-toggle-icon') == 'plus' %}
+                {% sw_icon 'plus' style {
+                    pack: 'solid', size: 'xs', class: 'category-navigation-link'
+                } %}
+            {% elseif theme_config('zen-sidebar-category-navigation-toggle-icon') == 'plusminus' %}
+                {% sw_icon 'plus' style {
+                    pack: 'solid', size: 'xs', class: 'category-navigation-link'
+                } %}
+                {% sw_icon 'minus' style {
+                    pack: 'solid', size: 'xs', class: 'category-navigation-link'
+                } %}
+            {% elseif theme_config('zen-sidebar-category-navigation-toggle-icon') == 'arrow' %}
+                {% sw_icon 'arrow-medium-down' style {
+                    pack: 'solid', size: 'xs', class: 'category-navigation-link'
+                } %}
+            {% endif %}
+        </a>
+    {% endif %}
+{% endif %}
