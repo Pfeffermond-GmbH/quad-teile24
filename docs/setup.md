@@ -112,64 +112,307 @@ Use one `SET` per reference state (e.g. `live`, `local-6.7.4`). Cookie banner, s
 6. Admin → order → create "Angebot" and "Auftragsbestätigung" documents; numbers increment.
 
 ## Update 1 runbook: 6.7.4.0 → 6.7.17.1 (live)
-Derived from the local run of 2026-12-21 (roadmap "Update 1", run log), which was green. Horizon look approved 2026-12-21 with the header and off-canvas adjustments (roadmap steps 12–14). Packages: `PickwareDhl` 3.29.2, `zenitPlatformHorizon` 5.11.2, `SwagPayPal` 10.10.1 (zips kept outside the repo; the repo branch holds the same files).
+Tested end to end on the local live copy on 2026-12-21 in exactly this order (roadmap "Update 1", run log steps 1–15). Horizon look approved (steps 12–14). Packages: `SwagPayPal` 10.10.1, `PickwareDhl` 3.29.2, `zenitPlatformHorizon` 5.11.2 (same files as `custom/plugins/` on branch `update/6.7.17.1`). Every command runs via SSH **in the shop directory** (where `bin/console` is); each block is one command.
 
-Preparation (can be done days before):
-1. PayPal security fix (#18) — independent of the core update, can go live first: update `SwagPayPal` to 10.10.1 (Store/admin "Extensions → update", or upload the package), then `bin/console plugin:update SwagPayPal`, `cache:clear`, smoke test.
-2. Have the packages ready: `PickwareDhl` 3.29.2 and `zenitPlatformHorizon` 5.11.2 (Store downloads), or take `custom/plugins/PickwareDhl` and `custom/plugins/zenitPlatformHorizon` from the branch.
-3. Screenshots: `SET=live BASE_URL=https://www.quad-teile24.de npm run baseline` in `tools/visual` right before the update.
+Zenit child theme note ([themedocs: child theme update](https://themedocs.zenit.design/tutorials/child-theme-update)): "Horizon Set 1" (4.3.0, `configInheritance`) needs no Zenit child theme update. **Never upload a Set 1 ZIP via the admin**: it replaces the whole folder and deletes our customizations. Our child theme changes are deployed by SFTP (step 17).
 
-Update (SSH, in the shop directory; times from the local run):
+### Before (done 2026-12-21)
+- Live screenshots: set `live` taken right before the update (`tools/visual`, 32/32).
+- Maintenance mode on with the office IP whitelisted (admin, per sales channel). With the whitelist, the shop can be checked before it is opened again.
+
+### 1. Pause the cron jobs
+In the hosting panel, pause the cron jobs for `scheduled-task:run` and `messenger:consume` until step 20. Otherwise new plugin code runs tasks before its migrations, and those tasks stay `failed`.
+
+### 2. Backups
+Backup directory outside the web root:
 ```bash
-# 0. backups: database dump + files (incl. composer.json/.lock, config/, custom/plugins/)
-bin/console sales-channel:maintenance:enable --all
-# pause the cron jobs for scheduled-task:run / messenger:consume until the plugin updates are done:
-# otherwise new plugin code runs tasks before its migrations and those tasks stay "failed" (run log step 9)
-# services switch (#23): in .env.local (or .env) replace SERVICE_REGISTRY_URL="" with ENABLE_SERVICES=0
-bin/console system:update:prepare
-# 1. replace as whole packages (delete the old directory first): custom/plugins/SwagPayPal (10.10.1, if not done before),
-#    custom/plugins/PickwareDhl (3.29.2), custom/plugins/zenitPlatformHorizon (5.11.2)
-# 2. composer.json: shopware/administration, core, elasticsearch, storefront -> "6.7.17.1"; swag/paypal -> "10.10.1"
-composer update shopware/administration shopware/core shopware/elasticsearch shopware/storefront swag/paypal symfony/flex --with-all-dependencies --no-scripts
-# 3. Flex recipe leftovers (#20): keep the new bundles.php entries, delete the MCP recipe files
-rm config/packages/mcp.yaml config/routes/mcp.yaml && rmdir config/routes
-bin/console system:update:finish      # migrations, assets (local: 27 s)
-bin/console plugin:refresh
-bin/console plugin:deactivate SwagPlatformSecurity   # #15
-bin/console plugin:update SwagPayPal
-bin/console plugin:update PickwareDhl
-bin/console plugin:update zenitPlatformHorizon      # warning about theme:migrate-translations: ignore, do not run (#26)
-bin/console plugin:activate SwagPlatformSecurity
-bin/console cache:clear
-bin/console theme:compile
-# 4. compact header (roadmap step 13), in the admin:
-#    - every sales channel → "Startseite konfigurieren": do not show in main navigation (removes "Home")
-#    - Themes → Horizon Set 1: header height (desktop) 120 → 80, header padding bottom 0 → 12,
-#      logo size 80 → 100 %, main navigation padding 20 → 16
-#    - Extensions → Horizon config → Custom CSS: first save the live content as backup, then compare it with
-#      docs/update-1/horizon-custom-css.before.css (state of the live copy 2026-12-21). If identical, replace
-#      the whole field with docs/update-1/horizon-custom-css.after.css; if live changed meanwhile, apply
-#      docs/update-1/horizon-custom-css.diff by hand:
-#      `.nav-header .header-actions-col` top: -50px → -36px;
-#      desktop `.header-logo-main-img` margin-top: -30px → -14px;
-#      delete the desktop rule `.header-row.row.gx-1.align-items-center { height: 110px; min-height: 110px; }`;
-#      append the block "Mobile/tablet header: menu button at the far right" (max-width 991.98px, `order` rules)
-#    then theme:compile
-# 5. upload the child theme (custom/plugins/zenitPlatformHorizonSet1/, SFTP, see "Deployment") for the
-#    off-canvas fix (roadmap step 14), then theme:compile
-bin/console sales-channel:maintenance:disable --all
-# re-enable the cron jobs; check that no task is stuck:
-bin/console scheduled-task:list | grep failed      # reschedule each: bin/console scheduled-task:schedule --force --immediately <name>
+mkdir -p ~/backups && chmod 700 ~/backups
 ```
-After the update:
-- `tools/smoke/smoke.sh https://www.quad-teile24.de` (read-only + cart; never `--local` on live)
-- `SET=live BASE_URL=https://www.quad-teile24.de npm run compare` in `tools/visual`, review `npm run report`; expected differences: header, product cards and product detail page (Horizon 5.11, roadmap step 12) — anything else is a finding
-- PartStream catalogue: add one part to the cart manually (widget only works on live, #22)
-- Admin: create "Angebot" and "Auftragsbestätigung" for a test order
-- Admin: Extensions list shows no pending updates; no Shopware services installed (#23); `var/log` free of new errors
-- Expect the cookie banner once more for every visitor (#25)
+Database. Values from `DATABASE_URL` in `.env.local` (`mysql://<db-user>:<db-pass>@<db-host>:<port>/<db-name>`). Type the password blind, so it stays out of the shell history and the process list:
+```bash
+read -rs DBPW
+```
+```bash
+MYSQL_PWD="$DBPW" mysqldump -h <db-host> -P <port> -u <db-user> --single-transaction --quick --hex-blob --no-tablespaces --routines --triggers --default-character-set=utf8mb4 <db-name> | gzip > ~/backups/db-before-update1-$(date +%F-%H%M).sql.gz
+```
+```bash
+unset DBPW
+```
+Check the dump (prints OK, size should be several hundred MB):
+```bash
+gunzip -t ~/backups/db-before-update1-*.sql.gz && echo OK && ls -lh ~/backups/
+```
+Files (contains `.env.local` with secrets, so it stays in `~/backups`):
+```bash
+tar -czf ~/backups/files-before-update1-$(date +%F-%H%M).tar.gz composer.json composer.lock symfony.lock .env .env.local config custom/plugins
+```
+If `mysqldump` is missing, use `mariadb-dump` with the same options.
 
-Rollback: maintenance on, restore files (composer.json/.lock, `vendor/` via `composer install`, `custom/plugins/`) and the database dump, `cache:clear`, maintenance off. A database restore is required once `system:update:finish` has run.
+### 3. Switch the storefront to the standard theme
+Shopware refuses to deactivate a theme plugin that is assigned to a sales channel. Expected before: only "Quad-Teile 24 Quad und ATV Ersatzteile und Zubehör" (`01932faaa67c7004ad48f8d038fae5cf`) uses "Horizon Set 1", the two "(Nicht verwenden)" channels use "Storefront", "Headless" has no theme. Check in the admin (Sales channel → Theme) and note any difference.
+```bash
+bin/console theme:change --all Storefront --no-compile
+```
+
+### 4. Deactivate all active plugins
+One at a time; a single call with all names failed in the test. Child theme first, then Horizon. `SwagMigrationAssistant` is already inactive and stays so.
+```bash
+bin/console plugin:deactivate zenitPlatformHorizonSet1
+```
+```bash
+bin/console plugin:deactivate zenitPlatformChildThemeGenerator
+```
+```bash
+bin/console plugin:deactivate zenitPlatformHorizon
+```
+```bash
+bin/console plugin:deactivate FroshTools
+```
+```bash
+bin/console plugin:deactivate IwvPartialDocuments
+```
+```bash
+bin/console plugin:deactivate LeadPartstream
+```
+```bash
+bin/console plugin:deactivate MelomCustomerGroupTax
+```
+```bash
+bin/console plugin:deactivate OvrMultiTracker
+```
+```bash
+bin/console plugin:deactivate PfOrderConfirmation
+```
+```bash
+bin/console plugin:deactivate PfQuoteDocument
+```
+```bash
+bin/console plugin:deactivate PickwareDhl
+```
+```bash
+bin/console plugin:deactivate SwagExtensionStore
+```
+```bash
+bin/console plugin:deactivate SwagPayPal
+```
+```bash
+bin/console plugin:deactivate SwagPlatformSecurity
+```
+```bash
+bin/console plugin:deactivate TmmsCmsElementPeriodRequestForm
+```
+```bash
+bin/console plugin:deactivate WeloPlatformExportDocumentZip
+```
+Check, should list `0 active`:
+```bash
+bin/console plugin:list | tail -2
+```
+
+### 5. Services switch (#23)
+In `.env.local` (or `.env`, wherever it is set), replace `SERVICE_REGISTRY_URL=""` with `ENABLE_SERVICES=0`. Show the current lines:
+```bash
+grep -n "SERVICE_REGISTRY_URL\|ENABLE_SERVICES" .env .env.local
+```
+Edit with the hosting editor or `nano .env.local`.
+
+### 6. Prepare the update
+```bash
+bin/console system:update:prepare
+```
+
+### 7. Replace the three plugin packages
+Move the old folders to the backup directory:
+```bash
+mkdir -p ~/backups/plugins-before-update1
+```
+```bash
+mv custom/plugins/SwagPayPal custom/plugins/PickwareDhl custom/plugins/zenitPlatformHorizon ~/backups/plugins-before-update1/
+```
+Upload the three new folders `SwagPayPal`, `PickwareDhl` and `zenitPlatformHorizon` by SFTP to `custom/plugins/`. Source: branch `update/6.7.17.1`, or the zips in `~/quad-dumps`. PickwareDhl must include its `vendor/` directory. Check the versions:
+```bash
+grep -h '"version"' custom/plugins/SwagPayPal/composer.json custom/plugins/PickwareDhl/composer.json custom/plugins/zenitPlatformHorizon/composer.json
+```
+Expected: 10.10.1, 3.29.2, 5.11.2.
+
+### 8. Composer
+Set the versions in `composer.json` without installing yet:
+```bash
+composer require --no-update "shopware/administration:6.7.17.1" "shopware/core:6.7.17.1" "shopware/elasticsearch:6.7.17.1" "shopware/storefront:6.7.17.1" "swag/paypal:10.10.1"
+```
+```bash
+composer update shopware/administration shopware/core shopware/elasticsearch shopware/storefront swag/paypal symfony/flex --with-all-dependencies --no-scripts
+```
+Expected: about 25 installs, 119 updates, 1 removal, no errors. If `composer` is not found, use `php composer.phar`.
+
+### 9. Remove the Flex recipe leftovers (#20)
+Keep the new `config/bundles.php` entries:
+```bash
+rm config/packages/mcp.yaml config/routes/mcp.yaml && rmdir config/routes
+```
+```bash
+grep -n "TwigComponentBundle\|McpBundle" config/bundles.php
+```
+Expected: 2 lines.
+
+### 10. Core update
+Migrations, about 30 s locally:
+```bash
+bin/console system:update:finish
+```
+
+### 11. Refresh the plugin list
+```bash
+bin/console plugin:refresh
+```
+Expected: 17 plugins, 0 active, 3 upgradeable.
+
+### 12. Plugin updates
+Run them while the plugins are still deactivated:
+```bash
+bin/console plugin:update SwagPayPal
+```
+```bash
+bin/console plugin:update PickwareDhl
+```
+```bash
+bin/console plugin:update zenitPlatformHorizon
+```
+The Horizon update logs a warning about `theme:migrate-translations`. Ignore it and do not run that command (#26).
+
+### 13. Activate the plugins again
+Horizon first, then the child theme:
+```bash
+bin/console plugin:activate zenitPlatformHorizon
+```
+```bash
+bin/console plugin:activate zenitPlatformHorizonSet1
+```
+```bash
+bin/console plugin:activate zenitPlatformChildThemeGenerator
+```
+```bash
+bin/console plugin:activate FroshTools
+```
+```bash
+bin/console plugin:activate IwvPartialDocuments
+```
+```bash
+bin/console plugin:activate LeadPartstream
+```
+```bash
+bin/console plugin:activate MelomCustomerGroupTax
+```
+```bash
+bin/console plugin:activate OvrMultiTracker
+```
+```bash
+bin/console plugin:activate PfOrderConfirmation
+```
+```bash
+bin/console plugin:activate PfQuoteDocument
+```
+```bash
+bin/console plugin:activate PickwareDhl
+```
+```bash
+bin/console plugin:activate SwagExtensionStore
+```
+```bash
+bin/console plugin:activate SwagPayPal
+```
+```bash
+bin/console plugin:activate SwagPlatformSecurity
+```
+```bash
+bin/console plugin:activate TmmsCmsElementPeriodRequestForm
+```
+```bash
+bin/console plugin:activate WeloPlatformExportDocumentZip
+```
+Check, should list `16 active`:
+```bash
+bin/console plugin:list | tail -2
+```
+
+### 14. Theme back for the main sales channel only
+Do not use `--all`: the other channels use "Storefront".
+```bash
+bin/console theme:change -s 01932faaa67c7004ad48f8d038fae5cf zenitPlatformHorizonSet1 --no-compile
+```
+If step 3 showed a different assignment, restore that one instead (`-s <sales-channel-id>` per channel).
+
+### 15. Compact header (admin, roadmap step 13)
+- Every sales channel → "Startseite konfigurieren": do not show "Home" in the main navigation.
+- Content → Themes → Horizon Set 1:
+  - header height (desktop) 120 → 80
+  - header padding bottom 0 → 12
+  - logo size 80 → 100 %
+  - main navigation padding 20 → 16
+- Extensions → Horizon → configuration → Custom CSS:
+  1. Save the live content as a backup file.
+  2. Compare it with `docs/update-1/horizon-custom-css.before.css` (state of the live copy, 2026-12-21).
+  3. If identical, replace the whole field with `docs/update-1/horizon-custom-css.after.css`. Otherwise apply `docs/update-1/horizon-custom-css.diff` by hand:
+     - icons in the top bar: `top: -50px` → `-36px`
+     - desktop logo: `margin-top: -30px` → `-14px`
+     - delete the fixed header row height (110 px)
+     - append the mobile menu button block
+
+### 16. Theme check
+The theme configuration of "Horizon Set 1" survives the deactivation (local test: 216 values before and after). Spot-check colours and logo in Themes → Horizon Set 1.
+
+### 17. Upload the child theme (off-canvas fix, roadmap step 14)
+Upload `custom/plugins/zenitPlatformHorizonSet1/src/Resources/app/storefront/src/scss/base.scss` from the branch by SFTP (back up the live file first). Only this file changed in the child theme.
+
+### 18. Compile and clear the cache
+```bash
+bin/console theme:compile
+```
+```bash
+bin/console cache:clear
+```
+
+### 19. Check (maintenance still on, office IP whitelisted)
+- `tools/smoke/smoke.sh https://www.quad-teile24.de` from the local repo (read-only + cart; never `--local` on live).
+- `SET=live BASE_URL=https://www.quad-teile24.de npm run compare` in `tools/visual`, then review `npm run report`. Expected differences: header, product cards, product detail page (Horizon 5.11). Anything else is a finding.
+- Manually:
+  - PartStream catalogue: add one part to the cart (#22)
+  - mobile menu (incl. "Zurück" in a category without subcategories)
+  - sticky header while scrolling
+- Admin:
+  - create "Angebot" and "Auftragsbestätigung" for a test order
+  - no Shopware services installed (#23)
+  - Extensions list without pending updates
+- Logs:
+```bash
+ls -t var/log/ | head -3
+```
+```bash
+grep -E "\.(CRITICAL|ERROR)" var/log/prod-$(date +%F).log | tail -20
+```
+
+### 20. Open the shop again
+Maintenance mode off (admin, or `bin/console sales-channel:maintenance:disable --all`). Then resume the cron jobs. Expect the cookie banner once more for every visitor (#25).
+
+After the first worker runs, look for stuck tasks. `media.cleanup_corrupted_media` may show as failed; that is harmless (#24):
+```bash
+bin/console scheduled-task:list | grep failed
+```
+Reschedule each other failed task:
+```bash
+bin/console scheduled-task:schedule --force --immediately <task-name>
+```
+Expected once (seen in the local test): `messenger.CRITICAL ... No handler for message` / `Could not decode message` for messages that were queued before the update. They are dropped after 3 retries. Only repeated errors matter.
+
+### Rollback
+1. Maintenance on.
+2. Move the folders in `~/backups/plugins-before-update1/` back to `custom/plugins/`.
+3. Unpack `files-before-update1-*.tar.gz` in the shop directory.
+4. Run `composer install --no-scripts`.
+5. Restore the database dump: `gunzip -c ~/backups/db-before-update1-<time>.sql.gz | MYSQL_PWD="$DBPW" mysql -h <db-host> -P <port> -u <db-user> <db-name>`, after `read -rs DBPW`.
+6. Run `cache:clear` and `theme:compile`, then maintenance off.
+
+A database restore is required once step 10 has run.
 
 ## Deployment (custom plugins)
 Manual, per plugin:
