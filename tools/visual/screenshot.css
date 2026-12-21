@@ -1,0 +1,5 @@
+/* Applied only while taking screenshots: removes scroll-dependent elements that make full-page captures unstable. */
+header.header-main,
+header.header-main .header-inner { position: relative !important; top: 0 !important; transform: none !important; }
+.js-scroll-up-button { display: none !important; }
+html, body { scroll-behavior: auto !important; }

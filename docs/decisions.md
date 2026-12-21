@@ -36,3 +36,14 @@ Append-only. Never edit past entries; supersede them with a new entry that refer
 ## D8 — 2026-12-18 — LeadPartstream is maintained by LeadVenture
 **Decision:** The PartStream integration (`LeadPartstream`, plus the PartStream catalogue template in the child theme) was built by LeadVenture and stays their responsibility. We do not change it without their agreement; findings (e.g. known issue #1) and proposals (roadmap) are reported to them.
 **Rationale:** Clear ownership; avoids diverging versions when LeadVenture extends the plugin (e.g. new manufacturers).
+
+## D9 — 2026-12-21 — Local live data copy, anonymized outside the repo
+**Decision:** For update tests the local shop uses a copy of the live database and media. The raw dump is fetched via SSH and anonymized on the developer machine in a temporary MariaDB container, outside the repository and outside DDEV; secrets are replaced in the same step. Only the anonymized dump is imported into DDEV. Dumps, scripts with data and media never go into Git. Supersedes the rule in `setup.md` that a dump must be anonymized before it leaves the server.
+**Rationale:** Update tests and before/after visual comparison (theme, CMS, PartStream catalogue) need real content; running anonymization tools on live is avoided. Anonymizing in an isolated container keeps the DDEV queue/scheduler daemons from acting on live configuration.
+**Conditions:** raw dump only in a local, non-synced folder (e.g. `~/quad-dumps/`, not Desktop/Documents/iCloud), disk encryption on, raw dump deleted right after anonymization; processing on behalf of the shop owner must be covered by the data processing agreement.
+**Alternative rejected:** anonymizing on the live server (`gdpr-dump`) — cleaner, but needs extra tools on live.
+
+## D10 — 2026-12-21 — Update 1 does not wait for the LeadVenture fix
+**Decision:** Shopware Update 1 (6.7.17.1) goes ahead before Christmas 2026 without waiting for LeadVenture to fix known issue #1. LeadVenture is informed (`leadventure-partstream-report.md`) that no plugin change or compatibility analysis is needed from them.
+**Rationale:** The update is needed for the warranty label feature of the newer Shopware version. Issue #1 exists on 6.7.4.0 as well and is not affected by the update; LeadVenture announced about a month of lead time. Static check (2026-12-21) found no incompatibility of `LeadPartstream` with 6.7.17.1.
+**Consequence:** Issue #1 stays open on live until LeadVenture ships a fix; the PartStream runtime test is part of the Update 1 local test.

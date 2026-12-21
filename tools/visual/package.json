@@ -1,0 +1,15 @@
+{
+  "name": "quad-visual",
+  "private": true,
+  "type": "module",
+  "description": "Screenshot baselines and visual comparison of key storefront pages (docs/setup.md)",
+  "scripts": {
+    "setup": "playwright install chromium",
+    "baseline": "playwright test --update-snapshots=all",
+    "compare": "playwright test",
+    "report": "playwright show-report report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}

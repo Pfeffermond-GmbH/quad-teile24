@@ -13,14 +13,16 @@ Goal: reproducible local shop and documented codebase.
 ## Planned
 
 ### Update 1 — Shopware 6.7.17.1 compatibility
-Branch: `update/6.7.17.1`.
+Branch: `update/6.7.17.1`. Target: live before Christmas 2026 (D10); needed for the warranty label feature of the newer Shopware version.
+Steps: (1) anonymized live data copy incl. media (`setup.md`, D9; tools ready 2026-12-21, live screenshot set `live` taken 2026-12-21); (2) baseline on `main` 6.7.4.0: smoke test, screenshots, snapshot; (3) update on the branch, smoke test, visual comparison, PartStream runtime test; (4) live update per `setup.md`.
 - Scope: update core 6.7.4.0 → 6.7.17.1 locally; check and fix custom plugins, child theme templates/overrides and Horizon compatibility; adjust `composer.json` constraints if needed.
 - Non-scope: new features, refactoring beyond what compatibility requires.
 - Acceptance: local install on 6.7.17.1 passes the smoke test with no PHP/JS errors; changes documented; live update procedure (`setup.md`) executed and smoke-tested on live.
 - Affected data: Shopware core migrations only (no custom data changes expected).
-- Risks: known issues #3/#4 (child theme JS) on theme compile/build; Horizon version may need a vendor update for 6.7.17; PickwareDhl update conflict with SwagPlatformSecurity (#15); meaningful testing needs representative data (anonymized live dump).
+- LeadPartstream: static compatibility check passed 2026-12-21, no plugin change needed; runtime test pending (`leadventure-partstream-report.md`).
+- Risks: known issues #3/#4 (child theme JS) on theme compile/build; Horizon version may need a vendor update for 6.7.17; PickwareDhl update conflict with SwagPlatformSecurity (#15); meaningful testing needs representative data (live data copy, step 1).
 
-### PartStream endpoint hardening (known issues #1, #5, #6, #7, #8, #14) — recommended before Update 1 — **on hold: reported to LeadVenture (D8, `leadventure-partstream-report.md`); the spec below is our background proposal, not implemented by us**
+### PartStream endpoint hardening (known issues #1, #5, #6, #7, #8, #14) — not a blocker for Update 1 (D10) — **on hold: reported to LeadVenture (D8, `leadventure-partstream-report.md`); the spec below is our background proposal, not implemented by us**
 
 **Goal:** prices and products written by `/partsapi` come only from ARI, never from the browser. Customer-visible behaviour stays the same.
 
@@ -51,5 +53,6 @@ Branch: `update/6.7.17.1`.
 **Risks:** `GetDetails` is undocumented and may change → the add-to-cart fails safely (rejected + logged) instead of trusting the browser; ask ARI whether server-side use is permitted. Encoding of the assembly path (`%2C` vs `,`) to be verified with real requests.
 
 ## History
+- 2026-12-21 — LeadPartstream static compatibility check for 6.7.17.1 (no issue); findings and update notice sent to LeadVenture; live data copy plan (D9) and decision to update before Christmas (D10) documented.
 - 2026-12-18 — Foundation: docs, DDEV setup, all live plugins imported and classified; PartStream findings drafted for LeadVenture.
 - 2026-12-18 — Initial import of custom plugins and themes from live (Shopware 6.7.4.0).

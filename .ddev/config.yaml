@@ -13,6 +13,10 @@ use_dns_when_possible: true
 composer_version: "2"
 web_environment: []
 corepack_enable: false
+# Live media copy (docs/setup.md): bind-mounted instead of Mutagen-synced (paths relative to docroot)
+upload_dirs:
+    - media
+    - thumbnail
 
 # Key features of DDEV's config.yaml:
 

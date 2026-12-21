@@ -37,3 +37,8 @@ custom/plugins/*/composer.lock
 /install.lock
 /public/asset-manifest.json
 ###< shopware/core ###
+
+# Visual comparison output (tools/visual)
+/tools/visual/snapshots/
+/tools/visual/test-results/
+/tools/visual/report/
