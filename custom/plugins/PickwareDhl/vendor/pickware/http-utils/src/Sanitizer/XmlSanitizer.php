@@ -18,6 +18,10 @@ use Throwable;
 
 class XmlSanitizer implements HttpSanitizer
 {
+    /**
+     * @param string[] $hiddenXmlPaths
+     * @param string[] $truncatedXmlPaths
+     */
     public function __construct(
         private readonly string $namespaceName,
         private readonly string $namespaceUri,

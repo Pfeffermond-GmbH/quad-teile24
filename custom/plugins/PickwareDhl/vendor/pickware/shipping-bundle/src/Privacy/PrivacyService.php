@@ -57,19 +57,38 @@ class PrivacyService
             return new RemovedFieldTree();
         }
 
+        return $this->removePersonalDataFromOrderAddressUsingPrivacyConfiguration(
+            $address,
+            $order->getCustomFields(),
+            $shippingMethodConfig->getPrivacyConfiguration(),
+        );
+    }
+
+    /**
+     * @param array<string, mixed>|null $orderCustomFields
+     */
+    public function removePersonalDataFromOrderAddressUsingPrivacyConfiguration(
+        Address $address,
+        ?array $orderCustomFields,
+        PrivacyConfiguration $privacyConfiguration,
+    ): RemovedFieldTree {
         $removedFields = new RemovedFieldTree();
 
-        if (!$shippingMethodConfig->getPrivacyConfiguration()->isPhoneTransferAllowed()) {
+        if (!$privacyConfiguration->isPhoneTransferAllowed()) {
             $address->setPhone('');
             $removedFields->addRemovedField(
                 RemovedFieldNode::fromReason('phone', self::DATA_REMOVED_CODE__PHONE_TRANSFER_DISABLED),
             );
         }
 
-        match ($shippingMethodConfig->getPrivacyConfiguration()->getEmailTransferPolicy()) {
+        match ($privacyConfiguration->getEmailTransferPolicy()) {
             DataTransferPolicy::Always => null,
             DataTransferPolicy::Never => $this->removeEmailForSetting($address, $removedFields),
-            DataTransferPolicy::AskCustomer => $this->removeEmailForOrder($address, $order, $removedFields),
+            DataTransferPolicy::AskCustomer => $this->removeEmailForOrder(
+                $address,
+                $orderCustomFields,
+                $removedFields,
+            ),
         };
 
         return $removedFields;
@@ -83,15 +102,23 @@ class PrivacyService
         );
     }
 
-    private function removeEmailForOrder(Address $address, OrderEntity $order, RemovedFieldTree $removedFields): void
-    {
+    /**
+     * @param array<string, mixed>|null $orderCustomFields
+     */
+    private function removeEmailForOrder(
+        Address $address,
+        ?array $orderCustomFields,
+        RemovedFieldTree $removedFields,
+    ): void {
         // If the feature flag was disabled but the transfer policy is set to ask_customer, we allow the transfer.
         if (!$this->featureFlagService->isActive('pickware-shipping-bundle.feature.data-transfer-ask-customer-policy')) {
             return;
         }
 
-        $customFields = $order->getCustomFields();
-        if ($customFields === null || !array_key_exists(EmailTransferAgreementCustomField::TECHNICAL_NAME, $customFields)) {
+        if (
+            $orderCustomFields === null
+            || !array_key_exists(EmailTransferAgreementCustomField::TECHNICAL_NAME, $orderCustomFields)
+        ) {
             $address->setEmail('');
             $removedFields->addRemovedField(
                 RemovedFieldNode::fromReason('email', self::DATA_REMOVED_CODE__EMAIL_TRANSFER_NOT_ALLOWED),
@@ -100,7 +127,7 @@ class PrivacyService
             return;
         }
 
-        $dataTransferAgreement = EmailTransferAgreement::fromCustomFieldSet($customFields);
+        $dataTransferAgreement = EmailTransferAgreement::fromCustomFieldSet($orderCustomFields);
         if ($dataTransferAgreement->allowEmailTransfer) {
             return;
         }

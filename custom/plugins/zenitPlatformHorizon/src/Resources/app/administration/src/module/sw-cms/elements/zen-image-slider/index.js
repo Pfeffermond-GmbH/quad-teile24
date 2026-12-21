@@ -71,6 +71,10 @@ Shopware.Service('cmsService').registerCmsElement({
             source: 'static',
             value: null,
         },
+        shadow: {
+            source: 'static',
+            value: 'none',
+        },
         autoplay: {
             source: 'static',
             value: false,
@@ -162,6 +166,10 @@ Shopware.Service('cmsService').registerCmsElement({
         rewind: {
             source: 'static',
             value: true,
+        },
+        lazyLoading: {
+            source: 'static',
+            value: 'inherit',
         }
     },
     enrich: function enrich(elem, data) {

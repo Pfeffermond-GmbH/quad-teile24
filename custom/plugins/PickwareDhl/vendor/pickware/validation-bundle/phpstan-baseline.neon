@@ -1,67 +1,91 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Method Pickware\\ValidationBundle\\JsonDoesNotValidateAgainstSchemaException\:\:__construct\(\) has parameter \$data with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/JsonDoesNotValidateAgainstSchemaException.php
-
-		-
-			message: '#^Method Pickware\\ValidationBundle\\JsonDoesNotValidateAgainstSchemaException\:\:__construct\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/JsonDoesNotValidateAgainstSchemaException.php
-
-		-
-			message: '#^Method Pickware\\ValidationBundle\\JsonDoesNotValidateAgainstSchemaException\:\:getSchemaErrors\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
-			count: 1
-			path: src/JsonDoesNotValidateAgainstSchemaException.php
-
-		-
-			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertInstanceOf\(\) with ''Pickware\\\\HttpUtils\\\\JsonApi\\\\JsonApiErrors'' and Pickware\\HttpUtils\\JsonApi\\JsonApiErrors will always evaluate to true\.$#'
-			identifier: staticMethod.alreadyNarrowedType
-			count: 1
-			path: src/JsonDoesNotValidateAgainstSchemaException.unit.php
-
-		-
-			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertInstanceOf\(\) with ''Pickware\\\\ValidationBundle\\\\JsonDoesNotValidateAgainstSchemaException'' and Pickware\\ValidationBundle\\JsonDoesNotValidateAgainstSchemaException will always evaluate to true\.$#'
-			identifier: staticMethod.alreadyNarrowedType
-			count: 1
-			path: src/JsonDoesNotValidateAgainstSchemaException.unit.php
-
-		-
-			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertInstanceOf\(\) with ''Opis\\\\JsonSchema\\\\Schema'' and Opis\\JsonSchema\\Schema will always evaluate to true\.$#'
-			identifier: staticMethod.alreadyNarrowedType
-			count: 1
-			path: src/JsonSchema.unit.php
-
-		-
-			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertInstanceOf\(\) with ''Pickware\\\\ValidationBundle\\\\JsonSchema'' and Pickware\\ValidationBundle\\JsonSchema will always evaluate to true\.$#'
-			identifier: staticMethod.alreadyNarrowedType
-			count: 6
-			path: src/JsonSchema.unit.php
-
-		-
-			message: '#^Method Pickware\\ValidationBundle\\PickwareValidationBundle\:\:register\(\) has parameter \$bundleCollection with generic class Shopware\\Core\\Framework\\Struct\\Collection but does not specify its types\: TElement$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/PickwareValidationBundle.php
-
-		-
-			message: '#^Property Pickware\\ValidationBundle\\Subscriber\\AcValidationAnnotationSubscriberTest\:\:\$controller has no type specified\.$#'
-			identifier: missingType.property
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerEvent constructor expects callable\(\)\: mixed, array\{object, ''routeWithAttribute''\} given\.$#'
+			identifier: argument.type
 			count: 1
 			path: src/Subscriber/AclValidationAnnotationSubscriber.unit.php
 
 		-
-			message: '#^Method Pickware\\ValidationBundle\\Subscriber\\JsonRequestValueResolver\:\:resolve\(\) return type has no value type specified in iterable type iterable\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerEvent constructor expects callable\(\)\: mixed, array\{object, ''routeWithoutAttribu…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Subscriber/AclValidationAnnotationSubscriber.unit.php
+
+		-
+			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, non\-falsy\-string given\.$#'
+			identifier: argument.type
 			count: 1
 			path: src/Subscriber/JsonRequestValueResolver.php
 
 		-
-			message: '#^Method Pickware\\ValidationBundle\\TestFixtures\\ComplexTypeWithFromArray\:\:fromArray\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Trying to invoke non\-falsy\-string but it might not be a callable\.$#'
+			identifier: callable.nonCallable
 			count: 1
-			path: src/TestFixtures/ComplexTypeWithFromArray.php
+			path: src/Subscriber/JsonRequestValueResolver.php
+
+		-
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerArgumentsEvent constructor expects \(callable\(\)\: mixed\)\|Symfony\\Component\\HttpKernel\\Event\\ControllerEvent, array\{object, ''routeWithArrayMappe…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Subscriber/JsonRequestValueResolver.unit.php
+
+		-
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerArgumentsEvent constructor expects \(callable\(\)\: mixed\)\|Symfony\\Component\\HttpKernel\\Event\\ControllerEvent, array\{object, ''routeWithComplexMap…''\} given\.$#'
+			identifier: argument.type
+			count: 3
+			path: src/Subscriber/JsonRequestValueResolver.unit.php
+
+		-
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerArgumentsEvent constructor expects \(callable\(\)\: mixed\)\|Symfony\\Component\\HttpKernel\\Event\\ControllerEvent, array\{object, ''routeWithFloatMappe…''\} given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Subscriber/JsonRequestValueResolver.unit.php
+
+		-
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerArgumentsEvent constructor expects \(callable\(\)\: mixed\)\|Symfony\\Component\\HttpKernel\\Event\\ControllerEvent, array\{object, ''routeWithIntBackedE…''\} given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Subscriber/JsonRequestValueResolver.unit.php
+
+		-
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerArgumentsEvent constructor expects \(callable\(\)\: mixed\)\|Symfony\\Component\\HttpKernel\\Event\\ControllerEvent, array\{object, ''routeWithNullableDe…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Subscriber/JsonRequestValueResolver.unit.php
+
+		-
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerArgumentsEvent constructor expects \(callable\(\)\: mixed\)\|Symfony\\Component\\HttpKernel\\Event\\ControllerEvent, array\{object, ''routeWithNullableSi…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Subscriber/JsonRequestValueResolver.unit.php
+
+		-
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerArgumentsEvent constructor expects \(callable\(\)\: mixed\)\|Symfony\\Component\\HttpKernel\\Event\\ControllerEvent, array\{object, ''routeWithNullableSt…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Subscriber/JsonRequestValueResolver.unit.php
+
+		-
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerArgumentsEvent constructor expects \(callable\(\)\: mixed\)\|Symfony\\Component\\HttpKernel\\Event\\ControllerEvent, array\{object, ''routeWithSimpleMapp…''\} given\.$#'
+			identifier: argument.type
+			count: 3
+			path: src/Subscriber/JsonRequestValueResolver.unit.php
+
+		-
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerArgumentsEvent constructor expects \(callable\(\)\: mixed\)\|Symfony\\Component\\HttpKernel\\Event\\ControllerEvent, array\{object, ''routeWithStringBack…''\} given\.$#'
+			identifier: argument.type
+			count: 3
+			path: src/Subscriber/JsonRequestValueResolver.unit.php
+
+		-
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerArgumentsEvent constructor expects \(callable\(\)\: mixed\)\|Symfony\\Component\\HttpKernel\\Event\\ControllerEvent, array\{object, ''routeWithUntypedMap…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Subscriber/JsonRequestValueResolver.unit.php
+
+		-
+			message: '#^Parameter \#2 \$controller of class Symfony\\Component\\HttpKernel\\Event\\ControllerArgumentsEvent constructor expects \(callable\(\)\: mixed\)\|Symfony\\Component\\HttpKernel\\Event\\ControllerEvent, array\{object, ''routeWithoutMappedA…''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Subscriber/JsonRequestValueResolver.unit.php

@@ -21,12 +21,16 @@ class DocumentType
      *   'de-DE' => 'Mein Dokument',
      *   'en-GB' => 'My Document',
      * ]
+     *
+     * @var array<string, string>
      */
     private array $translations;
 
     /**
      * Configuration values that will be written into a new document configuration, or merged into an existing document
      * configuration that was copied. See DocumentTypeInstaller::installDocumentType()
+     *
+     * @var array<string, mixed>
      */
     private array $configOverwrite;
 
@@ -34,6 +38,10 @@ class DocumentType
     private string $filenamePrefix;
     private ?string $baseConfigurationDocumentTypeTechnicalName;
 
+    /**
+     * @param array<string, string> $translations
+     * @param array<string, mixed> $configOverwrite
+     */
     public function __construct(
         string $technicalName,
         array $translations,
@@ -59,6 +67,9 @@ class DocumentType
         return $this->technicalName;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getTranslations(): array
     {
         return $this->translations;
@@ -74,6 +85,9 @@ class DocumentType
         return $this->baseConfigurationDocumentTypeTechnicalName;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getConfigOverwrite(): array
     {
         return $this->configOverwrite;

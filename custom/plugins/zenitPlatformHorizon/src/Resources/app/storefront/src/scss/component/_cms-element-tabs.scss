@@ -1,0 +1,90 @@
+// zenit tabs: tab bar (element zen-tabs) and panels with the elements of each tab (block zen-tabs)
+.cms-element-zen-tabs {
+    .cms-tabs-list {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: .5rem;
+        overflow-x: auto; // many tabs scroll horizontally on small screens
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    .cms-tabs-tab {
+        flex: 0 0 auto;
+        padding: .75rem 1.25rem;
+        border: 0;
+        background: none;
+        color: $text-muted;
+        font-weight: $font-weight-semibold;
+        line-height: 1.3;
+        white-space: nowrap;
+        transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+        cursor: pointer;
+
+        &:hover,
+        &.active {
+            color: $body-color;
+        }
+
+        &:focus-visible {
+            @include focus-visible($primary, true);
+        }
+    }
+
+    // underline
+    &.is-style-underline {
+        .cms-tabs-list {
+            gap: 0;
+            border-bottom: 1px solid $border-color;
+        }
+
+        .cms-tabs-tab {
+            margin-bottom: -1px;
+            border-bottom: 2px solid transparent;
+
+            &.active {
+                border-bottom-color: currentColor;
+            }
+        }
+    }
+
+    // pills
+    &.is-style-pills {
+        .cms-tabs-tab {
+            border-radius: if($zen-layout-button-radius == 100, 25px, $zen-layout-button-radius * 1px);
+            background: $gray-100;
+
+            &.active {
+                background: $primary;
+                color: color-contrast($primary);
+            }
+        }
+    }
+}
+
+.cms-zen-tabs-nav {
+    margin-bottom: var(--#{$zen-prefix}gutter-y);
+}
+
+// collapsed instead of display: none, so plugins in hidden panels (e.g. sliders) measure correctly
+.cms-zen-tabs-panel:not(.active) {
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+}
+
+// like .cms-row, but keeps the gutters of the block row
+.cms-zen-tabs-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: calc(-1 * var(--#{$zen-prefix}gutter-y)); // stylelint-disable-line function-disallowed-list
+    margin-right: calc(-.5 * var(--#{$zen-prefix}gutter-x)); // stylelint-disable-line function-disallowed-list
+    margin-left: calc(-.5 * var(--#{$zen-prefix}gutter-x)); // stylelint-disable-line function-disallowed-list
+
+    > * {
+        @include make-cms-col-ready();
+    }
+}

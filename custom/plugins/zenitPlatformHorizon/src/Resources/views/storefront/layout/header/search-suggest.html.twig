@@ -1,13 +1,12 @@
 {% sw_extends '@Storefront/storefront/layout/header/search-suggest.html.twig' %}
 
-{# shopware-block: e6e17a867277f93e72215acc7033ae593c9b9f5d3cca4496c832cf94cf72f4e5@v6.7.1.0 #}
+{# shopware-block: 975c76f0b26ddd9fb3f756872c580c6fe197918aff87530259e2bc36bce44a3e@v6.7.14.1 #}
 {% block layout_search_suggest_container %}
     {# ... @zenit - add wrapping .search-suggest-container container #}
     <div class="search-suggest-container">
         <ul class="search-suggest-list"
             id="search-suggest-listbox"
-            aria-label="{{ 'header.searchDropdownTitle'|trans|striptags }}"
-            role="listbox">
+            aria-label="{{ 'header.searchDropdownTitle'|trans|striptags }}">
             {{ sw_block('layout_search_suggest_results') }}
 
             {{ sw_block('layout_search_suggest_result_total') }}
@@ -15,15 +14,18 @@
     </div>
 {% endblock %}
 
-{# shopware-block: 4f34c2e69da1c697508d47b2a5e5750b8df269666ce95ed62a1672c7aaef6efa@v6.7.0.0-rc2 #}
+{# shopware-block: 6bb7d5f5cf55619d201e91f796af1095445224215a252b8b9e6cd6480ff0be49@v6.7.14.1 #}
 {% block layout_search_suggest_result_total_result %}
-    <li class="js-result search-suggest-total" role="option">
+    <li class="js-result search-suggest-total">
         {# ... @zenit - changed class g-0 to g-2 #}
         <div class="row align-items-center g-2">
 
             {# ... @zenit - changed order of layout_search_suggest_result_total_count and layout_search_suggest_result_total_link #}
-            {# shopware-block: 10ec7b0c27de77dd320902e348693a9c9a37e7b26bc28ed5eb474d0fa8dfd057@v6.7.0.0-rc2 #}
+            {# shopware-block: 6730279a6907ba77b58c55f8a89ab00edf2bdfbedad9a99bd56fdbc9cf6b3aa3@v6.7.10.0 #}
             {% block layout_search_suggest_result_total_count %}
+                {# duplicate id is fine in this case, because
+                    the other use is in different if branch #}
+                {# ludtwig-ignore html-duplicate-id #}
                 <div class="col search-suggest-total-count" id="search-suggest-result-info">
                     {{ 'header.searchResults'|trans({
                         '%count%': page.searchResult.total,

@@ -1,0 +1,20 @@
+<sw-cms-inherit-wrapper
+    v-if="hasSwCmsInheritWrapper"
+    :field="field"
+    :element="element"
+    :label="label"
+>
+    <template #default="slotProps">
+        <slot
+            v-bind="slotProps"
+            :hasSwCmsInheritWrapper="true"
+        ></slot>
+    </template>
+</sw-cms-inherit-wrapper>
+
+<template v-else>
+    <slot
+        :isInherited="false"
+        :hasSwCmsInheritWrapper="false"
+    ></slot>
+</template>

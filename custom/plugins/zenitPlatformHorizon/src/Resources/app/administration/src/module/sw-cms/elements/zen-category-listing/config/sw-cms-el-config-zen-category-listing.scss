@@ -3,7 +3,13 @@
 .sw-cms-el-config-zen-category-listing {
     .has-border-top {
         padding-top: 20px;
-        border-top: 1px solid $color-gray-300;
+        border-top: 1px solid var(--color-border-primary-default, $color-gray-300);
+    }
+
+    &__hint {
+        margin-bottom: 12px;
+        font-size: $font-size-xs;
+        color: var(--color-text-secondary-default, $color-gray-600);
     }
 
     &__settings-group {

@@ -17,6 +17,11 @@ use Symfony\Component\HttpFoundation\Response;
 
 class LocationFinderResponseProcessor
 {
+    /**
+     * @param string|null $allowedLocationType
+     *
+     * @return list<ProviderLocation>
+     */
     public function processResponse(ResponseInterface $response, $allowedLocationType = null): array
     {
         if ($response->getStatusCode() === Response::HTTP_OK) {
@@ -65,6 +70,11 @@ class LocationFinderResponseProcessor
         return $locations;
     }
 
+    /**
+     * @param list<array<string, mixed>> $openingHours
+     *
+     * @return array<string, list<array<string, mixed>>>
+     */
     private function getOpeningHoursByDays(array $openingHours): array
     {
         $openingHoursByDays = [];

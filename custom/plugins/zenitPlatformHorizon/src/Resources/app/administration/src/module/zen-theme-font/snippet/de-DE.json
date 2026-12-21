@@ -1,0 +1,105 @@
+{
+    "zen-theme-horizon-font": {
+        "general": {
+            "menuItem": "Schriften",
+            "description": "Schriften im Medienordner „Fonts“ verwalten",
+            "previewShort": "Aa Bb Cc 123",
+            "previewText": "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern."
+        },
+        "list": {
+            "textIntro": "Lade eigene Schriften hoch oder importiere Google Fonts. Alle Schriften liegen im Medienordner „Fonts“ und werden aus Deinem Shop ausgeliefert. Auswählen kannst Du sie in der Theme-Konfiguration unter „Typografie & Farben“ → „Eigene Schriftarten“.",
+            "textHeadline": "Schriften",
+            "buttonCreate": "Schrift hinzufügen",
+            "columnName": "Name",
+            "columnPreview": "Vorschau",
+            "columnFiles": "Dateien",
+            "errorLoad": "Die Schriften konnten nicht geladen werden.",
+            "buttonGoogleImport": "Von Google Fonts importieren",
+            "labelName": "Name der Schrift",
+            "helpTextName": "Wird als Ordnername im Medienordner \"Fonts\" und als Schriftname in der Storefront verwendet, z. B. Rubik.",
+            "errorFontExists": "Eine Schrift mit diesem Namen existiert bereits.",
+            "errorDelete": "Die Schrift konnte nicht gelöscht werden.",
+            "textDeleteConfirm": "Soll die Schrift \"{name}\" mit allen Dateien gelöscht werden?",
+            "labelSystem": "Systemschrift",
+            "helpTextSystem": "Für Schriften, die auf den Geräten der Besucher bereits installiert sind, z. B. Arial oder Georgia. Es werden keine Dateien hochgeladen, ist die Schrift auf einem Gerät nicht vorhanden, wird die Ersatzschrift angezeigt.",
+            "textSystem": "Systemschrift",
+            "textThemeFont": "Theme-Schrift",
+            "errorCreate": "Die Schrift konnte nicht angelegt werden."
+        },
+        "detail": {
+            "cardGeneral": "Allgemein",
+            "cardFiles": "Schrift-Dateien",
+            "cardPreview": "Vorschau",
+            "labelName": "Name",
+            "helpTextName": "Ordnername im Medienordner \"Fonts\" und Schriftname in der Storefront.",
+            "labelUpload": "Dateien hochladen",
+            "helpTextUpload": "Erlaubt sind WOFF2 (empfohlen), WOFF, TTF und OTF. Stärke und Stil werden aus dem Dateinamen gelesen. Änderst Du sie unten, wird die Datei beim Speichern passend umbenannt.",
+            "labelPreviewText": "Vorschautext",
+            "columnFile": "Datei",
+            "columnWeight": "Stärke",
+            "columnStyle": "Stil",
+            "columnActions": "Aktionen",
+            "buttonRemoveFile": "{file} löschen",
+            "textNoFiles": "Noch keine Dateien hochgeladen.",
+            "errorLoad": "Die Schrift konnte nicht geladen werden.",
+            "errorSave": "Die Änderungen konnten nicht gespeichert werden.",
+            "errorUpload": "Die Datei konnte nicht hochgeladen werden.",
+            "weightOptions": {
+                "100": "100 – Thin",
+                "200": "200 – Extra Light",
+                "300": "300 – Light",
+                "400": "400 – Regular",
+                "500": "500 – Medium",
+                "600": "600 – Semi Bold",
+                "700": "700 – Bold",
+                "800": "800 – Extra Bold",
+                "900": "900 – Black"
+            },
+            "styleOptions": {
+                "normal": "Normal",
+                "italic": "Kursiv"
+            },
+            "textDeleteConfirm": "Soll die Datei \"{file}\" gelöscht werden?",
+            "textVariable": "variabel",
+            "labelFallback": "Ersatzschrift",
+            "helpTextFallback": "Wird angezeigt, solange die Schrift lädt oder falls sie fehlt. Wähle die Art, die Deiner Schrift am ähnlichsten ist.",
+            "fallbackOptions": {
+                "sans-serif": "Ohne Serifen (z. B. Arial)",
+                "serif": "Mit Serifen (z. B. Times)",
+                "monospace": "Feste Zeichenbreite (z. B. Courier)",
+                "cursive": "Handschrift",
+                "fantasy": "Dekorativ",
+                "system-ui": "Systemschrift des Geräts"
+            },
+            "textSystem": "Systemschrift ohne eigene Dateien: Sie wird nur angezeigt, wenn sie auf dem Gerät des Besuchers installiert ist, sonst die Ersatzschrift."
+        },
+        "googleImport": {
+            "title": "Von Google Fonts importieren",
+            "intro": "Alle Schnitte der Schrift werden einmalig von Deinem Server bei Google Fonts heruntergeladen, mit den Zeichensätzen für west- und mitteleuropäische Sprachen (latin, latin-ext), und im Medienordner \"Fonts\" abgelegt. Besucher Deines Shops verbinden sich nicht mit Google.",
+            "labelFamily": "Name der Schrift",
+            "helpTextFamily": "Name genau wie auf fonts.google.com, z. B. Rubik oder Open Sans.",
+            "placeholderFamily": "z. B. Rubik",
+            "buttonImport": "Importieren",
+            "linkBrowse": "Schriften auf fonts.google.com entdecken",
+            "buttonPreview": "Vorschau laden",
+            "previewHint": "Die Vorschau lädt die Schrift in Deinem Browser von Google Fonts, Besucher Deines Shops sind davon nicht betroffen.",
+            "previewNotFound": "Die Schrift „{family}“ wurde auf Google Fonts nicht gefunden. Prüfe die Schreibweise.",
+            "errors": {
+                "ZEN_FONT__GOOGLE_NOT_REACHABLE": "Google Fonts ist gerade nicht erreichbar oder hat geantwortet, ohne dass sich die Schrift auslesen ließ. Versuche es später erneut oder lade die Dateien selbst hoch.",
+                "ZEN_FONT__GOOGLE_FAMILY_NOT_FOUND": "Die Schrift \"{family}\" wurde bei Google Fonts nicht gefunden. Prüfe die Schreibweise.",
+                "ZEN_FONT__FONT_EXISTS": "Es gibt bereits eine Schrift mit diesem Namen.",
+                "generic": "Die Schrift konnte nicht importiert werden."
+            }
+        },
+        "select": {
+            "linkManage": "Schriften verwalten",
+            "textEmpty": "Noch keine Schriften vorhanden. Lade eigene Schriften hoch oder importiere Google Fonts in der Schriftenverwaltung.",
+            "group": {
+                "management": "Schriftenverwaltung",
+                "theme": "Theme-Schriften",
+                "custom": "Selbst eingebunden"
+            },
+            "selfEmbedded": "Selbst eingebunden: {fontFamily}"
+        }
+    }
+}

@@ -1,0 +1,12 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.125.1
+released-at: '2026-08-06'
+entries:
+  - id: 6fb538e3233a44bda28f40bfdc1c8cfc
+    version_upgrade: patch
+    message:
+      de: Verbessert die Stabilität beim Verbinden von KI-Assistenten.
+      en: Improves the stability of connecting AI assistants.
+    modules:
+      - general

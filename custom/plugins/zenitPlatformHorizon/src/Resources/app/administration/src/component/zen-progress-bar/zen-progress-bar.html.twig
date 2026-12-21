@@ -1,0 +1,22 @@
+{% block zen_progress_bar %}
+<div class="zen-progress-bar">
+    {% block zen_progress_bar_info %}
+    <div class="zen-progress-bar__info">
+        <span class="zen-progress-bar__status">{{ status }}</span>
+        <span class="zen-progress-bar__percent">{{ percent }} %</span>
+    </div>
+    {% endblock %}
+
+    {% block zen_progress_bar_track %}
+    <div
+        class="zen-progress-bar__track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        :aria-valuenow="percent"
+    >
+        <span :style="{ width: `${percent}%` }"></span>
+    </div>
+    {% endblock %}
+</div>
+{% endblock %}

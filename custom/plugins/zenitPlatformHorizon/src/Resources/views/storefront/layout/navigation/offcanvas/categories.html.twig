@@ -34,7 +34,9 @@
                 <li class="navigation-offcanvas-list-item">
                     <a class="navigation-offcanvas-link nav-item nav-link home-link"
                        href="{{ path('frontend.home.page') }}"
-                       itemprop="url"
+                        {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                            itemprop="url"
+                        {% endif %}
                        title="{{ context.salesChannel.translated.homeName|default( 'general.homeLink'|trans)|striptags }}">
                         <span itemprop="name">{{ context.salesChannel.translated.homeName|default( 'general.homeLink'|trans)|sw_sanitize }}</span>
                     </a>

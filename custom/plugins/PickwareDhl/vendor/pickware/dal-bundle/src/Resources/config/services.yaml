@@ -11,3 +11,5 @@ services:
       - '../../**/*Message.php'
       - '../../**/*Field.php'
       - '../../**/*functions.php'
+
+  Pickware\BundleInstaller\BundleRegistration: ~

@@ -1,14 +1,13 @@
 {% block block_zen_layout_simple_8_4 %}
-    {% set columns = 2 %}
     {% set isInSidebar = block.sectionPosition == 'sidebar' %}
-    {% set customFields = block.getCustomFields() %}
-    {% set gridGap = (customFields and customFields['zenit_grid_gap'] is defined) ? customFields['zenit_grid_gap'] : '' %}
+    {% set gridGap = block.customFields.zen_cms_block_config.grid.gap ?? '' %}
 
     {% block block_zen_layout_simple_8_4_left %}
         <div class="{% if isInSidebar %}col-12{% else %}col-md-8{% endif %}">
             <div class="cms-row row"{% if gridGap is not empty %} style="--zen-gutter-x: {{ gridGap }}; --zen-gutter-y: {{ gridGap }};"{% endif %}>
                 <div class="col-12">
                     {% block block_zen_layout_simple_8_4_left_top %}
+                        {% set columns = 1 %}
                         {% set element = block.slots.getSlot('left-top') %}
 
                         <div class="left-top" data-cms-element-id="{{ element.id }}">
@@ -18,6 +17,7 @@
                 </div>
                 <div class="col-12">
                     {% block block_zen_layout_simple_8_4_left_bottom %}
+                        {% set columns = 1 %}
                         {% set element = block.slots.getSlot('left-bottom') %}
 
                         <div class="left-bottom" data-cms-element-id="{{ element.id }}">
@@ -32,6 +32,7 @@
     {% block block_zen_layout_simple_8_4_right %}
         <div class="{% if isInSidebar %}col-12{% else %}col-md-4{% endif %}">
             {% block block_zen_layout_simple_8_4_right_inner %}
+                {% set columns = 3 %}
                 {% set element = block.slots.getSlot('right') %}
 
                 <div class="right" data-cms-element-id="{{ element.id }}">

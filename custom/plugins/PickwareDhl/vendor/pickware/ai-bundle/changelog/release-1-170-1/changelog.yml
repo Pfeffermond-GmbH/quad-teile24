@@ -1,0 +1,14 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.170.1
+released-at: '2026-10-28'
+entries:
+  - id: 04bf6be5caab4a349a9ad9005ba11b37
+    version_upgrade: patch
+    message:
+      de: Tabellen im Pickware AI Chat werden wieder mit getrennten Zeilen und Spalten dargestellt.
+      en: Tables in Pickware AI Chat are displayed with separate rows and columns again.
+    modules:
+      - pickware-ai
+    prod-feature-flags:
+      - pickware-ai.prod.chat

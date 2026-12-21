@@ -14,14 +14,18 @@ namespace Pickware\ShippingBundle\ParcelHydration\Processor;
 use LogicException;
 use Pickware\MoneyBundle\MoneyValue;
 use Pickware\ShippingBundle\ParcelHydration\OrderLineItemParcelMapping;
+use Pickware\ShippingBundle\ParcelHydration\ParcelItemHydrator;
 
 /**
- * This processor distributes the unit price of parent line items (e.g. product sets)
+ * This processor distributes the total price of parent line items (e.g. product sets)
  * proportionally to their child line items. The distribution is based on the product price
  * of each child to reflect a realistic value allocation across the set.
  */
 class DistributeParentPricesProcessor implements ParcelItemsProcessor
 {
+    // Carriers declare customs values in cents.
+    private const CUSTOMS_VALUE_DECIMALS = 2;
+
     /**
      * @param OrderLineItemParcelMapping[] $items
      * @return OrderLineItemParcelMapping[]
@@ -41,7 +45,7 @@ class DistributeParentPricesProcessor implements ParcelItemsProcessor
     /**
      * @param OrderLineItemParcelMapping[] $children
      * Distributes parent's price among children proportionally to their product prices,
-     * using the largest remainder method to avoid rounding errors.
+     * using the largest remainder method so that the rounded customs values add up to the parent's price.
      */
     private function distributeParentPrice(
         OrderLineItemParcelMapping $parent,
@@ -50,16 +54,33 @@ class DistributeParentPricesProcessor implements ParcelItemsProcessor
         if (empty($children)) {
             return;
         }
-        $parentPrice = $parent->getParcelItem()?->getUnitPrice();
+        $parentPrice = $parent->getParcelItem()?->getTotalPrice();
         if ($parentPrice === null || $parentPrice->getValue() < 0.001) {
             return;
         }
 
-        if (!$this->areAllLineItemPricesNullOrZero($children)) {
+        // Not every child order line item maps to a parcel item (e.g. the option line items of custom products). Those
+        // are not part of the parcel and therefore cannot receive a share of the parent price. They must not take part
+        // in the preconditions below either, or a priced or zero-quantity option would block the distribution for its
+        // siblings that _are_ in the parcel.
+        $childrenInParcel = array_values(array_filter(
+            $children,
+            fn(OrderLineItemParcelMapping $child): bool => $child->getParcelItem() !== null,
+        ));
+        if (empty($childrenInParcel)) {
             return;
         }
 
-        if ($this->isAnyLineItemQuantityZero($children)) {
+        // A priced child already has a realistic value, unless it belongs to a product set, which carries the price of the whole set.
+        if (
+            $parent->getOrderLineItem()->getType() !== ParcelItemHydrator::PRODUCT_SET_TYPE
+            && !$this->areAllLineItemPricesNullOrZero($childrenInParcel)
+        ) {
+            return;
+        }
+
+        // Guards the division by the child quantity below.
+        if ($this->isAnyLineItemQuantityZero($childrenInParcel)) {
             return;
         }
 
@@ -67,7 +88,7 @@ class DistributeParentPricesProcessor implements ParcelItemsProcessor
         $totalChildrenValue = MoneyValue::sum(
             ...array_map(
                 fn(OrderLineItemParcelMapping $child): MoneyValue => $child->getParcelItem()->getTotalPrice() ?? MoneyValue::zero(),
-                $children,
+                $childrenInParcel,
             ),
         );
 
@@ -75,16 +96,48 @@ class DistributeParentPricesProcessor implements ParcelItemsProcessor
             return;
         }
 
-        foreach ($children as $child) {
-            $childOrderLineItem = $child->getOrderLineItem();
-            $childTotalPrice = $child->getParcelItem()->getTotalPrice() ?? MoneyValue::zero();
-            $childTotalShare = MoneyValue::ratio($childTotalPrice, $totalChildrenValue);
+        $minorUnitsPerMajorUnit = 10 ** self::CUSTOMS_VALUE_DECIMALS;
+        $exactUnitPricesInMinorUnits = array_map(
+            function(OrderLineItemParcelMapping $child) use ($parentPrice, $totalChildrenValue, $minorUnitsPerMajorUnit): float {
+                $childTotalShare = MoneyValue::ratio($child->getParcelItem()->getTotalPrice() ?? MoneyValue::zero(), $totalChildrenValue);
+                $exactUnitPrice = $parentPrice->getValue() * $childTotalShare / $child->getOrderLineItem()->getQuantity();
 
-            $quantity = $childOrderLineItem->getQuantity();
+                // Cuts off floating point noise, so that e.g. 4.9999999 minor units are not floored to 4.
+                return round($exactUnitPrice * $minorUnitsPerMajorUnit, 6);
+            },
+            $childrenInParcel,
+        );
+        $unitPricesInMinorUnits = array_map(fn(float $exactUnitPrice): int => (int) floor($exactUnitPrice), $exactUnitPricesInMinorUnits);
 
-            $unitPrice = $parentPrice->multiply($childTotalShare / $quantity);
+        $remainingMinorUnits = (int) round($parentPrice->getValue() * $minorUnitsPerMajorUnit);
+        foreach ($childrenInParcel as $index => $child) {
+            $remainingMinorUnits -= $unitPricesInMinorUnits[$index] * $child->getOrderLineItem()->getQuantity();
+        }
 
-            $child->getParcelItem()->setUnitPrice($unitPrice);
+        $indicesByDescendingFraction = array_keys($exactUnitPricesInMinorUnits);
+        usort(
+            $indicesByDescendingFraction,
+            fn(int $a, int $b): int => ($exactUnitPricesInMinorUnits[$b] - $unitPricesInMinorUnits[$b]) <=> ($exactUnitPricesInMinorUnits[$a] - $unitPricesInMinorUnits[$a]),
+        );
+        // A child takes another minor unit for each of its pieces, so the remainder goes to the children whose quantity
+        // still fits into it, until none fits anymore.
+        do {
+            $hasDistributedMinorUnits = false;
+            foreach ($indicesByDescendingFraction as $index) {
+                $quantity = $childrenInParcel[$index]->getOrderLineItem()->getQuantity();
+                if ($quantity <= $remainingMinorUnits) {
+                    $unitPricesInMinorUnits[$index] += 1;
+                    $remainingMinorUnits -= $quantity;
+                    $hasDistributedMinorUnits = true;
+                }
+            }
+        } while ($hasDistributedMinorUnits);
+
+        foreach ($childrenInParcel as $index => $child) {
+            $child->getParcelItem()->setUnitPrice(new MoneyValue(
+                $unitPricesInMinorUnits[$index] / $minorUnitsPerMajorUnit,
+                $parentPrice->getCurrency(),
+            ));
         }
     }
 
@@ -120,15 +173,21 @@ class DistributeParentPricesProcessor implements ParcelItemsProcessor
         throw new LogicException('Missing entry which should be guaranteed.');
     }
 
+    /**
+     * @param OrderLineItemParcelMapping[] $children
+     */
     private function areAllLineItemPricesNullOrZero(array $children): bool
     {
         return array_reduce(
             $children,
-            fn(bool $carry, OrderLineItemParcelMapping $child) => $carry && ($child->getOrderLineItem()->getPrice()->getTotalPrice() ?? 0.0) === 0.0,
+            fn(bool $carry, OrderLineItemParcelMapping $child) => $carry && ($child->getOrderLineItem()->getPrice()?->getTotalPrice() ?? 0.0) === 0.0,
             true,
         );
     }
 
+    /**
+     * @param OrderLineItemParcelMapping[] $children
+     */
     private function isAnyLineItemQuantityZero(array $children): bool
     {
         return array_reduce(

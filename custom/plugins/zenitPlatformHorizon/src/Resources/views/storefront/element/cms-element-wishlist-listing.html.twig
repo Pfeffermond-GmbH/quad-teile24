@@ -3,7 +3,10 @@
 {# shopware-block: fe024ef161f530167bfcdb432308dfae59d6440faf7792998f1011232613eb7d@v6.6.6.1 #}
 {% block element_wishlist_listing_wrapper %}
     {# ... @zenit - add boxLayout #}
-    {% set boxLayout = theme_config("zen-wishlist-product-box-layout-type")|default('wishlist') %}
+    {% set boxLayout = theme_config('zen-wishlist-product-box-layout-type')|default('wishlist') %}
+
+    {# ... @zenit - make sure to render the remove button in the product box #}
+    {% set isWishlistListing = true %}
 
     {# ... @zenit - add scroll listing animaton here instead in listing.html.twig
     to prevent invisible products if any other extension uses listing.html.twig in another context #}

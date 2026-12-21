@@ -13,20 +13,28 @@ namespace Pickware\HttpUtils\Sanitizer;
 
 class HeaderSanitizer implements HttpSanitizer
 {
+    /**
+     * @var string[]
+     */
     private array $sanitizedHeaders;
 
+    /**
+     * @param string[] $sanitizedHeaders
+     */
     public function __construct(array $sanitizedHeaders)
     {
         $this->sanitizedHeaders = array_map(mb_strtolower(...), $sanitizedHeaders);
     }
 
+    public const DEFAULT_AUTH_HEADERS = [
+        'authorization',
+        'php-auth-user',
+        'php-auth-pw',
+    ];
+
     public static function createForDefaultAuthHeaders(): self
     {
-        return new self([
-            'authorization',
-            'php-auth-user',
-            'php-auth-pw',
-        ]);
+        return new self(self::DEFAULT_AUTH_HEADERS);
     }
 
     public function filterHeader(string $headerName, string $headerValue): string

@@ -1,0 +1,231 @@
+// collage of the setup wizard: a hinted shop with header, product box, colours and typography
+.zen-wizard-collage {
+    position: relative;
+    height: 270px;
+
+    &__shop {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px;
+        overflow: hidden;
+        border-radius: 16px;
+        background: #eef1f4;
+        opacity: 0.55;
+    }
+
+    &__shop-bar {
+        flex: none;
+        height: 16px;
+        border-radius: 4px;
+        background: #c5cdd8;
+    }
+
+    &__shop-hero {
+        flex: none;
+        height: 70px;
+        border-radius: 8px;
+        background: #d3dae3;
+    }
+
+    &__shop-grid {
+        display: grid;
+        flex: 1;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+
+        span {
+            border-radius: 6px;
+            background: #dde3ea;
+        }
+    }
+
+    &__tile {
+        position: absolute;
+        display: block;
+        border: 1px solid var(--color-border-primary-default, #d1d9e0);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.3);
+
+        &--header {
+            top: 0;
+            left: 0;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            width: 100%;
+            padding: 18px 24px;
+            border: 0;
+            border-radius: 16px 16px 8px 8px;
+            transform: none;
+        }
+
+        &--product {
+            top: 40px;
+            right: 4%;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            width: 31%;
+            padding: 8px;
+            transform: rotate(5deg);
+
+            img {
+                width: 100%;
+                aspect-ratio: 4 / 5;
+                object-fit: cover;
+                border-radius: 8px;
+                background: #f5f5f5;
+            }
+        }
+
+        &--colors {
+            top: 92px;
+            left: 12%;
+            z-index: 3;
+            display: flex;
+            gap: 6px;
+            padding: 8px;
+            border-radius: 12px;
+            transform: rotate(-4deg);
+
+            span {
+                width: 30px;
+                height: 30px;
+                border-radius: 6px;
+                box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        &--type {
+            top: 136px;
+            left: 38%;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 68px;
+            height: 68px;
+            color: #3f3f3d;
+            font-size: 30px;
+            font-weight: 700;
+            transform: rotate(4deg);
+        }
+    }
+
+    &__header-logo {
+        width: 48px;
+        height: 14px;
+        border-radius: 4px;
+        background: #3f3f3d;
+    }
+
+    &__header-nav,
+    &__header-icons {
+        display: flex;
+        gap: 6px;
+
+        span {
+            width: 30px;
+            height: 8px;
+            border-radius: 4px;
+            background: #b8c4d4;
+        }
+    }
+
+    &__header-icons span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #3f3f3d;
+    }
+
+    &__line {
+        display: block;
+        height: 8px;
+        border-radius: 4px;
+        background: #b8c4d4;
+
+        &--soft {
+            background: #dde3ea;
+        }
+    }
+
+    &__cta {
+        display: block;
+        height: 16px;
+        margin-top: 2px;
+        border-radius: 4px;
+        background: #3f3f3d;
+    }
+
+    &__badge {
+        position: absolute;
+        bottom: 30px;
+        left: 5%;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        height: 72px;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.35);
+
+        img {
+            width: 38px;
+            height: 38px;
+        }
+    }
+
+    &--minimal {
+        height: 120px;
+
+        .zen-wizard-collage__shop {
+            gap: 6px;
+            padding: 8px;
+        }
+
+        .zen-wizard-collage__shop-bar {
+            height: 10px;
+        }
+
+        .zen-wizard-collage__shop-hero {
+            height: 22px;
+        }
+
+        .zen-wizard-collage__tile--product {
+            top: 2px;
+            right: 6%;
+            width: 21%;
+            padding: 5px;
+        }
+
+        .zen-wizard-collage__tile--colors {
+            top: 14px;
+            left: 4%;
+            gap: 4px;
+            padding: 6px;
+
+            span {
+                width: 22px;
+                height: 22px;
+            }
+        }
+
+        .zen-wizard-collage__tile--type {
+            top: 54px;
+            left: 34%;
+            width: 50px;
+            height: 50px;
+            font-size: 22px;
+        }
+    }
+}

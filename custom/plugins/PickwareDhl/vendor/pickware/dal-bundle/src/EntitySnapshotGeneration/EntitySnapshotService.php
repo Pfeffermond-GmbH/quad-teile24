@@ -13,24 +13,36 @@ namespace Pickware\DalBundle\EntitySnapshotGeneration;
 
 use RuntimeException;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Symfony\Component\DependencyInjection\Attribute\TaggedIterator;
 use Traversable;
 
+/**
+ * @deprecated will be removed in 6.0.0. Use Pickware\ShopwareExtensionsBundle\EntitySnapshotGeneration\EntitySnapshotService instead
+ *
+ * Duplicates the replacement instead of extending it so that the dal bundle needs no dependency on the shopware
+ * extensions bundle.
+ */
 class EntitySnapshotService
 {
+    /**
+     * @param iterable<EntitySnapshotGenerator<array<string, mixed>>> $entitySnapshotGenerators
+     */
     public function __construct(
         #[TaggedIterator(tag: AsEntitySnapshotGenerator::TAG_NAME, indexAttribute: 'entityClass')]
         private iterable $entitySnapshotGenerators,
     ) {}
 
     /**
+     * @template PassedEntity of Entity
+     * @param class-string<EntityDefinition<PassedEntity>> $entityDefinitionClassName
      * @param array<string> $ids IDs of the entities to generate snapshots for
      * @return array<string, array<string, mixed>> key is the entity ID, value is the snapshot data
      */
     public function generateSnapshots(string $entityDefinitionClassName, array $ids, Context $context): array
     {
-        /** @var array<class-string<EntityDefinition>, EntitySnapshotGenerator> $entitySnapshotGenerators */
+        /** @var array<class-string<EntityDefinition<PassedEntity>>, EntitySnapshotGenerator<array<string, mixed>>> $entitySnapshotGenerators */
         $entitySnapshotGenerators = $this->entitySnapshotGenerators instanceof Traversable ? iterator_to_array($this->entitySnapshotGenerators) : $this->entitySnapshotGenerators;
         if (!isset($entitySnapshotGenerators[$entityDefinitionClassName])) {
             throw new RuntimeException(sprintf('No snapshot generator found for entity "%s".', $entityDefinitionClassName));
@@ -40,6 +52,7 @@ class EntitySnapshotService
     }
 
     /**
+     * @param array<string, array<string>> $idsByEntityDefinitionClassName key is the entity definition class name, value is the list of entity IDs to generate snapshots for
      * @return array<string, array<string, array<string, mixed>>> snapshot data, keyed by entity definition class name and entity id
      */
     public function generateSnapshotsForDifferentEntities(array $idsByEntityDefinitionClassName, Context $context): array

@@ -1,0 +1,115 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenAccordion": {
+                "label": "Akkordeon",
+                "config": {
+                    "tab": {
+                        "content": "Inhalt",
+                        "settings": "Einstellungen"
+                    },
+                    "content": {
+                        "label": {
+                            "headline": "Überschrift",
+                            "headlineHelpText": "Optionale Überschrift über dem Akkordeon. Bleibt das Feld leer, wird keine Überschrift ausgegeben.",
+                            "headlineTag": "HTML-Tag",
+                            "icon": "Icon",
+                            "title": "Titel",
+                            "titleHelpText": "Die anklickbare Überschrift des Eintrags. Bei aktiven FAQ-Strukturdaten ist das die Frage.",
+                            "content": "Inhalt",
+                            "anchor": "Anker (Deep-Link)",
+                            "anchorHelpText": "Optional. Ein Link auf #anker öffnet den Eintrag und scrollt dorthin, auch von anderen Seiten aus. Erlaubt sind Kleinbuchstaben, Ziffern, - und _. Der Anker muss auf der Seite eindeutig sein.",
+                            "expanded": "Standardmäßig geöffnet",
+                            "expandedHelpText": "Im Modus „Nur ein Eintrag geöffnet“ kann nur ein Eintrag standardmäßig geöffnet sein.",
+                            "moveUp": "Nach oben verschieben",
+                            "moveDown": "Nach unten verschieben",
+                            "addItem": "Eintrag hinzufügen",
+                            "removeItem": "Eintrag entfernen",
+                            "expandAll": "Alle aufklappen",
+                            "collapseAll": "Alle zuklappen"
+                        },
+                        "placeholder": {
+                            "title": "Titel des Eintrags",
+                            "anchor": "z. B. versandkosten",
+                            "untitled": "Ohne Titel"
+                        },
+                        "options": {
+                            "none": "-- Kein Icon --"
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "behaviour": "Verhalten",
+                            "appearance": "Aussehen",
+                            "elementAlignment": "Element-Ausrichtung",
+                            "customClasses": "Benutzerdefinierte Klassen"
+                        },
+                        "label": {
+                            "displayMode": "Anzeigemodus",
+                            "displayModeHelpText": "<b>Nur ein Eintrag geöffnet</b><br>Beim Öffnen eines Eintrags schließt sich der zuvor geöffnete.<br><br><b>Mehrere Einträge geöffnet</b><br>Einträge lassen sich unabhängig voneinander öffnen und schließen.",
+                            "titleTag": "HTML-Tag der Titel",
+                            "titleTagHelpText": "Für eine saubere Überschriften-Hierarchie sollte der Titel eine Ebene unter der Überschrift des Akkordeons liegen.",
+                            "faqSchema": "FAQ-Strukturdaten ausgeben",
+                            "faqSchemaHelpText": "Gibt die Einträge als JSON-LD vom Typ FAQPage aus (Titel = Frage, Inhalt = Antwort). Verwende das nur für echte Fragen und Antworten und nur einmal pro Seite.",
+                            "style": "Stil",
+                            "styleHelpText": "<b>Linien</b><br>Einträge werden durch Linien getrennt.<br><br><b>Karten</b><br>Jeder Eintrag hat einen eigenen Rahmen mit Abstand.<br><br><b>Gefüllt</b><br>Die Titel haben eine Hintergrundfarbe, ohne Rahmen.",
+                            "borderRadius": "Abgerundete Ecken",
+                            "itemSpacing": "Abstand zwischen Einträgen",
+                            "itemSpacingHelpText": "Nur bei den Stilen Karten und Gefüllt.",
+                            "titleColor": "Titel",
+                            "titleBackgroundColor": "Titel Hintergrund",
+                            "titleActiveColor": "Titel geöffnet",
+                            "titleActiveBackgroundColor": "Titel geöffnet Hintergrund",
+                            "contentColor": "Inhalt",
+                            "contentBackgroundColor": "Inhalt Hintergrund",
+                            "borderColor": "Rahmen und Linien",
+                            "iconColor": "Icons",
+                            "fontFamily": "Schriftart",
+                            "fontSize": "Schriftgröße",
+                            "fontWeight": "Schriftgewicht",
+                            "textTransform": "Text-Transformation",
+                            "iconSize": "Icongröße",
+                            "iconSizeHelpText": "Größe der Icons vor den Titeln, z. B. 20px.",
+                            "verticalAlignHelpText": "Steht das Akkordeon neben einem höheren Element, kann es vertikal ausgerichtet werden.",
+                            "customClasses": "CSS-Klassen",
+                            "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen.",
+                            "customColors": "Farben individuell gestalten",
+                            "customColorsHelpText": "Wenn aktiv, kannst Du die Farben des Akkordeons von den Theme-Einstellungen abweichend gestalten. Wenn inaktiv, wird das Akkordeon so gestylt, wie im Theme vorgegeben.",
+                            "customSpacing": "Abstände und Ecken individuell gestalten",
+                            "customSpacingHelpText": "Wenn aktiv, kannst Du Ecken und Abstände von den Standardwerten abweichend gestalten. Wenn inaktiv, werden die Standardwerte verwendet.",
+                            "customTypography": "Typografie individuell gestalten",
+                            "customTypographyHelpText": "Wenn aktiv, kannst Du die Schrift der Titel von den Theme-Einstellungen abweichend gestalten. Wenn inaktiv, wird die Schrift aus dem Theme verwendet.",
+                            "borderRadiusHelpText": "CSS-Wert, z. B. 6px. Gilt für die Stile Karten und Gefüllt.",
+                            "fontSizeHelpText": "Maximale Schriftgröße der Titel, z. B. 16px. Auf kleinen Bildschirmen wird sie wie im Theme skaliert."
+                        },
+                        "options": {
+                            "displayModeSingle": "Nur ein Eintrag geöffnet",
+                            "displayModeMultiple": "Mehrere Einträge geöffnet",
+                            "styleLines": "Linien",
+                            "styleCards": "Karten",
+                            "styleFilled": "Gefüllt",
+                            "verticalAlignTop": "Oben",
+                            "verticalAlignCenter": "Mittig",
+                            "verticalAlignBottom": "Unten",
+                            "fontFamilyBase": "Schriftart Text",
+                            "fontFamilyHeadline": "Schriftart Überschriften",
+                            "textTransformNone": "Keine",
+                            "textTransformUppercase": "Großbuchstaben",
+                            "textTransformLowercase": "Kleinbuchstaben",
+                            "textTransformCapitalize": "Wortanfänge groß",
+                            "fw100": "Thin - 100",
+                            "fw200": "Extra Light - 200",
+                            "fw300": "Light - 300",
+                            "fw400": "Regular - 400",
+                            "fw500": "Medium - 500",
+                            "fw600": "Semi-bold - 600",
+                            "fw700": "Bold - 700",
+                            "fw800": "Extra Bold - 800",
+                            "fw900": "Black - 900"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

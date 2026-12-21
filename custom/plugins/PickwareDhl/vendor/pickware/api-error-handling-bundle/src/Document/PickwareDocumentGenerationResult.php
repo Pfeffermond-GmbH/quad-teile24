@@ -23,6 +23,7 @@ use Shopware\Core\Checkout\Document\DocumentGenerationResult;
  *
  * See https://github.com/pickware/shopware-plugins/issues/3888 and JsonApiErrorFormattingDocumentGeneratorDecorator.
  */
+// @phpstan-ignore class.extendsFinalByPhpDoc
 class PickwareDocumentGenerationResult extends DocumentGenerationResult
 {
     public static function fromDocumentGenerationResult(DocumentGenerationResult $result): self

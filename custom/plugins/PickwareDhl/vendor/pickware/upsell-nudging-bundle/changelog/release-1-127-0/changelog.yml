@@ -1,0 +1,22 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.127.0
+released-at: '2026-08-19'
+entries:
+  - id: 0dbeb9776ba84e3093829cf12c66efc6
+    version_upgrade: minor
+    title:
+      de: Kostenlose Testphase per Klick anfragen
+      en: Request a free trial with one click
+    message:
+      de: Im Upsell-Hinweis kann jetzt mit einem Klick eine kostenlose Testphase für die jeweilige Funktion angefragt werden.
+      en: The upsell hint can now request a free trial for the respective feature with a single click.
+    modules:
+      - general
+  - id: 81cc9d72d0f543538d73aaafa23530dd
+    version_upgrade: patch
+    message:
+      de: Die Installation und Aktualisierung der Pickware Plugins funktioniert jetzt auf mehr Serverkonfigurationen zuverlässig.
+      en: Installing and updating the Pickware plugins now works reliably on more server configurations.
+    modules:
+      - general

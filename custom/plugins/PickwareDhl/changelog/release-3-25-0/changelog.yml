@@ -1,0 +1,106 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.25.0
+released-at: '2026-10-27'
+entries:
+  - id: 3b3e85c8183848afaf8709e4a4338ce9
+    version_upgrade: minor
+    title:
+      de: Etiketten für Bestellungen in „Versandetiketten“
+      en: Order labels in the "Shipping labels" overview
+    message:
+      de: In der Übersicht „Versandetiketten“ lassen sich auch Versand- und Retourenetiketten für eine Bestellung erstellen.
+      en: The "Shipping labels" overview can also create shipping and return labels for an order.
+    modules:
+      - shipping-labels
+      - returns
+  - id: 4e916f0f6a394c62bf48b47e06029bee
+    version_upgrade: minor
+    title:
+      de: Tagesabschlüsse in der Übersicht „Versandetiketten“
+      en: End-of-day reports in the "Shipping labels" overview
+    message:
+      de: Die Übersicht „Versandetiketten“ verlinkt die Einstellungen der Versanddienstleister und die Tagesabschlüsse, die sich dort auch für mehrere Versanddienstleister gleichzeitig erstellen lassen.
+      en: The "Shipping labels" overview links to the carrier settings and the end-of-day reports, which can also be created there for several carriers at once.
+    modules:
+      - shipping-labels
+  - id: c25d00bc7c5c4614a962dae2335dafdd
+    version_upgrade: minor
+    title:
+      de: Kostenstelle pro DHL-Versandart
+      en: Cost centre per DHL shipping method
+    message:
+      de: Pro DHL-Versandart lässt sich eine Kostenstelle hinterlegen, die auf das Versandetikett gedruckt wird.
+      en: A cost centre that is printed on the shipping label can be set per DHL shipping method.
+    modules:
+      - shipping-labels
+      - dhl
+  - id: c9b5c620629141ae849e70a4264b6971
+    version_upgrade: minor
+    title:
+      de: Zollnummer passend zum Zielland bei DHL
+      en: Destination-specific customs number for DHL
+    message:
+      de: DHL-Exportdokumente enthalten die zum Zielland passende Zollnummer, etwa die VOEC-Nummer für Sendungen an Privatkunden in Norwegen.
+      en: DHL export documents contain the customs number that matches the destination country, such as the VOEC number for shipments to private customers in Norway.
+    modules:
+      - shipping-labels
+      - customs
+      - dhl
+  - id: a815b0e5862144dfb44682d6fcf9f108
+    version_upgrade: minor
+    title:
+      de: DHL-Tagesabschlüsse in der Administration
+      en: DHL end-of-day reports in the administration
+    message:
+      de: DHL-Tagesabschlüsse lassen sich in der Administration erstellen. Sie übergeben die heutigen Sendungen sofort an DHL und enthalten das Tagesmanifest von DHL.
+      en: DHL end-of-day reports can be created in the administration. They hand today's shipments over to DHL right away and contain the daily manifest from DHL.
+    modules:
+      - shipping-labels
+      - dhl
+  - id: 8f2dff4d09a64d11aa0061a7bc0cb64e
+    version_upgrade: minor
+    title:
+      de: Einlieferungsdatum für DHL-Versandetiketten
+      en: Handover date for DHL shipping labels
+    message:
+      de: Beim Erstellen von DHL-Versandetiketten lässt sich das Einlieferungsdatum angeben, an dem das Paket an DHL übergeben wird.
+      en: When creating DHL shipping labels, the handover date on which the parcel is handed over to DHL can be specified.
+    modules:
+      - shipping-labels
+      - dhl
+  - id: ccd124444cd94861b3566c93ad315154
+    version_upgrade: minor
+    title:
+      de: Nur unterstützte Incoterms für DHL Europaket
+      en: Only supported Incoterms for DHL Europaket
+    message:
+      de: Für DHL Europaket lassen sich nur noch die von DHL unterstützten Incoterms DAP und DDP auswählen.
+      en: For DHL Europaket, only the Incoterms DAP and DDP supported by DHL can be selected.
+    modules:
+      - shipping-labels
+      - dhl
+  - id: 53505f03a3624239bc92d533b0fd94bc
+    version_upgrade: minor
+    title:
+      de: DHL-Retourenetiketten als QR-Code
+      en: DHL return labels as QR code
+    message:
+      de: DHL-Retourenetiketten lassen sich zusätzlich als QR-Code erstellen, den Kunden ohne Drucker in einer Filiale oder an einer Packstation vorzeigen. Die Retouren-E-Mail zeigt den QR-Code mit der Retouren-ID.
+      en: DHL return labels can additionally be created as a QR code that customers without a printer show at a retail outlet or Packstation. The return label email shows the QR code with the return ID.
+    modules:
+      - shipping-labels
+      - dhl
+      - returns
+  - id: ed95926d984c408f837fd2583cd15109
+    version_upgrade: minor
+    title:
+      de: E-Mail-Vorlage für freie Retourenetiketten
+      en: Email template for standalone return labels
+    message:
+      de: Freie Retourenetiketten werden mit der Rücksendeetikett-E-Mail-Vorlage des jeweiligen Versanddienstleisters an den Kunden versendet.
+      en: Standalone return labels are sent to the customer with the return label email template of the respective carrier.
+    modules:
+      - shipping-labels
+      - returns
+      - email

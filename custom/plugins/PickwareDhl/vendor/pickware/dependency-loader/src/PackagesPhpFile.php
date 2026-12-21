@@ -22,12 +22,16 @@ use Symfony\Component\Yaml\Parser;
  *     exclude-from-classmap?: list<string>,
  * }
  * @phpstan-type ComposerExtra array{package-exclusively-with-plugins?: list<string>}
+ * @phpstan-type ComposerPackageLinks array<string, string>
  * @phpstan-type ComposerPackage array{
  *      name: string,
  *      version_normalized: string,
  *      autoload?: ComposerPackageAutoload,
  *      extra?: ComposerExtra,
- *      type: string
+ *      type: string,
+ *      require?: ComposerPackageLinks,
+ *      replace?: ComposerPackageLinks,
+ *      provide?: ComposerPackageLinks
  *  }
  * @phpstan-type InstalledComposerPackage ComposerPackage&array{
  *     version_normalized: string,
@@ -38,6 +42,16 @@ use Symfony\Component\Yaml\Parser;
  *     autoload: ComposerPackageAutoload,
  *     type: string,
  *     extra: ComposerExtra
+ * }
+ * @phpstan-type ReadComposerPackage array{
+ *     name: string,
+ *     version_normalized: string,
+ *     autoload: ComposerPackageAutoload,
+ *     type: string,
+ *     extra: ComposerExtra,
+ *     require: ComposerPackageLinks,
+ *     replace: ComposerPackageLinks,
+ *     provide: ComposerPackageLinks
  * }
  * @phpstan-type ExcludeList list<string>
  */
@@ -65,7 +79,7 @@ class PackagesPhpFile
     }
 
     /**
-     * @return list<FilteredComposerPackage>
+     * @return list<ReadComposerPackage>
      */
     private function readInstalledPackages(): array
     {
@@ -84,6 +98,9 @@ class PackagesPhpFile
                 'autoload' => $package['autoload'] ?? [],
                 'type' => $package['type'],
                 'extra' => $package['extra'] ?? [],
+                'require' => $package['require'] ?? [],
+                'replace' => $package['replace'] ?? [],
+                'provide' => $package['provide'] ?? [],
             ],
             $installed['packages'],
         );
@@ -101,7 +118,7 @@ class PackagesPhpFile
     }
 
     /**
-     * @param list<FilteredComposerPackage> $installedPackages
+     * @param list<ReadComposerPackage> $installedPackages
      * @param ComposerPackage $plugin
      * @return list<FilteredComposerPackage>
      */
@@ -113,29 +130,10 @@ class PackagesPhpFile
 
         /** @var ExcludeList $dependencyExcludeList */
         $dependencyExcludeList = (new Parser())->parseFile(__DIR__ . '/../Resources/dependency-exclude-list.yaml');
+        $namesOfPackagesToShip = $this->getNamesOfPackagesToShip($installedPackages, $plugin, $dependencyExcludeList);
         $packagesToShipWithPlugin = array_values(array_filter(
             $installedPackages,
-            function($package) use ($plugin, $dependencyExcludeList) {
-                if (mb_strtolower($package['type']) === 'composer-plugin') {
-                    // Composer plugins have to be shipped always otherwise when Shopware tries to load the plugin
-                    // package composer will fail with a cryptic error message because it cannot find the plugin.
-                    return true;
-                }
-
-                // Plugins should never be shipped with other plugins
-                if (mb_strtolower($package['type']) === 'shopware-platform-plugin') {
-                    return false;
-                }
-
-                if (
-                    isset($package['extra']['package-exclusively-with-plugins'])
-                    && !in_array($plugin['name'], $package['extra']['package-exclusively-with-plugins'], true)
-                ) {
-                    return false;
-                }
-
-                return !in_array($package['name'], $dependencyExcludeList, true);
-            },
+            fn(array $package) => isset($namesOfPackagesToShip[$package['name']]),
         ));
 
         echo "The following dependencies will be shipped with this plugin:\n\n";
@@ -146,7 +144,103 @@ class PackagesPhpFile
 
         printf("\nTotal: %s\n\n", count($packagesToShipWithPlugin));
 
-        return $packagesToShipWithPlugin;
+        return array_map(
+            fn(array $package) => [
+                'name' => $package['name'],
+                'version_normalized' => $package['version_normalized'],
+                'autoload' => $package['autoload'],
+                'type' => $package['type'],
+                'extra' => $package['extra'],
+            ],
+            $packagesToShipWithPlugin,
+        );
+    }
+
+    /**
+     * Whoever ships a package that is not packaged with the plugin (Shopware or another plugin) also ships its
+     * dependencies, so the walk along the require links does not continue through it. The release tooling mirrors this
+     * walk for the Pickware packages in tools/release-plugin/src/plugin-packaging.js.
+     *
+     * @param list<ReadComposerPackage> $installedPackages
+     * @param ComposerPackage $plugin
+     * @param ExcludeList $dependencyExcludeList
+     * @return array<string, true>
+     */
+    private function getNamesOfPackagesToShip(
+        array $installedPackages,
+        array $plugin,
+        array $dependencyExcludeList,
+    ): array {
+        $installedPackagesByName = [];
+        $installedPackageNamesByLinkTarget = [];
+        foreach ($installedPackages as $package) {
+            $installedPackagesByName[$package['name']] = $package;
+            $linkTargets = [
+                $package['name'],
+                ...array_keys($package['replace']),
+                ...array_keys($package['provide']),
+            ];
+            foreach ($linkTargets as $linkTarget) {
+                $installedPackageNamesByLinkTarget[mb_strtolower($linkTarget)][] = $package['name'];
+            }
+        }
+
+        $composerPlugins = array_values(array_filter(
+            $installedPackages,
+            fn(array $package) => mb_strtolower($package['type']) === 'composer-plugin',
+        ));
+        $namesOfPackagesToShip = array_fill_keys(array_column($composerPlugins, 'name'), true);
+        $namesOfVisitedPackages = $namesOfPackagesToShip;
+        $packagesToWalk = [
+            $plugin,
+            ...$composerPlugins,
+        ];
+        while (count($packagesToWalk) > 0) {
+            $package = array_shift($packagesToWalk);
+            foreach (array_keys($package['require'] ?? []) as $linkTarget) {
+                foreach ($installedPackageNamesByLinkTarget[mb_strtolower($linkTarget)] ?? [] as $dependencyName) {
+                    if (isset($namesOfVisitedPackages[$dependencyName])) {
+                        continue;
+                    }
+                    $namesOfVisitedPackages[$dependencyName] = true;
+                    $dependency = $installedPackagesByName[$dependencyName];
+                    if (!self::isPackagedWithPlugin($dependency, $plugin, $dependencyExcludeList)) {
+                        continue;
+                    }
+                    $namesOfPackagesToShip[$dependencyName] = true;
+                    $packagesToWalk[] = $dependency;
+                }
+            }
+        }
+
+        return $namesOfPackagesToShip;
+    }
+
+    /**
+     * @param ReadComposerPackage $package
+     * @param ComposerPackage $plugin
+     * @param ExcludeList $dependencyExcludeList
+     */
+    private static function isPackagedWithPlugin(array $package, array $plugin, array $dependencyExcludeList): bool
+    {
+        if (mb_strtolower($package['type']) === 'composer-plugin') {
+            // Composer plugins have to be shipped always otherwise when Shopware tries to load the plugin
+            // package composer will fail with a cryptic error message because it cannot find the plugin.
+            return true;
+        }
+
+        if (mb_strtolower($package['type']) === 'shopware-platform-plugin') {
+            return false;
+        }
+
+        if (
+            isset($package['extra']['package-exclusively-with-plugins'])
+            && !in_array($plugin['name'], $package['extra']['package-exclusively-with-plugins'], true)
+        ) {
+            return false;
+        }
+
+        return !in_array($package['name'], $dependencyExcludeList, true);
     }
 
     /**
@@ -206,13 +300,16 @@ class PackagesPhpFile
     }
 
     /**
-     * Converts an array of matching-pattern to a single regex string.
+     * Converts an array of glob-like exclude-from-classmap patterns to a single regex string.
+     * Mirrors composer's own translation of `**` and `*` so patterns like `**.unit.php` are valid PCRE.
      *
      * @param string[] $blacklist
      */
     private static function convertBlacklistToRegex(array $blacklist): string
     {
-        return '{(' . implode('|', $blacklist) . ')}';
+        $patterns = array_map(static fn(string $pattern): string => strtr(preg_quote($pattern), ['\\*\\*' => '.+?', '\\*' => '[^/]+?']), $blacklist);
+
+        return '{(' . implode('|', $patterns) . ')}';
     }
 
     /**

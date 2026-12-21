@@ -1,0 +1,568 @@
+@import "~scss/variables";
+@import "../../../../component/zen-variables";
+@import "../../../../component/zen-theme-grid";
+@import "../../../../component/zen-art";
+
+$zen-demodata-brand: var(--color-border-brand-selected, $color-shopware-brand-500);
+$zen-demodata-text: var(--color-text-primary-default, $color-darkgray-200);
+$zen-demodata-text-secondary: var(--color-text-secondary-default, $color-gray-600);
+$zen-demodata-border: var(--color-border-primary-default, $color-gray-300);
+$zen-demodata-bg: var(--color-background-primary-default, $color-white);
+$zen-demodata-bg-soft: var(--color-background-secondary-default, $color-gray-50);
+
+
+
+$zen-demodata-card-border: $zen-demodata-border;
+$zen-demodata-card-bg: $zen-demodata-bg;
+
+$zen-demodata-card-border-active: $zen-demodata-brand;
+
+@mixin zen-demodata-card($radius: 14px) {
+    border: 1px solid $zen-demodata-card-border;
+    border-radius: $radius;
+    background: $zen-demodata-card-bg;
+}
+
+@mixin zen-demodata-card-hover {
+    border-color: $zen-demodata-card-border-active;
+}
+
+// the chosen state of a selectable card
+@mixin zen-demodata-card-selected {
+    border-color: $zen-demodata-card-border-active;
+}
+
+.zen-demodata-index {
+    .smart-bar__header h2 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        img {
+            display: block;
+            flex: none;
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+    }
+
+    // the intro is centered, the button for the imported data sits in the top right corner
+    .zen-demodata-head {
+        position: relative;
+        max-width: $zen-page-width;
+        margin: 0 auto;
+        padding-top: 24px;
+    }
+
+    .zen-demodata-empty {
+        max-width: 640px;
+        margin: 48px auto;
+        text-align: center;
+
+        &__tiles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        &__tile {
+            aspect-ratio: 16 / 10;
+        }
+    }
+
+    // shown when the Zenit server can't be reached and there is nothing else to display
+    .zen-demodata-unavailable {
+        max-width: 480px;
+        margin: 64px auto;
+        text-align: center;
+
+        &__title {
+            margin: 0 0 8px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        &__text {
+            margin: 0 0 24px;
+            color: $zen-demodata-text-secondary;
+        }
+    }
+
+    .zen-demodata-intro {
+        max-width: 640px;
+        margin: 0 auto 32px;
+        text-align: center;
+
+        &__title {
+            margin: 0 0 14px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        &__text {
+            margin: 0;
+            color: $zen-demodata-text-secondary;
+        }
+
+        &__action {
+            margin-top: 20px;
+        }
+    }
+
+    .zen-demodata-step__footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px 16px;
+        margin-bottom: 40px;
+    }
+
+    // label and arrow of a button side by side
+    .zen-demodata-button-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    @media (max-height: 800px) {
+        .zen-demodata-head {
+            padding-top: 8px;
+        }
+
+        .zen-demodata-intro {
+            margin-bottom: 16px;
+        }
+
+        .zen-demodata-step__footer {
+            margin-bottom: 16px;
+        }
+    }
+
+    // opens the overview of everything that is imported, sits opposite the view toggle
+    // the page's controls, top right on the height of the title
+    .zen-demodata-toolbar {
+        position: absolute;
+        top: 24px;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        // on a narrow window it would run into the title, so it goes above it
+        @media (max-width: 900px) {
+            position: static;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+    }
+
+    .zen-demodata-manage-trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border: 1px solid $zen-demodata-border;
+        border-radius: 8px;
+        background: $zen-demodata-bg;
+        color: $zen-demodata-text;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.2s ease, color 0.2s ease;
+
+        &:hover {
+            border-color: $zen-demodata-brand;
+            color: $zen-demodata-brand;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $zen-demodata-brand;
+            outline-offset: 2px;
+        }
+
+        &__count {
+            min-width: 20px;
+            padding: 1px 8px;
+            border-radius: 999px;
+            background: $zen-bg-subtle;
+            color: $zen-text-secondary;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.4;
+            text-align: center;
+        }
+    }
+
+    // both groups sit in one card
+    .zen-demodata-choice-groups {
+        width: 100%;
+        margin: 28px auto 36px;
+        padding: 20px 20px 12px;
+        @include zen-card(20px);
+    }
+
+    .zen-demodata-choice-group {
+        &:not(:first-child) {
+            margin-top: 16px;
+        }
+
+        &__title {
+            margin: 0 0 8px 10px;
+            color: $zen-demodata-text-secondary;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-align: left;
+            text-transform: uppercase;
+        }
+    }
+
+    // the areas of a group as flat rows, four columns; a ticked row keeps its plain background
+    .zen-demodata-choices {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px 12px;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        .zen-option-check--row.is-selected {
+            background: none;
+        }
+
+        // the count follows the title right away instead of sitting at the edge
+        .zen-option-check__content {
+            flex: 0 1 auto;
+        }
+
+        @media (max-width: 1100px) {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        @media (max-width: 900px) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (max-width: 480px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    // placeholder for the imported demo data on the start page
+    .zen-demodata-skeleton {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        &__rows {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        &__row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border: 1px solid $zen-demodata-border;
+            border-radius: 20px;
+        }
+
+        &__lines {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 10px;
+            min-width: 0;
+        }
+    }
+
+    // start page: the two ways into the page, quiet cards with a light sketch each
+    .zen-demodata-start {
+        max-width: $zen-page-width;
+        margin: 0 auto;
+        padding-top: 24px;
+
+        &__choices {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 32px;
+
+            @media (max-width: 800px) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        // imported demo data below the cards, listed open instead of in a popup
+        &__imported {
+            margin-top: 40px;
+            padding-top: 32px;
+        }
+
+        &__imported-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 8px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        &__imported-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+    }
+
+    // the prompt under the result of a configuration import: the demo data of the same set comes next
+    .zen-demodata-next {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin: 24px 0 0;
+        padding: 16px 20px;
+        @include zen-demodata-card(20px);
+        text-align: left;
+
+        @media (max-width: 720px) {
+            flex-direction: column;
+            align-items: stretch;
+            text-align: center;
+        }
+
+        &__info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        &__title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        &__text {
+            color: $zen-demodata-text-secondary;
+            font-size: 13.5px;
+            line-height: 1.45;
+        }
+    }
+
+    // below the prompt: the way to the configuration of the theme and done, together on the right
+    .zen-demodata-next-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px 16px;
+        margin-top: 12px;
+    }
+
+    // after a demo data import: use the imported categories in a sales channel, optional
+    .zen-demodata-assign {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 24px 0 0;
+        padding: 18px 20px 16px;
+        @include zen-demodata-card(20px);
+
+        // mt-select/mt-field reserve 32px below every field for a hint/error message that never
+        // shows here - the "future flag" class meant to opt out of that is driven by an
+        // app-wide setting we can't reach from a plugin, so the margin is overridden directly
+        .mt-field {
+            margin-bottom: 0;
+        }
+
+        // mt-switch has the same kind of built-in spacing (24px top, 22px bottom per switch),
+        // which stacked with the grid's own gap - overridden the same way as the field above
+        .mt-switch {
+            margin: 0;
+        }
+        text-align: left;
+
+        &__targets {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+
+            @media (max-width: 600px) {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            @media (max-width: 480px) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        &__text {
+            margin: 4px 0 0;
+            color: $zen-demodata-text-secondary;
+            font-size: 14px;
+            line-height: 1.45;
+        }
+
+        &__actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 16px;
+        }
+
+        // after the assignment the whole card turns into the result
+        &__success {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+
+            @media (max-width: 560px) {
+                flex-wrap: wrap;
+            }
+        }
+
+        &__check {
+            display: flex;
+            flex: none;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e3f7e6;
+            color: #1d8a2c;
+        }
+
+        &__success-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        &__success-text {
+            color: $zen-demodata-text-secondary;
+            font-size: 13.5px;
+            line-height: 1.4;
+        }
+    }
+
+    // step 3: result, built like the loading screen so the tile stays where it was
+
+    .zen-demodata-done {
+        &__actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+
+            &--import {
+                margin-top: 14px;
+            }
+        }
+    }
+}
+
+// the modal lives outside the page, so nothing here can reuse the page's styles
+.zen-demodata-manage {
+    &__text {
+        margin: 0 0 16px;
+        color: $zen-demodata-text-secondary;
+    }
+
+    // secondary action in the footer: a plain text link, the removal is the only real button
+    &__link {
+        padding: 0 4px;
+        border: 0;
+        background: none;
+        color: $zen-demodata-text-secondary;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            color: $zen-demodata-text;
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $zen-demodata-brand;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+    }
+
+    &__summary {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 0;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: $zen-demodata-bg-soft;
+        list-style: none;
+
+        strong {
+            margin-right: 6px;
+        }
+
+        span {
+            color: $zen-demodata-text-secondary;
+        }
+    }
+}
+
+
+// what the last removal had to keep because it is still in use
+.zen-demodata-manage__issues {
+    margin: 0 0 20px;
+    padding: 14px 16px;
+    border: 1px solid #f3d9a4;
+    border-radius: 12px;
+    background: #fff8e8;
+    color: #5c4a1e;
+    font-size: 13.5px;
+    line-height: 1.5;
+
+    &-title {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+    }
+
+    &-text {
+        margin: 0 0 8px;
+    }
+
+    &-group {
+        margin-top: 8px;
+
+        h4 {
+            margin: 0 0 2px;
+            font-size: 13px;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+    }
+}

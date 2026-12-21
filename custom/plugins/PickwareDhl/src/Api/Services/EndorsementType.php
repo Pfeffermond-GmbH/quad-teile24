@@ -11,19 +11,17 @@ declare(strict_types=1);
 
 namespace Pickware\PickwareDhl\Api\Services;
 
-use InvalidArgumentException;
-
 enum EndorsementType: String
 {
     case Immediate = 'RETURN';
     case Abandonment = 'ABANDON';
 
-    public static function getFromConfig(string $configValue): self
+    public static function tryFromConfig(string $configValue): ?self
     {
         return match ($configValue) {
             'IMMEDIATE' => self::Immediate,
             'ABANDONMENT' => self::Abandonment,
-            default => throw new InvalidArgumentException(sprintf('Type %s is not supported by service "Endorsement"', $configValue)),
+            default => null,
         };
     }
 

@@ -7,13 +7,27 @@
 
     {% block zen_element_breadcrumb_element %}
         <div id="cms-element-{{ element.type }}-{{ element.id }}"
-             class="cms-element-{{ element.type }} cms-element-{{ element.type }}-{{ element.id }} breadcrumb-wrap zen-cms-breadcrumb{% if horizontalAlign == "center" %} justify-content-center{% elseif horizontalAlign == "flex-end" %} justify-content-end{% else %} justify-content-start{% endif %}">
-            {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
-                context: context,
-                category: category,
-                categoryId: categoryId,
-                cmsBreadcrumbs: true
-            } only %}
+             class="cms-element-{{ element.type }} cms-element-{{ element.type }}-{{ element.id }}">
+            <div class="cms-breadcrumb">
+                {% if getAllFeatures()['BREADCRUMB_REWORK']|default(false) === true and feature('BREADCRUMB_REWORK') %}
+                    {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
+                        context: context,
+                        themeIconConfig: themeIconConfig,
+                        breadcrumb: page.breadcrumb,
+                        cmsBreadcrumbs: true,
+                        horizontalAlign: horizontalAlign
+                    } only %}
+                {% else %}
+                    {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
+                        context: context,
+                        themeIconConfig: themeIconConfig,
+                        category: category,
+                        categoryId: categoryId,
+                        cmsBreadcrumbs: true,
+                        horizontalAlign: horizontalAlign
+                    } only %}
+                {% endif %}
+            </div>
         </div>
     {% endblock %}
 {% endblock %}

@@ -1,0 +1,18 @@
+// sw-code-editor has no option to determine lines or to resize it as a user
+.sw-extension-config {
+    .sw-system-config--field-zenit-platform-horizon-config-custom-css-files,
+    .sw-system-config--field-zenit-platform-horizon-config-custom-head-js-files,
+    .sw-system-config--field-zenit-platform-horizon-config-custom-js-files {
+        .sw-code-editor__editor {
+            height: 150px;
+        }
+    }
+
+    .sw-system-config--field-zenit-platform-horizon-config-custom-css,
+    .sw-system-config--field-zenit-platform-horizon-config-custom-head-js,
+    .sw-system-config--field-zenit-platform-horizon-config-custom-js {
+        .sw-code-editor__editor {
+            height: 600px;
+        }
+    }
+}

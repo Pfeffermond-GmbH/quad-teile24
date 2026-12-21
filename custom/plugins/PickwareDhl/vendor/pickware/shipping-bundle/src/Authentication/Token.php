@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Authentication;
 
+use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
 use JsonSerializable;
@@ -36,9 +37,15 @@ class Token implements JsonSerializable
 
     public function isValidAtTime(DateTimeInterface $time): bool
     {
-        return $time < $this->validUntil;
+        // Add a buffer to the validity period to account for clock skew.
+        $buffer = new DateInterval('PT30S');
+
+        return $time < (new DateTimeImmutable($this->validUntil->format('c')))->sub($buffer);
     }
 
+    /**
+     * @return array{stringRepresentation: string, creationTime: string, validUntil: string}
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -48,6 +55,9 @@ class Token implements JsonSerializable
         ];
     }
 
+    /**
+     * @param array{stringRepresentation: string, creationTime: string, validUntil: string} $data
+     */
     public static function fromArray(array $data): self
     {
         return new self(

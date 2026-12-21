@@ -13,8 +13,11 @@ namespace Pickware\ShippingBundle\ParcelHydration\Processor;
 
 use Pickware\ShippingBundle\Config\CommonShippingConfig;
 use Pickware\ShippingBundle\ParcelHydration\ParcelHydrationConfiguration;
+use Shopware\Core\Framework\Context;
 use Shopware\Core\System\Currency\CurrencyEntity;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
+#[Exclude]
 readonly class ProcessorContext
 {
     public function __construct(
@@ -24,6 +27,7 @@ readonly class ProcessorContext
         private CurrencyEntity $defaultCurrency,
         private ParcelHydrationConfiguration $config,
         private CommonShippingConfig $commonShippingConfig,
+        private Context $shopwareContext,
     ) {}
 
     public function getOrderNumber(): string
@@ -54,5 +58,15 @@ readonly class ProcessorContext
     public function getCommonShippingConfig(): CommonShippingConfig
     {
         return $this->commonShippingConfig;
+    }
+
+    public function getShopwareContext(): Context
+    {
+        return $this->shopwareContext;
+    }
+
+    public function getDestinationCountryIsoCode(): ?string
+    {
+        return $this->config->getDestinationCountryIsoCode();
     }
 }

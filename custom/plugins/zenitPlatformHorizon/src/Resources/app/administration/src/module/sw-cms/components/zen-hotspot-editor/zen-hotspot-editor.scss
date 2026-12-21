@@ -1,0 +1,375 @@
+@import "~scss/variables";
+
+.zen-hotspot-editor {
+    --zen-hotspot-editor-spot-size: 28px;
+    --zen-hotspot-editor-accent: var(--color-border-brand-selected, #{$color-shopware-brand-500});
+
+    // empty state
+    &__empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 40px 20px;
+        margin-bottom: 22px;
+        border: 1px dashed var(--color-border-primary-default, $color-gray-300);
+        border-radius: 4px;
+        color: var(--color-text-secondary-default, $color-gray-600);
+        text-align: center;
+
+        p {
+            margin: 0;
+            font-size: $font-size-xs;
+        }
+    }
+
+    // stage, it sticks to the top of the modal, so the image stays visible while the list is scrolled
+    &__stage {
+        margin-bottom: 8px;
+    }
+
+    // sticky at the top edge of the modal body, the opaque canvas wrapper covers the list scrolling below it
+    &.is--stacked &__stage {
+        position: sticky;
+        // above the fields of the list, some of them are positioned
+        z-index: 10;
+        top: 0;
+    }
+
+    // all values are set explicitly with a higher specificity, so the hint looks the same inside the
+    // config modal and in the fullscreen modal, which is appended to the body
+    & &__hint {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+        margin: 0 0 16px;
+        font-size: 12px;
+        font-weight: normal;
+        line-height: 1.4;
+        letter-spacing: normal;
+        color: var(--color-text-tertiary-default, $color-gray-500);
+    }
+
+    &__canvas-wrapper {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 12px;
+        border-radius: 4px;
+        background: var(--color-background-tertiary-default, $color-gray-100);
+    }
+
+    &__fullscreen {
+        position: absolute;
+        z-index: 3;
+        top: 8px;
+        right: 8px;
+    }
+
+    &__canvas {
+        position: relative;
+        display: inline-block;
+        max-width: 100%;
+        cursor: crosshair;
+        user-select: none;
+    }
+
+    &.is--disabled &__canvas {
+        cursor: default;
+    }
+
+    &__image {
+        display: block;
+        max-width: 100%;
+        max-height: 300px;
+        border-radius: 4px;
+        pointer-events: none;
+    }
+
+    // spots
+    &__spot {
+        position: absolute;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--zen-hotspot-editor-spot-size);
+        height: var(--zen-hotspot-editor-spot-size);
+        padding: 0;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        background: $color-darkgray-200;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+        color: #fff;
+        font-family: inherit;
+        font-size: $font-size-xxs;
+        font-weight: $font-weight-semi-bold;
+        line-height: 1;
+        transform: translate(-50%, -50%);
+        transition: background-color .15s ease, box-shadow .15s ease, transform .15s ease;
+        cursor: grab;
+        touch-action: none;
+
+        &:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        &:focus {
+            outline: none;
+        }
+
+        &:focus-visible {
+            box-shadow: 0 0 0 3px var(--zen-hotspot-editor-accent);
+        }
+
+        &.is--warning {
+            background: var(--color-icon-attention-default, $color-pumpkin-spice-500);
+        }
+
+        &.is--active {
+            z-index: 2;
+            background: var(--zen-hotspot-editor-accent);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.7), 0 1px 6px rgba(0, 0, 0, 0.4);
+            transform: translate(-50%, -50%) scale(1.15);
+        }
+    }
+
+    &.is--disabled &__spot {
+        cursor: pointer;
+    }
+
+    &.is--moving-spot &__spot {
+        cursor: grabbing;
+        transition: none;
+    }
+
+    // list
+    &__list {
+        padding: 2px; // ... room for the focus outline of the items
+        margin-bottom: 22px;
+    }
+
+    &__list-empty {
+        margin-bottom: 16px;
+        font-size: $font-size-xs;
+        font-style: italic;
+        color: var(--color-text-secondary-default, $color-gray-600);
+    }
+
+    &__item {
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        border: 1px solid var(--color-border-primary-default, $color-gray-300);
+        border-radius: 4px;
+        background: var(--color-background-primary-default, #fff);
+        transition: border-color .15s ease, box-shadow .15s ease;
+
+        &.is--open {
+            border-color: var(--zen-hotspot-editor-accent);
+            box-shadow: 0 0 0 1px var(--zen-hotspot-editor-accent);
+        }
+    }
+
+    &__item-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    &__item.is--open &__item-header {
+        margin-bottom: 16px;
+    }
+
+    &__item-toggle {
+        display: flex;
+        align-items: center;
+        flex: 1 1 auto;
+        gap: 10px;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: none;
+        color: var(--color-text-primary-default, $color-darkgray-200);
+        font-family: inherit;
+        font-size: $font-size-xs;
+        line-height: 1.5;
+        text-align: left;
+        cursor: pointer;
+
+        &:focus {
+            outline: none;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--zen-hotspot-editor-accent);
+            outline-offset: 2px;
+        }
+    }
+
+    &__item-toggle-icon {
+        flex-shrink: 0;
+        transition: transform .2s ease;
+    }
+
+    &__item.is--open &__item-toggle-icon {
+        transform: rotate(90deg);
+    }
+
+    // same look as the spot, so the entry can be found in the image at once
+    &__item-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 6px;
+        border-radius: 11px;
+        background: $color-darkgray-200;
+        color: #fff;
+        font-size: $font-size-xxs;
+        font-weight: $font-weight-semi-bold;
+    }
+
+    &__item.is--warning &__item-number {
+        background: var(--color-icon-attention-default, $color-pumpkin-spice-500);
+    }
+
+    &__item.is--open &__item-number {
+        background: var(--zen-hotspot-editor-accent);
+    }
+
+    &__item-summary {
+        overflow: hidden;
+        min-width: 0;
+        font-weight: $font-weight-semi-bold;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &.is--empty {
+            font-weight: normal;
+            font-style: italic;
+            color: var(--color-text-secondary-default, $color-gray-600);
+        }
+
+        .sw-product-variant-info {
+            overflow: hidden;
+        }
+    }
+
+    &__item-warning {
+        flex-shrink: 0;
+        color: var(--color-icon-attention-default, $color-pumpkin-spice-500);
+    }
+
+    &__item-actions {
+        display: flex;
+        flex-shrink: 0;
+        gap: 4px;
+    }
+
+    // resets the label indentation of sw-cms-inherit-wrapper
+    & &__item-body {
+        .sw-field__label,
+        .mt-field__label {
+            padding-left: 0;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__item-body.has--type-select {
+        display: grid;
+        grid-template-columns: minmax(140px, 1fr) 3fr;
+        gap: 0 16px;
+        align-items: end;
+
+        // everything after type and main field takes the full width
+        > :nth-child(n+3) {
+            grid-column: 1 / -1;
+        }
+    }
+
+    // same alignment as in the other zen elements, the fullscreen modal is not inside the config
+    .sw-dynamic-url-field .sw-dynamic-url-field_link-category {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+        gap: 0 16px;
+    }
+
+    &__item-banner {
+        margin-bottom: 22px;
+    }
+
+    &__item-content {
+        margin-bottom: 22px;
+    }
+
+    &__field-label {
+        margin-bottom: 8px;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semi-bold;
+        color: var(--color-text-primary-default, $color-darkgray-200);
+    }
+
+    &__add {
+        margin-top: 8px;
+    }
+
+    // fullscreen: image and list side by side
+    &.is--side {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(360px, 2fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+        grid-template-areas:
+            "stage list"
+            "hint list";
+        gap: 24px;
+        height: 100%;
+    }
+
+    &.is--side &__hint {
+        grid-area: hint;
+        margin-bottom: 0;
+    }
+
+    &.is--side &__list {
+        grid-area: list;
+    }
+
+    &.is--side &__stage {
+        grid-area: stage;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        margin-bottom: 0;
+    }
+
+    &.is--side &__canvas-wrapper {
+        flex: 1 1 auto;
+        justify-content: center;
+        min-height: 0;
+    }
+
+    &.is--side &__image {
+        max-height: calc(100vh - 300px);
+    }
+
+    // in fullscreen the list scrolls next to the image
+    &.is--side &__list {
+        max-height: calc(100vh - 260px);
+        overflow-y: auto;
+        margin-bottom: 0;
+        overscroll-behavior: contain;
+    }
+
+    &__modal .sw-modal__body {
+        overflow: hidden;
+    }
+}

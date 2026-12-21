@@ -16,6 +16,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 class InvalidOffsetQueryException extends ShopwareHttpException
 {
+    /**
+     * @param int|string $offset
+     */
     public function __construct($offset)
     {
         parent::__construct(

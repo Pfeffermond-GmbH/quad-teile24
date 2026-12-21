@@ -3,11 +3,11 @@
   "entryPoints": {
     "zenit-platform-horizon": {
       "css": [
-        "/bundles/zenitplatformhorizon/administration/assets/zenit-platform-horizon-CWqBP_cW.css"
+        "/bundles/zenitplatformhorizon/administration/assets/zenit-platform-horizon-BBzAiHdF.css"
       ],
       "dynamic": [],
       "js": [
-        "/bundles/zenitplatformhorizon/administration/assets/zenit-platform-horizon-DjgFfnQ-.js"
+        "/bundles/zenitplatformhorizon/administration/assets/zenit-platform-horizon-CMURsq_a.js"
       ],
       "legacy": false,
       "preload": []

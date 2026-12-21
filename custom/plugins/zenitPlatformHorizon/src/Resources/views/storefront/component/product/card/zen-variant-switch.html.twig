@@ -1,0 +1,215 @@
+{% set groups = product.extensions.zenitVariantsData['groups'] %}
+
+{% if groups %}
+    {% set currentOptions = product.extensions.zenitVariantsData['currentOptions'] %}
+
+    {% set showGroupTitle = theme_config('zen-product-listing-card-variant-switcher-group-title') %}
+    {% set groupsThreshold = theme_config('zen-product-listing-card-variant-switcher-groups-threshold') %}
+    {% set optionsThreshold = theme_config('zen-product-listing-card-variant-switcher-options-threshold') %}
+{% endif %}
+
+{% block zen_component_product_box_variant_switch %}
+    {% if groups %}
+        {% set variantSwitchOptions = {
+            layout: layout,
+            displayMode: displayMode,
+            headlineLevel: headlineLevel,
+            url: path('widgets.zenit.platform.horizon.listing.variant.switch'),
+            focusHandlerKeySuffix: zenVariantSwitchFocusHandlerKeySuffix ?? (loop is defined ? loop.index : 1)
+        } %}
+
+        {# viewport visibility #}
+        {% set visibilityClasses = [] %}
+
+        {% if hiddenDesktop and hiddenMobile %}
+            {% set visibilityClasses = visibilityClasses|merge(['d-none']) %}
+        {% elseif hiddenMobile %}
+            {% set visibilityClasses = visibilityClasses|merge(['d-none', 'd-xl-flex']) %}
+        {% elseif hiddenDesktop %}
+            {% set visibilityClasses = visibilityClasses|merge(['d-flex', 'd-xl-none']) %}
+        {% else %}
+            {% set visibilityClasses = visibilityClasses|merge(['d-flex']) %}
+        {% endif %}
+
+        {% set hasTooltips = theme_config('zen-product-listing-card-variant-switcher-options-tooltips') %}
+
+        {# is-mobile class #}
+        {% if hiddenDesktop and not hiddenMobile %}
+            {% set visibilityClasses = visibilityClasses|merge(['is-mobile']) %}
+        {% endif %}
+
+        {% block zen_component_product_box_variant_switch_content %}
+            <div class="zen-product-variant-switch {{ visibilityClasses|join(' ') }}">
+                {% block zen_component_product_box_variant_switch_form %}
+                    <form data-zen-variant-switch="true"
+                          data-zen-variant-switch-options="{{ variantSwitchOptions|json_encode }}"
+                          data-zen-variant-switch-scope="{{ variantSwitchOptions.focusHandlerKeySuffix }}">
+                        {% for group in groups %}
+                            {% block zen_component_product_box_variant_switch_group %}
+                                {% if group.displayType == 'select' %}
+                                    <div class="zen-product-variant-switch-group">
+                                        {% block zen_component_product_box_variant_switch_group_select_title %}
+                                            <label class="zen-product-variant-switch-group-title mb-1">
+                                                {% block zen_component_product_box_variant_switch_group_select_title_text %}
+                                                    <span class="zen-product-variant-switch-group-title-text{% if not showGroupTitle %} visually-hidden{% endif %}">
+                                                        {{ group.groupTranslated.name }}:
+                                                    </span>
+                                                {% endblock %}
+
+                                                {% block zen_component_product_box_variant_switch_select %}
+                                                    <select name="{{ group.id }}" class="form-select zen-product-variant-switch-select-input">
+                                                        {% for option in group.groupOptions %}
+                                                            {% set optionName = option.translated.name %}
+
+                                                            {% if option.isActive %}
+                                                                {% set selected = true %}
+                                                            {% endif %}
+
+                                                            {% if not option.combinable %}
+                                                                {% set optionName =  optionName ~ ' (' ~ ('detail.unavailable'|trans|sw_sanitize) ~ ')' %}
+                                                            {% endif %}
+
+                                                            {% block zen_component_product_box_variant_switch_select_option %}
+                                                                <option value="{{ option.variantId }}"
+                                                                    {% if selected %}selected="selected"{% endif %}
+                                                                    {% if not option.combinable %}title="{{ 'detail.unavailableTooltip'|trans|striptags }}"{% endif %}
+                                                                >
+                                                                    {{ optionName }}
+                                                                </option>
+                                                            {% endblock %}
+                                                        {% endfor %}
+
+                                                        {% block zen_component_product_box_variant_switch_select_more %}
+                                                            {% if group.groupOptions|length < group.optionsTotalCount %}
+                                                                <option value="{{ seoUrl('frontend.detail.page', { productId: product.id }) }}"
+                                                                        class="zen-product-variant-switch-option zen-product-variant-switch-option-more">
+                                                                    {{ 'ellipsis.expandLabel'|trans|striptags }} (+ {{ group.optionsTotalCount - group.groupOptions|length }})
+                                                                </option>
+                                                            {% endif %}
+                                                        {% endblock %}
+                                                    </select>
+                                                {% endblock %}
+                                            </label>
+                                        {% endblock %}
+                                    </div>
+                                {% else %}
+                                    <fieldset class="zen-product-variant-switch-group">
+                                        {% block zen_component_product_box_variant_switch_group_title %}
+                                            <legend class="zen-product-variant-switch-group-title{% if not showGroupTitle %} visually-hidden{% endif %} mb-1">
+                                                {% block zen_component_product_box_variant_switch_group_title_text %}
+                                                    <span class="zen-product-variant-switch-group-title">
+                                                        {{ group.groupTranslated.name }}:
+                                                    </span>
+                                                {% endblock %}
+                                            </legend>
+                                        {% endblock %}
+
+                                        {% block zen_component_product_box_variant_switch_group_options %}
+                                            <div class="zen-product-variant-switch-options d-flex flex-wrap gap-2">
+                                                {% for option in group.groupOptions %}
+                                                    {% set optionIdentifier = option.variantId %}
+                                                    {% set isCombinableCls = option.combinable ? 'is-combinable' : 'not-combinable disabled' %}
+
+                                                    {% if option.configuratorSettingMedia or (group.displayType == 'media' and option.media) %}
+                                                        {% set optionDisplayType = 'media' %}
+                                                        {% set media = option.configuratorSettingMedia ?? option.media %}
+                                                    {% elseif group.displayType == 'color' and option.colorHexCode %}
+                                                        {% set optionDisplayType = 'color' %}
+                                                    {% else %}
+                                                        {% set optionDisplayType = 'text' %}
+                                                        {% set media = option.media ? option.media : false %}
+                                                    {% endif %}
+
+                                                    {% block zen_component_product_box_variant_switch_option %}
+                                                        <div class="zen-product-variant-switch-option d-inline-flex">
+                                                            {% block zen_component_product_box_variant_switch_option_radio %}
+                                                                <label class="zen-product-variant-switch-option-label {{ isCombinableCls }} is-display-{{ optionDisplayType }} btn btn-sm btn-outline-secondary d-inline-flex justify-content-center align-items-center{% if displayType == 'color' and option.colorHexCode == theme_config('zen-product-listing-card-bg') %} color-invisible{% endif %}"
+                                                                    {% if optionDisplayType == 'color' and option.colorHexCode %}
+                                                                        style="background-color: {{ option.colorHexCode }}"
+                                                                    {% endif %}
+                                                                    title="{{ option.translated.name }}"
+
+                                                                    {% if optionDisplayType != 'text' and hasTooltips %}
+                                                                        data-zen-toggle="tooltip"
+                                                                    {% endif %}
+                                                                >
+                                                                    <input
+                                                                        type="radio"
+                                                                        name="{{ group.id }}"
+                                                                        value="{{ optionIdentifier }}"
+                                                                        class="zen-product-variant-switch-option-input btn-check{% if option.isActive %} is-active{% endif %} {{ isCombinableCls }}"
+                                                                        {% if option.isActive %}checked="checked"{% endif %}
+                                                                    >
+
+                                                                    {% if optionDisplayType == 'media' %}
+                                                                        {#
+                                                                        The image is marked as decorative because the <label> text already describes it.
+                                                                        Using alt text results in duplicate read out for screenreaders.
+                                                                        #}
+                                                                        {% block zen_component_product_box_variant_switch_option_radio_label_media %}
+                                                                            {% sw_thumbnails 'zen-product-variant-switch-option-img-thumbnails' with {
+                                                                                media: media,
+                                                                                sizes: { default: '20px' },
+                                                                                attributes: {
+                                                                                    class: 'zen-product-variant-switch-option-image h-100',
+                                                                                    role: 'presentation',
+                                                                                    alt: false
+                                                                                }
+                                                                            } %}
+                                                                        {% endblock %}
+                                                                    {% endif %}
+
+                                                                    {#
+                                                                    Always offer an alternative text
+                                                                    * Display type media or color with data: Text is visually hidden for screen readers.
+                                                                    * Display type media or color without data: Text is shown as fallback.
+                                                                    * Display type text: Text is shown.
+                                                                    #}
+                                                                    {% if (optionDisplayType == 'media') or (optionDisplayType == 'color') %}
+                                                                        <span class="visually-hidden{% if option.colorHexCode == theme_config('zen-product-listing-card-bg') %} color-invisible{% endif %}">
+                                                                            {{ option.translated.name }}
+                                                                        </span>
+                                                                    {% else %}
+                                                                        {% block zen_component_product_box_variant_switch_option_radio_label_text %}
+                                                                            {{ option.translated.name }}
+                                                                        {% endblock %}
+                                                                    {% endif %}
+                                                                </label>
+                                                            {% endblock %}
+                                                        </div>
+                                                    {% endblock %}
+
+                                                    {% block zen_component_product_box_variant_switch_option_more %}
+                                                        {% if loop.last and group.groupOptions|length < group.optionsTotalCount %}
+                                                            <div class="zen-product-variant-switch-option zen-product-variant-switch-option-more d-inline-flex">
+                                                                <label class="zen-product-variant-switch-option-label is-display-{{ optionDisplayType }} d-inline-flex justify-content-center align-items-center"
+                                                                   title="{{ 'ellipsis.expandLabel'|trans|striptags }} (+ {{ group.optionsTotalCount - group.groupOptions|length }})"
+                                                                    {% if hasTooltips %}
+                                                                        data-zen-toggle="tooltip"
+                                                                    {% endif %}
+                                                                >
+                                                                    <input
+                                                                        type="radio"
+                                                                        name="{{ group.id }}"
+                                                                        value="{{ seoUrl('frontend.detail.page', { productId: product.id }) }}"
+                                                                        title="{{ 'listing.boxProductDetails'|trans|striptags }}"
+                                                                        class="zen-product-variant-switch-option-input btn-check"
+                                                                    >
+                                                                        + {{ group.optionsTotalCount - group.groupOptions|length }}
+                                                                </label>
+                                                            </div>
+                                                        {% endif %}
+                                                    {% endblock %}
+                                                {% endfor %}
+                                            </div>
+                                        {% endblock %}
+                                    </fieldset>
+                                {% endif %}
+                            {% endblock %}
+                        {% endfor %}
+                    </form>
+                {% endblock %}
+            </div>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

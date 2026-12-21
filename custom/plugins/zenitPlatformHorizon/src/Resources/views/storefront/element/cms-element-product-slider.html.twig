@@ -1,6 +1,6 @@
 {% sw_extends '@Storefront/storefront/element/cms-element-product-slider.html.twig' %}
 
-{# shopware-block: d2e41dde98d9e1274b60ce17d3aaefee709526059360e4d800bacb744ff43d37@v6.7.1.0 #}
+{# shopware-block: b866d10525a341613f62fcc02299e1ca148feb67cd1e02bbd92abe90358061b2@v6.7.16.0 #}
 {% block element_product_slider %}
     {# TODO: @zenit - Check again as soon as Shopware solves the 'config.verticalAlign.value' bug in the original code itself. #}
     {% if not config %}
@@ -20,16 +20,44 @@
     {{ parent() }}
 {% endblock %}
 
-{# shopware-block: 46fc40e7066aa55607bc5d71bf3f8ba86b95c83fd7dd13e87f51df596f241361@v6.7.1.0 #}
+{# shopware-block: e54d620e19838ccb70461e66d4fe0c5caa6f0ece05f299285402c474cc143897@v6.7.16.0 #}
 {% block element_product_slider_slider %}
     {# ... @zenit set custom productSliderOptions #}
+    {% set zenGutterMobile = theme_config('zen-product-listing-card-padding-mobile') %}
     {% set productSliderOptions = productSliderOptions|replace_recursive({
         slider: {
             gutter: theme_config('zen-product-listing-card-padding'),
             preventScrollOnTouch: 'auto',
             swipeAngle: 45,
+            responsive: {
+                xs: { gutter: zenGutterMobile },
+                sm: { gutter: zenGutterMobile },
+                md: { gutter: zenGutterMobile },
+            },
         }
     }) %}
 
-    {{ parent() }}
+    {# @deprecated tag:v6.8.0 - @zenit ... remove, added because of backwards compatibility - set 'hasNavigationArrows' for older Shopware 6.7 versions #}
+    {% if hasNavigationArrows is not defined %}
+        {% set hasNavigationArrows = sliderConfig.navigationArrows.value in ['inside', 'outside'] %}
+    {% endif %}
+
+    {# ... @zenit - add 'zen-product-slider-style' #}
+    {% set zenProductSliderStyle = config.sliderStyle.value ?? null %}
+    {% if zenProductSliderStyle not in ['default', 'expanded'] %}
+        {% set zenProductSliderStyle = theme_config('zen-product-slider-style')|default('default') %}
+    {% endif %}
+
+    <div
+        class="base-slider product-slider is-style-{{ zenProductSliderStyle }}{% if sliderConfig.border.value %} has-border{% endif %}{% if hasNavigationArrows %} has-nav has-nav-{{ sliderConfig.navigationArrows.value }}{% endif %}"
+        data-product-slider="true"
+        data-product-slider-options="{{ productSliderOptions|json_encode }}"
+        role="region"
+        aria-label="{{ 'component.cms.productGallery.ariaLabel'|trans({ '%total%': element.data.products.elements|length })|sw_sanitize }}"
+        tabindex="0"
+    >
+        {{ block('element_product_slider_skip_slider') }}
+        {{ block('element_product_slider_title') }}
+        {{ block('element_product_slider_inner') }}
+    </div>
 {% endblock %}

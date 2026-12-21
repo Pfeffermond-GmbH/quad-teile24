@@ -123,7 +123,10 @@
     --#{$zen-prefix}font-weight-base: #{$font-weight-base};
     --#{$zen-prefix}headings-font-weight: #{$font-weight-base};
 
+    // Effects
+    --#{$zen-prefix}grow-shadow-spread: .2rem;
+
     // Theme information
     --#{$zen-prefix}theme: 'horizon';
-    --#{$zen-prefix}version: 'v5.4.2';
+    --#{$zen-prefix}version: 'v5.11.2';
 }

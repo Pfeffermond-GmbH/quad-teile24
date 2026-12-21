@@ -1,0 +1,95 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenBrand": {
+                "label": "Brands",
+                "config": {
+                    "tab": {
+                        "content": "Content",
+                        "settings": "Settings"
+                    },
+                    "content": {
+                        "headline": {
+                            "manufacturers": "Manufacturers"
+                        },
+                        "label": {
+                            "title": "Title",
+                            "titleHelpText": "Optional title above the slider, like in the product slider. If left empty, no title is shown.",
+                            "selectionMode": "Selection",
+                            "selectionModeHelpText": "<b>Select manually</b><br>Only the selected manufacturers in the defined order.<br><br><b>All manufacturers</b><br>All manufacturers in alphabetical order, limited to the maximum number.",
+                            "manufacturers": "Select manufacturers",
+                            "manufacturersHelpText": "Newly selected manufacturers are appended at the end. The order can be changed in the list below.",
+                            "moveUp": "Move up",
+                            "moveDown": "Move down",
+                            "removeItem": "Remove manufacturer",
+                            "limit": "Maximum number",
+                            "limitHelpText": "Maximum number of manufacturers in the slider (1 to 100).",
+                            "onlyWithLogo": "Only manufacturers with logo",
+                            "onlyWithLogoHelpText": "Manufacturers without an assigned logo are not shown.",
+                            "titleTag": "HTML tag"
+                        },
+                        "options": {
+                            "selectionManual": "Select manually",
+                            "selectionAll": "All manufacturers"
+                        },
+                        "placeholder": {
+                            "manufacturers": "Search manufacturers ..."
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "navigation": "Navigation",
+                            "autoplay": "Autoplay",
+                            "viewports": "Manufacturers per viewport",
+                            "logo": "Logo",
+                            "link": "Link",
+                            "tile": "Tile",
+                            "elementAlignment": "Element alignment",
+                            "customClasses": "Custom Classes"
+                        },
+                        "label": {
+                            "navigationArrows": "Navigation arrows",
+                            "gutter": "Spacing (in px)",
+                            "gutterHelpText": "Spacing between the manufacturers (in px).",
+                            "rotate": "Autoplay",
+                            "rotateHelpText": "The slider moves on automatically and endlessly. It pauses on mouse-over.",
+                            "autoplayTimeout": "Interval (ms)",
+                            "autoplayTimeoutHelpText": "Time between two steps in milliseconds.",
+                            "speed": "Speed (ms)",
+                            "speedHelpText": "Duration of the movement in milliseconds.",
+                            "viewportsHelpText": "Define per screen size how many manufacturers are visible at the same time (1 to 12). Without slider, the manufacturers are shown as a grid there.",
+                            "navigationDots": "Dot navigation",
+                            "navigationDotsHelpText": "Shows dots below the slider to jump directly to a position. Look and style come from the slider settings of the theme.",
+                            "logoHeight": "Logo height",
+                            "logoHeightHelpText": "All logos are fitted proportionally into an area of this height and centered, e.g. 60px.",
+                            "showName": "Name below the logo",
+                            "showNameHelpText": "Shows the manufacturer name below the logo.",
+                            "linkType": "Link",
+                            "linkTypeHelpText": "<b>Manufacturer URL</b><br>Links to the website stored in the manufacturer master data under \"Link\". Manufacturers without URL are not linked.",
+                            "newTab": "Open in new tab",
+                            "customTile": "Tile around the logos",
+                            "customTileHelpText": "If active, every logo is shown in a tile with background, border and padding. If inactive, the logos are shown without tile.",
+                            "tileBackgroundColor": "Background",
+                            "tileBorderColor": "Border color",
+                            "tileBorderWidth": "Border width",
+                            "tileBorderRadius": "Border radius",
+                            "tilePadding": "Padding",
+                            "tilePaddingHelpText": "CSS value, e.g. 16px or 12px 20px.",
+                            "verticalAlign": "Vertical alignment",
+                            "verticalAlignHelpText": "If the slider is placed next to a higher element, it can be aligned vertically.",
+                            "customClasses": "CSS classes",
+                            "customClassesHelpText": "Multiple classes can be added separated by a space. No dots in front of the class names."
+                        },
+                        "options": {
+                            "navigationNone": "None",
+                            "navigationInside": "Inside",
+                            "navigationOutside": "Outside",
+                            "linkNone": "No link",
+                            "linkUrl": "Manufacturer URL"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

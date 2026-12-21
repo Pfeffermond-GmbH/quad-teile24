@@ -1,0 +1,59 @@
+{% block sw_cms_sidebar_block_settings_content %}
+    {% parent() %}
+
+    {% block sw_cms_sidebar_block_zen_animation_settings_content %}
+    <sw-sidebar-collapse :expand-on-loading="false">
+
+        {% block sw_cms_sidebar_block_zen_animation_settings_header %}
+            <template #header>
+                <span>{{ $tc('zen-theme-horizon.extension.sw-cms.sidebar.contentMenu.animationSettings') }}</span>
+                <span class="sw-cms-sidebar-zen-branding"
+                      v-tooltip="{
+                        message: $t('zen-theme-horizon.extension.general.brandingHelptext')
+                      }">
+                    <img
+                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                        :alt="$tc('zen-theme-horizon.extension.general.brandingText')"
+                    >
+                </span>
+            </template>
+        {% endblock %}
+
+        {% block sw_cms_sidebar_block_zen_animation_settings_form %}
+            <template #content>
+                <sw-cms-block-zen-animation-config :block="selectedBlock" />
+            </template>
+        {% endblock %}
+    </sw-sidebar-collapse>
+    {% endblock %}
+
+{% endblock %}
+
+
+{% block sw_cms_sidebar_section_settings_content %}
+    {% parent() %}
+
+    <sw-sidebar-collapse :expand-on-loading="false">
+
+        {% block sw_cms_sidebar_section_zen_animation_settings_header %}
+            <template #header>
+                <span>{{ $tc('zen-theme-horizon.extension.sw-cms.sidebar.contentMenu.animationSettings') }}</span>
+                <span class="sw-cms-sidebar-zen-branding"
+                      v-tooltip="{
+                        message: $t('zen-theme-horizon.extension.general.brandingHelptext')
+                      }">
+                    <img
+                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                        :alt="$tc('zen-theme-horizon.extension.general.brandingText')"
+                    >
+                </span>
+            </template>
+        {% endblock %}
+
+        {% block sw_cms_sidebar_section_zen_animation_settings_form %}
+            <template #content>
+                <sw-cms-section-zen-animation-config :section="selectedSection" />
+            </template>
+        {% endblock %}
+    </sw-sidebar-collapse>
+{% endblock %}

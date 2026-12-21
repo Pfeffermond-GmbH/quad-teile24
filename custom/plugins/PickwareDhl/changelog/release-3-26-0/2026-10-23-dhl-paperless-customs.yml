@@ -1,0 +1,12 @@
+id: 9c3554659db64bee841d93fb8a811153
+version_upgrade: minor
+title:
+  de: Papierlose Verzollung mit DHL
+  en: Paperless customs with DHL
+message:
+  de: Mit der neuen Einstellung „Papierlose Verzollung“ bei den Exportdokumenten überträgt DHL Paket International das Zolldokument oder die Handelsrechnung der Bestellung digital an DHL, in die Schweiz für die papierlose Verzollung und in die USA für die Verzollung.
+  en: With the new setting "Paperless customs" under export documents, DHL Paket International transmits the order's customs document or commercial invoice to DHL digitally, for paperless customs clearance to Switzerland and for customs clearance in the USA.
+modules:
+  - shipping-labels
+  - customs
+  - dhl

@@ -1,0 +1,21 @@
+{
+    "zen-theme-horizon": {
+        "sw-cms": {
+            "elements": {
+                "productSlider": {
+                    "config": {
+                        "sliderStyle": {
+                            "label": "Slider style",
+                            "helpText": "\"Expanded\" lets the neighbouring slides bleed out of the content area (rendered dimmed) for a more open look. \"Inherit from configuration\" applies the style configured globally in the theme configuration (zen-product-slider-style). Selecting a style here overrules the theme setting for this element only.",
+                            "options": {
+                                "inherit": "Inherit from configuration",
+                                "default": "Standard",
+                                "expanded": "Expanded"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -6,6 +6,7 @@
         <button
            class="btn btn-block btn-quickview btn-icon-only"
            data-ajax-modal="true"
+           aria-haspopup="dialog"
            data-modal-class="quickview-modal"
            data-url="{{ path('widgets.quickview.minimal', { 'productId': product.id }) }}"
            data-zen-focus-id="{{ product.id }}"

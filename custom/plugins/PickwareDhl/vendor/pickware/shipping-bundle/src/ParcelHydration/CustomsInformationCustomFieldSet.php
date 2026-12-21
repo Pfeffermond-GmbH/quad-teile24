@@ -23,6 +23,8 @@ class CustomsInformationCustomFieldSet extends CustomFieldSet
     public const CUSTOM_FIELD_NAME_CUSTOMS_INFORMATION_TARIFF_NUMBER = 'pickware_shipping_customs_information_tariff_number';
     public const CUSTOM_FIELD_NAME_CUSTOMS_INFORMATION_COUNTRY_OF_ORIGIN = 'pickware_shipping_customs_information_country_of_origin';
     public const CUSTOM_FIELD_NAME_CUSTOMS_INFORMATION_CUSTOMS_VALUE = 'pickware_shipping_customs_information_customs_value';
+    public const CUSTOM_FIELD_NAME_CUSTOMS_INFORMATION_INTENDED_USE = 'pickware_shipping_customs_information_intended_use';
+    public const CUSTOM_FIELD_NAME_CUSTOMS_INFORMATION_MATERIAL_CONTENT = 'pickware_shipping_customs_information_material_content';
 
     public function __construct()
     {
@@ -127,6 +129,50 @@ class CustomsInformationCustomFieldSet extends CustomFieldSet
                         'numberType' => 'float',
                         'customFieldType' => 'number',
                         'customFieldPosition' => 6,
+                    ],
+                ),
+                new CustomField(
+                    self::CUSTOM_FIELD_NAME_CUSTOMS_INFORMATION_INTENDED_USE,
+                    CustomFieldTypes::TEXT,
+                    [
+                        'type' => 'text',
+                        'label' => [
+                            'de-DE' => 'Verwendungszweck',
+                            'en-GB' => 'Intended use',
+                        ],
+                        'helpText' => [
+                            'de-DE' => 'Dieses Feld wird aktuell nur von Sendcloud genutzt.',
+                            'en-GB' => 'This field is currently only used by Sendcloud.',
+                        ],
+                        'placeholder' => [
+                            'de-DE' => null,
+                            'en-GB' => null,
+                        ],
+                        'componentName' => 'sw-field',
+                        'customFieldType' => 'text',
+                        'customFieldPosition' => 7,
+                    ],
+                ),
+                new CustomField(
+                    self::CUSTOM_FIELD_NAME_CUSTOMS_INFORMATION_MATERIAL_CONTENT,
+                    CustomFieldTypes::TEXT,
+                    [
+                        'type' => 'text',
+                        'label' => [
+                            'de-DE' => 'Materialinhalt',
+                            'en-GB' => 'Material content',
+                        ],
+                        'helpText' => [
+                            'de-DE' => 'Dieses Feld wird aktuell nur von Sendcloud genutzt.',
+                            'en-GB' => 'This field is currently only used by Sendcloud.',
+                        ],
+                        'placeholder' => [
+                            'de-DE' => null,
+                            'en-GB' => null,
+                        ],
+                        'componentName' => 'sw-field',
+                        'customFieldType' => 'text',
+                        'customFieldPosition' => 8,
                     ],
                 ),
             ],

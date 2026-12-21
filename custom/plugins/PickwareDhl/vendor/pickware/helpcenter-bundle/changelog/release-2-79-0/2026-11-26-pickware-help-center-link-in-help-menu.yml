@@ -1,0 +1,12 @@
+id: 821bcef480b7430f939dc27b820b7609
+version_upgrade: minor
+title:
+  de: Link zum Pickware Help Center
+  en: Link to the Pickware Help Center
+message:
+  de: Das Hilfe-Menü oben rechts in der Administration enthält einen Link zum Pickware Help Center.
+  en: The help menu in the top right of the Administration contains a link to the Pickware Help Center.
+modules:
+  - administration-ui
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/20107

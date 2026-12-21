@@ -1,0 +1,453 @@
+@import "~scss/variables";
+
+// Only one level is editable at a time, chosen by clicking or focusing a column: the outer rows or
+// the rows of one nested column, each with its controls in the space around its rows. The add buttons
+// appear on hover or keyboard focus of their insertion point, the line and button share its center.
+.sw-cms-zen-grid {
+    --zen-grid-gap: 40px;
+    // size of the hover zone of an insertion point
+    --zen-grid-zone: 24px;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--zen-grid-gap);
+
+    &__row {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--zen-grid-gap);
+    }
+
+    // keeps the row hovered on the way to its toolbar, also without the add column zone between them
+    &.is--editable > &__row::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(var(--zen-grid-space-start) * -1);
+        width: var(--zen-grid-space-start);
+    }
+
+    &__column {
+        position: relative;
+        flex-grow: 0;
+        flex-shrink: 0;
+        min-width: 0;
+    }
+
+    &__column:hover > &__action.is--remove-column,
+    &__column:hover > &__action.is--split-column,
+    &__row:hover > &__row-side,
+    &__row-side:focus-within {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    // ---- editable level: space around the rows for the controls ----
+
+    &.is--editable {
+        // between the rows, the add row zone sits in it
+        --zen-grid-row-space: max(var(--zen-grid-gap), 32px);
+        // left: add column and drag handle (the row toolbar sits on the border), right: drag handle
+        // and add column
+        --zen-grid-space-start: calc(var(--zen-grid-gap) / 2 + 48px);
+        --zen-grid-space-end: calc(var(--zen-grid-gap) / 2 + 32px);
+        // top and bottom, clear of the core's "add block" on the block border
+        --zen-grid-space-y: 32px;
+
+        gap: var(--zen-grid-row-space);
+        padding: var(--zen-grid-space-y) var(--zen-grid-space-end) var(--zen-grid-space-y) var(--zen-grid-space-start);
+    }
+
+    // ---- nested level ----
+
+    &.is--nested {
+        height: 100%;
+    }
+
+    &.is--schematic {
+        --zen-grid-gap: 16px;
+    }
+
+    // on the border, the row toolbar sits centered on it
+    &.is--nested.is--editable {
+        outline: 1px dashed var(--color-border-brand-default, $color-shopware-brand-500);
+        outline-offset: 0;
+    }
+
+    // a nested column of the selected block that is not edited, a click on it edits its rows
+    &.is--editable > &__row > &__column > &.is--nested:not(.is--editable) {
+        outline: 1px dashed var(--color-border-primary-default, $color-gray-300);
+        outline-offset: 2px;
+    }
+
+    // the other columns while a nested column is edited
+    &.is--nested-active > &__row > &__column:not(.is--active-nested) {
+        opacity: 0.5;
+    }
+
+    // in the top right corner of the space for the controls, clear of the add row zone and the row
+    // toolbar on the left
+    &__back {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 1px solid var(--color-border-brand-default, $color-shopware-brand-500);
+        border-radius: 50%;
+        background: var(--color-elevation-surface-raised, $color-white);
+        color: var(--color-text-brand-default, $color-shopware-brand-500);
+        cursor: pointer;
+        z-index: 223;
+
+        &:hover {
+            background: var(--color-interaction-primary-default, $color-shopware-brand-500);
+            color: var(--color-static-white, $color-white);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-border-brand-default, $color-shopware-brand-500);
+            outline-offset: 2px;
+        }
+    }
+
+    // ---- insertion points: add row, add column ----
+
+    &__row-actions,
+    &__column-add {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 220;
+
+        // the line at the insertion point
+        &::before {
+            content: "";
+            position: absolute;
+            background: var(--color-icon-brand-default, $color-shopware-brand-500);
+            box-shadow: 0 0 10px 0 var(--color-elevation-shadow-default, rgba(0, 0, 0, 0.2));
+            pointer-events: none;
+        }
+
+        &::before,
+        > .sw-cms-zen-grid__action {
+            opacity: 0;
+        }
+
+        &:hover,
+        &:focus-within {
+            &::before,
+            > .sw-cms-zen-grid__action {
+                opacity: 1;
+            }
+        }
+    }
+
+    // horizontal zone in the space around the rows, line through its center
+    &__row-actions {
+        left: 0;
+        right: 0;
+        height: var(--zen-grid-zone);
+
+        &::before {
+            left: 0;
+            right: 0;
+            top: 50%;
+            height: 2px;
+            transform: translateY(-50%);
+        }
+    }
+
+    // vertical zone in the space around the rows, line through its center
+    &__column-add {
+        top: 0;
+        bottom: 0;
+        width: var(--zen-grid-zone);
+
+        &.is--start {
+            left: calc(var(--zen-grid-gap) / -2 - 32px);
+        }
+
+        &.is--end {
+            right: calc(var(--zen-grid-gap) / -2 - 32px);
+        }
+
+        &::before {
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            transform: translateX(-50%);
+        }
+    }
+
+    &__row-actions.is--top {
+        top: calc(var(--zen-grid-space-y) / 2);
+        left: var(--zen-grid-space-start);
+        right: var(--zen-grid-space-end);
+        transform: translateY(-50%);
+    }
+
+    &__row-actions.is--bottom {
+        bottom: calc(var(--zen-grid-row-space) / -2);
+        transform: translateY(50%);
+    }
+
+    &__row:last-child > &__row-actions.is--bottom {
+        bottom: calc(var(--zen-grid-space-y) / -2);
+    }
+
+    // ---- buttons ----
+
+    &__action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-width: 24px;
+        height: 24px;
+        padding: 0 6px;
+        border: 1px solid var(--color-border-brand-default, $color-shopware-brand-500);
+        border-radius: 12px;
+        background: var(--color-elevation-surface-raised, $color-white);
+        color: var(--color-text-brand-default, $color-shopware-brand-500);
+        font-size: $font-size-xxs;
+        font-weight: $font-weight-semi-bold;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+        z-index: 220;
+
+        &:hover,
+        &.is--active {
+            background: var(--color-interaction-primary-default, $color-shopware-brand-500);
+            color: var(--color-static-white, $color-white);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-border-brand-default, $color-shopware-brand-500);
+            outline-offset: 2px;
+        }
+
+        // plus circle in brand blue, unlike the filled button of the core's "add block"
+        &.is--add-row,
+        &.is--add-column {
+            position: relative;
+            width: 24px;
+            min-width: 24px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+
+            &:hover {
+                background: var(--color-elevation-surface-raised, $color-white);
+                color: var(--color-interaction-primary-hover, $color-shopware-brand-600);
+            }
+        }
+
+        &.is--remove-row,
+        &.is--remove-column {
+            width: 24px;
+            min-width: 24px;
+            padding: 0;
+            border-color: var(--color-border-critical-default, $color-crimson-500);
+            border-radius: 50%;
+            color: var(--color-icon-critical-default, $color-crimson-500);
+
+            &:hover {
+                background: var(--color-interaction-critical-default, $color-crimson-500);
+                color: var(--color-static-white, $color-white);
+            }
+        }
+
+        &.is--remove-column,
+        &.is--split-column {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 221;
+
+            &:focus-visible {
+                opacity: 1;
+                pointer-events: auto;
+            }
+        }
+
+        &.is--remove-column {
+            top: 6px;
+            left: 6px;
+        }
+
+        &.is--split-column {
+            bottom: 6px;
+            left: 50%;
+            width: 24px;
+            padding: 0;
+            border-radius: 50%;
+            transform: translateX(-50%);
+        }
+
+        &.is--per-line {
+            min-width: 20px;
+            height: 20px;
+            padding: 0 4px;
+        }
+    }
+
+    // ---- row toolbar on the left border: columns per line, remove row ----
+
+    &__row-side {
+        position: absolute;
+        top: 50%;
+        left: calc(var(--zen-grid-space-start) * -1);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.15s ease 0.3s;
+        z-index: 221;
+    }
+
+    &__row:hover > &__row-side,
+    &__row-side:focus-within {
+        transition-delay: 0s;
+    }
+
+    &__per-line {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        padding: 6px 2px 2px;
+        border: 1px solid var(--color-border-primary-default, $color-gray-300);
+        border-radius: 12px;
+        background: var(--color-elevation-surface-raised, $color-white);
+    }
+
+    &__per-line-icon {
+        color: var(--color-icon-primary-default, $color-gray-600);
+    }
+
+    // ---- drag handle of the column width ----
+
+    &__handle {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: calc(var(--zen-grid-gap) / -2);
+        width: 16px;
+        transform: translateX(50%);
+        cursor: col-resize;
+        touch-action: none;
+        z-index: 222;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            transform: translateX(-50%);
+            background: var(--color-border-brand-default, $color-shopware-brand-500);
+            opacity: 0.3;
+        }
+
+        &:hover::before,
+        &:focus-visible::before,
+        &.is--dragging::before {
+            opacity: 1;
+        }
+
+        &:focus-visible {
+            outline: none;
+        }
+
+        &.is--offset {
+            right: auto;
+            left: calc(var(--zen-grid-gap) / -2);
+            transform: translateX(-50%);
+        }
+    }
+
+    &__handle-width {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        padding: 2px 6px;
+        border-radius: 10px;
+        transform: translate(-50%, -50%);
+        background: var(--color-interaction-primary-default, $color-shopware-brand-500);
+        color: var(--color-static-white, $color-white);
+        font-size: $font-size-xxs;
+        font-weight: $font-weight-semi-bold;
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &__handle:hover &__handle-width,
+    &__handle:focus-visible &__handle-width,
+    &__handle.is--dragging &__handle-width {
+        opacity: 1;
+    }
+
+    // ---- schematic: number and element instead of the element ----
+
+    &__schematic {
+        container-type: inline-size;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: 100%;
+        // room for the remove and split buttons of the column
+        min-height: 96px;
+        // no horizontal padding, so the box never gets wider than a narrow column
+        padding: 8px 0;
+        border: 1px solid var(--color-border-brand-default, $color-shopware-brand-500);
+        border-radius: 4px;
+        background: var(--color-background-brand-default, $color-shopware-brand-50);
+        color: var(--color-text-brand-default, $color-shopware-brand-500);
+        text-align: center;
+    }
+
+    &__schematic-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--color-interaction-primary-default, $color-shopware-brand-500);
+        color: var(--color-static-white, $color-white);
+        font-size: $font-size-xxs;
+        font-weight: $font-weight-semi-bold;
+    }
+
+    &__schematic-label {
+        padding: 0 8px;
+        font-size: $font-size-xxs;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+}
+
+// narrow schematic columns only show their number, the label is their title
+@container (max-width: 72px) {
+    .sw-cms-zen-grid__schematic-label {
+        display: none;
+    }
+}

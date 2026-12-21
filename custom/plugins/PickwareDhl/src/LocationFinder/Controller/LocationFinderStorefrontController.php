@@ -11,25 +11,46 @@ declare(strict_types=1);
 
 namespace Pickware\PickwareDhl\LocationFinder\Controller;
 
+use Pickware\DalBundle\EntityManager;
 use Pickware\HttpUtils\ResponseFactory;
 use Pickware\PickwareDhl\LocationFinder\LocationFinderApiClientFactory;
 use Pickware\PickwareDhl\LocationFinder\LocationFinderResponseProcessor;
+use Pickware\PickwareDhl\LocationFinder\ProviderLocation;
 use Pickware\PickwareDhl\LocationFinder\Requests\FindLocationsByAddressRequest;
 use Pickware\PickwareDhl\LocationFinder\Requests\FindLocationsByCoordinatesRequest;
+use Pickware\PickwareDhl\Storefront\DhlApiProxyRateLimiter;
+use Pickware\ShippingBundle\Config\Model\ShippingMethodConfigDefinition;
+use Pickware\ShippingBundle\Config\Model\ShippingMethodConfigEntity;
+use Shopware\Core\Framework\RateLimiter\Exception\RateLimitExceededException;
+use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\Storefront\Controller\StorefrontController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
+use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\Cache\CacheInterface;
+use Symfony\Contracts\Cache\ItemInterface;
 
 #[AsController]
 #[Route(defaults: ['_routeScope' => ['storefront']])]
 class LocationFinderStorefrontController extends StorefrontController
 {
+    private const SPECIAL_ADDRESS_SETTINGS = [
+        'showPackstation',
+        'showPostOffice',
+        'showPaketshop',
+    ];
+    private const CACHE_LIFETIME_IN_SECONDS = 300;
+
     public function __construct(
         private readonly LocationFinderApiClientFactory $locationFinderApiClientFactory,
         private readonly LocationFinderResponseProcessor $locationFinderResponseProcessor,
+        private readonly EntityManager $entityManager,
+        private readonly DhlApiProxyRateLimiter $rateLimiter,
+        #[Autowire(service: 'cache.object')]
+        private readonly CacheInterface $cache,
     ) {}
 
     #[Route(
@@ -39,32 +60,81 @@ class LocationFinderStorefrontController extends StorefrontController
         defaults: ['XmlHttpRequest' => true],
         methods: ['GET'],
     )]
-    public function getLocations(Request $request): Response
-    {
-        $locationFinderApiClient = $this->locationFinderApiClientFactory->createLocationFinderApiClient();
+    public function getLocations(
+        #[MapQueryParameter(filter: \FILTER_VALIDATE_REGEXP, options: ['regexp' => '/^[A-Za-z0-9 -]{1,10}\\z/'])]
+        ?string $zipcode,
+        #[MapQueryParameter(filter: \FILTER_VALIDATE_FLOAT, options: ['min_range' => -90, 'max_range' => 90])]
+        ?float $latitude,
+        #[MapQueryParameter(filter: \FILTER_VALIDATE_FLOAT, options: ['min_range' => -180, 'max_range' => 180])]
+        ?float $longitude,
+        #[MapQueryParameter(filter: \FILTER_VALIDATE_FLOAT, options: ['min_range' => 0])]
+        ?float $radiusInMeters,
+        #[MapQueryParameter(filter: \FILTER_VALIDATE_REGEXP, options: ['regexp' => '/^(packstation|paketshop|post-office)\\z/'])]
+        ?string $allowedLocationType,
+        SalesChannelContext $context,
+    ): Response {
+        if (!$this->offersSpecialAddresses($context)) {
+            return new Response('', Response::HTTP_NOT_FOUND);
+        }
 
-        $latitude = (float) $request->get('latitude');
-        $longitude = (float) $request->get('longitude');
-
-        if ($latitude && $longitude) {
+        if ($latitude !== null && $longitude !== null) {
             $dhlApiRequest = new FindLocationsByCoordinatesRequest(
                 $latitude,
                 $longitude,
-                $request->get('radiusInMeters') ? (int) $request->get('radiusInMeters') : null,
+                $radiusInMeters ? (int) $radiusInMeters : null,
             );
         } else {
-            if (!$request->get('zipcode')) {
+            if (!$zipcode) {
                 return ResponseFactory::createParameterMissingResponse('zipcode');
             }
 
-            $dhlApiRequest = new FindLocationsByAddressRequest($request->get('zipcode'));
+            $dhlApiRequest = new FindLocationsByAddressRequest($zipcode);
         }
 
-        $locations = $this->locationFinderResponseProcessor->processResponse(
-            $locationFinderApiClient->sendRequest($dhlApiRequest),
-            $request->get('allowedLocationType'),
+        try {
+            $this->rateLimiter->ensureAccepted(DhlApiProxyRateLimiter::LOCATION_FINDER, $context->getSalesChannelId());
+        } catch (RateLimitExceededException $exception) {
+            return new Response(
+                '',
+                Response::HTTP_TOO_MANY_REQUESTS,
+                ['Retry-After' => (string) max(1, $exception->getWaitTime())],
+            );
+        }
+
+        $locations = $this->cache->get(
+            'pickware-dhl-location-finder-' . hash('xxh128', serialize([
+                (string) $dhlApiRequest->getUri(),
+                $allowedLocationType,
+            ])),
+            /** @return list<ProviderLocation> */
+            function(ItemInterface $item) use ($dhlApiRequest, $allowedLocationType): array {
+                $dhlApiResponse = $this->locationFinderApiClientFactory
+                    ->createLocationFinderApiClient()
+                    ->sendRequest($dhlApiRequest);
+                $item->expiresAfter(
+                    $dhlApiResponse->getStatusCode() === Response::HTTP_OK ? self::CACHE_LIFETIME_IN_SECONDS : 0,
+                );
+
+                return $this->locationFinderResponseProcessor->processResponse($dhlApiResponse, $allowedLocationType);
+            },
         );
 
         return new JsonResponse($locations);
+    }
+
+    private function offersSpecialAddresses(SalesChannelContext $context): bool
+    {
+        /** @var ?ShippingMethodConfigEntity $shippingMethodConfig */
+        $shippingMethodConfig = $this->entityManager->findOneBy(
+            ShippingMethodConfigDefinition::class,
+            ['shippingMethodId' => $context->getShippingMethod()->getId()],
+            $context->getContext(),
+        );
+        $storefrontConfig = $shippingMethodConfig?->getStorefrontConfig() ?? [];
+
+        return count(array_filter(
+            self::SPECIAL_ADDRESS_SETTINGS,
+            fn(string $setting) => (bool) ($storefrontConfig[$setting] ?? false),
+        )) > 0;
     }
 }

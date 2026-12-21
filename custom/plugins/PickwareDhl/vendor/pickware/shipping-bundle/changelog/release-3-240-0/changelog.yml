@@ -1,0 +1,57 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.240.0
+released-at: '2026-12-02'
+entries:
+  - id: 4305de617e3849cbbb36ab30572ee5b3
+    version_upgrade: minor
+    title:
+      de: Vollständige Trefferlisten
+      en: Complete result lists
+    message:
+      de: Lange Trefferlisten im Pickware AI Chat und in Inbox-Nachrichten von Agenten sind vollständig, lassen sich in Seiten zu 15 Zeilen durchblättern und als CSV-Datei exportieren.
+      en: Long result lists in the Pickware AI Chat and in inbox messages from agents are complete, can be paged through 15 rows at a time and exported as a CSV file.
+    modules:
+      - pickware-ai
+    prod-feature-flags:
+      - pickware-ai.prod.chat
+  - id: 5d4ee4e148024136b7152392f4d96552
+    version_upgrade: patch
+    message:
+      de: Texte mit Emoji oder fett dargestellten Sonderbuchstaben werden in Dokumenten nicht mehr als Kästchen gedruckt, die Emoji entfallen dabei.
+      en: Texts with emoji or special bold letters are no longer printed as boxes in documents; the emoji are omitted.
+    modules:
+      - documents
+  - id: 69a4f53032f6488b80fd1113887d228e
+    version_upgrade: patch
+    message:
+      de: Die Liste der Versandetiketten ohne Bestellung lädt in Shops mit vielen Versandetiketten schneller.
+      en: The list of shipping labels without an order loads faster in shops with many shipping labels.
+    modules:
+      - shipping-labels
+  - id: 821bcef480b7430f939dc27b820b7609
+    version_upgrade: minor
+    title:
+      de: Link zum Pickware Help Center
+      en: Link to the Pickware Help Center
+    message:
+      de: Das Hilfe-Menü oben rechts in der Administration enthält einen Link zum Pickware Help Center.
+      en: The help menu in the top right of the Administration contains a link to the Pickware Help Center.
+    modules:
+      - administration-ui
+  - id: 29245dd875bc4c4ea2c7303d034052f1
+    version_upgrade: patch
+    message:
+      de: Mehrere Versanddokumente lassen sich jetzt auch gemeinsam drucken, wenn eine Handelsrechnung von FedEx darunter ist.
+      en: Several shipping documents can now also be printed together when one of them is a FedEx commercial invoice.
+    modules:
+      - shipping-labels
+      - customs
+      - fedex
+  - id: a8a71bf3503541c88358b1fe70114a1a
+    version_upgrade: patch
+    message:
+      de: Lassen sich Versanddokumente nicht gemeinsam anzeigen oder drucken, nennt eine Fehlermeldung das betroffene Dokument.
+      en: If shipping documents cannot be shown or printed together, an error message names the affected document.
+    modules:
+      - shipping-labels

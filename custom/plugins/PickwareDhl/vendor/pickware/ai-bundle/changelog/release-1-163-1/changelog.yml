@@ -1,0 +1,14 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.163.1
+released-at: '2026-10-20'
+entries:
+  - id: 10035125542b49b9a9e3c0e24dafb371
+    version_upgrade: patch
+    message:
+      de: Der Pickware AI Chat kann gefilterte Bestell- und Produktlisten wieder unabhängig von den verfügbaren Listenfiltern öffnen.
+      en: The Pickware AI Chat can again open filtered order and product lists independently of the available list filters.
+    modules:
+      - pickware-ai
+    prod-feature-flags:
+      - pickware-ai.prod.chat

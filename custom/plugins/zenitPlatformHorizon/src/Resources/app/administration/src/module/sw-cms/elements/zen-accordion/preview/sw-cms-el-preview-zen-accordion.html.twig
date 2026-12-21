@@ -1,0 +1,38 @@
+{% block sw_cms_element_zen_accordion_preview %}
+    <div class="sw-cms-el-preview-zen-accordion">
+        <div class="sw-cms-el-preview-zen-accordion__wrapper">
+            <div class="sw-cms-el-preview-zen-accordion__item is--expanded">
+                <div class="sw-cms-el-preview-zen-accordion__title">
+                    <span class="sw-cms-el-preview-zen-accordion__line"></span>
+                    <mt-icon name="regular-chevron-up-xs" size="10px"/>
+                </div>
+                <div class="sw-cms-el-preview-zen-accordion__content">
+                    <span class="sw-cms-el-preview-zen-accordion__text"></span>
+                    <span class="sw-cms-el-preview-zen-accordion__text is--short"></span>
+                </div>
+            </div>
+            <div class="sw-cms-el-preview-zen-accordion__item">
+                <div class="sw-cms-el-preview-zen-accordion__title">
+                    <span class="sw-cms-el-preview-zen-accordion__line"></span>
+                    <mt-icon name="regular-chevron-down-xs" size="10px"/>
+                </div>
+            </div>
+            <div class="sw-cms-el-preview-zen-accordion__item">
+                <div class="sw-cms-el-preview-zen-accordion__title">
+                    <span class="sw-cms-el-preview-zen-accordion__line is--short"></span>
+                    <mt-icon name="regular-chevron-down-xs" size="10px"/>
+                </div>
+            </div>
+        </div>
+
+        <div class="sw-cms-preview-zen-branding"
+             v-tooltip="{
+                 message: $t('zen-theme-horizon.extension.general.brandingHelptext')
+             }">
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                :alt="$tc('zen-theme-horizon.extension.general.brandingText')"
+            >
+        </div>
+    </div>
+{% endblock %}

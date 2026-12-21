@@ -1,0 +1,28 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Pickware\GraphqlBundle\:
+    resource: '../../'
+    exclude:
+      - '../../PickwareGraphqlBundle.php'
+      - '../../AccessScope/TestFixtures/'
+      - '../../Cache/TestFixtures/'
+      - '../../DependencyInjection/TestFixtures/'
+      - '../../Execution/TestFixtures/'
+      - '../../Pagination/TestFixtures/'
+      - '../../Query/TestFixtures/'
+      - '../../Schema/Resolver/TestFixtures/'
+
+  Pickware\GraphqlBundle\Cache\SchemaCache:
+    arguments:
+      $cacheDir: '%kernel.cache_dir%'
+
+  # The Error/ namespace is excluded from autowiring because most files
+  # there are exception classes, not services. Wire up the two real
+  # services explicitly.
+  Pickware\GraphqlBundle\Error\DalExceptionTranslator: ~
+
+  Pickware\GraphqlBundle\Error\GraphQLErrorFormatter: ~

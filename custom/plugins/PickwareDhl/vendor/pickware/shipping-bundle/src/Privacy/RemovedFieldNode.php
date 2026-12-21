@@ -61,6 +61,9 @@ class RemovedFieldNode implements JsonSerializable
         $this->name = $name;
     }
 
+    /**
+     * @return array<string, list<string>|array<string, list<string>|array<string, mixed>>>
+     */
     public function jsonSerialize(): ?array
     {
         if ($this->reasons !== null) {

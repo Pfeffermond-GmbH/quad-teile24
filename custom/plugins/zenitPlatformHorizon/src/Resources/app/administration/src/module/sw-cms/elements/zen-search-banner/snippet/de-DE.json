@@ -7,8 +7,8 @@
         "config": {
           "tab": {
             "content": "Inhalt",
-            "contentSettings": "Inhalt Einstellungen",
-            "basicSettings": "Grundeinstellungen"
+            "text": "Text",
+            "settings": "Einstellungen"
           },
           "content": {
             "headline": {

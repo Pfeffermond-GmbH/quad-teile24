@@ -9,8 +9,8 @@
 
                     {% if media %}
                         {% set attributes = {
-                            class: 'navigation-flyout-category-image-media is-' ~ theme_config("zen-flyout-navigation-category-images-display-mode"),
-                            'data-object-fit': theme_config("zen-flyout-navigation-category-images-display-mode"),
+                            class: 'navigation-flyout-category-image-media is-' ~ theme_config('zen-flyout-navigation-category-images-display-mode'),
+                            'data-object-fit': theme_config('zen-flyout-navigation-category-images-display-mode'),
                             title: (name|default(media.fileName)),
                             alt: (name|default(media.fileName))
                         } %}
@@ -60,9 +60,8 @@
 
             <a href="{{ link }}"
                class="navigation-flyout-category-image-link"
-               itemprop="url"
                {% if openInNewTab %}target="_blank"
-               {% if treeItem.category.linkType == 'external' %}rel="noopener noreferrer"{% endif %}
+               {% if treeItem.category.translated.linkType == 'external' %}rel="noopener noreferrer"{% endif %}
                     {% endif %}
                title="{{ name|striptags }}"></a>
         {% endif %}

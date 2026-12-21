@@ -13,9 +13,12 @@ namespace Pickware\ShippingBundle\Config\Model;
 
 use Pickware\DalBundle\Association\Exception\AssociationNotLoadedException;
 use Pickware\ShippingBundle\Carrier\Model\CarrierEntity;
+use Pickware\ShippingBundle\CustomsInformation\Model\ShippingMethodConfigCustomsIdentificationNumberCollection;
+use Pickware\ShippingBundle\OrderDocumentTransmission\OrderDocumentTransmissionConfiguration;
 use Pickware\ShippingBundle\ParcelPacking\ParcelPackingConfiguration;
 use Pickware\ShippingBundle\Privacy\PrivacyConfiguration;
 use Pickware\ShippingBundle\Shipment\AddressConfiguration;
+use Pickware\ShippingBundle\Shipment\CustomerReferenceConfiguration;
 use Shopware\Core\Checkout\Shipping\ShippingMethodEntity;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityIdTrait;
@@ -28,16 +31,26 @@ class ShippingMethodConfigEntity extends Entity
     protected string $shippingMethodId;
     protected ?CarrierEntity $carrier = null;
     protected string $carrierTechnicalName;
+
+    /** @var array<string, mixed> */
     protected array $shipmentConfig;
+
+    /** @var array<string, mixed> */
     protected array $storefrontConfig;
+
+    /** @var array<string, mixed> */
     protected array $returnShipmentConfig;
+
     protected ParcelPackingConfiguration $parcelPackingConfiguration;
     protected PrivacyConfiguration $privacyConfiguration;
     protected AddressConfiguration $addressConfiguration;
+    protected CustomerReferenceConfiguration $customerReferenceConfiguration;
+    protected OrderDocumentTransmissionConfiguration $orderDocumentTransmissionConfiguration;
+    protected ?ShippingMethodConfigCustomsIdentificationNumberCollection $customsIdentificationNumbers = null;
 
     public function getShippingMethod(): ShippingMethodEntity
     {
-        if ($this->shippingMethod === null && $this->shippingMethodId !== null) {
+        if ($this->shippingMethod === null) {
             throw new AssociationNotLoadedException('shippingMethod', $this);
         }
 
@@ -65,7 +78,7 @@ class ShippingMethodConfigEntity extends Entity
 
     public function getCarrier(): CarrierEntity
     {
-        if ($this->carrier === null && $this->carrierTechnicalName !== null) {
+        if ($this->carrier === null) {
             throw new AssociationNotLoadedException('carrier', $this);
         }
 
@@ -91,31 +104,49 @@ class ShippingMethodConfigEntity extends Entity
         $this->carrierTechnicalName = $carrierTechnicalName;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getShipmentConfig(): array
     {
         return $this->shipmentConfig;
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     public function setShipmentConfig(array $config): void
     {
         $this->shipmentConfig = $config;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getStorefrontConfig(): array
     {
         return $this->storefrontConfig;
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     public function setStorefrontConfig(array $config): void
     {
         $this->storefrontConfig = $config;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getReturnShipmentConfig(): array
     {
         return $this->returnShipmentConfig;
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     public function setReturnShipmentConfig(array $config): void
     {
         $this->returnShipmentConfig = $config;
@@ -149,5 +180,42 @@ class ShippingMethodConfigEntity extends Entity
     public function setAddressConfiguration(AddressConfiguration $addressConfiguration): void
     {
         $this->addressConfiguration = $addressConfiguration;
+    }
+
+    public function getCustomerReferenceConfiguration(): CustomerReferenceConfiguration
+    {
+        return $this->customerReferenceConfiguration;
+    }
+
+    public function setCustomerReferenceConfiguration(
+        CustomerReferenceConfiguration $customerReferenceConfiguration,
+    ): void {
+        $this->customerReferenceConfiguration = $customerReferenceConfiguration;
+    }
+
+    public function getOrderDocumentTransmissionConfiguration(): OrderDocumentTransmissionConfiguration
+    {
+        return $this->orderDocumentTransmissionConfiguration;
+    }
+
+    public function setOrderDocumentTransmissionConfiguration(
+        OrderDocumentTransmissionConfiguration $orderDocumentTransmissionConfiguration,
+    ): void {
+        $this->orderDocumentTransmissionConfiguration = $orderDocumentTransmissionConfiguration;
+    }
+
+    public function getCustomsIdentificationNumbers(): ShippingMethodConfigCustomsIdentificationNumberCollection
+    {
+        if (!$this->customsIdentificationNumbers) {
+            throw new AssociationNotLoadedException('customsIdentificationNumbers', $this);
+        }
+
+        return $this->customsIdentificationNumbers;
+    }
+
+    public function setCustomsIdentificationNumbers(
+        ShippingMethodConfigCustomsIdentificationNumberCollection $customsIdentificationNumbers,
+    ): void {
+        $this->customsIdentificationNumbers = $customsIdentificationNumbers;
     }
 }

@@ -13,14 +13,18 @@ namespace Pickware\ApiErrorHandlingBundle\ServerOverloadException;
 
 use DateTimeImmutable;
 use Exception;
+use Pickware\ApiErrorHandlingBundle\ShouldBeReportedOnLastRetryAttempt;
 use Pickware\HttpUtils\JsonApi\JsonApiErrors;
 use Pickware\HttpUtils\JsonApi\JsonApiErrorsSerializable;
+use Psr\Log\LogLevel;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\WithHttpStatus;
+use Symfony\Component\HttpKernel\Attribute\WithLogLevel;
 use Throwable;
 
-/**
- * This exception can be used to indicate that this error is caused by a server overload and inform the client that
- * a retry some moments later will fix the issue
- */
+#[WithLogLevel(LogLevel::INFO)]
+#[ShouldBeReportedOnLastRetryAttempt]
+#[WithHttpStatus(Response::HTTP_SERVICE_UNAVAILABLE)]
 class ServerOverloadException extends Exception implements JsonApiErrorsSerializable
 {
     private ?DateTimeImmutable $retryAfter = null;

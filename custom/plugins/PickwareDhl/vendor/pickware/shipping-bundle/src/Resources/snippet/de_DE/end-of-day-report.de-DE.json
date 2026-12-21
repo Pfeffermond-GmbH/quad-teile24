@@ -1,0 +1,19 @@
+{
+    "pickware-shipping": {
+        "end-of-day-report": {
+            "title": "%carrierName% Tagesabschluss",
+            "period-label": "Zeitraum:",
+            "generated-label": "Erstellt:",
+            "empty-state": "Keine bestätigten Sendungen im gewählten Zeitraum gefunden.",
+            "summary": "Sendungen gesamt: %count%",
+            "signature-sender": "Unterschrift Absender",
+            "signature-courier": "Unterschrift Abholer",
+            "columns": {
+                "date": "Datum",
+                "shipment-reference": "Sendungsreferenz",
+                "parcel-numbers": "Paketnummern",
+                "consignee": "Empfänger"
+            }
+        }
+    }
+}

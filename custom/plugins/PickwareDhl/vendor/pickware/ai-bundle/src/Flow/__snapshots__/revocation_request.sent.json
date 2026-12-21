@@ -1,0 +1,19 @@
+{
+    "id": "018f65f6b8e770c3a50c5df98447ef02",
+    "trigger": "revocation_request.sent",
+    "payload": {
+        "salesChannelId": "98432def39fc4624b33213a56b8c944d",
+        "mailStruct": {
+            "recipients": {
+                "returns@example.com": "Returns Team"
+            },
+            "bcc": null,
+            "cc": null
+        },
+        "revocationRequestFormData": {
+            "email": "customer@example.com",
+            "orderNumber": "10001",
+            "comment": "I want to revoke my order."
+        }
+    }
+}

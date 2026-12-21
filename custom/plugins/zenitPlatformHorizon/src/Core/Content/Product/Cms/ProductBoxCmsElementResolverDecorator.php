@@ -2,12 +2,15 @@
 
 namespace zenit\PlatformHorizon\Core\Content\Product\Cms;
 
+use zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService;
+use zenit\PlatformHorizon\Service\ZenProductCardEnrichmentService;
 use Shopware\Core\Content\Cms\DataResolver\Element\AbstractCmsElementResolver;
 use Shopware\Core\Content\Cms\DataResolver\Element\CmsElementResolverInterface;
 use Shopware\Core\Content\Cms\DataResolver\Element\ElementDataCollection;
 use Shopware\Core\Content\Cms\Aggregate\CmsSlot\CmsSlotEntity;
 use Shopware\Core\Content\Cms\DataResolver\CriteriaCollection;
 use Shopware\Core\Content\Cms\DataResolver\ResolverContext\ResolverContext;
+use Shopware\Core\Content\Product\ProductCollection;
 
 class ProductBoxCmsElementResolverDecorator extends AbstractCmsElementResolver
 {
@@ -19,7 +22,11 @@ class ProductBoxCmsElementResolverDecorator extends AbstractCmsElementResolver
         return $this->elementResolver->getType();
     }
 
-    public function __construct(CmsElementResolverInterface $elementResolver)
+    public function __construct(
+        private readonly ZenThemeEnvironmentHelperService $zenThemeEnvironmentHelperService,
+        CmsElementResolverInterface $elementResolver,
+        private readonly ZenProductCardEnrichmentService $zenProductCardEnrichmentService
+    )
     {
         $this->elementResolver = $elementResolver;
     }
@@ -28,11 +35,14 @@ class ProductBoxCmsElementResolverDecorator extends AbstractCmsElementResolver
     {
         $criteriaCollection = $this->elementResolver->collect($slot, $resolverContext);
 
+        if (!$this->zenThemeEnvironmentHelperService->isAnyThemeAssigned()) {
+            return $criteriaCollection;
+        }
+
         if ($criteriaCollection) {
             foreach ($criteriaCollection as $productCriteria) {
                 foreach ($productCriteria as $criteria) {
-                    $criteria->addAssociation('media');
-                    $criteria->addAssociation('media.media');
+                    $this->zenProductCardEnrichmentService->addAssociations($criteria, $resolverContext->getSalesChannelContext());
                 }
             }
         }
@@ -43,5 +53,15 @@ class ProductBoxCmsElementResolverDecorator extends AbstractCmsElementResolver
     public function enrich(CmsSlotEntity $slot, ResolverContext $resolverContext, ElementDataCollection $result): void
     {
         $this->elementResolver->enrich($slot, $resolverContext, $result);
+
+        if (!$this->zenThemeEnvironmentHelperService->isAnyThemeAssigned()) {
+            return;
+        }
+
+        $product = $slot->getData()?->getProduct();
+
+        if ($product !== null) {
+            $this->zenProductCardEnrichmentService->enrichProducts(new ProductCollection([$product]), $resolverContext->getSalesChannelContext());
+        }
     }
 }

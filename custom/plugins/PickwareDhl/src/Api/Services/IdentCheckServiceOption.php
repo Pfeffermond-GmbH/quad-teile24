@@ -19,9 +19,12 @@ class IdentCheckServiceOption extends AbstractShipmentOrderOption
         private readonly string $firstName,
         private readonly string $lastName,
         private readonly ?DateTime $dateOfBirth,
-        private readonly MinimumAge $minimumAge,
+        private readonly ?MinimumAge $minimumAge,
     ) {}
 
+    /**
+     * @param array<string, mixed> $shipmentOrderArray
+     */
     public function applyToShipmentArray(array &$shipmentOrderArray): void
     {
         if (!isset($shipmentOrderArray['services'])) {
@@ -30,8 +33,11 @@ class IdentCheckServiceOption extends AbstractShipmentOrderOption
         $shipmentOrderArray['services']['identCheck'] = [
             'firstName' => $this->firstName,
             'lastName' => $this->lastName,
-            'minimumAge' => sprintf('A%d', $this->minimumAge->getAsInt()),
         ];
+
+        if ($this->minimumAge !== null) {
+            $shipmentOrderArray['services']['identCheck']['minimumAge'] = sprintf('A%d', $this->minimumAge->getAsInt());
+        }
 
         if ($this->dateOfBirth !== null) {
             $shipmentOrderArray['services']['identCheck']['dateOfBirth'] = $this->dateOfBirth->format('Y-m-d');

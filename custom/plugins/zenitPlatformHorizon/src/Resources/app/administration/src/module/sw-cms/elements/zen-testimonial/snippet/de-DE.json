@@ -1,0 +1,114 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenTestimonial": {
+                "label": "Kundenstimmen",
+                "preview": {
+                    "placeholder": "Noch keine Kundenstimme hinterlegt"
+                },
+                "config": {
+                    "tab": {
+                        "content": "Inhalt",
+                        "settings": "Einstellungen"
+                    },
+                    "content": {
+                        "label": {
+                            "title": "Titel",
+                            "titleHelpText": "Optionaler Titel über den Kundenstimmen, wie beim Produkt-Slider. Bleibt das Feld leer, wird kein Titel angezeigt.",
+                            "titleTag": "HTML-Tag",
+                            "showAvatar": "Avatar anzeigen",
+                            "showAvatarHelpText": "Wenn aktiv, kann jede Kundenstimme ein Bild erhalten. Ohne Bild wird ein Platzhalter mit den Initialen des Namens angezeigt.",
+                            "avatar": "Bild",
+                            "rating": "Bewertung",
+                            "quote": "Zitat",
+                            "name": "Name",
+                            "subline": "Zusatz",
+                            "sublineHelpText": "Wird neben dem Namen ausgegeben, z. B. ein Produktname oder eine Firma. Mit einem Link wird der Zusatz verlinkt.",
+                            "newTab": "In neuem Tab öffnen",
+                            "addItem": "Kundenstimme hinzufügen",
+                            "removeItem": "Kundenstimme entfernen",
+                            "moveUp": "Nach oben verschieben",
+                            "moveDown": "Nach unten verschieben",
+                            "expandAll": "Alle aufklappen",
+                            "collapseAll": "Alle zuklappen"
+                        },
+                        "placeholder": {
+                            "name": "Max Mustermann",
+                            "subline": "z. B. Produktname",
+                            "untitled": "Neue Kundenstimme"
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "avatar": "Bild",
+                            "typography": "Typografie",
+                            "card": "Kachel",
+                            "viewports": "Kundenstimmen pro Viewport",
+                            "navigation": "Navigation",
+                            "autoplay": "Automatischer Wechsel",
+                            "elementAlignment": "Element-Ausrichtung",
+                            "customClasses": "Benutzerdefinierte Klassen"
+                        },
+                        "label": {
+                            "avatarPosition": "Position des Bildes",
+                            "avatarBorderRadius": "Eckenradius des Bildes",
+                            "avatarBorderRadiusHelpText": "Radius des Bildes, z. B. 50% für rund, 0 für eckig oder 12px für leicht abgerundete Ecken.",
+                            "avatarSize": "Größe des Bildes",
+                            "textAlign": "Textausrichtung",
+                            "textAlignHelpText": "Wirkt nur, wenn das Bild oberhalb des Textes steht.",
+                            "showQuotationMarks": "Anführungszeichen anzeigen",
+                            "customColors": "Farben individuell gestalten",
+                            "customColorsHelpText": "Wenn aktiv, kannst Du die Hintergrundfarbe der Kacheln von den Theme-Einstellungen abweichend gestalten. Wenn inaktiv, werden die Kacheln so gestylt, wie im Theme vorgegeben.",
+                            "cardBackground": "Hintergrund",
+                            "textColor": "Textfarbe",
+                            "fontFamily": "Schriftart",
+                            "fontSize": "Schriftgröße",
+                            "fontWeight": "Schriftgewicht",
+                            "customSpacing": "Abstände und Ecken individuell gestalten",
+                            "customSpacingHelpText": "Wenn aktiv, kannst Du Innenabstand und Ecken der Kacheln von den Standardwerten abweichend gestalten. Wenn inaktiv, werden die Standardwerte verwendet.",
+                            "cardPadding": "Innenabstand",
+                            "cardBorderRadius": "Abgerundete Ecken",
+                            "cardBorderRadiusHelpText": "CSS-Wert, z. B. 6px. Leer lassen, um den Eckenradius der Theme-Konfiguration zu verwenden.",
+                            "autoplay": "Automatischer Wechsel",
+                            "autoplayTimeout": "Intervall (in ms)",
+                            "autoplayTimeoutHelpText": "Zeit zwischen zwei Schritten in Millisekunden.",
+                            "speed": "Geschwindigkeit (in ms)",
+                            "navigationDots": "Punkte-Navigation",
+                            "navigationDotsHelpText": "Zeigt Punkte unter dem Slider, über die sich die Positionen direkt ansteuern lassen. Aussehen und Stil kommen aus den Theme-Einstellungen der Slider.",
+                            "viewportsHelpText": "Lege je Bildschirmgröße fest, wie viele Kundenstimmen gleichzeitig sichtbar sind (1 bis 12). Ohne Slider werden die Kundenstimmen dort als Raster dargestellt.",
+                            "gutter": "Abstand (in px)",
+                            "gutterHelpText": "Abstand zwischen den Slides (in px).",
+                            "verticalAlign": "Vertikale Ausrichtung",
+                            "verticalAlignHelpText": "Steht das Element neben einem höheren Element, kann es vertikal ausgerichtet werden.",
+                            "customClasses": "CSS-Klassen",
+                            "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen.",
+                            "autoplayHelpText": "Der Slider läuft automatisch weiter. Bei Mouse-Over pausiert er.",
+                            "speedHelpText": "Dauer der Bewegung in Millisekunden."
+                        },
+                        "placeholder": {
+                            "customClasses": ""
+                        },
+                        "options": {
+                            "fontFamilyBase": "Schriftart Text",
+                            "fontFamilyHeadline": "Schriftart Überschriften",
+                            "fw100": "Thin - 100",
+                            "fw200": "Extra Light - 200",
+                            "fw300": "Light - 300",
+                            "fw400": "Regular - 400",
+                            "fw500": "Medium - 500",
+                            "fw600": "Semi-bold - 600",
+                            "fw700": "Bold - 700",
+                            "fw800": "Extra Bold - 800",
+                            "fw900": "Black - 900",
+                            "avatarLeft": "Links neben dem Text",
+                            "avatarTop": "Oberhalb des Textes",
+                            "alignLeft": "Links",
+                            "alignCenter": "Zentriert",
+                            "alignRight": "Rechts"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

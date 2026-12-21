@@ -25,7 +25,7 @@ class JsonRequestModifier
      * Note: Both the raw content and the parameter bag are overwritten.
      * If the content type is not 'application/json' or cannot be decoded, it does nothing.
      *
-     * @param callable(int|float|bool|array|stdClass):void $modifyContent A callback that should modify the JSON by
+     * @param callable(int|float|bool|array<int|string, mixed>|stdClass):void $modifyContent A callback that should modify the JSON by
      *     reference
      */
     public static function modifyJsonContent(Request $request, callable $modifyContent, bool $asObject = false): void

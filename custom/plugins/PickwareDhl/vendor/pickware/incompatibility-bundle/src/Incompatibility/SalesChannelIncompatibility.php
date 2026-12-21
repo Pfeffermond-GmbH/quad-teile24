@@ -13,6 +13,9 @@ namespace Pickware\IncompatibilityBundle\Incompatibility;
 
 class SalesChannelIncompatibility implements Incompatibility
 {
+    /**
+     * @param array<string, string>|null $translatedWarnings translated warnings for each locale. null uses the default warnings.
+     */
     public function __construct(
         private readonly string $salesChannelTypeId,
         private readonly ?array $translatedWarnings = null,
@@ -28,6 +31,9 @@ class SalesChannelIncompatibility implements Incompatibility
         return SalesChannelIncompatibilityVerifier::class;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getTranslatedWarnings(): array
     {
         return $this->translatedWarnings ?? [
@@ -40,5 +46,10 @@ class SalesChannelIncompatibility implements Incompatibility
                 $this->salesChannelTypeId,
             ),
         ];
+    }
+
+    public function getAdministrationComponentName(): ?string
+    {
+        return null;
     }
 }

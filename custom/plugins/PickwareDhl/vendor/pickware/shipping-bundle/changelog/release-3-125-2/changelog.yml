@@ -1,0 +1,12 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.125.2
+released-at: '2026-04-28'
+entries:
+  - id: f4e4e0f44c444c35988924a2524dc467
+    version_upgrade: patch
+    message:
+      de: Die Anzahl der Versandetiketten im Bestellungs-Tab aktualisiert sich jetzt zuverlässig beim Wechsel zwischen Bestellungen (z. B. über die Omnisearch).
+      en: The shipping label count in the order tab now updates reliably when switching between orders (e.g. via omnisearch).
+    modules:
+      - shipping-labels

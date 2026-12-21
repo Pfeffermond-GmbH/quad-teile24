@@ -1,0 +1,42 @@
+{% block zen_card_choice %}
+<div
+    class="zen-card-choice"
+    :class="{ 'is-horizontal': horizontal, 'is-selected': selected }"
+    role="button"
+    :aria-pressed="selected || undefined"
+    tabindex="0"
+    @click="$emit('click', $event)"
+    @keydown.enter="$emit('click', $event)"
+>
+    {% block zen_card_choice_external %}
+    <mt-icon
+        v-if="external"
+        class="zen-card-choice__external"
+        name="regular-external-link-s"
+        size="16"
+        aria-hidden="true"
+    />
+    {% endblock %}
+
+    {% block zen_card_choice_art %}
+    <span
+        v-if="$slots.art"
+        class="zen-card-choice__art"
+        aria-hidden="true"
+    >
+        <slot name="art"></slot>
+    </span>
+    {% endblock %}
+
+    {% block zen_card_choice_title %}
+    <span class="zen-card-choice__title">{{ title }}</span>
+    {% endblock %}
+
+    {% block zen_card_choice_text %}
+    <span
+        v-if="text"
+        class="zen-card-choice__text"
+    >{{ text }}</span>
+    {% endblock %}
+</div>
+{% endblock %}

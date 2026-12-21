@@ -1,0 +1,13 @@
+id: 80bddc0780134101a7160bd451b5d62d
+version_upgrade: minor
+title:
+  de: Schaltfläche „Zum Helpcenter“
+  en: '"Go to Help Center" button'
+message:
+  de: 'Neue Funktion: Eine neue Schaltfläche „Zum Helpcenter" in der Konfiguration öffnet direkt den passenden Hilfe-Artikel.'
+  en: 'New feature: A new "Go to Help Center" button in the configuration opens the matching help article directly.'
+modules:
+  - general
+issues:
+  - pickware/shopware-plugins#13850
+origin: helpcenter-bundle 2.0.0

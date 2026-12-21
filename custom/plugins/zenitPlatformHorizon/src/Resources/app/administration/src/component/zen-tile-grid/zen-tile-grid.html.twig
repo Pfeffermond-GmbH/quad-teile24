@@ -1,0 +1,37 @@
+{% block zen_tile_grid %}
+<div
+    class="zen-tile-grid"
+    role="listbox"
+    :aria-label="label"
+>
+    {% block zen_tile_grid_item %}
+    <div
+        v-for="(item, index) in items"
+        :key="item[itemKey]"
+        class="zen-tile-grid__item"
+    >
+        <button
+            type="button"
+            class="zen-tile-grid__tile"
+            :aria-selected="index === activeIndex"
+            :aria-label="item[itemLabel]"
+            @click="$emit('select', index)"
+            @dblclick="$emit('confirm', index)"
+        >
+            <slot
+                name="tile"
+                :item="item"
+                :index="index"
+                :active="index === activeIndex"
+            ></slot>
+        </button>
+
+        <slot
+            name="caption"
+            :item="item"
+            :index="index"
+        ></slot>
+    </div>
+    {% endblock %}
+</div>
+{% endblock %}

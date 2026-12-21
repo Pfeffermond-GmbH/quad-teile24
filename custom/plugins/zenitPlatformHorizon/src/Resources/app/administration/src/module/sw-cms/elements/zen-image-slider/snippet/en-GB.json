@@ -47,9 +47,14 @@
                             "elementBorderRadiusTopLeft": "Top left",
                             "elementBorderRadiusTopRight": "Top right",
                             "elementBorderRadiusBottomRight": "Bottom right",
-                            "elementBorderRadiusBottomLeft": "Bottom left"
+                            "elementBorderRadiusBottomLeft": "Bottom left",
+                            "lazyLoading": "Lazy loading",
+                            "lazyLoadingHelpText": "<b>Inherited</b><br>You can find the setting under \"Extensions\" > \"My extensions\" > Tab: \"Themes\" > \"Configure\" > \"Images Lazy-loading\"<br><br><b>eager</b><br>Loads the images immediately, regardless of whether they are currently within the visible viewport.<br><br><b>lazy</b><br>Defers loading the images until they reach a calculated distance from the viewport, as defined by the browser. Images in hidden areas are not loaded.<br><br><b>Limitations</b><br>The Shopware slider is based on the \"tiny-slider\" library, which calculates the height and position of the slides from the loaded images. Therefore the images are always loaded immediately in the following cases:<br>- Display mode \"Original\" and \"Fixed height\": the slider height depends on the images.<br>- Axis \"Vertical\": the slider waits until all images are loaded.<br>- Mode \"Gallery\": the images would only be loaded when they fade in.<br>- Images with \"Fetch priority high\".",
+                            "lazyLoadingInfoTitle": "Lazy loading only partially available",
+                            "lazyLoadingInfo": "Due to the underlying \"tiny-slider\", lazy loading only takes effect with display mode \"Cropped\", mode \"Carousel\" and axis \"Horizontal\". You can find details in the help tooltip of the setting."
                         },
                         "options": {
+                            "inherit": "Inherited from configuration",
                             "horizontal": "Horizontal",
                             "vertical": "Vertical",
                             "carousel": "Carousel",

@@ -1,0 +1,32 @@
+@import "../zen-variables";
+
+.zen-view-toggle {
+    display: flex;
+    padding: 3px;
+    border: 1px solid $zen-border;
+    border-radius: 8px;
+    background: $zen-bg;
+
+    &__button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 28px;
+        padding: 0;
+        border: 0;
+        border-radius: 6px;
+        background: none;
+        color: $zen-text-secondary;
+        cursor: pointer;
+
+        &:hover {
+            background: $zen-bg-subtle;
+        }
+
+        &.is-active {
+            background: $zen-brand;
+            color: #fff;
+        }
+    }
+}

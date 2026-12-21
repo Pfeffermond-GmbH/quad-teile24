@@ -21,6 +21,7 @@ use Pickware\PickwareDhl\Api\Handler\OAuthMiddleware;
 use Pickware\ShippingBundle\Authentication\PrivateFileSystemCachedTokenRetriever;
 use Pickware\ShippingBundle\Http\HttpLogger;
 use Pickware\ShippingBundle\Rest\BadResponseExceptionHandlingMiddleware;
+use Pickware\ShippingBundle\Rest\ConnectExceptionHandlingMiddleware;
 use Pickware\ShippingBundle\Rest\GuzzleLoggerMiddleware;
 use Psr\Log\LoggerInterface;
 use Shopware\Core\Framework\Context;
@@ -44,8 +45,11 @@ class DhlParcelApiClientFactory
         $handlerStack = HandlerStack::create();
         $handlerStack->unshift(new GuzzleLoggerMiddleware(new HttpLogger(
             $this->dhlRequestLogger,
-            new HttpSanitizing(HeaderSanitizer::createForDefaultAuthHeaders()),
+            new HttpSanitizing(HeaderSanitizer::createForDefaultAuthHeaders(), new DhlUploadedFileLogSanitizer()),
         )));
+        $handlerStack->unshift(new ConnectExceptionHandlingMiddleware(
+            DhlApiClientException::fromConnectException(...),
+        ));
         $handlerStack->unshift(new BadResponseExceptionHandlingMiddleware(
             DhlApiClientException::fromClientException(...),
             DhlApiClientException::fromServerException(...),
@@ -66,6 +70,9 @@ class DhlParcelApiClientFactory
         ]);
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     protected function createRestClient(array $config): Client
     {
         return new Client($config);

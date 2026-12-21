@@ -4,6 +4,7 @@
             "storefront": {
                 "post-number": "PostNumber",
                 "post-number-placeholder": "Enter PostNumber...",
+                "country-restriction-note": "Shipping to DHL Packstations, Paketshops, and post offices is only possible within Germany.",
                 "regular": {
                     "radio-button-label": "Regular"
                 },

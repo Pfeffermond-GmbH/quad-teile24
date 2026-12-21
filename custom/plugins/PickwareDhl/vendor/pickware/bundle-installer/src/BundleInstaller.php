@@ -19,15 +19,30 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 class BundleInstaller
 {
+    /** @var array<string, true> */
+    private static array $installedBundleClassNames = [];
+
+    private static int $installDepth = 0;
+
+    /** @var array<string, true> */
+    private static array $activatedBundleClassNames = [];
+
+    private static int $onAfterActivateDepth = 0;
     private ContainerInterface $container;
     private Connection $connection;
     private string $usingClassName;
+    private IndexerDeferral $indexerDeferral;
 
-    public function __construct(ContainerInterface $container, Connection $connection, string $usingClassName)
-    {
+    public function __construct(
+        ContainerInterface $container,
+        Connection $connection,
+        string $usingClassName,
+        IndexerDeferral $indexerDeferral,
+    ) {
         $this->container = $container;
         $this->connection = $connection;
         $this->usingClassName = $usingClassName;
+        $this->indexerDeferral = $indexerDeferral;
     }
 
     public static function createForContainerAndClass(ContainerInterface $container, string $usingClassName): self
@@ -36,34 +51,59 @@ class BundleInstaller
             $container,
             $container->get(Connection::class),
             $usingClassName,
+            IndexerDeferral::createForContainer($container),
         );
     }
 
+    /**
+     * @param class-string[] $bundleClassNames
+     */
     public function install(array $bundleClassNames, InstallContext $installContext): void
     {
-        $this->ensureBundleUsageTableExists();
+        $isRootInstallCall = self::$installDepth === 0;
+        self::$installDepth++;
+        self::$installedBundleClassNames[$this->usingClassName] = true;
 
-        foreach ($bundleClassNames as $bundleClassName) {
-            $this->connection->executeStatement(
-                'INSERT IGNORE INTO `pickware_bundle_installer_bundle_usage` (
-                    `bundle_class_name`,
-                    `used_by_class_name`,
-                    `created_at`
-                ) VALUES (
-                    :bundleClassName,
-                    :usingClassName,
-                    UTC_TIMESTAMP(3)
-                )',
-                [
-                    'bundleClassName' => $bundleClassName,
-                    'usingClassName' => $this->usingClassName,
-                ],
-            );
+        try {
+            $this->ensureBundleUsageTableExists();
 
-            $bundle = $bundleClassName::getInstance();
-            $bundle->setContainer($this->container);
-            if (method_exists($bundle, 'install')) {
-                $bundle->install($installContext);
+            foreach ($bundleClassNames as $bundleClassName) {
+                $this->connection->executeStatement(
+                    'INSERT IGNORE INTO `pickware_bundle_installer_bundle_usage` (
+                        `bundle_class_name`,
+                        `used_by_class_name`,
+                        `created_at`
+                    ) VALUES (
+                        :bundleClassName,
+                        :usingClassName,
+                        UTC_TIMESTAMP(3)
+                    )',
+                    [
+                        'bundleClassName' => $bundleClassName,
+                        'usingClassName' => $this->usingClassName,
+                    ],
+                );
+
+                if (isset(self::$installedBundleClassNames[$bundleClassName])) {
+                    continue;
+                }
+
+                self::$installedBundleClassNames[$bundleClassName] = true;
+
+                $bundle = $bundleClassName::getInstance();
+                $bundle->setContainer($this->container);
+                if (method_exists($bundle, 'install')) {
+                    $bundle->install($installContext);
+                }
+            }
+
+            if ($isRootInstallCall) {
+                $this->indexerDeferral->deferUnavailableQueuedIndexers();
+            }
+        } finally {
+            self::$installDepth--;
+            if ($isRootInstallCall) {
+                self::$installedBundleClassNames = [];
             }
         }
     }
@@ -169,13 +209,37 @@ class BundleInstaller
         );
     }
 
+    /**
+     * @param class-string[] $bundleClassNames
+     */
     public function onAfterActivate(array $bundleClassNames, InstallContext $installContext): void
     {
-        foreach ($bundleClassNames as $bundleClass) {
-            $bundle = $bundleClass::getInstance();
-            $bundle->setContainer($this->container);
-            if (method_exists($bundle, 'onAfterActivate')) {
-                $bundle->onAfterActivate($installContext);
+        $isRootOnAfterActivateCall = self::$onAfterActivateDepth === 0;
+        self::$onAfterActivateDepth++;
+        self::$activatedBundleClassNames[$this->usingClassName] = true;
+
+        try {
+            if ($isRootOnAfterActivateCall) {
+                $this->indexerDeferral->runAvailableDeferredIndexers();
+            }
+
+            foreach ($bundleClassNames as $bundleClass) {
+                if (isset(self::$activatedBundleClassNames[$bundleClass])) {
+                    continue;
+                }
+
+                self::$activatedBundleClassNames[$bundleClass] = true;
+
+                $bundle = $bundleClass::getInstance();
+                $bundle->setContainer($this->container);
+                if (method_exists($bundle, 'onAfterActivate')) {
+                    $bundle->onAfterActivate($installContext);
+                }
+            }
+        } finally {
+            self::$onAfterActivateDepth--;
+            if ($isRootOnAfterActivateCall) {
+                self::$activatedBundleClassNames = [];
             }
         }
     }

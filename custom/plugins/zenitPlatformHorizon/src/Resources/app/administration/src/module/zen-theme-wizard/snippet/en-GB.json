@@ -1,0 +1,107 @@
+{
+    "zen-theme-horizon-wizard": {
+        "general": {
+            "menuItem": "Setup wizard",
+            "description": "Setup wizard"
+        },
+        "intro": {
+            "title": "Set up your theme in a few steps",
+            "text": "The wizard guides you through the most important settings. You can go back at any time, and everything can be refined later in the theme configuration."
+        },
+        "steps": {
+            "logos": "Logos",
+            "global": "Basic settings",
+            "header": "Header",
+            "colors": "Colors",
+            "typography": "Typography",
+            "productImages": "Product images",
+            "gallery": "Gallery"
+        },
+        "buttons": {
+            "back": "Back",
+            "next": "Next",
+            "finish": "Finish"
+        },
+        "stepCount": "Step {current} of {total}",
+        "previewDisclaimer": "This preview is a schematic illustration and differs from the actual shop.",
+        "empty": "No Zenit theme found that can be set up.",
+        "preset": {
+            "failed": "The presets could not be loaded.",
+            "view": "View of the presets",
+            "viewCarousel": "Slider",
+            "viewGrid": "Grid",
+            "title": "Preset",
+            "keep": "Skip",
+            "apply": "Apply preset",
+            "heading": "Choose a preset",
+            "text": "Choose a preset as the starting point for colors, fonts and layout. The following steps are pre-filled with it, and you can keep adjusting them."
+        },
+        "logos": {
+            "text": "Add the main logo variants for desktop, tablet, mobile and the favicon. This step can be skipped and completed later."
+        },
+        "global": {
+            "text": "Basic layout settings: boxed or full width, icon set and corner radii."
+        },
+        "header": {
+            "text": "Define the structure of your header: header style, top bar, search and logo position."
+        },
+        "colors": {
+            "text": "Define the most important colors of your shop."
+        },
+        "typography": {
+            "customFontsHint": "Besides the fonts of the theme, you can choose fonts of the font management. There you upload your own fonts or import Google Fonts, all fonts are delivered from your shop.",
+            "previewEyebrow": "New in stock",
+            "previewHeading": "This is a headline",
+            "previewBody": "This is how your body text reads in the chosen font. It is used for descriptions and detail texts across the shop.",
+            "previewButton": "Discover now",
+            "text": "Choose the fonts for body text and headlines."
+        },
+        "productImages": {
+            "text": "Choose the aspect ratio of your product images to match your range, or enter the exact dimensions of your images instead.",
+            "ratioHint": "If you do not know the aspect ratio of your images, you can have it calculated here from the exact image dimensions.",
+            "ratioTitle": "Determine aspect ratio",
+            "ratioDetected": "The aspect ratio is derived from the exact height and width and used for product listings and the image gallery.",
+            "backgroundTitle": "Product image background",
+            "backgroundHint": "Place product images with a transparent background (e.g. PNG) on a background color. For images without a transparent background (e.g. JPG), turn on the overlaying background color, so the images look like they have this background without editing them."
+        },
+        "gallery": {
+            "text": "Choose how the image gallery is shown on the product detail page: as a slider with thumbnails, as a continuous scroller or as a grid."
+        },
+        "saving": {
+            "title": "Saving your settings",
+            "text": "The theme is saved and compiled again. This takes a moment.",
+            "status": {
+                "save": "Saving settings ...",
+                "done": "Done"
+            },
+            "steps": {
+                "save": "Save",
+                "compile": "Compile"
+            }
+        },
+        "done": {
+            "title": "Setup complete",
+            "text": "Your settings are saved and the theme is compiled.",
+            "textUnchanged": "There was nothing to save, your theme was not changed.",
+            "configTitle": "Configure theme",
+            "configText": "Refine colors, fonts and layout in the theme configuration.",
+            "configButton": "Open configuration",
+            "demoTitle": "Import demo data",
+            "demoText": "Add categories, products and shopping experiences to your preset.",
+            "demoButton": "To the demo data",
+            "again": "Start the wizard again"
+        },
+        "messages": {
+            "loadError": "The theme configuration could not be loaded.",
+            "presetError": "The preset could not be applied.",
+            "saveError": "The settings could not be saved."
+        },
+        "theme": {
+            "title": "Which theme do you want to set up?",
+            "childText": "For code customisations and multiple sales channels, created in a few clicks.",
+            "childTitle": "Create child theme",
+            "childButton": "Create child theme",
+            "or": "or"
+        }
+    }
+}

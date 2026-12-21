@@ -15,6 +15,7 @@ use Shopware\Core\Checkout\Cart\SalesChannel\CartService;
 use Shopware\Core\Checkout\Customer\CustomerEntity;
 use Shopware\Core\Checkout\Order\OrderEntity;
 use Shopware\Core\Checkout\Order\OrderException;
+use Shopware\Core\Checkout\Order\SalesChannel\AbstractSetPaymentOrderRoute;
 use Shopware\Core\Checkout\Payment\Cart\AbstractPaymentTransactionStructFactory;
 use Shopware\Core\Checkout\Payment\PaymentException;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
@@ -34,6 +35,9 @@ use Swag\PayPal\OrdersApi\Builder\PayPalOrderBuilder;
 use Swag\PayPal\OrdersApi\Builder\VenmoOrderBuilder;
 use Swag\PayPal\RestApi\PartnerAttributionId;
 use Swag\PayPal\RestApi\V2\Resource\OrderResource;
+use Swag\PayPal\Util\Log\FailureClassifier;
+use Swag\PayPal\Util\Log\Log;
+use Swag\PayPal\Util\Log\LogCode;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -57,6 +61,7 @@ class CreateOrderRoute extends AbstractCreateOrderRoute
         private readonly OrderResource $orderResource,
         private readonly LoggerInterface $logger,
         private readonly AbstractPaymentTransactionStructFactory $paymentTransactionStructFactory,
+        private readonly AbstractSetPaymentOrderRoute $paymentOrderRoute
     ) {
     }
 
@@ -84,6 +89,16 @@ class CreateOrderRoute extends AbstractCreateOrderRoute
                 description: 'Use an existing order id to create PayPal order',
                 type: 'string',
             ),
+            new OA\Property(
+                property: self::RETURN_URL,
+                description: 'Return URL for the order experience context. Must be sent together with `cancelUrl`, otherwise both are ignored',
+                type: 'string',
+            ),
+            new OA\Property(
+                property: self::CANCEL_URL,
+                description: 'Cancel URL for the order experience context. Must be sent together with `returnUrl`, otherwise both are ignored',
+                type: 'string',
+            ),
         ])),
         tags: ['Store API', 'PayPal'],
         responses: [new OA\Response(
@@ -100,14 +115,16 @@ class CreateOrderRoute extends AbstractCreateOrderRoute
     public function createPayPalOrder(SalesChannelContext $salesChannelContext, Request $request): TokenResponse
     {
         try {
-            $this->logger->debug('Started', ['request' => $request->request->all()]);
+            $requestDataBag = $this->createRequestDataBag($request);
+            $request->request->replace($requestDataBag->all());
+
             $customer = $salesChannelContext->getCustomer();
             if ($customer === null) {
                 throw CartException::customerNotLoggedIn();
             }
 
-            $orderId = $request->request->getAlnum('orderId');
-            $product = $request->request->getString('product');
+            $orderId = $requestDataBag->getAlnum('orderId');
+            $product = $requestDataBag->getString('product');
 
             $orderBuilder = match ($product) {
                 'acdc' => $this->acdcOrderBuilder,
@@ -119,14 +136,18 @@ class CreateOrderRoute extends AbstractCreateOrderRoute
 
             $paypalOrder = $orderId
                 ? $this->getOrderFromOrder($orderBuilder, $orderId, $customer, $request, $salesChannelContext)
-                : $this->getOrderFromCart($orderBuilder, $salesChannelContext, $request);
+                : $this->getOrderFromCart($orderBuilder, $salesChannelContext, $requestDataBag);
 
             $salesChannelId = $salesChannelContext->getSalesChannelId();
             $response = $this->orderResource->create($paypalOrder, $salesChannelId, $this->getPartnerAttributionId($product));
 
             return new TokenResponse($response->getId());
         } catch (\Throwable $e) {
-            $this->logger->error($e->getMessage(), ['error' => $e]);
+            if (FailureClassifier::isCausedByBuyer($e)) {
+                $this->logger->notice('Could not create the PayPal order: {errorCode}', Log::context(code: LogCode::CHECKOUT_ORDER_CREATION_DECLINED, exception: $e));
+            } else {
+                $this->logger->error('Could not create the PayPal order: {errorCode}, the buyer sees an error in the checkout', Log::context(code: LogCode::CHECKOUT_ORDER_CREATION_FAILED, exception: $e));
+            }
 
             throw $e;
         }
@@ -135,11 +156,9 @@ class CreateOrderRoute extends AbstractCreateOrderRoute
     private function getOrderFromCart(
         AbstractOrderBuilder $orderBuilder,
         SalesChannelContext $salesChannelContext,
-        Request $request,
+        RequestDataBag $requestDataBag,
     ): Order {
-        $cart = $this->cartService->getCart($salesChannelContext->getToken(), $salesChannelContext);
-
-        $requestDataBag = new RequestDataBag($request->request->all());
+        $cart = $this->cartService->getCart($salesChannelContext->getToken(), $salesChannelContext, caching: false, taxed: true);
 
         return $orderBuilder->getOrderFromCart($cart, $salesChannelContext, $requestDataBag);
     }
@@ -151,18 +170,22 @@ class CreateOrderRoute extends AbstractCreateOrderRoute
         Request $request,
         SalesChannelContext $salesChannelContext,
     ): Order {
+        $this->paymentOrderRoute->setPayment($request, $salesChannelContext);
+
         $criteria = new Criteria([$orderId]);
         $criteria->addAssociation('transactions');
         $criteria->addAssociation('lineItems');
         $criteria->addAssociation('billingAddress.country');
+        $criteria->addAssociation('billingAddress.countryState');
         $criteria->addAssociation('orderCustomer');
         $criteria->addAssociation('deliveries.shippingOrderAddress.country');
+        $criteria->addAssociation('deliveries.shippingOrderAddress.countryState');
         $criteria->addAssociation('subscription');
         $criteria->addAssociation('currency');
-        $criteria->addAssociation('salesChannel');
+        $criteria->addAssociation('salesChannel.domains');
         $criteria->getAssociation('transactions')->addSorting(new FieldSorting('createdAt'));
         /** @var OrderEntity|null $order */
-        $order = $this->orderRepository->search($criteria, $salesChannelContext->getContext())->first();
+        $order = $this->orderRepository->search($criteria, $salesChannelContext->getContext())->getEntities()->first();
 
         if ($order === null) {
             throw OrderException::orderNotFound($orderId);
@@ -203,5 +226,17 @@ class CreateOrderRoute extends AbstractCreateOrderRoute
         }
 
         return PartnerAttributionId::PRODUCT_ATTRIBUTION[$product];
+    }
+
+    private function createRequestDataBag(Request $request): RequestDataBag
+    {
+        $requestDataBag = new RequestDataBag($request->request->all());
+
+        $buyerUserAgent = $request->headers->get('user-agent');
+        if ($buyerUserAgent !== null && $buyerUserAgent !== '') {
+            $requestDataBag->set(self::PAYPAL_BUYER_USER_AGENT, $buyerUserAgent);
+        }
+
+        return $requestDataBag;
     }
 }

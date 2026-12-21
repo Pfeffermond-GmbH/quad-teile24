@@ -10,6 +10,9 @@
         animationDelay: theme_config('zen-layout-scroll-animation-delay') ? theme_config('zen-layout-scroll-animation-delay') * 1000 : 250
     } %}
 
+    {# ... @zenit - first section visible on desktop, overlaid by the absolute header #}
+    {% set zenOverlaySection = cmsPage.sections|find(section => section.visibility is null or section.visibility.desktop) %}
+
     <div class="cms-sections"
          data-zen-scroll-cms-animation="true"
          data-zen-scroll-cms-animation-options="{{ scrollCmsAnimationOptions|json_encode }}"
@@ -17,6 +20,13 @@
 
         {% for section in cmsPage.sections %}
             {% set sectionClasses = [section.cssClass, 'pos-' ~ section.position, 'cms-section-' ~ section.type] %}
+
+            {# ... @zenit - reset animation vars each iteration, they only get set conditionally below and would otherwise leak into sections without their own config #}
+            {% set animationType = '' %}
+            {% set animationDuration = null %}
+            {% set animationDelay = null %}
+            {% set animationOffset = null %}
+            {% set animationOnce = true %}
 
             {% if section.visibility is null %}
                 {% set visibility = {
@@ -36,6 +46,37 @@
             {% endif %}
             {% if not visibility.desktop %}
                 {% set sectionClasses = ['hidden-desktop']|merge(sectionClasses) %}
+            {% endif %}
+
+            {# ... @zenit - add section configuration #}
+            {% if section.customFields.zen_cms_section_config %}
+
+                {# ... @zenit - scroll overlay #}
+                {% if section.customFields.zen_cms_section_config.scrollOverlay %}
+                    {% set sectionClasses = ['zen-scroll-overlay']|merge(sectionClasses) %}
+                {% endif %}
+
+                {# ... @zenit - animation #}
+                {% if section.customFields.zen_cms_section_config.animation %}
+                    {% set animationType = section.customFields.zen_cms_section_config.animation.type ?: '' %}
+                    {% set animationDuration = section.customFields.zen_cms_section_config.animation.duration ?? scrollCmsAnimationOptions.animationDuration %}
+                    {% set animationDelay = section.customFields.zen_cms_section_config.animation.delay ?? scrollCmsAnimationOptions.animationDelay %}
+                    {% set animationOffset = section.customFields.zen_cms_section_config.animation.offset ?? '0' %}
+                    {% set animationOnce = section.customFields.zen_cms_section_config.animation.once ?? true %}
+                {% endif %}
+            {% endif %}
+
+            {% set animationStyle = [] %}
+            {% if animationType %}
+                {% set sectionClasses = ['zen-animate']|merge(sectionClasses) %}
+
+                {% if animationDuration %}
+                    {% set animationStyle = ['--aos-duration: ' ~ animationDuration ~ 'ms']|merge(animationStyle) %}
+                {% endif %}
+
+                {% if animationDelay %}
+                    {% set animationStyle = ['--aos-delay: ' ~ animationDelay ~ 'ms']|merge(animationStyle) %}
+                {% endif %}
             {% endif %}
 
             {# ... @zenit - check for hero section #}
@@ -61,7 +102,7 @@
                 {% endif %}
 
                 {# ... @zenit - category overlay class #}
-                {% if sectionCategoryOverlay %}
+                {% if sectionOverlay %}
                     {% set sectionClasses = ['cms-section-overlay']|merge(sectionClasses) %}
                 {% endif %}
 
@@ -79,23 +120,24 @@
                 {% endif %}
 
                 {# ... @zenit - set opacity style #}
+                {# replace: App manifest previously stored opacity values with '%' suffix (e.g. '0%'); plugin stores plain integers (e.g. '0') — filter handles both formats #}
                 {% set categoryImageOpacity = zenCustomFields.category.zenit_horizon_category_image_opacity|replace({'%': ''}) %}
                 {% if categoryImageOpacity is empty or categoryImageOpacity == 'inherit' %}
-                    {% set sectionBgOpacity = theme_config("zen-category-image-opacity")|number_format %}
+                    {% set sectionBgOpacity = theme_config('zen-category-image-opacity')|number_format %}
                 {% else %}
                     {% set sectionBgOpacity = categoryImageOpacity|number_format %}
                 {% endif %}
 
                 {# ... @zenit - set attachment style #}
                 {% if zenCustomFields.category.zenit_horizon_category_image_attachment is empty or zenCustomFields.category.zenit_horizon_category_image_attachment == 'inherit' %}
-                    {% set sectionBgAttachment = (theme_config("zen-category-image-attachment") == 'fixed') ? theme_config("zen-category-image-attachment") : '' %}
+                    {% set sectionBgAttachment = (theme_config('zen-category-image-attachment') == 'fixed') ? theme_config('zen-category-image-attachment') : '' %}
                 {% else %}
                     {% set sectionBgAttachment = (zenCustomFields.category.zenit_horizon_category_image_attachment == 'fixed') ? zenCustomFields.category.zenit_horizon_category_image_attachment : '' %}
                 {% endif %}
 
                 {# ... @zenit - set position style #}
                 {% if zenCustomFields.category.zenit_horizon_category_image_position is empty or zenCustomFields.category.zenit_horizon_category_image_position == 'inherit' %}
-                    {% set sectionBgPosition = theme_config("zen-category-image-position") %}
+                    {% set sectionBgPosition = theme_config('zen-category-image-position') %}
                 {% else %}
                     {% set sectionBgPosition = zenCustomFields.category.zenit_horizon_category_image_position %}
                 {% endif %}
@@ -107,7 +149,7 @@
 
                 {# ... @zenit - contrast class #}
                 {% if zenCustomFields.category.zenit_horizon_category_image_contrast is empty or zenCustomFields.category.zenit_horizon_category_image_contrast == 'inherit' %}
-                    {% set sectionClasses = [theme_config("zen-category-image-contrast")]|merge(sectionClasses) %}
+                    {% set sectionClasses = [theme_config('zen-category-image-contrast')]|merge(sectionClasses) %}
                 {% else %}
                     {% set sectionClasses = [zenCustomFields.category.zenit_horizon_category_image_contrast]|merge(sectionClasses) %}
                 {% endif %}
@@ -122,7 +164,10 @@
 
                 {% block zen_page_content_section_category_image %}
                     <div class="cms-section {{ layout }} {{ sectionClasses|join(' ') }}"
-                         style="{% if sectionBgColor %}background-color: {{ sectionBgColor }};{% endif %}{% if sectionBgImg %}background-image: url('{{ sectionBgImg }}');background-size: {{ section.backgroundMediaMode }};{% endif %}{% if sectionBgAttachment %}background-attachment: {{ sectionBgAttachment }};{% endif %}{% if sectionBgPosition %}background-position: {{ sectionBgPosition }};{% endif %}"
+                         {% if animationType %}data-aos="zen-{{ animationType }}"{% endif %}
+                         {% if animationType and animationOnce is not null %}data-aos-once="{{ animationOnce ? 'true' : 'false' }}"{% endif %}
+                        {% if animationType and animationOffset %}data-aos-offset="{{ animationOffset }}"{% endif %}
+                         style="{% if animationStyle %}{{ animationStyle|join('; ') }};{% endif %} {% if sectionBgColor %}background-color: {{ sectionBgColor }};{% endif %}{% if sectionBgImg %}background-image: url('{{ sectionBgImg }}');background-size: {{ section.backgroundMediaMode }};{% endif %}{% if sectionBgAttachment %}background-attachment: {{ sectionBgAttachment }};{% endif %}{% if sectionBgPosition %}background-position: {{ sectionBgPosition }};{% endif %}"
                     >
 
                         {% if hasHeroImage and categoryMedia %}
@@ -138,7 +183,7 @@
                                 {% set container = 100 %}
                                 {% set sizes = sizes|merge({ xl: container ~'vw'}) %}
                             {% else %}
-                                {% set container = theme_config("zen-layout-container-width")|default(1400) %}
+                                {% set container = theme_config('zen-layout-container-width')|default(1400) %}
                                 {% set sizes = sizes|merge({ xl: container ~'px'}) %}
                             {% endif %}
 
@@ -183,11 +228,22 @@
                 {% if defaultBreadcrumbs %}
                     {# ... @zenit - check if there is any breadcrumb to show #}
                     {% block cms_breadcrumb %}
-                        {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
-                            context: context,
-                            themeIconConfig: themeIconConfig,
-                            categoryId: shopware.navigation.id,
-                        } only %}
+                        {# ... @zenit - remove class .container #}
+                        <div class="cms-breadcrumb">
+                            {% if getAllFeatures()['BREADCRUMB_REWORK']|default(false) === true and feature('BREADCRUMB_REWORK') %}
+                                {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
+                                    context: context,
+                                    themeIconConfig: themeIconConfig,
+                                    breadcrumb: page.breadcrumb
+                                } only %}
+                            {% else %}
+                                {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
+                                    context: context,
+                                    themeIconConfig: themeIconConfig,
+                                    categoryId: shopware.navigation.id,
+                                } only %}
+                            {% endif %}
+                        </div>
                     {% endblock %}
                 {% endif %}
             {% else %}
@@ -204,8 +260,8 @@
                 {% endif %}
 
                 {# ... @zenit - category overlay class #}
-                {% if loop.index == 1 and sectionCategoryOverlay is same as (true) %}
-                    {% if sectionCategoryOverlay %}
+                {% if zenOverlaySection and section.id == zenOverlaySection.id and sectionOverlay is same as (true) %}
+                    {% if sectionOverlay %}
                         {% set sectionClasses = ['cms-section-overlay']|merge(sectionClasses) %}
                     {% endif %}
                 {% endif %}
@@ -216,7 +272,10 @@
                 {# shopware-block: 71dfe82c09332397de1101d2169fcd7c7b45bff3731d3ce9775b82ac310819be@v6.6.6.1 #}
                 {% block page_content_section %}
                     <div class="cms-section {{ layout }} {{ sectionClasses|join(' ') }}"
-                         style="{% if sectionBgColor %}background-color: {{ sectionBgColor }};{% endif %}{% if sectionBgImg %}background-image: url('{{ sectionBgImg }}');background-size: {{ section.backgroundMediaMode }};{% endif %}"
+                        {% if animationType %}data-aos="zen-{{ animationType }}"{% endif %}
+                        {% if animationType and animationOnce is not null %}data-aos-once="{{ animationOnce ? 'true' : 'false' }}"{% endif %}
+                        {% if animationType and animationOffset %}data-aos-offset="{{ animationOffset }}"{% endif %}
+                         style="{% if animationStyle %}{{ animationStyle|join('; ') }};{% endif %} {% if sectionBgColor %}background-color: {{ sectionBgColor }};{% endif %}{% if sectionBgImg %}background-image: url('{{ sectionBgImg }}');background-size: {{ section.backgroundMediaMode }};{% endif %}"
                     >
                         {% sw_include '@Storefront/storefront/section/cms-section-' ~ section.type ~ '.html.twig' %}
                     </div>

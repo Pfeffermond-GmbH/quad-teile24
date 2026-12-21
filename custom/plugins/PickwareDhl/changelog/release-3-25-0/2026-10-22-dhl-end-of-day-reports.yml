@@ -1,0 +1,11 @@
+id: a815b0e5862144dfb44682d6fcf9f108
+version_upgrade: minor
+title:
+  de: DHL-Tagesabschlüsse in der Administration
+  en: DHL end-of-day reports in the administration
+message:
+  de: DHL-Tagesabschlüsse lassen sich in der Administration erstellen. Sie übergeben die heutigen Sendungen sofort an DHL und enthalten das Tagesmanifest von DHL.
+  en: DHL end-of-day reports can be created in the administration. They hand today's shipments over to DHL right away and contain the daily manifest from DHL.
+modules:
+  - shipping-labels
+  - dhl

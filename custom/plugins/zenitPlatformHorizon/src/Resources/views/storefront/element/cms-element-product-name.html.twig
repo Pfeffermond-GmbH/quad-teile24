@@ -1,13 +1,13 @@
 {% sw_extends '@Storefront/storefront/element/cms-element-product-name.html.twig' %}
 
-{# shopware-block: 7a4db17b77fd8c2332b2f1327dfec0a07da2bf369312006fb05ffbfceb84efa3@v6.6.6.1 #}
+{# shopware-block: 8344e9f7c101d47aeb91b2bdd5967fea27bafbed5ffd80146d0181af7be0d55b@v6.7.9.0 #}
 {% block element_product_name_inner %}
-    {% set product = page.product %}
-
     {{ parent() }}
 
     {# ... @zenit - add variant characteristics #}
     {% block zen_page_product_detail_variant_characteristics %}
+        {% set product = page.product %}
+
         {% if theme_config('zen-product-details-variant-characteristics') %}
             <div class="product-variant-characteristics product-detail-variant-characteristics">
                 {% for variation in product.variation %}

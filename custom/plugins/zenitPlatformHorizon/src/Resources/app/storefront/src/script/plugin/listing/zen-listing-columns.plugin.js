@@ -31,7 +31,7 @@ export default class ZenListingColumnsPlugin extends window.PluginBaseClass {
     _registerEvents() {
         const listingPlugin = window.PluginManager.getPluginInstanceFromElement(this.el, 'Listing');
 
-        listingPlugin.$emitter.subscribe('Listing/afterRenderResponse', () => {
+        listingPlugin.$emitter.subscribe('Listing/afterRenderResponse.ZenListingColumnsPlugin', () => {
             this._changeClasses();
         })
     }

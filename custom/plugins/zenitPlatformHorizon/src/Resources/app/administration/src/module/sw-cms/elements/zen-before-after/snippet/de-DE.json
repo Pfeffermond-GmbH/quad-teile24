@@ -1,0 +1,103 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenBeforeAfter": {
+                "label": "Vorher / Nachher",
+                "config": {
+                    "tab": {
+                        "content": "Inhalt",
+                        "control": "Schieberegler",
+                        "settings": "Einstellungen"
+                    },
+                    "content": {
+                        "headline": {
+                            "labels": "Beschriftungen",
+                            "customClasses": "Benutzerdefinierte Klassen"
+                        },
+                        "hint": {
+                            "media": "Für ein optimales Ergebnis sollten beide Bilder die gleiche Größe und das gleiche Seitenverhältnis haben."
+                        },
+                        "label": {
+                            "mediaBefore": "Vorher-Bild",
+                            "mediaAfter": "Nachher-Bild",
+                            "lazyLoading": "Lazy Loading",
+                            "lazyLoadingHelpText": "<b>Vererbt</b><br>Du findest die Einstellung unter \"Erweiterungen\" > \"Meiner Erweiterungen\" > Tab: \"Themes\" > \"Konfigurieren\" > \"Nicht sichtbare Bilder aufschieben\"<br><br><b>eager</b><br>Lädt die Bilder sofort, unabhängig davon, ob sie sich derzeit im sichtbaren Viewport befinden oder nicht.<br><br><b>lazy</b><br>Verzögert das Laden der Bilder, bis sie einen berechneten Abstand vom Viewport erreichen, der vom Browser definiert wird.",
+                            "useFetchPriority": "Hohe Ladepriorität",
+                            "useFetchPriorityHelpText": "Setze diese Option, wenn das Element das erste Bild auf der Seite ist. Dem Vorher-Bild wird dann das Attribut 'fetchpriority=\"high\"' hinzugefügt, was den Largest Contentful Paint (LCP) verbessern kann.",
+                            "showLabels": "Beschriftungen anzeigen",
+                            "labelBefore": "Beschriftung Vorher",
+                            "labelAfter": "Beschriftung Nachher",
+                            "labelHelpText": "Bleibt das Feld leer, wird die Standard-Übersetzung aus den Textbausteinen verwendet.",
+                            "labelPosition": "Position",
+                            "labelVisibility": "Sichtbarkeit",
+                            "labelVisibilityHelpText": "<b>Immer sichtbar</b><br>Die Beschriftungen werden dauerhaft angezeigt.<br><br><b>Erst bei Mouse-Over anzeigen</b><br>Die Beschriftungen werden erst eingeblendet, wenn sich die Maus über dem Element befindet oder der Schieberegler fokussiert ist.<br><br><b>Bei Mouse-Over ausblenden</b><br>Die Beschriftungen werden ausgeblendet, solange sich die Maus über dem Element befindet.<br><br>Auf Touch-Geräten werden die Beschriftungen immer angezeigt.",
+                            "labelColor": "Textfarbe",
+                            "labelBackgroundColor": "Hintergrund",
+                            "labelBackgroundColorHelpText": "Über den Alpha-Kanal im Color-Picker können auch transparente und teil-transparente Hintergründe eingestellt werden.",
+                            "labelBackgroundBlur": "Hintergrund weichzeichnen (px)",
+                            "labelBackgroundBlurHelpText": "Ist die Hintergrundfarbe transparent oder teiltransparent, kann das dahinterliegende Bild weichgezeichnet werden.",
+                            "customClasses": "CSS-Klassen",
+                            "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen."
+                        },
+                        "placeholder": {
+                            "labelBefore": "Vorher",
+                            "labelAfter": "Nachher"
+                        }
+                    },
+                    "control": {
+                        "headline": {
+                            "behaviour": "Verhalten",
+                            "appearance": "Aussehen"
+                        },
+                        "label": {
+                            "startingPoint": "Startpunkt (%)",
+                            "startingPointHelpText": "Position des Schiebereglers beim Laden der Seite. Der Wert muss zwischen 0 und 100 liegen.",
+                            "hoverStart": "Schieberegler folgt der Maus",
+                            "hoverStartHelpText": "Wenn aktiv, folgt der Schieberegler der Maus, ohne dass geklickt werden muss. Auf Touch-Geräten wird der Schieberegler weiterhin gezogen.",
+                            "smoothing": "Weiche Bewegung (Smoothing)",
+                            "smoothingHelpText": "Der Schieberegler wird weich nachgezogen, statt der Eingabe direkt zu folgen.",
+                            "smoothingAmount": "Stärke des Smoothing (ms)",
+                            "smoothingAmountHelpText": "Je höher der Wert, desto träger folgt der Schieberegler.",
+                            "controlColor": "Farbe des Schiebereglers",
+                            "controlShadow": "Schatten anzeigen",
+                            "addCircle": "Kreis um die Pfeile",
+                            "addCircleHelpText": "Zeigt einen Kreis als Griff um die Pfeile des Schiebereglers.",
+                            "addCircleBlur": "Kreis weichzeichnen",
+                            "addCircleBlurHelpText": "Der Bereich innerhalb des Kreises wird leicht weichgezeichnet und aufgehellt."
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "imageAlignment": "Bild-Ausrichtung",
+                            "elementAlignment": "Element-Ausrichtung",
+                            "imageAdvanced": "Erweiterte Einstellungen"
+                        },
+                        "label": {
+                            "displayModeHelpText": "<b>Original</b><br>Die Höhe ergibt sich aus dem Seitenverhältnis des Vorher-Bildes.<br><br><b>Skaliert</b><br>Die Bilder nehmen die volle Breite ein.<br><br><b>Zugeschnitten</b><br>Die Bilder füllen die verfügbare Fläche mit der minimalen Höhe aus und werden bei Bedarf beschnitten.",
+                            "minHeight": "Minimale Höhe",
+                            "horizontalImageAlign": "Horizontale Bildausrichtung",
+                            "verticalImageAlign": "Vertikale Bildausrichtung",
+                            "imageBorderRadius": "Abgerundete Ecken",
+                            "imageBorderRadiusHelpText": "Wenn aktiv, werden die Standard-Definition der abgerundeten Ecken des Elements überschrieben.",
+                            "imageBorderRadiusTopLeft": "Oben links",
+                            "imageBorderRadiusTopRight": "Oben rechts",
+                            "imageBorderRadiusBottomRight": "Unten rechts",
+                            "imageBorderRadiusBottomLeft": "Unten links"
+                        },
+                        "placeholder": {
+                            "minHeight": "Minimale Höhe eingeben ..."
+                        }
+                    },
+                    "options": {
+                        "inherit": "Vererbt aus Konfiguration",
+                        "labelPositionTop": "Oben",
+                        "labelPositionBottom": "Unten",
+                        "labelVisibilityAlways": "Immer sichtbar",
+                        "labelVisibilityHoverShow": "Erst bei Mouse-Over anzeigen",
+                        "labelVisibilityHoverHide": "Bei Mouse-Over ausblenden"
+                    }
+                }
+            }
+        }
+    }
+}

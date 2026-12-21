@@ -12,8 +12,11 @@ declare(strict_types=1);
 namespace Pickware\ApiErrorHandlingBundle;
 
 use Pickware\BundleInstaller\BundleInstaller;
+use Pickware\BundleInstaller\BundleRegistration;
+use Pickware\DalBundle\PickwareDalBundle;
 use Pickware\DebugBundle\PickwareDebugBundle;
 use Pickware\InstallationLibrary\BundleMigrationDropper;
+use Pickware\ShopwareExtensionsBundle\PickwareShopwareExtensionsBundle;
 use Shopware\Core\Framework\Bundle;
 use Shopware\Core\Framework\Migration\MigrationSource;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
@@ -22,32 +25,38 @@ use Shopware\Core\Framework\Struct\Collection;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\XmlFileLoader;
+use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
 class PickwareApiErrorHandlingBundle extends Bundle
 {
     /**
      * @var class-string<Bundle>[]
      */
-    private const ADDITIONAL_BUNDLES = [
+    public const ADDITIONAL_BUNDLES = [
+        PickwareDalBundle::class,
         PickwareDebugBundle::class,
+        PickwareShopwareExtensionsBundle::class,
     ];
 
     private static ?self $instance = null;
     private static bool $registered = false;
     private static bool $migrationsRegistered = false;
 
+    /**
+     * @param Collection<Bundle> $bundleCollection
+     */
     public static function register(Collection $bundleCollection): void
     {
-        if (self::$registered) {
+        if (self::$registered && BundleRegistration::shouldSkipRepeatedRegistration(self::getInstance(), $bundleCollection)) {
             return;
         }
 
         $bundleCollection->add(self::getInstance());
+        self::$registered = true;
+
         foreach (self::ADDITIONAL_BUNDLES as $bundle) {
             $bundle::register($bundleCollection);
         }
-
-        self::$registered = true;
     }
 
     public static function registerMigrations(MigrationSource $migrationSource): void
@@ -79,10 +88,15 @@ class PickwareApiErrorHandlingBundle extends Bundle
     {
         parent::build($containerBuilder);
 
+        $configLoader = new YamlFileLoader($containerBuilder, new FileLocator(__DIR__));
+        $configLoader->load('Resources/config/packages/framework.yaml');
+
         $loader = new XmlFileLoader($containerBuilder, new FileLocator(__DIR__));
         $loader->load('ControllerExceptionHandling/DependencyInjection/subscriber.xml');
         $loader->load('ControllerExceptionHandling/DependencyInjection/decorator.xml');
         $loader->load('DependencyInjection/service.xml');
+        $loader->load('Logging/DependencyInjection/service.xml');
+        $loader->load('ExceptionClassification/DependencyInjection/service.xml');
         $loader->load('JsonApiErrorTranslating/DependencyInjection/subscriber.xml');
         $loader->load('Document/DependencyInjection/decorator.xml');
     }

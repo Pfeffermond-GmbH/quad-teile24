@@ -13,10 +13,19 @@ namespace Pickware\DalBundle\EntitySnapshotGeneration;
 
 use Shopware\Core\Framework\Context;
 
+/**
+ * @deprecated will be removed in 6.0.0. Use Pickware\ShopwareExtensionsBundle\EntitySnapshotGeneration\EntitySnapshotGenerator instead
+ *
+ * Duplicates the replacement instead of extending it so that the dal bundle needs no dependency on the shopware
+ * extensions bundle.
+ *
+ * @template Snapshot of array
+ */
 interface EntitySnapshotGenerator
 {
     /**
-     * @return array<string, array<string, mixed>> The entity snapshots indexed by the IDs of their entity.
+     * @param string[] $ids
+     * @return array<string, Snapshot> The entity snapshots indexed by the IDs of their entity.
      */
     public function generateSnapshots(array $ids, Context $context): array;
 }

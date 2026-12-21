@@ -1,62 +1,118 @@
 {% block zen_component_product_box_image_switch_inner %}
+    {% set zenCoverSwitchTransition = theme_config('zen-product-listing-card-img-switch') %}
+    {% set zenCoverSwitchMode = theme_config('zen-product-listing-card-img-switch-mode')|default('second') %}
+    {% set zenCoverSwitchCount = zenCoverSwitchMode == 'second' ? 2 : min(max(theme_config('zen-product-listing-card-img-switch-count')|default(5), 2), 10) %}
+    {% set zenCoverSwitchTouchArrowViewports = zenCoverSwitchMode == 'second' ? [] : theme_config('zen-product-listing-card-img-switch-touch-viewports')|default([]) %}
+    {% set zenCoverSwitchImages = [] %}
 
-    {# if there are more than one image #}
-    {% if product.media.elements is defined and product.media.elements|length > 1 and theme_config('zen-product-listing-card-img-switch') != 'none' %}
-        {% set sortedMediaElements = product.media.elements|sort((a, b) => attribute(a, 'position') <=> attribute(b, 'position')) %}
-        {% set coverSwitch = [] %}
+    {# ... @zenit - collect the product images and videos besides the cover, without 3D objects #}
+    {% if zenCoverSwitchTransition != 'none' and cover.url and cover.isSpatialObject() == false %}
+        {# ... @zenit - order like the product detail page, the media of the coverId first, equal positions by id #}
+        {% set zenCoverSwitchCoverMedia = product.coverId and product.media ? product.media.get(product.coverId) : null %}
+        {% set zenCoverSwitchMedia = product.media.elements|default([])|sort((a, b) => (a.position <=> b.position) ?: (a.id <=> b.id))|filter(productMedia => productMedia.id != product.coverId) %}
 
-        {% for image in sortedMediaElements %}
-            {% if product.cover.media.id != image.media.id and coverSwitch is empty and not image.media.isSpatialObject() %}
-                {% set coverSwitch = image.media %}
+        {% if zenCoverSwitchCoverMedia %}
+            {% set zenCoverSwitchMedia = [zenCoverSwitchCoverMedia]|merge(zenCoverSwitchMedia) %}
+        {% endif %}
+
+        {% for productMedia in zenCoverSwitchMedia %}
+            {% set image = productMedia.media %}
+
+            {% if zenCoverSwitchImages|length < zenCoverSwitchCount - 1
+                and image.url
+                and image.id != cover.id
+                and image.isSpatialObject() == false
+                and image.mediaType.name|default('') in ['IMAGE', 'VIDEO'] %}
+                {% set zenCoverSwitchImages = zenCoverSwitchImages|merge([image]) %}
             {% endif %}
         {% endfor %}
     {% endif %}
 
-    {% if coverSwitch.url %}
-
-        {% set animationOptions = {
-            parentTrigger: '.product-box'
+    {% if zenCoverSwitchImages is not empty %}
+        {% set zenCoverSwitchOptions = {
+            mode: zenCoverSwitchMode,
+            transition: zenCoverSwitchTransition,
+            autoplayVideos: config('core.listing.autoplayVideoInListing') ? true : false
         } %}
 
-        {# ... @zenit - enables lazy loading for images #}
-        {% set attributes = {
-            class: 'cover-switch product-image is-'~displayMode,
-            'data-zen-cover-switch': 'true',
-            'data-zen-animation-options': animationOptions|json_encode,
-            alt: (coverSwitch.translated.alt|default(name)),
-            title: (coverSwitch.translated.title|default(name)),
-            loading: config('zenitPlatformHorizon.config.lazyloading') ? 'lazy' : 'eager'
-        } %}
+        <div class="zen-cover-switch is-mode-{{ zenCoverSwitchMode }} is-transition-{{ zenCoverSwitchTransition }}{% for viewport in zenCoverSwitchTouchArrowViewports %} has-touch-arrows-{{ viewport }}{% endfor %}"
+             data-zen-cover-switch="true"
+             data-zen-cover-switch-options="{{ zenCoverSwitchOptions|json_encode }}">
 
-        {% if displayMode == 'cover' or displayMode == 'contain' %}
-            {% set attributes = attributes|merge({ 'data-object-fit': displayMode }) %}
-        {% endif %}
+            {% block zen_component_product_box_image_switch_media %}
+                <div class="zen-cover-switch-media">
+                    {# ... @zenit - images and videos are inserted on hover, so they don't load with the page; an inert template instead of the thumbnail option 'load: false' keeps the native src/srcset (no data-src swap needed) and the images out of the DOM until they are used #}
+                    <template class="zen-cover-switch-template">
+                        {% for image in zenCoverSwitchImages %}
+                            {% if image.mediaType.name == 'VIDEO' %}
+                                {% set attributes = {
+                                    class: 'product-image is-' ~ displayMode ~ ' zen-cover-switch-image',
+                                    title: '',
+                                    'aria-hidden': 'true',
+                                    muted: true,
+                                    loop: true,
+                                    playsinline: true
+                                } %}
 
-        {% if coverSwitch.getMediaType().getName() == 'VIDEO' %}
-            {# ... @zenit - add filter |e('html_attr') to prevent json parser error #}
-            {% set attributes = attributes|replace_recursive({
-                'data-zen-animation-options': animationOptions|json_encode|e('html_attr'),
-            }) %}
+                                {% block zen_component_product_box_image_switch_video %}
+                                    {% sw_include '@Storefront/storefront/utilities/video.html.twig' with {
+                                        media: image,
+                                        attributes: attributes
+                                    } %}
+                                {% endblock %}
+                            {% else %}
+                                {% set attributes = {
+                                    class: 'product-image is-' ~ displayMode ~ ' zen-cover-switch-image',
+                                    alt: '',
+                                    loading: 'eager',
+                                    decoding: 'async'
+                                } %}
 
-            {% if config('core.listing.autoplayVideoInListing') %}
-                {% set attributes = attributes|merge({
-                    autoplay: true,
-                    loop: true
-                }) %}
+                                {% if displayMode == 'cover' or displayMode == 'contain' %}
+                                    {% set attributes = attributes|merge({ 'data-object-fit': displayMode }) %}
+                                {% endif %}
+
+                                {% block zen_component_product_box_image_switch_image %}
+                                    {% sw_thumbnails 'zen-cover-switch-thumbnails' with {
+                                        media: image,
+                                        sizes: sizes,
+                                        attributes: attributes
+                                    } %}
+                                {% endblock %}
+                            {% endif %}
+                        {% endfor %}
+                    </template>
+                </div>
+            {% endblock %}
+
+            {% if zenCoverSwitchMode != 'second' %}
+                {% block zen_component_product_box_image_switch_indicator %}
+                    <div class="zen-cover-switch-indicator" aria-hidden="true">
+                        {% for i in 0..zenCoverSwitchImages|length %}
+                            <span class="zen-cover-switch-indicator-item{% if loop.first %} is-active{% endif %}"></span>
+                        {% endfor %}
+                    </div>
+                {% endblock %}
             {% endif %}
 
-            {% block zen_component_product_box_image_switch_video %}
-                {% sw_include '@Storefront/storefront/utilities/video.html.twig' with {
-                    media: coverSwitch,
-                    attributes: attributes
-                } %}
-            {% endblock %}
-        {% else %}
-            {% sw_thumbnails 'product-image-thumbnails' with {
-                media: coverSwitch,
-                sizes: sizes,
-                load: false
-            } %}
-        {% endif %}
+            {# ... @zenit - arrows also serve as fallback for the mouse position mode on touch devices #}
+            {% if zenCoverSwitchMode == 'arrows' or zenCoverSwitchTouchArrowViewports is not empty %}
+                {% block zen_component_product_box_image_switch_controls %}
+                    <button type="button"
+                            class="zen-cover-switch-control is-prev"
+                            aria-label="{{ 'general.previous'|trans|striptags }}"
+                            data-zen-cover-switch-prev="true">
+                        {% sw_icon 'arrow-head-left' %}
+                    </button>
+
+                    <button type="button"
+                            class="zen-cover-switch-control is-next"
+                            aria-label="{{ 'general.next'|trans|striptags }}"
+                            data-zen-cover-switch-next="true">
+                        {% sw_icon 'arrow-head-right' %}
+                    </button>
+                {% endblock %}
+            {% endif %}
+        </div>
     {% endif %}
 {% endblock %}

@@ -1,0 +1,10 @@
+id: 98145815d8c244ddb2263a4954e06f7b
+version_upgrade: patch
+message:
+  de: Nach dem Löschen eines inaktiven Plugins in der Shopware Administration lädt der Shop wieder fehlerfrei.
+  en: After deleting an inactive plugin in the Shopware Administration, the shop loads without errors again.
+modules:
+  - general
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/18503
+origin: shopware-extensions-bundle 3.196.1

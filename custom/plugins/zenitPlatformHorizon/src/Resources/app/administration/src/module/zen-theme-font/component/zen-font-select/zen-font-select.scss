@@ -1,0 +1,40 @@
+// the link sits right below the field, the distance to the next field comes from the theme config
+.zen-font-select {
+    .sw-field {
+        margin-bottom: 4px;
+    }
+
+    &__manage {
+        font-size: 12px;
+    }
+}
+
+// the result list is rendered in a popover outside of the field
+.zen-font-select__popover {
+    .sw-select-result.sw-select-option--zen-font-group-management,
+    .sw-select-result.sw-select-option--zen-font-group-theme,
+    .sw-select-result.sw-select-option--zen-font-group-custom,
+    .sw-select-result.sw-select-option--zen-font-empty {
+        &,
+        &.is--active {
+            background: transparent;
+            cursor: default;
+        }
+    }
+
+    .sw-select-result.sw-select-option--zen-font-group-management,
+    .sw-select-result.sw-select-option--zen-font-group-theme,
+    .sw-select-result.sw-select-option--zen-font-group-custom {
+        padding-top: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--color-text-secondary-default);
+    }
+
+    .sw-select-result.sw-select-option--zen-font-empty {
+        font-size: 12px;
+        color: var(--color-text-secondary-default);
+        white-space: normal;
+    }
+}

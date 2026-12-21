@@ -1,0 +1,13 @@
+{
+    "id": "018f65f6b8e770c3a50c5df98447ef02",
+    "trigger": "mail.sent",
+    "payload": {
+        "subject": "Your order has shipped",
+        "contents": {
+            "text/plain": "Your order has shipped."
+        },
+        "recipients": {
+            "customer@example.com": "Ada Lovelace"
+        }
+    }
+}

@@ -1,0 +1,70 @@
+{% sw_extends "@Storefront/storefront/page/account/sidebar.html.twig" %}
+
+{% set showWishlistInAccount = theme_config('zen-shop-navigation-wishlist-account') or theme_config('zen-shop-navigation-wishlist-account-mobile') %}
+
+{# ... @zenit - tiles instead of account links in the logged out header menu #}
+{% set showAccountTiles = headerWidget and not context.customer and theme_config('zen-shop-navigation-account-menu-style') == 'tiles' %}
+
+{% block page_account_sidebar_link_home %}
+    {% if not showAccountTiles %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block page_account_sidebar_link_profile %}
+    {% if showAccountTiles %}
+        {# ... @zenit - 'profileTitle' instead of 'profileLink': shorter in de-DE ("Profil"), keeps the tile on one line #}
+        {% sw_include '@zenitPlatformHorizon/storefront/page/account/zen-account-tile.html.twig' with {
+            href: path('frontend.account.profile.page'),
+            label: 'account.profileTitle'|trans|striptags,
+            icon: 'avatar'
+        } %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block page_account_sidebar_link_address %}
+    {% if not showAccountTiles %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block page_account_sidebar_link_orders %}
+    {% if showAccountTiles %}
+        {% sw_include '@zenitPlatformHorizon/storefront/page/account/zen-account-tile.html.twig' with {
+            href: path('frontend.account.order.page'),
+            label: 'account.ordersLink'|trans|striptags,
+            icon: 'package-open'
+        } %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: 6dbf82212dd4f5284461310b99f012883dcf767cbfcaab65bcde69bc39928e30@v6.7.5.0 #}
+{% block page_account_sidebar_menu_inner %}
+    {{ parent() }}
+
+    {% block zen_page_account_sidebar_link_wishlist %}
+        {% if showWishlistInAccount and showAccountTiles %}
+            {% sw_include '@zenitPlatformHorizon/storefront/page/account/zen-account-tile.html.twig' with {
+                href: path('frontend.wishlist.page'),
+                label: 'header.wishlist'|trans|striptags,
+                icon: 'heart',
+                additionalClass: 'account-aside-item-wishlist',
+                showWishlistBadge: true
+            } %}
+        {% elseif showWishlistInAccount %}
+            <a href="{{ path('frontend.wishlist.page') }}"
+               title="{{ 'header.wishlist'|trans|striptags }}"
+               class="list-group-item list-group-item-action account-aside-item account-aside-item-wishlist">
+                {{ 'header.wishlist'|trans|striptags }}
+
+                <span class="badge header-wishlist-badge"
+                      data-zen-wishlist-widget="true"
+                ></span>
+            </a>
+        {% endif %}
+    {% endblock %}
+{% endblock %}

@@ -1,11 +1,7 @@
 .modal-content {
     @include border-radius($zen-layout-element-radius * 1px);
 
-    @if is-transparent($zen-container-bg) {
-        background: $body-bg;
-    } @else {
-        background: $zen-container-bg;
-    }
+    background: $body-bg;
 
     .js-address-editor {
         @include make-container();
@@ -21,16 +17,8 @@
     }
 }
 
-@if is-transparent($zen-container-bg) {
-    @if (contrast-ratio($body-bg, $white) >= $min-contrast-ratio) {
-        .btn-close {
-            background: transparent escape-svg($zen-light-close-bg) center / $btn-close-width auto no-repeat; // include transparent for button elements
-        }
-    }
-} @else {
-    @if (contrast-ratio($zen-container-bg, $white) >= $min-contrast-ratio) {
-        .btn-close {
-            background: transparent escape-svg($zen-light-close-bg) center / $btn-close-width auto no-repeat; // include transparent for button elements
-        }
+@if (contrast-ratio($body-bg, $white) >= $min-contrast-ratio) {
+    .btn-close {
+        background: transparent escape-svg($zen-light-close-bg) center / $btn-close-width auto no-repeat; // include transparent for button elements
     }
 }

@@ -31,6 +31,11 @@ export default class ZenScrollListingAnimationPlugin extends window.PluginBaseCl
     }
 
     _registerEvents() {
+        // AOS only measures the positions on init, so layout changes until the page is loaded need a refresh
+        if (document.readyState !== 'complete') {
+            window.addEventListener('load', this._refreshAOS.bind(this), { once: true });
+        }
+
         const listingEl = document.querySelector('.cms-element-product-listing-wrapper');
         if (!listingEl) return;
 
@@ -46,13 +51,13 @@ export default class ZenScrollListingAnimationPlugin extends window.PluginBaseCl
 
         if (listingColumnsPlugin) {
             // If custom column classes are defined, subscribe to the changeClasses event
-            listingColumnsPlugin.$emitter.subscribe('changeClasses', () => {
+            listingColumnsPlugin.$emitter.subscribe('changeClasses.ZenScrollListingAnimationPlugin', () => {
                 this._prepareElements();
-            }, { once: true });
+            });
         } else {
-            listingPlugin.$emitter.subscribe('Listing/afterRenderResponse', () => {
-                this.init();
-            }, { once: true });
+            listingPlugin.$emitter.subscribe('Listing/afterRenderResponse.ZenScrollListingAnimationPlugin', () => {
+                this._prepareElements();
+            });
         }
     }
 
@@ -94,7 +99,7 @@ export default class ZenScrollListingAnimationPlugin extends window.PluginBaseCl
             // Set CSS custom properties for duration & delay
             element.style.setProperty('--aos-duration', `${this.options.animationDuration}ms`);
             element.style.setProperty('--aos-delay', `${delay}ms`);
-            element.setAttribute('data-aos', this.options.animationType);
+            element.setAttribute('data-aos', `zen-${this.options.animationType}`);
         });
 
         this._initAOS();
@@ -137,8 +142,12 @@ export default class ZenScrollListingAnimationPlugin extends window.PluginBaseCl
         // SVG elements don't have an offsetTop in Firefox.
         // This will use their nearest parent that has an offsetTop.
         // Also, using ('offsetTop' of element) causes an exception in Firefox.
-        while (element.offsetTop === undefined) {
+        while (element && element.offsetTop === undefined) {
             element = element.parentNode;
+        }
+
+        if (!element) {
+            return 0;
         }
         let top = element.offsetTop;
         while (element.offsetParent) {
@@ -153,5 +162,9 @@ export default class ZenScrollListingAnimationPlugin extends window.PluginBaseCl
             offset: this.options.offset,
             once: true
         });
+    }
+
+    _refreshAOS() {
+        AOS.refresh();
     }
 }

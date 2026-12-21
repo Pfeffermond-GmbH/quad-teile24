@@ -23,4 +23,16 @@ enum FeatureFlagType: String
      * Production feature flags are used to hide a feature in production and can be toggled on and off by other plugins.
      */
     case Production = 'production';
+
+    /**
+     * Operations feature flags control behavior based on operational state and are switched on and off externally.
+     */
+    case Operations = 'operations';
+
+    /**
+     * Rollout feature flags are technically motivated like development feature flags, but are switched on and off
+     * externally (e.g. by a staggered rollout) and must persist permanently because installations keep querying them.
+     * Unlike development feature flags they can be switched in both directions (rollouts can be rolled back).
+     */
+    case Rollout = 'rollout';
 }

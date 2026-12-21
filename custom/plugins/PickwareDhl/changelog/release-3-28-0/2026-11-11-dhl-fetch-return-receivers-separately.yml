@@ -1,0 +1,9 @@
+id: 97fd891839cd4944ad5a9d42c13ab369
+version_upgrade: patch
+message:
+  de: „Vertragsdaten abrufen“ in den DHL-Einstellungen übernimmt Kundennummer und Abrechnungsnummern auch dann, wenn DHL keine Retourenempfänger liefert. Die Retourenempfänger werden mit „Retourenempfänger abrufen“ im Bereich „Retourenempfänger“ übernommen.
+  en: '"Retrieve contract data" in the DHL settings imports the customer number and billing numbers even if DHL provides no return recipients. The return recipients are imported with "Retrieve return recipients" in the "Return recipients" section.'
+modules:
+  - shipping-labels
+  - dhl
+  - returns

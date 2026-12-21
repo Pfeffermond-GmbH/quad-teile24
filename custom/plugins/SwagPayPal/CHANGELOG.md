@@ -1,3 +1,139 @@
+# 10.10.1
+- Fixes an issue, where completed PayPal orders could be reused in PayPal Express Checkout to log in as a guest customer (GHSA-8j9c-4v95-332r)
+- Fixes an issue, where Pay Upon Invoice payment instructions could be retrieved for orders of other customers (GHSA-425g-2mfx-6q9w)
+- Fixes an issue, where a manipulated PayPal resource ID of an order transaction could inject HTML into the order detail page of the Administration (GHSA-297q-7w28-fxwf)
+- Fixes an issue, where a crafted Administration URL could be mistaken for an onboarding URL and change the PayPal merchant ID (GHSA-9h6w-p6cr-fqx4)
+- Fixes an issue, where requests to the Agentic Commerce API could fetch PayPal's signing keys repeatedly, even if no Agentic Commerce sales channel was set up (GHSA-v7mf-35jv-xq23)
+- Fixes an issue, where the signature of PayPal webhooks was not verified, so webhooks could be sent by others than PayPal under certain conditions (GHSA-5vvw-6g7h-mrmq)
+
+# 10.10.0
+- Fixes an issue, where the PayPal Express Checkout window stayed blank on product detail, listing and search pages, if "Open offcanvas cart after adding a product" was disabled (shopware/SwagPayPal#858)
+- Fixes an issue, where a cancelled payment was not marked as partially paid when a partial amount was captured afterwards (shopware/SwagPayPal#841)
+- Fixes an issue, where cancelling the authorization in the Administration marked a paid or partially paid payment as cancelled (shopware/SwagPayPal#841)
+- Fixes an issue, where the PayPal order created from the cart ignored the taxes of a tax provider, so customers with net prices saw a different amount at PayPal (shopware/SwagPayPal#996)
+- Fixes an issue, where the checkout kept loading and could not be completed, if the PayPal JS SDK v6 was enabled and a content blocker blocked requests to PayPal. An error message is shown instead (shopware/shopware#23165)
+- Fixes an issue, where completed payments with alternative payment methods like eps were not marked as paid right away
+- Fixes an issue, where a link on another website could remove the saved PayPal account or card of a logged-in customer. Template customisations of saved PayPal accounts and cards in the checkout should be adapted before version 11 (shopware/SwagPayPal#847)
+- Fixes an issue, where the Pay Later button showed an error instead of opening PayPal, if the PayPal JS SDK v6 was enabled (shopware/shopware#23097)
+- Fixes an issue, where capturing or refunding in the Administration marked the payment as paid or refunded although PayPal answered with a pending, declined or failed status (shopware/SwagPayPal#839)
+- Fixes an issue, where PayPal received a placeholder URL instead of the shop's domain for some payments
+- Fixes an issue, where failed or cancelled PayPal refunds were deducted from the refundable amount in the Administration and could disable the refund button (shopware/SwagPayPal#878)
+- Fixes an issue, where PayPal Express Checkout failed for carts with only digital products (shopware/SwagPayPal#825)
+- Fixes an issue, where uninstalling the plugin without keeping user data left saved PayPal accounts and cards, transaction reports and PayPal order references in the database (shopware/SwagPayPal#846)
+- Fixes an issue, where PayPal Express Checkout showed all shipping methods except the selected one as free (shopware/SwagPayPal#913, requires Shopware 6.7.14.0 or greater)
+- Fixes an issue, where removing a saved PayPal account or card in the subscription checkout led to an error page and could remove a different one instead. Headless storefronts can now remove them, also for subscriptions
+- Fixes an issue, where the transaction status synchronisation could change a transaction based on an outdated payment attempt (shopware/SwagPayPal#842)
+- Fixes an issue, where renewals of subscriptions paid with a saved PayPal account or card failed after the customer removed it, or used one added later instead
+- Changed the label "Remove account" or "Remove card" of saved PayPal accounts and cards to "Don't use for future purchases", as subscriptions keep using them for their renewals (shopware/SwagPayPal#847)
+- Reworked the plugin's log messages: clearer wording, stable log codes, consistent context and levels, and names, addresses, email addresses and tokens redacted from logged API requests, responses and webhook events. Monitoring based on the old message texts needs to be adjusted
+
+# 10.9.0
+- Added support for the PayPal JS SDK v6, which can be enabled in the "Storefront presentation" settings once it is activated for the PayPal merchant account. It is more performant and displays payment buttons and Pay Later banners faster. Template customisations may need to be adapted if enabled. SDK v6 will become the default in version 11 (shopware/SwagPayPal#257)
+- Fixes an issue, where listing Express buttons were rendered more than once after using the browser Back button (shopware/SwagPayPal#856)
+- Fixes an issue, where PayPal Express Checkout did not reliably show the error message when the checkout preparation failed
+- Fixes an issue, where the phone number entered for Pay Upon Invoice was stored on the shipping instead of the billing address, if both differed, causing the payment to fail (shopware/SwagPayPal#857)
+- Fixes an issue, where setting a transaction to paid via an API integration without privileges for the PayPal turnover report failed and prevented flows on the paid state, e.g. after switching from a failed PayPal payment to prepayment (shopware/shopware#21245)
+- Fixes an issue, where the "Cancel and return to shop" link on the PayPal page pointed to `example.com` in PayPal Express Checkout (shopware/shopware#21430)
+- Fixes an issue, where loading the PayPal merchant information, e.g. in the PayPal settings after an onboarding, failed with an error, if PayPal returned a product without vetting status (shopware/shopware#21346)
+- Fixes an issue, where card subscription renewals could fail when the card issuer required 3D Secure, because renewals requested a verification and subscriptions were not flagged as recurring card payments (shopware/shopware#21069)
+- Fixes an issue, where PayPal and Pay Later payments still failed after the customer approved the changed order amount, e.g. after changing the quantity on the confirmation page in PayPal Express Checkout (shopware/SwagPayPal#920)
+- Fixes an issue, where PayPal accounts were not saved for future purchases and subscriptions could not be renewed, if the customer had to approve a changed order amount again
+
+# 10.8.5
+- Fixes an issue, where pending PayPal captures and authorizations were not reflected in the payment state
+- Fixes an issue where late PayPal browser cancellations could cancel payments already being processed, and negative webhooks could incorrectly attempt to cancel fully or partially paid or refunded transactions (shopware/shopware#19221)
+- Fixes an issue where PayPal and Pay Later payments failed after the approved order amount changed, instead of asking the customer to approve the new amount (shopware/SwagPayPal#759)
+- Added the order custom field `swag_paypal_agentic_commerce_sales_channel_id`, which stores the agentic sales channel of orders placed via PayPal Agentic Commerce. The Administration order list labels these orders
+- Fixes an issue, where the "log out guest customer after order" setting kept Pay Upon Invoice guests logged in permanently instead of logging them out once the payment details were shown (shopware/shopware#7962)
+- Fixes an issue, where the PayPal JS could be loaded twice in the storefront
+- Fixes an issue, where PayPal accounts and cards were not saved for future purchases, if PayPal completed the vaulting asynchronously (shopware/SwagPayPal#845)
+- Adds the PayPal Agentic Commerce sales channel type when updating from an older plugin version
+- Updated the payment amount limitations for P24 and Pay Later (shopware/SwagPayPal#581)
+
+# 10.8.4
+- Fixes an issue where updating from a custom plugin version could rerun migrations, overwrite existing PayPal configuration values, or fail because of legacy landing page settings
+- Fixes an issue, where Google Pay payments that required 3D Secure never completed due to blocking the authentication window with the Google Pay one
+- Fixes an issue, where payments with saved cards and recurring payments could fail with `ACTION_DOES_NOT_MATCH_INTENT` when payment acquisition was set to `AUTHORIZE`
+
+# 10.8.3
+- Fixes an issue, where product searches that load only a subset of fields, like the storefront quantity selector's purchase limit request, failed with an error, if the Express Checkout button was enabled for product listings (shopware/SwagPayPal#554)
+
+# 10.8.2
+- Fixes an issue, where PayPal orders could not be placed when the `updated_at` column of the PayPal order transaction table was not nullable
+- Fixes an issue, where line item labels containing line breaks made the PayPal order creation fail for local payment methods like iDEAL, P24, EPS or Bancontact
+
+# 10.8.1
+- Fixes an issue, where the same PayPal order could be used for multiple Shopware orders.
+- Fixes an issue, where a custom tax provider's adjusted total was not charged, because the PayPal order used the stale cart or order transaction amount instead of the taxed total (shopware/SwagPayPal#722)
+- Fixes an issue, where PayPal Express Checkout buttons disappeared after using the browser back button from the checkout page (shopware/shopware#18297)
+- Fixes an issue, where PayPal shipping tracking sync retried 429 RATE_LIMIT_REACHED responses too early instead of respecting the Retry-After header.
+- Fixes an issue, where the extension card context menu showed a raw snippet key instead of "Configure" (shopware/shopware#19028)
+
+# 10.8.0
+- Fixes an issue, where the PayPal Express Checkout failed without customer feedback when shipping to a country that is not assigned to the sales channel (shopware/shopware#15067)
+- Fixes an issue, where PayPal eligibility checks initialized PHP sessions during stateless Store API requests (shopware/SwagPayPal#740)
+- Fixes an issue, where PayPal Express Checkout in a stale offcanvas cart could call the PayPal API with an empty cart and fail without customer feedback (shopware/SwagPayPal#712)
+- Fixes an issue, where the Google Pay button was always displayed in English instead of the sales channel language (shopware/shopware#17804)
+- Fixes an issue, where card payments without 3D Secure data were rejected even when `ACDC_FORCE_3DS` was disabled (shopware/SwagPayPal#714)
+- Changes disabled "Enforce 3D Secure" to allow no 3DS challenge if not required
+
+# 10.7.0
+- Added support for PayPal App Switch (currently only available in the US)
+- Added merchant-configurable appearance settings for the Pay Later installment banner: logo type, text colour, and text size
+- Fixes an issue, where the Smart Payment Buttons failed silently on Safari/iOS when the terms and conditions were not accepted, by guiding the user to the invalid field instead of relying on the browser's native form validation
+
+# 10.6.4
+- Fixes an issue, where net prices could cause the express checkout with shipping callback enabled to fail
+
+# 10.6.3
+- Fixes an issue, where shipping cost discrepancies could cause the express checkout with shipping callback enabled to fail
+
+# 10.6.2
+- Fixes an issue, where stale authorization webhooks could cancel unrelated order transactions
+- Fixes an issue, where the Express Checkout failed when the buyer changed the delivery country to one with rule-restricted shipping methods (shopware/shopware#16295).
+
+# 10.6.1
+- Fixes an issue, where declined PayPal payments were still shown as refundable in the Administration (shopware/SwagPayPal#547)
+- Fixes an issue, where the express checkout shipping callback returned unsupported order fields.
+- Fixes an issue, where ACDC was available for subscriptions without wallet vaulting
+
+# 10.6.0
+- Added setting to disable the shipping callback for express checkouts.
+- Fixes an issue, where the shipping callback required the store-api to be exposed.
+- Fixes an issue, where PayPal webhooks with a `custom_id` payload that does not contain an `orderTransactionId` could trigger an undefined array key warning
+- Fixes an issue, where PayPal order creation and express checkout flows did not use the taxed cart with tax provider processing
+- Fixes an issue, where the OpenAPI schema could not be generated
+- Fixes an issue, where the cart was not correctly detected as free, resulting in errors during the PayPal checkout (shopware/SwagPayPal#591)
+- Fixes an issue, where the Zettle connection was only working for a few hours (shopware/SwagPayPal#594)
+
+# 10.5.0
+- Added Austria to the countries where Pay Later is available
+
+# 10.4.4
+- Fixes an issue, where refunds where possible as order editor, whereas order refund editor should be prefered (shopware/SwagPayPal#556)
+
+# 10.4.3
+- Fixes an issue, where causes for validation errors were not logged correctly
+
+# 10.4.2
+- Fixes an issue, where if an order was edited in the Administration, the payment amount could differ from the newly calculated total
+- Fixes an issue, where accessing an uninitialized object during express checkout (shopware/SwagPayPal#512)
+- Fixes an issue, where the HTTP cache was unnecessarily disturbed by creating a session (shopware/SwagPayPal#529)
+
+# 10.4.1
+- Fixes an issue, where required cookies were not displayed in the banner even though PayPal scripts had been loaded (shopware/SwagPayPal#506)
+
+# 10.4.0
+- Fixes an issue, where the express checkout could choose a customer country that was not assigned to the correct sales channel (shopware/SwagPayPal#479)
+- Fixes an issue, where cookies are added even though associated payment methods are not active (shopware/SwagPayPal#457)
+- Fixes an issue, where the state of a country was not correctly transmitted to PayPal (shopware/SwagPayPal#469)
+- Added Apple Pay support for third-party browsers (shopware/SwagPayPal#485)
+- Added setting to mark the shop as local environment to preventing connection issues when testing in a non-publicly accessible environment (shopware/SwagPayPal#463)
+- Updated and optimized payment method icons
+
+# 10.3.0
+- Added compatibility with subscription mixed carts (shopware/shopware#10486)
+
 # 10.2.0
 - Adjusted the amount that Pay Later is available for to the current limitations given (https://developer.paypal.com/studio/checkout/pay-later/de)
 - Fixes an issue, where Paypal Express Checkout does not recalculate cart price after changing shipping country (shopware/SwagPayPal#342)

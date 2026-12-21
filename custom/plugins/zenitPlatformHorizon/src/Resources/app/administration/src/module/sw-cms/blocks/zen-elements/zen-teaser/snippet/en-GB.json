@@ -1,17 +1,19 @@
 {
     "sw-cms": {
         "blocks": {
-            "zen-teaser-grid-12": {
-                "label": "Teaser"
-            },
-            "zen-teaser-grid-6-6": {
-                "label": "Teaser - Two column"
-            },
-            "zen-teaser-grid-4-4-4": {
-                "label": "Teaser - Three column"
-            },
-            "zen-teaser-grid-3-3-3-3": {
-                "label": "Teaser - Four column"
+            "zenTeaser": {
+                "zen-teaser-grid-12": {
+                    "label": "Teaser"
+                },
+                "zen-teaser-grid-6-6": {
+                    "label": "Teaser - Two column"
+                },
+                "zen-teaser-grid-4-4-4": {
+                    "label": "Teaser - Three column"
+                },
+                "zen-teaser-grid-3-3-3-3": {
+                    "label": "Teaser - Four column"
+                }
             }
         }
     }

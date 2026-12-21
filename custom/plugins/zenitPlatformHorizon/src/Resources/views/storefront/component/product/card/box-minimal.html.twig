@@ -1,0 +1,16 @@
+{% sw_extends "@Storefront/storefront/component/product/card/box-minimal.html.twig" %}
+
+{# shopware-block: 764c6241ae74d9d7fe1f360d7b9a59e2624d15934e09839ebba2b2b9e9d5743d@v6.7.5.0 #}
+{% block component_product_box_description %}
+    {% block zen_component_product_box_description_variant_switcher_after %}
+        {% set positionDesktop = theme_config('zen-product-listing-card-variant-switcher-position') %}
+        {% set positionMobile  = theme_config('zen-product-listing-card-variant-switcher-position-mobile') %}
+
+        {% if positionDesktop == 'below-product-description' or positionMobile == 'below-product-description' %}
+            {% sw_include '@Storefront/storefront/component/product/card/zen-variant-switch.html.twig' with {
+                hiddenDesktop: positionDesktop != 'below-product-description',
+                hiddenMobile:  positionMobile  != 'below-product-description'
+            } %}
+        {% endif %}
+    {% endblock %}
+{% endblock %}

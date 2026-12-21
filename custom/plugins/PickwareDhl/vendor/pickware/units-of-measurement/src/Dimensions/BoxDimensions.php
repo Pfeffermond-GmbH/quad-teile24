@@ -32,6 +32,9 @@ class BoxDimensions implements JsonSerializable
         $this->length = $length;
     }
 
+    /**
+     * @return array{width: Length, height: Length, length: Length}
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -41,6 +44,9 @@ class BoxDimensions implements JsonSerializable
         ];
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): ?self
     {
         // This class used to support passing 0 as a dimension, but this is not allowed anymore. Anyway we still should

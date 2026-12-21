@@ -1,0 +1,177 @@
+{% block zen_element_before_after %}
+    {% set config = element.fieldConfig.elements %}
+    {% set mediaBefore = element.data.mediaBefore %}
+    {% set mediaAfter = element.data.mediaAfter %}
+
+    {% if mediaBefore.url and mediaAfter.url %}
+        {% set customClasses = config.customClasses.value %}
+        {% set displayMode = config.displayMode.value|default('standard') %}
+        {% set startingPoint = min(100, max(0, config.startingPoint.value|default(50)|round)) %}
+
+        {% set labelBefore = config.labelBefore.value ?: 'zentheme.element.cmsBeforeAfter.labelBefore'|trans|sw_sanitize %}
+        {% set labelAfter = config.labelAfter.value ?: 'zentheme.element.cmsBeforeAfter.labelAfter'|trans|sw_sanitize %}
+
+        {% set elemClasses = [
+            config.showLabels.value ? 'has-labels' : null,
+            config.showLabels.value and config.labelVisibility.value in ['hover-show', 'hover-hide'] ? 'has-labels-' ~ config.labelVisibility.value : null,
+            config.controlShadow.value ? 'has-control-shadow' : null,
+            config.addCircle.value ? 'has-control-circle' : null,
+            config.addCircle.value and config.addCircleBlur.value ? 'has-control-circle-blur' : null,
+            config.hoverStart.value ? 'has-hover-start' : null,
+            config.shadow.value|default('none') != 'none' ? 'cms-element-shadow-' ~ config.shadow.value : null
+        ]|filter(item => item is not null) %}
+
+        {% set innerClasses = [
+            'is-' ~ displayMode,
+            'is-labels-' ~ config.labelPosition.value|default('bottom')
+        ] %}
+
+        {% set loading = 'eager' %}
+        {% if (config.lazyLoading.value == 'inherit' and config('zenitPlatformHorizon.config.lazyloading')) or config.lazyLoading.value == 'lazy' %}
+            {% set loading = 'lazy' %}
+        {% endif %}
+
+        {% set commonBorderRadius = config.imageBorderRadius.value ? config.imageBorderRadiusTopLeft.value ~ ' ' ~ config.imageBorderRadiusTopRight.value ~ ' ' ~ config.imageBorderRadiusBottomRight.value ~ ' ' ~ config.imageBorderRadiusBottomLeft.value : null %}
+
+        {% set elemStyles = {
+            '--zen-cms-before-after-position': startingPoint ~ '%',
+            '--zen-cms-before-after-control-color': config.controlColor.value,
+            '--zen-cms-before-after-label-color': config.labelColor.value,
+            '--zen-cms-before-after-label-background': config.labelBackgroundColor.value,
+            '--zen-cms-before-after-label-blur': config.labelBackgroundBlur.value,
+            '--zen-cms-element-border-radius': commonBorderRadius,
+            'min-height': displayMode == 'cover' ? config.minHeight.value : null
+        }|filter(item => item is not null and item is not same as('')) %}
+
+        {% set imgStyles = {
+            'object-position': displayMode == 'cover' ? config.horizontalImageAlign.value|default('center') ~ ' ' ~ config.verticalImageAlign.value|default('center') : null
+        }|filter(item => item is not null) %}
+
+        {% set beforeAfterOptions = {
+            startingPoint: startingPoint,
+            hoverStart: config.hoverStart.value ? true : false,
+            smoothing: config.smoothing.value ? true : false,
+            smoothingAmount: config.smoothingAmount.value|default(100)
+        } %}
+
+        {% block zen_element_before_after_element %}
+            <div id="cms-element-{{ element.type }}-{{ element.id }}"
+                 class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }} {{ elemClasses|join(' ') }}{% if config.verticalAlign.value %} has-vertical-alignment{% endif %}{% if config.horizontalAlign.value %} has-horizontal-alignment{% endif %}{% if config.horizontalAlign.value == "center" %} justify-content-center{% elseif config.horizontalAlign.value == "flex-end" %} justify-content-end{% else %} justify-content-start{% endif %} {{ customClasses }}">
+
+                {% block zen_element_before_after_style %}
+                    <style>
+                        {% if elemStyles %}
+                            .cms-element-{{ element.type }}-{{ element.id }} .cms-before-after-inner {
+                                {% for property, value in elemStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        {% endif %}
+
+                        {% if imgStyles %}
+                            .cms-element-{{ element.type }}-{{ element.id }} .cms-before-after-image {
+                                {% for property, value in imgStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        {% endif %}
+                    </style>
+                {% endblock %}
+
+                {% block zen_element_before_after_alignment %}
+                    {% if config.verticalAlign.value %}
+                        <div class="cms-element-alignment is-{{ displayMode }}{% if config.verticalAlign.value == "center" %} align-self-center{% elseif config.verticalAlign.value == "flex-end" %} align-self-end{% else %} align-self-start{% endif %}">
+                    {% endif %}
+
+                    {% block zen_element_before_after_inner %}
+                        <div class="cms-before-after-inner cms-element-inner {{ innerClasses|join(' ') }}"
+                             data-zen-before-after="true"
+                             data-zen-before-after-options="{{ beforeAfterOptions|json_encode }}">
+
+                            {% block zen_element_before_after_media_before %}
+                                <div class="cms-before-after-media is-before">
+                                    {% set attributes = {
+                                        class: 'cms-before-after-image',
+                                        alt: config.isDecorative.value ? '' : (mediaBefore.translated.alt|default(labelBefore)),
+                                        title: config.isDecorative.value ? '' : (mediaBefore.translated.title|default('')),
+                                        loading: loading,
+                                        draggable: 'false'
+                                    } %}
+
+                                    {% if config.useFetchPriority.value %}
+                                        {% set attributes = attributes|merge({'fetchpriority': 'high'}) %}
+                                    {% endif %}
+
+                                    {# ... @zenit - @deprecated tag:v6.8.0 - Attribute `data-object-fit` will be removed #}
+                                    {% if displayMode == 'cover' %}
+                                        {% set attributes = attributes|merge({ 'data-object-fit': 'cover' }) %}
+                                    {% endif %}
+
+                                    {% sw_thumbnails 'cms-before-after-thumbnails' with {
+                                        media: mediaBefore,
+                                        attributes: attributes
+                                    } %}
+
+                                    {% block zen_element_before_after_label_before %}
+                                        {% if config.showLabels.value and labelBefore %}
+                                            <span class="cms-before-after-label is-before" aria-hidden="true">{{ labelBefore }}</span>
+                                        {% endif %}
+                                    {% endblock %}
+                                </div>
+                            {% endblock %}
+
+                            {% block zen_element_before_after_media_after %}
+                                <div class="cms-before-after-media is-after">
+                                    {# ... @zenit - @deprecated tag:v6.8.0 - Attribute `data-object-fit` will be removed #}
+                                    {% set attributes = {
+                                        class: 'cms-before-after-image',
+                                        alt: config.isDecorative.value ? '' : (mediaAfter.translated.alt|default(labelAfter)),
+                                        title: config.isDecorative.value ? '' : (mediaAfter.translated.title|default('')),
+                                        loading: loading,
+                                        draggable: 'false',
+                                        'data-object-fit': 'cover'
+                                    } %}
+
+                                    {% sw_thumbnails 'cms-before-after-thumbnails' with {
+                                        media: mediaAfter,
+                                        attributes: attributes
+                                    } %}
+
+                                    {% block zen_element_before_after_label_after %}
+                                        {% if config.showLabels.value and labelAfter %}
+                                            <span class="cms-before-after-label is-after" aria-hidden="true">{{ labelAfter }}</span>
+                                        {% endif %}
+                                    {% endblock %}
+                                </div>
+                            {% endblock %}
+
+                            {% block zen_element_before_after_control %}
+                                <div class="cms-before-after-control"
+                                     tabindex="0"
+                                     role="slider"
+                                     aria-label="{{ 'zentheme.element.cmsBeforeAfter.control'|trans|striptags }}"
+                                     aria-valuemin="0"
+                                     aria-valuemax="100"
+                                     aria-valuenow="{{ startingPoint }}"
+                                     aria-valuetext="{{ startingPoint }}%">
+                                    <span class="cms-before-after-control-handle">
+                                        {% block zen_element_before_after_control_icon %}
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                                                <path d="M9 7l-5 5 5 5"/>
+                                                <path d="M15 7l5 5-5 5"/>
+                                            </svg>
+                                        {% endblock %}
+                                    </span>
+                                </div>
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+
+                    {% if config.verticalAlign.value %}
+                        </div>
+                    {% endif %}
+                {% endblock %}
+            </div>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

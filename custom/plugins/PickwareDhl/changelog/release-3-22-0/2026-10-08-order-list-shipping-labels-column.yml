@@ -1,0 +1,15 @@
+id: a9362e64a6224896adf6669bc88e9f61
+version_upgrade: minor
+title:
+  de: Versandetiketten-Spalte in der Bestellübersicht
+  en: Shipping label column in the order list
+message:
+  de: 'Neue Funktion: In der Bestellübersicht kannst du eine Spalte einblenden, die die Anzahl der Versandetiketten je Bestellung anzeigt. Stornierte Etiketten und Retourenetiketten zählen nicht mit. Über die Seitenleiste oder einen Klick auf das Icon filterst du nach Bestellungen mit oder ohne Versandetikett.'
+  en: 'New feature: In the order list, you can show a column that displays the number of shipping labels per order. Cancelled labels and return labels are not counted. Use the sidebar or click the icon to filter by orders with or without a shipping label.'
+modules:
+  - orders
+  - shipping-labels
+  - administration-ui
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/16813
+origin: shipping-bundle 3.211.0

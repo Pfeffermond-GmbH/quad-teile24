@@ -16,6 +16,7 @@ use SoapHeader;
 class SoapRequest
 {
     /**
+     * @param array<string, mixed> $body
      * @param SoapHeader[] $headers
      */
     public function __construct(
@@ -29,6 +30,9 @@ class SoapRequest
         return $this->method;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getBody(): array
     {
         return $this->body;
@@ -42,6 +46,9 @@ class SoapRequest
         return $this->headers;
     }
 
+    /**
+     * @param SoapHeader[] $headers
+     */
     public function addingHeaders(array $headers): self
     {
         // Because of the possibility to override the soapRequest we need to use the methods instead of the properties

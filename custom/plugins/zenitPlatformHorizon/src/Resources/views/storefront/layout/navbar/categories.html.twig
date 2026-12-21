@@ -1,6 +1,6 @@
 {% sw_extends "@Storefront/storefront/layout/navbar/categories.html.twig" %}
 
-{# shopware-block: 35b7ca6c69daed64d66e721efb425f06e5f2f0150264caf47519562729c13a13@v6.7.1.0 #}
+{# shopware-block: 2ff007337cca2ca8c7339d74c4e26e0f75207533576352d301a491a009f56ef1@v6.7.10.0 #}
 {% block layout_navbar_categories %}
     {# ... @zenit - override navigation MaxDepth, taking into account that the flyout menu starts
     counting the level without top categories level, unlike the sidebar categories or the dropdown.
@@ -21,10 +21,13 @@
         {% set flyoutNavigationImagesAlternativeMediaIds = flyoutNavigationImagesAlternativeMediaId ? flyoutNavigationImagesAlternativeMediaIds|merge([flyoutNavigationImagesAlternativeMediaId]) : flyoutNavigationImagesAlternativeMediaIds %}
     {% endfor %}
 
-    {% set flyoutNavigationImagesAlternativeMediaCollection = searchMedia(flyoutNavigationImagesAlternativeMediaIds, context.context) %}
+    {% if flyoutNavigationImagesAlternativeMediaIds %}
+        {% set flyoutNavigationImagesAlternativeMediaCollection = searchMedia(flyoutNavigationImagesAlternativeMediaIds, context.context) %}
+    {% endif %}
+
     {% set flyoutNavigationImagesActive = showFlyoutImages and not preventFlyoutNavigationImages %}
 
-    <div class="{% if level == 0 and not flyoutNavigationImagesActive %}row {% endif %}navigation-flyout-categories is-level-{{ level }}{% if navigationMedia %} has-navigation-flyout-teaser-image{% endif %}">
+    <div class="{% if level == 0 and not flyoutNavigationImagesActive %}row {% endif %}navigation-flyout-categories is-level-{{ level|raw }}{% if navigationMedia %} has-navigation-flyout-teaser-image{% endif %}">
         {% for treeItem in navigationTree %}
             {% set category = treeItem.category %}
             {% set id = category.id %}
@@ -35,7 +38,7 @@
             {% set link = category.seoUrl is defined and category.seoUrl ? category.seoUrl : category_url(category) %}
             {% set openInNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
 
-            {# shopware-block: fdde13c15ee7c4da74e3666e45227d172dcd4c9ae396a2a2222d15c07f58d523@v6.7.1.0 #}
+            {# shopware-block: 54feccb66ae81fa31a6f45f0eaaa88dae9fbb7c2b72b8f5d8824c8aab866f94d@v6.7.10.0 #}
             {% block layout_navbar_categories_item %}
                 {% if not theme_config('zen-flyout-navigation-dynamic-cols') %}
                     {# ... @zenit - add navigation cols from config #}
@@ -44,15 +47,17 @@
 
                     {% set colClass %}
                         {% if navigationMedia and navigationColsMedia != 0 %}
-                            col-{{ (12 / navigationColsMedia)|replace({'.': '_'}) }}
+                            col-items-{{ navigationColsMedia|round }}
                         {% else %}
-                            col-{{ (12 / navigationCols)|replace({'.': '_'}) }}
+                            col-items-{{ navigationCols|round }}
                         {% endif %}
                     {% endset %}
                 {% endif %}
 
-                <div class="navigation-flyout-col{% if level == 0 %} {{ colClass }}{% endif %}">
-                    {# shopware-block: 342f3b996372e5147bb459d5c2a1c373b56daf47579bd4af0cf74563eb299e52@v6.7.1.0 #}
+                <div class="navigation-flyout-col{% if level == 0 %} {{ colClass }}{% endif %}"
+                     {% if theme_config('zen-layout-reveal-animation') %}style="--zen-navigation-item: {{ loop.index0 }}"{% endif %}
+                >
+                    {# shopware-block: 5ec724bef64ce82196c5691d25b55e88ce3f1e533356989aa5eead6f003d428d@v6.7.10.0 #}
                     {% block layout_navbar_categories_item_link %}
                         {% if flyoutNavigationImagesActive %}
                             {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-category-images.html.twig' with {
@@ -67,7 +72,7 @@
                             } only %}
                         {% else %}
                             {% if category.type == 'folder' %}
-                                <div class="nav-item nav-item-{{ id }} nav-link nav-item-{{ id }}-link navigation-flyout-link is-level-{{ level }}"
+                                <div class="nav-item nav-item-{{ id|raw }} nav-link nav-item-{{ id|raw }}-link navigation-flyout-link is-level-{{ level|raw }}"
                                      title="{{ name }}">
                                     {# ... @zenit - add category icon media #}
                                     {% block zen_layout_navbar_categories_item_link_folder_media_icon %}
@@ -84,7 +89,8 @@
                                     {% endblock %}
 
                                     <div class="navigation-flyout-link-name">
-                                        <span itemprop="name">{{ name }}</span>
+                                        {# @deprecated tag:v6.8.0 - SiteNavigationElement name microdata removed. Not supported as a rich result. #}
+                                        <span {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}itemprop="name"{% endif %}>{{ name }}</span>
 
                                         {# ... @zenit - add badge #}
                                         {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {
@@ -93,11 +99,14 @@
                                     </div>
                                 </div>
                             {% else %}
-                                <a class="nav-item nav-item-{{ id }} nav-link nav-item-{{ id }}-link navigation-flyout-link is-level-{{ level }}"
+                                {# @deprecated tag:v6.8.0 - SiteNavigationElement url/name microdata removed. Not supported as a rich result. #}
+                                <a class="nav-item nav-item-{{ id|raw }} nav-link nav-item-{{ id|raw }}-link navigation-flyout-link is-level-{{ level|raw }}"
                                    href="{{ link }}"
-                                   itemprop="url"
+                                    {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                                        itemprop="url"
+                                    {% endif %}
                                    {% if openInNewTab %}target="_blank"
-                                   {% if category.linkType == 'external' %}rel="noopener noreferrer"{% endif %}
+                                   {% if category.translated.linkType == 'external' %}rel="noopener noreferrer"{% endif %}
                                     {% endif %}
                                    title="{{ name }}">
 
@@ -116,7 +125,8 @@
                                     {% endblock %}
 
                                     <div class="navigation-flyout-link-name">
-                                        <span itemprop="name">{{ name }}</span>
+                                        {# @deprecated tag:v6.8.0 - SiteNavigationElement url/name microdata removed. Not supported as a rich result. #}
+                                        <span {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}itemprop="name"{% endif %}>{{ name }}</span>
 
                                         {# ... @zenit - add badge #}
                                         {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {

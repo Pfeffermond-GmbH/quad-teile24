@@ -1,42 +1,74 @@
 {% sw_extends '@Storefront/storefront/component/product/card/badges.html.twig' %}
 
-{# shopware-block: 67b4840fee327c58d05b607482eafd7cb620b103549dc52ebbe5f755a4294d4a@v6.7.0.0-rc2 #}
-{% block component_product_badges_discount %}
-     {% set price = product.calculatedPrice %}
-     {% if product.calculatedPrices.count > 0 %}
-         {% set price = product.calculatedPrices.last %}
-     {% endif %}
+{# shopware-block: a9e66ef00595c6c92fd53a979836b797c0533211140cf8f0949e774c06bb16f1@v6.7.16.0 #}
+{% block component_product_badges %}
+    <div class="product-badges">
+        {# shopware-block: f45244681273bee50d4f59196dffdeaa56451d2a206dd8a54c76c24f97ccaf14@v6.7.16.0 #}
+        {% block component_product_badges_discount %}
+            {% set price = product.calculatedPrice %}
+            {% if product.calculatedPrices.count > 0 %}
+                {% set price = product.calculatedPrices.last %}
+            {% endif %}
 
-     {% set listPrice = price.listPrice.percentage > 0 %}
-     {% set hasRange = product.calculatedPrices.count > 1 %}
+            {# A regulation price replaces the list price as the reference for the saving. #}
+            {# @deprecated tag:v6.8.0 - @zenit ... remove 'percentage is defined', added because of backwards compatibility, use '(price.regulationPrice ?? price.listPrice)' #}
+            {% set discountPrice = price.regulationPrice.percentage is defined ? price.regulationPrice : price.listPrice %}
+            {% set hasDiscount = discountPrice.percentage > 0 %}
+            {% set hasRange = product.calculatedPrices.count > 1 %}
 
-     {% set displayParent = product.variantListingConfig.displayParent and product.parentId == null %}
-     {% if displayParent %}
-         {% set displayFromVariants = displayParent and price.unitPrice != product.calculatedCheapestPrice.unitPrice %}
-     {% endif %}
+            {% set displayParent = product.variantListingConfig.displayParent and product.parentId == null %}
+            {% if displayParent %}
+                {% set displayFromVariants = displayParent and price.unitPrice != product.calculatedCheapestPrice.unitPrice %}
+            {% endif %}
 
-     {% if listPrice and not hasRange and not displayFromVariants %}
+            {% if hasDiscount and not hasRange and not displayFromVariants %}
+                {# ... @zenit - add rounded #}
+                {% set pricePercentage = theme_config('zen-product-listing-card-list-price-percentage')|default('default') %}
 
-         {# ... @zenit - add rounded #}
-         {% set pricePercentage = theme_config('zen-product-listing-card-list-price-percentage')|default('default') %}
+                {% if pricePercentage == 'badge-rounded' %}
+                    {% if discountPrice.percentage >= 1 %}
+                        {% set pricePercentageValue = discountPrice.percentage|round(0, 'floor') %}
+                    {% else %}
+                        {% set pricePercentageValue = discountPrice.percentage %}
+                    {% endif %}
+                {% elseif pricePercentage == 'badge-commercial' %}
+                    {% if discountPrice.percentage >= 1 %}
+                        {% set pricePercentageValue = discountPrice.percentage|round(0) %}
+                    {% else %}
+                        {% set pricePercentageValue = discountPrice.percentage %}
+                    {% endif %}
+                {% elseif pricePercentage == 'badge' %}
+                    {% set pricePercentageValue = discountPrice.percentage %}
+                {% endif %}
 
-         {% if pricePercentage == 'badge-rounded' %}
-             {% set pricePercentageValue = price.listPrice.percentage|round %}
-         {% elseif pricePercentage == 'badge' %}
-             {% set pricePercentageValue = price.listPrice.percentage %}
-         {% endif %}
+                <span class="badge bg-danger badge-discount"
+                    {% if pricePercentage in ['badge', 'badge-rounded', 'badge-commercial'] %}
+                        aria-label="{{ 'detail.listPricePercentage'|trans({'%price%': pricePercentageValue })|sw_sanitize }}"
+                    {% endif %}
+                >
+                     {% if pricePercentage in ['badge', 'badge-rounded', 'badge-commercial'] %}
+                         {{ pricePercentageValue }}
+                     {% else %}
+                         <span class="visually-hidden">{{ 'listing.boxLabelDiscount'|trans|sw_sanitize }}</span>
+                     {% endif %}
+                     <span aria-hidden="true">&#37;</span>
+                </span>
+            {% endif %}
+        {% endblock %}
 
-         <span class="badge bg-danger badge-discount"
-             {% if pricePercentage in ['badge', 'badge-rounded'] %}
-                 aria-label="{{ 'detail.listPricePercentage'|trans({'%price%': pricePercentageValue })|sw_sanitize }}"
-             {% endif %}
-         >
-             {% if pricePercentage in ['badge', 'badge-rounded'] %}
-                 {{ pricePercentageValue }}
-             {% else %}
-                 <span class="visually-hidden">{{ 'listing.boxLabelDiscount'|trans|sw_sanitize }}</span>
-             {% endif %}
-             <span aria-hidden="true">&#37;</span>
-         </span>
-     {% endif %}
- {% endblock %}
+        {{ sw_block('component_product_badges_topseller') }}
+
+        {{ sw_block('component_product_badges_new') }}
+
+        {% block zen_component_product_badges_sold_out %}
+            {# ... @zenit – do not display on parent products of variants because the stock is not inherited and might be 0 #}
+            {% if theme_config('zen-product-listing-card-mark-sold-out')
+                and not product.available
+                and (product.parentId or product.childCount === 0)
+            %}
+                {# ... @zenit – using existing Shopware snippets to avoid maintaining additional custom, untranslated snippets. #}
+                <span class="badge bg-info badge-sold-out">{{ 'detail.soldOut'|trans|sw_sanitize }}</span>
+            {% endif %}
+        {% endblock %}
+    </div>
+{% endblock %}

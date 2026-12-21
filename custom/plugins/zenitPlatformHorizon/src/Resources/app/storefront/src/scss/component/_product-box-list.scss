@@ -1,0 +1,194 @@
+// Product box list layout
+// Horizontal arrangement from lg up, below lg the regular card layout is used.
+
+$product-box-list-breakpoint: lg;
+$product-box-list-img-ratio: if($zen-product-media-width == 0 or $zen-product-media-height == 0, 1 / ($zen-product-media-ratio / 100), strip-unit($zen-product-media-width) / strip-unit($zen-product-media-height));
+// the image width derives from a target (min) height and the configured image format,
+// with a min width for narrow formats, so the overlay actions always have room; the height follows the image format
+// target heights and min width must match the list layout sizes in box.html.twig
+$product-box-list-img-min-width: 140px;
+
+@function product-box-list-img-width($height) {
+    @return max($height * $product-box-list-img-ratio, $product-box-list-img-min-width);
+}
+
+$product-box-list-aside-width: 16rem;
+$product-box-list-actions-in-info: $zen-product-listing-card-actions == "overlayinfo" or $zen-product-listing-card-actions == "shiftbelow";
+
+.product-box.box-list {
+    .stretched-link::after {
+        height: auto;
+        aspect-ratio: $product-box-list-img-ratio;
+    }
+
+    .zen-product-info-badges {
+        display: none;
+    }
+
+    // keeps price and actions at the bottom of the card, like .product-price-info in the regular card layout
+    @include media-breakpoint-down($product-box-list-breakpoint) {
+        .zen-product-info-aside {
+            margin-top: auto;
+        }
+    }
+
+    // hidden until ZenProductBoxListActions has moved the overlay actions into the aside
+    @if $zen-product-listing-card-actions == "overlay" {
+        @include media-breakpoint-up($product-box-list-breakpoint) {
+            .product-image-wrapper .product-action {
+                display: none;
+            }
+        }
+    }
+
+    @include media-breakpoint-up($product-box-list-breakpoint) {
+        --#{$zen-prefix}product-box-list-img-width: #{product-box-list-img-width(160px)};
+
+        .card-body {
+            flex-direction: row;
+            align-items: flex-start;
+            gap: var(--#{$zen-prefix}product-card-padding);
+        }
+
+        .card-body > .product-badges {
+            display: none;
+        }
+
+        .product-image-wrapper {
+            flex: 0 0 var(--#{$zen-prefix}product-box-list-img-width);
+            width: var(--#{$zen-prefix}product-box-list-img-width);
+        }
+
+        .stretched-link::after {
+            width: var(--#{$zen-prefix}product-box-list-img-width);
+        }
+
+        .product-info {
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: stretch;
+            gap: $spacer-sm var(--#{$zen-prefix}product-card-padding);
+            min-width: 0;
+
+            @if $has-inner-info-padding {
+                padding: var(--#{$zen-prefix}product-card-padding) var(--#{$zen-prefix}product-card-padding) var(--#{$zen-prefix}product-card-padding) 0;
+            }
+
+            > .zen-product-info-main {
+                margin-top: 0;
+            }
+        }
+
+        // the main column takes the free space, the aside wraps below it if the card gets too narrow
+        .zen-product-info-main {
+            flex: 999 1 20rem;
+            min-width: 0;
+        }
+
+        .zen-product-info-aside {
+            display: flex;
+            flex-direction: column;
+            flex: 1 0 $product-box-list-aside-width;
+        }
+
+        .zen-product-info-badges {
+            display: block;
+
+            &:has(.badge) {
+                margin-bottom: $spacer-sm;
+            }
+
+            .product-badges {
+                position: static;
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: $spacer-xs;
+                padding: 0;
+            }
+
+            .badge {
+                float: none;
+                margin-left: 0;
+            }
+        }
+
+        &:hover,
+        &:focus-within {
+            .zen-product-info-badges .product-badges {
+                opacity: 1;
+                visibility: visible;
+            }
+        }
+
+        .product-price-info {
+            .product-price-wrapper,
+            .product-cheapest-price,
+            .product-price-unit {
+                text-align: end;
+            }
+        }
+
+        .product-price-tax {
+            text-align: end;
+
+            @if not $product-box-list-actions-in-info {
+                display: block;
+            }
+        }
+
+        // the cart button is always visible in the list layout, regardless of the action mode
+        .product-action {
+            display: block;
+            position: static;
+            width: auto;
+            margin: $spacer-sm 0 0;
+            padding: 0;
+            background: none;
+            opacity: 1;
+            transform: none;
+            pointer-events: all;
+        }
+
+        @if $zen-product-listing-card-actions-secondary-mobile == "hidden" {
+            .product-image-wrapper .overlay-product-actions {
+                .product-wishlist,
+                .quickview-toggle {
+                    button {
+                        display: inline-flex;
+                    }
+                }
+            }
+        }
+    }
+
+    @include media-breakpoint-up(xl) {
+        --#{$zen-prefix}product-box-list-img-width: #{product-box-list-img-width(180px)};
+    }
+}
+
+// Reset the hover shift of the product info
+@if $zen-product-listing-card-actions == "shiftbelow" {
+    @include media-breakpoint-up($product-box-list-breakpoint) {
+        .has-product-actions .product-box.box-list {
+            &:hover,
+            &:focus-within {
+                &:has(.product-action) {
+                    .stretched-link::after {
+                        top: if($has-no-inner-padding, 0, var(--#{$zen-prefix}product-card-padding));
+                    }
+
+                    .product-info {
+                        margin-top: 0;
+                        padding-bottom: 0;
+
+                        &:has(*[data-swag-paypal-express-button]) {
+                            margin-top: 0;
+                            padding-bottom: 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

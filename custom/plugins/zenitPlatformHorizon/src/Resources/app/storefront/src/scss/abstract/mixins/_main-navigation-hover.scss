@@ -6,15 +6,7 @@
         &:has(~ .dropdown-menu .active) {
             background: $hover-bg;
 
-            .main-navigation-link-text {
-                color: $hover-color;
-            }
-
-            .icon {
-                color: $hover-color;
-            }
-
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $hover-color;
@@ -24,27 +16,29 @@
         }
 
     } @else if $hover == "hover-1" { // hover-1: brackets
-        &::before,
-        &::after {
-            position: absolute;
-            top: 50%;
-            display: inline-block;
-            transition: transform .3s, opacity .2s;
-            opacity: 0;
-        }
+        .main-navigation-link-text {
+            &::before,
+            &::after {
+                position: absolute;
+                top: 50%;
+                display: inline-block;
+                transition: transform .3s, opacity .2s;
+                opacity: 0;
+            }
 
-        &::before {
-            left: 0;
-            margin-right: 10px;
-            content: '[';
-            transform: translate(20px, -50%);
-        }
+            &::before {
+                left: calc(var(--bs-navbar-nav-link-padding-x) * .25);
+                margin-right: 10px;
+                content: '[';
+                transform: translate(20px, -50%);
+            }
 
-        &::after {
-            right: 0;
-            margin-left: 10px;
-            content: ']';
-            transform: translate(-20px, -50%);
+            &::after {
+                right: calc(var(--bs-navbar-nav-link-padding-x) * .25);
+                margin-left: 10px;
+                content: ']';
+                transform: translate(-20px, -50%);
+            }
         }
 
         &:hover,
@@ -52,18 +46,12 @@
         &.active,
         &:has(~ .dropdown-menu .active) {
             .main-navigation-link-text {
-                color: $hover-color;
-            }
-
-            .icon {
-                color: $hover-color;
-            }
-
-            &::before,
-            &::after {
-                color: $hover-color;
-                transform: translate(0, -50%);
-                opacity: 1;
+                &::before,
+                &::after {
+                    color: $hover-color;
+                    transform: translate(0, -50%);
+                    opacity: 1;
+                }
             }
 
             @if $zen-main-navigation-extern-link-icon == 1 {
@@ -77,7 +65,6 @@
     } @else if $hover == "hover-2" { // hover-2: bottom border enlarge
         .main-navigation-link-text {
             position: relative;
-            color: $color;
 
             &::after {
                 position: absolute;
@@ -98,8 +85,6 @@
         &.active,
         &:has(~ .dropdown-menu .active) {
             .main-navigation-link-text {
-                color: $hover-color;
-
                 &::after {
                     height: 3px;
                     transform: translateY(-3px);
@@ -107,11 +92,7 @@
                 }
             }
 
-            .icon {
-                color: $hover-color;
-            }
-
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $hover-color;
@@ -122,45 +103,33 @@
     } @else if $hover == "hover-3" { // hover-3: same word slide in
         .main-navigation-link-text {
             overflow: hidden;
+            z-index: 0; // should be 0, to prevent overlaying navigation scroller controls
 
-            span:not(.icon):not(.badge) {
+            &::before {
+                content: '';
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                height: 0;
+                width: 100%;
+                background: $hover-bg;
+                transition: height .3s, top .3s;
+                z-index: -1;
+            }
+
+            .main-navigation-link-name:not(:has(.icon-main-navigation-link-home)) {
                 position: relative;
-                display: inline-block;
+                display: inline-flex;
                 transition: transform .3s;
-                padding: 0 px($zen-main-navigation-padding) 0 px($zen-main-navigation-padding);
 
                 &::before {
                     position: absolute;
                     top: 100%;
+                    width: 100%;
+                    height: 100%;
                     content: attr(data-hover);
                     transform: translate3d(0,0,0);
-                    background: $hover-bg;
-                    color: $hover-color;
-                    margin: 0 px($zen-main-navigation-padding * -1) ;
-                    padding: 0 px($zen-main-navigation-padding) 0 px($zen-main-navigation-padding);
-                }
-            }
-
-            @if $zen-main-navigation-arrow == 1 {
-                &.has-children {
-                    span:not(.icon) {
-                        padding: 0 px($zen-main-navigation-padding + 16.5) 0 px($zen-main-navigation-padding);
-
-                        &::before {
-                            padding: 0 px($zen-main-navigation-padding + 16.5) 0 px($zen-main-navigation-padding);
-                        }
-                    }
-                }
-            }
-
-            .icon {
-                position: absolute;
-                top: 50%;
-                right: px($zen-main-navigation-padding);
-                transform: translateY(-50%);
-
-                > svg {
-                    top: 0;
                 }
             }
         }
@@ -170,72 +139,58 @@
         &.active,
         &:has(~ .dropdown-menu .active) {
             .main-navigation-link-text {
-                color: $hover-color;
+                &::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: $hover-bg;
+                }
 
-                span:not(.icon):not(.badge) {
+                .main-navigation-link-name:not(:has(.icon-main-navigation-link-home)) {
                     transform: translateY(-100%);
                 }
             }
 
-            .icon {
-                color: $hover-color;
-            }
-
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $hover-color;
+                        position: relative;
+                        top: 100%;
                     }
                 }
             }
         }
     } @else if $hover == "hover-4" { // hover-4: reveal, push out
-        .main-navigation-link-text {
-            overflow: hidden;
-            position: relative;
-            z-index: 1;
+        overflow: hidden;
 
-            span:not(.icon):not(.badge) {
-                display: block;
-                float: left;
-                transition: transform .3s;
-                background: $bg;
-                padding: 0 px($zen-main-navigation-padding) 0 px($zen-main-navigation-padding);
-            }
+        .main-navigation-link-text {
+            z-index: 0; // should be 0, to prevent overlaying navigation scroller controls
 
             &::before {
+                content: '';
                 position: absolute;
-                z-index: -1;
-                top: 0;
-                left: 0;
-                content: attr(data-hover);
-                transition: transform .3s;
-                transform: translateX(-25%);
-                color: $hover-color;
+                inset: 0;
+                width: 0;
+                transition: width .3s ease-out;
                 background: $hover-bg;
-                padding: 0 px($zen-main-navigation-padding) 0 px($zen-main-navigation-padding);
+                z-index: -1;
             }
 
-            @if $zen-main-navigation-arrow == 1 {
-                &.has-children {
-                    span:not(.icon) {
-                        padding: 0 px($zen-main-navigation-padding + 16.5) 0 px($zen-main-navigation-padding);
-                    }
+            .main-navigation-link-name:not(:has(.icon-main-navigation-link-home))  {
+                transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+                background: $bg;
 
-                    &::before {
-                        padding: 0 px($zen-main-navigation-padding + 16.5) 0 px($zen-main-navigation-padding);
-                    }
-                }
-            }
-
-            .icon {
-                position: absolute;
-                top: 50%;
-                right: px($zen-main-navigation-padding);
-                transform: translateY(-50%);
-
-                > svg {
+                &::before {
+                    position: absolute;
+                    z-index: -1;
                     top: 0;
+                    left: 0;
+                    content: attr(data-hover);
+                    transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1);
+                    transform: translateX(-100vw); // we ca not use percentage values here
                 }
             }
         }
@@ -245,31 +200,32 @@
         &.active,
         &:has(~ .dropdown-menu .active) {
             .main-navigation-link-text {
-                color: $hover-color;
-
-                span:not(.icon):not(.badge) {
-                    transform: translateX(150%);
-                }
                 &::before {
-                    transform: translateX(0%);
+                    width: 100%;
+                }
+
+                .main-navigation-link-name:not(:has(.icon-main-navigation-link-home)) {
+                    transform: translateX(100vw); // we ca not use percentage values here
+
+                    &::before {
+                        /* move the before element back in position */
+                        transform: translateX(-100vw); // we ca not use percentage values here
+                    }
                 }
             }
 
-            .icon {
-                color: $hover-color;
-            }
-
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $hover-color;
+                        /* move the extern link icon back in position */
+                        transform: translateX(-100vw); // we ca not use percentage values here
                     }
                 }
             }
         }
     } @else if $hover == "hover-5" { // hover-5: fill left to right
-        position: relative;
-        z-index: 1;
+        z-index: 0; // should be 0, to prevent overlaying navigation scroller controls
         transition-delay: .15s;
 
         .main-navigation-link-text {
@@ -284,7 +240,6 @@
                 max-width: 0;
                 width: 100%;
                 transition: max-width .3s;
-                color: $hover-color;
                 background: $hover-bg;
             }
         }
@@ -294,21 +249,15 @@
         &.active,
         &:has(~ .dropdown-menu .active) {
             .main-navigation-link-text {
-                color: $hover-color;
                 transition-delay: 0s;
 
                 &::after {
                     max-width: 100%;
-                    color: $hover-color;
                     background: $hover-bg;
                 }
             }
 
-            .icon {
-                color: $hover-color;
-            }
-
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $hover-color;
@@ -318,15 +267,8 @@
         }
     } @else if $hover == "hover-6" { // hover-6: three circles
         .main-navigation-link-text {
-            transition: color .3s;
-
-            .icon {
-                transition: color .3s;
-            }
-
             .main-navigation-link-name {
                 position: relative;
-                display: inline-block;
 
                 &::before {
                     position: absolute;
@@ -348,7 +290,6 @@
         &.active,
         &:has(~ .dropdown-menu .active) {
             .main-navigation-link-text {
-                color: $hover-color;
 
                 .main-navigation-link-name {
                     &::before {
@@ -358,11 +299,7 @@
                 }
             }
 
-            .icon {
-                color: $hover-color;
-            }
-
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $hover-color;
@@ -406,8 +343,6 @@
         &.active,
         &:has(~ .dropdown-menu .active) {
             .main-navigation-link-text {
-                color: $hover-color;
-
                 &::before,
                 &::after {
                     opacity: 1;
@@ -424,11 +359,7 @@
                 }
             }
 
-            .icon {
-                color: $hover-color;
-            }
-
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $hover-color;
@@ -437,7 +368,7 @@
             }
         }
     } @else if $hover == "hover-8" { // hover-8: scale down, reveal
-        .main-navigation-link-text {
+        .main-navigation-link-name:not(:has(.icon-main-navigation-link-home)) {
             &::before {
                 position: absolute;
                 content: attr(data-hover);
@@ -450,20 +381,14 @@
         &.show,
         &.active,
         &:has(~ .dropdown-menu .active) {
-            .main-navigation-link-text {
-                color: $hover-color;
-
+            .main-navigation-link-name {
                 &::before {
                     transform: scale(.9);
                     opacity: 0;
                 }
             }
 
-            .icon {
-                color: $hover-color;
-            }
-
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $hover-color;
@@ -472,7 +397,7 @@
             }
         }
     } @else if $hover == "hover-9" { // hover-9: fall down
-        .main-navigation-link-text {
+        .main-navigation-link-name:not(:has(.icon-main-navigation-link-home)) {
             &::before {
                 position: absolute;
                 content: attr(data-hover);
@@ -484,38 +409,18 @@
             }
         }
 
-        .icon {
-            transition: color .3s;
-            transition-delay: .15s;
-        }
-
         &:hover,
-        &.show {
-            .main-navigation-link-text {
-                color: $color;
-
+        &.show,
+        &.active,
+        &:has(~ .dropdown-menu .active) {
+            .main-navigation-link-name {
                 &::before {
                     transform: scale(1) translateX(0px) translateY(0px) rotate(0deg);
                     opacity: 1;
                 }
             }
 
-            .icon {
-                color: $hover-color;
-            }
-        }
-
-        &.active,
-        &:has(~ .dropdown-menu .active) {
-            .main-navigation-link-text {
-                color: $hover-color;
-            }
-
-            .icon {
-                color: $hover-color;
-            }
-
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $hover-color;
@@ -524,10 +429,6 @@
             }
         }
     } @else if $hover == "hover-10" { // hover-10: borders top & bottom
-        position: relative;
-        transition: color .3s;
-        text-shadow: none;
-
         .main-navigation-link-text {
             &::before,
             &::after {
@@ -558,8 +459,6 @@
         &.active,
         &:has(~ .dropdown-menu .active) {
             .main-navigation-link-text {
-                color: $hover-color;
-
                 &::before,
                 &::after {
                     transform: translateY(0px);
@@ -567,11 +466,7 @@
                 }
             }
 
-            .icon {
-                color: $hover-color;
-            }
-
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $hover-color;
@@ -590,15 +485,10 @@
         &.active,
         &:has(~ .dropdown-menu .active) {
             .main-navigation-link-text {
-                color: $hover-color;
                 text-shadow: 0 0 10px $hover-color;
             }
 
-            .icon {
-                color: $hover-color;
-            }
-
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $hover-color;
@@ -607,11 +497,7 @@
             }
         }
     } @else if $hover == "hover-12" { // hover-12: bottom border enlarge from center
-        position: relative;
-
         .main-navigation-link-text {
-            color: $color;
-
             &::after {
                 content: '';
                 position: absolute;
@@ -639,7 +525,7 @@
                 }
             }
 
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $color;
@@ -648,11 +534,7 @@
             }
         }
     } @else if $hover == "hover-13" { // hover-13: bottom border enlarge from left
-        position: relative;
-
         .main-navigation-link-text {
-            color: $color;
-
             &::after {
                 content: '';
                 display: block;
@@ -683,7 +565,7 @@
                 }
             }
 
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $color;
@@ -692,11 +574,7 @@
             }
         }
     } @else if $hover == "hover-14" { // hover-14: bottom border enlarge from right
-        position: relative;
-
         .main-navigation-link-text {
-            color: $color;
-
             &::after {
                 content: '';
                 display: block;
@@ -727,7 +605,7 @@
                 }
             }
 
-            @if $zen-main-navigation-extern-link-icon  == 1 {
+            @if $zen-main-navigation-extern-link-icon == 1 {
                 &[target=_blank] {
                     .main-navigation-link-name::after {
                         background-color: $color;

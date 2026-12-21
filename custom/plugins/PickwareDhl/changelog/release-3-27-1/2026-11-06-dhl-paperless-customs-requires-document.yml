@@ -1,0 +1,9 @@
+id: 99c98e6481e34710ad7c932e83ea29d1
+version_upgrade: patch
+message:
+  de: Mit papierloser Verzollung wird für DHL Paket International ohne Zolldokument oder Handelsrechnung kein Etikett mehr erstellt. Bisher erzeugte DHL stattdessen unbemerkt eine Zollinhaltserklärung (CN23) zum Ausdrucken.
+  en: With paperless customs, a DHL Paket International label is no longer created without a customs document or commercial invoice. Previously, DHL silently generated a customs declaration (CN23) to print instead.
+modules:
+  - shipping-labels
+  - customs
+  - dhl

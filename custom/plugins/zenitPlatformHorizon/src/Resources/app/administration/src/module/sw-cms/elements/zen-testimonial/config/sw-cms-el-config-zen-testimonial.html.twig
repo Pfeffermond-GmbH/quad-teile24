@@ -1,0 +1,797 @@
+{% block sw_cms_element_zen_testimonial_config %}
+    <div class="sw-cms-el-config-zen-testimonial">
+
+        {% block sw_cms_element_zen_testimonial_config_tabs %}
+            <mt-tabs
+                    position-identifier="sw-cms-element-config-zen-testimonial"
+                    class="sw-cms-el-config-zen-testimonial__tabs"
+                    :items="tabItems"
+                    :default-item="defaultTabItem"
+                    @new-item-active="setActiveTabItem"
+            />
+
+            {% block sw_cms_element_zen_testimonial_config_content %}
+                <sw-container
+                        v-if="activeTabItem === 'content'"
+                        class="sw-cms-el-config-zen-testimonial__tab-content zen-tabs-content"
+                >
+                    <div class="sw-cms-el-config-zen-testimonial__title-row">
+                        {% block sw_cms_element_zen_testimonial_config_title %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="title"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenTestimonial.config.content.label.title')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-text-field
+                                        v-model="element.config.title.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenTestimonial.config.content.label.title')"
+                                        :help-text="$t('sw-cms.elements.zenTestimonial.config.content.label.titleHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_testimonial_config_title_tag %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="titleTag"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenTestimonial.config.content.label.titleTag')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.titleTag.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenTestimonial.config.content.label.titleTag')"
+                                        :options="titleTagOptions"
+                                        hideClearableButton
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_testimonial_config_show_avatar %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="showAvatar"
+                        :element="element"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-switch
+                                v-model="element.config.showAvatar.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenTestimonial.config.content.label.showAvatar')"
+                                :help-text="$t('sw-cms.elements.zenTestimonial.config.content.label.showAvatarHelpText')"
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                @update:model-value="emitUpdateEl"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_testimonial_config_content_toggle_all %}
+                        <div
+                                v-if="items.length > 1"
+                                class="sw-cms-el-config-zen-testimonial__toggle-all"
+                        >
+                            <mt-button
+                                    variant="secondary"
+                                    size="small"
+                                    @click="onToggleAll(true)"
+                            >
+                                {{ $t('sw-cms.elements.zenTestimonial.config.content.label.expandAll') }}
+                            </mt-button>
+
+                            <mt-button
+                                    variant="secondary"
+                                    size="small"
+                                    @click="onToggleAll(false)"
+                            >
+                                {{ $t('sw-cms.elements.zenTestimonial.config.content.label.collapseAll') }}
+                            </mt-button>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_testimonial_config_content_items %}
+                        <template
+                                v-for="(testimonialItem, index) in items"
+                                :key="index"
+                        >
+                            <div
+                                    class="sw-cms-el-config-zen-testimonial__item"
+                                    :class="{ 'is--open': isItemOpen(testimonialItem) }"
+                            >
+                                {% block sw_cms_element_zen_testimonial_config_content_item_header %}
+                                    <div class="sw-cms-el-config-zen-testimonial__item-header">
+                                        <button
+                                                type="button"
+                                                class="sw-cms-el-config-zen-testimonial__item-toggle"
+                                                :aria-expanded="isItemOpen(testimonialItem) ? 'true' : 'false'"
+                                                @click="onToggleItem(testimonialItem)"
+                                        >
+                                            <mt-icon
+                                                    class="sw-cms-el-config-zen-testimonial__item-toggle-icon"
+                                                    name="regular-chevron-right-xs"
+                                                    size="12px"
+                                            />
+                                            <span class="sw-cms-el-config-zen-testimonial__item-number">{{ index + 1 }}</span>
+                                            <span
+                                                    class="sw-cms-el-config-zen-testimonial__item-summary"
+                                                    :class="{ 'is--empty': !testimonialItem.name }"
+                                            >
+                                                {{ testimonialItem.name || $t('sw-cms.elements.zenTestimonial.config.content.placeholder.untitled') }}
+                                            </span>
+                                            <span
+                                                    v-if="testimonialItem.rating > 0"
+                                                    class="sw-cms-el-config-zen-testimonial__item-rating"
+                                            >
+                                                <span
+                                                        v-for="position in 5"
+                                                        :key="position"
+                                                        class="sw-cms-el-config-zen-testimonial__item-star"
+                                                >
+                                                    <mt-icon
+                                                            name="solid-star"
+                                                            size="12px"
+                                                    />
+                                                    <mt-icon
+                                                            class="sw-cms-el-config-zen-testimonial__item-star-fill"
+                                                            name="solid-star"
+                                                            size="12px"
+                                                            :style="starFillStyle(testimonialItem.rating, position)"
+                                                    />
+                                                </span>
+                                            </span>
+                                        </button>
+
+                                        <div class="sw-cms-el-config-zen-testimonial__item-actions">
+                                            <mt-button
+                                                    variant="secondary"
+                                                    size="small"
+                                                    square
+                                                    :disabled="index === 0"
+                                                    :aria-label="$t('sw-cms.elements.zenTestimonial.config.content.label.moveUp')"
+                                                    v-tooltip="{ message: $t('sw-cms.elements.zenTestimonial.config.content.label.moveUp') }"
+                                                    @click="onMoveItem(index, -1)"
+                                            >
+                                                <mt-icon name="regular-chevron-up" size="12px"/>
+                                            </mt-button>
+
+                                            <mt-button
+                                                    variant="secondary"
+                                                    size="small"
+                                                    square
+                                                    :disabled="index === items.length - 1"
+                                                    :aria-label="$t('sw-cms.elements.zenTestimonial.config.content.label.moveDown')"
+                                                    v-tooltip="{ message: $t('sw-cms.elements.zenTestimonial.config.content.label.moveDown') }"
+                                                    @click="onMoveItem(index, 1)"
+                                            >
+                                                <mt-icon name="regular-chevron-down" size="12px"/>
+                                            </mt-button>
+
+                                            <mt-button
+                                                    variant="critical"
+                                                    size="small"
+                                                    square
+                                                    :aria-label="$t('sw-cms.elements.zenTestimonial.config.content.label.removeItem')"
+                                                    v-tooltip="{ message: $t('sw-cms.elements.zenTestimonial.config.content.label.removeItem') }"
+                                                    @click="onRemoveItem(index)"
+                                            >
+                                                <mt-icon name="regular-trash" size="12px"/>
+                                            </mt-button>
+                                        </div>
+                                    </div>
+                                {% endblock %}
+
+                                <div
+                                        v-if="isItemOpen(testimonialItem)"
+                                        class="sw-cms-el-config-zen-testimonial__item-body"
+                                >
+                                {% block sw_cms_element_zen_testimonial_config_content_item_media %}
+                                    <sw-media-upload-v2
+                                            v-if="element.config.showAvatar.value"
+                                            variant="regular"
+                                            :upload-tag="uploadTag(index)"
+                                            :source="testimonialItem.mediaId"
+                                            :allow-multi-select="false"
+                                            :default-folder="cmsPageState.pageEntityName"
+                                            :label="$t('sw-cms.elements.zenTestimonial.config.content.label.avatar')"
+                                            :caption="$t('sw-cms.elements.general.config.caption.mediaUpload')"
+                                            @media-upload-sidebar-open="onOpenMediaModal(index)"
+                                            @media-upload-remove-image="onImageRemove(index)"
+                                    />
+
+                                    <sw-upload-listener
+                                            v-if="element.config.showAvatar.value"
+                                            :upload-tag="uploadTag(index)"
+                                            auto-upload
+                                            @media-upload-finish="onImageUpload($event, index)"
+                                    />
+                                {% endblock %}
+
+                                {% block sw_cms_element_zen_testimonial_config_content_item_rating %}
+                                    <mt-number-field
+                                            v-model="testimonialItem.rating"
+                                            number-type="float"
+                                            :min="1"
+                                            :max="5"
+                                            :step="0.5"
+                                            :digits="1"
+                                            :label="$t('sw-cms.elements.zenTestimonial.config.content.label.rating')"
+                                    >
+                                        <template #prefix>
+                                            <mt-icon
+                                                    name="regular-star"
+                                                    size="16px"
+                                            />
+                                        </template>
+                                    </mt-number-field>
+                                {% endblock %}
+
+                                {% block sw_cms_element_zen_testimonial_config_content_item_quote %}
+                                    <div class="sw-cms-el-config-zen-testimonial__item-quote">
+                                        <p class="sw-cms-el-config-zen-testimonial__field-label">
+                                            {{ $t('sw-cms.elements.zenTestimonial.config.content.label.quote') }}
+                                        </p>
+
+                                        <sw-text-editor
+                                                v-if="!feature.isActive('METEOR_TEXT_EDITOR')"
+                                                :value="testimonialItem.quote"
+                                                :allow-inline-data-mapping="true"
+                                                sanitize-input
+                                                @update:value="onChangeQuote(testimonialItem, $event)"
+                                        />
+
+                                        <mt-text-editor
+                                                v-else
+                                                :model-value="testimonialItem.quote"
+                                                @update:model-value="onChangeQuote(testimonialItem, $event)"
+                                        />
+                                    </div>
+                                {% endblock %}
+
+                                {% block sw_cms_element_zen_testimonial_config_content_item_author %}
+                                    <div class="sw-cms-el-config-zen-testimonial__item-row">
+                                        <mt-text-field
+                                                v-model="testimonialItem.name"
+                                                :label="$t('sw-cms.elements.zenTestimonial.config.content.label.name')"
+                                                :placeholder="$t('sw-cms.elements.zenTestimonial.config.content.placeholder.name')"
+                                        />
+
+                                        <mt-text-field
+                                                v-model="testimonialItem.subline"
+                                                :label="$t('sw-cms.elements.zenTestimonial.config.content.label.subline')"
+                                                :placeholder="$t('sw-cms.elements.zenTestimonial.config.content.placeholder.subline')"
+                                                :help-text="$t('sw-cms.elements.zenTestimonial.config.content.label.sublineHelpText')"
+                                        />
+                                    </div>
+                                {% endblock %}
+
+                                {% block sw_cms_element_zen_testimonial_config_content_item_link %}
+                                    <div class="sw-cms-el-config-zen-testimonial__item-link">
+                                        <sw-dynamic-url-field
+                                                v-model:value="testimonialItem.url"
+                                        />
+
+                                        <mt-switch
+                                                v-model="testimonialItem.newTab"
+                                                bordered
+                                                :label="$t('sw-cms.elements.zenTestimonial.config.content.label.newTab')"
+                                        />
+                                    </div>
+                                {% endblock %}
+                                </div>
+                            </div>
+                        </template>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_testimonial_config_content_add_item %}
+                        <mt-button
+                                variant="secondary"
+                                size="small"
+                                class="sw-cms-el-config-zen-testimonial__add-item"
+                                @click="onAddItem"
+                        >
+                            <mt-icon name="regular-plus" size="12px"/>
+                            {{ $t('sw-cms.elements.zenTestimonial.config.content.label.addItem') }}
+                        </mt-button>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_testimonial_config_media_modal %}
+                        <sw-media-modal-v2
+                                v-if="mediaModalIsOpen"
+                                variant="regular"
+                                :caption="$t('sw-cms.elements.general.config.caption.mediaUpload')"
+                                :entity-context="cmsPageState.entityName"
+                                :allow-multi-select="false"
+                                :initial-folder-id="cmsPageState.defaultMediaFolderId"
+                                @media-modal-selection-change="onSelectionChanges"
+                                @modal-close="onCloseMediaModal"
+                        />
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_testimonial_config_settings %}
+                <sw-container
+                    v-if="activeTabItem === 'settings'"
+                    class="sw-cms-el-config-zen-testimonial__tab-settings zen-tabs-content"
+                >
+                    <h3>{{ $t('sw-cms.elements.zenTestimonial.config.settings.headline.viewports') }}</h3>
+
+                    {% block sw_cms_element_zen_testimonial_config_settings_items %}
+                    <p class="sw-cms-el-config-zen-testimonial__hint">{{ $t('sw-cms.elements.zenTestimonial.config.settings.label.viewportsHelpText') }}</p>
+
+                    <sw-cms-zen-viewport-settings
+                        :element="element"
+                        @element-update="emitUpdateEl"
+                    />
+                    {% endblock %}
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTestimonial.config.settings.headline.navigation') }}</h3>
+
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_testimonial_config_settings_navigation %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="navigationArrows"
+                            :element="element"
+                            :label="$t('sw-cms.elements.imageSlider.config.label.navigationArrows')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-model="element.config.navigationArrows.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.imageSlider.config.label.navigationArrows')"
+                                    :options="navigationArrowOptions"
+                                    hideClearableButton
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    @update:model-value="emitUpdateEl"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_testimonial_config_settings_gutter %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="gutter"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.gutter')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                    v-model="element.config.gutter.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenTestimonial.config.settings.label.gutter')"
+                                    :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.gutterHelpText')"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_testimonial_config_settings_navigation_dots %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="navigationDots"
+                        :element="element"
+                        :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.navigationDots')"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-switch
+                                v-model="element.config.navigationDots.value"
+                                bordered
+                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                    ? null
+                                    : $t('sw-cms.elements.zenTestimonial.config.settings.label.navigationDots')"
+                                :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.navigationDotsHelpText')"
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                @update:model-value="emitUpdateEl"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTestimonial.config.settings.headline.autoplay') }}</h3>
+
+                    {% block sw_cms_element_zen_testimonial_config_settings_autoplay %}
+                    <mt-banner
+                        class="sw-cms-el-config-zen-testimonial__autoplay-hint"
+                        variant="attention"
+                        :title="$t('sw-cms.elements.general.config.infoText.autoSlideTitle')"
+                    >
+                        <p class="sw-cms-el-config-zen-testimonial__autoplay-hint-text">
+                            {{ $t('sw-cms.elements.general.config.infoText.autoSlide') }}
+                        </p>
+
+                        <div class="sw-cms-zen-settings-group">
+                            <sw-cms-zen-inherit-wrapper
+                                field="autoplay"
+                                :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.autoplay.value"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.autoplay')"
+                                        :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.autoplayHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        @update:model-value="emitUpdateEl"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+
+                            <template v-if="element.config.autoplay.value">
+                                <div class="sw-cms-zen-settings-group-grid--2">
+                                    {% block sw_cms_element_zen_testimonial_config_settings_autoplay_timeout %}
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="autoplayTimeout"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.autoplayTimeout')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-number-field
+                                                v-model="element.config.autoplayTimeout.value"
+                                                number-type="int"
+                                                :min="500"
+                                                :max="30000"
+                                                :step="500"
+                                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenTestimonial.config.settings.label.autoplayTimeout')"
+                                                :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.autoplayTimeoutHelpText')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+                                    {% endblock %}
+
+                                    {% block sw_cms_element_zen_testimonial_config_settings_speed %}
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="speed"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.speed')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-number-field
+                                                v-model="element.config.speed.value"
+                                                number-type="int"
+                                                :min="0"
+                                                :max="5000"
+                                                :step="50"
+                                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenTestimonial.config.settings.label.speed')"
+                                                :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.speedHelpText')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+                                    {% endblock %}
+                                </div>
+                            </template>
+                        </div>
+                    </mt-banner>
+                    {% endblock %}
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTestimonial.config.settings.headline.avatar') }}</h3>
+
+                    {% block sw_cms_element_zen_testimonial_config_settings_avatar %}
+                    <div class="sw-cms-zen-settings-group-grid">
+                        <sw-cms-zen-inherit-wrapper
+                            field="avatarPosition"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.avatarPosition')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-model="element.config.avatarPosition.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenTestimonial.config.settings.label.avatarPosition')"
+                                    :options="avatarPositionOptions"
+                                    hideClearableButton
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                        <sw-cms-zen-inherit-wrapper
+                            field="avatarBorderRadius"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.avatarBorderRadius')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                    v-model="element.config.avatarBorderRadius.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenTestimonial.config.settings.label.avatarBorderRadius')"
+                                    :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.avatarBorderRadiusHelpText')"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_testimonial_config_settings_avatar_size %}
+                    <div class="sw-cms-zen-settings-group-grid">
+                        <sw-cms-zen-inherit-wrapper
+                            field="avatarSize"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.avatarSize')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                    v-model="element.config.avatarSize.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenTestimonial.config.settings.label.avatarSize')"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                        <sw-cms-zen-inherit-wrapper
+                            field="textAlign"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.textAlign')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-model="element.config.textAlign.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenTestimonial.config.settings.label.textAlign')"
+                                    :options="textAlignOptions"
+                                    :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.textAlignHelpText')"
+                                    hideClearableButton
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    </div>
+                    {% endblock %}
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTestimonial.config.settings.headline.typography') }}</h3>
+
+                    {% block sw_cms_element_zen_testimonial_config_settings_typography %}
+                    <div class="sw-cms-zen-settings-group-grid">
+                        <sw-cms-zen-inherit-wrapper
+                            field="fontFamily"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.fontFamily')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-model="element.config.fontFamily.value"
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenTestimonial.config.settings.label.fontFamily')"
+                                    :options="fontFamilyOptions"
+                                    hideClearableButton
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                        <sw-cms-zen-inherit-wrapper
+                            field="fontWeight"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.fontWeight')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-model="element.config.fontWeight.value"
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenTestimonial.config.settings.label.fontWeight')"
+                                    :options="fontWeightOptions"
+                                    hideClearableButton
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                        <sw-cms-zen-inherit-wrapper
+                            field="fontSize"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.fontSize')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                    v-model="element.config.fontSize.value"
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenTestimonial.config.settings.label.fontSize')"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+
+                        <sw-cms-zen-inherit-wrapper
+                            field="textColor"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.textColor')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-colorpicker
+                                    v-model="element.config.textColor.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenTestimonial.config.settings.label.textColor')"
+                                    :z-index="1001"
+                                    :alpha="false"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_testimonial_config_settings_quotation_marks %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="showQuotationMarks"
+                        :element="element"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-switch
+                                v-model="element.config.showQuotationMarks.value"
+                                bordered
+                                :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.showQuotationMarks')"
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTestimonial.config.settings.headline.card') }}</h3>
+
+                    {% block sw_cms_element_zen_testimonial_config_settings_card_colors %}
+                    <div class="sw-cms-el-config-zen-testimonial__custom sw-cms-zen-settings-group">
+                        <sw-cms-zen-inherit-wrapper
+                            field="customColors"
+                            :element="element"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-switch
+                                    v-model="element.config.customColors.value"
+                                    bordered
+                                    :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.customColors')"
+                                    :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.customColorsHelpText')"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    @update:model-value="emitUpdateEl"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+
+                        <template v-if="element.config.customColors.value">
+                            <div>
+                            <sw-cms-zen-inherit-wrapper
+                                field="cardBackground"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.cardBackground')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-colorpicker
+                                        v-model="element.config.cardBackground.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenTestimonial.config.settings.label.cardBackground')"
+                                        :z-index="1001"
+                                        :alpha="true"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                            </div>
+                        </template>
+                    </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_testimonial_config_settings_card_spacing %}
+                    <div class="sw-cms-el-config-zen-testimonial__custom sw-cms-zen-settings-group">
+                        <sw-cms-zen-inherit-wrapper
+                            field="customSpacing"
+                            :element="element"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-switch
+                                    v-model="element.config.customSpacing.value"
+                                    bordered
+                                    :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.customSpacing')"
+                                    :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.customSpacingHelpText')"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    @update:model-value="emitUpdateEl"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+
+                        <template v-if="element.config.customSpacing.value">
+                            <div class="sw-cms-zen-settings-group-grid--2">
+                                <sw-cms-zen-inherit-wrapper
+                                    field="cardPadding"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.cardPadding')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-text-field
+                                            v-model="element.config.cardPadding.value"
+                                            :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenTestimonial.config.settings.label.cardPadding')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                            <sw-cms-zen-inherit-wrapper
+                                field="cardBorderRadius"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.cardBorderRadius')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-text-field
+                                        v-model="element.config.cardBorderRadius.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenTestimonial.config.settings.label.cardBorderRadius')"
+                                        :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.cardBorderRadiusHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        </div>
+                        </template>
+                    </div>
+                    {% endblock %}
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTestimonial.config.settings.headline.elementAlignment') }}</h3>
+
+                    {% block sw_cms_element_zen_testimonial_config_settings_vertical_align %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="verticalAlign"
+                        :element="element"
+                        :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.verticalAlign')"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-select
+                                v-model="element.config.verticalAlign.value"
+                                :options="verticalAlignOptions"
+                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                    ? null
+                                    : $t('sw-cms.elements.zenTestimonial.config.settings.label.verticalAlign')"
+                                :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.verticalAlignHelpText')"
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_testimonial_config_settings_css_classes %}
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTestimonial.config.settings.headline.customClasses') }}</h3>
+                    <sw-cms-zen-inherit-wrapper
+                        field="customClasses"
+                        :element="element"
+                        :label="$t('sw-cms.elements.zenTestimonial.config.settings.label.customClasses')"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-text-field
+                                v-model="element.config.customClasses.value"
+                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                    ? null
+                                    : $t('sw-cms.elements.zenTestimonial.config.settings.label.customClasses')"
+                                :placeholder="$t('sw-cms.elements.zenTestimonial.config.settings.placeholder.customClasses')"
+                                :help-text="$t('sw-cms.elements.zenTestimonial.config.settings.label.customClassesHelpText')"
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

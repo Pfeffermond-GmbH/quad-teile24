@@ -1,0 +1,310 @@
+{% block sw_cms_element_zen_hotspot_image_config_hotspots_editor %}
+    <sw-cms-zen-inherit-wrapper
+        field="hotspots"
+        :element="element"
+    >
+        <template #default="inheritSlotProps">
+            <zen-hotspot-editor
+                :hotspots="hotspots"
+                :media-url="mediaUrl"
+                :types="hotspotTypes"
+                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                @change="onChangeHotspots"
+                @select-media="onOpenMediaModal"
+            />
+        </template>
+    </sw-cms-zen-inherit-wrapper>
+{% endblock %}
+
+{% block sw_cms_element_zen_hotspot_image_config_marker %}
+    {% block sw_cms_element_zen_shop_the_look_config_texts %}
+        <sw-container
+            v-if="activeTabItem === 'texts'"
+            class="sw-cms-el-config-zen-shop-the-look__tab-texts zen-tabs-content"
+        >
+            <div class="sw-cms-el-config-zen-shop-the-look__headline-row">
+                {% block sw_cms_element_zen_shop_the_look_config_texts_headline %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="headline"
+                        :element="element"
+                        :label="$t('sw-cms.elements.zenShopTheLook.config.texts.label.headline')"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-text-field
+                                v-model="element.config.headline.value"
+                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                    ? null
+                                    : $t('sw-cms.elements.zenShopTheLook.config.texts.label.headline')"
+                                :placeholder="$t('sw-cms.elements.zenShopTheLook.config.texts.placeholder.headline')"
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                {% endblock %}
+
+                {% block sw_cms_element_zen_shop_the_look_config_texts_headline_tag %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="headlineTag"
+                        :element="element"
+                        :label="$t('sw-cms.elements.zenShopTheLook.config.texts.label.headlineTag')"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-select
+                                v-model="element.config.headlineTag.value"
+                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                    ? null
+                                    : $t('sw-cms.elements.zenShopTheLook.config.texts.label.headlineTag')"
+                                :options="headlineTagOptions"
+                                hideClearableButton
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                {% endblock %}
+            </div>
+
+            {% block sw_cms_element_zen_shop_the_look_config_texts_description %}
+                <sw-cms-zen-inherit-wrapper
+                    field="description"
+                    :element="element"
+                    :label="$t('sw-cms.elements.zenShopTheLook.config.texts.label.description')"
+                >
+                    <template #default="inheritSlotProps">
+                        <div class="sw-cms-el-config-zen-shop-the-look__description">
+                            <p
+                                v-if="!(inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper)"
+                                class="sw-cms-el-config-zen-shop-the-look__field-label"
+                            >
+                                {{ $t('sw-cms.elements.zenShopTheLook.config.texts.label.description') }}
+                            </p>
+
+                            <sw-text-editor
+                                v-if="!feature.isActive('METEOR_TEXT_EDITOR')"
+                                :value="element.config.description.value"
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                sanitize-input
+                                @update:value="onChangeDescription"
+                            />
+
+                            <mt-text-editor
+                                v-else
+                                :model-value="element.config.description.value"
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                @update:model-value="onChangeDescription"
+                            />
+                        </div>
+                    </template>
+                </sw-cms-zen-inherit-wrapper>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_shop_the_look_config_texts_align %}
+                <sw-cms-zen-inherit-wrapper
+                    field="textAlign"
+                    :element="element"
+                    :label="$t('sw-cms.elements.zenShopTheLook.config.texts.label.textAlign')"
+                >
+                    <template #default="inheritSlotProps">
+                        <mt-select
+                            v-model="element.config.textAlign.value"
+                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                ? null
+                                : $t('sw-cms.elements.zenShopTheLook.config.texts.label.textAlign')"
+                            :options="textAlignOptions"
+                            hideClearableButton
+                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                        />
+                    </template>
+                </sw-cms-zen-inherit-wrapper>
+            {% endblock %}
+        </sw-container>
+    {% endblock %}
+
+    {% block sw_cms_element_zen_shop_the_look_config_slider %}
+        <sw-container
+            v-if="activeTabItem === 'slider'"
+            class="sw-cms-el-config-zen-shop-the-look__tab-slider zen-tabs-content"
+        >
+            <div class="sw-cms-zen-settings-group-grid">
+                {% block sw_cms_element_zen_shop_the_look_config_slider_box_layout %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="sliderBoxLayout"
+                        :element="element"
+                        :label="$t('sw-cms.elements.productBox.config.label.layoutType')"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-select
+                                v-model="element.config.sliderBoxLayout.value"
+                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                    ? null
+                                    : $t('sw-cms.elements.productBox.config.label.layoutType')"
+                                :options="sliderBoxLayoutOptions"
+                                hideClearableButton
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                {% endblock %}
+
+                {% block sw_cms_element_zen_shop_the_look_config_slider_display_mode %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="sliderDisplayMode"
+                        :element="element"
+                        :label="$t('sw-cms.elements.general.config.label.displayMode')"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-select
+                                v-model="element.config.sliderDisplayMode.value"
+                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                    ? null
+                                    : $t('sw-cms.elements.general.config.label.displayMode')"
+                                :help-text="$t('sw-cms.elements.productSlider.config.helpText.displayMode')"
+                                :options="sliderDisplayModeOptions"
+                                hideClearableButton
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                {% endblock %}
+            </div>
+
+            <div class="sw-cms-zen-settings-group-grid">
+                {% block sw_cms_element_zen_shop_the_look_config_slider_min_width %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="sliderElMinWidth"
+                        :element="element"
+                        :label="$t('sw-cms.elements.productSlider.config.label.minWidth')"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-text-field
+                                v-model="element.config.sliderElMinWidth.value"
+                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                    ? null
+                                    : $t('sw-cms.elements.productSlider.config.label.minWidth')"
+                                :placeholder="$t('sw-cms.elements.productSlider.config.placeholder.minWidth')"
+                                :help-text="$t('sw-cms.elements.productSlider.config.helpText.minWidth')"
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                {% endblock %}
+
+                {% block sw_cms_element_zen_shop_the_look_config_slider_navigation_arrows %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="sliderNavigationArrows"
+                        :element="element"
+                        :label="$t('sw-cms.elements.productSlider.config.label.navigationArrows')"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-select
+                                v-model="element.config.sliderNavigationArrows.value"
+                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                    ? null
+                                    : $t('sw-cms.elements.productSlider.config.label.navigationArrows')"
+                                :options="sliderArrowOptions"
+                                hideClearableButton
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                {% endblock %}
+            </div>
+
+            <div class="sw-cms-zen-settings-group-grid">
+                {% block sw_cms_element_zen_shop_the_look_config_slider_speed %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="sliderSpeed"
+                        :element="element"
+                        :label="$t('sw-cms.elements.general.config.label.speed')"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-number-field
+                                v-model="element.config.sliderSpeed.value"
+                                number-type="int"
+                                :min="0"
+                                :max="3600000"
+                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                    ? null
+                                    : $t('sw-cms.elements.general.config.label.speed')"
+                                :help-text="$t('sw-cms.elements.general.config.helpText.speed')"
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                {% endblock %}
+
+                {% block sw_cms_element_zen_shop_the_look_config_slider_border %}
+                    <sw-cms-zen-inherit-wrapper
+                        field="sliderBorder"
+                        :element="element"
+                        :label="$t('sw-cms.elements.productSlider.config.label.border')"
+                    >
+                        <template #default="inheritSlotProps">
+                            <mt-switch
+                                v-model="element.config.sliderBorder.value"
+                                bordered
+                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                    ? null
+                                    : $t('sw-cms.elements.productSlider.config.label.border')"
+                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                @update:model-value="onChangeSwitch"
+                            />
+                        </template>
+                    </sw-cms-zen-inherit-wrapper>
+                {% endblock %}
+            </div>
+        </sw-container>
+    {% endblock %}
+
+    {% parent %}
+{% endblock %}
+
+{% block sw_cms_element_zen_hotspot_image_config_settings_display_mode %}
+    {% block sw_cms_element_zen_shop_the_look_config_settings_layout %}
+        <div class="sw-cms-zen-settings-group-grid">
+            <sw-cms-zen-inherit-wrapper
+                field="imagePosition"
+                :element="element"
+                :label="$t('sw-cms.elements.zenShopTheLook.config.settings.label.imagePosition')"
+            >
+                <template #default="inheritSlotProps">
+                    <mt-select
+                        v-model="element.config.imagePosition.value"
+                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                            ? null
+                            : $t('sw-cms.elements.zenShopTheLook.config.settings.label.imagePosition')"
+                        :help-text="$t('sw-cms.elements.zenShopTheLook.config.settings.label.imagePositionHelpText')"
+                        :options="imagePositionOptions"
+                        hideClearableButton
+                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                    />
+                </template>
+            </sw-cms-zen-inherit-wrapper>
+
+            <sw-cms-zen-inherit-wrapper
+                field="columnRatio"
+                :element="element"
+                :label="$t('sw-cms.elements.zenShopTheLook.config.settings.label.columnRatio')"
+            >
+                <template #default="inheritSlotProps">
+                    <mt-select
+                        v-model="element.config.columnRatio.value"
+                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                            ? null
+                            : $t('sw-cms.elements.zenShopTheLook.config.settings.label.columnRatio')"
+                        :help-text="$t('sw-cms.elements.zenShopTheLook.config.settings.label.columnRatioHelpText')"
+                        :options="columnRatioOptions"
+                        hideClearableButton
+                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                    />
+                </template>
+            </sw-cms-zen-inherit-wrapper>
+        </div>
+
+        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenShopTheLook.config.settings.headline.image') }}</h3>
+    {% endblock %}
+
+    {% parent %}
+{% endblock %}
+
+{# ... @zenit - no element alignment #}
+{% block sw_cms_element_zen_hotspot_image_config_settings_element_alignment %}{% endblock %}

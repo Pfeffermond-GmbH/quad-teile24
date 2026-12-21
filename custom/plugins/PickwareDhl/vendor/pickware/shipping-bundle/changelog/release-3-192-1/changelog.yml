@@ -1,0 +1,20 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.192.1
+released-at: '2026-09-09'
+entries:
+  - id: f487d25ca0b34ddbbc2494fd2b929fd9
+    version_upgrade: patch
+    message:
+      de: Das Erstellen eines Versandetiketts schlägt nicht mehr fehl, wenn das Rechnungsdokument einer Bestellung kein Dokumentdatum enthält.
+      en: Creating a shipping label no longer fails when an order's invoice document has no document date.
+    modules:
+      - shipping-labels
+      - documents
+  - id: f6023ea39352434e80516ce9355b1c53
+    version_upgrade: patch
+    message:
+      de: Die Kundenreferenz auf Versandetiketten zeigt bei der Ausgabe von Produktnummern Mengen größer als eins vor der jeweiligen Produktnummer an.
+      en: When displaying product numbers, the customer reference on shipping labels includes quantities greater than one before each product number.
+    modules:
+      - shipping-labels

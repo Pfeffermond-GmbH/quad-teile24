@@ -1,0 +1,28 @@
+@import "../zen-variables";
+
+.zen-text-link {
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: $zen-text-secondary;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover:not(:disabled) {
+        color: $zen-text;
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        @include zen-focus-ring;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: default;
+    }
+}

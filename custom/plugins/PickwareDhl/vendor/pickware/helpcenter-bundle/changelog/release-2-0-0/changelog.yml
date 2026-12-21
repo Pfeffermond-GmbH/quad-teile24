@@ -1,0 +1,15 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 2.0.0
+released-at: '2026-06-19'
+entries:
+  - id: 80bddc0780134101a7160bd451b5d62d
+    version_upgrade: minor
+    title:
+      de: Schaltfläche „Zum Helpcenter“
+      en: '"Go to Help Center" button'
+    message:
+      de: 'Neue Funktion: Eine neue Schaltfläche „Zum Helpcenter" in der Konfiguration öffnet direkt den passenden Hilfe-Artikel.'
+      en: 'New feature: A new "Go to Help Center" button in the configuration opens the matching help article directly.'
+    modules:
+      - general

@@ -17,3 +17,10 @@
         {{ parent() }}
     {% endif %}
 {% endblock %}
+
+{% block component_filter_range_dropdown %}
+    <div class="filter-range-dropdown filter-panel-item-dropdown{% if sidebar %} collapse{% else %} dropdown-menu shadow{% endif %}"
+         id="{{ filterItemId }}">
+        {{ sw_block('component_filter_range_container') }}
+    </div>
+{% endblock %}

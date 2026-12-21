@@ -12,10 +12,10 @@ declare(strict_types=1);
 namespace Pickware\InstallationLibrary\DocumentType;
 
 use Pickware\DalBundle\EntityManager;
+use Shopware\Core\Checkout\Document\Aggregate\DocumentBaseConfig\DocumentBaseConfigCollection;
 use Shopware\Core\Checkout\Document\Aggregate\DocumentBaseConfig\DocumentBaseConfigDefinition;
-use Shopware\Core\Checkout\Document\Aggregate\DocumentBaseConfig\DocumentBaseConfigEntity;
 use Shopware\Core\Checkout\Document\Aggregate\DocumentType\DocumentTypeDefinition;
-use Shopware\Core\Checkout\Document\DocumentEntity;
+use Shopware\Core\Checkout\Document\Aggregate\DocumentType\DocumentTypeEntity;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\Uuid\Uuid;
 
@@ -35,7 +35,7 @@ class DocumentTypeInstaller
         DocumentType $documentType,
         Context $context,
     ): string {
-        /** @var DocumentEntity|null $existingDocumentType */
+        /** @var DocumentTypeEntity|null $existingDocumentType */
         $existingDocumentType = $this->entityManager->findOneBy(
             DocumentTypeDefinition::class,
             ['technicalName' => $documentType->getTechnicalName()],
@@ -91,12 +91,15 @@ class DocumentTypeInstaller
         );
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function determineDocumentConfiguration(DocumentType $documentType, Context $context): array
     {
         $config = $documentType->getConfigOverwrite();
 
         if ($documentType->getBaseConfigurationDocumentTypeTechnicalName()) {
-            /** @var DocumentBaseConfigEntity $baseDocumentBaseConfig */
+            /** @var DocumentBaseConfigCollection $documentBaseConfigs */
             $documentBaseConfigs = $this->entityManager->findBy(
                 DocumentBaseConfigDefinition::class,
                 [
@@ -106,7 +109,7 @@ class DocumentTypeInstaller
                 $context,
             );
 
-            $baseConfig = $documentBaseConfigs->count() > 0 ? $documentBaseConfigs->first()->getConfig() : [];
+            $baseConfig = $documentBaseConfigs->count() > 0 ? ($documentBaseConfigs->first()->getConfig() ?? []) : [];
             $config = array_merge($baseConfig, $config);
         }
 

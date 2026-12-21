@@ -11,7 +11,7 @@
                         {% if product.manufacturer.media|sw_encode_media_url %}
                             <img src="{{ product.manufacturer.media|sw_encode_media_url }}"
                                  class="product-detail-manufacturer-logo align-self-start mb-2"
-                                 alt="{{ product.manufacturer.translated.name }}"/>
+                                 alt="{{ product.manufacturer.translated.name }}">
                         {% endif %}
                     {% endblock %}
                 </div>
@@ -30,10 +30,17 @@
                         {% endblock %}
 
                         {% block zen_page_product_detail_manufacturer_content_links %}
-                            {% if product.manufacturer.link %}
-                                <a class="btn btn-primary" href="{{ product.manufacturer.link }}"
+                            {# @deprecated tag:v6.8.0 - change to product.manufacturer.translated.link #}
+                            {% set manufacturerLink = product.manufacturer.translated.link ?? product.manufacturer.link %}
+
+                            {# ... @zenit - add missing protocol to manufacturer link, like shopware default #}
+                            {% set manufacturerLinkHasScheme = manufacturerLink matches '/^[a-zA-Z][a-zA-Z0-9+.-]*:/' or manufacturerLink starts with '/' %}
+                            {% set manufacturerLinkHref = manufacturerLink ? (manufacturerLinkHasScheme ? manufacturerLink : 'https://' ~ manufacturerLink) : '' %}
+
+                            {% if manufacturerLink %}
+                                <a class="btn btn-primary" href="{{ manufacturerLinkHref }}"
                                    role="button"
-                                   {% if '://' in product.manufacturer.link %}target="_blank" rel="noreferrer noopener"{% endif %}
+                                   {% if '://' in manufacturerLinkHref %}target="_blank" rel="noreferrer noopener"{% endif %}
                                    title="{{ product.manufacturer.translated.name }} - {{ 'zentheme.detail.manufacturerWebsite'|trans }}">
                                     {{ 'zentheme.detail.manufacturerWebsite'|trans }}
                                 </a>
@@ -47,7 +54,7 @@
 {% endblock %}
 
 {% block utilities_offcanvas_close_text %}
-    <h4 data-id="off-canvas-headline" class="offcanvas-title">
+    <span data-id="off-canvas-headline" class="h2 offcanvas-title">
         {{ 'zentheme.detail.tabsManufacturer'|trans|sw_sanitize }}
-    </h4>
+    </span>
 {% endblock %}

@@ -20,6 +20,7 @@ use Shopware\PayPalSDK\Struct\V1\Webhook\Event;
 use Shopware\PayPalSDK\Struct\V1\Webhook\Resource;
 use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\Payments\Payment;
 use Swag\PayPal\SwagPayPal;
+use Swag\PayPal\Util\CancellationPolicy;
 use Swag\PayPal\Webhook\Exception\ParentPaymentNotFoundException;
 use Swag\PayPal\Webhook\Exception\WebhookOrderTransactionInvalidIdException;
 use Swag\PayPal\Webhook\Exception\WebhookOrderTransactionNotFoundException;
@@ -57,6 +58,7 @@ abstract class AbstractWebhookHandler implements WebhookHandler
 
         $criteria = new Criteria();
         $criteria->addAssociation('order');
+        $criteria->addAssociation('stateMachineState');
         $criteria->addFilter(
             new EqualsFilter(
                 \sprintf('customFields.%s', SwagPayPal::ORDER_TRANSACTION_CUSTOM_FIELDS_PAYPAL_TRANSACTION_ID),
@@ -64,7 +66,7 @@ abstract class AbstractWebhookHandler implements WebhookHandler
             )
         );
         /** @var OrderTransactionEntity|null $orderTransaction */
-        $orderTransaction = $this->orderTransactionRepository->search($criteria, $context)->first();
+        $orderTransaction = $this->orderTransactionRepository->search($criteria, $context)->getEntities()->first();
 
         if ($orderTransaction === null) {
             throw new WebhookOrderTransactionNotFoundException(
@@ -83,7 +85,7 @@ abstract class AbstractWebhookHandler implements WebhookHandler
         if (!\is_array($customIdArray)) {
             $orderTransactionId = $customId;
         } else {
-            $orderTransactionId = $customIdArray['orderTransactionId'];
+            $orderTransactionId = $customIdArray['orderTransactionId'] ?? null;
         }
 
         if ($orderTransactionId === null) {
@@ -100,7 +102,7 @@ abstract class AbstractWebhookHandler implements WebhookHandler
         $criteria = new Criteria([$orderTransactionId]);
         $criteria->addAssociations(['order', 'stateMachineState']);
         /** @var OrderTransactionEntity|null $orderTransaction */
-        $orderTransaction = $this->orderTransactionRepository->search($criteria, $context)->first();
+        $orderTransaction = $this->orderTransactionRepository->search($criteria, $context)->getEntities()->first();
 
         if ($orderTransaction === null) {
             throw new WebhookOrderTransactionNotFoundException(
@@ -120,5 +122,10 @@ abstract class AbstractWebhookHandler implements WebhookHandler
         }
 
         return $state->getTechnicalName() !== $invalidStatus;
+    }
+
+    protected function isCancellationAllowed(OrderTransactionEntity $orderTransaction): bool
+    {
+        return CancellationPolicy::isAllowed($orderTransaction);
     }
 }

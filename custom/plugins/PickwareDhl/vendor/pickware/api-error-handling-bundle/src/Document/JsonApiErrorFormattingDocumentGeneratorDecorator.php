@@ -27,6 +27,7 @@ use Symfony\Component\HttpFoundation\Request;
  *
  * See https://github.com/pickware/shopware-plugins/issues/3888 and the PickwareDocumentGenerationResult for more.
  */
+// @phpstan-ignore class.extendsFinalByPhpDoc
 class JsonApiErrorFormattingDocumentGeneratorDecorator extends DocumentGenerator
 {
     public function __construct(
@@ -34,7 +35,7 @@ class JsonApiErrorFormattingDocumentGeneratorDecorator extends DocumentGenerator
         private readonly ErrorStashingService $errorStashingService,
     ) {}
 
-    public function readDocument(string $documentId, Context $context, string $deepLinkCode = '', string $fileType = PdfRenderer::FILE_EXTENSION): ?RenderedDocument
+    public function readDocument(string $documentId, Context $context, string $deepLinkCode = '', ?string $fileType = PdfRenderer::FILE_EXTENSION): ?RenderedDocument
     {
         return $this->decoratedInstance->readDocument($documentId, $context, $deepLinkCode, $fileType);
     }

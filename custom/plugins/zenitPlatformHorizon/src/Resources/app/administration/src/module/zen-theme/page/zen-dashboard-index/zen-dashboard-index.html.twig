@@ -1,0 +1,334 @@
+{% block zen_dashboard_index %}
+    <sw-page class="zen-dashboard-index">
+        {% block zen_dashboard_index_toolbar %}
+        <template #smart-bar-header>
+            <h2>
+                <img
+                    v-if="!!plugin.icon"
+                    class="sw-plugin-box__icon"
+                    :src="`data:image/png;base64, ${plugin.icon}`"
+                    alt=""
+                />
+                {{ plugin.label }}
+                <zen-badge v-if="!!plugin.version">{{ plugin.version }}</zen-badge>
+            </h2>
+        </template>
+
+        <template #smart-bar-actions>
+            <zen-update-button :plugin="plugin"></zen-update-button>
+        </template>
+        {% endblock %}
+
+        {% block zen_dashboard_index_content %}
+        <template #content>
+            <div class="sw-card-view">
+                <div class="sw-card-view__content">
+                    <sw-loader v-if="isLoading" />
+
+                    <div class="zen-dashboard">
+                        {% block zen_dashboard_index_areas %}
+                        {# @zenit - core areas: CMS Bundle, Studio, Customizer, Tools #}
+                        <section
+                            v-if="acl.can('theme.editor')"
+                            class="zen-dashboard-area"
+                            aria-labelledby="zen-dashboard-area-studio"
+                        >
+                            <header class="zen-dashboard-area__header">
+                                <mt-icon name="regular-wand-magic-sparkles" size="20" aria-hidden="true" />
+                                <div>
+                                    <h4 id="zen-dashboard-area-studio" class="zen-dashboard-area__title">{{ $tc('zen-theme-horizon.dashboard.sections.studio.title') }}</h4>
+                                    <p class="zen-dashboard-area__text">{{ $tc('zen-theme-horizon.dashboard.sections.studio.text') }}</p>
+                                </div>
+                            </header>
+                            <div class="zen-dashboard-area__tiles">
+                                <zen-card-choice
+                                    :title="$tc('zen-theme-horizon-wizard.general.menuItem')"
+                                    :text="$tc('zen-theme-horizon.dashboard.areas.wizard')"
+                                    @click="openRoute('zen.theme.horizon.wizard.index')"
+                                >
+                                    <template #art>
+                                            <span class="zen-art">
+                                                <span class="zen-art__tile zen-art__list" style="--l: 6%; --t: 28%; --w: 88%; --h: 44%; --r: -2deg; flex-direction: row; align-items: center; justify-content: center; gap: 4px">
+                                                    <span style="display: flex; flex: none; flex-direction: column; align-items: center; gap: 5px">
+                                                        <span style="display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #d8f5e2"><svg viewBox="0 0 24 24" width="12" height="12" fill="none"><path d="m6 12.5 4 4 8-9" stroke="#1f9d55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                                    </span>
+                                                    <span style="flex: 1; height: 2px; background: #e6e9ee"></span>
+                                                    <span style="display: flex; flex: none; flex-direction: column; align-items: center; gap: 5px">
+                                                        <span style="display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #e4eeff"><i style="width: 8px; height: 8px; box-sizing: border-box; border: 2px solid #1f6dff; border-radius: 50%"></i></span>
+                                                    </span>
+                                                    <span style="flex: 1; height: 2px; background: #e6e9ee"></span>
+                                                    <span style="display: flex; flex: none; flex-direction: column; align-items: center; gap: 5px">
+                                                        <span style="display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #eceef3"><i style="width: 8px; height: 8px; box-sizing: border-box; border: 2px solid #9aa0ab; border-radius: 50%"></i></span>
+                                                    </span>
+                                                </span>
+                                            </span>
+                                        </template>
+                                </zen-card-choice>
+
+                                <zen-card-choice
+                                    :title="$tc('zen-theme-horizon-demodata.start.config.title')"
+                                    :text="$tc('zen-theme-horizon-demodata.start.config.text')"
+                                    @click="openRoute('zen.theme.horizon.demodata.config')"
+                                >
+                                    <template #art>
+                                            <span class="zen-art">
+                                                <span class="zen-art__tile zen-art__page" style="--l: 2%; --t: 20%; --w: 32%; --h: 64%; --r: -8deg">
+                                                    <span class="zen-art__bar zen-art__bar--head"></span>
+                                                    <span class="zen-art__grid"><span></span><span></span></span>
+                                                </span>
+                                                <span class="zen-art__tile zen-art__page" style="--l: 66%; --t: 20%; --w: 32%; --h: 64%; --r: 8deg">
+                                                    <span class="zen-art__bar zen-art__bar--head"></span>
+                                                    <span class="zen-art__bar"></span><span class="zen-art__bar" style="width: 70%"></span><span class="zen-art__bar" style="width: 85%"></span>
+                                                </span>
+                                                <span class="zen-art__tile zen-art__page" style="--l: 31%; --t: 4%; --w: 38%; --h: 80%; --z: 3">
+                                                    <span class="zen-art__bar zen-art__bar--dark"></span>
+                                                    <span class="zen-art__hero" style="flex: 1.3"></span>
+                                                    <span class="zen-art__grid"><span></span><span></span></span>
+                                                </span>
+                                                <span class="zen-art__badge" style="--l: 56%; --t: 64%; --z: 4">
+                                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="m6 12.5 4 4 8-9" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                                </span>
+                                            </span>
+                                        </template>
+                                </zen-card-choice>
+
+                                <zen-card-choice
+                                    :title="$tc('zen-theme-horizon-demodata.start.demodata.title')"
+                                    :text="$tc('zen-theme-horizon-demodata.start.demodata.text')"
+                                    @click="openRoute('zen.theme.horizon.demodata.index')"
+                                >
+                                    <template #art>
+                                        <span class="zen-art">
+                                            <span class="zen-art__tile zen-art__page" style="--l: 8%; --t: 4%; --w: 60%; --h: 78%; --r: -3deg">
+                                                <span class="zen-art__bar zen-art__bar--head"></span>
+                                                <span class="zen-art__grid"><span></span><span></span></span>
+                                            </span>
+                                            <span class="zen-art__badge" style="--l: 4%; --t: 58%; --z: 4">
+                                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 6v11m0 0-5-5m5 5 5-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            </span>
+                                            <span class="zen-art__tile zen-art__product" style="--l: 56%; --t: 14%; --w: 26%; --r: 5deg; --z: 2">
+                                                <img :src="assetFilter('/zenitplatformhorizon/administration/static/img/wizard/products/wizard-designer-floor-lamp-02-detail.webp')" alt="">
+                                                <span class="zen-art__bar zen-art__bar--dark"></span>
+                                            </span>
+                                        </span>
+                                    </template>
+                                </zen-card-choice>
+                            </div>
+                        </section>
+
+                        <div class="zen-dashboard-area__row">
+                            <section
+                                v-if="acl.can('theme.editor') || acl.can('theme.creator')"
+                                class="zen-dashboard-area zen-dashboard-area--wide"
+                                aria-labelledby="zen-dashboard-area-customizer"
+                            >
+                                <header class="zen-dashboard-area__header">
+                                    <mt-icon name="regular-tools" size="20" aria-hidden="true" />
+                                    <div>
+                                        <h4 id="zen-dashboard-area-customizer" class="zen-dashboard-area__title">{{ $tc('zen-theme-horizon.dashboard.sections.customizer.title') }}</h4>
+                                        <p class="zen-dashboard-area__text">{{ $tc('zen-theme-horizon.dashboard.sections.customizer.text') }}</p>
+                                    </div>
+                                </header>
+                                <div class="zen-dashboard-area__tiles">
+                                    <zen-card-choice
+                                        v-if="acl.can('theme.editor')"
+                                        :title="$tc('zen-theme-horizon.dashboard.customizer.title')"
+                                        :text="$tc('zen-theme-horizon.dashboard.areas.customizer')"
+                                        @click="openRoute('sw.theme.manager.index')"
+                                    >
+                                        <template #art>
+                                            <span class="zen-art">
+                                                <span class="zen-art__tile zen-art__header" style="--l: 4%; --t: 6%; --w: 62%; --h: 38%; --r: -2deg">
+                                                    <span class="zen-art__bar zen-art__bar--dark" style="width: 26%"></span>
+                                                    <span class="zen-art__nav"><span></span><span></span><span></span></span>
+                                                </span>
+                                                <span class="zen-art__tile zen-art__type" style="--l: 58%; --t: 18%; --w: 22%; --r: 6deg; --z: 4">Aa</span>
+                                                <span class="zen-art__tile zen-art__palette" style="--l: 22%; --t: 50%; --w: 46%; --h: 38%; --r: 2deg; --z: 3">
+                                                    <span style="background: #c9b79c"></span><span style="background: #3f3f3d"></span><span style="background: #8c9a78"></span><span style="background: #d39a73"></span>
+                                                </span>
+                                            </span>
+                                        </template>
+                                    </zen-card-choice>
+
+                                    <zen-card-choice
+                                        v-if="acl.can('theme.creator')"
+                                        :title="$tc('zen-theme-horizon-childtheme.general.menuItem')"
+                                        :text="$tc('zen-theme-horizon.dashboard.areas.childTheme')"
+                                        @click="openRoute('zen.theme.horizon.childtheme.index')"
+                                    >
+                                        <template #art>
+                                            <span class="zen-art">
+                                                <span class="zen-art__tile zen-art__themecard" style="--l: 8%; --t: 8%; --w: 36%; --h: 82%; --r: -3deg">
+                                                    <span class="zen-art__hero"></span>
+                                                    <span class="zen-art__meta"><i class="is-active"></i><b></b></span>
+                                                </span>
+                                                <span class="zen-art__link" style="--l: 46%; --t: 38%"><mt-icon name="regular-long-arrow-right" size="14" /></span>
+                                                <span class="zen-art__tile zen-art__themecard" style="--l: 56%; --t: 12%; --w: 36%; --h: 78%; --r: 3deg; --z: 2">
+                                                    <span class="zen-art__hero zen-art__hero--new"><span class="zen-art__plus"></span></span>
+                                                    <span class="zen-art__meta"><i></i><b></b></span>
+                                                </span>
+                                            </span>
+                                        </template>
+                                    </zen-card-choice>
+                                </div>
+                            </section>
+
+                            <section
+                                v-if="acl.can('cms.viewer')"
+                                class="zen-dashboard-area zen-dashboard-area--featured"
+                                aria-labelledby="zen-dashboard-area-cms"
+                            >
+                                <header class="zen-dashboard-area__header">
+                                    <mt-icon name="regular-view-grid" size="20" aria-hidden="true" />
+                                    <div>
+                                        <h4 id="zen-dashboard-area-cms" class="zen-dashboard-area__title">{{ $tc('zen-theme-horizon.dashboard.sections.cms.title') }}</h4>
+                                        <p class="zen-dashboard-area__text">{{ $tc('zen-theme-horizon.dashboard.sections.cms.text') }}</p>
+                                    </div>
+                                </header>
+                                <div class="zen-dashboard-area__tiles">
+                                    <zen-card-choice
+                                        :title="$tc('sw-cms.general.mainMenuItemGeneral')"
+                                        :text="$tc('zen-theme-horizon.dashboard.areas.cms')"
+                                        @click="openRoute('sw.cms.index')"
+                                    >
+                                        <template #art>
+                                                <span class="zen-art">
+                                                    <span class="zen-art__tile zen-art__product" style="--l: 8%; --t: 18%; --w: 34%; --r: -5deg">
+                                                        <img :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/preview-small-4.webp')" alt="" style="aspect-ratio: 4 / 3">
+                                                    </span>
+                                                    <span class="zen-art__tile zen-art__product" style="--l: 32%; --t: 0%; --w: 54%; --r: 2deg; --z: 2">
+                                                        <span style="position: relative; display: block">
+                                                            <img :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/preview-small-1.webp')" alt="" style="aspect-ratio: 24 / 9">
+                                                            <span style="display: flex; position: absolute; top: 50%; align-items: center; justify-content: center; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25); left: 4px"><svg viewBox="0 0 24 24" width="8" height="8" fill="none"><path d="m15 6-6 6 6 6" stroke="#3f3f3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                                            <span style="display: flex; position: absolute; top: 50%; align-items: center; justify-content: center; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25); right: 4px"><svg viewBox="0 0 24 24" width="8" height="8" fill="none"><path d="m9 6 6 6-6 6" stroke="#3f3f3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                                        </span>
+                                                        <span style="display: flex; justify-content: center; gap: 3px">
+                                                            <i style="width: 12px; height: 4px; border-radius: 2px; background: #3f3f3d"></i>
+                                                            <i style="width: 4px; height: 4px; border-radius: 2px; background: #b8c4d4"></i>
+                                                            <i style="width: 4px; height: 4px; border-radius: 2px; background: #b8c4d4"></i>
+                                                        </span>
+                                                    </span>
+                                                </span>
+                                            </template>
+                                    </zen-card-choice>
+                                </div>
+                            </section>
+                        </div>
+
+                        <section
+                            class="zen-dashboard-area"
+                            aria-labelledby="zen-dashboard-area-tools"
+                        >
+                            <header class="zen-dashboard-area__header">
+                                <mt-icon name="regular-cog" size="20" aria-hidden="true" />
+                                <div>
+                                    <h4 id="zen-dashboard-area-tools" class="zen-dashboard-area__title">{{ $tc('zen-theme-horizon.dashboard.sections.tools.title') }}</h4>
+                                    <p class="zen-dashboard-area__text">{{ $tc('zen-theme-horizon.dashboard.sections.tools.text') }}</p>
+                                </div>
+                            </header>
+                            <div class="zen-dashboard-area__tiles">
+                                <zen-card-choice
+                                    v-if="acl.can('theme.editor')"
+                                    :title="$tc('zen-theme-horizon-backup.general.menuItem')"
+                                    :text="$tc('zen-theme-horizon.dashboard.areas.backup')"
+                                    @click="openRoute('zen.theme.horizon.backup.index')"
+                                >
+                                    <template #art>
+                                        <span class="zen-art">
+                                            <span class="zen-art__tile zen-art__tile--tint" style="--l: 20%; --t: 24%; --w: 58%; --h: 32%; --r: 2deg; --z: 2; background: #dde3ea"></span>
+                                            <span class="zen-art__tile zen-art__doc" style="--l: 18%; --t: 44%; --w: 62%; --h: 40%; --r: -1deg; --z: 3">
+                                                <span class="zen-art__bar zen-art__bar--dark"></span><span class="zen-art__bar"></span>
+                                            </span>
+                                            <span class="zen-art__badge" style="--l: 72%; --t: 62%; --z: 4">
+                                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 6v11m0 0-5-5m5 5 5-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            </span>
+                                        </span>
+                                    </template>
+                                </zen-card-choice>
+
+                                <zen-card-choice
+                                    v-if="acl.can('media.viewer')"
+                                    :title="$tc('zen-theme-horizon-font.general.menuItem')"
+                                    :text="$tc('zen-theme-horizon.dashboard.areas.font')"
+                                    @click="openRoute('zen.theme.horizon.font.index')"
+                                >
+                                    <template #art>
+                                        <span class="zen-art">
+                                            <span class="zen-art__tile zen-art__type" style="--l: 18%; --t: 12%; --w: 30%; --r: -6deg; font-family: Georgia, serif">Aa</span>
+                                            <span class="zen-art__tile zen-art__type" style="--l: 44%; --t: 22%; --w: 30%; --r: 5deg; --z: 2">Aa</span>
+                                            <span class="zen-art__badge" style="--l: 66%; --t: 60%; --z: 4">
+                                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 18V7m0 0-5 5m5-5 5 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            </span>
+                                        </span>
+                                    </template>
+                                </zen-card-choice>
+
+                                <zen-card-choice
+                                    :title="$tc('zen-theme-horizon.dashboard.docs.title')"
+                                    external
+                                    :text="$tc('zen-theme-horizon.dashboard.docs.text')"
+                                    @click="openLink($t('zen-theme-horizon.support.docsUrl'))"
+                                >
+                                    <template #art>
+                                        <span class="zen-art">
+                                            <span class="zen-art__tile zen-art__doc" style="--l: 22%; --t: 8%; --w: 28%; --h: 82%; --r: -7deg">
+                                                <span class="zen-art__hero"></span><span class="zen-art__bar" style="width: 70%"></span>
+                                            </span>
+                                            <span class="zen-art__tile zen-art__doc" style="--l: 38%; --t: 12%; --w: 32%; --h: 80%; --r: 3deg; --z: 2">
+                                                <span class="zen-art__bar zen-art__bar--dark" style="width: 45%"></span><span class="zen-art__bar"></span><span class="zen-art__bar" style="width: 88%"></span><span class="zen-art__bar" style="width: 52%"></span>
+                                            </span>
+                                            <span class="zen-art__badge" style="--l: 70%; --t: 58%; --z: 3">
+                                                <mt-icon name="regular-search" size="16" />
+                                            </span>
+                                        </span>
+                                    </template>
+                                </zen-card-choice>
+
+                                <zen-card-choice
+                                    v-if="acl.can('theme.editor')"
+                                    :title="$tc('zen-theme-horizon.changelog.title')"
+                                    :text="$tc('zen-theme-horizon.dashboard.changelog.text')"
+                                    @click="openRoute('zen.theme.horizon.changelog.index')"
+                                >
+                                    <template #art>
+                                        <span class="zen-art">
+                                            <span class="zen-art__tile zen-art__list" style="--l: 16%; --t: 8%; --w: 58%; --h: 42%">
+                                                <span class="zen-art__row is-strong"><i></i><b style="width: 78%"></b></span>
+                                                <span class="zen-art__row"><i></i><b style="width: 58%"></b></span>
+                                            </span>
+                                            <span class="zen-art__tile zen-art__list" style="--l: 16%; --t: 52%; --w: 58%; --h: 36%; --z: 2">
+                                                <span class="zen-art__row"><i></i><b style="width: 70%"></b></span>
+                                            </span>
+                                        </span>
+                                    </template>
+                                </zen-card-choice>
+                            </div>
+                        </section>
+                        {% endblock %}
+
+                        {% block zen_dashboard_index_footer %}
+                        <div class="zen-dashboard-footer">
+                            <p class="zen-dashboard-footer__text">{{ $tc('zen-theme-horizon.general.footerText') }}</p>
+                            <a
+                                v-if="!!plugin.translated && !!plugin.translated.manufacturerLink"
+                                class="zen-dashboard-footer__logo"
+                                :href="plugin.translated.manufacturerLink"
+                                rel="noopener"
+                                @click.prevent="openLink(plugin.translated.manufacturerLink)"
+                            >
+                                <img
+                                    :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                                    width="22"
+                                    height="24"
+                                    alt="Zenit Design"
+                                >
+                            </a>
+                        </div>
+                        {% endblock %}
+                    </div>
+                </div>
+            </div>
+        </template>
+        {% endblock %}
+    </sw-page>
+{% endblock %}

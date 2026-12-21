@@ -3,16 +3,16 @@ Navigation dropdown
 ==============================================
 Styling for navigation dropdown which opens on hover over the main navigation.
 */
-.main-navigation-item.dropdown {
-    $flyout-full-width: if($zen-flyout-navigation-full-width == 1 and $zen-layout-padding-right == 0 and $zen-layout-padding-left == 0, true, false);
-    // Defines the visual mode of the flyout:
-    // 'attached' → seamlessly docked to the main navigation (no border radius, no spacing)
-    // 'floating' → detached dropdown style with border radius and spacing
-    $flyout-attached: $zen-layout-element-radius == 0 or
-                      ($flyout-full-width == true and $zen-header-style != "single-line") or
-                      ($flyout-full-width == true and $zen-header-style == "single-line" and $zen-layout-style != "full-width-boxed") or
-                      ($flyout-full-width == false and $zen-header-style != "single-line" and $zen-layout-style != "full-width-boxed");
 
+// Defines the visual mode of the flyout:
+// 'attached' → seamlessly docked to the main navigation (no border radius, no spacing)
+// 'floating' → detached dropdown style with border radius and spacing
+$flyout-attached: $zen-layout-element-radius == 0 or
+                  ($zen-flyout-navigation-full-width == 1 and $zen-header-style != "single-line") or
+                  ($zen-flyout-navigation-full-width == 1 and $zen-header-style == "single-line" and $zen-layout-style != "full-width-boxed") or
+                  ($zen-flyout-navigation-full-width == 0 and $zen-header-style != "single-line" and $zen-layout-style != "full-width-boxed");
+
+.main-navigation-item.dropdown {
     .dropdown-menu {
         --#{$prefix}dropdown-min-width: 12rem;
         --#{$prefix}dropdown-padding-x: .5rem;
@@ -50,7 +50,7 @@ Styling for navigation dropdown which opens on hover over the main navigation.
         } @else if $zen-dropdown-navigation-animation == "fade" {
             @extend .zen-fade-in-fwd;
         } @else if $zen-dropdown-navigation-animation == "bounce" {
-            @extend .zen-bounce-in-top;
+            @extend .zen-bounce-in-bottom;
         }
     }
 
@@ -59,7 +59,7 @@ Styling for navigation dropdown which opens on hover over the main navigation.
         > .navigation-badge {
             background: var(--#{$prefix}dropdown-color);
             color: var(--#{$prefix}dropdown-bg);
-            @include border-radius(var(--#{$prefix}dropdown-border-radius));
+            @include border-radius($zen-layout-button-radius * 1px);
         }
     }
 }
@@ -84,8 +84,11 @@ Styling for navigation dropdown which opens on hover over the main navigation.
     }
 
     // unfolding sub items
+    // .is-touch-open is toggled by ZenNavbarPlugin for touch devices, which have no
+    // :hover state to rely on (see zen-navbar.plugin.js _bindTouchToggle)
     &:hover,
-    &:focus-within {
+    &:focus-within,
+    &.is-touch-open {
         > .dropdown-menu {
             display: block;
             visibility: visible;
@@ -131,7 +134,7 @@ Styling for navigation dropdown which opens on hover over the main navigation.
 
     @if $zen-dropdown-navigation-extern-link-icon  == 1 {
         &[target=_blank] {
-            span:not(.badge)::after {
+            > span:not(.badge, .navigation-dropdown-link-icon)::after {
                 content: "";
                 display: inline-block;
                 width: .715em;

@@ -1,0 +1,11 @@
+id: 67cb2513876a49c0a5cbb6c51397a85c
+version_upgrade: patch
+message:
+  de: Mails mit Rücksendeetiketten verwenden den Namen des Verkaufskanals als Absendernamen, wie die Mails von Shopware. Ein in der Administration angepasster Absendername bleibt unverändert.
+  en: Return label mails use the sales channel name as the sender name, like the Shopware mails. A sender name customised in the administration remains unchanged.
+modules:
+  - shipping-labels
+  - returns
+  - email
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17293

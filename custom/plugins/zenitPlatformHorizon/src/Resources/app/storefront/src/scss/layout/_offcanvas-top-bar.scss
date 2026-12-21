@@ -87,16 +87,15 @@ The top bar contains e.g. the language switcher, the currency switcher and the s
 
     .top-bar-nav-btn {
         &.btn {
-            width: 100%;
-            color: $zen-top-bar-bg;
-            background: $zen-top-bar-color;
+            --#{$prefix}btn-color: #{$zen-top-bar-bg};
+            --#{$prefix}btn-hover-color: #{$zen-top-bar-hover-bg};
+            --#{$prefix}btn-active-color: #{$zen-top-bar-hover-bg};
+            --#{$prefix}btn-bg: #{$zen-top-bar-color};
+            --#{$prefix}btn-hover-bg: #{$zen-top-bar-hover-color};
+            --#{$prefix}btn-active-bg: #{$zen-top-bar-hover-color};
             @include button-size($btn-padding-y, $btn-padding-x, $btn-font-size, $btn-border-radius);
+            width: 100%;
             justify-content: center;
-
-            &:hover {
-                color: $zen-top-bar-hover-bg;
-                background: $zen-top-bar-hover-color;
-            }
         }
     }
 

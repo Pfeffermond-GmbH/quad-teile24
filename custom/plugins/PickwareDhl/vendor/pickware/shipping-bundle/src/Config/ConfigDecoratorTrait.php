@@ -32,6 +32,9 @@ trait ConfigDecoratorTrait
         $this->config = $config;
     }
 
+    /**
+     * @param array<string, mixed> $rawConfig
+     */
     public static function fromArray(array $rawConfig): self
     {
         return new self(new Config(self::CONFIG_DOMAIN, $rawConfig));

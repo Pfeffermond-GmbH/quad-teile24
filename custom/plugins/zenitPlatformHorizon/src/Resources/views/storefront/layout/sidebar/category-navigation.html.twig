@@ -5,7 +5,7 @@
 {% set navigationModeDefault = navigationMode != 'expandable' %}
 {% set activeResult = shopware.navigation %}
 
-{# shopware-block: b001a9ed2c8fd5dc8900450987e4c84d549c80d82bc884ba27bafacf689f6142@v6.7.2.0 #}
+{# shopware-block: 03eb6e73009cccfbc4009f4689ec73ffb5390ed0de65b738e4aa41b5bbe88bb0@v6.7.12.1 #}
 {% block layout_navigation_categories_list %}
     {# ... @zenit - add .collapse, .show and id attribute #}
     {% if navigationTree %} {# ... @zenit - add query to prevent empty category-navigation with border-color #}
@@ -26,13 +26,13 @@
                 {% set categoryLinkNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
 
                 {% if categoryType == 'link' %}
-                    {% if category.linkType == 'external' and category.externalLink == app.request.get('sw-storefront-url') ~ app.request.get('sw-original-request-uri') %}
+                    {% if category.translated.linkType == 'external' and category.translated.externalLink == app.request.get('sw-storefront-url') ~ app.request.get('sw-original-request-uri') %}
                         {% set isActive = true %}
-                    {% elseif category.linkType == 'category' and category.internalLink in activeId %}
+                    {% elseif category.translated.linkType == 'category' and category.translated.internalLink in activeId %}
                         {% set isActive = true %}
-                    {% elseif category.linkType == 'product' and category.internalLink == page.product.id %}
+                    {% elseif category.translated.linkType == 'product' and category.translated.internalLink == page.product.id %}
                         {% set isActive = true %}
-                    {% elseif category.linkType == 'landing_page' and category.internalLink == page.landingPage.id %}
+                    {% elseif category.translated.linkType == 'landing_page' and category.translated.internalLink == page.landingPage.id %}
                         {% set isActive = true %}
                     {% endif %}
                 {% else %}
@@ -41,7 +41,7 @@
                     {% endif %}
                 {% endif %}
 
-                {# shopware-block: 782524a6d6b49321d8d5be3ab9fdd08e2df7708a2f4b87144b33e2b92066daf6@v6.7.2.0 #}
+                {# shopware-block: 6ff6de6bce19df50c03a7eebdc684f498d998b83b2c60446ddbd8fa02c1c23d1@v6.7.12.1 #}
                 {% block layout_navigation_categories_list_entry %}
                     <li class="category-navigation-entry">
                         {% if (categoryId in activeId) or (categoryId in activeResult.pathIdList) %}
@@ -73,12 +73,13 @@
                                     {% endblock %}
                                 {% endblock %}
                             {% else %}
-                                {# shopware-block: bb8cc65a22abdaf637dd967b96e6ef5f14afb408ab885560462fd558c4e67148@v6.7.2.0 #}
+                                {# shopware-block: 7a22c809255629cf631581a39397941e45c464c0f93c9082251f4e13cac8dce7@v6.7.12.1 #}
                                 {% block layout_navigation_categories_link_children %}
                                     {# ... @zenit - add .has-children #}
                                     <a class="category-navigation-link{% if isActive %} is-active{% endif %}{% if categoryId in activeResult.pathIdList %} in-path{% endif %}{% if item.children %} has-children{% endif %} is-expanded"
                                        id="item-{{ categoryId }}"
                                        href="{{ categoryUrl }}"
+                                       {% if categoryId is same as(activeId) %}aria-current="page"{% endif %}
                                        {% if categoryLinkNewTab %}target="_blank"{% endif %}>
 
                                         {# ... @zenit - add category icon media #}
@@ -151,12 +152,13 @@
                                     {% endblock %}
                                 {% endblock %}
                             {% else %}
-                                {# shopware-block: a8f8805847da7a693051846c6e6d2be15b34aef3576404981bc7dee37a823bb0@v6.6.10.1 #}
+                                {# shopware-block: c7df993f1f1307a98a173d527519db8090e18bd3413de5eaafea8802cc5cddea@v6.7.12.1 #}
                                 {% block layout_navigation_categories_link %}
                                     {# ... @zenit - add .has-children #}
                                     <a class="category-navigation-link{% if isActive %} is-active{% endif %}{% if item.children %} has-children{% endif %}"
                                        id="item-{{ categoryId }}"
                                        href="{{ categoryUrl }}"
+                                       {% if categoryId is same as(activeId) %}aria-current="page"{% endif %}
                                        {% if categoryLinkNewTab %}target="_blank"{% endif %}>
 
                                         {# ... @zenit - add category icon media #}

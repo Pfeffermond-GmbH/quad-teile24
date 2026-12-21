@@ -19,7 +19,8 @@
                                     media: documentMedia,
                                     attributes: {
                                         alt: (documentMedia.translated.alt|default(documentMedia.fileName)),
-                                        title: (documentMedia.translated.title|default(documentMedia.fileName))
+                                        title: (documentMedia.translated.title|default(documentMedia.fileName)),
+                                        class: 'img-fluid'
                                     }
                                 } %}
                             {% endblock %}

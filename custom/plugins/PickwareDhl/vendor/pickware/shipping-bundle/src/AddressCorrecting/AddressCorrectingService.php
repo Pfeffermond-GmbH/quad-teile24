@@ -13,10 +13,15 @@ namespace Pickware\ShippingBundle\AddressCorrecting;
 
 use InvalidArgumentException;
 use Pickware\ShippingBundle\Shipment\Address;
+use Symfony\Component\DependencyInjection\Attribute\AutowireIterator;
 
 class AddressCorrectingService
 {
+    /**
+     * @param iterable<AddressCorrecting> $addressCorrections
+     */
     public function __construct(
+        #[AutowireIterator('pickware_shipping_bundle.address_correcting')]
         private readonly iterable $addressCorrections,
     ) {
         foreach ($this->addressCorrections as $addressCorrection) {

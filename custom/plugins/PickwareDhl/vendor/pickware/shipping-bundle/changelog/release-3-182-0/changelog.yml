@@ -1,0 +1,24 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.182.0
+released-at: '2026-08-06'
+entries:
+  - id: 36915be35d8c4f63bd8f549bcc9db3ba
+    version_upgrade: minor
+    title:
+      de: Mehrere Retouren-Etiketten per MCP
+      en: Several return labels via MCP
+    message:
+      de: Es ist jetzt möglich, per MCP mehrere Retouren-Etiketten für eine Bestellung zu erstellen.
+      en: It is now possible to create several return labels for an order via MCP.
+    modules:
+      - pickware-ai
+      - shipping-labels
+      - returns
+  - id: 6fb538e3233a44bda28f40bfdc1c8cfc
+    version_upgrade: patch
+    message:
+      de: Verbessert die Stabilität beim Verbinden von KI-Assistenten.
+      en: Improves the stability of connecting AI assistants.
+    modules:
+      - general

@@ -11,7 +11,8 @@ declare(strict_types=1);
 
 namespace Pickware\PickwareDhl\Api\Services;
 
-use InvalidArgumentException;
+use Pickware\PickwareDhl\Adapter\DhlAdapterException;
+use Pickware\ShippingBundle\CarrierConfiguration\Description\TranslatedText;
 
 class PreferredNeighbourServiceOption extends AbstractShipmentOrderOption
 {
@@ -22,15 +23,19 @@ class PreferredNeighbourServiceOption extends AbstractShipmentOrderOption
     public function __construct(string $preferredNeighbour)
     {
         if (mb_strlen($preferredNeighbour) > self::MAX_LENGTH) {
-            throw new InvalidArgumentException(sprintf(
-                'The value for the preferred neighbour service should not be longer than %s characters.',
+            throw DhlAdapterException::serviceValueTooLong(
+                new TranslatedText(german: 'Wunschnachbar', english: 'Preferred neighbour'),
                 self::MAX_LENGTH,
-            ));
+                mb_strlen($preferredNeighbour),
+            );
         }
 
         $this->preferredNeighbour = $preferredNeighbour;
     }
 
+    /**
+     * @param array<string, mixed> $shipmentOrderArray
+     */
     public function applyToShipmentArray(array &$shipmentOrderArray): void
     {
         if (!isset($shipmentOrderArray['services'])) {

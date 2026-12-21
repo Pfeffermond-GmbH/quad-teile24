@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Pickware\PickwareDhl\Account;
 
 use JsonSerializable;
+use stdClass;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
 #[Exclude]
@@ -33,6 +34,16 @@ class DhlContractData implements JsonSerializable
         $this->bookedProducts = $bookedProducts;
     }
 
+    public static function createFromMyAccountApi(stdClass $response): self
+    {
+        $bookedProducts = DhlContractDataBookedProduct::createFromMyAccountApi($response);
+
+        return new self(
+            count($bookedProducts) > 0 ? mb_substr($bookedProducts[0]->getBillingNumbers()[0], 0, 10) : '',
+            $bookedProducts,
+        );
+    }
+
     public function getCustomerNumber(): string
     {
         return $this->customerNumber;
@@ -46,6 +57,9 @@ class DhlContractData implements JsonSerializable
         return $this->bookedProducts;
     }
 
+    /**
+     * @return array{customerNumber: string, bookedProducts: DhlContractDataBookedProduct[]}
+     */
     public function jsonSerialize(): array
     {
         return [

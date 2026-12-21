@@ -24,6 +24,12 @@
     overflow: initial; // needed to display search suggest list
 }
 
+// zenit marquee block
+.cms-block-zen-marquee {
+    padding-left: 0;
+    padding-right: 0;
+}
+
 // reset margin, because we are using cms-row and row gutters
 .cms-block-image-simple-grid {
     .left-top {
@@ -97,10 +103,13 @@
 .cms-element-manufacturer-logo {
     .cms-image-container.is-standard {
         img {
-            max-width: px($zen-manufacturer-logo-height-mobile);
+            width: auto;
+            height: 100px;
+            max-width: px($zen-manufacturer-logo-width-mobile);
+            object-fit: contain;
 
             @include media-breakpoint-up(lg) {
-                max-width: px($zen-manufacturer-logo-height);
+                max-width: px($zen-manufacturer-logo-width);
             }
         }
     }

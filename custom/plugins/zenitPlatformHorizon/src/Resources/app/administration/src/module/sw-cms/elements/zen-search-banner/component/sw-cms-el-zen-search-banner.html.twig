@@ -1,15 +1,15 @@
-{% block sw_cms_el_zen_search_banner %}
+{% block sw_cms_element_zen_search_banner %}
     <div
         class="sw-cms-el-zen-search-banner"
         :style="horizontalAlign"
     >
         <div
             class="sw-cms-el-zen-search-banner__container"
-            :class="displayModeClass"
+            :class="[displayModeClass, shadowClass]"
             :style="elemStyles"
         >
-            {% block sw_cms_el_zen_search_banner_content %}
-                {% block sw_cms_el_zen_search_banner_content_img %}
+            {% block sw_cms_element_zen_search_banner_content %}
+                {% block sw_cms_element_zen_search_banner_content_img %}
                     <div
                         class="sw-cms-el-zen-search-banner__image-container"
                         :class="displayModeClass"
@@ -33,7 +33,7 @@
                     </div>
                 {% endblock %}
 
-                {% block sw_cms_el_zen_search_banner_content_overlay %}
+                {% block sw_cms_element_zen_search_banner_content_overlay %}
                     <div
                         class="sw-cms-el-zen-search-banner__overlay"
                         v-if="element.config.overlay.value"
@@ -42,7 +42,7 @@
                     </div>
                 {% endblock %}
 
-                {% block sw_cms_el_zen_search_banner_content_text_before %}
+                {% block sw_cms_element_zen_search_banner_content_text_before %}
                     <div
                         class="sw-cms-el-zen-search-banner__content-container"
                         :class="displayModeClass"
@@ -58,7 +58,7 @@
                                 v-html="$sanitize(textBeforeDemoValue)"
                             ></div>
                             <sw-text-editor
-                                v-else
+                                v-else-if="!feature.isActive('METEOR_TEXT_EDITOR')"
                                 v-model:value="element.config.textBefore.value"
                                 :class="textBeforeEditorClasses"
                                 :disabled="disabled"
@@ -69,6 +69,15 @@
                                 :custom-buttons="customTextEditorButtons"
                                 @blur="onBlurTextBefore"
                                 @update:value="onInputTextBefore"
+                            />
+                            <mt-text-editor
+                                v-else
+                                :model-value="element.config.textBefore.value"
+                                :class="textBeforeEditorClasses"
+                                :custom-buttons="customTextEditorButtons"
+                                is-inline-edit
+                                :style="editorStyles"
+                                @update:model-value="onInputTextBefore"
                             />
                             <div class="search-input-group input-group">
                                 <input
@@ -100,7 +109,7 @@
                                 v-html="$sanitize(textAfterDemoValue)"
                             ></div>
                             <sw-text-editor
-                                v-else
+                                v-else-if="!feature.isActive('METEOR_TEXT_EDITOR')"
                                 v-model:value="element.config.textAfter.value"
                                 :class="textAfterEditorClasses"
                                 :disabled="disabled"
@@ -111,6 +120,15 @@
                                 :custom-buttons="customTextEditorButtons"
                                 @blur="onBlurTextAfter"
                                 @update:value="onInputTextAfter"
+                            />
+                            <mt-text-editor
+                                v-else
+                                :model-value="element.config.textAfter.value"
+                                :class="textAfterEditorClasses"
+                                :custom-buttons="customTextEditorButtons"
+                                is-inline-edit
+                                :style="editorStyles"
+                                @update:model-value="onInputTextAfter"
                             />
                         </div>
                     </div>

@@ -13,9 +13,14 @@ namespace Pickware\ShopwareExtensionsBundle\StateTransitioning;
 
 use Pickware\DalBundle\EntityManager;
 use Shopware\Core\Checkout\Order\Aggregate\OrderDelivery\OrderDeliveryDefinition;
+use Shopware\Core\Checkout\Order\Aggregate\OrderDelivery\OrderDeliveryEntity;
 use Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionDefinition;
+use Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionEntity;
 use Shopware\Core\Checkout\Order\OrderDefinition;
+use Shopware\Core\Checkout\Order\OrderEntity;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Shopware\Core\System\StateMachine\Aggregation\StateMachineTransition\StateMachineTransitionEntity;
 use Shopware\Core\System\StateMachine\Exception\IllegalTransitionException;
 use Shopware\Core\System\StateMachine\StateMachineRegistry;
@@ -154,6 +159,8 @@ class StateTransitionService
     /**
      * Helper function to reduce code duplication. Therefore, it works only for order state, order delivery state, order
      * transaction state. This is because we assume association names, getter functions and property names.
+     *
+     * @param class-string<EntityDefinition<Entity>> $classDefinitionName
      */
     private function ensureState(
         string $entityId,
@@ -162,6 +169,7 @@ class StateTransitionService
         string $desiredStateTechnicalName,
         Context $context,
     ): void {
+        /** @var OrderEntity|OrderDeliveryEntity|OrderTransactionEntity $entity */
         $entity = $this->entityManager->getByPrimaryKey(
             $classDefinitionName,
             $entityId,

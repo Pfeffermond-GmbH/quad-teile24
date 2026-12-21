@@ -1,0 +1,13 @@
+id: c31b0bc695e642d1ae3b60631b2b95bf
+version_upgrade: minor
+title:
+  de: Text- und Tabellendateien für Pickware AI
+  en: Text and spreadsheet files for Pickware AI
+message:
+  de: 'Neben Bildern und PDFs kannst Du einer Unterhaltung mit Pickware AI auch Text- und Tabellendateien anhängen: TXT, Markdown, CSV, TSV, JSON, XML und XLSX. Solche Dateien dürfen bis zu 256 KB groß sein, Bilder und PDFs weiterhin bis zu 10 MB.'
+  en: 'Besides images and PDFs, you can attach text and spreadsheet files to a Pickware AI conversation: TXT, Markdown, CSV, TSV, JSON, XML and XLSX. Such files can be up to 256 KB, images and PDFs up to 10 MB as before.'
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/pickware-ai/issues/439
+origin: ai-bundle 1.147.0

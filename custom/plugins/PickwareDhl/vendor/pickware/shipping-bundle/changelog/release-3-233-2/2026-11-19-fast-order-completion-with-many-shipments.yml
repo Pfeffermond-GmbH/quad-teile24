@@ -1,0 +1,7 @@
+id: 6a95f2efa3544d2eaeb1314708212777
+version_upgrade: patch
+message:
+  de: Bestellabschlüsse sind in Shops mit vielen Sendungen wieder so schnell wie gewohnt.
+  en: In shops with many shipments, orders are completed as quickly as usual again.
+modules:
+  - orders

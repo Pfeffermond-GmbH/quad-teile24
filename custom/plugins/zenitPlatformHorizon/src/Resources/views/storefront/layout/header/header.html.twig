@@ -1,46 +1,67 @@
 {% sw_extends '@Storefront/storefront/layout/header/header.html.twig' %}
 
-{# shopware-block: f663cd213f57eff8d6fb4bde1deddd3ed431c3728bcdcb8d16fb37082fe5872e@v6.7.1.0 #}
+{% set iconSize = (theme_config('zen-shop-navigation-icon-size') ? theme_config('zen-shop-navigation-icon-size') : 'md') %}
+{% set topBarStyle = theme_config('zen-top-bar-style') %}
+{% set serviceNavigation = context.context.extensions['zenitPlatformHorizon'].serviceNavigation ?? context.context.extensions['horizonServiceNavigation'] %}
+{% set topBarServiceNavigation = theme_config('zen-top-bar-service-navigation') and (serviceNavigation.children is defined ? serviceNavigation.children : serviceNavigation) is not empty %}
+{% set topBarLanguages = header.languages.count > 1 %}
+{% set topBarCurrencies = header.currencies.count > 1 %}
+{% set topBarMarketing = config('zenitPlatformHorizon.config.marketingActive') %}
+{% set isTwoLineHeader = theme_config('zen-header-style') == 'two-line' %}
+
+{# ... @zenit - should we show top bar? #}
+{% set showTopBar = true %}
+{# ... @zenit - hide top bar if theme config value is hidden #}
+{% if topBarStyle === 'hidden' %}
+    {% set showTopBar = false %}
+{% endif %}
+
+{# ... @zenit - show top bar if any of this content has to be shown #}
+{% if topBarLanguages or topBarCurrencies or topBarServiceNavigation or topBarMarketing %}
+    {% set showTopBar = true %}
+{% endif %}
+
+{# ... @zenit - hide top bar if header mode is two-line #}
+{# ... @zenit - Note: header content will be displayed in shop navigation #}
+{% if isTwoLineHeader and not topBarMarketing %}
+    {% set showTopBar = false %}
+{% endif %}
+
+{# ... @zenit - should we show top bar as offcanvas? #}
+{% set showTopBarOffcanvas = false %}
+{# ... @zenit - show top bar as offcanvas element if theme config value is offcanvas #}
+{% if topBarStyle === 'offcanvas' %}
+    {% set showTopBarOffcanvas = true %}
+{% endif %}
+
+{# ... @zenit - show top bar as offcanvas element if top bar is hidden but we have to display important content #}
+{% if topBarStyle === 'hidden' and showTopBar === true %}
+    {% set showTopBarOffcanvas = true %}
+{% endif %}
+
+{# shopware-block: 3537a73ef99a4307d6f5839e87c59f1eb988f9e232c519ed985c4332cf07d1c1@v6.7.8.0 #}
 {% block layout_header %}
-    {% set topBarStyle = theme_config('zen-top-bar-style') %}
-    {% if theme_config('zen-top-bar-style') == 'hidden' and (header.languages.count > 1 or header.currencies.count > 1 or config('zenitPlatformHorizon.config.marketingActive')) %}
-        {% set topBarStyle = 'hidden' %}
-    {% else %}
-        {% set topBarStyle = theme_config('zen-top-bar-style') %}
-    {% endif %}
-
-    {% set iconSize = (theme_config('zen-shop-navigation-icon-size') ? theme_config('zen-shop-navigation-icon-size') : 'md') %}
-
     {# shopware-block: 27389d4da9d663d3d3b168577131de282e5736c5b7152fc05ea2c9a891d7ea66@v6.6.6.1 #}
     {% block layout_top_bar %}
-        {% if topBarStyle is same as('offcanvas') %}
-            {% if theme_config('zen-header-style') != 'two-line' or (theme_config('zen-header-style') == 'two-line' and config('zenitPlatformHorizon.config.marketingActive')) %}
-                <div class="d-none js-top-bar-offcanvas-initial-content">
-                    {% sw_include '@zenitPlatformHorizon/storefront/layout/header/zen-top-bar-offcanvas.html.twig' with { topBarStyle: topBarStyle } %}
-                </div>
-            {% endif %}
-        {% else %}
-            {% if topBarStyle != 'hidden' and (theme_config('zen-header-style') != 'two-line' or (theme_config('zen-header-style') == 'two-line' and config('zenitPlatformHorizon.config.marketingActive'))) %}
-                {# check initial collapse state #}
-                {% set showTopBar = topBarStyle in ['default', 'collapsible'] %}
-
-                {% if topBarStyle in ['collapsible', 'expandable'] %}
-                    {% set collapseCookie = app.request.cookies.get('zen-collapse-topbar') %}
-                    {% if collapseCookie is not null %}
-                        {% set showTopBar = 'shown' in collapseCookie %}
-                    {% endif %}
-                {% endif %}
-
-                <div class="collapse{% if showTopBar %} show{% endif %}"
-                     id="topBarCollapse"
-                     tabindex="-1">
-                    {% sw_include '@Storefront/storefront/layout/header/top-bar.html.twig' with { topBarStyle: topBarStyle } %}
-                </div>
-            {% endif %}
+        {% if showTopBar and showTopBarOffcanvas %}
+            <div class="d-none js-top-bar-offcanvas-initial-content">
+                {% sw_include '@zenitPlatformHorizon/storefront/layout/header/zen-top-bar-offcanvas.html.twig' with {
+                    topBarStyle: topBarStyle
+                } %}
+            </div>
+        {% elseif showTopBar and not showTopBarOffcanvas %}
+            <div class="collapse{% if topBarStyle is same as ('collapsible') or topBarStyle is same as ('default') %} show{% endif %}"
+                 id="top-bar-collapse"
+                 tabindex="-1">
+                {% sw_include '@Storefront/storefront/layout/header/top-bar.html.twig' with {
+                    position: 'top-bar',
+                    topBarStyle: topBarStyle
+                } %}
+            </div>
         {% endif %}
     {% endblock %}
 
-    {# shopware-block: 4ca09a6ac68797ae74d05ab31ef38b02524effb7b0b9505dc4fc7d50e4af77cd@v6.7.1.0 #}
+    {# shopware-block: f72947b2756446ed80dd7d689172dcf30598dd3b4646a125f9946ab6b76802f5@v6.7.8.0 #}
     {% block layout_header_navigation %}
         <div class="nav-header">
             <div class="container">
@@ -52,9 +73,7 @@
                             {# shopware-block: b7f328e80b7b268801a315f8e0bd864ce217a92668985203af00506706fcfb0a@v6.6.10.1 #}
                             {% block layout_header_logo %}
                                 <div class="header-logo-col {{ logoClasses }}">
-                                    {% sw_include '@Storefront/storefront/layout/header/logo.html.twig' with {
-                                        zenHeaderContrastConfig: headerParameters.zenitPlatformHorizon.headerContrast
-                                    } %}
+                                    {% sw_include '@Storefront/storefront/layout/header/logo.html.twig' %}
                                 </div>
                             {% endblock %}
                         {% endblock %}
@@ -82,7 +101,21 @@
                             {% block layout_header_navigation_toggle %}
                                 <div class="header-menu-button {{ mainNavigationToggleClasses }}"
                                      data-zen-tooltip-title="{{ 'general.menuLink'|trans|striptags }}">
-                                    {{ sw_block('layout_header_navigation_toggle_button') }}
+                                    {% block layout_header_navigation_toggle_button %}
+                                        {# ... @zenit - add icon size #}
+                                        {% set iconSize = (theme_config('zen-shop-navigation-icon-size') ? theme_config('zen-shop-navigation-icon-size') : 'md') %}
+
+                                        <button
+                                            class="btn nav-main-toggle-btn header-actions-btn"
+                                            type="button"
+                                            data-off-canvas-menu="true"
+                                            aria-label="{{ 'general.menuLink'|trans|striptags }}"
+                                        >
+                                            {% block layout_header_navigation_toggle_button_icon %}
+                                                {% sw_icon 'stack' style { size: iconSize } %}
+                                            {% endblock %}
+                                        </button>
+                                    {% endblock %}
                                 </div>
                             {% endblock %}
                         {% endblock %}
@@ -90,7 +123,7 @@
 
                     {% set zen_layout_header_top_bar %}
                         {% block zen_layout_header_top_bar_block %}
-                            {% if theme_config('zen-header-style') == 'two-line' %}
+                            {% if isTwoLineHeader %}
                                 {% block zen_layout_header_top_bar %}
                                     <div class="header-top-bar-col {{ topBarClasses }}">
                                         <div class="row g-0">
@@ -105,6 +138,23 @@
                                             {% block zen_layout_navigation_offcanvas_navigation_action_service %}
                                                 {% set position = 'header-actions' %}
                                                 {{ sw_block('layout_header_top_bar_service', '@Storefront/storefront/layout/header/top-bar.html.twig')|raw }}
+                                            {% endblock %}
+
+                                            {# ... @zenit - slot for plugins overriding layout_header_top_bar_inner (e.g. the
+                                               SwagCommercial B2B context switcher), which is never rendered in the two line
+                                               header otherwise. The local header stub keeps the plugin's language/currency
+                                               gates closed since those widgets are rendered above; it must stay inside its
+                                               own block so header is not overwritten for the rest of the header #}
+                                            {% block zen_layout_navigation_offcanvas_navigation_action_external %}
+                                                {% set header = { languages: { count: 1 }, currencies: { count: 1 } } %}
+
+                                                {% set zenExternalTopBar %}
+                                                    {{ sw_block('layout_header_top_bar_inner', '@Storefront/storefront/layout/header/top-bar.html.twig')|raw }}
+                                                {% endset %}
+
+                                                {% if zenExternalTopBar|trim is not empty %}
+                                                    <div class="zen-top-bar-external">{{ zenExternalTopBar }}</div>
+                                                {% endif %}
                                             {% endblock %}
                                         </div>
                                     </div>
@@ -141,7 +191,7 @@
 
                     {% set layout_header_actions %}
                         {% block zen_layout_header_actions_block %}
-                            {# shopware-block: 4e038cb46b7d15d0c6f4eeab5fb7286245c2315d8cd5dad9c5c76b8e7a8e661c@v6.7.1.0 #}
+                            {# shopware-block: 873a4acdd5f960af2d89a01751b7bedbb3ec7a383c1ed5666a50c9e938b00747@v6.7.8.0 #}
                             {% block layout_header_actions %}
                                 <div class="header-actions-col {{ actionClasses }}">
                                     <div class="row gx-1{% if theme_config('zen-logo-position') != 'right' %} justify-content-end{% endif %}">
@@ -180,7 +230,20 @@
                                         {% if config('core.cart.wishlistEnabled') %}
                                             {# shopware-block: 72e17962938f41464f5f5bebcc570fb1d935678d0a399b080dcb61434d97c1b9@v6.7.0.0-rc4 #}
                                             {% block layout_header_actions_wishlist %}
-                                                <div class="col-auto">
+                                                {% set wishlistColClasses = 'col-auto' %}
+
+                                                {# ... @zenit - display wishlist #}
+                                                {% if theme_config('zen-shop-navigation-wishlist-account-mobile') %}
+                                                    {% set wishlistColClasses = wishlistColClasses ~ ' d-none' %}
+                                                {% endif %}
+
+                                                {% if theme_config('zen-shop-navigation-wishlist-account') %}
+                                                    {% set wishlistColClasses = wishlistColClasses ~ ' d-lg-none' %}
+                                                {% else %}
+                                                    {% set wishlistColClasses = wishlistColClasses ~ ' d-lg-block' %}
+                                                {% endif %}
+
+                                                <div class="{{ wishlistColClasses }}">
                                                     <div class="header-wishlist"
                                                          data-zen-tooltip-title="{{ 'header.wishlist'|trans|striptags }}">
                                                         <a class="btn header-wishlist-btn header-actions-btn"
@@ -205,15 +268,20 @@
                                             </div>
                                         {% endblock %}
 
-                                        {# shopware-block: db563d21f4d173029537145ba248e11518c79039df58fd56f88f5ddccd75fa93@v6.7.1.0 #}
+                                        {% set offcanvasCartOptions = {
+                                            autoFocus: true
+                                        } %}
+
+                                        {# shopware-block: 89616ca7dfc24ce3a558eddba9b53eec3b653dda31f6bd09a23533c61d7b997e@v6.7.8.0 #}
                                         {% block layout_header_actions_cart %}
                                             <div class="col-auto">
                                                 <div
                                                     class="header-cart"
                                                     data-off-canvas-cart="true"
+                                                    data-off-canvas-cart-options="{{ offcanvasCartOptions|json_encode }}"
                                                     data-zen-tooltip-title="{{ 'checkout.cartTitle'|trans|striptags }}"
                                                     {% if theme_config('zen-cart-offcanvas-prevent') %}
-                                                    data-zen-off-canvas-prevent-on-add-to-cart="true"
+                                                        data-zen-off-canvas-prevent-on-add-to-cart="true"
                                                     {% endif %}>
                                                     <a
                                                         class="btn header-cart-btn header-actions-btn"
@@ -221,7 +289,7 @@
                                                         data-cart-widget="true"
                                                         title="{{ 'checkout.cartTitle'|trans|striptags }}"
                                                         aria-labelledby="cart-widget-aria-label"
-                                                        aria-haspopup="true"
+                                                        aria-haspopup="dialog"
                                                     >
                                                         {% sw_include '@Storefront/storefront/layout/header/actions/cart-widget.html.twig' %}
                                                     </a>
@@ -246,40 +314,38 @@
                                                 hideTopBarText: 'zentheme.general.hideTopBar'|trans|striptags
                                             } %}
 
-                                            {% if topBarStyle != 'default' and topBarStyle != 'hidden'  %}
-                                                {% if theme_config('zen-header-style') != 'two-line' or (theme_config('zen-header-style') == 'two-line' and config('zenitPlatformHorizon.config.marketingActive')) %}
-                                                    <div class="col-auto d-none d-lg-block">
-                                                        <div class="top-bar-toggle"
-                                                             data-zen-tooltip-title="{{ 'zentheme.general.showTopBar'|trans|striptags }}">
-                                                            <button class="btn header-actions-btn top-bar-toggle-btn"
-                                                                    type="button"
-                                                                    aria-label="{{ 'zentheme.general.showTopBar'|trans|striptags }}"
-                                                                {% if topBarStyle == 'offcanvas' %}
-                                                                    data-zen-off-canvas-top-bar="true"
-                                                                {% endif %}
-                                                                {% if topBarStyle == 'collapsible' %}
-                                                                    data-bs-toggle="collapse"
-                                                                    data-bs-target="#topBarCollapse"
-                                                                    aria-expanded="true"
-                                                                    data-zen-collapse-top-bar-options="{{ collapseTopBarOptions|json_encode }}"
-                                                                {% endif %}
-                                                                {% if topBarStyle == 'expandable' %}
+                                            {% if showTopBar and topBarStyle != 'default' %}
+                                                <div class="col-auto d-none d-lg-block">
+                                                    <div class="top-bar-toggle"
+                                                         data-zen-tooltip-title="{{ 'zentheme.general.showTopBar'|trans|striptags }}">
+                                                        <button class="btn header-actions-btn top-bar-toggle-btn"
+                                                                type="button"
+                                                                aria-label="{{ 'zentheme.general.showTopBar'|trans|striptags }}"
+                                                            {% if showTopBarOffcanvas %}
+                                                                data-zen-off-canvas-top-bar="true"
+                                                            {% endif %}
+                                                            {% if topBarStyle == 'collapsible' %}
                                                                 data-bs-toggle="collapse"
-                                                                data-bs-target="#topBarCollapse"
+                                                                data-bs-target="#top-bar-collapse"
+                                                                aria-expanded="true"
+                                                                data-zen-collapse-top-bar-options="{{ collapseTopBarOptions|json_encode }}"
+                                                            {% endif %}
+                                                            {% if topBarStyle == 'expandable' %}
+                                                                data-bs-toggle="collapse"
+                                                                data-bs-target="#top-bar-collapse"
                                                                 aria-expanded="false"
                                                                 data-zen-collapse-top-bar-options="{{ collapseTopBarOptions|json_encode }}"
-                                                                {% endif %}>
-                                                                {% if theme_config('zen-main-navigation-style') == 'offcanvas-lg'
-                                                                    or theme_config('zen-main-navigation-style') == 'offcanvas-xl'
-                                                                    or theme_config('zen-header-style') == 'single-line' and theme_config('zen-logo-position') == 'center' and theme_config('zen-header-style-mobile') == 'single-line' %}
-                                                                    {% sw_icon 'more-vertical' style { size: iconSize } %}
-                                                                {% else %}
-                                                                    {% sw_icon 'stack' style { size: iconSize } %}
-                                                                {% endif %}
-                                                            </button>
-                                                        </div>
+                                                            {% endif %}>
+                                                            {% if theme_config('zen-main-navigation-style') == 'offcanvas-lg'
+                                                                or theme_config('zen-main-navigation-style') == 'offcanvas-xl'
+                                                                or theme_config('zen-header-style') == 'single-line' and theme_config('zen-logo-position') == 'center' and theme_config('zen-header-style-mobile') == 'single-line' %}
+                                                                {% sw_icon 'more-vertical' style { size: iconSize } %}
+                                                            {% else %}
+                                                                {% sw_icon 'stack' style { size: iconSize } %}
+                                                            {% endif %}
+                                                        </button>
                                                     </div>
-                                                {% endif %}
+                                                </div>
                                             {% endif %}
                                         {% endblock %}
                                     </div>

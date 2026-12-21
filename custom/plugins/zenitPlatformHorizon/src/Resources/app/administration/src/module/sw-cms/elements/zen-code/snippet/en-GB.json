@@ -37,7 +37,8 @@
                         "contentJS": {
                             "label": "JS"
                         }
-                    }
+                    },
+                    "readOnlyInfo": "Insufficient user permissions to edit this element. The \"Edit Twig code element\" (Zenit) permission is required."
                 }
             }
         }

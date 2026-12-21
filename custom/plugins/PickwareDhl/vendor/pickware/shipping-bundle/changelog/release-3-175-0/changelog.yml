@@ -1,0 +1,16 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.175.0
+released-at: '2026-07-29'
+entries:
+  - id: abde7e1d0dd54fb48b0f16f338a892ba
+    version_upgrade: minor
+    title:
+      de: Zolltarifnummern pro Zielland
+      en: Customs tariff numbers per destination country
+    message:
+      de: Zolltarifnummern können jetzt pro Zielland hinterlegt werden, einzeln am Produkt oder per Mehrfachänderung. Beim Erstellen von Sendungen wird die Zolltarifnummer passend zum Zielland der Sendung ermittelt, mit der Standard-Zolltarifnummer als Rückfallwert.
+      en: Customs tariff numbers can now be maintained per destination country, either on the individual product or via bulk edit. When creating shipments, the customs tariff number matching the destination country of the shipment is used, with the default customs tariff number as fallback.
+    modules:
+      - shipping-labels
+      - customs

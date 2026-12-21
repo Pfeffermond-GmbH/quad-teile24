@@ -1,0 +1,9 @@
+id: 72cc77237f0c455faefe343431315e4c
+version_upgrade: patch
+message:
+  de: In Shops mit installiertem Plugin lässt sich der Test-Kernel (`APP_ENV=test`) wieder bauen, sodass eigene PHPUnit-Tests nicht mehr beim Kompilieren des Service-Containers abbrechen.
+  en: In shops with the plugin installed, the test kernel (`APP_ENV=test`) can be built again, so custom PHPUnit tests no longer abort while compiling the service container.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17487

@@ -15,18 +15,14 @@ use Pickware\PickwareDhl\Api\DhlBankTransferData;
 
 class CashOnDeliveryServiceOption extends AbstractShipmentOrderOption
 {
-    /**
-     * @param bool $addFee Configuration whether the transmission fee to be added to the COD amount or not by DHL.
-     *     Select the option then the new COD amount will automatically printed on the shipping label and will
-     *     transferred to the end of the day to DHL. Do not select the option and the specified COD amount remains
-     *     unchanged.
-     */
     public function __construct(
         private readonly DhlBankTransferData $bankTransferData,
         private readonly float $amountInEuro,
-        private readonly bool $addFee,
     ) {}
 
+    /**
+     * @param array<string, mixed> $shipmentOrderArray
+     */
     public function applyToShipmentArray(array &$shipmentOrderArray): void
     {
         if (!isset($shipmentOrderArray['services'])) {
@@ -42,7 +38,7 @@ class CashOnDeliveryServiceOption extends AbstractShipmentOrderOption
         $shipmentOrderArray['services']['cashOnDelivery'] = array_merge(
             $shipmentOrderArray['services']['cashOnDelivery'],
             $this->bankTransferData->getAsArrayForShipmentDetails(
-                $shipmentOrderArray['refNo'],
+                $shipmentOrderArray['refNo'] ?? '',
             ),
         );
     }

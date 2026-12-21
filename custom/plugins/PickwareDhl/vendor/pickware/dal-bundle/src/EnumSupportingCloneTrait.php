@@ -31,6 +31,10 @@ trait EnumSupportingCloneTrait
         }
     }
 
+    /**
+     * @param array<array-key, mixed> $array
+     * @return array<array-key, mixed>
+     */
     private function cloneArray(array $array): array
     {
         $newValue = [];

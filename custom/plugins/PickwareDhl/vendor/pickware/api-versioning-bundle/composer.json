@@ -3,7 +3,7 @@
     "description": "A bundle for Shopware 6 that provides date based versioning of requests to any admin API route or controller action.",
     "license": "proprietary",
     "type": "library",
-    "version": "3.23.0",
+    "version": "3.62.0",
     "authors": [
         {
             "name": "Pickware GmbH",
@@ -13,8 +13,10 @@
     "require": {
         "php": ">= 8.2",
         "doctrine/annotations": "^1.13.1 || ^2.0.1",
-        "pickware/php-standard-library": "^2.21.0",
-        "shopware/core": ">=6.6.10.5 <6.8",
+        "pickware/bundle-installer": "^3.29.0",
+        "pickware/http-utils": "^4.62.0",
+        "pickware/php-standard-library": "^2.51.0",
+        "shopware/core": ">=6.6.10.15 <6.7.0.0 || >=6.7.2.0 <6.8",
         "symfony/config": "^7.0.0",
         "symfony/dependency-injection": "^7.0.0",
         "symfony/event-dispatcher": "^7.0.0",
@@ -23,7 +25,7 @@
     },
     "require-dev": {
         "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan": "2.1.29",
+        "phpstan/phpstan": "2.3.6",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpunit/phpunit": "^9.5.0",
         "pickware/phpstan-extensions": "*@dev",
@@ -64,14 +66,17 @@
             "symfony/runtime": true,
             "viison/composer-git-hooks-installer-plugin": true
         },
-        "lock": false
+        "lock": false,
+        "process-timeout": 900
     },
     "extra": {
-        "ci-min-supported-shopware-version": "6.6.10.5"
+        "ci-min-supported-shopware-version": "6.6.10.15"
     },
     "scripts": {
         "phpstan": "./vendor/bin/phpstan analyse --memory-limit=4G --no-interaction --ansi -c phpstan.neon.dist",
         "test:integration": "${SHOPWARE_DIR}/vendor/bin/phpunit --config phpunit.integration.xml --testdox",
-        "test:unit": "composer install && ./vendor/bin/phpunit --config phpunit.unit.xml --testdox"
+        "test:integration:quiet": "${SHOPWARE_DIR}/vendor/bin/phpunit --config phpunit.integration.xml --printer 'Pickware\\UnitTestingTools\\PHPUnit\\QuietResultPrinter'",
+        "test:unit": "COMPOSER_POLICY_ADVISORIES_BLOCK=0 composer install && ./vendor/bin/phpunit --config phpunit.unit.xml --testdox",
+        "test:unit:quiet": "COMPOSER_POLICY_ADVISORIES_BLOCK=0 composer install --quiet && ./vendor/bin/phpunit --config phpunit.unit.xml --printer 'Pickware\\UnitTestingTools\\PHPUnit\\QuietResultPrinter'"
     }
 }

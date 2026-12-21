@@ -17,13 +17,21 @@ use Symfony\Component\DependencyInjection\Attribute\Exclude;
 #[Exclude]
 class ProviderLocation extends Struct
 {
+    /** @var array<string, string> */
     protected array $idsByProvider;
+
     protected string $type;
     protected string $number;
     protected string $title;
     protected string $name;
+
+    /** @var array<string, mixed> */
     protected array $place;
+
+    /** @var array<string, list<array<string, mixed>>> */
     protected array $openingHoursByDay;
+
+    /** @var list<string> */
     protected array $serviceTypes;
 
     private function __construct(string $type)
@@ -70,11 +78,17 @@ class ProviderLocation extends Struct
         return $this;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getIdsByProvider(): array
     {
         return $this->idsByProvider;
     }
 
+    /**
+     * @param array<string, string> $idsByProvider
+     */
     public function setIdsByProvider(array $idsByProvider): void
     {
         $this->idsByProvider = $idsByProvider;
@@ -100,31 +114,49 @@ class ProviderLocation extends Struct
         $this->title = $title;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getPlace(): array
     {
         return $this->place;
     }
 
+    /**
+     * @param array<string, mixed> $place
+     */
     public function setPlace(array $place): void
     {
         $this->place = $place;
     }
 
+    /**
+     * @return array<string, list<array<string, mixed>>>
+     */
     public function getOpeningHoursByDay(): array
     {
         return $this->openingHoursByDay;
     }
 
+    /**
+     * @param array<string, list<array<string, mixed>>> $openingHoursByDay
+     */
     public function setOpeningHoursByDay(array $openingHoursByDay): void
     {
         $this->openingHoursByDay = $openingHoursByDay;
     }
 
+    /**
+     * @return list<string>
+     */
     public function getServiceTypes(): array
     {
         return $this->serviceTypes;
     }
 
+    /**
+     * @param list<string> $serviceTypes
+     */
     public function setServiceTypes(array $serviceTypes): void
     {
         $this->serviceTypes = $serviceTypes;

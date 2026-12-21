@@ -1,0 +1,379 @@
+{% block zen_backup_index %}
+    <sw-page class="zen-backup-index">
+        {% block zen_backup_index_toolbar %}
+        <template #smart-bar-header>
+            <h2>
+                <img
+                    v-if="!!plugin.icon"
+                    class="sw-plugin-box__icon"
+                    :src="`data:image/png;base64, ${plugin.icon}`"
+                    alt=""
+                />
+                {{ $tc('zen-theme-horizon-backup.general.menuItem') }}
+            </h2>
+        </template>
+        {% endblock %}
+
+        {% block zen_backup_index_content %}
+        <template #content>
+            <div class="sw-card-view">
+                <div class="sw-card-view__content">
+                    <sw-loader v-if="isLoading" />
+
+                    <section class="zen-backup">
+                        {% block zen_backup_index_intro %}
+                        <div class="zen-backup-intro">
+                            <h3 class="zen-backup-intro__title">
+                                {{ $tc('zen-theme-horizon-backup.intro.title') }}
+                            </h3>
+                            <p class="zen-backup-intro__text">
+                                {{ $tc('zen-theme-horizon-backup.intro.text') }}
+                            </p>
+                        </div>
+                        {% endblock %}
+
+                        <p
+                            v-if="!isLoading && !themes.length"
+                            class="zen-backup-intro__text zen-backup__empty"
+                        >
+                            {{ $tc('zen-theme-horizon-backup.theme.empty') }}
+                        </p>
+
+                        <template v-if="themes.length">
+                            {% block zen_backup_index_create %}
+                            <section class="zen-backup__section zen-backup-panel">
+                                <h3 class="zen-backup__title">
+                                    {{ $tc('zen-theme-horizon-backup.create.heading') }}
+                                </h3>
+                                <p class="zen-backup__text">
+                                    {{ $tc('zen-theme-horizon-backup.create.text') }}
+                                </p>
+
+                                <div
+                                    v-if="themes.length > 1"
+                                    class="zen-theme-grid"
+                                    role="radiogroup"
+                                    aria-labelledby="zen-backup-theme-label"
+                                >
+                                    <span
+                                        id="zen-backup-theme-label"
+                                        class="zen-theme-grid__label"
+                                    >{{ $tc('zen-theme-horizon-backup.theme.label') }}</span>
+
+                                    <sw-container
+                                        columns="repeat(auto-fill, minmax(220px, 1fr))"
+                                        gap="16px"
+                                    >
+                                        <div
+                                            v-for="theme in themes"
+                                            :key="theme.id"
+                                            class="zen-theme-grid__item"
+                                            :class="{ 'is--selected': theme.id === selectedThemeId }"
+                                        >
+                                            <mt-checkbox
+                                                :checked="theme.id === selectedThemeId"
+                                                :disabled="isBusy"
+                                                @update:checked="selectedThemeId = theme.id"
+                                            />
+                                            <sw-theme-list-item
+                                                :theme="theme"
+                                                :disabled="isBusy"
+                                                @item-click="selectedThemeId = theme.id"
+                                            />
+                                        </div>
+                                    </sw-container>
+                                </div>
+                                <mt-text-field
+                                    v-model="backupName"
+                                    name="zenBackupName"
+                                    :label="$tc('zen-theme-horizon-backup.create.name')"
+                                    :placeholder="$tc('zen-theme-horizon-backup.create.namePlaceholder')"
+                                    :disabled="isBusy"
+                                />
+                                <mt-textarea
+                                    v-model="backupNote"
+                                    name="zenBackupNote"
+                                    :label="$tc('zen-theme-horizon-backup.create.note')"
+                                    :disabled="isBusy"
+                                />
+
+                                <zen-option-check
+                                    :checked="includeMedia"
+                                    :disabled="isBusy"
+                                    :title="$tc('zen-theme-horizon-backup.create.includeMedia')"
+                                    :description="$tc('zen-theme-horizon-backup.create.includeMediaText')"
+                                    @change="includeMedia = $event"
+                                ></zen-option-check>
+
+                                <div class="zen-backup-panel__actions">
+                                    <mt-button
+                                        size="default"
+                                        variant="primary"
+                                        :is-loading="createLoading"
+                                        :disabled="isBusy || !canEdit"
+                                        @click="createBackup"
+                                    >
+                                        {{ $tc('zen-theme-horizon-backup.create.button') }}
+                                    </mt-button>
+                                </div>
+                            </section>
+                            {% endblock %}
+
+                            {% block zen_backup_index_list %}
+                            <section
+                                class="zen-backup__section"
+                                aria-labelledby="zen-backup-list-title"
+                            >
+                                <h3
+                                    id="zen-backup-list-title"
+                                    class="zen-backup__title"
+                                >
+                                    {{ $tc('zen-theme-horizon-backup.list.heading') }}
+                                    <span class="zen-backup__count">{{ backups.length }}</span>
+                                </h3>
+
+                                <sw-file-input
+                                    :key="fileInputKey"
+                                    class="zen-backup__upload"
+                                    :allowed-file-extensions="['zip']"
+                                    :disabled="isBusy || !canEdit"
+                                    @update:value="onUploadFileSelected"
+                                >
+                                    <template #caption-label>
+                                        {{ $tc('zen-theme-horizon-backup.upload.dropzone') }}
+                                    </template>
+                                </sw-file-input>
+
+                                <mt-banner
+                                    v-if="!isDownloadFeatureActive"
+                                    variant="info"
+                                    :closable="false"
+                                    class="zen-backup__iap-hint"
+                                >
+                                    <p>{{ $tc('zen-theme-horizon-backup.list.iapHint') }}</p>
+
+                                    <mt-button
+                                        variant="primary"
+                                        size="small"
+                                        class="zen-button--iap"
+                                        @click="onPurchaseDownloadFeature"
+                                    >
+                                        {{ $tc('zen-theme-horizon-backup.list.buttonBuyIAP') }}
+                                    </mt-button>
+                                </mt-banner>
+
+                                {# @zenit - skeleton of the list while it loads #}
+                                <div
+                                    v-if="backupsLoading"
+                                    class="zen-backup-skeleton"
+                                    aria-hidden="true"
+                                >
+                                    <div
+                                        v-for="row in 2"
+                                        :key="row"
+                                        class="zen-backup-skeleton__row"
+                                    >
+                                        <span class="zen-backup-skeleton__lines">
+                                            <zen-skeleton width="160px"></zen-skeleton>
+                                            <zen-skeleton
+                                                width="260px"
+                                                height="12px"
+                                            ></zen-skeleton>
+                                        </span>
+                                        <zen-skeleton
+                                            width="96px"
+                                            height="36px"
+                                            radius="8px"
+                                        ></zen-skeleton>
+                                    </div>
+                                </div>
+
+                                {# @zenit - skeleton while there is no backup yet #}
+                                <template v-else-if="!backups.length">
+                                    <div
+                                        class="zen-backup-skeleton"
+                                        aria-hidden="true"
+                                    >
+                                        <div
+                                            v-for="row in 2"
+                                            :key="row"
+                                            class="zen-backup-skeleton__row"
+                                        >
+                                            <span class="zen-backup-skeleton__lines">
+                                                <zen-skeleton width="160px" still></zen-skeleton>
+                                                <zen-skeleton
+                                                    width="260px"
+                                                    height="12px"
+                                                    still
+                                                ></zen-skeleton>
+                                            </span>
+                                            <zen-skeleton
+                                                width="96px"
+                                                height="36px"
+                                                radius="8px"
+                                                still
+                                            ></zen-skeleton>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <ul
+                                    v-else
+                                    class="zen-backup-list"
+                                >
+                                    <li
+                                        v-for="backup in backups"
+                                        :key="backup.id"
+                                        class="zen-backup-list__item"
+                                    >
+                                        <div class="zen-backup-list__info">
+                                            <span class="zen-backup-list__title">
+                                                {{ backupTitle(backup) }}
+                                                <zen-badge v-if="isAutoBackup(backup)">
+                                                    {{ $tc('zen-theme-horizon-backup.list.auto') }}
+                                                </zen-badge>
+                                            </span>
+                                            <span
+                                                v-if="backup.alt"
+                                                class="zen-backup-list__note"
+                                            >{{ backup.alt }}</span>
+                                            <span class="zen-backup-list__meta">
+                                                <template v-if="sourceName(backup)">{{ sourceName(backup) }} · </template>{{ formatDate(backup.createdAt) }}
+                                            </span>
+                                        </div>
+
+                                        <div class="zen-backup-list__actions">
+                                            <zen-text-link
+                                                :disabled="isBusy || !isDownloadFeatureActive || downloadingId === backup.id"
+                                                @click="downloadBackup(backup)"
+                                            >
+                                                {{ $tc('zen-theme-horizon-backup.list.download') }}
+                                            </zen-text-link>
+                                            <mt-button
+                                                size="default"
+                                                variant="primary"
+                                                :disabled="isBusy || !canEdit"
+                                                @click="openApplyModal(backup)"
+                                            >
+                                                {{ $tc('zen-theme-horizon-backup.list.apply') }}
+                                            </mt-button>
+                                            <button
+                                                type="button"
+                                                class="zen-backup-list__remove"
+                                                :title="$tc('zen-theme-horizon-backup.list.delete')"
+                                                :aria-label="$tc('zen-theme-horizon-backup.list.delete')"
+                                                :disabled="isBusy || !canEdit"
+                                                @click="openDeleteModal(backup)"
+                                            >
+                                                <mt-icon name="regular-times-s" size="10" aria-hidden="true" />
+                                            </button>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </section>
+                            {% endblock %}
+                        </template>
+                    </section>
+
+                    {% block zen_backup_index_apply_modal %}
+                    <sw-modal
+                        v-if="applyTarget"
+                        :title="$tc('zen-theme-horizon-backup.apply.title')"
+                        variant="default"
+                        @modal-close="closeApplyModal"
+                    >
+                        <p class="zen-backup-modal__text">
+                            {{ $t('zen-theme-horizon-backup.apply.text', { name: backupTitle(applyTarget) }) }}
+                        </p>
+
+                        <div
+                            v-if="themes.length > 1"
+                            class="zen-theme-grid"
+                            role="radiogroup"
+                            aria-labelledby="zen-backup-apply-theme-label"
+                        >
+                            <span
+                                id="zen-backup-apply-theme-label"
+                                class="zen-theme-grid__label"
+                            >{{ $tc('zen-theme-horizon-backup.apply.theme') }}</span>
+
+                            <sw-container
+                                columns="repeat(auto-fill, minmax(220px, 1fr))"
+                                gap="16px"
+                            >
+                                <div
+                                    v-for="theme in themes"
+                                    :key="theme.id"
+                                    class="zen-theme-grid__item"
+                                    :class="{ 'is--selected': theme.id === applyThemeId }"
+                                >
+                                    <mt-checkbox
+                                        :checked="theme.id === applyThemeId"
+                                        :disabled="applyLoading"
+                                        @update:checked="applyThemeId = theme.id"
+                                    />
+                                    <sw-theme-list-item
+                                        :theme="theme"
+                                        :disabled="applyLoading"
+                                        @item-click="applyThemeId = theme.id"
+                                    />
+                                </div>
+                            </sw-container>
+                        </div>
+
+                        <template #modal-footer>
+                            <zen-text-link
+                                :disabled="applyLoading"
+                                @click="closeApplyModal"
+                            >
+                                {{ $tc('global.default.cancel') }}
+                            </zen-text-link>
+                            <mt-button
+                                size="default"
+                                variant="primary"
+                                :is-loading="applyLoading"
+                                :disabled="applyLoading"
+                                @click="applyBackup"
+                            >
+                                {{ $tc('zen-theme-horizon-backup.list.apply') }}
+                            </mt-button>
+                        </template>
+                    </sw-modal>
+                    {% endblock %}
+
+                    {% block zen_backup_index_delete_modal %}
+                    <sw-modal
+                        v-if="deleteTarget"
+                        :title="$tc('zen-theme-horizon-backup.delete.title')"
+                        variant="small"
+                        @modal-close="closeDeleteModal"
+                    >
+                        <p class="zen-backup-modal__text">
+                            {{ $t('zen-theme-horizon-backup.delete.text', { name: backupTitle(deleteTarget) }) }}
+                        </p>
+
+                        <template #modal-footer>
+                            <zen-text-link
+                                :disabled="deleteLoading"
+                                @click="closeDeleteModal"
+                            >
+                                {{ $tc('global.default.cancel') }}
+                            </zen-text-link>
+                            <mt-button
+                                size="default"
+                                variant="critical"
+                                :is-loading="deleteLoading"
+                                :disabled="deleteLoading"
+                                @click="deleteBackup"
+                            >
+                                {{ $tc('zen-theme-horizon-backup.list.delete') }}
+                            </mt-button>
+                        </template>
+                    </sw-modal>
+                    {% endblock %}
+                </div>
+            </div>
+        </template>
+        {% endblock %}
+    </sw-page>
+{% endblock %}

@@ -1,0 +1,11 @@
+id: 97c0af852446474b8c5a1c103564cdf4
+version_upgrade: minor
+title:
+  de: Genehmigungen und Bescheinigungen bei DHL
+  en: Permits and certificates in the DHL settings
+message:
+  de: Die Nummern der Genehmigungen und Bescheinigungen befinden sich nicht mehr unter „Versandetiketten allgemein“, sondern in den DHL-Einstellungen.
+  en: The numbers of permits and certificates are no longer part of "Shipping labels common", but of the DHL settings.
+modules:
+  - shipping-labels
+  - dhl

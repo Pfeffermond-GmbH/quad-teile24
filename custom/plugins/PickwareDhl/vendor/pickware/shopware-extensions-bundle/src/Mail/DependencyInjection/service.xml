@@ -11,6 +11,7 @@
             decoration-priority="100"
         >
             <argument type="service" id="Pickware\ShopwareExtensionsBundle\Mail\SystemConfigServiceDecorator.inner" />
+            <argument type="service" id="Pickware\ShopwareExtensionsBundle\Mail\MailSendSuppressionService" />
         </service>
     </services>
 </container>

@@ -1,0 +1,858 @@
+{% block sw_cms_element_zen_marquee_config %}
+    <div class="sw-cms-el-config-zen-marquee">
+
+        {% block sw_cms_element_zen_marquee_config_tabs %}
+            <mt-tabs
+                    position-identifier="sw-cms-element-config-zen-marquee"
+                    class="sw-cms-el-config-zen-marquee__tabs"
+                    :items="tabItems"
+                    :default-item="defaultTabItem"
+                    @new-item-active="setActiveTabItem"
+            />
+
+            {% block sw_cms_element_zen_marquee_config_content %}
+                <sw-container
+                        v-if="activeTabItem === 'content'"
+                        class="sw-cms-el-config-zen-marquee__tab-content zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_marquee_config_content_hint %}
+                        <mt-banner
+                                variant="info"
+                                class="sw-cms-el-config-zen-marquee__info"
+                        >
+                            {{ $t('sw-cms.elements.zenMarquee.config.content.htmlHint') }}
+                        </mt-banner>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_marquee_config_content_items %}
+                        <template
+                                v-for="(marqueeItem, index) in items"
+                                :key="index"
+                        >
+                            <div class="sw-cms-el-config-zen-marquee__item">
+                                {% block sw_cms_element_zen_marquee_config_content_item_header %}
+                                    <div class="sw-cms-el-config-zen-marquee__item-header">
+                                        <h3>{{ $t('sw-cms.elements.zenMarquee.config.content.headline.item') }} {{ index + 1 }}</h3>
+
+                                        <div class="sw-cms-el-config-zen-marquee__item-actions">
+                                            <mt-button
+                                                    variant="secondary"
+                                                    size="small"
+                                                    square
+                                                    :disabled="index === 0"
+                                                    :aria-label="$t('sw-cms.elements.zenMarquee.config.content.label.moveUp')"
+                                                    v-tooltip="{ message: $t('sw-cms.elements.zenMarquee.config.content.label.moveUp') }"
+                                                    @click="onMoveItem(index, -1)"
+                                            >
+                                                <mt-icon name="regular-chevron-up" size="12px"/>
+                                            </mt-button>
+
+                                            <mt-button
+                                                    variant="secondary"
+                                                    size="small"
+                                                    square
+                                                    :disabled="index === items.length - 1"
+                                                    :aria-label="$t('sw-cms.elements.zenMarquee.config.content.label.moveDown')"
+                                                    v-tooltip="{ message: $t('sw-cms.elements.zenMarquee.config.content.label.moveDown') }"
+                                                    @click="onMoveItem(index, 1)"
+                                            >
+                                                <mt-icon name="regular-chevron-down" size="12px"/>
+                                            </mt-button>
+
+                                            <mt-button
+                                                    variant="critical"
+                                                    size="small"
+                                                    square
+                                                    :aria-label="$t('sw-cms.elements.zenMarquee.config.content.label.removeItem')"
+                                                    v-tooltip="{ message: $t('sw-cms.elements.zenMarquee.config.content.label.removeItem') }"
+                                                    @click="onRemoveItem(index)"
+                                            >
+                                                <mt-icon name="regular-trash" size="12px"/>
+                                            </mt-button>
+                                        </div>
+                                    </div>
+                                {% endblock %}
+
+                                {% block sw_cms_element_zen_marquee_config_content_item_text %}
+                                    <div class="sw-cms-el-config-zen-marquee__item-row">
+                                        <mt-select
+                                                v-model="marqueeItem.icon"
+                                                class="sw-cms-el-config-zen-marquee__item-icon"
+                                                :label="$t('sw-cms.elements.zenMarquee.config.content.label.icon')"
+                                                :options="iconOptions"
+                                                hideClearableButton
+                                        >
+                                            <template #prefix>
+                                                <span
+                                                        class="sw-cms-el-config-zen-marquee__icon"
+                                                        v-html="getIconSVG(marqueeItem.icon)"
+                                                ></span>
+                                            </template>
+
+                                            <template #result-label-property="{ item: iconOption }">
+                                                <span class="sw-cms-el-config-zen-marquee__icon-option">
+                                                    <span
+                                                            class="sw-cms-el-config-zen-marquee__icon"
+                                                            v-html="getIconSVG(iconOption.value)"
+                                                    ></span>
+                                                    {{ iconOption.label }}
+                                                </span>
+                                            </template>
+
+                                        </mt-select>
+
+                                        <mt-text-field
+                                                v-model="marqueeItem.text"
+                                                class="sw-cms-el-config-zen-marquee__item-text"
+                                                :label="$t('sw-cms.elements.zenMarquee.config.content.label.text')"
+                                                :placeholder="$t('sw-cms.elements.zenMarquee.config.content.placeholder.text')"
+                                                :help-text="$t('sw-cms.elements.zenMarquee.config.content.label.textHelpText')"
+                                        />
+                                    </div>
+                                {% endblock %}
+
+                                {% block sw_cms_element_zen_marquee_config_content_item_link %}
+                                    <div class="sw-cms-el-config-zen-marquee__item-link">
+                                        <sw-dynamic-url-field
+                                                v-model:value="marqueeItem.url"
+                                        />
+
+                                        <mt-switch
+                                                v-model="marqueeItem.newTab"
+                                                bordered
+                                                :label="$t('sw-cms.elements.zenMarquee.config.content.label.newTab')"
+                                        />
+                                    </div>
+                                {% endblock %}
+                            </div>
+                        </template>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_marquee_config_content_add_item %}
+                        <mt-button
+                                variant="secondary"
+                                size="small"
+                                class="sw-cms-el-config-zen-marquee__add-item"
+                                @click="onAddItem"
+                        >
+                            <mt-icon name="regular-plus" size="12px"/>
+                            {{ $t('sw-cms.elements.zenMarquee.config.content.label.addItem') }}
+                        </mt-button>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_marquee_config_content_separator %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenMarquee.config.content.headline.separator') }}</h3>
+
+                        <sw-cms-zen-inherit-wrapper
+                                field="separator"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenMarquee.config.content.label.separator')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                        v-model="element.config.separator.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenMarquee.config.content.label.separator')"
+                                        :placeholder="$t('sw-cms.elements.zenMarquee.config.content.placeholder.separator')"
+                                        :help-text="$t('sw-cms.elements.zenMarquee.config.content.label.separatorHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_marquee_config_settings %}
+                <sw-container
+                        v-if="activeTabItem === 'settings'"
+                        class="sw-cms-el-config-zen-marquee__tab-settings zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_marquee_config_settings_band %}
+                        <h3>{{ $t('sw-cms.elements.zenMarquee.config.settings.headline.band') }}</h3>
+
+                        <div class="sw-cms-el-config-zen-marquee__setting-option">
+                            {% block sw_cms_element_zen_marquee_config_settings_direction %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="direction"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.direction')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                                v-model="element.config.direction.value"
+                                                class="sw-cms-el-config-zen-marquee__direction"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.direction')"
+                                                :options="directionOptions"
+                                                hideClearableButton
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_marquee_config_settings_speed %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="speed"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.speed')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-number-field
+                                                v-model="element.config.speed.value"
+                                                number-type="int"
+                                                :min="1"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.speed')"
+                                                :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.speedHelpText')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+                        </div>
+
+                        <div class="sw-cms-el-config-zen-marquee__setting-option">
+                            {% block sw_cms_element_zen_marquee_config_settings_angle %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="angle"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.angle')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-number-field
+                                                v-model="element.config.angle.value"
+                                                number-type="int"
+                                                :min="-30"
+                                                :max="30"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.angle')"
+                                                :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.angleHelpText')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_marquee_config_settings_item_spacing %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="itemSpacing"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.itemSpacing')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-text-field
+                                                v-model="element.config.itemSpacing.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.itemSpacing')"
+                                                :placeholder="$t('sw-cms.elements.zenMarquee.config.settings.label.itemSpacing')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+                        </div>
+
+                        <div class="sw-cms-el-config-zen-marquee__setting-option">
+                            {% block sw_cms_element_zen_marquee_config_settings_band_padding %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="bandPadding"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.bandPadding')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-text-field
+                                                v-model="element.config.bandPadding.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.bandPadding')"
+                                                :placeholder="$t('sw-cms.elements.zenMarquee.config.settings.label.bandPadding')"
+                                                :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.bandPaddingHelpText')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_marquee_config_settings_pause_on_hover %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="pauseOnHover"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.pauseOnHover')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-switch
+                                                v-model="element.config.pauseOnHover.value"
+                                                bordered
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.pauseOnHover')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+                        </div>
+
+                        {% block sw_cms_element_zen_marquee_config_settings_vertical_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                    field="verticalAlign"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.zenMarquee.config.settings.label.verticalAlign')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                            v-model="element.config.verticalAlign.value"
+                                            class="sw-cms-el-config-zen-marquee__vertical-align"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenMarquee.config.settings.label.verticalAlign')"
+                                            :options="verticalAlignOptions"
+                                            hideClearableButton
+                                            :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.verticalAlignHelpText')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_marquee_config_settings_colors %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenMarquee.config.settings.headline.colors') }}</h3>
+
+                        <div class="sw-cms-el-config-zen-marquee__setting-option">
+                            {% block sw_cms_element_zen_marquee_config_settings_background_color %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="backgroundColor"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.backgroundColor')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-colorpicker
+                                                v-model="element.config.backgroundColor.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.backgroundColor')"
+                                                :z-index="1001"
+                                                :alpha="true"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_marquee_config_settings_text_color %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="textColor"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.textColor')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-colorpicker
+                                                v-model="element.config.textColor.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.textColor')"
+                                                :z-index="1001"
+                                                :alpha="false"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+                        </div>
+
+                        {% block sw_cms_element_zen_marquee_config_settings_icon_color %}
+                            <sw-cms-zen-inherit-wrapper
+                                    field="iconColor"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.zenMarquee.config.settings.label.iconColor')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-colorpicker
+                                            v-model="element.config.iconColor.value"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenMarquee.config.settings.label.iconColor')"
+                                            :z-index="1001"
+                                            :alpha="false"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_marquee_config_settings_typography %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenMarquee.config.settings.headline.typography') }}</h3>
+
+                        <div class="sw-cms-el-config-zen-marquee__setting-option">
+                            {% block sw_cms_element_zen_marquee_config_settings_font_family %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="fontFamily"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.fontFamily')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                                v-model="element.config.fontFamily.value"
+                                                class="sw-cms-el-config-zen-marquee__font-family"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.fontFamily')"
+                                                :options="fontFamilyOptions"
+                                                hideClearableButton
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_marquee_config_settings_font_weight %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="fontWeight"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.fontWeight')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                                v-model="element.config.fontWeight.value"
+                                                class="sw-cms-el-config-zen-marquee__font-weight"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.fontWeight')"
+                                                :options="fontWeightOptions"
+                                                hideClearableButton
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+                        </div>
+
+                        <div class="sw-cms-el-config-zen-marquee__setting-option">
+                            {% block sw_cms_element_zen_marquee_config_settings_font_size %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="fontSize"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.fontSize')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-text-field
+                                                v-model="element.config.fontSize.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.fontSize')"
+                                                :placeholder="$t('sw-cms.elements.zenMarquee.config.settings.label.fontSize')"
+                                                :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.fontSizeHelpText')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_marquee_config_settings_letter_spacing %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="letterSpacing"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.letterSpacing')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-text-field
+                                                v-model="element.config.letterSpacing.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.letterSpacing')"
+                                                :placeholder="$t('sw-cms.elements.zenMarquee.config.settings.label.letterSpacing')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+                        </div>
+
+                        <div class="sw-cms-el-config-zen-marquee__setting-option">
+                            {% block sw_cms_element_zen_marquee_config_settings_text_transform %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="textTransform"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.textTransform')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                                v-model="element.config.textTransform.value"
+                                                class="sw-cms-el-config-zen-marquee__text-transform"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.textTransform')"
+                                                :options="textTransformOptions"
+                                                hideClearableButton
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_marquee_config_settings_text_style %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="textStyle"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenMarquee.config.settings.label.textStyle')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                                v-model="element.config.textStyle.value"
+                                                class="sw-cms-el-config-zen-marquee__text-style"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenMarquee.config.settings.label.textStyle')"
+                                                :options="textStyleOptions"
+                                                hideClearableButton
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+                        </div>
+
+                        {% block sw_cms_element_zen_marquee_config_settings_outline_width %}
+                            <sw-cms-zen-inherit-wrapper
+                                    v-if="element.config.textStyle.value === 'outline'"
+                                    field="outlineWidth"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.zenMarquee.config.settings.label.outlineWidth')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-text-field
+                                            v-model="element.config.outlineWidth.value"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenMarquee.config.settings.label.outlineWidth')"
+                                            :placeholder="$t('sw-cms.elements.zenMarquee.config.settings.label.outlineWidth')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_marquee_config_settings_border %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenMarquee.config.settings.headline.border') }}</h3>
+
+                        <div class="sw-cms-zen-settings-group">
+                            {% block sw_cms_element_zen_marquee_config_settings_border_switch %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="border"
+                                        :element="element"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-switch
+                                                v-model="element.config.border.value"
+                                                bordered
+                                                :label="$t('sw-cms.elements.zenMarquee.config.settings.label.border')"
+                                                :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.borderHelpText')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            <div
+                                    v-if="element.config.border.value"
+                                    class="sw-cms-el-config-zen-marquee__setting-option"
+                            >
+                                {% block sw_cms_element_zen_marquee_config_settings_border_width %}
+                                    <sw-cms-zen-inherit-wrapper
+                                            field="borderWidth"
+                                            :element="element"
+                                            :label="$t('sw-cms.elements.zenMarquee.config.settings.label.borderWidth')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                    v-model="element.config.borderWidth.value"
+                                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenMarquee.config.settings.label.borderWidth')"
+                                                    :placeholder="$t('sw-cms.elements.zenMarquee.config.settings.label.borderWidth')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+                                {% endblock %}
+
+                                {% block sw_cms_element_zen_marquee_config_settings_border_color %}
+                                    <sw-cms-zen-inherit-wrapper
+                                            field="borderColor"
+                                            :element="element"
+                                            :label="$t('sw-cms.elements.zenMarquee.config.settings.label.borderColor')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-colorpicker
+                                                    v-model="element.config.borderColor.value"
+                                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenMarquee.config.settings.label.borderColor')"
+                                                    :z-index="1001"
+                                                    :alpha="false"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+                                {% endblock %}
+                            </div>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_marquee_config_settings_fade %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenMarquee.config.settings.headline.fade') }}</h3>
+
+                        <div class="sw-cms-zen-settings-group">
+                            {% block sw_cms_element_zen_marquee_config_settings_fade_switch %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="fadeEdges"
+                                        :element="element"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-switch
+                                                v-model="element.config.fadeEdges.value"
+                                                bordered
+                                                :label="$t('sw-cms.elements.zenMarquee.config.settings.label.fadeEdges')"
+                                                :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.fadeEdgesHelpText')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            <div v-if="element.config.fadeEdges.value">
+                                {% block sw_cms_element_zen_marquee_config_settings_fade_width %}
+                                    <sw-cms-zen-inherit-wrapper
+                                            field="fadeWidth"
+                                            :element="element"
+                                            :label="$t('sw-cms.elements.zenMarquee.config.settings.label.fadeWidth')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                    v-model="element.config.fadeWidth.value"
+                                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenMarquee.config.settings.label.fadeWidth')"
+                                                    :placeholder="$t('sw-cms.elements.zenMarquee.config.settings.label.fadeWidth')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+                                {% endblock %}
+                            </div>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_marquee_config_settings_back_band %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenMarquee.config.settings.headline.backBand') }}</h3>
+
+                        <div class="sw-cms-zen-settings-group">
+                            {% block sw_cms_element_zen_marquee_config_settings_back_band_switch %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="backBand"
+                                        :element="element"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-switch
+                                                v-model="element.config.backBand.value"
+                                                bordered
+                                                :label="$t('sw-cms.elements.zenMarquee.config.settings.label.backBand')"
+                                                :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.backBandHelpText')"
+                                                @update:model-value="onChangeBackBand"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            <template v-if="element.config.backBand.value">
+                                <div>
+                                    <div class="sw-cms-el-config-zen-marquee__setting-option">
+                                        {% block sw_cms_element_zen_marquee_config_settings_back_direction %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="backDirection"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenMarquee.config.settings.label.backDirection')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-select
+                                                            v-model="element.config.backDirection.value"
+                                                            class="sw-cms-el-config-zen-marquee__back-direction"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenMarquee.config.settings.label.backDirection')"
+                                                            :options="directionOptions"
+                                                            hideClearableButton
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+
+                                        {% block sw_cms_element_zen_marquee_config_settings_back_speed %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="backSpeed"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenMarquee.config.settings.label.backSpeed')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-number-field
+                                                            v-model="element.config.backSpeed.value"
+                                                            number-type="int"
+                                                            :min="1"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenMarquee.config.settings.label.backSpeed')"
+                                                            :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.speedHelpText')"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                    </div>
+
+                                    <div class="sw-cms-el-config-zen-marquee__setting-option">
+                                        {% block sw_cms_element_zen_marquee_config_settings_back_angle %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="backAngle"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenMarquee.config.settings.label.backAngle')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-number-field
+                                                            v-model="element.config.backAngle.value"
+                                                            number-type="int"
+                                                            :min="-30"
+                                                            :max="30"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenMarquee.config.settings.label.backAngle')"
+                                                            :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.backAngleHelpText')"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+
+                                        {% block sw_cms_element_zen_marquee_config_settings_back_offset %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="backOffset"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenMarquee.config.settings.label.backOffset')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                            v-model="element.config.backOffset.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenMarquee.config.settings.label.backOffset')"
+                                                            :placeholder="$t('sw-cms.elements.zenMarquee.config.settings.label.backOffset')"
+                                                            :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.backOffsetHelpText')"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                    </div>
+
+                                    <div class="sw-cms-el-config-zen-marquee__setting-option">
+                                        {% block sw_cms_element_zen_marquee_config_settings_back_background_color %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="backBackgroundColor"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenMarquee.config.settings.label.backBackgroundColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                            v-model="element.config.backBackgroundColor.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenMarquee.config.settings.label.backBackgroundColor')"
+                                                            :z-index="1001"
+                                                            :alpha="true"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+
+                                        {% block sw_cms_element_zen_marquee_config_settings_back_text_color %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="backTextColor"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenMarquee.config.settings.label.backTextColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                            v-model="element.config.backTextColor.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenMarquee.config.settings.label.backTextColor')"
+                                                            :z-index="1001"
+                                                            :alpha="false"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                    </div>
+
+                                    {% block sw_cms_element_zen_marquee_config_settings_back_opacity %}
+                                        <sw-cms-zen-inherit-wrapper
+                                                field="backOpacity"
+                                                :element="element"
+                                                :label="$t('sw-cms.elements.zenMarquee.config.settings.label.backOpacity')"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                        v-model="element.config.backOpacity.value"
+                                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenMarquee.config.settings.label.backOpacity')"
+                                                        :placeholder="$t('sw-cms.elements.zenMarquee.config.settings.label.backOpacity')"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+                                    {% endblock %}
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_marquee_config_settings_css_classes %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenMarquee.config.settings.headline.customClasses') }}</h3>
+
+                        <sw-cms-zen-inherit-wrapper
+                                field="customClasses"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenMarquee.config.settings.label.customClasses')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                        v-model="element.config.customClasses.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenMarquee.config.settings.label.customClasses')"
+                                        :placeholder="$t('sw-cms.elements.zenMarquee.config.settings.placeholder.customClasses')"
+                                        :help-text="$t('sw-cms.elements.zenMarquee.config.settings.label.customClassesHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

@@ -1,7 +1,7 @@
 {
     "name": "zenit/horizon",
     "description": "Theme Horizon by Zenit Design",
-    "version": "5.4.2",
+    "version": "5.11.2",
     "type": "shopware-platform-plugin",
     "license": "proprietary",
     "authors": [
@@ -12,8 +12,8 @@
         }
     ],
     "require": {
-        "shopware/core": "^6.7",
-        "shopware/storefront": "^6.7"
+        "shopware/core": "~6.7.0",
+        "shopware/storefront": "~6.7.0"
     },
     "extra": {
         "shopware-plugin-class": "zenit\\PlatformHorizon\\zenitPlatformHorizon",

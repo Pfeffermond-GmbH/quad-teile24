@@ -1,0 +1,7 @@
+{
+    "pickware-graphql-api": {
+        "served-api-version-changed": {
+            "notification": "After the update, the Pickware API serves version %version%. Please check whether your integrations work with this version. You can find more in the Pickware API documentation: %documentationUrl%"
+        }
+    }
+}

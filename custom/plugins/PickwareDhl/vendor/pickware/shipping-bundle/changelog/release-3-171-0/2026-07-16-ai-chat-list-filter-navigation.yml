@@ -1,0 +1,13 @@
+id: 8ef728adffbe45fd9fb79c9126463284
+version_upgrade: minor
+title:
+  de: AI Chat liest und setzt Listenfilter
+  en: AI chat reads and writes list filters
+message:
+  de: Der Pickware AI Chat kann jetzt den Filter einer geöffneten Administrations-Liste lesen und schreiben.
+  en: The Pickware AI chat can now read and write the filter of an open administration list.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/14262
+origin: ai-bundle 1.115.0

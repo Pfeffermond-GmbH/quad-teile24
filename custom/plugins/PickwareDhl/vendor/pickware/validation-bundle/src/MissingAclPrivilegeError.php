@@ -11,7 +11,7 @@ declare(strict_types=1);
 
 namespace Pickware\ValidationBundle;
 
-use Pickware\ApiErrorHandlingBundle\JsonApiErrorTranslating\LocalizableJsonApiError;
+use Pickware\HttpUtils\JsonApi\LocalizableJsonApiError;
 
 class MissingAclPrivilegeError extends LocalizableJsonApiError
 {

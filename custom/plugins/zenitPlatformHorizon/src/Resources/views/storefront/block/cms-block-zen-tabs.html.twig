@@ -1,0 +1,58 @@
+{% block block_zen_tabs %}
+    {% set columns = 1 %}
+
+    {% set navElement = block.slots.getSlot('tabs') %}
+
+    {% if navElement %}
+        {% set structureTabs = block.customFields.zen_tabs.tabs ?? [] %}
+        {% set tabSettings = block.customFields.zen_tabs.settings ?? {} %}
+        {% set tabTexts = navElement.fieldConfig.elements.tabTexts.value ?? [] %}
+
+        {% set tabs = [] %}
+        {% for tab in structureTabs is iterable ? structureTabs : [] %}
+            {% if tab.id is defined and tab.id matches '/^[a-z0-9]+$/' and tab.rows is defined and tab.rows is iterable and tab.rows|length > 0 %}
+                {% set texts = tabTexts[tab.id] ?? {} %}
+
+                {% set tabs = tabs|merge([{
+                    id: tab.id,
+                    rows: tab.rows,
+                    title: texts.title ?? ''
+                }]) %}
+            {% endif %}
+        {% endfor %}
+
+        {% if tabs|length > 0 %}
+            {% set idPrefix = 'zen-tabs-' ~ block.id %}
+
+            <div class="col-12 cms-zen-tabs">
+
+                {% block block_zen_tabs_nav %}
+                    <div class="cms-zen-tabs-nav" data-cms-element-id="{{ navElement.id }}">
+                        {% sw_include '@Storefront/storefront/element/cms-element-' ~ navElement.type ~ '.html.twig' ignore missing with {
+                            element: navElement,
+                            tabs: tabs,
+                            tabSettings: tabSettings is iterable ? tabSettings : {}
+                        } %}
+                    </div>
+                {% endblock %}
+
+                {% block block_zen_tabs_panels %}
+                    {% for tab in tabs %}
+                        <div id="{{ idPrefix }}-panel-{{ tab.id }}"
+                             class="cms-zen-tabs-panel{% if loop.first %} active{% endif %}"
+                             role="tabpanel"
+                             aria-labelledby="{{ idPrefix }}-tab-{{ tab.id }}">
+
+                            <div class="cms-zen-tabs-row">
+                                {% sw_include '@zenitPlatformHorizon/storefront/component/zen-grid-rows.html.twig' with {
+                                    rows: tab.rows,
+                                    slots: block.slots
+                                } %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endblock %}
+            </div>
+        {% endif %}
+    {% endif %}
+{% endblock %}

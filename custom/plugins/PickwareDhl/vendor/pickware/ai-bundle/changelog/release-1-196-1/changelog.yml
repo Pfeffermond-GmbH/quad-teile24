@@ -1,0 +1,12 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.196.1
+released-at: '2026-12-14'
+entries:
+  - id: ad50c736b7ca4594b348c6ba187e7304
+    version_upgrade: patch
+    message:
+      de: Versandkosten einer Bestellung mit Unterpositionen behalten ihre Steuer, wenn die Bestellung bearbeitet wird.
+      en: Shipping costs of an order with sub-items keep their tax when the order is edited.
+    modules:
+      - orders

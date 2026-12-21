@@ -1,0 +1,15 @@
+// On the top border of the core's sw-cms-block, its next positioned ancestor: clear of the actions of
+// the slots in their corners and above the core's "add block" zone (z-index 250) there. In the edit
+// mode it sits inside the block, in the space that sw-cms-zen-grid-block keeps free above the stage.
+.sw-cms-zen-grid-toolbar {
+    position: absolute;
+    top: -12px;
+    left: 12px;
+    display: flex;
+    gap: 6px;
+    z-index: 251;
+
+    &.is--editing {
+        top: 12px;
+    }
+}

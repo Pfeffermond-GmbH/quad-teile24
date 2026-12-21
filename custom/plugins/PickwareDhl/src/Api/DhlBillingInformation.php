@@ -16,6 +16,8 @@ use Symfony\Component\DependencyInjection\Attribute\Exclude;
 #[Exclude]
 class DhlBillingInformation
 {
+    public const BILLING_NUMBER_LENGTH = 14;
+
     /**
      * Associative array with: string:productCode => string:billingNumber
      *
@@ -33,8 +35,22 @@ class DhlBillingInformation
         if (!isset($this->billingNumber[$product->getCode()])) {
             throw DhlApiClientException::noBillingNumberConfiguredForProduct($product);
         }
+        $billingNumber = $this->billingNumber[$product->getCode()];
+        if (mb_strlen($billingNumber) !== self::BILLING_NUMBER_LENGTH) {
+            throw DhlApiClientException::billingNumberHasInvalidLength($product);
+        }
 
-        return $this->billingNumber[$product->getCode()];
+        return $billingNumber;
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function getShippingBillingNumbers(): array
+    {
+        $shippingBillingNumbers = array_diff_key($this->billingNumber, [DhlProduct::CODE_DHL_RETURNS => true]);
+
+        return array_values(array_unique($shippingBillingNumbers));
     }
 
     public function setBillingNumberForProduct(DhlProduct $dhlProduct, string $billingNumber): void

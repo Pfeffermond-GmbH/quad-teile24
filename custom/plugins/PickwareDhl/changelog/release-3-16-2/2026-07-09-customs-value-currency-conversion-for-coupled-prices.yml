@@ -1,0 +1,12 @@
+id: 038feea892874bf1be448531bd5e1b41
+version_upgrade: patch
+message:
+  de: Zollwerte für Stücklistenartikel auf Exportdokumenten werden jetzt korrekt berechnet, wenn der Fremdwährungspreis des Artikels an die Standardwährung gekoppelt ist.
+  en: Customs values for product set items on export documents are now calculated correctly when the item's foreign currency price is coupled to the default currency.
+modules:
+  - shipping-labels
+  - customs
+  - product-set
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/14885
+origin: shipping-bundle 3.157.1

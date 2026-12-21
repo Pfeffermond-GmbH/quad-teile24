@@ -4,7 +4,7 @@
         grid-template-columns: 1fr;
         align-content: stretch;
         align-items: start;
-        grid-gap: 40px;
+        gap: 40px;
 
         .is--tablet-landscape & {
             grid-template-columns: repeat(5, 1fr);
@@ -17,7 +17,7 @@
 
     &__col {
         display: grid;
-        grid-gap: 40px;
+        gap: 40px;
     }
 
     .sw-cms-slot {

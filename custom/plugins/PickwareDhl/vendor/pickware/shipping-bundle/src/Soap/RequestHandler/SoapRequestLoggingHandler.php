@@ -62,7 +62,7 @@ class SoapRequestLoggingHandler implements SoapRequestHandler
                 $soapFault->faultstring,
             );
 
-            $this->logger->error(
+            $this->logger->warning(
                 $message,
                 [
                     'action' => $request->getMethod(),
@@ -82,6 +82,9 @@ class SoapRequestLoggingHandler implements SoapRequestHandler
         }
     }
 
+    /**
+     * @return array{requestHeader: array<string, string>, requestBody: string, responseHeader: array<string, string>, responseBody: string}
+     */
     private function getLastSoapRequestAsArray(): array
     {
         // In case the request could not be completed, e.g. because the server is offline, the following values are null
@@ -98,6 +101,9 @@ class SoapRequestLoggingHandler implements SoapRequestHandler
         ];
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function getHeaderArray(string $headerString): array
     {
         $headers = explode("\n", $headerString);

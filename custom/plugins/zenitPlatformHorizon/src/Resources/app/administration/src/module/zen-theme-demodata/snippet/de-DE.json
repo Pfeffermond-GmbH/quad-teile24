@@ -1,0 +1,201 @@
+{
+    "zen-theme-horizon-demodata": {
+        "general": {
+            "menuItem": "Demodaten",
+            "description": "Demodaten"
+        },
+        "select": {
+            "title": "Wähle ein Demo-Set",
+            "description": "Wähle das Demo-Set, das Dir am besten gefällt. Die importierten Demodaten kannst Du jederzeit wieder entfernen.",
+            "view": "Ansicht",
+            "viewCarousel": "Slider-Ansicht",
+            "viewGrid": "Rasteransicht"
+        },
+        "data": {
+            "groups": {
+                "set": "Set-Inhalte",
+                "general": "Allgemein"
+            },
+            "description": "Wähle die Inhalte des Sets aus. Bereits vorhandene Demodaten bleiben unverändert, es wird nur Fehlendes ergänzt.",
+            "title": "Was möchtest Du importieren?"
+        },
+        "done": {
+            "title": "Import abgeschlossen",
+            "description": "Die Demodaten stehen jetzt in Deinem Shop bereit."
+        },
+        "options": {
+            "categories": "Kategorien",
+            "products": "Produkte",
+            "home": "Startseite",
+            "categoryPage": "Kategorieseite",
+            "productPage": "Produktseite",
+            "footer": "Footer",
+            "service": "Service",
+            "manufacturer": "Hersteller"
+        },
+        "types": {
+            "categories": "Kategorien",
+            "products": "Produkte",
+            "cmsPages": "Erlebniswelten",
+            "manufacturers": "Hersteller",
+            "propertyGroups": "Eigenschaften"
+        },
+        "messages": {
+            "empty": {
+                "title": "Keine Demodaten verfügbar",
+                "text": "Aktuell gibt es keine Demodaten zum Importieren. Bitte versuche es später erneut."
+            },
+            "error": {
+                "importError": "Demodaten konnten nicht importiert werden.",
+                "deleteError": "Demodaten konnten nicht entfernt werden. Möglicherweise sind Daten in Verwendung.",
+                "unavailable": "Die Demodaten konnten nicht geladen werden. Bitte kontaktiere den Support.",
+                "unavailableTitle": "Keine Verbindung",
+                "configError": "Die Konfiguration konnte nicht importiert werden.",
+                "assignError": "Die Zuweisung zum Verkaufskanal ist fehlgeschlagen.",
+                "deletePartial": "Nicht alle Demodaten konnten entfernt werden, da einige noch in Deinem Shop verwendet werden."
+            },
+            "success": {
+                "deleteSuccess": "Demodaten wurden erfolgreich entfernt."
+            }
+        },
+        "elements": {
+            "button": {
+                "install": "Importieren",
+                "next": "Demodaten auswählen",
+                "back": "Zurück",
+                "done": "Fertig",
+                "retry": "Erneut versuchen",
+                "configNext": "Konfiguration auswählen"
+            }
+        },
+        "loading": {
+            "importTitle": "Demodaten werden importiert",
+            "description": "Bitte lasse dieses Fenster geöffnet.",
+            "status": {
+                "start": "Import wird vorbereitet…",
+                "categories": "Kategorien werden angelegt…",
+                "products": "Produkte werden importiert…",
+                "pages": "Erlebniswelten werden erstellt…",
+                "done": "Fertig",
+                "footer": "Footer wird angelegt…",
+                "service": "Service wird angelegt…",
+                "manufacturer": "Hersteller wird angelegt…"
+            },
+            "configTitle": "Konfiguration wird importiert"
+        },
+        "manage": {
+            "open": "Importiert",
+            "title": "Importierte Demodaten",
+            "description": "Wähle, welche Demodaten Du entfernen möchtest.",
+            "close": "Schließen",
+            "removeSelected": "Ausgewählte entfernen",
+            "confirmTitle": "Demodaten entfernen?",
+            "confirmText": "Diese Demodaten werden aus Deinem Shop gelöscht, auch wenn Du sie bearbeitet hast. Kategorien, die einem Verkaufskanal zugewiesen sind, bleiben erhalten.",
+            "confirmButton": "Entfernen",
+            "groups": {
+                "sets": "Demo-Sets",
+                "general": "Allgemein"
+            }
+        },
+        "start": {
+            "title": "Was möchtest Du importieren?",
+            "description": "Nutze eine Demo-Theme-Konfiguration oder importiere Demodaten wie Kategorien, Produkte und Erlebniswelten in Deinen Shop.",
+            "config": {
+                "title": "Design-Vorlagen",
+                "text": "Farben, Typografie und Header einer Demo übernehmen."
+            },
+            "demodata": {
+                "title": "Demodaten",
+                "text": "Kategorien, Produkte und Erlebniswelten importieren.",
+                "description": "Importiere Kategorien, Produkte und Erlebniswelten einer Demo in Deinen Shop. Bereits importierte Demodaten kannst Du hier verwalten und entfernen."
+            }
+        },
+        "configSelect": {
+            "title": "Wähle eine Konfiguration",
+            "description": "Wähle die Konfiguration, die zu Deinem Shop passt. Im nächsten Schritt legst Du fest, in welches Theme sie importiert wird."
+        },
+        "themePicker": {
+            "empty": "Es wurde kein aktives Zenit-Theme gefunden.",
+            "title": "Theme für „{preset}“ wählen",
+            "confirm": "Konfiguration importieren"
+        },
+        "configSteps": {
+            "load": "Konfiguration laden",
+            "prepare": "Medien",
+            "save": "Theme speichern"
+        },
+        "configStatus": {
+            "load": "Konfiguration wird geladen…",
+            "prepare": "Logos und Bilder werden vorbereitet…",
+            "save": "Theme wird gespeichert und kompiliert…"
+        },
+        "configDone": {
+            "title": "Konfiguration importiert",
+            "description": "Die Konfiguration wurde im Theme „{theme}“ gespeichert.",
+            "settings": "{count} Einstellung | {count} Einstellungen",
+            "nextTitle": "Demodaten importieren",
+            "nextText": "Wähle ein Demoset mit Kategorien, Produkten und Erlebniswelten für Deinen Shop.",
+            "nextButton": "Demoset auswählen",
+            "configLink": "Zur Konfiguration"
+        },
+        "assign": {
+            "title": "Im Verkaufskanal verwenden",
+            "text": "Damit die Kategorien im Shop sichtbar sind, weise sie einem Verkaufskanal zu.",
+            "salesChannel": "Verkaufskanal",
+            "button": "Zuweisen",
+            "successTitle": "Im Verkaufskanal verwendet",
+            "targets": {
+                "navigation": "Hauptkategorie",
+                "footer": "Footer",
+                "service": "Service"
+            }
+        },
+        "removeIssues": {
+            "title": "Nicht alles wurde entfernt",
+            "intro": "Diese Daten werden noch verwendet und wurden deshalb behalten:",
+            "more": "… und {count} weitere",
+            "areas": {
+                "products": "Produkte",
+                "manufacturers": "Hersteller",
+                "propertyGroups": "Eigenschaften",
+                "categories": "Kategorien",
+                "cmsPages": "Erlebniswelten",
+                "media": "Medien",
+                "footerCategories": "Footer-Kategorien",
+                "footerPages": "Footer-Seiten",
+                "serviceCategories": "Service-Kategorien",
+                "servicePages": "Service-Seiten"
+            },
+            "reasons": {
+                "salesChannelEntry": "„{name}“ ist Einstiegspunkt (Navigation, Footer oder Service) von: {by}",
+                "salesChannelHome": "„{name}“ ist die Startseite von: {by}",
+                "landingPage": "„{name}“ wird von der Landingpage „{by}“ verwendet",
+                "category": "„{name}“ ist der Kategorie „{by}“ zugewiesen, die nicht zum Set gehört",
+                "product": "„{name}“ ist dem Produkt „{by}“ zugewiesen, das nicht zum Set gehört",
+                "manufacturerInUse": "„{name}“ wird noch von Produkten verwendet",
+                "restricted": "„{name}“ wird noch verwendet in: {by}"
+            },
+            "entities": {
+                "order_line_item": "Bestellungen",
+                "order": "Bestellungen",
+                "customer_wishlist_product": "Merklisten",
+                "product_review": "Bewertungen",
+                "product": "Produkten",
+                "category": "Kategorien",
+                "sales_channel": "Verkaufskanälen",
+                "product_cross_selling_assigned_products": "Cross-Selling",
+                "promotion_discount": "Aktionen",
+                "landing_page": "Landingpages",
+                "cms_page": "Erlebniswelten",
+                "media": "Medien",
+                "product_media": "Produktbildern",
+                "product_manufacturer": "Herstellern",
+                "property_group_option": "Eigenschaften",
+                "product_configurator_setting": "Variantenkonfigurationen"
+            }
+        },
+        "badge": {
+            "new": "Neu"
+        }
+    }
+}

@@ -11,10 +11,10 @@ declare(strict_types=1);
 
 namespace Pickware\ShopwareExtensionsBundle\StateTransitioning;
 
-use DateTimeInterface;
 use Pickware\DalBundle\EntityManager;
 use Shopware\Core\Framework\Api\Context\AdminApiSource;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\System\StateMachine\Aggregation\StateMachineHistory\StateMachineHistoryDefinition;
 use Shopware\Core\System\StateMachine\Aggregation\StateMachineTransition\StateMachineTransitionDefinition;
 use Shopware\Core\System\StateMachine\Aggregation\StateMachineTransition\StateMachineTransitionEntity;
@@ -31,6 +31,7 @@ class BatchedStateTransitionExecutor
     ) {}
 
     /**
+     * @param TransitionDefinition<Entity> $transitionDefinition
      * @param array<string> $entityIds
      * @return string the id of the state which the entities were transitioned to
      */
@@ -38,9 +39,8 @@ class BatchedStateTransitionExecutor
         TransitionDefinition $transitionDefinition,
         array $entityIds,
         Context $context,
-        ?DateTimeInterface $transitionedAt,
     ): string {
-        return $this->entityManager->runInTransactionWithRetry(function() use ($transitionDefinition, $entityIds, $context, $transitionedAt): string {
+        return $this->entityManager->runInTransactionWithRetry(function() use ($transitionDefinition, $entityIds, $context): string {
             /** @var StateMachineTransitionEntity $transition */
             $transition = $this->entityManager->findOneBy(
                 StateMachineTransitionDefinition::class,
@@ -62,7 +62,6 @@ class BatchedStateTransitionExecutor
                     'userId' => $context->getSource() instanceof AdminApiSource ? $context->getSource()->getUserId() : null,
                     'referencedId' => $entityId,
                     'referencedVersionId' => $context->getVersionId(),
-                    'createdAt' => $transitionedAt,
                 ],
                 $entityIds,
             );

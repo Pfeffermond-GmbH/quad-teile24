@@ -19,6 +19,9 @@ class EndorsementServiceOption extends AbstractShipmentOrderOption
 {
     public function __construct(private readonly EndorsementType $type) {}
 
+    /**
+     * @param array<string, mixed> $shipmentOrderArray
+     */
     public function applyToShipmentArray(array &$shipmentOrderArray): void
     {
         if (!isset($shipmentOrderArray['services'])) {

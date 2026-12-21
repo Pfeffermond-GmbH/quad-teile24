@@ -3,7 +3,7 @@
 .sw-cms-el-config-zen-divider {
     .has-border-top {
         padding-top: 20px;
-        border-top: 1px solid $color-gray-300;
+        border-top: 1px solid var(--color-border-primary-default, $color-gray-300);
     }
 
     &__setting-option {

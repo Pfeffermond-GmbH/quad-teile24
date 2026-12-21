@@ -15,6 +15,9 @@ use GuzzleHttp\Psr7\Request;
 
 class DeleteLabelsRequest extends Request
 {
+    /**
+     * @param list<string> $shipmentNumbers
+     */
     public function __construct(array $shipmentNumbers)
     {
         // This is the standard user group profile which defines the billing numbers this user is allowed to use.

@@ -1,0 +1,264 @@
+{% block sw_cms_zen_grid %}
+    <div
+        class="sw-cms-zen-grid"
+        :class="{ 'is--editable': editable, 'is--nested-active': !!activeNestedId, 'is--schematic': schematic }"
+        :style="gapStyle"
+        @pointerdown.self="onLeaveNested"
+    >
+        {# ... @zenit - back to the outer rows #}
+        <button
+            v-if="nested && editable"
+            type="button"
+            class="sw-cms-zen-grid__back"
+            :aria-label="$t('global.default.back')"
+            v-tooltip="{ message: $t('global.default.back') }"
+            @click="$emit('leave')"
+        >
+            <mt-icon name="regular-chevron-left-xs" size="12px"/>
+        </button>
+
+        {% block sw_cms_zen_grid_add_first_row %}
+            <div
+                v-if="canEdit && canAddRow"
+                class="sw-cms-zen-grid__row-actions is--top"
+            >
+                <button
+                    type="button"
+                    class="sw-cms-zen-grid__action is--add-row"
+                    :aria-label="$t('sw-cms.zenGrid.addRowAbove')"
+                    v-tooltip="{ message: $t('sw-cms.zenGrid.addRowAbove') }"
+                    @click="onAddRow(0)"
+                >
+                    <mt-icon name="regular-plus-circle" size="24px"/>
+                </button>
+            </div>
+        {% endblock %}
+
+        <div
+            v-for="(row, rowIndex) in rows"
+            :key="row.id"
+            class="sw-cms-zen-grid__row"
+        >
+            {% block sw_cms_zen_grid_columns %}
+                <div
+                    v-for="(column, columnIndex) in row.columns"
+                    :key="column.id"
+                    class="sw-cms-zen-grid__column"
+                    :class="{ 'is--active-nested': isActiveNested(column) }"
+                    :style="getColumnStyle(column)"
+                    @pointerdown="onFocusColumn($event, column)"
+                    @focusin="onFocusColumn($event, column)"
+                >
+                    {# ... @zenit - nested column with its own rows #}
+                    <sw-cms-zen-grid
+                        v-if="isNestedColumn(column)"
+                        class="is--nested"
+                        :rows="column.rows"
+                        :parent-column="column"
+                        :editable="editable && isActiveNested(column)"
+                        :gap="gap"
+                        :schematic="schematic"
+                        :slot-info="slotInfo"
+                        nested
+                        @change="onChangeNestedRows(rowIndex, columnIndex, $event)"
+                        @leave="onLeaveNested"
+                    >
+                        <template #column="{ slotName }">
+                            <slot
+                                name="column"
+                                :slot-name="slotName"
+                            ></slot>
+                        </template>
+                    </sw-cms-zen-grid>
+
+                    {# ... @zenit - number and element of the column instead of the element #}
+                    <div
+                        v-else-if="schematic"
+                        class="sw-cms-zen-grid__schematic"
+                        :title="getSlotInfo(column).label"
+                    >
+                        <span class="sw-cms-zen-grid__schematic-number">
+                            {{ getSlotInfo(column).number }}
+                        </span>
+                        <span class="sw-cms-zen-grid__schematic-label">
+                            {{ getSlotInfo(column).label }}
+                        </span>
+                    </div>
+
+                    <slot
+                        v-else
+                        name="column"
+                        :slot-name="getSlotName(column)"
+                    ></slot>
+
+                    {# ... @zenit - split the column into rows #}
+                    <button
+                        v-if="canEdit && canSplitColumn(column)"
+                        type="button"
+                        class="sw-cms-zen-grid__action is--split-column"
+                        :aria-label="$t('sw-cms.zenGrid.splitColumn')"
+                        v-tooltip="{ message: $t('sw-cms.zenGrid.splitColumn') }"
+                        @click="onSplitColumn(rowIndex, columnIndex)"
+                    >
+                        <mt-icon name="regular-layout" size="12px"/>
+                    </button>
+
+                    {# ... @zenit - remove column #}
+                    <button
+                        v-if="canEdit && row.columns.length > 1"
+                        type="button"
+                        class="sw-cms-zen-grid__action is--remove-column"
+                        :aria-label="$t('sw-cms.zenGrid.removeColumn')"
+                        v-tooltip="{ message: $t('sw-cms.zenGrid.removeColumn') }"
+                        @click="onRemoveColumn(rowIndex, columnIndex)"
+                    >
+                        <mt-icon name="regular-trash" size="12px"/>
+                    </button>
+
+                    {# ... @zenit - drag handle of the offset of a column at the start of a line #}
+                    <div
+                        v-if="canEdit && hasOffsetHandle(row, columnIndex)"
+                        class="sw-cms-zen-grid__handle is--offset"
+                        :class="{ 'is--dragging': isResizing(rowIndex, columnIndex, true) }"
+                        role="separator"
+                        tabindex="0"
+                        aria-orientation="vertical"
+                        aria-valuemin="0"
+                        aria-valuemax="11"
+                        :aria-valuenow="getOffset(column)"
+                        :aria-label="$t('sw-cms.zenGrid.offset', { device: deviceLabel })"
+                        v-tooltip="{ message: $t('sw-cms.zenGrid.offset', { device: deviceLabel }) }"
+                        @pointerdown="onResizeStart($event, rowIndex, columnIndex, true)"
+                        @pointermove="onResizeMove"
+                        @pointerup="onResizeEnd"
+                        @pointercancel="onResizeEnd"
+                        @keydown.left.prevent="onOffsetKey(rowIndex, columnIndex, -1)"
+                        @keydown.right.prevent="onOffsetKey(rowIndex, columnIndex, 1)"
+                    >
+                        <span class="sw-cms-zen-grid__handle-width">
+                            {{ getOffset(column) }}/12
+                        </span>
+                    </div>
+
+                    {# ... @zenit - drag handle of the column width #}
+                    <div
+                        v-if="canEdit"
+                        class="sw-cms-zen-grid__handle"
+                        :class="{ 'is--dragging': isResizing(rowIndex, columnIndex) }"
+                        role="separator"
+                        tabindex="0"
+                        aria-orientation="vertical"
+                        aria-valuemin="1"
+                        aria-valuemax="12"
+                        :aria-valuenow="getRoundedWidth(column)"
+                        :aria-label="$t('sw-cms.zenGrid.resize', { device: deviceLabel })"
+                        v-tooltip="{ message: $t('sw-cms.zenGrid.resize', { device: deviceLabel }) }"
+                        @pointerdown="onResizeStart($event, rowIndex, columnIndex)"
+                        @pointermove="onResizeMove"
+                        @pointerup="onResizeEnd"
+                        @pointercancel="onResizeEnd"
+                        @keydown.left.prevent="onResizeKey(rowIndex, columnIndex, -1)"
+                        @keydown.right.prevent="onResizeKey(rowIndex, columnIndex, 1)"
+                    >
+                        <span class="sw-cms-zen-grid__handle-width">
+                            {{ getWidthLabel(column) }}
+                        </span>
+                    </div>
+                </div>
+            {% endblock %}
+
+            {% block sw_cms_zen_grid_column_actions %}
+                {# ... @zenit - hover zones at the start and end of the row #}
+                <div
+                    v-if="canEdit && canAddColumn(row)"
+                    class="sw-cms-zen-grid__column-add is--start"
+                >
+                    <button
+                        type="button"
+                        class="sw-cms-zen-grid__action is--add-column"
+                        :aria-label="$t('sw-cms.zenGrid.addColumnStart')"
+                        v-tooltip="{ message: $t('sw-cms.zenGrid.addColumnStart') }"
+                        @click="onAddColumn(rowIndex, 'start')"
+                    >
+                        <mt-icon name="regular-plus-circle" size="24px"/>
+                    </button>
+                </div>
+
+                <div
+                    v-if="canEdit && canAddColumn(row)"
+                    class="sw-cms-zen-grid__column-add is--end"
+                >
+                    <button
+                        type="button"
+                        class="sw-cms-zen-grid__action is--add-column"
+                        :aria-label="$t('sw-cms.zenGrid.addColumnEnd')"
+                        v-tooltip="{ message: $t('sw-cms.zenGrid.addColumnEnd') }"
+                        @click="onAddColumn(rowIndex, 'end')"
+                    >
+                        <mt-icon name="regular-plus-circle" size="24px"/>
+                    </button>
+                </div>
+            {% endblock %}
+
+            {% block sw_cms_zen_grid_row_side %}
+                <div
+                    v-if="canEdit"
+                    class="sw-cms-zen-grid__row-side"
+                >
+                    <span
+                        class="sw-cms-zen-grid__per-line"
+                        role="group"
+                        :aria-label="$t('sw-cms.zenGrid.columnsPerLine', { device: deviceLabel })"
+                        v-tooltip="{ message: $t('sw-cms.zenGrid.columnsPerLine', { device: deviceLabel }) }"
+                    >
+                        <mt-icon
+                            class="sw-cms-zen-grid__per-line-icon"
+                            :name="deviceIcon"
+                            size="14px"
+                            aria-hidden="true"
+                        />
+                        <button
+                            v-for="count in getPerLineCounts(row)"
+                            :key="count"
+                            type="button"
+                            class="sw-cms-zen-grid__action is--per-line"
+                            :class="{ 'is--active': getColumnsPerLine(row) === count }"
+                            :aria-pressed="getColumnsPerLine(row) === count"
+                            @click="onSetColumnsPerLine(rowIndex, count)"
+                        >
+                            {{ count }}
+                        </button>
+                    </span>
+
+                    <button
+                        v-if="rows.length > 1"
+                        type="button"
+                        class="sw-cms-zen-grid__action is--remove-row"
+                        :aria-label="$t('sw-cms.zenGrid.removeRow')"
+                        v-tooltip="{ message: $t('sw-cms.zenGrid.removeRow') }"
+                        @click="onRemoveRow(rowIndex)"
+                    >
+                        <mt-icon name="regular-trash" size="12px"/>
+                    </button>
+                </div>
+            {% endblock %}
+
+            {% block sw_cms_zen_grid_row_actions %}
+                <div
+                    v-if="canEdit && canAddRow"
+                    class="sw-cms-zen-grid__row-actions is--bottom"
+                >
+                    <button
+                        type="button"
+                        class="sw-cms-zen-grid__action is--add-row"
+                        :aria-label="$t('sw-cms.zenGrid.addRowBelow')"
+                        v-tooltip="{ message: $t('sw-cms.zenGrid.addRowBelow') }"
+                        @click="onAddRow(rowIndex + 1)"
+                    >
+                        <mt-icon name="regular-plus-circle" size="24px"/>
+                    </button>
+                </div>
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

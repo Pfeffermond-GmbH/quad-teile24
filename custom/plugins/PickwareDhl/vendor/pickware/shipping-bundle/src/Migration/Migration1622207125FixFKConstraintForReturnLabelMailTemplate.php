@@ -22,6 +22,8 @@ class Migration1622207125FixFKConstraintForReturnLabelMailTemplate extends Migra
         return 1622207125;
     }
 
+    // phpcs:disable ShopwarePlugins.Migration.ForeignKeyIndexPair.MissingDropIndex
+    // Is already re-created in this migration and we do not touch it retrospectively.
     public function update(Connection $connection): void
     {
         $connection->executeStatement(

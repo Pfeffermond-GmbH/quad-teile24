@@ -29,12 +29,18 @@ class JsonApiErrorSource implements JsonSerializable
      */
     private ?string $parameter;
 
+    /**
+     * @param array{pointer?: string|null, parameter?: string|null} $properties
+     */
     public function __construct(array $properties = [])
     {
         $this->setPointer($properties['pointer'] ?? null);
         $this->setParameter($properties['parameter'] ?? null);
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function jsonSerialize(): array
     {
         return array_filter(get_object_vars($this), fn($value) => $value !== null);

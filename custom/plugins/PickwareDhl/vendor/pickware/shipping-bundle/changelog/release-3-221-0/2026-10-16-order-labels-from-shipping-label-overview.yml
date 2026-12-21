@@ -1,0 +1,11 @@
+id: 3b3e85c8183848afaf8709e4a4338ce9
+version_upgrade: minor
+title:
+  de: Etiketten für Bestellungen in „Versandetiketten“
+  en: Order labels in the "Shipping labels" overview
+message:
+  de: In der Übersicht „Versandetiketten“ lassen sich auch Versand- und Retourenetiketten für eine Bestellung erstellen.
+  en: The "Shipping labels" overview can also create shipping and return labels for an order.
+modules:
+  - shipping-labels
+  - returns

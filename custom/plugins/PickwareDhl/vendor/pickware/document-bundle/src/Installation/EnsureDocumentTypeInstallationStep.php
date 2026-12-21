@@ -19,14 +19,13 @@ use Pickware\PhpStandardLibrary\Json\Json;
  */
 class EnsureDocumentTypeInstallationStep
 {
-    private Connection $db;
-    private array $documentTypeDescriptionMapping;
-
-    public function __construct(Connection $db, array $documentTypeDescriptionMapping)
-    {
-        $this->db = $db;
-        $this->documentTypeDescriptionMapping = $documentTypeDescriptionMapping;
-    }
+    /**
+     * @param array<string, string> $documentTypeDescriptionMapping
+     */
+    public function __construct(
+        private readonly Connection $db,
+        private readonly array $documentTypeDescriptionMapping,
+    ) {}
 
     /**
      * @deprecated Use installDocumentType from PickwareDocumentTypeInstaller::class instead.

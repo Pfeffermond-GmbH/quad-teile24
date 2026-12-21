@@ -16,8 +16,8 @@ export default class ZenCookiePermissionPlugin extends window.PluginBaseClass {
      */
     _registerEvents() {
         if (this._cookiePermissionPlugin) {
-            this._cookiePermissionPlugin.$emitter.subscribe('setBodyPadding', this._resetBodyPadding.bind(this));
-            this._cookiePermissionPlugin.$emitter.subscribe('removeBodyPadding', this._removeBodyPadding.bind(this));
+            this._cookiePermissionPlugin.$emitter.subscribe('setBodyPadding.ZenCookiePermissionPlugin', this._resetBodyPadding.bind(this));
+            this._cookiePermissionPlugin.$emitter.subscribe('removeBodyPadding.ZenCookiePermissionPlugin', this._removeBodyPadding.bind(this));
         }
     }
 

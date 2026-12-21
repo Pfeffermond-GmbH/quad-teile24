@@ -41,23 +41,23 @@
     position: relative;
     @include border-radius($zen-layout-element-radius * 1px);
 
-    @if $zen-product-listing-card-img-color-overlay == 1 and $zen-product-listing-card-img-display-bg == 1 {
+    @if $zen-product-media-color-overlay == 1 and $zen-product-listing-card-img-display-bg == 1 {
         background-color: #fff;
 
         &::after {
             content: '';
-            background-color: $zen-product-listing-card-img-bg;
+            background-color: $zen-product-media-bg;
             position: absolute;
             top: 0;
             right: 0;
             bottom: 0;
             left: 0;
-            opacity: .03;
+            opacity: ($zen-product-media-color-overlay-strength / 100);
             pointer-events: none;
             @include border-radius($zen-layout-element-radius * 1px);
         }
     } @else if $zen-product-listing-card-img-display-bg == 1 {
-        background-color: $zen-product-listing-card-img-bg;
+        background-color: $zen-product-media-bg;
     }
 }
 
@@ -65,7 +65,44 @@
 .line-item-img {
     @include border-radius($zen-layout-element-radius * 1px);
     height: auto;
-    aspect-ratio: if($zen-product-listing-card-img-width == 0 or $zen-product-listing-card-img-height == 0, 1 / ($zen-product-listing-card-img-padding / 100), strip-unit($zen-product-listing-card-img-width) / strip-unit($zen-product-listing-card-img-height));
+    padding: 0;
+    aspect-ratio: if($zen-product-media-width == 0 or $zen-product-media-height == 0, 1 / ($zen-product-media-ratio / 100), strip-unit($zen-product-media-width) / strip-unit($zen-product-media-height));
+}
+
+.line-item-img-container {
+    position: relative;
+}
+
+.zen-line-item-quantity-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(25%, -25%);
+    @include zen-count-pill($primary, color-contrast($primary), 22px);
+    margin: 0;
+}
+
+// Quantity is shown as badge on the image, the quantity row is only kept for the table layout
+.line-item:has(> .line-item-row > .line-item-info .zen-line-item-quantity-badge) {
+    &.is-offcanvas {
+        > .line-item-row > .line-item-quantity {
+            display: none;
+        }
+    }
+
+    &.is-order {
+        @include media-breakpoint-down(md) {
+            > .line-item-row > .line-item-quantity {
+                display: none;
+            }
+        }
+    }
+}
+
+.is-order .zen-line-item-quantity-badge {
+    @include media-breakpoint-up(md) {
+        display: none;
+    }
 }
 
 .line-item-quantity-label,
@@ -81,7 +118,8 @@
     }
 }
 
-.offcanvas-cart {
+.offcanvas-cart,
+.checkout-aside-product-list {
     .line-item-details {
         // Equals: .col-8;
         @include make-col(8);
@@ -117,6 +155,10 @@
     .line-item-total-price-label {
         display: none;
     }
+}
+
+.checkout-aside-product-list .line-item-total-price {
+    margin-left: auto;
 }
 
 // Apply tablet and desktop styling only for default and order items

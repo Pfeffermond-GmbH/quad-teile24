@@ -1,21 +1,24 @@
 .sw-cms-block-zen-gallery-heading-description-buybox {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    grid-gap: 15px;
+    gap: 15px;
 
     &.is--mobile {
         grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
     }
 
-    .sw-cms-block-zen-gallery-heading-description-buybox__right {
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-gap: 15px;
+    &__left,
+    &__right,
+    &__right-center,
+    &__right-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
     }
 
-    .sw-cms-block-zen-gallery-heading-description-buybox__right-top {
+    &__right-top {
         display: grid;
         grid-template-columns: 2fr 1fr;
-        grid-gap: 15px;
+        gap: 15px;
     }
 }

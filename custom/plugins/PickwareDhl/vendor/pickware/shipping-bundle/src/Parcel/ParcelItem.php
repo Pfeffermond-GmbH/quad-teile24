@@ -65,6 +65,45 @@ class ParcelItem implements JsonSerializable
      */
     private ?Country $countryOfOrigin;
 
+    /**
+     * The intended use of the item (e.g. "gift", "commercial sample", "merchandise").
+     */
+    private ?string $intendedUse;
+
+    /**
+     * The material content / composition of the item (e.g. "100% cotton").
+     */
+    private ?string $materialContent;
+
+    /**
+     * The Manufacturer Identification (MID) code used for certain customs declarations.
+     */
+    private ?string $midCode;
+
+    private ?string $ean;
+    private ?string $manufacturerNumber;
+
+    /**
+     * Weight of the dangerous goods in ONE item, e.g. only the battery of a device.
+     */
+    private ?Weight $dangerousGoodsUnitWeight;
+
+    /**
+     * Four-digit UN number of the dangerous goods in the item, e.g. 3481 for lithium-ion batteries in equipment.
+     */
+    private ?string $unNumber;
+
+    /**
+     * Information only a specific carrier understands, e.g. a carrier's own dangerous goods number. Each carrier
+     * prefixes its keys with its technical name.
+     *
+     * @var array<string, string|int|float|bool|null>
+     */
+    private array $carrierAttributes;
+
+    /**
+     * @param array<string, string|int|float|bool|null> $carrierAttributes
+     */
     public function __construct(
         int $quantity,
         ?Weight $unitWeight = null,
@@ -75,6 +114,14 @@ class ParcelItem implements JsonSerializable
         ?string $tariffNumber = null,
         ?Country $countryOfOrigin = null,
         ?string $productNumber = null,
+        ?string $intendedUse = null,
+        ?string $materialContent = null,
+        ?string $midCode = null,
+        ?string $ean = null,
+        ?string $manufacturerNumber = null,
+        ?Weight $dangerousGoodsUnitWeight = null,
+        array $carrierAttributes = [],
+        ?string $unNumber = null,
     ) {
         $this->quantity = $quantity;
         $this->unitWeight = $unitWeight;
@@ -86,8 +133,19 @@ class ParcelItem implements JsonSerializable
         $this->countryOfOrigin = $countryOfOrigin;
         $this->customsInformation = new ParcelItemCustomsInformation($this);
         $this->productNumber = $productNumber;
+        $this->intendedUse = $intendedUse;
+        $this->materialContent = $materialContent;
+        $this->midCode = $midCode;
+        $this->ean = $ean;
+        $this->manufacturerNumber = $manufacturerNumber;
+        $this->dangerousGoodsUnitWeight = $dangerousGoodsUnitWeight;
+        $this->carrierAttributes = $carrierAttributes;
+        $this->unNumber = $unNumber;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -100,13 +158,28 @@ class ParcelItem implements JsonSerializable
             'countryOfOrigin' => $this->countryOfOrigin,
             'tariffNumber' => $this->tariffNumber,
             'customsDescription' => $this->customsDescription,
+            'intendedUse' => $this->intendedUse,
+            'materialContent' => $this->materialContent,
+            'midCode' => $this->midCode,
+            'ean' => $this->ean,
+            'manufacturerNumber' => $this->manufacturerNumber,
+            'dangerousGoodsUnitWeight' => $this->dangerousGoodsUnitWeight,
+            'unNumber' => $this->unNumber,
+            // An object, so that an empty map stays a map in the Administration
+            'carrierAttributes' => (object) $this->carrierAttributes,
             'customsInformation' => $this->customsInformation,
         ];
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
-        if (isset($array['customsInformation'])) {
+        // Every item keeps a ParcelItemCustomsInformation for BC, so our own serialized form always carries the
+        // nested block. Only a payload written before the customs information moved onto the item itself lacks the
+        // item-level keys.
+        if (isset($array['customsInformation']) && !array_key_exists('customsDescription', $array)) {
             $customsInformationArray = $array['customsInformation'];
 
             if (!isset($array['tariffNumber'])) {
@@ -140,6 +213,14 @@ class ParcelItem implements JsonSerializable
             tariffNumber: $array['tariffNumber'] ?? null,
             countryOfOrigin: isset($array['countryOfOrigin']) ? Country::fromArray($array['countryOfOrigin']) : null,
             productNumber: $array['productNumber'] ?? null,
+            intendedUse: $array['intendedUse'] ?? null,
+            materialContent: $array['materialContent'] ?? null,
+            midCode: $array['midCode'] ?? null,
+            ean: $array['ean'] ?? null,
+            manufacturerNumber: $array['manufacturerNumber'] ?? null,
+            dangerousGoodsUnitWeight: isset($array['dangerousGoodsUnitWeight']) ? Weight::fromArray($array['dangerousGoodsUnitWeight']) : null,
+            carrierAttributes: (array) ($array['carrierAttributes'] ?? []),
+            unNumber: $array['unNumber'] ?? null,
         );
     }
 
@@ -153,6 +234,9 @@ class ParcelItem implements JsonSerializable
         }
         if ($this->unitPrice) {
             $this->unitPrice = clone $this->unitPrice;
+        }
+        if ($this->dangerousGoodsUnitWeight) {
+            $this->dangerousGoodsUnitWeight = clone $this->dangerousGoodsUnitWeight;
         }
     }
 
@@ -271,6 +355,100 @@ class ParcelItem implements JsonSerializable
         $this->productNumber = $productNumber;
     }
 
+    public function getIntendedUse(): ?string
+    {
+        return $this->intendedUse;
+    }
+
+    public function setIntendedUse(?string $intendedUse): void
+    {
+        $this->intendedUse = $intendedUse;
+    }
+
+    public function getMaterialContent(): ?string
+    {
+        return $this->materialContent;
+    }
+
+    public function setMaterialContent(?string $materialContent): void
+    {
+        $this->materialContent = $materialContent;
+    }
+
+    public function getMidCode(): ?string
+    {
+        return $this->midCode;
+    }
+
+    public function setMidCode(?string $midCode): void
+    {
+        $this->midCode = $midCode;
+    }
+
+    public function getEan(): ?string
+    {
+        return $this->ean;
+    }
+
+    public function setEan(?string $ean): void
+    {
+        $this->ean = $ean;
+    }
+
+    public function getManufacturerNumber(): ?string
+    {
+        return $this->manufacturerNumber;
+    }
+
+    public function setManufacturerNumber(?string $manufacturerNumber): void
+    {
+        $this->manufacturerNumber = $manufacturerNumber;
+    }
+
+    public function getDangerousGoodsUnitWeight(): ?Weight
+    {
+        return $this->dangerousGoodsUnitWeight;
+    }
+
+    public function setDangerousGoodsUnitWeight(?Weight $dangerousGoodsUnitWeight): void
+    {
+        $this->dangerousGoodsUnitWeight = $dangerousGoodsUnitWeight;
+    }
+
+    public function getUnNumber(): ?string
+    {
+        return $this->unNumber;
+    }
+
+    public function setUnNumber(?string $unNumber): void
+    {
+        $this->unNumber = $unNumber;
+    }
+
+    /**
+     * @return array<string, string|int|float|bool|null>
+     */
+    public function getCarrierAttributes(): array
+    {
+        return $this->carrierAttributes;
+    }
+
+    public function getCarrierAttribute(string $name): string|int|float|bool|null
+    {
+        return $this->carrierAttributes[$name] ?? null;
+    }
+
+    public function setCarrierAttribute(string $name, string|int|float|bool|null $value): void
+    {
+        $this->carrierAttributes[$name] = $value;
+    }
+
+    public function hasEuProductIdentifiers(): bool
+    {
+        return $this->productNumber !== null && $this->productNumber !== ''
+            && $this->manufacturerNumber !== null && $this->manufacturerNumber !== '';
+    }
+
     /**
      * Returns true if the given ParcelItem has the same attributes as this ParcelItem except for the quantity.
      */
@@ -280,6 +458,15 @@ class ParcelItem implements JsonSerializable
             && $this->getTariffNumber() === $parcelItem->getTariffNumber()
             && $this->getCustomsDescription() === $parcelItem->getCustomsDescription()
             && $this->getCountryOfOrigin()?->getIso2Code() === $parcelItem->getCountryOfOrigin()?->getIso2Code()
+            && $this->getIntendedUse() === $parcelItem->getIntendedUse()
+            && $this->getMaterialContent() === $parcelItem->getMaterialContent()
+            && $this->getMidCode() === $parcelItem->getMidCode()
+            && $this->getProductNumber() === $parcelItem->getProductNumber()
+            && $this->getEan() === $parcelItem->getEan()
+            && $this->getManufacturerNumber() === $parcelItem->getManufacturerNumber()
+            && $this->getUnNumber() === $parcelItem->getUnNumber()
+            && $this->getCarrierAttributes() == $parcelItem->getCarrierAttributes()
+            && $this->compareDangerousGoodsUnitWeights($parcelItem)
             && $this->comparePrice($parcelItem)
             && $this->compareDimensions($parcelItem)
             && $this->compareWeights($parcelItem);
@@ -292,7 +479,7 @@ class ParcelItem implements JsonSerializable
         }
 
         if ($this->getUnitPrice() && $parcelItem->getUnitPrice()) {
-            return $this->getUnitPrice()?->getValue() === $parcelItem->getUnitPrice()?->getValue()
+            return $this->getUnitPrice()->getValue() === $parcelItem->getUnitPrice()->getValue()
                 && $this->getUnitPrice()->getCurrency()->equals($parcelItem->getUnitPrice()->getCurrency());
         }
 
@@ -322,6 +509,19 @@ class ParcelItem implements JsonSerializable
 
         if ($this->getUnitWeight() && $parcelItem->getUnitWeight()) {
             return $this->getUnitWeight()->isEqualTo($parcelItem->getUnitWeight(), new Weight(1, 'g'));
+        }
+
+        return false;
+    }
+
+    private function compareDangerousGoodsUnitWeights(ParcelItem $parcelItem): bool
+    {
+        if (!$this->getDangerousGoodsUnitWeight() && !$parcelItem->getDangerousGoodsUnitWeight()) {
+            return true;
+        }
+
+        if ($this->getDangerousGoodsUnitWeight() && $parcelItem->getDangerousGoodsUnitWeight()) {
+            return $this->getDangerousGoodsUnitWeight()->isEqualTo($parcelItem->getDangerousGoodsUnitWeight(), new Weight(1, 'g'));
         }
 
         return false;

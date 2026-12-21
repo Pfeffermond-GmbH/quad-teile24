@@ -1,0 +1,13 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.18.1
+released-at: '2026-08-24'
+entries:
+  - id: 7e584ea9eafb43bfbada498332ed74fb
+    version_upgrade: patch
+    message:
+      de: Wenn die DHL API vorübergehend nicht erreichbar ist, wird beim Erstellen von Versandetiketten jetzt eine verständliche Fehlermeldung mit dem Hinweis angezeigt, es erneut zu versuchen.
+      en: When the DHL API is temporarily unavailable, creating shipping labels now shows a comprehensible error message with a hint to try again.
+    modules:
+      - shipping-labels
+      - dhl

@@ -319,3 +319,10 @@ body:has(.modal-search.show) {
     }
   }
 }
+
+// Off-canvas navigation (Horizon 5.11): with a long category name the "show category" link squeezed
+// the back link until "Zurück" broke letter by letter. Keep the back link at its natural width.
+.navigation-offcanvas-controls .is-back-link {
+  flex-shrink: 0;
+  white-space: nowrap;
+}

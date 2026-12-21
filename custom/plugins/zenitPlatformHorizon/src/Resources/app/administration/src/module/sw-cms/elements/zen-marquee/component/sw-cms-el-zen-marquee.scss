@@ -1,0 +1,148 @@
+@import "~scss/variables";
+
+.sw-cms-el-zen-marquee {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+
+    // The track is intentionally wider than the element. Without size containment its
+    // min-content width propagates through .sw-cms-slot (a flex item of the block grid)
+    // and stretches every column of the cms editor, which pulls neighbouring elements
+    // like sliders and images out of shape. Containment reports an intrinsic inline size
+    // of zero, so the element takes the width the grid gives it and nothing more.
+    contain: inline-size;
+
+    // keeps the band z-indexes inside this element, out of the way of the slot overlay
+    isolation: isolate;
+
+    // column direction keeps front and back band stacked, so justify-content is the
+    // vertical axis and the bands still stretch to the full element width
+    &.has-vertical-alignment {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    &__placeholder {
+        padding: 20px;
+        color: var(--color-text-secondary-default, $color-gray-500);
+        text-align: center;
+    }
+
+    &__band {
+        position: relative;
+        z-index: 1;
+        padding: var(--zen-cms-marquee-band-padding, 0) 0;
+        color: var(--zen-cms-marquee-color, #000);
+        transform: rotate(var(--zen-cms-marquee-angle, 0deg));
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -5%;
+            z-index: -1;
+            width: 110%;
+            background: var(--zen-cms-marquee-background, transparent);
+        }
+
+        &.is-back {
+            z-index: 0;
+        }
+    }
+
+    &__mask {
+        display: block;
+    }
+
+    &__track {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+        width: max-content;
+        animation: sw-cms-el-zen-marquee-scroll var(--zen-cms-marquee-duration, 20s) linear infinite;
+        will-change: transform;
+    }
+
+    &__group {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--zen-cms-marquee-font-size-max, 40px) / 3);
+        padding-right: var(--zen-cms-marquee-item-spacing, 0);
+        white-space: nowrap;
+        font-size: var(--zen-cms-marquee-font-size-max, 40px);
+        font-weight: var(--zen-cms-marquee-font-weight, 700);
+        letter-spacing: var(--zen-cms-marquee-letter-spacing, 0);
+        text-transform: var(--zen-cms-marquee-text-transform, none);
+        line-height: 1.2;
+    }
+
+    &__icon {
+        display: inline-flex;
+        flex: 0 0 auto;
+        color: var(--zen-cms-marquee-icon-color, currentColor);
+
+        svg {
+            width: var(--zen-cms-marquee-font-size-max, 40px);
+            height: var(--zen-cms-marquee-font-size-max, 40px);
+        }
+    }
+
+    &__separator {
+        padding-right: var(--zen-cms-marquee-item-spacing, 0);
+        white-space: nowrap;
+        font-size: var(--zen-cms-marquee-font-size-max, 40px);
+        font-weight: var(--zen-cms-marquee-font-weight, 700);
+        line-height: 1.2;
+    }
+
+    &.is-direction-right .is-front .sw-cms-el-zen-marquee__track,
+    &.is-back-direction-right .is-back .sw-cms-el-zen-marquee__track {
+        animation-direction: reverse;
+    }
+
+    &.is-text-outline {
+        .sw-cms-el-zen-marquee__text {
+            color: transparent;
+            -webkit-text-stroke: var(--zen-cms-marquee-outline-width, 1px) var(--zen-cms-marquee-color, #000);
+        }
+    }
+
+    &.has-border {
+        .sw-cms-el-zen-marquee__band::before {
+            border-top: var(--zen-cms-marquee-border-width, 1px) solid var(--zen-cms-marquee-border-color, currentColor);
+            border-bottom: var(--zen-cms-marquee-border-width, 1px) solid var(--zen-cms-marquee-border-color, currentColor);
+        }
+    }
+
+    &.has-fade-edges {
+        .sw-cms-el-zen-marquee__mask {
+            mask-image: linear-gradient(
+                to right,
+                transparent 0,
+                #000 var(--zen-cms-marquee-fade-width, 0),
+                #000 calc(100% - var(--zen-cms-marquee-fade-width, 0)),
+                transparent 100%
+            );
+        }
+    }
+}
+
+@keyframes sw-cms-el-zen-marquee-scroll {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(calc(var(--zen-cms-marquee-shift, 50%) * -1), 0, 0);
+    }
+}

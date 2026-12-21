@@ -11,11 +11,17 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\SalesChannelContext\Model;
 
+use Pickware\ShippingBundle\SalesChannelContext\Subscriber\SynchronizeSalesChannelContextsSubscriber;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 
+/**
+ * @phpstan-import-type KeyPayload from SynchronizeSalesChannelContextsSubscriber
+ */
 class SalesChannelApiContextEntity extends Entity
 {
     protected string $salesChannelContextToken;
+
+    /** @var KeyPayload */
     protected array $payload;
 
     public function getSalesChannelContextToken(): string
@@ -28,11 +34,17 @@ class SalesChannelApiContextEntity extends Entity
         $this->salesChannelContextToken = $salesChannelContextToken;
     }
 
+    /**
+     * @return KeyPayload
+     */
     public function getPayload(): array
     {
         return $this->payload;
     }
 
+    /**
+     * @param KeyPayload $payload
+     */
     public function setPayload(array $payload): void
     {
         $this->payload = $payload;
@@ -42,6 +54,7 @@ class SalesChannelApiContextEntity extends Entity
      * Gets a value nested within the payload under the given path.
      * If the value for this path does not exist, returns null.
      *
+     * @param list<string> $path
      * @return null|array|mixed
      */
     public function getValue(array $path)

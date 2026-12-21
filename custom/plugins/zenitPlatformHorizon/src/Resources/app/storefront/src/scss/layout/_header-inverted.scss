@@ -4,334 +4,332 @@ $is-layout-color: light;
 }
 
 // @deprecated tag:v6.8.0 - Body class `is-ctl-*` will be removed, use active route classes starting with `is-active-route-frontend-*` instead.
-.is-ctl-navigation,
-.is-ctl-landingpage {
-    &.header-inverted {
-        // transparent header classes
-        @include media-breakpoint-up(lg) {
-            $i: 0;
-            @while $i < 100 {
-                &.header-bg-opacity-#{$i} {
-                    .header-main {
-                        &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
-                            .nav-header {
-                                @if $zen-header-style == "single-line" {
-                                    background: linear-gradient(to bottom, $zen-header-bg 50%, rgba($zen-header-color, 0.01 * $i) 50%) bottom;
-                                    background-size: 100% 200%;
-                                } @else {
-                                    background-color: rgba($zen-header-color, 0.01 * $i);
-                                }
-                            }
+.header-inverted {
+    // transparent header classes
+    @include media-breakpoint-up(lg) {
+        &.header-bg-opacity {
+            .header-main {
+                &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
+                    .nav-header {
+                        @if $zen-header-style == "single-line" {
+                            background: linear-gradient(to bottom, $zen-header-bg 50%, rgba($zen-header-bg, calc(0.01 * var(--#{$zen-prefix}header-bg-opacity, 0))) 50%) bottom;
+                            background-size: 100% 200%;
+                        } @else {
+                            background-color: rgba($zen-header-color, calc(0.01 * var(--#{$zen-prefix}header-bg-opacity, 0)));
                         }
                     }
                 }
-
-                &.main-navigation-bg-opacity-#{$i} {
-                    .header-main {
-                        &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
-                            .nav-main {
-                                @if $zen-header-style == "single-line" {
-                                    .main-navigation {
-                                        background-color: rgba($zen-main-navigation-color, 0.01 * $i);
-                                    }
-                                } @else {
-                                    background-color: rgba($zen-main-navigation-color, 0.01 * $i);
-                                }
-                            }
-                        }
-                    }
-                }
-                $i: $i + 5;
             }
         }
 
-        .header-main {
-            .header-logo-picture-inverted {
-                display: none;
-            }
-
-            &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
-                @include media-breakpoint-up(lg) {
-                    .header-logo-picture-inverted {
-                        display: block;
-
-                        ~ .header-logo-picture {
-                            display: none;
-                        }
-                    }
-
-                    .nav-header {
-                        background-color: $zen-header-color;
-                        color: $zen-header-bg;
-                    }
-
-                    // main navigation
+        &.main-navigation-bg-opacity {
+            .header-main {
+                &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
                     .nav-main {
                         @if $zen-header-style == "single-line" {
                             .main-navigation {
-                                background: $zen-main-navigation-color;
+                                background-color: rgba($zen-main-navigation-color, calc(0.01 * var(--#{$zen-prefix}main-navigation-bg-opacity, 0)));
                             }
                         } @else {
+                            background-color: rgba($zen-main-navigation-color, calc(0.01 * var(--#{$zen-prefix}main-navigation-bg-opacity, 0)));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .header-main {
+        &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
+            @include media-breakpoint-up(lg) {
+                .header-logo-picture-inverted {
+                    display: block;
+
+                    // prevent hiding default header logo, if there is no .header-logo-picture-inverted
+                    ~ .header-logo-picture {
+                        display: none;
+                    }
+                }
+
+                .nav-header {
+                    background-color: $zen-header-color;
+                    color: $zen-header-bg;
+                }
+
+                // main navigation
+                .nav-main {
+                    @if $zen-header-style == "single-line" {
+                        .main-navigation {
                             background: $zen-main-navigation-color;
                         }
+                    } @else {
+                        background: $zen-main-navigation-color;
                     }
+                }
 
-                    .main-navigation {
-                        // navigation badge
-                        .main-navigation-link-text {
-                            > .navigation-badge {
-                                background: $zen-main-navigation-bg;
-                                color: $zen-main-navigation-color;
+                .main-navigation {
+                    // navigation badge
+                    .main-navigation-link-text {
+                        > .navigation-badge {
+                            background: $zen-main-navigation-bg;
+                            color: $zen-main-navigation-color;
+                        }
+                    }
+                }
+
+                .main-navigation-link {
+                    color: $zen-main-navigation-bg;
+                    @include main-navigation-hover($zen-main-navigation-hover-animation, $zen-main-navigation-bg, $zen-main-navigation-color, $zen-main-navigation-hover-bg, $zen-main-navigation-hover-color);
+
+                    @if $zen-main-navigation-extern-link-icon  == 1 {
+                        &[target=_blank] {
+                            .main-navigation-link-name::after {
+                                background-color: $zen-main-navigation-bg;
                             }
                         }
                     }
 
-                    .main-navigation-link {
-                        color: $zen-main-navigation-bg;
-                        @include main-navigation-hover($zen-main-navigation-hover-animation, $zen-main-navigation-bg, $zen-main-navigation-color, $zen-main-navigation-hover-bg, $zen-main-navigation-hover-color);
-
-                        @if $zen-main-navigation-extern-link-icon  == 1 {
-                            &[target=_blank] {
-                                .main-navigation-link-name::after {
-                                    background-color: $zen-main-navigation-bg;
-                                }
-                            }
-                        }
-
-                        .icon {
-                            color: inherit;
-                        }
-
-                        &:focus-visible {
-                            @include focus-visible($zen-main-navigation-bg, true);
-                        }
+                    .icon {
+                        color: inherit;
                     }
 
-                    .main-navigation-divider {
-                        color: $zen-main-navigation-bg;
+                    &:focus-visible {
+                        @include focus-visible($zen-main-navigation-bg, true);
+                    }
+                }
+
+                .main-navigation-divider {
+                    color: $zen-main-navigation-bg;
+                }
+
+                // shop navigation
+                .header-actions-btn:not(.header-cart-btn) {
+                    $conditional-bg: $zen-shop-navigation-color;
+                    $conditional-color: $zen-shop-navigation-bg;
+
+                    @if is-transparent($zen-shop-navigation-bg) {
+                        $conditional-bg: transparent;
+                        $conditional-color: color-contrast($zen-shop-navigation-color, $black, $white);
                     }
 
-                    // shop navigation
-                    .header-actions-btn:not(.header-cart-btn) {
-                        $conditional-bg: $zen-shop-navigation-color;
-                        $conditional-color: $zen-shop-navigation-bg;
+                    background: $conditional-bg;
+                    color: $conditional-color;
 
-                        @if is-transparent($zen-shop-navigation-bg) {
+                    @if $zen-shop-navigation-account-initials == 1 and ($zen-icon-set == "entypo" or $zen-icon-set == "fluent-solid" or $zen-icon-set == "heroicons-solid" or $zen-icon-set == "iconly-bulk" or $zen-icon-set == "ionicons-solid" or $zen-icon-set == "material") {
+                        --#{$zen-prefix}account-initials-bg: #{$conditional-color};
+                        --#{$zen-prefix}account-initials-color: #{color-contrast($conditional-color)};
+                    }
+
+                    @if $zen-shop-navigation-border == 1 {
+                        $conditional-border-color: $zen-shop-navigation-bg;
+
+                        @if is-transparent($zen-shop-navigation-border-color) {
+                            $conditional-border-color: transparent;
+                        }
+
+                        @if $zen-shop-navigation-border-color == $zen-shop-navigation-bg {
+                            $conditional-border-color: $conditional-bg;
+                        }
+
+                        border: 1px solid $conditional-border-color;
+
+                        @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
+                            @include zen-grow-shadow-base($conditional-bg);
+                        }
+                    } @else {
+                        @include zen-grow-shadow-base($conditional-bg);
+                    }
+
+                    &:focus-visible {
+                        @include focus-visible($conditional-color);
+                    }
+
+                    &:hover {
+                        $conditional-bg: $zen-shop-navigation-hover-color;
+                        $conditional-color: $zen-shop-navigation-hover-bg;
+
+                        @if is-transparent($zen-shop-navigation-hover-bg) {
                             $conditional-bg: transparent;
-                            $conditional-color: color-contrast($zen-shop-navigation-color, $black, $white);
+
+                            @if $is-layout-color == "dark" {
+                                $conditional-color: tint-color($black, 20%);
+                            } @else {
+                                $conditional-color: shade-color($white, 20%);
+                            }
                         }
 
                         background: $conditional-bg;
                         color: $conditional-color;
 
-                        @if $zen-shop-navigation-border == 1 {
-                            $conditional-border-color: $zen-shop-navigation-bg;
+                        @if $zen-shop-navigation-account-initials == 1 and ($zen-icon-set == "entypo" or $zen-icon-set == "fluent-solid" or $zen-icon-set == "heroicons-solid" or $zen-icon-set == "iconly-bulk" or $zen-icon-set == "ionicons-solid" or $zen-icon-set == "material") {
+                            --#{$zen-prefix}account-initials-bg: #{$conditional-color};
+                            --#{$zen-prefix}account-initials-color: #{color-contrast($conditional-color)};
+                        }
 
-                            @if is-transparent($zen-shop-navigation-border-color) {
+                        @if $zen-shop-navigation-border == 1 {
+                            $conditional-border-color: $zen-shop-navigation-hover-bg;
+
+                            @if is-transparent($zen-shop-navigation-border-hover-color) {
                                 $conditional-border-color: transparent;
                             }
 
-                            @if $zen-shop-navigation-border-color == $zen-shop-navigation-bg {
+                            @if $zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg {
                                 $conditional-border-color: $conditional-bg;
                             }
 
-                            border: 1px solid $conditional-border-color;
+                            border-color: $conditional-border-color;
 
                             @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
-                                box-shadow: 0 0 0 0 $conditional-bg;
+                                @include zen-grow-shadow($conditional-bg);
                             }
                         } @else {
-                            box-shadow: 0 0 0 0 $conditional-bg;
+                            @include zen-grow-shadow($conditional-bg);
                         }
 
                         .icon {
                             color: inherit;
                         }
+                    }
+                }
 
-                        &:focus-visible {
-                            @include focus-visible($conditional-color);
+                .header-cart-btn {
+                    $conditional-bg: $zen-shop-navigation-cart-color;
+                    $conditional-color: $zen-shop-navigation-cart-bg;
+
+                    @if is-transparent($zen-shop-navigation-cart-bg) {
+                        $conditional-bg: transparent;
+                        $conditional-color: color-contrast($zen-shop-navigation-cart-color, $black, $white);
+                    }
+
+                    background: $conditional-bg;
+                    color: $conditional-color;
+
+                    @if $zen-shop-navigation-cart-border == 1 {
+                        $conditional-border-color: $zen-shop-navigation-cart-bg;
+
+                        @if is-transparent($zen-shop-navigation-cart-border-color) {
+                            $conditional-border-color: transparent;
                         }
 
-                        &:hover {
-                            $conditional-bg: $zen-shop-navigation-hover-color;
-                            $conditional-color: $zen-shop-navigation-hover-bg;
+                        @if $zen-shop-navigation-cart-border-color == $zen-shop-navigation-cart-bg {
+                            $conditional-border-color: $conditional-bg;
+                        }
 
-                            @if is-transparent($zen-shop-navigation-hover-bg) {
-                                $conditional-bg: transparent;
+                        border: 1px solid $conditional-border-color;
 
-                                @if $is-layout-color == "dark" {
-                                    $conditional-color: tint-color($black, 20%);
-                                } @else {
-                                    $conditional-color: shade-color($white, 20%);
-                                }
-                            }
+                        @if ($zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg) {
+                            @include zen-grow-shadow-base($conditional-bg);
+                        }
+                    } @else {
+                        @include zen-grow-shadow-base($conditional-bg);
+                    }
 
-                            background: $conditional-bg;
-                            color: $conditional-color;
+                    .header-cart-total {
+                        color: $conditional-color;
+                    }
 
-                            @if $zen-shop-navigation-border == 1 {
-                                $conditional-border-color: $zen-shop-navigation-hover-bg;
+                    &:focus-visible {
+                        @include focus-visible($conditional-color);
+                    }
 
-                                @if is-transparent($zen-shop-navigation-border-hover-color) {
-                                    $conditional-border-color: transparent;
-                                }
+                    &:hover {
+                        $conditional-bg: $zen-shop-navigation-cart-hover-color;
+                        $conditional-color: $zen-shop-navigation-cart-hover-bg;
 
-                                @if $zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg {
-                                    $conditional-border-color: $conditional-bg;
-                                }
+                        @if is-transparent($zen-shop-navigation-cart-hover-bg) {
+                            $conditional-bg: transparent;
 
-                                border-color: $conditional-border-color;
+                            @if $is-layout-color == "dark" {
+                                $conditional-color: tint-color($black, 20%);
 
-                                @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
-                                    box-shadow: 0 0 0 .2rem $conditional-bg;
-                                }
                             } @else {
-                                box-shadow: 0 0 0 .2rem $conditional-bg;
+                                $conditional-color: shade-color($white, 20%);
                             }
+                        }
+
+                        background: $conditional-bg;
+
+                        @if $zen-shop-navigation-cart-border == 1 {
+                            $conditional-border-color: $zen-shop-navigation-cart-hover-bg;
+
+                            @if is-transparent($zen-shop-navigation-cart-border-hover-color) {
+                                $conditional-border-color: transparent;
+                            }
+
+                            @if $zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg {
+                                $conditional-border-color: $conditional-bg;
+                            }
+
+                            border-color: $conditional-border-color;
+
+                            @if ($zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg) {
+                                @include zen-grow-shadow($conditional-bg);
+                            }
+                        } @else {
+                            @include zen-grow-shadow($conditional-bg);
+                        }
+
+                        .icon,
+                        .header-cart-total {
+                            color: $conditional-color;
+                        }
+                    }
+                }
+
+                .js-main-navigation-scroller-controls {
+                    $color: $zen-main-navigation-color;
+                    $bg: $zen-main-navigation-bg;
+
+                    --#{$prefix}btn-color: #{$color};
+                    --#{$prefix}btn-bg: #{$bg};
+                    --#{$prefix}btn-hover-color: #{$color};
+                    --#{$prefix}btn-hover-bg: #{$bg};
+                    --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($bg)};
+                    --#{$prefix}btn-active-color: #{$color};
+                    --#{$prefix}btn-active-bg: #{$bg};
+                    --#{$prefix}btn-disabled-color: #{$color};
+                    --#{$prefix}btn-disabled-bg: #{$bg};
+                    --#{$prefix}btn-border-color: #{$bg};
+                    --#{$prefix}btn-hover-border-color: #{$bg};
+                    --#{$prefix}btn-active-border-color: #{$bg};
+                    --#{$prefix}btn-disabled-border-color: #{$bg};
+                    --#{$zen-prefix}btn-box-shadow-opacity: 1;
+                    --#{$zen-prefix}btn-box-shadow-rgb: rgba(#{to-rgb($bg)}, var(--#{$zen-prefix}btn-box-shadow-opacity, 1));
+
+                    &:focus-visible {
+                        @include focus-visible($bg);
+                    }
+                }
+
+                // @config - header-two-line - top bar navigation
+                .header-top-bar-col {
+                    .top-bar-nav-btn {
+                        &.btn {
+                            background: $zen-shop-navigation-color;
+                            color: $zen-shop-navigation-bg;
 
                             .icon {
                                 color: inherit;
                             }
-                        }
-                    }
 
-                    .header-cart-btn {
-                        $conditional-bg: $zen-shop-navigation-cart-color;
-                        $conditional-color: $zen-shop-navigation-cart-bg;
-
-                        @if is-transparent($zen-shop-navigation-cart-bg) {
-                            $conditional-bg: transparent;
-                            $conditional-color: color-contrast($zen-shop-navigation-cart-color, $black, $white);
-                        }
-
-                        background: $conditional-bg;
-                        color: $conditional-color;
-
-                        @if $zen-shop-navigation-cart-border == 1 {
-                            $conditional-border-color: $zen-shop-navigation-cart-bg;
-
-                            @if is-transparent($zen-shop-navigation-cart-border-color) {
-                                $conditional-border-color: transparent;
-                            }
-
-                            @if $zen-shop-navigation-cart-border-color == $zen-shop-navigation-cart-bg {
-                                $conditional-border-color: $conditional-bg;
-                            }
-
-                            border: 1px solid $conditional-border-color;
-
-                            @if ($zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg) {
-                                box-shadow: 0 0 0 0 $conditional-bg;
-                            }
-                        } @else {
-                            box-shadow: 0 0 0 0 $conditional-bg;
-                        }
-
-                        .header-cart-total {
-                            color: $conditional-color;
-                        }
-
-                        &:focus-visible {
-                            @include focus-visible($conditional-color);
-                        }
-
-                        &:hover {
-                            $conditional-bg: $zen-shop-navigation-cart-hover-color;
-                            $conditional-color: $zen-shop-navigation-cart-hover-bg;
-
-                            @if is-transparent($zen-shop-navigation-cart-hover-bg) {
-                                $conditional-bg: transparent;
-
-                                @if $is-layout-color == "dark" {
-                                    $conditional-color: tint-color($black, 20%);
-
-                                } @else {
-                                    $conditional-color: shade-color($white, 20%);
-                                }
-                            }
-
-                            background: $conditional-bg;
-
-                            @if $zen-shop-navigation-cart-border == 1 {
-                                $conditional-border-color: $zen-shop-navigation-cart-hover-bg;
-
-                                @if is-transparent($zen-shop-navigation-cart-border-hover-color) {
-                                    $conditional-border-color: transparent;
-                                }
-
-                                @if $zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg {
-                                    $conditional-border-color: $conditional-bg;
-                                }
-
-                                border-color: $conditional-border-color;
-
-                                @if ($zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg) {
-                                    box-shadow: 0 0 0 .2rem $conditional-bg;
-                                }
-                            } @else {
-                                box-shadow: 0 0 0 .2rem $conditional-bg;
-                            }
-
-                            .icon,
-                            .header-cart-total {
-                                color: $conditional-color;
-                            }
-                        }
-                    }
-
-                    .js-main-navigation-scroller-controls {
-                        $color: $zen-main-navigation-color;
-                        $bg: $zen-main-navigation-bg;
-
-                        --#{$prefix}btn-color: #{$color};
-                        --#{$prefix}btn-bg: #{$bg};
-                        --#{$prefix}btn-hover-color: #{$color};
-                        --#{$prefix}btn-hover-bg: #{$bg};
-                        --#{$prefix}btn-focus-shadow-rgb: #{to-rgb($bg)};
-                        --#{$prefix}btn-active-color: #{$color};
-                        --#{$prefix}btn-active-bg: #{$bg};
-                        --#{$prefix}btn-disabled-color: #{$color};
-                        --#{$prefix}btn-disabled-bg: #{$bg};
-                        --#{$prefix}btn-border-color: #{$bg};
-                        --#{$prefix}btn-hover-border-color: #{$bg};
-                        --#{$prefix}btn-active-border-color: #{$bg};
-                        --#{$prefix}btn-disabled-border-color: #{$bg};
-
-                        &:focus-visible {
-                            @include focus-visible($bg);
-                        }
-                    }
-
-                    // @config - header-two-line - top bar navigation
-                    .header-top-bar-col {
-                        .top-bar-nav-btn {
-                            &.btn {
-                                background: $zen-shop-navigation-color;
-                                color: $zen-shop-navigation-bg;
+                            &:hover {
+                                background: $zen-shop-navigation-hover-color;
+                                color: $zen-shop-navigation-hover-bg;
 
                                 .icon {
                                     color: inherit;
                                 }
-
-                                &:hover {
-                                    background: $zen-shop-navigation-hover-color;
-                                    color: $zen-shop-navigation-hover-bg;
-
-                                    .icon {
-                                        color: inherit;
-                                    }
-                                }
                             }
                         }
+                    }
 
-                        .dropdown.show {
-                            .top-bar-nav-btn {
-                                background: $zen-shop-navigation-hover-color;
+                    .dropdown.show {
+                        .top-bar-nav-btn {
+                            background: $zen-shop-navigation-hover-color;
 
-                                &,
-                                .icon {
-                                    color: $zen-shop-navigation-hover-bg;
-                                }
+                            &,
+                            .icon {
+                                color: $zen-shop-navigation-hover-bg;
                             }
                         }
                     }
@@ -344,98 +342,41 @@ $is-layout-color: light;
     // if the background colors of the header and the search are already
     // very similar, the search does not have to be inverted.
     @if (contrast-ratio($zen-search-bg, $zen-header-bg) >= $min-contrast-ratio) and $zen-layout-forms-style != "underlined"
-        or $zen-layout-forms-style == "underlined" {
+    or $zen-layout-forms-style == "underlined" {
         &.is-srch-default {
-            &.header-inverted.header-main {
-                &.header-inverted {
-                    &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
-                        @include media-breakpoint-up(lg) {
-                            .header-search-input {
-                                $conditional-border: transparent;
-                                $conditional-color: $zen-search-bg;
-                                $conditional-bg: $zen-search-color;
+            .header-main {
+                &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
+                    @include media-breakpoint-up(lg) {
+                        .header-search-input {
+                            $conditional-border: transparent;
+                            $conditional-color: $zen-search-bg;
+                            $conditional-bg: $zen-search-color;
 
-                                @if $zen-search-border != $zen-search-bg {
-                                    $conditional-border: $zen-search-bg;
-                                }
-
-                                @if $zen-layout-forms-style == "underlined" {
-                                    $conditional-color: $zen-search-bg;
-                                    $conditional-bg: transparent;
-                                    $conditional-border: $zen-search-bg;
-                                }
-
-                                background-color: $conditional-bg;
-                                color: $conditional-color;
-                                border-color: $conditional-border;
-
-                                &::placeholder {
-                                    color: rgba($conditional-color, .75);
-                                }
-
-                                /* Workaround for missing placeholder color in chrome */
-                                /* stylelint-disable-next-line selector-no-vendor-prefix */
-                                &::-webkit-input-placeholder {
-                                    color: rgba($conditional-color, .75);
-                                }
-
-                                &:focus {
-                                    $conditional-border: transparent;
-                                    $conditional-color: $zen-search-focus-bg;
-                                    $conditional-bg: $zen-search-focus-color;
-
-                                    @if $zen-search-border != $zen-search-bg {
-                                        $conditional-border: $zen-search-focus-bg;
-                                    }
-
-                                    @if $zen-layout-forms-style == "underlined" {
-                                        $conditional-color: $zen-search-focus-bg;
-                                        $conditional-bg: transparent;
-                                        $conditional-border: $zen-search-focus-bg;
-                                    }
-
-                                    background-color: $conditional-bg;
-                                    color: $conditional-color;
-                                    border-color: $conditional-border;
-
-                                    &::placeholder {
-                                        color: rgba($conditional-color, .75);
-                                    }
-
-                                    /* Workaround for missing placeholder color in chrome */
-                                    /* stylelint-disable-next-line selector-no-vendor-prefix */
-                                    &::-webkit-input-placeholder {
-                                        color: rgba($conditional-color, .75);
-                                    }
-
-                                    ~ .header-search-btn,
-                                    ~ .header-close-btn {
-                                        $conditional-border: transparent;
-                                        $conditional-color: $zen-search-focus-bg;
-                                        $conditional-bg: $zen-search-focus-color;
-
-                                        @if $zen-search-border != $zen-search-bg {
-                                            $conditional-border: $zen-search-focus-bg;
-                                        }
-
-                                        @if $zen-layout-forms-style == "underlined" {
-                                            $conditional-color: $zen-search-focus-bg;
-                                            $conditional-bg: transparent;
-                                            $conditional-border: $zen-search-focus-bg;
-                                        }
-
-                                        background-color: $conditional-bg;
-                                        color: $conditional-color;
-                                        border-color: $conditional-border;
-
-                                        .icon {
-                                            color: inherit;
-                                        }
-                                    }
-                                }
+                            @if $zen-search-border != $zen-search-bg {
+                                $conditional-border: $zen-search-bg;
                             }
 
-                            .header-search-category-toggle-btn:has(~ .header-search-input:focus) {
+                            @if $zen-layout-forms-style == "underlined" {
+                                $conditional-color: $zen-search-bg;
+                                $conditional-bg: transparent;
+                                $conditional-border: $zen-search-bg;
+                            }
+
+                            background-color: $conditional-bg;
+                            color: $conditional-color;
+                            border-color: $conditional-border;
+
+                            &::placeholder {
+                                color: rgba($conditional-color, .75);
+                            }
+
+                            /* Workaround for missing placeholder color in chrome */
+                            /* stylelint-disable-next-line selector-no-vendor-prefix */
+                            &::-webkit-input-placeholder {
+                                color: rgba($conditional-color, .75);
+                            }
+
+                            &:focus {
                                 $conditional-border: transparent;
                                 $conditional-color: $zen-search-focus-bg;
                                 $conditional-bg: $zen-search-focus-color;
@@ -454,35 +395,90 @@ $is-layout-color: light;
                                 color: $conditional-color;
                                 border-color: $conditional-border;
 
-                                .icon {
-                                    color: inherit;
+                                &::placeholder {
+                                    color: rgba($conditional-color, .75);
+                                }
+
+                                /* Workaround for missing placeholder color in chrome */
+                                /* stylelint-disable-next-line selector-no-vendor-prefix */
+                                &::-webkit-input-placeholder {
+                                    color: rgba($conditional-color, .75);
+                                }
+
+                                ~ .header-search-btn,
+                                ~ .header-close-btn {
+                                    $conditional-border: transparent;
+                                    $conditional-color: $zen-search-focus-bg;
+                                    $conditional-bg: $zen-search-focus-color;
+
+                                    @if $zen-search-border != $zen-search-bg {
+                                        $conditional-border: $zen-search-focus-bg;
+                                    }
+
+                                    @if $zen-layout-forms-style == "underlined" {
+                                        $conditional-color: $zen-search-focus-bg;
+                                        $conditional-bg: transparent;
+                                        $conditional-border: $zen-search-focus-bg;
+                                    }
+
+                                    background-color: $conditional-bg;
+                                    color: $conditional-color;
+                                    border-color: $conditional-border;
+
+                                    .icon {
+                                        color: inherit;
+                                    }
                                 }
                             }
+                        }
 
-                            .header-search-btn,
-                            .header-close-btn,
-                            .header-search-category-toggle-btn {
-                                $conditional-border: transparent;
+                        .header-search-category-toggle-btn:has(~ .header-search-input:focus) {
+                            $conditional-border: transparent;
+                            $conditional-color: $zen-search-focus-bg;
+                            $conditional-bg: $zen-search-focus-color;
+
+                            @if $zen-search-border != $zen-search-bg {
+                                $conditional-border: $zen-search-focus-bg;
+                            }
+
+                            @if $zen-layout-forms-style == "underlined" {
+                                $conditional-color: $zen-search-focus-bg;
+                                $conditional-bg: transparent;
+                                $conditional-border: $zen-search-focus-bg;
+                            }
+
+                            background-color: $conditional-bg;
+                            color: $conditional-color;
+                            border-color: $conditional-border;
+
+                            .icon {
+                                color: inherit;
+                            }
+                        }
+
+                        .header-search-btn,
+                        .header-close-btn,
+                        .header-search-category-toggle-btn {
+                            $conditional-border: transparent;
+                            $conditional-color: $zen-search-bg;
+                            $conditional-bg: $zen-search-color;
+
+                            @if $zen-search-border != $zen-search-bg {
+                                $conditional-border: $zen-search-bg;
+                            }
+
+                            @if $zen-layout-forms-style == "underlined" {
                                 $conditional-color: $zen-search-bg;
-                                $conditional-bg: $zen-search-color;
+                                $conditional-bg: transparent;
+                                $conditional-border: $zen-search-bg;
+                            }
 
-                                @if $zen-search-border != $zen-search-bg {
-                                    $conditional-border: $zen-search-bg;
-                                }
+                            background-color: $conditional-bg;
+                            color: $conditional-color;
+                            border-color: $conditional-border;
 
-                                @if $zen-layout-forms-style == "underlined" {
-                                    $conditional-color: $zen-search-bg;
-                                    $conditional-bg: transparent;
-                                    $conditional-border: $zen-search-bg;
-                                }
-
-                                background-color: $conditional-bg;
-                                color: $conditional-color;
-                                border-color: $conditional-border;
-
-                                .icon {
-                                    color: inherit;
-                                }
+                            .icon {
+                                color: inherit;
                             }
                         }
                     }

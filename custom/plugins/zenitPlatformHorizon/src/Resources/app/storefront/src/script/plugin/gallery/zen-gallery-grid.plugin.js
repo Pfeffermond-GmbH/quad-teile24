@@ -37,15 +37,21 @@ export default class ZenGalleryGridPlugin extends window.PluginBaseClass {
         magnifierSelector: '[data-magnifier]',
 
         /**
-         * Magnifier over gallery selector
-         */
-        magnifierOverGallerySelector: '.gallery-slider .magnifier-zoom-image',
-
-        /**
          * magnifier trigger image container selector
          *
          */
         magnifierContainerSelector: '.js-magnifier-container',
+
+        /**
+         * base-slider selector that carries the magnifier zoom container class in slider mode
+         * needed to strip the oversized zoom container in grid mode
+         */
+        baseSliderSelector: '.gallery-slider.base-slider',
+
+        /**
+         * magnifier zoom container class
+         */
+        zoomImageContainerClass: 'js-magnifier-zoom-image-container',
     };
 
     init() {
@@ -62,11 +68,16 @@ export default class ZenGalleryGridPlugin extends window.PluginBaseClass {
             this._zoomModalPlugin = window.PluginManager.getPluginInstanceFromElement(zoomModal, "ZoomModal");
         }
 
-        this._gallerGrid = this.el.querySelector(opts.galleryGridSelector);
-        this._zoomModalTriggers = this._gallerGrid.querySelectorAll([opts.triggerSelector, opts.triggerSelectorCanvas]);
+        this._galleryGrid = this.el.querySelector(opts.galleryGridSelector);
+        if (!this._galleryGrid) return;
+        this._zoomModalTriggers = this._galleryGrid.querySelectorAll([opts.triggerSelector, opts.triggerSelectorCanvas]);
         this._gallerySliderPlugin = window.PluginManager.getPluginInstanceFromElement(this.el, 'GallerySlider');
         this._currentSliderIndex = 0;
-        this._currentSliderOffsetTop = 0;
+
+        // is the magnifier configured to render over the gallery?
+        this._magnifierOverGallery = !!(this._magnifierPlugin && this._magnifierPlugin.options.magnifierOverGallery);
+
+        this._prepareMagnifierOverGallery();
 
         this._registerEvents();
     }
@@ -81,10 +92,6 @@ export default class ZenGalleryGridPlugin extends window.PluginBaseClass {
         this._onViewportHasChanged();
 
         document.addEventListener("Viewport/hasChanged", this._onViewportHasChanged.bind(this));
-
-        if (this._magnifierPlugin) {
-            this._magnifierPlugin.$emitter.subscribe('createZoomImage', this._onCreateMagnifierImage.bind(this));
-        }
 
         if (this._zoomModalPlugin) {
             this._onZoomModalShowSubscriber();
@@ -195,27 +202,39 @@ export default class ZenGalleryGridPlugin extends window.PluginBaseClass {
     }
 
     /**
-     * Recalculates the offset of magnifier image
-     * on magnifier over gallery option
+     * Strips the oversized zoom container off the base-slider so the core
+     * magnifier no longer renders the zoom image across the whole grid.
+     * The hovered item becomes the zoom container instead (see _onMagnifierMouseMove).
+     *
+     * @private
+     */
+    _prepareMagnifierOverGallery() {
+        if (!this._magnifierOverGallery) {
+            return;
+        }
+
+        const opts = this.options;
+
+        const baseSlider = this.el.querySelector(opts.baseSliderSelector);
+        if (baseSlider) {
+            baseSlider.classList.remove(opts.zoomImageContainerClass);
+        }
+
+        // the core magnifier resolved the base-slider as its single zoom
+        // container in init(). Re-target it to the first grid item as a safe default;
+        // the hovered item takes over on mouseenter (see _onMagnifierMouseMove).
+        this._magnifierPlugin._zoomImageContainer = this._galleryGrid.querySelector(opts.magnifierContainerSelector);
+    }
+
+    /**
+     * Points the magnifier zoom container to the currently hovered item,
+     * so the generated .magnifier-zoom-image matches the size of that image.
      *
      * @private
      */
     _onMagnifierMouseMove(imageContainer) {
-        this._currentSliderOffsetTop = imageContainer.offsetTop;
-    }
-
-    /**
-     * Ensures the positioning of the zoom image on
-     * magnifiers over gallery functionality
-     *
-     * @private
-     */
-    _onCreateMagnifierImage() {
-        const opts = this.options;
-
-        const image = this.el.querySelector(opts.magnifierOverGallerySelector);
-        if (image) {
-            image.style.top = this._currentSliderOffsetTop + 'px';
+        if (this._magnifierOverGallery) {
+            this._magnifierPlugin._zoomImageContainer = imageContainer;
         }
     }
 
@@ -225,7 +244,7 @@ export default class ZenGalleryGridPlugin extends window.PluginBaseClass {
      * @private
      */
     _onZoomModalShowSubscriber() {
-        this._zoomModalPlugin.$emitter.subscribe('initSlider', this._onZoomModalShow.bind(this));
+        this._zoomModalPlugin.$emitter.subscribe('initSlider.ZenGalleryGridPlugin', this._onZoomModalShow.bind(this));
     }
 
     /**

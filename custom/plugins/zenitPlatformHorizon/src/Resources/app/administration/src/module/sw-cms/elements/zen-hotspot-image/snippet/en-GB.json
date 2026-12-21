@@ -1,0 +1,69 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenHotspotImage": {
+                "label": "Image with hotspots",
+                "config": {
+                    "tab": {
+                        "hotspots": "Hotspots",
+                        "content": "Content",
+                        "marker": "Marker",
+                        "settings": "Settings"
+                    },
+                    "media": {
+                        "label": {
+                            "media": "Image",
+                            "lazyLoading": "Lazy loading",
+                            "lazyLoadingHelpText": "<b>Inherited</b><br>You can find the setting under \"Extensions\" > \"My extensions\" > Tab: \"Themes\" > \"Configure\" > \"Defer offscreen images\"<br><br><b>eager</b><br>Loads the image immediately, regardless of whether it is currently within the visible viewport.<br><br><b>lazy</b><br>Defers loading the image until it reaches a calculated distance from the viewport, as defined by the browser.",
+                            "useFetchPriority": "High fetch priority",
+                            "useFetchPriorityHelpText": "Enable this option if the image is the first image on the page. The attribute 'fetchpriority=\"high\"' is added, which tells the browser to load the image with a higher priority and can improve the Largest Contentful Paint (LCP)."
+                        }
+                    },
+                    "appearance": {
+                        "label": {
+                            "hotspotIcon": "Icon",
+                            "hotspotIconHelpText": "<b>Plus</b><br>A plus sign that turns into an X when opened.<br><br><b>Dot</b><br>A plain surface without icon.<br><br><b>Number</b><br>The number of the hotspot from the list.",
+                            "hotspotSize": "Size",
+                            "hotspotSizeHelpText": "Diameter of the hotspots, e.g. 32px. On small screens the hotspots are displayed slightly smaller.",
+                            "hotspotColor": "Color",
+                            "hotspotIconColor": "Icon color",
+                            "hotspotPulse": "Pulse animation",
+                            "hotspotPulseHelpText": "A pulsing ring draws attention to the hotspots. The animation is not played if \"reduce motion\" is enabled in the operating system."
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "imageAlignment": "Image alignment",
+                            "elementAlignment": "Element alignment",
+                            "imageAdvanced": "Advanced settings",
+                            "customClasses": "Custom classes"
+                        },
+                        "label": {
+                            "displayModeHelpText": "<b>Original</b><br>The height results from the aspect ratio of the image.<br><br><b>Stretch</b><br>The image takes the full width.<br><br><b>Cover</b><br>The image fills the available area with the minimum height and is cropped if necessary. The hotspots follow the visible part of the image, hotspots in the cropped area are hidden.",
+                            "minHeight": "Minimum height",
+                            "horizontalImageAlign": "Horizontal image alignment",
+                            "verticalImageAlign": "Vertical image alignment",
+                            "imageBorderRadius": "Rounded corners",
+                            "imageBorderRadiusHelpText": "If active, the default definition of the rounded corners of the element is overwritten.",
+                            "imageBorderRadiusTopLeft": "Top left",
+                            "imageBorderRadiusTopRight": "Top right",
+                            "imageBorderRadiusBottomRight": "Bottom right",
+                            "imageBorderRadiusBottomLeft": "Bottom left",
+                            "customClasses": "CSS classes",
+                            "customClassesHelpText": "Multiple classes can be added separated by a space. No dots before the class names."
+                        },
+                        "placeholder": {
+                            "minHeight": "Enter minimum height ..."
+                        }
+                    },
+                    "options": {
+                        "inherit": "Inherited from configuration",
+                        "iconPlus": "Plus",
+                        "iconDot": "Dot",
+                        "iconNumber": "Number"
+                    }
+                }
+            }
+        }
+    }
+}

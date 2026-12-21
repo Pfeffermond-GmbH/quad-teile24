@@ -3,3 +3,5 @@ header.header-main,
 header.header-main .header-inner { position: relative !important; top: 0 !important; transform: none !important; }
 .js-scroll-up-button { display: none !important; }
 html, body { scroll-behavior: auto !important; }
+/* Product sliders: fixed height so varying product names do not shift the page (content is masked where it varies). */
+.cms-element-product-slider .product-slider-container { height: 560px !important; overflow: hidden !important; }

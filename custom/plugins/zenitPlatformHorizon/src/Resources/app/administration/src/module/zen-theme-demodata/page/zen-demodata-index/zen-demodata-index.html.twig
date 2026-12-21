@@ -1,0 +1,755 @@
+{% block zen_demodata_index %}
+    <sw-page class="zen-demodata-index">
+        {% block zen_demodata_index_back %}
+        <template #smart-bar-back>
+            <mt-button
+                class="smart-bar__back-btn"
+                variant="secondary"
+                size="default"
+                square
+                :aria-label="$t('global.sw-page.backButton')"
+                :title="$t('global.sw-page.backButton')"
+                @click="smartBarBack"
+            >
+                <mt-icon
+                    name="solid-long-arrow-left"
+                    size="12px"
+                />
+            </mt-button>
+        </template>
+        {% endblock %}
+
+        {% block zen_demodata_index_toolbar %}
+        <template #smart-bar-header>
+            <h2>
+                <img
+                    v-if="!!plugin.icon"
+                    class="sw-plugin-box__icon"
+                    :src="`data:image/png;base64, ${plugin.icon}`"
+                />
+                {{ $tc('zen-theme-horizon-demodata.general.menuItem') }}
+            </h2>
+        </template>
+        {% endblock %}
+
+        {% block zen_demodata_index_content %}
+        <template #content>
+            <div class="sw-card-view">
+                <div class="sw-card-view__content">
+                    <sw-loader v-if="mode && isLoading && !items.length" />
+
+                    {% block zen_demodata_index_unavailable %}
+                    <div
+                        v-if="mode && loadFailed && !items.length"
+                        class="zen-demodata-unavailable"
+                    >
+                        <h3 class="zen-demodata-unavailable__title">
+                            {{ $tc('zen-theme-horizon-demodata.messages.error.unavailableTitle') }}
+                        </h3>
+                        <p class="zen-demodata-unavailable__text">
+                            {{ $tc('zen-theme-horizon-demodata.messages.error.unavailable') }}
+                        </p>
+                        <mt-button
+                            variant="primary"
+                            size="default"
+                            @click="reload"
+                        >
+                            {{ $tc('zen-theme-horizon-demodata.elements.button.retry') }}
+                        </mt-button>
+                    </div>
+                    {% endblock %}
+
+                    {# @zenit - skeleton and note while there are no demo data sets to list #}
+                    <div
+                        v-if="mode && !isLoading && !loadFailed && !items.length"
+                        class="zen-demodata-empty"
+                    >
+                        <div
+                            class="zen-demodata-empty__tiles"
+                            aria-hidden="true"
+                        >
+                            <zen-skeleton
+                                v-for="tile in 3"
+                                :key="tile"
+                                class="zen-demodata-empty__tile"
+                                height="auto"
+                                radius="16px"
+                            ></zen-skeleton>
+                        </div>
+                        <h3 class="zen-demodata-unavailable__title">
+                            {{ $tc('zen-theme-horizon-demodata.messages.empty.title') }}
+                        </h3>
+                        <p class="zen-demodata-unavailable__text">
+                            {{ $tc('zen-theme-horizon-demodata.messages.empty.text') }}
+                        </p>
+                    </div>
+
+                    {% block zen_demodata_index_start %}
+                    <section
+                        v-if="!mode"
+                        class="zen-demodata-start"
+                    >
+                        {# @zenit - entry into the demo data import, the overview of the imported data follows below #}
+                        <div class="zen-demodata-intro">
+                            <h3 class="zen-demodata-intro__title">
+                                {{ $tc('zen-theme-horizon-demodata.general.menuItem') }}
+                            </h3>
+                            <p class="zen-demodata-intro__text">
+                                {{ $tc('zen-theme-horizon-demodata.start.demodata.description') }}
+                            </p>
+                            <mt-button
+                                class="zen-demodata-intro__action"
+                                variant="primary"
+                                size="default"
+                                @click="chooseMode('demodata')"
+                            >
+                                {{ $tc('zen-theme-horizon-demodata.elements.button.next') }}
+                            </mt-button>
+                        </div>
+
+                        {# @zenit - skeleton of the imported demo data while the overview loads #}
+                        <div
+                            v-if="startLoading"
+                            class="zen-demodata-start__imported zen-demodata-skeleton"
+                            aria-hidden="true"
+                        >
+                            <h3 class="zen-demodata-start__imported-title">
+                                {{ $tc('zen-theme-horizon-demodata.manage.title') }}
+                                <span class="zen-demodata-manage-trigger__count">{{ importedSets.length }}</span>
+                            </h3>
+                            <div
+                                v-for="row in 2"
+                                :key="row"
+                                class="zen-demodata-skeleton__row"
+                            >
+                                <zen-skeleton
+                                    width="22px"
+                                    height="22px"
+                                ></zen-skeleton>
+                                <zen-skeleton
+                                    width="104px"
+                                    height="58px"
+                                    radius="8px"
+                                ></zen-skeleton>
+                                <span class="zen-demodata-skeleton__lines">
+                                    <zen-skeleton width="120px"></zen-skeleton>
+                                    <zen-skeleton
+                                        width="280px"
+                                        height="12px"
+                                    ></zen-skeleton>
+                                </span>
+                            </div>
+                        </div>
+
+                        {# @zenit - imported demo data, listed open below the start cards #}
+                        <section
+                            v-if="hasImported"
+                            class="zen-demodata-start__imported"
+                            aria-labelledby="zen-demodata-imported-title"
+                        >
+                            <h3
+                                id="zen-demodata-imported-title"
+                                class="zen-demodata-start__imported-title"
+                            >
+                                {{ $tc('zen-theme-horizon-demodata.manage.title') }}
+                                <span class="zen-demodata-manage-trigger__count">{{ importedSets.length }}</span>
+                            </h3>
+            <div class="zen-demodata-manage">
+                                <p class="zen-demodata-manage__text">{{ $tc('zen-theme-horizon-demodata.manage.description') }}</p>
+
+                                <div
+                                    v-if="removeIssueGroups.length"
+                                    class="zen-demodata-manage__issues"
+                                    role="alert"
+                                >
+                                    <strong class="zen-demodata-manage__issues-title">{{ $tc('zen-theme-horizon-demodata.removeIssues.title') }}</strong>
+                                    <p class="zen-demodata-manage__issues-text">{{ $tc('zen-theme-horizon-demodata.removeIssues.intro') }}</p>
+                                    <section
+                                        v-for="group in removeIssueGroups"
+                                        :key="group.key"
+                                        class="zen-demodata-manage__issues-group"
+                                    >
+                                        <h4>{{ group.heading }}</h4>
+                                        <ul>
+                                            <li
+                                                v-for="(line, lineIndex) in group.lines"
+                                                :key="lineIndex"
+                                            >
+                                                <template v-for="(part, partIndex) in line">
+                                                    <strong
+                                                        v-if="part.strong"
+                                                        :key="partIndex"
+                                                    >{{ part.text }}</strong>
+                                                    <template v-else>{{ part.text }}</template>
+                                                </template>
+                                            </li>
+                                        </ul>
+                                    </section>
+                                </div>
+
+                                <zen-check-accordion
+                                    :groups="manageGroups"
+                                    :disabled="manageBusy"
+                                    @toggle-entry="onManageToggleEntry"
+                                    @toggle-open="onManageToggleOpen"
+                                    @toggle-row="onManageToggleRow"
+                                ></zen-check-accordion>
+                            </div>
+                            <div class="zen-demodata-start__imported-actions">
+                                <mt-button
+                                    size="default"
+                                    variant="critical"
+                                    :disabled="!manageTotalSelected || manageBusy"
+                                    @click="confirmRemoveOpen = true"
+                                >
+                                    {{ $tc('zen-theme-horizon-demodata.manage.removeSelected') }}
+                                </mt-button>
+                            </div>
+                        </section>
+
+                        {# @zenit - still skeleton and note while no demo data was imported yet #}
+                        <div
+                            v-if="!startLoading && !hasImported"
+                            class="zen-demodata-start__imported zen-demodata-skeleton zen-demodata-skeleton--empty"
+                        >
+                            <h3 class="zen-demodata-start__imported-title">
+                                {{ $tc('zen-theme-horizon-demodata.manage.title') }}
+                                <span class="zen-demodata-manage-trigger__count">{{ importedSets.length }}</span>
+                            </h3>
+                            <div
+                                class="zen-demodata-skeleton__rows"
+                                aria-hidden="true"
+                            >
+                                <div
+                                    v-for="row in 2"
+                                    :key="row"
+                                    class="zen-demodata-skeleton__row"
+                                >
+                                    <zen-skeleton
+                                        width="22px"
+                                        height="22px"
+                                        still
+                                    ></zen-skeleton>
+                                    <zen-skeleton
+                                        width="104px"
+                                        height="58px"
+                                        radius="8px"
+                                        still
+                                    ></zen-skeleton>
+                                    <span class="zen-demodata-skeleton__lines">
+                                        <zen-skeleton
+                                            width="120px"
+                                            still
+                                        ></zen-skeleton>
+                                        <zen-skeleton
+                                            width="280px"
+                                            height="12px"
+                                            still
+                                        ></zen-skeleton>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    {% endblock %}
+
+                    <template v-if="mode && activeSet">
+                        {% block zen_demodata_index_loading %}
+                        <zen-status-card
+                            v-if="busySet"
+                            variant="progress"
+                            role="status"
+                            aria-live="polite"
+                            :image="previewUrl(activeSet)"
+                            :image-alt="activeSet.label"
+                            :label="activeSet.label"
+                            :title="mode === 'config'
+                                ? $tc('zen-theme-horizon-demodata.loading.configTitle')
+                                : $tc('zen-theme-horizon-demodata.loading.importTitle')"
+                            :text="$tc('zen-theme-horizon-demodata.loading.description')"
+                        >
+                            <zen-progress-bar
+                                :percent="percent"
+                                :status="progressStatus"
+                            ></zen-progress-bar>
+
+                            <zen-chip-list :chips="loadingChips"></zen-chip-list>
+                        </zen-status-card>
+                        {% endblock %}
+
+                        {% block zen_demodata_index_step_select %}
+                        <section
+                            v-else-if="step === 1"
+                            class="zen-demodata-step zen-demodata-step--select"
+                        >
+                            <div class="zen-demodata-head">
+                                <div class="zen-demodata-intro">
+                                    <h3 class="zen-demodata-intro__title">
+                                        {{ mode === 'config'
+                                            ? $tc('zen-theme-horizon-demodata.configSelect.title')
+                                            : $tc('zen-theme-horizon-demodata.select.title') }}
+                                    </h3>
+                                    <p class="zen-demodata-intro__text">
+                                        {{ mode === 'config'
+                                            ? $tc('zen-theme-horizon-demodata.configSelect.description')
+                                            : $tc('zen-theme-horizon-demodata.select.description') }}
+                                    </p>
+                                </div>
+                                <div class="zen-demodata-toolbar">
+                                    <button
+                                        v-if="mode === 'demodata' && hasImported"
+                                        type="button"
+                                        class="zen-demodata-manage-trigger"
+                                        @click="openManage"
+                                    >
+                                        <mt-icon name="regular-align-left" size="16" aria-hidden="true" />
+                                        {{ $tc('zen-theme-horizon-demodata.manage.open') }}
+                                        <span class="zen-demodata-manage-trigger__count">{{ importedSets.length }}</span>
+                                    </button>
+                                    <zen-view-toggle
+                                        :value="viewMode"
+                                        :options="viewOptions"
+                                        :label="$tc('zen-theme-horizon-demodata.select.view')"
+                                        @change="setViewMode"
+                                    ></zen-view-toggle>
+                                </div>
+                            </div>
+
+                            <zen-tile-grid
+                                v-if="viewMode === 'grid'"
+                                :items="items"
+                                :active-index="activeIndex"
+                                :label="$tc('zen-theme-horizon-demodata.select.title')"
+                                @select="select"
+                                @confirm="proceed"
+                            >
+                                <template #tile="{ item, active }">
+                                    <zen-preview-tile
+                                        :src="previewUrl(item)"
+                                        :alt="item.label"
+                                        :selected="active"
+                                    >
+                                        <zen-badge-list :badges="setBadges(item)"></zen-badge-list>
+                                    </zen-preview-tile>
+                                </template>
+
+                                <template #caption="{ item }">
+                                    <zen-badge>{{ item.label }}</zen-badge>
+                                </template>
+                            </zen-tile-grid>
+
+                            <zen-carousel
+                                v-else
+                                :items="items"
+                                :active-index="activeIndex"
+                                :label="$tc('zen-theme-horizon-demodata.select.title')"
+                                @select="select"
+                                @confirm="proceed"
+                            >
+                                <template #item="{ item, active }">
+                                    <zen-preview-tile
+                                        :src="previewUrl(item)"
+                                        :alt="item.label"
+                                        :scrollable="active"
+                                        manual
+                                        bare
+                                    ></zen-preview-tile>
+                                </template>
+
+                                {# @zenit - the active set's badges sit in the lower right corner of the card #}
+                                <template #overlay="{ item }">
+                                    <zen-badge-list
+                                        :badges="setBadges(item)"
+                                        placement="stage"
+                                    ></zen-badge-list>
+                                </template>
+
+                                <template #caption="{ item }">
+                                    <zen-badge>{{ item.label }}</zen-badge>
+                                </template>
+                            </zen-carousel>
+
+                            <div class="zen-demodata-step__footer">
+                                <zen-text-link
+                                    @click="backToStart"
+                                >
+                                    {{ $tc('zen-theme-horizon-demodata.elements.button.back') }}
+                                </zen-text-link>
+                                <mt-button
+                                    variant="primary"
+                                    size="default"
+                                    :is-loading="themesLoading"
+                                    :disabled="themesLoading"
+                                    @click="proceed"
+                                >
+                                    <span class="zen-demodata-button-label">
+                                        {{ mode === 'config'
+                                            ? $tc('zen-theme-horizon-demodata.elements.button.configNext')
+                                            : $tc('zen-theme-horizon-demodata.elements.button.next') }}
+                                        <mt-icon name="regular-long-arrow-right" size="16" aria-hidden="true" />
+                                    </span>
+                                </mt-button>
+                            </div>
+                        </section>
+                        {% endblock %}
+
+                        {% block zen_demodata_index_step_data %}
+                        <zen-status-card
+                            v-else-if="step === 2"
+                            variant="stack"
+                            wide
+                            :image="previewUrl(activeSet)"
+                            :image-alt="activeSet.label"
+                            :label="activeSet.label"
+                            :title="$tc('zen-theme-horizon-demodata.data.title')"
+                            :text="$tc('zen-theme-horizon-demodata.data.description')"
+                        >
+                            <div class="zen-demodata-choice-groups">
+                                <section
+                                    v-for="group in optionGroups"
+                                    :key="group.key"
+                                    class="zen-demodata-choice-group"
+                                >
+                                    <h4 class="zen-demodata-choice-group__title">
+                                        {{ $tc(`zen-theme-horizon-demodata.data.groups.${group.key}`) }}
+                                    </h4>
+                                    <ul class="zen-demodata-choices">
+                                        <li
+                                            v-for="option in group.options"
+                                            :key="option.key"
+                                        >
+                                            <zen-option-check
+                                                variant="row"
+                                                :checked="isSelected(activeSet, option.key)"
+                                                :disabled="isBusy(activeSet)"
+                                                :title="$tc(`zen-theme-horizon-demodata.options.${option.key}`)"
+                                                :count="optionCount(activeSet, option)"
+                                                @change="setSelected(activeSet, option.key, $event)"
+                                            ></zen-option-check>
+                                        </li>
+                                    </ul>
+                                </section>
+                            </div>
+
+                            <div class="zen-demodata-done__actions zen-demodata-done__actions--import">
+                                <zen-text-link
+                                    :disabled="isBusy(activeSet)"
+                                    @click="goTo(1)"
+                                >
+                                    {{ $tc('zen-theme-horizon-demodata.elements.button.back') }}
+                                </zen-text-link>
+                                <mt-button
+                                    variant="primary"
+                                    size="default"
+                                    :disabled="isBusy(activeSet) || !hasSelection(activeSet)"
+                                    @click="installSet(activeSet)"
+                                >
+                                    {{ $tc('zen-theme-horizon-demodata.elements.button.install') }}
+                                </mt-button>
+                            </div>
+                        </zen-status-card>
+                        {% endblock %}
+
+                        {% block zen_demodata_index_step_done %}
+                        <zen-status-card
+                            v-else
+                            variant="done"
+                            :image="previewUrl(activeSet)"
+                            :image-alt="activeSet.label"
+                            :label="activeSet.label"
+                            :title="mode === 'config'
+                                ? $tc('zen-theme-horizon-demodata.configDone.title')
+                                : $tc('zen-theme-horizon-demodata.done.title')"
+                            :text="mode === 'config'
+                                ? $t('zen-theme-horizon-demodata.configDone.description', { theme: configResult ? configResult.themeName : '' })
+                                : $tc('zen-theme-horizon-demodata.done.description')"
+                        >
+                            <zen-chip-list :chips="doneChips"></zen-chip-list>
+
+                            {# @zenit - call to action to the demo content #}
+                            <zen-demo-showcase
+                                v-if="mode === 'config'"
+                                :title="$tc('zen-theme-horizon-demodata.configDone.nextTitle')"
+                                :text="$tc('zen-theme-horizon-demodata.configDone.nextText')"
+                                :button-label="$tc('zen-theme-horizon-demodata.configDone.nextButton')"
+                                @click="continueWithDemodata"
+                            ></zen-demo-showcase>
+
+                            <div
+                                v-if="mode === 'config'"
+                                class="zen-demodata-next-actions"
+                            >
+                                <zen-text-link
+                                    v-if="configResult"
+                                    @click="openThemeConfig"
+                                >
+                                    {{ $tc('zen-theme-horizon-demodata.configDone.configLink') }}
+                                </zen-text-link>
+                                <zen-text-link @click="backToStart">
+                                    {{ $tc('zen-theme-horizon-demodata.elements.button.done') }}
+                                </zen-text-link>
+                            </div>
+
+                            <div
+                                v-if="showAssign"
+                                class="zen-demodata-assign"
+                                :class="{ 'is-done': assignedTargets.length }"
+                            >
+                                <template v-if="!assignedTargets.length">
+                                    <div class="zen-demodata-next__info">
+                                        <span class="zen-demodata-next__title">{{ $tc('zen-theme-horizon-demodata.assign.title') }}</span>
+                                        <p class="zen-demodata-assign__text">{{ $tc('zen-theme-horizon-demodata.assign.text') }}</p>
+                                    </div>
+
+                                    <mt-select
+                                        v-model="assignChannelId"
+                                        name="zenDemodataAssignSalesChannel"
+                                        :label="$tc('zen-theme-horizon-demodata.assign.salesChannel')"
+                                        :options="salesChannelOptions"
+                                        :disabled="assignBusy || salesChannels.length < 2"
+                                    />
+
+                                    <div class="zen-demodata-assign__targets">
+                                        <mt-switch
+                                            v-for="target in assignOptions"
+                                            :key="target.key"
+                                            bordered
+                                            :model-value="!!assignTargets[target.key]"
+                                            :label="$tc(`zen-theme-horizon-demodata.assign.targets.${target.key}`)"
+                                            :name="`zenDemodataAssign-${target.key}`"
+                                            :disabled="assignBusy"
+                                            @update:model-value="setAssignTarget(target.key, $event)"
+                                        />
+                                    </div>
+
+                                    <div class="zen-demodata-assign__actions">
+                                        <zen-text-link
+                                            :disabled="assignBusy"
+                                            @click="backToStart"
+                                        >
+                                            {{ $tc('zen-theme-horizon-demodata.elements.button.done') }}
+                                        </zen-text-link>
+                                        <mt-button
+                                            variant="primary"
+                                            size="default"
+                                            :is-loading="assignBusy"
+                                            :disabled="assignBusy || !hasAssignSelection()"
+                                            @click="assignToSalesChannel"
+                                        >
+                                            {{ $tc('zen-theme-horizon-demodata.assign.button') }}
+                                        </mt-button>
+                                    </div>
+                                </template>
+
+                                <div
+                                    v-else
+                                    class="zen-demodata-assign__success"
+                                    role="status"
+                                >
+                                    <span class="zen-demodata-assign__check" aria-hidden="true">
+                                        <mt-icon name="regular-checkmark-s" size="16" />
+                                    </span>
+                                    <span class="zen-demodata-assign__success-body">
+                                        <span class="zen-demodata-next__title">{{ $tc('zen-theme-horizon-demodata.assign.successTitle') }}</span>
+                                        <span class="zen-demodata-assign__success-text">
+                                            {{ assignedTargets.map((key) => $tc(`zen-theme-horizon-demodata.assign.targets.${key}`)).join(', ') }}
+                                        </span>
+                                    </span>
+                                    <mt-button
+                                        variant="primary"
+                                        size="default"
+                                        @click="backToStart"
+                                    >
+                                        {{ $tc('zen-theme-horizon-demodata.elements.button.done') }}
+                                    </mt-button>
+                                </div>
+                            </div>
+
+                            <div
+                                v-if="!showAssign && mode !== 'config'"
+                                class="zen-demodata-done__actions"
+                            >
+                                <mt-button
+                                    variant="primary"
+                                    size="default"
+                                    @click="backToStart"
+                                >
+                                    {{ $tc('zen-theme-horizon-demodata.elements.button.done') }}
+                                </mt-button>
+                            </div>
+                        </zen-status-card>
+                        {% endblock %}
+                    </template>
+                </div>
+            </div>
+
+            {% block zen_demodata_index_theme_modal %}
+            <sw-modal
+                v-if="themePickerOpen"
+                :title="$t('zen-theme-horizon-demodata.themePicker.title', { preset: activeSet ? activeSet.label : '' })"
+                variant="large"
+                @modal-close="closeThemePicker"
+            >
+                <div
+                    class="zen-theme-grid"
+                    role="radiogroup"
+                    :aria-label="$tc('zen-theme-horizon-demodata.themePicker.title', { preset: activeSet ? activeSet.label : '' })"
+                >
+                    <sw-container
+                        columns="repeat(auto-fill, minmax(200px, 1fr))"
+                        gap="16px"
+                    >
+                        <div
+                            v-for="theme in themes"
+                            :key="theme.id"
+                            class="zen-theme-grid__item"
+                            :class="{ 'is--selected': theme.id === selectedThemeId }"
+                        >
+                            <mt-checkbox
+                                :checked="theme.id === selectedThemeId"
+                                @update:checked="selectedThemeId = theme.id"
+                            />
+                            <sw-theme-list-item
+                                :theme="theme"
+                                @item-click="selectedThemeId = theme.id"
+                            />
+                        </div>
+                    </sw-container>
+                </div>
+
+                <template #modal-footer>
+                    <mt-button
+                        size="default"
+                        variant="secondary"
+                        @click="closeThemePicker"
+                    >
+                        {{ $tc('global.default.cancel') }}
+                    </mt-button>
+                    <mt-button
+                        size="default"
+                        variant="primary"
+                        :disabled="!selectedTheme"
+                        @click="importConfig"
+                    >
+                        {{ $tc('zen-theme-horizon-demodata.themePicker.confirm') }}
+                    </mt-button>
+                </template>
+            </sw-modal>
+            {% endblock %}
+
+            {% block zen_demodata_index_manage_modal %}
+            <sw-modal
+                v-if="manageOpen"
+                :title="$tc('zen-theme-horizon-demodata.manage.title')"
+                variant="default"
+                @modal-close="closeManage"
+            >
+                <div class="zen-demodata-manage">
+                    <p class="zen-demodata-manage__text">{{ $tc('zen-theme-horizon-demodata.manage.description') }}</p>
+
+                    <div
+                        v-if="removeIssueGroups.length"
+                        class="zen-demodata-manage__issues"
+                        role="alert"
+                    >
+                        <strong class="zen-demodata-manage__issues-title">{{ $tc('zen-theme-horizon-demodata.removeIssues.title') }}</strong>
+                        <p class="zen-demodata-manage__issues-text">{{ $tc('zen-theme-horizon-demodata.removeIssues.intro') }}</p>
+                        <section
+                            v-for="group in removeIssueGroups"
+                            :key="group.key"
+                            class="zen-demodata-manage__issues-group"
+                        >
+                            <h4>{{ group.heading }}</h4>
+                            <ul>
+                                <li
+                                    v-for="(line, lineIndex) in group.lines"
+                                    :key="lineIndex"
+                                >
+                                    <template v-for="(part, partIndex) in line">
+                                        <strong
+                                            v-if="part.strong"
+                                            :key="partIndex"
+                                        >{{ part.text }}</strong>
+                                        <template v-else>{{ part.text }}</template>
+                                    </template>
+                                </li>
+                            </ul>
+                        </section>
+                    </div>
+
+                    <zen-check-accordion
+                        :groups="manageGroups"
+                        :disabled="manageBusy"
+                        @toggle-entry="onManageToggleEntry"
+                        @toggle-open="onManageToggleOpen"
+                        @toggle-row="onManageToggleRow"
+                    ></zen-check-accordion>
+                </div>
+
+                <template #modal-footer>
+                    <button
+                        type="button"
+                        class="zen-demodata-manage__link"
+                        :disabled="manageBusy"
+                        @click="closeManage"
+                    >
+                        {{ $tc('zen-theme-horizon-demodata.manage.close') }}
+                    </button>
+                    <mt-button
+                        size="default"
+                        variant="critical"
+                        :disabled="!manageTotalSelected"
+                        @click="confirmRemoveOpen = true"
+                    >
+                        {{ $tc('zen-theme-horizon-demodata.manage.removeSelected') }}
+                    </mt-button>
+                </template>
+            </sw-modal>
+            {% endblock %}
+
+            {% block zen_demodata_index_confirm_modal %}
+            <sw-modal
+                v-if="confirmRemoveOpen"
+                :title="$tc('zen-theme-horizon-demodata.manage.confirmTitle')"
+                variant="small"
+                @modal-close="closeConfirm"
+            >
+                <div class="zen-demodata-manage">
+                    <p class="zen-demodata-manage__text">{{ $tc('zen-theme-horizon-demodata.manage.confirmText') }}</p>
+
+                    <ul class="zen-demodata-manage__summary">
+                        <li
+                            v-for="entry in removalSummary"
+                            :key="entry.name"
+                        >
+                            <strong>{{ entry.label }}</strong>
+                            <span>{{ entry.areas }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <template #modal-footer>
+                    <button
+                        type="button"
+                        class="zen-demodata-manage__link"
+                        :disabled="manageBusy"
+                        @click="closeConfirm"
+                    >
+                        {{ $tc('global.default.cancel') }}
+                    </button>
+                    <mt-button
+                        size="default"
+                        variant="critical"
+                        :is-loading="manageBusy"
+                        :disabled="manageBusy"
+                        @click="removeSelected"
+                    >
+                        {{ $tc('zen-theme-horizon-demodata.manage.confirmButton') }}
+                    </mt-button>
+                </template>
+            </sw-modal>
+            {% endblock %}
+        </template>
+        {% endblock %}
+    </sw-page>
+{% endblock %}

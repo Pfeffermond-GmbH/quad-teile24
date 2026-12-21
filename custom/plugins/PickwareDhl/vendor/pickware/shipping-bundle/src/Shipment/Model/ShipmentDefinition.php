@@ -11,6 +11,10 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Shipment\Model;
 
+use Pickware\BusinessDomainBundle\BusinessDomain;
+use Pickware\BusinessDomainBundle\Domain;
+use Pickware\DalBundle\DalApiEndpointMethod;
+use Pickware\DalBundle\DisableDalApiEndpoints;
 use Pickware\DalBundle\Field\JsonSerializableObjectField;
 use Pickware\DalBundle\Field\NonUuidFkField;
 use Pickware\DocumentBundle\Document\Model\DocumentDefinition;
@@ -31,6 +35,11 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\OneToManyAssociationField
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 use Shopware\Core\System\SalesChannel\SalesChannelDefinition;
 
+/**
+ * @extends EntityDefinition<ShipmentEntity>
+ */
+#[DisableDalApiEndpoints(DalApiEndpointMethod::Create, DalApiEndpointMethod::Update, DalApiEndpointMethod::Delete, DalApiEndpointMethod::Clone)]
+#[BusinessDomain(Domain::Shipping)]
 class ShipmentDefinition extends EntityDefinition
 {
     public const ENTITY_NAME = 'pickware_shipping_shipment';
@@ -94,6 +103,12 @@ class ShipmentDefinition extends EntityDefinition
                 ShipmentOrderMappingDefinition::class,
                 'shipment_id',
                 'order_id',
+            ))->addFlags(new CascadeDelete()),
+            (new OneToManyAssociationField(
+                propertyName: 'orderMappings',
+                referenceClass: ShipmentOrderMappingDefinition::class,
+                referenceField: 'shipment_id',
+                localField: 'id',
             ))->addFlags(new CascadeDelete()),
 
             new FkField('sales_channel_id', 'salesChannelId', SalesChannelDefinition::class, 'id'),

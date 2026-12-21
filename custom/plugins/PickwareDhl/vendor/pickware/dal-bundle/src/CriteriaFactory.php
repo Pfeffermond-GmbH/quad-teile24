@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Pickware\DalBundle;
 
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 
@@ -24,8 +25,9 @@ class CriteriaFactory
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClassName
      * @param string[] $entityIds
+     * @param array<string, array<mixed>> $entityAssociations
      */
     public function makeCriteriaForEntitiesIdentifiedByIdWithAssociations(
         string $entityDefinitionClassName,

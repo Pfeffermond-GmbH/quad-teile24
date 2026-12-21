@@ -16,6 +16,8 @@ use Symfony\Component\HttpFoundation\Response;
 class CheckoutException extends HttpException
 {
     public const PREPARED_ORDER_REQUIRED = 'PREPARED_ORDER_REQUIRED';
+    public const PAYPAL_ORDER_ALREADY_USED = 'PAYPAL_ORDER_ALREADY_USED';
+    public const PAYPAL_ORDER_WRONG_STATE = 'PAYPAL_ORDER_WRONG_STATE';
 
     /**
      * @param class-string<AbstractPaymentHandler> $paymentHandler
@@ -27,6 +29,25 @@ class CheckoutException extends HttpException
             self::PREPARED_ORDER_REQUIRED,
             'PayPal Order ID does not exist in the request. The payment method {{ paymentHandler }} requires a prepared PayPal order.',
             ['paymentHandler' => $paymentHandler],
+        );
+    }
+
+    public static function wrongOrderState(string $expected, string $actual): self
+    {
+        return new self(
+            Response::HTTP_BAD_REQUEST,
+            self::PAYPAL_ORDER_WRONG_STATE,
+            'PayPal Order is not in a workable state, expected {{ expected }} but got {{ actual }}.',
+            ['expected' => $expected, 'actual' => $actual],
+        );
+    }
+
+    public static function paypalOrderAlreadyUsed(): self
+    {
+        return new self(
+            Response::HTTP_BAD_REQUEST,
+            self::PAYPAL_ORDER_ALREADY_USED,
+            'The PayPal Order ID has already been used for another order.',
         );
     }
 }

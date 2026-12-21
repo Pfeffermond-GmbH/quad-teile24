@@ -1,0 +1,79 @@
+{% block zen_changelog_index %}
+    <sw-page class="zen-changelog-index">
+        {% block zen_changelog_index_toolbar %}
+        <template #smart-bar-header>
+            <h2>
+                <img
+                    v-if="!!plugin.icon"
+                    class="sw-plugin-box__icon"
+                    :src="`data:image/png;base64, ${plugin.icon}`"
+                    alt=""
+                />
+                {{ $tc('zen-theme-horizon-changelog.general.menuItem') }}
+            </h2>
+        </template>
+        {% endblock %}
+
+        {% block zen_changelog_index_content %}
+        <template #content>
+            <div class="sw-card-view">
+                <div class="sw-card-view__content">
+                    <sw-loader v-if="isLoading" />
+
+                    <section class="zen-changelog">
+                        {% block zen_changelog_index_intro %}
+                        <div class="zen-changelog-intro">
+                            <h3 class="zen-changelog-intro__title">
+                                {{ $tc('zen-theme-horizon-changelog.intro.title') }}
+                            </h3>
+                            <p class="zen-changelog-intro__text">
+                                {{ $tc('zen-theme-horizon-changelog.intro.text') }}
+                            </p>
+                        </div>
+                        {% endblock %}
+
+                        <p
+                            v-if="!isLoading && loadFailed"
+                            class="zen-changelog-intro__text zen-changelog__empty"
+                        >
+                            {{ $tc('zen-theme-horizon-changelog.empty') }}
+                        </p>
+
+                        {% block zen_changelog_index_versions %}
+                        <section
+                            v-for="entry in versions"
+                            :key="entry.version"
+                            class="zen-changelog__section"
+                        >
+                            <h3 class="zen-changelog__title">{{ entry.version }}</h3>
+
+                            <div class="zen-changelog-list">
+                                <div
+                                    v-for="group in groupEntries(entry.entries)"
+                                    :key="group.type"
+                                    class="zen-changelog-group"
+                                >
+                                    <h4 class="zen-changelog-group__title">
+                                        {{ $tc(`zen-theme-horizon-changelog.groups.${group.type}`) }}
+                                    </h4>
+
+                                    <ul class="zen-changelog-group__items">
+                                        <li
+                                            v-for="(item, index) in group.items"
+                                            :key="index"
+                                            class="zen-changelog-group__item"
+                                        >
+                                            <span class="zen-changelog-group__text">{{ item.text }}</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </section>
+                        {% endblock %}
+                    </section>
+                </div>
+            </div>
+        </template>
+        {% endblock %}
+    </sw-page>
+{% endblock %}

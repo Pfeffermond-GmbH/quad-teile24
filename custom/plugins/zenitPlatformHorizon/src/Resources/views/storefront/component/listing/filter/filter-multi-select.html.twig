@@ -1,6 +1,6 @@
 {% sw_extends '@Storefront/storefront/component/listing/filter/filter-multi-select.html.twig' %}
 
-{# shopware-block: 724d72bfa8984d558a6082aa4c4d21fd3e3cf8fc2d5beeccf23b9315dad62c9f@v6.6.6.1 #}
+{# shopware-block: 2b1e681376a53e3f4e3e994e885d08dc7e15260d4fdff9b72f006595a8db088d@v6.7.16.0 #}
 {% block component_filter_multi_select_toggle_icon %}
     {% if theme_config('zen-category-filter-icon') == 'plus' %}
         {% sw_icon 'plus' style {
@@ -16,4 +16,12 @@
     {% elseif theme_config('zen-category-filter-icon') == 'arrow' %}
         {{ parent() }}
     {% endif %}
+{% endblock %}
+
+{# shopware-block: 4326b1f739d60fb6d09cee66cbd69744392f91aa2bf70355523585703dc8ebe7@v6.7.16.0 #}
+{% block component_filter_multi_select_dropdown %}
+    <div class="filter-multi-select-dropdown filter-panel-item-dropdown{% if sidebar %} collapse{% else %} dropdown-menu shadow{% endif %}"
+         id="{{ filterItemId }}">
+        {{ sw_block('component_filter_multi_select_list') }}
+    </div>
 {% endblock %}

@@ -1,0 +1,83 @@
+{
+    "zen-theme-horizon-childtheme": {
+        "general": {
+            "menuItem": "Child theme",
+            "description": "Child theme"
+        },
+        "intro": {
+            "title": "Create a child theme",
+            "text": "A child theme inherits everything from the theme and survives its updates. Use it to adjust templates, styles and code without changing the theme."
+        },
+        "theme": {
+            "empty": "No Zenit theme found that a child theme can be created from."
+        },
+        "form": {
+            "heading": "New child theme",
+            "name": "Name of the child theme",
+            "namePlaceholder": "Enter name",
+            "author": "Name of the author",
+            "authorPlaceholder": "Enter name",
+            "preview": "Preview image (optional)",
+            "previewHint": "Without an image the preview of the parent theme is used.",
+            "button": "Create child theme",
+            "error": {
+                "nameTooShort": "The name must be at least 3 characters long.",
+                "nameWrongFormat": "The name must only contain letters, numbers and spaces.",
+                "nameNoOpeningSpace": "The name must not start with a space.",
+                "nameNoCapital": "The name must start with a capital letter."
+            }
+        },
+        "done": {
+            "title": "Child theme created",
+            "text": "The child theme was created, installed and activated.",
+            "textManual": "The child theme was created, but could not be installed on its own.",
+            "chips": {
+                "create": "Created",
+                "install": "Installed",
+                "activate": "Activated"
+            },
+            "config": {
+                "title": "Configure theme",
+                "text": "Adjust the colors, fonts and layout of your child theme in the configuration.",
+                "button": "Open configuration"
+            },
+            "wizard": {
+                "text": "Set up your child theme step by step, with template, colors and typography.",
+                "button": "Start wizard"
+            },
+            "install": {
+                "title": "Install child theme",
+                "text": "Install and activate the child theme under My extensions.",
+                "button": "To the extensions"
+            }
+        },
+        "messages": {
+            "error": {
+                "somethingWentWrong": "Something went wrong while creating the child theme.",
+                "childThemeAlreadyExists": "A child theme with the name \"{name}\" already exists.",
+                "invalidName": "The name of the child theme is not valid.",
+                "invalidAuthor": "The name of the author is empty or too long.",
+                "invalidPreview": "The preview image is not valid.",
+                "invalidParentTheme": "This theme cannot be extended by a child theme.",
+                "installFailed": "The child theme \"{name}\" was created, but could not be installed. Install it under My extensions."
+            }
+        },
+        "progress": {
+            "title": "Child theme is being created",
+            "text": "The child theme is created, installed and activated. This takes a moment.",
+            "status": {
+                "create": "Creating the child theme …",
+                "register": "Registering the plugin …",
+                "install": "Installing the plugin …",
+                "activate": "Activating the theme …",
+                "done": "Done"
+            },
+            "steps": {
+                "create": "Create",
+                "register": "Register",
+                "install": "Install",
+                "activate": "Activate"
+            }
+        }
+    }
+}

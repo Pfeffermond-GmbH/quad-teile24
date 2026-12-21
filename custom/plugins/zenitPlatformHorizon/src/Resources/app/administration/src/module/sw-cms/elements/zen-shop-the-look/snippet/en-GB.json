@@ -1,0 +1,41 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenShopTheLook": {
+                "label": "Shop the look",
+                "config": {
+                    "tab": {
+                        "texts": "Texts",
+                        "slider": "Slider"
+                    },
+                    "texts": {
+                        "label": {
+                            "headline": "Headline",
+                            "headlineTag": "HTML tag of the headline",
+                            "description": "Text",
+                            "textAlign": "Text alignment"
+                        },
+                        "placeholder": {
+                            "headline": "e.g. Shop the look"
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "image": "Image"
+                        },
+                        "label": {
+                            "imagePosition": "Image position",
+                            "imagePositionHelpText": "On small screens the image is placed above the slider with \"Left\" and below it with \"Right\".",
+                            "columnRatio": "Width ratio image / slider",
+                            "columnRatioHelpText": "Distribution of the width between image and slider. On small screens both take the full width."
+                        }
+                    },
+                    "options": {
+                        "imageLeft": "Left",
+                        "imageRight": "Right"
+                    }
+                }
+            }
+        }
+    }
+}

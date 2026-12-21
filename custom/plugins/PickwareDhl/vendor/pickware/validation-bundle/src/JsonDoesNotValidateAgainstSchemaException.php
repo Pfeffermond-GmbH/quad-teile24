@@ -11,9 +11,10 @@ declare(strict_types=1);
 
 namespace Pickware\ValidationBundle;
 
-use Pickware\ApiErrorHandlingBundle\JsonApiErrorTranslating\LocalizableJsonApiError;
+use Opis\JsonSchema\Errors\ValidationError;
 use Pickware\HttpUtils\JsonApi\JsonApiErrors;
 use Pickware\HttpUtils\JsonApi\JsonApiErrorsSerializable;
+use Pickware\HttpUtils\JsonApi\LocalizableJsonApiError;
 
 class JsonDoesNotValidateAgainstSchemaException extends JsonValidatorException implements JsonApiErrorsSerializable
 {
@@ -22,7 +23,10 @@ class JsonDoesNotValidateAgainstSchemaException extends JsonValidatorException i
 
     private JsonApiErrors $jsonApiErrors;
 
-    public function __construct(array $errors, array $data)
+    /**
+     * @param ValidationError[] $errors
+     */
+    public function __construct(array $errors, mixed $data)
     {
         $this->schemaErrors = array_map(
             fn($error) => SchemaError::fromValidationError($error),
@@ -60,6 +64,9 @@ class JsonDoesNotValidateAgainstSchemaException extends JsonValidatorException i
         ]));
     }
 
+    /**
+     * @return SchemaError[]
+     */
     public function getSchemaErrors(): array
     {
         return $this->schemaErrors;

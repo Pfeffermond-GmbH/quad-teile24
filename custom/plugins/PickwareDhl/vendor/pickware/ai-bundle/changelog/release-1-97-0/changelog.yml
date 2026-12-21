@@ -1,0 +1,15 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.97.0
+released-at: '2026-07-13'
+entries:
+  - id: 96ed3181b44a4c4aa4dd6fa98623f184
+    version_upgrade: minor
+    title:
+      de: AI Chat erklärt Aktionen
+      en: AI chat explains actions
+    message:
+      de: Der Pickware AI Chat erklärt jetzt in einfacher Sprache, was eine Aktion bewirkt, bevor du sie genehmigst.
+      en: The Pickware AI chat now explains in plain language what an action will do before you approve it.
+    modules:
+      - pickware-ai

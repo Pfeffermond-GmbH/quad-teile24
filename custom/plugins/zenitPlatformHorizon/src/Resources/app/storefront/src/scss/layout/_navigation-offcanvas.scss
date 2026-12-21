@@ -10,7 +10,6 @@ Based on custom offcanvas component.
         display: flex;
         flex-direction: column;
     }
-
     // service menu
     .service-menu {
         .service-menu-link {
@@ -170,7 +169,7 @@ Based on custom offcanvas component.
     border-top: 1px solid rgba($sw-text-color, .1);
     margin-top: auto;
     margin-bottom: calc( #{$spacer-sm} + #{$btn-padding-y} + (#{$btn-font-size} * #{$btn-line-height}) + #{$btn-padding-y} + #{$spacer-sm} );
-    background: if(is-transparent($zen-container-bg), $body-bg, $zen-container-bg);
+    background: $body-bg;
 
     .navigation-offcanvas-actions {
         .top-bar-nav-item {
@@ -183,7 +182,7 @@ Based on custom offcanvas component.
     position: absolute;
     bottom: 0;
     width: 100%;
-    background: if(is-not-transparent($zen-sidebar-navigation-bg), $zen-sidebar-navigation-bg, if(is-transparent($zen-container-bg), $body-bg, $zen-container-bg));
+    background: if(is-not-transparent($zen-sidebar-navigation-bg), $zen-sidebar-navigation-bg, $body-bg);
 
     .navigation-offcanvas-actions {
         .top-bar-nav-item {

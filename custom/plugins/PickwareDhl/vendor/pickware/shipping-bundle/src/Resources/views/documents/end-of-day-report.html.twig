@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ 'pickware-shipping.end-of-day-report.title'|trans({'%carrierName%': carrierName}) }}</title>
+    <style>
+        @page {
+            margin: 20mm;
+        }
+
+        body {
+            font-family: 'DejaVu Sans', sans-serif;
+            font-size: 10pt;
+            color: #222;
+        }
+
+        h1 {
+            font-size: 16pt;
+            margin: 0 0 4mm 0;
+        }
+
+        .meta {
+            margin-bottom: 8mm;
+            color: #555;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border-bottom: 1px solid #ccc;
+            padding: 2mm 3mm;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        td.date,
+        th.date {
+            white-space: nowrap;
+        }
+
+        th {
+            background-color: #f3f3f3;
+            font-weight: bold;
+        }
+
+        .carrier-metadata {
+            margin-top: 1mm;
+            color: #555;
+            font-size: 8pt;
+        }
+
+        .carrier-metadata-key {
+            font-weight: bold;
+        }
+
+        .summary {
+            margin-top: 8mm;
+            font-weight: bold;
+        }
+
+        .empty-state {
+            margin-top: 10mm;
+            font-style: italic;
+            color: #777;
+        }
+
+        .signatures {
+            margin-top: 25mm;
+            width: 100%;
+        }
+
+        .signatures td {
+            border: none;
+            padding: 0;
+            width: 50%;
+            text-align: center;
+            vertical-align: top;
+        }
+
+        .signature-line {
+            border-top: 1px solid #222;
+            margin: 0 10mm;
+        }
+
+        .signature-label {
+            margin-top: 2mm;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ 'pickware-shipping.end-of-day-report.title'|trans({'%carrierName%': carrierName}) }}</h1>
+
+    <div class="meta">
+        <div>
+            {{ 'pickware-shipping.end-of-day-report.period-label'|trans }}
+            {{ fromDate|date('Y-m-d') }}
+            {% if fromDate|date('Y-m-d') != toDate|date('Y-m-d') %}
+                – {{ toDate|date('Y-m-d') }}
+            {% endif %}
+        </div>
+        <div>{{ 'pickware-shipping.end-of-day-report.generated-label'|trans }} {{ generatedAt|date('Y-m-d H:i') }}</div>
+    </div>
+
+    {% if shipments is empty %}
+        <p class="empty-state">{{ 'pickware-shipping.end-of-day-report.empty-state'|trans }}</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th class="date">{{ 'pickware-shipping.end-of-day-report.columns.date'|trans }}</th>
+                    <th>{{ 'pickware-shipping.end-of-day-report.columns.shipment-reference'|trans }}</th>
+                    <th>{{ 'pickware-shipping.end-of-day-report.columns.parcel-numbers'|trans }}</th>
+                    <th>{{ 'pickware-shipping.end-of-day-report.columns.consignee'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for shipment in shipments %}
+                    <tr>
+                        <td class="date">{{ shipment.shippingDate|date('Y-m-d') }}</td>
+                        <td>{{ shipment.shipmentReference }}</td>
+                        <td>{{ shipment.parcelNumbers|join(', ') }}</td>
+                        <td>
+                            {{ shipment.recipientName }}<br>
+                            {{ shipment.recipientCity }}{% if shipment.recipientCountry %}, {{ shipment.recipientCountry }}{% endif %}
+                            {% if shipment.carrierMetadata is not empty %}
+                                <div class="carrier-metadata">
+                                    {% for key, value in shipment.carrierMetadata %}
+                                        <div><span class="carrier-metadata-key">{{ key }}:</span> {{ value }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="summary">{{ 'pickware-shipping.end-of-day-report.summary'|trans({'%count%': shipments|length}) }}</div>
+    {% endif %}
+
+    <table class="signatures">
+        <tr>
+            <td>
+                <div class="signature-line">&nbsp;</div>
+                <div class="signature-label">{{ 'pickware-shipping.end-of-day-report.signature-sender'|trans }}</div>
+            </td>
+            <td>
+                <div class="signature-line">&nbsp;</div>
+                <div class="signature-label">{{ 'pickware-shipping.end-of-day-report.signature-courier'|trans }}</div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

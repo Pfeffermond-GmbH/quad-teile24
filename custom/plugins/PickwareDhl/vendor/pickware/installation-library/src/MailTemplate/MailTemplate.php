@@ -30,12 +30,13 @@ class MailTemplate
      * It is currently only an assistance for editing the template in the administration (see
      * https://github.com/shopware/shopware/blob/eb7b60826e9b69ed1e20e1cdaed6f28c2da90957/src/Administration/Resources/app/administration/src/module/sw-mail-template/page/sw-mail-template-detail/index.js#L90-L107)
      *
-     * @var string[]
+     * @var array<string, string|null>
      */
     private array $availableTemplateVariables;
 
     /**
      * @param MailTemplateTranslation[] $translations
+     * @param array<string, string|null> $availableTemplateVariables
      */
     public function __construct(
         string $technicalName,
@@ -52,11 +53,17 @@ class MailTemplate
         return $this->technicalName;
     }
 
+    /**
+     * @return MailTemplateTranslation[]
+     */
     public function getTranslations(): array
     {
         return $this->translations;
     }
 
+    /**
+     * @return array<string, array<string, string>>
+     */
     public function getMailTranslations(): array
     {
         $translations = [];
@@ -73,6 +80,9 @@ class MailTemplate
         return $translations;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getTypeNameTranslations(): array
     {
         $translations = [];
@@ -83,6 +93,9 @@ class MailTemplate
         return $translations;
     }
 
+    /**
+     * @return array<string, string|null>
+     */
     public function getAvailableTemplateVariables(): array
     {
         return $this->availableTemplateVariables;

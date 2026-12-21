@@ -30,6 +30,7 @@ class DistributeDistributableLineItemPricesProcessor implements ParcelItemsProce
         LineItem::PROMOTION_LINE_ITEM_TYPE,
         LineItem::DISCOUNT_LINE_ITEM,
         LineItem::CUSTOM_LINE_ITEM_TYPE,
+        LineItem::CREDIT_LINE_ITEM_TYPE,
     ];
 
     /**
@@ -38,15 +39,25 @@ class DistributeDistributableLineItemPricesProcessor implements ParcelItemsProce
      */
     public function process(array $items, ProcessorContext $processorContext): array
     {
+        $productSetLineItemIds = array_values(array_map(
+            fn(OrderLineItemParcelMapping $item) => $item->getOrderLineItem()->getId(),
+            array_filter(
+                $items,
+                fn(OrderLineItemParcelMapping $item) => $item->getOrderLineItem()->getType() === ParcelItemHydrator::PRODUCT_SET_TYPE,
+            ),
+        ));
+        // A product set carries the price of the whole set, so the line items below it take no part in the order-wide distribution.
+        $isPartOfProductSet = fn(OrderLineItemEntity $orderLineItem) => in_array($orderLineItem->getParentId(), $productSetLineItemIds, true);
+
         $totalDistributionValue = array_sum(array_map(
-            fn(OrderLineItemParcelMapping $item) => $this->isDistributableLineItem($item->getOrderLineItem()) ? $item->getOrderLineItem()->getPrice()?->getTotalPrice() : 0.0,
+            fn(OrderLineItemParcelMapping $item) => $this->isDistributableLineItem($item->getOrderLineItem()) && !$isPartOfProductSet($item->getOrderLineItem()) ? $item->getOrderLineItem()->getPrice()?->getTotalPrice() : 0.0,
             $items,
         ));
 
         // We explicitly want digital products to be included for distribution even though they
         // are not contained in the parcel.
         $totalReceivingValue = array_sum(array_map(
-            fn(OrderLineItemParcelMapping $item) => $this->isEligibleForDistribution($item->getOrderLineItem(), true) ? $item->getOrderLineItem()->getPrice()?->getTotalPrice() : 0.0,
+            fn(OrderLineItemParcelMapping $item) => $this->isEligibleForDistribution($item->getOrderLineItem(), true) && !$isPartOfProductSet($item->getOrderLineItem()) ? $item->getOrderLineItem()->getPrice()?->getTotalPrice() : 0.0,
             $items,
         ));
 
@@ -60,7 +71,7 @@ class DistributeDistributableLineItemPricesProcessor implements ParcelItemsProce
 
             $unitPrice = $orderLineItem->getPrice()?->getUnitPrice() ?? 0.0;
 
-            if ($totalReceivingValue > 0) {
+            if ($totalReceivingValue > 0 && !$isPartOfProductSet($orderLineItem)) {
                 $unitPriceAdjustment = ($orderLineItem->getPrice()?->getTotalPrice() / $totalReceivingValue) * $totalDistributionValue;
                 $quantity = $orderLineItem->getPrice()?->getQuantity();
                 if ($quantity > 0) {

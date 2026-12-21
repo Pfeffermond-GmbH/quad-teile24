@@ -1,0 +1,69 @@
+{% block sw_cms_element_zen_before_after %}
+    <div
+        class="sw-cms-el-zen-before-after"
+        :style="horizontalAlign"
+    >
+        <div
+            class="sw-cms-el-zen-before-after__container"
+            :class="[elemClasses, shadowClass]"
+            :style="elemStyles"
+        >
+            {% block sw_cms_element_zen_before_after_content %}
+                {% block sw_cms_element_zen_before_after_content_before %}
+                    <div
+                        class="sw-cms-el-zen-before-after__image-container is--before"
+                        :class="displayModeClass"
+                    >
+                        <img
+                            class="sw-cms-el-zen-before-after__image"
+                            :src="mediaBeforeUrl"
+                            :style="imgStyles"
+                            alt=""
+                        >
+
+                        {% block sw_cms_element_zen_before_after_content_label_before %}
+                            <span
+                                v-if="element.config.showLabels.value"
+                                class="sw-cms-el-zen-before-after__label is--before"
+                            >{{ labelBefore }}</span>
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+
+                {% block sw_cms_element_zen_before_after_content_after %}
+                    <div class="sw-cms-el-zen-before-after__image-container is--after">
+                        <img
+                            class="sw-cms-el-zen-before-after__image"
+                            :src="mediaAfterUrl"
+                            :style="imgStyles"
+                            alt=""
+                        >
+
+                        {% block sw_cms_element_zen_before_after_content_label_after %}
+                            <span
+                                v-if="element.config.showLabels.value"
+                                class="sw-cms-el-zen-before-after__label is--after"
+                            >{{ labelAfter }}</span>
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+
+                {% block sw_cms_element_zen_before_after_content_control %}
+                    <div class="sw-cms-el-zen-before-after__control">
+                        <span class="sw-cms-el-zen-before-after__control-line"></span>
+                        <span class="sw-cms-el-zen-before-after__control-handle">
+                            <mt-icon
+                                name="regular-chevron-left-xxs"
+                                size="10px"
+                            />
+                            <mt-icon
+                                name="regular-chevron-right-xxs"
+                                size="10px"
+                            />
+                        </span>
+                    </div>
+                {% endblock %}
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

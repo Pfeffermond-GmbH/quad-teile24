@@ -1,0 +1,246 @@
+// zenit before after element
+.cms-element-zen-before-after {
+    --#{$zen-prefix}cms-before-after-handle-size: 44px;
+    --#{$zen-prefix}cms-before-after-line-width: 2px;
+
+    position: relative;
+    height: 100%;
+
+    &.has-horizontal-alignment {
+        display: flex;
+        align-items: flex-start;
+    }
+
+    &.has-vertical-alignment {
+        display: flex;
+        height: 100%;
+    }
+
+    .cms-element-alignment {
+        &.is-stretch,
+        &.is-cover {
+            width: 100%;
+        }
+    }
+
+    .cms-before-after-inner {
+        overflow: hidden; // ... because of the clipped after image & border-radius
+        position: relative;
+        width: fit-content;
+        max-width: 100%;
+        border-radius: var(--#{$zen-prefix}cms-element-border-radius);
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: pan-y; // horizontal drag on the whole image, vertical page scroll stays possible
+        cursor: ew-resize;
+
+        &.is-stretch,
+        &.is-cover {
+            width: 100%;
+        }
+
+        &.is-cover {
+            height: 100%;
+        }
+    }
+
+    // images
+    .cms-before-after-media {
+        &.is-before {
+            position: relative;
+        }
+
+        &.is-after {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            clip-path: inset(0 0 0 var(--#{$zen-prefix}cms-before-after-position, 50%));
+        }
+    }
+
+    .cms-before-after-image {
+        display: block;
+        max-width: 100%;
+        pointer-events: none;
+    }
+
+    .is-stretch .cms-before-after-image {
+        width: 100%;
+    }
+
+    .is-cover .cms-before-after-media.is-before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+    }
+
+    // the before image sets the size, the after image fills it regardless of its own aspect ratio
+    .is-cover .cms-before-after-image,
+    .cms-before-after-media.is-after .cms-before-after-image {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+    }
+
+    // control
+    .cms-before-after-control {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        bottom: 0;
+        left: var(--#{$zen-prefix}cms-before-after-position, 50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--#{$zen-prefix}cms-before-after-handle-size);
+        margin-left: calc(var(--#{$zen-prefix}cms-before-after-handle-size) / -2);
+        color: var(--#{$zen-prefix}cms-before-after-control-color, #{$white});
+        touch-action: none;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            width: var(--#{$zen-prefix}cms-before-after-line-width);
+            height: calc(50% - var(--#{$zen-prefix}cms-before-after-handle-size) / 2);
+            background: currentColor;
+            transform: translateX(-50%);
+        }
+
+        &::before {
+            top: 0;
+        }
+
+        &::after {
+            bottom: 0;
+        }
+    }
+
+    .cms-before-after-control-handle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: var(--#{$zen-prefix}cms-before-after-handle-size);
+        height: var(--#{$zen-prefix}cms-before-after-handle-size);
+        border-radius: 50%;
+        transition: transform .2s ease;
+
+        svg {
+            display: block;
+        }
+    }
+
+    .is-dragging .cms-before-after-control-handle {
+        transform: scale(1.1);
+    }
+
+    &.has-control-circle .cms-before-after-control-handle {
+        border: var(--#{$zen-prefix}cms-before-after-line-width) solid currentColor;
+    }
+
+    &.has-control-circle-blur .cms-before-after-control-handle {
+        background: rgba($white, .2);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+    }
+
+    &.has-control-shadow {
+        .cms-before-after-control {
+            &::before,
+            &::after {
+                box-shadow: 0 0 6px rgba($black, .35);
+            }
+        }
+
+        &.has-control-circle .cms-before-after-control-handle {
+            box-shadow: 0 0 6px rgba($black, .35), inset 0 0 6px rgba($black, .15);
+        }
+
+        &:not(.has-control-circle) .cms-before-after-control-handle svg {
+            filter: drop-shadow(0 0 3px rgba($black, .5));
+        }
+    }
+
+    // labels
+    .cms-before-after-label {
+        position: absolute;
+        bottom: 1rem;
+        max-width: calc(50% - 2rem);
+        padding: .25rem .75rem;
+        border-radius: 2px;
+        font-size: $font-size-sm;
+        line-height: $line-height-sm;
+        color: var(--#{$zen-prefix}cms-before-after-label-color, #{$white});
+        background: var(--#{$zen-prefix}cms-before-after-label-background, #{rgba($black, .4)});
+        -webkit-backdrop-filter: blur(var(--#{$zen-prefix}cms-before-after-label-blur, 0px));
+        backdrop-filter: blur(var(--#{$zen-prefix}cms-before-after-label-blur, 0px));
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        pointer-events: none;
+        transition: opacity .3s ease;
+
+        &.is-before {
+            left: 1rem;
+        }
+
+        &.is-after {
+            right: 1rem;
+        }
+    }
+
+    .is-labels-top .cms-before-after-label {
+        top: 1rem;
+        bottom: auto;
+    }
+
+    &.has-labels-hover-show {
+        @media (hover: hover) and (pointer: fine) { // touch devices have no hover, so the labels stay visible there
+            .cms-before-after-label {
+                opacity: 0;
+            }
+
+            .cms-before-after-inner:hover,
+            .cms-before-after-inner:focus-within {
+                .cms-before-after-label {
+                    opacity: 1;
+                }
+            }
+        }
+    }
+
+    &.has-labels-hover-hide {
+        @media (hover: hover) and (pointer: fine) {
+            .cms-before-after-inner:hover .cms-before-after-label {
+                opacity: 0;
+            }
+        }
+    }
+
+    // without hover start the cursor only signals the draggable control
+    &:not(.has-hover-start) .cms-before-after-inner {
+        cursor: pointer;
+    }
+
+    &:not(.has-hover-start) .cms-before-after-control {
+        cursor: ew-resize;
+    }
+
+    // a11y - the global focus ring would frame the whole hit area of the control, so it is moved to the
+    // round handle; kept at the end so it wins against the shadow definitions of the handle
+    .cms-before-after-control:focus-visible {
+        outline: 0;
+        box-shadow: none;
+
+        .cms-before-after-control-handle {
+            box-shadow: $focus-ring-box-shadow;
+        }
+    }
+}

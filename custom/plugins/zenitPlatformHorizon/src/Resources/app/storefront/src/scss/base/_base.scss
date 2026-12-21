@@ -6,16 +6,9 @@ and the specific styles of the different layout modes
 */
 
 body {
-    // override body colors here instead of overwriting $body-color in overrides.scss
-    // ... due to missing color-contrast function in overrides.scss
-    @if is-transparent($zen-container-bg) {
-        --#{$prefix}body-color: #{color-contrast($body-bg, $sw-text-color, $zen-light-text-color)};
-    } @else {
-        background-color: $body-bg;
-        --#{$prefix}body-bg: #{$zen-container-bg}; // --#{$prefix}body-bg should be $zen-container-bg to prevent color issues if for e.g. $zen-container-bg is light and $body-bg is a dark color
-        --#{$prefix}body-color: #{color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color)};
-    }
-
+    // The body paints the outer page background (canvas). The content surface
+    // ($body-bg) is painted by .content-main.
+    background-color: $sw-background-color;
     border-top: $zen-layout-border-top-width * 1px solid $zen-layout-border-top-color;
     @include layout-horizontal-padding;
     @include layout-vertical-padding;
@@ -27,7 +20,7 @@ body {
 .main-navigation,
 .navigation-flyout,
 .container-main,
-.breadcrumb-container,
+.cms-breadcrumb,
 .content-main,
 .product-detail-content,
 .product-detail-tabs,
@@ -45,12 +38,6 @@ body {
         .page-wrapper {
             position: relative;
             width: 100%;
-            max-width: px($zen-layout-container-width);
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .breadcrumb-wrap {
             max-width: px($zen-layout-container-width);
             margin-left: auto;
             margin-right: auto;
@@ -126,11 +113,10 @@ body {
     background-color: var(--#{$prefix}body-bg);
 }
 
-.page-wrapper.skip-to-content {
-    // ... otherwise the accent line would be covered by the absolutely positioned header
+.page-wrapper {
     position: relative;
     display: flex;
-    min-height: 100vh;
+    min-height: calc(100vh - #{px($zen-layout-border-top-width)});
     flex-direction: column;
 }
 
@@ -139,6 +125,8 @@ body {
 }
 
 .container-main {
+    min-height: 0; // ... reset min-height because of .page-wrapper main { flex-grow: 1 }
+
     .is-not-cms & {
         @include layout-container-vertical-padding(px($zen-layout-container-spacing-top), px($zen-layout-container-spacing-bottom));
     }
@@ -191,22 +179,5 @@ body {
     .alert {
         margin-top: $zen-grid-gutter-single-width;
         margin-bottom: $zen-grid-gutter-single-width;
-    }
-}
-
-.header-pos-absolute .content-main {
-    .flashbags {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 1020;
-        max-width: none;
-
-        @if is-transparent($zen-container-bg) {
-            background: $body-bg;
-        } @else {
-            background: $zen-container-bg;
-        }
     }
 }

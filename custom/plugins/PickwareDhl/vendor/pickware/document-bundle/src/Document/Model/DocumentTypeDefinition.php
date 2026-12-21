@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace Pickware\DocumentBundle\Document\Model;
 
+use Pickware\BusinessDomainBundle\BusinessDomain;
+use Pickware\BusinessDomainBundle\Domain;
 use Pickware\DalBundle\Field\JsonTranslationField;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\PrimaryKey;
@@ -21,6 +23,10 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\OneToManyAssociationField
 use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 
+/**
+ * @extends EntityDefinition<DocumentTypeEntity>
+ */
+#[BusinessDomain(Domain::System)]
 class DocumentTypeDefinition extends EntityDefinition
 {
     public const ENTITY_NAME = 'pickware_document_type';

@@ -13,12 +13,19 @@ namespace Pickware\ShippingBundle\Shipment;
 
 use InvalidArgumentException;
 use JsonSerializable;
+use Shopware\Core\Checkout\Customer\Aggregate\CustomerAddress\CustomerAddressEntity;
 use Shopware\Core\Checkout\Order\Aggregate\OrderAddress\OrderAddressEntity;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 use VIISON\AddressSplitter\AddressSplitter;
 use VIISON\AddressSplitter\Exceptions\SplittingException;
 
+#[Exclude]
 class Address implements JsonSerializable
 {
+    /**
+     * @param string $customsReference @deprecated Kept in its released position so callers released before typed customs numbers keep constructing; use $customsIdentificationNumbers instead.
+     * @param list<CustomsIdentificationNumber> $customsIdentificationNumbers Numbers identifying this person/company at the customs, e.g. an EORI number or a VAT ID. Usually not mandatory.
+     */
     public function __construct(
         private string $firstName = '',
         private string $lastName = '',
@@ -35,38 +42,53 @@ class Address implements JsonSerializable
         private string $stateIso = '',
         private string $phone = '',
         private string $email = '',
-        /* @var string $customsReference A number to identify this person/company at the customs. E.g. the EORI-Number or TAX id. Usually not mandatory. */
-        private string $customsReference = '',
-    ) {}
+        string $customsReference = '',
+        private array $customsIdentificationNumbers = [],
+    ) {
+        $this->customsIdentificationNumbers = self::withoutBlankNumbers($this->customsIdentificationNumbers);
+        if ($this->customsIdentificationNumbers === []) {
+            $this->customsIdentificationNumbers = self::convertLegacyCustomsReference($customsReference, $this->countryIso);
+        }
+    }
 
     public static function fromShopwareOrderAddress(OrderAddressEntity $orderAddress): Address
+    {
+        return self::fromShopwareAddress($orderAddress);
+    }
+
+    public static function fromShopwareCustomerAddress(CustomerAddressEntity $customerAddress): Address
+    {
+        return self::fromShopwareAddress($customerAddress);
+    }
+
+    private static function fromShopwareAddress(OrderAddressEntity|CustomerAddressEntity $shopwareAddress): Address
     {
         $self = new self();
 
         $addressAdditions = [];
 
-        $self->firstName = $orderAddress->getFirstName();
-        $self->lastName = $orderAddress->getLastName();
-        $self->company = $orderAddress->getCompany() ?: '';
-        $self->department = $orderAddress->getDepartment() ?: '';
+        $self->firstName = $shopwareAddress->getFirstName();
+        $self->lastName = $shopwareAddress->getLastName();
+        $self->company = $shopwareAddress->getCompany() ?: '';
+        $self->department = $shopwareAddress->getDepartment() ?: '';
 
-        $self->city = $orderAddress->getCity();
-        $self->zipCode = $orderAddress->getZipcode() ?? '';
-        $self->countryIso = $orderAddress->getCountry()?->getIso() ?? '';
-        $self->stateIso = $orderAddress->getCountryState() ? $orderAddress->getCountryState()->getShortCode() : '';
-        $self->phone = $orderAddress->getPhoneNumber() ?: '';
+        $self->city = $shopwareAddress->getCity();
+        $self->zipCode = $shopwareAddress->getZipcode() ?? '';
+        $self->countryIso = $shopwareAddress->getCountry()?->getIso() ?? '';
+        $self->stateIso = $shopwareAddress->getCountryState() ? $shopwareAddress->getCountryState()->getShortCode() : '';
+        $self->phone = $shopwareAddress->getPhoneNumber() ?: '';
 
-        $addressAdditions[] = $orderAddress->getAdditionalAddressLine1();
-        $addressAdditions[] = $orderAddress->getAdditionalAddressLine2();
+        $addressAdditions[] = $shopwareAddress->getAdditionalAddressLine1();
+        $addressAdditions[] = $shopwareAddress->getAdditionalAddressLine2();
 
         try {
-            $splitAddress = AddressSplitter::splitAddress($orderAddress->getStreet());
+            $splitAddress = AddressSplitter::splitAddress($shopwareAddress->getStreet());
             $self->street = $splitAddress['streetName'];
             $self->houseNumber = $splitAddress['houseNumber'];
             $addressAdditions[] = $splitAddress['additionToAddress1'];
             $addressAdditions[] = $splitAddress['additionToAddress2'];
         } catch (SplittingException $e) {
-            $self->street = $orderAddress->getStreet();
+            $self->street = $shopwareAddress->getStreet();
         }
 
         $self->addressAddition = implode('; ', array_filter($addressAdditions));
@@ -74,22 +96,70 @@ class Address implements JsonSerializable
         return $self;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
-        return get_object_vars($this);
+        $array = get_object_vars($this);
+        $array['customsIdentificationNumbers'] = array_map(
+            fn(CustomsIdentificationNumber $customsIdentificationNumber) => $customsIdentificationNumber->jsonSerialize(),
+            $this->customsIdentificationNumbers,
+        );
+
+        return $array;
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
         $self = new self();
 
         foreach ($array as $key => $value) {
-            if (property_exists(self::class, $key)) {
+            if ($key !== 'customsIdentificationNumbers' && property_exists(self::class, $key)) {
                 $self->$key = (string) $value;
             }
         }
 
+        if (isset($array['customsIdentificationNumbers'])) {
+            $self->customsIdentificationNumbers = self::withoutBlankNumbers(array_map(
+                CustomsIdentificationNumber::fromArray(...),
+                $array['customsIdentificationNumbers'],
+            ));
+        } else {
+            $self->customsIdentificationNumbers = self::convertLegacyCustomsReference(
+                (string) ($array['customsReference'] ?? ''),
+                $self->countryIso,
+            );
+        }
+
         return $self;
+    }
+
+    /**
+     * @return list<CustomsIdentificationNumber>
+     */
+    private static function convertLegacyCustomsReference(string $customsReference, string $countryIso): array
+    {
+        if (trim($customsReference) === '') {
+            return [];
+        }
+
+        return [CustomsIdentificationNumber::fromLegacyCustomsReference($customsReference, trim($countryIso))];
+    }
+
+    /**
+     * @param array<CustomsIdentificationNumber> $customsIdentificationNumbers
+     * @return list<CustomsIdentificationNumber>
+     */
+    private static function withoutBlankNumbers(array $customsIdentificationNumbers): array
+    {
+        return array_values(array_filter(
+            $customsIdentificationNumbers,
+            fn(CustomsIdentificationNumber $customsIdentificationNumber) => $customsIdentificationNumber->getTrimmedNumber() !== '',
+        ));
     }
 
     public function getFirstName(): string
@@ -265,14 +335,105 @@ class Address implements JsonSerializable
         $this->stateIso = $stateIso;
     }
 
-    public function getCustomsReference(): string
+    /**
+     * @return list<CustomsIdentificationNumber>
+     */
+    public function getCustomsIdentificationNumbers(): array
     {
-        return trim($this->customsReference);
+        return $this->customsIdentificationNumbers;
     }
 
+    /**
+     * @param list<CustomsIdentificationNumber> $customsIdentificationNumbers
+     */
+    public function setCustomsIdentificationNumbers(array $customsIdentificationNumbers): void
+    {
+        $this->customsIdentificationNumbers = self::withoutBlankNumbers($customsIdentificationNumbers);
+    }
+
+    public function hasCustomsIdentificationNumbers(): bool
+    {
+        return $this->customsIdentificationNumbers !== [];
+    }
+
+    public function getFirstCustomsIdentificationNumber(): ?CustomsIdentificationNumber
+    {
+        return $this->customsIdentificationNumbers[0] ?? null;
+    }
+
+    public function getCustomsIdentificationNumberOfType(CustomsIdentificationNumberType $type): ?CustomsIdentificationNumber
+    {
+        foreach ($this->customsIdentificationNumbers as $customsIdentificationNumber) {
+            if ($customsIdentificationNumber->type === $type) {
+                return $customsIdentificationNumber;
+            }
+        }
+
+        return null;
+    }
+
+    // For carriers with a single customs reference field: the number the destination's customs most likely knows this party by.
+    public function getCustomsIdentificationNumberForReceiver(self $receiverAddress): ?CustomsIdentificationNumber
+    {
+        $destinationCountryIsoCode = mb_strtoupper($receiverAddress->getCountryIso());
+        // Norway's VOEC scheme covers deliveries to private customers only.
+        if ($destinationCountryIsoCode === 'NO' && $receiverAddress->getCompany() === '') {
+            $voecNumber = $this->findCustomsIdentificationNumberIssuedBy(CustomsIdentificationNumberType::Voec, 'NO');
+            if ($voecNumber !== null) {
+                return $voecNumber;
+            }
+        }
+
+        $typesByPreference = [
+            CustomsIdentificationNumberType::Eori,
+            CustomsIdentificationNumberType::Vat,
+        ];
+        foreach ($typesByPreference as $type) {
+            $numberIssuedByDestination = $this->findCustomsIdentificationNumberIssuedBy($type, $destinationCountryIsoCode);
+            if ($numberIssuedByDestination !== null) {
+                return $numberIssuedByDestination;
+            }
+        }
+        foreach ($typesByPreference as $type) {
+            $number = $this->getCustomsIdentificationNumberOfType($type);
+            if ($number !== null) {
+                return $number;
+            }
+        }
+
+        return $this->getFirstCustomsIdentificationNumber();
+    }
+
+    private function findCustomsIdentificationNumberIssuedBy(
+        CustomsIdentificationNumberType $type,
+        string $issuerCountryIsoCode,
+    ): ?CustomsIdentificationNumber {
+        foreach ($this->customsIdentificationNumbers as $customsIdentificationNumber) {
+            if (
+                $customsIdentificationNumber->type === $type
+                && mb_strtoupper($customsIdentificationNumber->issuerCountryIsoCode) === $issuerCountryIsoCode
+            ) {
+                return $customsIdentificationNumber;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @deprecated Use getFirstCustomsIdentificationNumber() or getCustomsIdentificationNumberOfType() instead.
+     */
+    public function getCustomsReference(): string
+    {
+        return $this->getFirstCustomsIdentificationNumber()?->getTrimmedNumber() ?? '';
+    }
+
+    /**
+     * @deprecated Use setCustomsIdentificationNumbers() instead.
+     */
     public function setCustomsReference(string $customsReference): void
     {
-        $this->customsReference = $customsReference;
+        $this->customsIdentificationNumbers = self::convertLegacyCustomsReference($customsReference, $this->countryIso);
     }
 
     public function copy(): self
@@ -294,6 +455,19 @@ class Address implements JsonSerializable
         $copy->phone = '';
 
         return $copy;
+    }
+
+    public function getFullName(): string
+    {
+        return trim(sprintf('%s %s', $this->getFirstName(), $this->getLastName()));
+    }
+
+    public function getCompanyWithDepartment(): string
+    {
+        return trim(
+            sprintf('%s, %s', $this->getCompany(), $this->getDepartment()),
+            " \t\n\r\0\x0B,",
+        );
     }
 
     /**

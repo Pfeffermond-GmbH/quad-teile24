@@ -12,8 +12,12 @@ $modal-backdrop-opacity:                        1 !default; // 1 because backdro
 $rfs-base-value:                                .875rem !default;
 $zen-font-size-sm-multiplier:                   .875 !default;
 $zen-font-size-lg-multiplier:                   1.142857 !default;
-$text-muted:                                    $gray-500 !default; // Overwrites the CSS variables value. This is needed because CSS variables may cause color-contrast() compiler errors.
+$text-muted:                                    rgba($body-color, .75) !default; // Bootstrap default is `var(--#{$prefix}secondary-color)`, i.e. rgba($body-color, .75) - kept as a resolved Sass color (not the CSS variable) because color-contrast() cannot consume var(--...) strings.
+$body-secondary-color:                          rgba($body-color, .75) !default; // Bootstrap default; Shopware's skin overrides this to $sw-text-color (full opacity), which makes the .text-muted/.text-body-secondary utility classes render in the same color as regular text, since those classes read var(--#{$prefix}secondary-color) (set from this variable in bootstrap's _root.scss), not from $text-muted above.
 $lead-font-weight:                              inherit !default;
+
+$font-size-sm:                                  $font-size-base * .875 !default;  // bootstrap default
+$font-size-lg:                                  $font-size-base * 1.25 !default; // bootstrap default
 
 $line-height-base:                              1.5 !default; // bootstrap default
 
@@ -31,7 +35,7 @@ $tooltip-opacity:                               1 !default;
 $input-btn-line-height:                         $line-height-base !default; // bootstrap default
 
 $input-btn-font-size:                           $input-font-size; // set in _theme.scss
-$input-btn-padding-y:                           .625rem !default;
+$input-btn-padding-y:                           .6875rem !default;
 $input-btn-padding-x:                           1.5rem !default; // .75rem !default;
 
 $input-btn-font-size-sm:                        $input-font-size * $zen-font-size-sm-multiplier !default; // $input-font-size set in _theme.scss
@@ -40,7 +44,7 @@ $input-btn-padding-x-sm:                        .75rem !default; // .5rem !defau
 
 $input-btn-font-size-lg:                        $input-font-size * $zen-font-size-lg-multiplier !default; // $input-font-size set in _theme.scss
 $input-btn-padding-y-lg:                        .6875rem !default; // bootstrap default
-$input-btn-padding-x-lg:                        2.25rem !default; // 1rem !default;
+$input-btn-padding-x-lg:                        2rem !default; // 1rem !default;
 
 // Buttons
 $btn-transition:                                all .3s ease !default;
@@ -81,6 +85,8 @@ $modal-transition:                              transform .3s ease-out !default;
 $border-radius:                                 .375rem !default; // restore bootstrap default - overwrite shopware skin
 $border-radius-sm:                              .25rem !default; // restore bootstrap default - overwrite shopware skin
 $border-radius-lg:                              .5rem !default; // restore bootstrap default - overwrite shopware skin
+
+$pagination-transition:                         color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out !default;
 
 $utilities: (
     "flex-grow": (

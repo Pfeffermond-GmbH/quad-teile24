@@ -3,6 +3,7 @@
 {# shopware-block: b94df98543da43e0387bb1e1a27d6be33ac90de29e22330f29605c3c6e431f6a@v6.6.6.1 #}
 {% block block_product_heading %}
     {% set product = product ?? page.product %}
+    {% set productCustomFields = zenCustomFields.product ?? product.translated.customFields %}{# ... @zenit - zenCustomFields might be null if a buybox is placed outside a product detail page #}
     {% set productDetailManufacturerPosition = theme_config('zen-product-details-manufacturer-position')|default('default') %}
     {% set productDetailRatingPosition = theme_config('zen-product-details-rating-position')|default('default') %}
     {% set productDetailRatingMode = theme_config('zen-product-details-rating-mode')|default('default') %}
@@ -25,7 +26,7 @@
     {% if productDetailRatingPosition == 'headline' %}
         {% set remoteClickOptions = {
             selector: '#review-tab-' ~ product.id,
-            scrollToElement: true
+            scrollToElement: false
         } %}
 
         {% set reviewTabHref = "#review-tab-" ~ product.id ~ "-pane" %}
@@ -67,10 +68,18 @@
 
     {# ... @zenit - add short description #}
     {% block block_product_heading_product_short_description %}
-        {% if product.translated.metaDescription and theme_config('zen-product-details-short-description') %}
+        {% set shortDescription = productCustomFields.zenit_horizon_short_description ?: product.translated.metaDescription %}
+
+        {% if theme_config('zen-product-details-short-description') and shortDescription %}
             <div class="col-12 product-detail-short-description-container">
                 <div class="product-detail-short-description">
-                    {{ product.translated.metaDescription|raw }}
+                    {% if config('zenitPlatformHorizon.config.twigStringLoaderExtension') %}
+                        {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                            content: shortDescription
+                        } %}
+                    {% else %}
+                        {{ shortDescription|raw }}
+                    {% endif %}
                 </div>
             </div>
         {% endif %}

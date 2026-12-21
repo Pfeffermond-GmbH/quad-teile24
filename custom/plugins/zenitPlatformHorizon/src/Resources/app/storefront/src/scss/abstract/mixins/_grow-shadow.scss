@@ -1,0 +1,19 @@
+/// Resting state of the grow effect, counterpart to `zen-grow-shadow`
+/// @param {Color} $color - Box-shadow color
+@mixin zen-grow-shadow-base($color) {
+    box-shadow: 0 0 0 0 $color;
+
+    &:where(:not(:focus-visible)) {
+        outline: 0 solid transparent;
+    }
+}
+
+/// Grows an element via spread box-shadow. The 1px outline covers the subpixel
+/// gap Firefox renders between element edge and box-shadow at fractional positions.
+/// Only the outline color should be transitioned, animating its width stutters.
+/// @param {Color} $color - Box-shadow and outline color
+/// @param {Number} $spread - Box-shadow spread
+@mixin zen-grow-shadow($color, $spread: var(--#{$zen-prefix}grow-shadow-spread)) {
+    box-shadow: 0 0 0 $spread $color;
+    outline: 1px solid $color;
+}

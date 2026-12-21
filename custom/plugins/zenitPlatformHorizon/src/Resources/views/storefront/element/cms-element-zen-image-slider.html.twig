@@ -3,15 +3,30 @@
     {% set customClasses = sliderConfig.customClasses.value %}
     {% set blockId = block.id %}
 
+    {# ... @zenit - media queries of the viewports on which the block or section is hidden #}
+    {% set blockVisibility = block.visibility ?? {} %}
+    {% set sectionVisibility = section.visibility ?? {} %}
+    {% set hiddenMediaQueries = [] %}
+    {% if not (blockVisibility.mobile ?? true) or not (sectionVisibility.mobile ?? true) %}
+        {% set hiddenMediaQueries = hiddenMediaQueries|merge(['(max-width: ' ~ (theme_config('breakpoint.md') - 0.02) ~ 'px)']) %}
+    {% endif %}
+    {% if not (blockVisibility.tablet ?? true) or not (sectionVisibility.tablet ?? true) %}
+        {% set hiddenMediaQueries = hiddenMediaQueries|merge(['(min-width: ' ~ theme_config('breakpoint.md') ~ 'px) and (max-width: ' ~ (theme_config('breakpoint.lg') - 0.02) ~ 'px)']) %}
+    {% endif %}
+    {% if not (blockVisibility.desktop ?? true) or not (sectionVisibility.desktop ?? true) %}
+        {% set hiddenMediaQueries = hiddenMediaQueries|merge(['(min-width: ' ~ theme_config('breakpoint.lg') ~ 'px)']) %}
+    {% endif %}
+
     {% set elementBorderRadius = sliderConfig.elementBorderRadius.value ? sliderConfig.elementBorderRadiusTopLeft.value ~ ' ' ~ sliderConfig.elementBorderRadiusTopRight.value ~ ' ' ~ sliderConfig.elementBorderRadiusBottomRight.value ~ ' ' ~ sliderConfig.elementBorderRadiusBottomLeft.value : null %}
 
     {% set elemStyles = {
         '--zen-cms-element-border-radius': elementBorderRadius,
+        'border-radius': elementBorderRadius,
     } | filter(item => item is not null) %}
 
     {% block zen_element_image_slider_element %}
         <div id="cms-element-{{ element.type }}-{{ element.id }}"
-             class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }}{% if sliderConfig.displayMode.value == "standard" and sliderConfig.verticalAlign.value %} has-vertical-alignment{% endif %}{% if sliderConfig.horizontalAlign.value == "center" %} justify-content-center{% elseif sliderConfig.horizontalAlign.value == "flex-end" %} justify-content-end{% else %} justify-content-start{% endif %}{% if sliderConfig.displayMode.value != "cover" %} d-flex{% endif %}{% if sliderConfig.minHeight.value == "100%" and sliderConfig.displayMode.value == "cover" %} has-full-height{% endif %} is-{{ sliderConfig.displayMode.value }} {{ customClasses }}">
+             class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }}{% if sliderConfig.displayMode.value == "standard" and sliderConfig.verticalAlign.value %} has-vertical-alignment{% endif %}{% if sliderConfig.horizontalAlign.value == "center" %} justify-content-center{% elseif sliderConfig.horizontalAlign.value == "flex-end" %} justify-content-end{% else %} justify-content-start{% endif %}{% if sliderConfig.displayMode.value != "cover" %} d-flex{% endif %}{% if sliderConfig.minHeight.value == "100%" and sliderConfig.displayMode.value == "cover" %} has-full-height{% endif %} is-{{ sliderConfig.displayMode.value }}{% if sliderConfig.shadow.value|default('none') != 'none' %} cms-element-shadow-{{ sliderConfig.shadow.value }}{% endif %} {{ customClasses }}">
 
             {% block zen_element_image_slider_style %}
                 <style data-slider="{{ element.id }}">
@@ -239,17 +254,20 @@
                 {% if sliderConfig.verticalAlign.value %}
                     <div class="cms-element-alignment{% if sliderConfig.verticalAlign.value == "center" %} align-self-center{% elseif sliderConfig.verticalAlign.value == "flex-end" %} align-self-end{% else %} align-self-start{% endif %}">
                 {%  endif %}
+
                 <div class="base-slider image-slider zen-image-slider{% if sliderConfig.navigationArrows.value == "outside" %} has-nav-outside{% endif %}{% if sliderConfig.navigationDots.value == "outside" %} has-dots-outside{% endif %}"
                      data-base-slider="true"
                      data-base-slider-options='{{ baseSliderOptions|json_encode }}'
-                    tabindex="0"
+                     role="region"
+                     aria-label="{{ 'component.cms.imageGallery.ariaLabel'|trans({ '%total%': element.data.sliderItems|length })|sw_sanitize }}"
+                     tabindex="0"
                 >
 
                     {% block zen_element_image_slider_inner %}
                         {% block zen_element_image_slider_skip_slider %}
                             {% sw_include '@Storefront/storefront/component/skip-target.html.twig' with {
                                 targetId: blockId,
-                                snippet: 'zentheme.component.cms.imageGallery.skipImageGallery',
+                                snippet: 'component.cms.imageGallery.skipImageGallery',
                             } %}
                         {% endblock %}
 
@@ -273,6 +291,15 @@
                                                 {% set attributes = attributes|merge({'fetchpriority': 'high'}) %}
                                             {% endif %}
 
+                                            {# ... @zenit - lazy loading only in cover mode with horizontal carousel #}
+                                            {% if not image.useFetchPriority
+                                                and sliderConfig.displayMode.value == 'cover'
+                                                and sliderConfig.mode.value|default('carousel') == 'carousel'
+                                                and sliderConfig.axis.value|default('horizontal') == 'horizontal'
+                                                and ((sliderConfig.lazyLoading.value == 'inherit' and config('zenitPlatformHorizon.config.lazyloading')) or sliderConfig.lazyLoading.value == 'lazy') %}
+                                                {% set attributes = attributes|merge({ loading: 'lazy' }) %}
+                                            {% endif %}
+
                                             {% if element.config.displayMode.value == 'cover' or element.config.displayMode.value == 'contain' %}
                                                 {% set attributes = attributes|merge({ 'data-object-fit': element.config.displayMode.value }) %}
                                             {% endif %}
@@ -289,9 +316,22 @@
                                                     attributes: attributes
                                                 } %}
                                             {% else %}
+                                                {# ... @zenit - placeholder instead of the image on viewports on which the block or section is hidden.
+                                                    Images in hidden blocks would otherwise still be loaded, and native loading="lazy" can't be used
+                                                    in all modes because tiny-slider waits for loaded images. The matching <source> makes the browser
+                                                    pick the transparent GIF instead of the real image on these viewports. #}
+                                                {% if hiddenMediaQueries is not empty %}
+                                                    <picture>
+                                                        <source media="{{ hiddenMediaQueries|join(', ') }}" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+                                                {% endif %}
+
                                                 {% sw_thumbnails 'cms-image-slider-thumbnails' with {
                                                     media: image.media
                                                 } %}
+
+                                                {% if hiddenMediaQueries is not empty %}
+                                                    </picture>
+                                                {% endif %}
                                             {% endif %}
                                         </div>
                                     </div>
@@ -312,7 +352,7 @@
 
                                     {% block zen_element_image_slider_inner_overlay %}
                                         {% if image.overlay %}
-                                            <div class="zen-image-slider-item-overlay"
+                                            <div class="zen-image-slider-item-overlay image-slider-item{% if loop.first != true %} is-not-first{% endif %}"
                                                  {% if not image.url %}tabindex="0"{% endif %} {# improves that the focus ring is not covered if there is no link #}
                                             ></div>
                                         {% endif %}

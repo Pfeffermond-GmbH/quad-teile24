@@ -30,7 +30,7 @@ class QuickViewController extends StorefrontController
         $this->findVariantRoute = $findVariantRoute;
     }
 
-    #[Route(path: '/zenit/PlatformHorizon/quickview/variant/{productId}', name: 'widgets.zenit.PlatformHorizon.quickview.variant', options: ['seo' => false], defaults: ['productId' => null, 'XmlHttpRequest' => true], methods: ['GET'])]
+    #[Route(path: '/zenit/platform-horizon/quickview/variant/{productId}', name: 'widgets.zenit.platform.horizon.quickview.variant', options: ['seo' => false], defaults: ['productId' => null, 'XmlHttpRequest' => true], methods: ['GET'])]
     public function quickviewVariant(SalesChannelContext $context, Request $request, string $productId): Response
     {
 

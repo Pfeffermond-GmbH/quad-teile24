@@ -14,12 +14,6 @@ namespace Pickware\ShippingBundle\Carrier\Model;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 
 /**
- * @method void             add(CarrierEntity $entity)
- * @method void             set(string $key, CarrierEntity $entity)
- * @method CarrierEntity[]    getIterator()
- * @method CarrierEntity[]    getElements()
- * @method CarrierEntity|null get(string $key)
- * @method CarrierEntity|null first()
- * @method CarrierEntity|null last()
+ * @extends EntityCollection<CarrierEntity>
  */
 class CarrierCollection extends EntityCollection {}

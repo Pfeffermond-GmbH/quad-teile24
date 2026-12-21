@@ -1,6 +1,6 @@
 {% sw_extends '@Storefront/storefront/utilities/thumbnail.html.twig' %}
 
-{# shopware-block: 69883783a25c7fa93073a7e28741a732e0daa25a45f6dd2ba5be4ab9d24846e9@v6.7.2.0 #}
+{# shopware-block: 1455489391b092786138be940f58b1a030551647a77fea512f822de0432f4a2c@v6.7.16.0 #}
 {% block thumbnail_utility %}
     {# activate load per default. If it is not activated only a data-src is set instead of the src tag. #}
     {% if load is not defined %}
@@ -28,7 +28,7 @@
     {% endif %}
 
     {% if attributes.title is not defined and media.translated.title is defined %}
-        {% set attributes = attributes|merge({title: media.translated.title|default(media.fileName)}) %}
+        {% set attributes = attributes|merge({title: media.translated.title}) %}
     {% endif %}
 
     {# If no loading attribute is defined, use the default behaviour for images. #}
@@ -40,6 +40,7 @@
     {% if media.thumbnails|length > 0 %}
         {% if autoColumnSizes and columns and sizes is not defined %}
             {# set image size for every viewport #}
+            {# ... @zenit - implemented elementColumns instead of columns #}
             {% set elementColumns = elementColumns|map(item => item == 0 ? 1 : item) %}
 
             {% set sizes = {
@@ -47,6 +48,7 @@
                 sm: ((theme_config('breakpoint.md') - 1) / elementColumns['md']|default(1)|round(0, 'ceil')) ~'px',
                 md: (((theme_config('breakpoint.lg') - 1) / elementColumns['lg']|default(1) / columns)|round(0, 'ceil')) ~'px',
                 lg: (((theme_config('breakpoint.xl') - 1) / elementColumns['xl']|default(1) / columns)|round(0, 'ceil')) ~'px',
+                xl: (((theme_config('breakpoint.xxl') - 1) / elementColumns['xl']|default(1) / columns)|round(0, 'ceil')) ~'px'
             } %}
 
             {% if sizes is not defined or sizes == null %}
@@ -56,11 +58,11 @@
             {# set image size for largest viewport depending on the cms block sizing mode (boxed or full-width) #}
             {% if layout == 'full-width' %}
                 {% set container = 100 %}
-                {% set sizes = sizes|merge({ xl: (container / columns / elementColumns['xxl']|default(1))|round(0, 'ceil') ~'vw'}) %}
+                {% set sizes = sizes|merge({ xxl: (container / columns / elementColumns['xxl']|default(1))|round(0, 'ceil') ~'vw'}) %}
             {% else %}
                 {# ... @zenit - add layout container width from theme configuration #}
-                {% set container = theme_config("zen-layout-container-width")|default(1360) %}
-                {% set sizes = sizes|merge({ xl: (container / columns / elementColumns['xxl']|default(1))|round(0, 'ceil') ~'px'}) %}
+                {% set container = theme_config('zen-layout-container-width')|default(1360) %}
+                {% set sizes = sizes|merge({ xxl: (container / columns / elementColumns['xxl']|default(1))|round(0, 'ceil') ~'px'}) %}
             {% endif %}
         {% endif %}
 
@@ -73,11 +75,14 @@
             {% set srcsetValues = srcsetValues|merge([media|sw_encode_media_url ~ ' ' ~ (thumbnails|first.width + 1) ~ 'w']) %}
         {% endif %}
 
-        {# @deprecated tag:v6.8.0 - @zenit ... remove 'sw_encode_url' #}
+        {# @deprecated tag:v6.8.0 - @zenit ... remove 'sw_encode_url' and the fallback to 'v6.8.0.0', added because of backwards compatibility #}
+        {% set zenMediaUrlPathEncoding = getAllFeatures()['MEDIA_URL_PATH_ENCODING'] ?? feature('v6.8.0.0') %}
+
         {% for thumbnail in thumbnails %}
-            {% set thumbnailUrl = thumbnail.url|sw_encode_url %}
-            {% if feature('v6.8.0.0') %}
+            {% if zenMediaUrlPathEncoding %}
                 {% set thumbnailUrl = thumbnail.url %}
+            {% else %}
+                {% set thumbnailUrl = thumbnail.url|sw_encode_url %}
             {% endif %}
 
             {% set srcsetValues = srcsetValues|merge([thumbnailUrl ~ ' ' ~ thumbnail.width ~ 'w']) %}
@@ -96,7 +101,8 @@
             sm: theme_config('breakpoint.sm'),
             md: theme_config('breakpoint.md'),
             lg: theme_config('breakpoint.lg'),
-            xl: theme_config('breakpoint.xl')
+            xl: theme_config('breakpoint.xl'),
+            xxl: theme_config('breakpoint.xxl')
         } %}
 
         {% set sizesValues = [] %}
@@ -123,6 +129,6 @@
 
             {# ... @zenit - accept empty alt-attributes for backward compatibility #}
             {% for key, value in attributes %}{% if value != '' %} {{ key }}="{{ value|striptags|trim }}"{% elseif key == 'alt' and value is not same as(false) %} {{ key }}="{{ value|striptags|trim }}"{% endif %}{% endfor %}
-        />
+        >
     {% endblock %}
 {% endblock %}

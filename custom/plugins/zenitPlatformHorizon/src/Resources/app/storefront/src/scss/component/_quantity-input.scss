@@ -11,11 +11,21 @@
                 }
             }
         }
+
+        &:disabled {
+            color: $input-disabled-color; // reset shopware style
+        }
     }
 
     // has pack-unit
     &:has(.input-group-text) {
         > .quantity-selector-group-input {
+            @container product-action (width >= 220px) {
+                text-align: right;
+            }
+        }
+
+        &.product-detail-quantity-group > .quantity-selector-group-input {
             text-align: right;
         }
     }
@@ -61,6 +71,11 @@
         --#{$prefix}btn-active-bg: #{if($zen-layout-forms-style == "underlined", transparent, $input-focus-bg)};
         --#{$prefix}btn-active-color: #{$input-focus-color};
         --#{$prefix}btn-active-border-color: #{$input-focus-border-color};
+        --#{$prefix}btn-disabled-bg: #{if($zen-layout-forms-style == "underlined", transparent, $input-disabled-bg)};
+        --#{$prefix}btn-disabled-color: #{$input-disabled-color};
+        --#{$prefix}btn-disabled-border-color: #{$input-disabled-border-color};
+        --#{$prefix}btn-disabled-opacity: 1;
+
         @include border-radius($zen-layout-input-radius * 1px);
         text-overflow: unset;
         flex-shrink: 0; // prevent button from shrinking when packunit has long text
@@ -74,15 +89,9 @@
             background-color: transparent;
         }
 
-        .icon {
+        .icon,
+        &:disabled .icon {
             color: inherit;
-        }
-
-        &:hover,
-        &:active {
-            .icon {
-                color: var(--#{$prefix}btn-active-color);
-            }
         }
     }
 
@@ -104,10 +113,6 @@
             --#{$prefix}btn-bg: #{if($zen-layout-forms-style == "underlined", transparent, $input-focus-bg)};
             --#{$prefix}btn-color: #{$input-focus-color};
             --#{$prefix}btn-border-color: #{$input-focus-border-color};
-
-            .icon {
-                color: var(--#{$prefix}btn-active-color);
-            }
         }
     }
 }
@@ -126,9 +131,7 @@
         }
 
         .btn-outline-light {
-            $contrast-color: if(is-transparent($zen-container-bg),
-                    color-contrast($body-bg, $sw-text-color, $zen-light-text-color),
-                    color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color));
+            $contrast-color: color-contrast($body-bg, $sw-text-color, $zen-light-text-color);
 
             --#{$prefix}btn-bg: transparent;
             --#{$prefix}btn-color: #{$contrast-color};
@@ -139,13 +142,13 @@
             --#{$prefix}btn-active-bg: transparent;
             --#{$prefix}btn-active-color: #{$contrast-color};
             --#{$prefix}btn-active-border-color: transparent;
+            --#{$prefix}btn-disabled-bg: transparent;
+            --#{$prefix}btn-disabled-color: #{rgba($contrast-color, .5)};
+            --#{$prefix}btn-disabled-border-color: transparent;
             z-index: unset;
 
-            &:hover,
-            &:active {
-                .icon {
-                    color: var(--#{$prefix}btn-active-color);
-                }
+            &:disabled .icon {
+                color: inherit;
             }
         }
 
@@ -191,17 +194,11 @@
             }
 
             .btn-outline-light {
-                $contrast-color: if(is-transparent($zen-container-bg),
-                        color-contrast($body-bg, $sw-text-color, $zen-light-text-color),
-                        color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color));
+                $contrast-color: color-contrast($body-bg, $sw-text-color, $zen-light-text-color);
 
                 --#{$prefix}btn-bg: transparent;
                 --#{$prefix}btn-color: #{$contrast-color};
                 --#{$prefix}btn-border-color: transparent;
-
-                .icon {
-                    color: var(--#{$prefix}btn-color);
-                }
             }
         }
 
@@ -219,17 +216,11 @@
             }
 
             .btn-outline-light {
-                $contrast-color: if(is-transparent($zen-container-bg),
-                        color-contrast($body-bg, $sw-text-color, $zen-light-text-color),
-                        color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color));
+                $contrast-color: color-contrast($body-bg, $sw-text-color, $zen-light-text-color);
 
                 --#{$prefix}btn-bg: transparent;
                 --#{$prefix}btn-color: #{$contrast-color};
                 --#{$prefix}btn-border-color: transparent;
-
-                .icon {
-                    color: var(--#{$prefix}btn-color);
-                }
             }
         }
     }

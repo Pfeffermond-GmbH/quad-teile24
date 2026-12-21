@@ -20,6 +20,7 @@ class AdministrationPickwareFeatureFlagsTwigExtension extends AbstractExtension
 {
     public function __construct(
         private readonly FeatureFlagService $featureFlagService,
+        private readonly FeatureService $featureService,
         private readonly LoggerInterface $logger,
     ) {}
 
@@ -33,15 +34,41 @@ class AdministrationPickwareFeatureFlagsTwigExtension extends AbstractExtension
                     'getFeatureFlags',
                 ],
             ),
+            new TwigFunction(
+                'pickwareFeatureGetFeatures',
+                [
+                    $this,
+                    'getFeatures',
+                ],
+            ),
         ];
     }
 
+    /**
+     * @return array<string, bool>
+     */
     public function getFeatureFlags(): array
     {
         try {
             return $this->featureFlagService->getFeatureFlags()->jsonSerialize();
         } catch (Exception $e) {
             $this->logger->error('Exception occurred when evaluating Pickware feature flags', [
+                'exception' => $e,
+            ]);
+
+            return [];
+        }
+    }
+
+    /**
+     * @return array<string, array<string, bool>>
+     */
+    public function getFeatures(): array
+    {
+        try {
+            return $this->featureService->getFeatureStates();
+        } catch (Exception $e) {
+            $this->logger->error('Exception occurred when evaluating Pickware features', [
                 'exception' => $e,
             ]);
 

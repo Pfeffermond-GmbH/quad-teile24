@@ -1,0 +1,14 @@
+{% block zen_utilities_icon %}
+    {# ... @zenit - icons that are shipped by the theme itself instead of the shopware icon set #}
+    {% set themeIcons = [
+        'chart-bar-pie',
+        'recycle',
+        'sync'
+    ] %}
+
+    {% if name in themeIcons %}
+        {% sw_include '@Storefront/storefront/utilities/icon.html.twig' with { name: name, size: size|default('md'), class: class, pack: 'meteor', namespace: 'zenitPlatformHorizon', ariaHidden: 'true' } %}
+    {% else %}
+        {% sw_include '@Storefront/storefront/utilities/icon.html.twig' with { name: name, size: size|default('md'), class: class, ariaHidden: 'true' } %}
+    {% endif %}
+{% endblock %}

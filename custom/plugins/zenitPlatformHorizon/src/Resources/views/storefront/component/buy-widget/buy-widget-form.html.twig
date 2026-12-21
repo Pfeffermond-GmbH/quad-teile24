@@ -6,33 +6,76 @@
 {% set quantityGridClasses = 'col-12 col-sm-auto' %}
 {% set btnGridClasses = 'col-12 col-sm' %}
 
-{# shopware-block: 95a1778afcb7a2aab6bf8377c4ffab75e900778e539c740ff2f731afd27f9ff7@v6.7.0.0-rc2 #}
-{% block buy_widget_buy_form_inner %}
-    <form
-        id="productDetailPageBuyProductForm"
-        action="{{ formAction }}"
-        method="post"
-        class="buy-widget"
-        {% if theme_config('zen-cart-offcanvas-prevent') %}
-            data-zen-add-to-cart="true"
-        {% else %}
-            data-add-to-cart="true"
-        {% endif %}>
+{# @deprecated tag:v6.8.0 - @zenit ... declared by Shopware itself since 6.7.16.0, remove both declarations and keep only the merges in the blocks #}
+{% set addToCartOptions = product.isCloseout ? {
+        stockAdjustedText: 'component.product.quantitySelect.stockAdjusted'|trans|striptags,
+        outOfStockText: 'component.product.quantitySelect.outOfStock'|trans|striptags
+    } : {}
+%}
+{# @deprecated tag:v6.8.0 - @zenit ... remove 'zenSwVersionCompare()', added because of backwards compatibility #}
+{% set quantitySelectorOptions = zenSwVersionCompare('6.7.10.0', '>=') and product.isCloseout ? {
+        purchaseLimitUrl: path('frontend.product.purchase-limit', { productId: product.id })
+    } : {}
+%}
 
-        {% set DOWNLOAD_STATE = constant('Shopware\\Core\\Content\\Product\\State::IS_DOWNLOAD') %}
-        {% set showQuantitySelect = not product.states is defined or DOWNLOAD_STATE not in product.states or (DOWNLOAD_STATE in product.states and product.maxPurchase != 1) %}
+{# shopware-block: 23cc51ff7707dd40ec8575ab13c2dc9a735acc5bb58608d5a047ee321e82a8ca@v6.7.16.0 #}
+{% block buy_widget_buy_form_inner %}
+    {# ... @zenit - add loadingIndicatorPosition #}
+    {% set addToCartOptions = addToCartOptions|merge({ loadingIndicatorPosition: 'before' }) %}
+
+    <form id="productDetailPageBuyProductForm"
+          action="{{ formAction }}"
+          method="post"
+          class="buy-widget"
+          {# @deprecated tag:v6.8.0 - @zenit ... zen-cart-offcanvas-prevent suppresses the offcanvas cart and shows inline buy-button feedback instead. Remove this branch when the theme setting is dropped. #}
+          {% if theme_config('zen-cart-offcanvas-prevent') %}
+              data-zen-add-to-cart-prevent-offcanvas="true"
+              {% if product.isCloseout %}data-zen-add-to-cart-prevent-offcanvas-options="{{ addToCartOptions|json_encode|e('html_attr') }}"{% endif %}
+          {% else %}
+              data-add-to-cart="true"
+              {% if addToCartOptions is not empty %}data-add-to-cart-options="{{ addToCartOptions|json_encode|e('html_attr') }}"{% endif %}
+          {% endif %}>
+
+        {# @deprecated tag:v6.8.0 - @zenit ... remove default and query #}
+        {% set isDigital = false %}
+        {% if product.type is defined %}
+            {% set DIGITAL_CONST = constant('Shopware\\Core\\Content\\Product\\ProductDefinition::TYPE_DIGITAL') %}
+            {% set isDigital = product.type == DIGITAL_CONST %}
+        {% endif %}
+
+        {% if not feature('v6.8.0.0') %}
+            {% set DOWNLOAD_STATE = constant('Shopware\\Core\\Content\\Product\\State::IS_DOWNLOAD') %}
+            {% set isDigital = isDigital or (product.states is defined and DOWNLOAD_STATE in product.states) %}
+        {% endif %}
+
+        {% set isQuantitySelectHidden = isDigital and product.calculatedMaxPurchase <= 1 %}
+
+        {% set showQuantitySelect = not isQuantitySelectHidden %}
+
         {% set buyable = product.available and product.childCount <= 0 and product.calculatedMaxPurchase > 0 %}
-        {# shopware-block: c6903938d85c35522769f083163dc2adbd2e0e641fc30022d49e0e4511e56e27@v6.7.0.0-rc2 #}
+
+        {# shopware-block: 0d7595561527dbf97b8c76df17ad82b36c2254116a0fa8b46686bc127a1bd225@v6.7.16.0 #}
         {% block buy_widget_buy_container %}
             {% if buyable %}
                 <div class="row g-2 d-flex buy-widget-container">
-                    {# shopware-block: e8619a7adad866b7aad4e646573b9a3dea67c121ac83838c42f288b8def6d601@v6.7.0.0-rc2 #}
+                    {# shopware-block: 86142727c5ddb2387e65487d008ae004396d66b6e479e29edc4b87c8055b4b3f@v6.7.16.0 #}
                     {% block buy_widget_buy_quantity_container %}
                         {% if theme_config('zen-product-details-buy-quantity')|default(false) is not same as (false) and showQuantitySelect %}
                             {# ... @zenit - change col to col-auto #}
                             <fieldset class="{{ quantityGridClasses }}">
-                                {# shopware-block: e5c63baa4779b60c8be913d3a1e01bb2e6e7f17c19a3689434ab2f916a43c990@v6.6.9.0 #}
+                                {# shopware-block: e67fc1cd73c806d9176e5747ce6056461d975dbe750e1a7efefdf7575c5426b7@v6.7.16.0 #}
                                 {% block buy_widget_buy_quantity_input_group %}
+                                    {% set quantitySelectSelectorOptions = {} %}
+
+                                    {% if product.translated.packUnit %}
+                                        {% set quantitySelectSelectorOptions = quantitySelectSelectorOptions|replace_recursive({
+                                            packUnit: product.translated.packUnit,
+                                            packUnitPlural: product.translated.packUnitPlural ?: product.translated.packUnit
+                                        }) %}
+                                    {% endif %}
+
+                                    {% set quantitySelectSelectorOptions = quantitySelectSelectorOptions|replace_recursive(quantitySelectorOptions) %}
+
                                     {% if theme_config('zen-buy-quantity-style') == 'select' and not selectQuantityThresholdExceeded %}
                                         {% block zen_buy_widget_quantity_select_legend %}
                                             <legend class="form-label visually-hidden">
@@ -41,9 +84,9 @@
                                         {% endblock %}
 
                                         <div id="product-detail-quantity-group-{{ product.id }}" class="input-group product-detail-quantity-group quantity-selector-group"
-                                             data-zen-quantity-input-packunit="true"
-                                             data-zen-quantity-input-packunit-options="{{ quantityInputPackunitOptions|json_encode }}"
-                                             data-zen-quantity-select-selector="true">
+                                             data-zen-quantity-select-selector="true"
+                                             data-zen-quantity-select-selector-options="{{ quantitySelectSelectorOptions|json_encode|e('html_attr') }}"
+                                        >
                                             {% block zen_buy_widget_quantity_select %}
                                                 <select name="lineItems[{{ product.id }}][quantity]"
                                                         class="form-select js-quantity-selector product-detail-quantity-select"
@@ -68,12 +111,11 @@
 
                                         {# Aria live region to tell the screen reader what quantity amount is selected when changing the quantity. #}
                                         {% block zen_buy_widget_quantity_select_live_area %}
-                                            <div
-                                                class="quantity-area-live visually-hidden"
-                                                aria-live="polite"
-                                                aria-atomic="true"
-                                                data-aria-live-text="{{ 'component.product.quantitySelect.areaLiveText'|trans|striptags }}"
-                                                data-aria-live-product-name="{{ product.translated.name }}">
+                                            <div class="quantity-area-live visually-hidden"
+                                                 aria-live="polite"
+                                                 aria-atomic="true"
+                                                 data-aria-live-text="{{ 'component.product.quantitySelect.areaLiveText'|trans|striptags }}"
+                                                 data-aria-live-product-name="{{ product.translated.name }}">
                                                 {# The live region content is generated by the `QuantitySelectorPlugin` #}
                                             </div>
                                         {% endblock %}
@@ -85,45 +127,70 @@
                                             } %}
                                         {% endif %}
 
-                                        <legend class="form-label visually-hidden">
-                                            {{ 'component.product.quantitySelect.legend'|trans|striptags }}
-                                        </legend>
+                                        {# shopware-block: 0f3a225940a344c431cdac4924249e056e2c338286d4840ebfe41966195fc728@v6.7.16.0 #}
+                                        {% block buy_widget_buy_quantity_input_group_legend %}
+                                            <legend class="form-label visually-hidden">
+                                                {{ 'component.product.quantitySelect.legend'|trans|striptags }}
+                                            </legend>
+                                        {% endblock %}
 
-                                        <div id="product-detail-quantity-group-{{ product.id }}" class="input-group product-detail-quantity-group quantity-selector-group"
+                                        <div id="product-detail-quantity-group-{{ product.id }}"
+                                             class="input-group product-detail-quantity-group quantity-selector-group"
+                                             {# @deprecated tag:v6.8.0 - @zenit ... remove data-zen-quantity-input-packunit because of shopware implemented own logic #}
                                              data-zen-quantity-input-packunit="true"
                                              data-zen-quantity-input-packunit-options="{{ quantityInputPackunitOptions|json_encode }}"
-                                             data-quantity-selector="true">
-                                            <button type="button" class="btn btn-outline-light btn-minus js-btn-minus" aria-label="{{ 'component.product.quantitySelect.decrease'|trans|striptags }}">
-                                                {# ... @zenit - removed size xs #}
-                                                {% sw_icon 'minus' %}
-                                            </button>
-                                            <input
-                                                type="number"
-                                                name="lineItems[{{ product.id }}][quantity]"
-                                                class="form-control js-quantity-selector quantity-selector-group-input"
-                                                min="{{ product.minPurchase }}"
-                                                max="{{ product.calculatedMaxPurchase }}"
-                                                step="{{ product.purchaseSteps }}"
-                                                value="{{ product.minPurchase }}"
-                                                aria-label="{{ 'component.product.quantitySelect.label'|trans|striptags }}"
-                                            />
+                                             data-quantity-selector="true"
+                                             {% if quantitySelectorOptions is not empty %}data-quantity-selector-options="{{ quantitySelectorOptions|json_encode|e('html_attr') }}"{% endif %}>
+                                            {# shopware-block: 137bbda67ef979a23988cc4797dd7c12014df7d632ee465b9d7d6299f8c74f3b@v6.7.16.0 #}
+                                            {% block buy_widget_buy_quantity_input_group_button_minus %}
+                                                <button type="button"
+                                                        class="btn btn-outline-light btn-minus js-btn-minus"
+                                                        aria-label="{{ 'component.product.quantitySelect.decrease'|trans|striptags }}">
+                                                    {# ... @zenit - removed size xs #}
+                                                    {% sw_icon 'minus' %}
+                                                </button>
+                                            {% endblock %}
+
+                                            {# shopware-block: d47a55eacb7743d47b1b348a7b76341162cfbdd896d9bf6e10a8d15dc41c3a4c@v6.7.16.0 #}
+                                            {% block buy_widget_buy_quantity_input_group_input %}
+                                                <input type="number"
+                                                       name="lineItems[{{ product.id }}][quantity]"
+                                                       class="form-control js-quantity-selector quantity-selector-group-input"
+                                                       min="{{ product.minPurchase }}"
+                                                       max="{{ product.calculatedMaxPurchase }}"
+                                                       step="{{ product.purchaseSteps }}"
+                                                       value="{{ product.minPurchase }}"
+                                                       aria-label="{{ 'component.product.quantitySelect.label'|trans|striptags }}">
+                                            {% endblock %}
+
                                             {# ... @zenit - moved packunit #}
                                             {% if product.translated.packUnit %}
-                                                <span class="input-group-text">
-                                                    {# ... @zenit - add input-group-text-ellipsis #}
-                                                    <span class="input-group-text-ellipsis">
-                                                        {% if product.minPurchase > 1 and product.translated.packUnitPlural %}
-                                                            {{ product.translated.packUnitPlural }}
-                                                        {% elseif product.translated.packUnit %}
-                                                            {{ product.translated.packUnit }}
-                                                        {% endif %}
+                                                {# shopware-block: e2f3f24d6a2946e58af4523e4d0f897e5e4f0110b145d6fe2c015b7c9b7623ed@v6.7.16.0 #}
+                                                {% block buy_widget_buy_quantity_input_group_unit %}
+                                                    <span class="input-group-text js-quantity-selector-unit"
+                                                          data-unit-singular="{{ product.translated.packUnit|e('html_attr') }}"
+                                                          {% if product.translated.packUnitPlural %}data-unit-plural="{{ product.translated.packUnitPlural|e('html_attr') }}"{% endif %}>
+                                                        {# ... @zenit - add input-group-text-ellipsis #}
+                                                        <span class="input-group-text-ellipsis">
+                                                            {% if product.minPurchase > 1 and product.translated.packUnitPlural %}
+                                                                {{ product.translated.packUnitPlural }}
+                                                            {% elseif product.translated.packUnit %}
+                                                                {{ product.translated.packUnit }}
+                                                            {% endif %}
+                                                        </span>
                                                     </span>
-                                                </span>
+                                                {% endblock %}
                                             {% endif %}
-                                            <button type="button" class="btn btn-outline-light btn-plus js-btn-plus" aria-label="{{ 'component.product.quantitySelect.increase'|trans|striptags }}">
-                                                {# ... @zenit - removed size xs #}
-                                                {% sw_icon 'plus' %}
-                                            </button>
+
+                                            {# shopware-block: 1deeb39e020e6b48cb0ad2e80a9eaa2c4e51b418651f595b9bfa6f19ee4fea69@v6.7.16.0 #}
+                                            {% block buy_widget_buy_quantity_input_group_button_plus %}
+                                                <button type="button"
+                                                        class="btn btn-outline-light btn-plus js-btn-plus"
+                                                        aria-label="{{ 'component.product.quantitySelect.increase'|trans|striptags }}">
+                                                    {# ... @zenit - removed size xs #}
+                                                    {% sw_icon 'plus' %}
+                                                </button>
+                                            {% endblock %}
                                         </div>
 
                                         {# Aria live region to tell the screen reader what quantity amount is selected when changing the quantity. #}
@@ -145,20 +212,11 @@
                         {% endif %}
                     {% endblock %}
 
-                    {# shopware-block: 5595ed7d5c8f80315d956ac1fe1468afe1fc40781393fa2fa3f588aa0a4f44bd@v6.6.6.1 #}
-                    {% block buy_widget_buy_redirect_input %}
-                        {{ parent() }}
-                    {% endblock %}
+                    {{ sw_block('buy_widget_buy_redirect_input') }}
 
-                    {# shopware-block: 63fa741bd510093deb7f0b11d6830db249e3c2f1520d46d38e459bee5e1f952d@v6.6.6.1 #}
-                    {% block buy_widget_buy_product_buy_info %}
-                        {{ parent() }}
-                    {% endblock %}
+                    {{ sw_block('buy_widget_buy_product_buy_info') }}
 
-                    {# shopware-block: 38c0ea944edc09ebf51e8fa5c0576884070421368fb84f8c0819e479400a622b@v6.6.6.1 #}
-                    {% block buy_widget_product_buy_meta %}
-                        {{ parent() }}
-                    {% endblock %}
+                    {{ sw_block('buy_widget_product_buy_meta') }}
 
                     {# shopware-block: db4aa7a29ce2b88dd7023791943c3669d4d5b3d676ec1114a8f88c013f7067cc@v6.6.9.0 #}
                     {% block buy_widget_buy_button_container %}
@@ -167,7 +225,35 @@
                         </div>
                     {% endblock %}
                 </div>
+
+                {% if product.isCloseout %}
+                    {# shopware-block: ff29153e9e74e52d4d732da3a20189096fdb02f390462d996b6767bc2aac565a@v6.7.16.0 #}
+                    {% block buy_widget_buy_quantity_stock_adjusted_template %}
+                        <template class="js-quantity-stock-adjusted-template">
+                            <div class="mt-2">
+                                {% sw_include '@Storefront/storefront/utilities/alert.html.twig' with {
+                                    type: 'warning',
+                                    content: '',
+                                } %}
+                            </div>
+                        </template>
+                    {% endblock %}
+                {% endif %}
             {% endif %}
         {% endblock %}
     </form>
+{% endblock %}
+
+{# shopware-block: e953074bce9f76e2c8ebaf348057ca1c0cc0f99a0e42a9065ddb426b94de857e@v6.7.16.0 #}
+{% block buy_widget_buy_button %}
+    <div class="d-grid">
+        <button class="btn btn-primary btn-buy"
+                type="submit"
+                title="{{ 'detail.addProduct'|trans|striptags }}"
+                aria-label="{{ 'detail.addProduct'|trans|striptags }}">
+            {{ 'detail.addProduct'|trans|sw_sanitize }}
+            {# ... @zenit - add loading ring #}
+            {% sw_include '@zenitPlatformHorizon/storefront/component/zen-btn-loading-ring.html.twig' %}
+        </button>
+    </div>
 {% endblock %}

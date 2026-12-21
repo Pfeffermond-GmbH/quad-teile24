@@ -1,0 +1,128 @@
+{% block sw_cms_sidebar_block_settings_content %}
+
+    {% block zen_cms_clipboard_block_section %}
+    <sw-sidebar-collapse class="zen-cms-clipboard-collapse" :expand-on-loading="true">
+
+        {% block zen_cms_clipboard_block_header %}
+            <template #header>
+                <span>{{ $tc('zen-theme-horizon.cms.clipboard.block.clipboardHeading') }}</span>
+                <span class="sw-cms-sidebar-zen-branding"
+                      v-tooltip="{
+                        message: $t('zen-theme-horizon.extension.general.brandingHelptext')
+                      }">
+                    <img
+                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                        :alt="$tc('zen-theme-horizon.extension.general.brandingText')"
+                    >
+                </span>
+                <sw-help-text
+                    v-if="!zenHasBlockInClipboard"
+                    :text="$tc('zen-theme-horizon.cms.clipboard.block.emptyInfo')"
+                />
+            </template>
+        {% endblock %}
+
+        {% block zen_cms_clipboard_block_content %}
+            <template #content>
+                <div class="zen-cms-clipboard-config">
+
+                {% block zen_cms_clipboard_block_actions %}
+                    <ul class="sw-cms-block-config__quickactions-list zen-cms-clipboard-quickactions">
+                        <li class="sw-cms-block-config__quickaction"
+                            :class="{ 'is--disabled': zenSelectedBlockCopyDisabled }"
+                            role="button"
+                            tabindex="0"
+                            @click="!zenSelectedBlockCopyDisabled && onZenCopySelectedBlock()"
+                            @keydown.enter="!zenSelectedBlockCopyDisabled && onZenCopySelectedBlock()"
+                            @keydown.space.prevent="!zenSelectedBlockCopyDisabled && onZenCopySelectedBlock()">
+                            <mt-icon name="regular-copy" size="16" />
+                            {{ $tc('zen-theme-horizon.cms.clipboard.block.copyLabel') }}
+                        </li>
+                    </ul>
+                {% endblock %}
+
+                {% block zen_cms_clipboard_block_cards %}
+                    <template v-if="zenHasBlockInClipboard">
+                        <div v-for="(block, index) in zenClipboardBlocks"
+                             :key="block._clipboardId">
+                            <sw-cms-sidebar-nav-element
+                                :block="{ name: zenBlockLabel(block), type: block.type }"
+                                :subtitle="block.slots.map(s => s.type).join(' · ')"
+                                :removable="true"
+                                :duplicable="false"
+                                v-draggable="zenBlockDragConfig(block)"
+                                @block-delete="onZenRemoveBlockFromClipboard(index)"
+                            />
+                        </div>
+                    </template>
+                {% endblock %}
+
+                </div>
+            </template>
+        {% endblock %}
+
+    </sw-sidebar-collapse>
+    {% endblock %}
+
+    {% parent() %}
+{% endblock %}
+
+
+{% block sw_cms_sidebar_block_overview_content %}
+    {% block zen_cms_clipboard_block_overview_section %}
+    <sw-sidebar-collapse class="zen-cms-clipboard-collapse" :expand-on-loading="true">
+        <template #header>
+            <span>{{ $tc('zen-theme-horizon.cms.clipboard.block.clipboardHeading') }}</span>
+            <span class="sw-cms-sidebar-zen-branding"
+                  v-tooltip="{
+                    message: $t('zen-theme-horizon.extension.general.brandingHelptext')
+                  }">
+                <img
+                    :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                    :alt="$tc('zen-theme-horizon.extension.general.brandingText')"
+                >
+            </span>
+            <sw-help-text
+                v-if="!zenHasBlockInClipboard"
+                :text="$tc('zen-theme-horizon.cms.clipboard.block.emptyInfo')"
+            />
+        </template>
+        <template #content>
+            <div class="zen-cms-clipboard-config">
+                {% block zen_cms_clipboard_block_overview_actions %}
+                    <ul class="sw-cms-block-config__quickactions-list zen-cms-clipboard-quickactions">
+                        <li class="sw-cms-block-config__quickaction"
+                            :class="{ 'is--disabled': zenSelectedBlockCopyDisabled }"
+                            role="button"
+                            tabindex="0"
+                            @click="!zenSelectedBlockCopyDisabled && onZenCopySelectedBlock()"
+                            @keydown.enter="!zenSelectedBlockCopyDisabled && onZenCopySelectedBlock()"
+                            @keydown.space.prevent="!zenSelectedBlockCopyDisabled && onZenCopySelectedBlock()">
+                            <mt-icon name="regular-copy" size="16" />
+                            {{ $tc('zen-theme-horizon.cms.clipboard.block.copyLabel') }}
+                        </li>
+                    </ul>
+                {% endblock %}
+
+                {% block zen_cms_clipboard_block_overview_cards %}
+                    <template v-if="zenHasBlockInClipboard">
+                        <div v-for="(block, index) in zenClipboardBlocks"
+                             :key="block._clipboardId">
+                            <sw-cms-sidebar-nav-element
+                                :block="{ name: zenBlockLabel(block), type: block.type }"
+                                :subtitle="block.slots.map(s => s.type).join(' · ')"
+                                :removable="true"
+                                :duplicable="false"
+                                v-draggable="zenBlockDragConfig(block)"
+                                @block-delete="onZenRemoveBlockFromClipboard(index)"
+                            />
+                        </div>
+                    </template>
+                {% endblock %}
+            </div>
+        </template>
+    </sw-sidebar-collapse>
+    {% endblock %}
+
+    {% parent() %}
+{% endblock %}

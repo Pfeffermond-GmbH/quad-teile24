@@ -1,0 +1,11 @@
+id: aa703c20c9534b91b78a96040a13709c
+version_upgrade: patch
+message:
+  de: Die Einstellungsseite zeigt jetzt zuverlässig alle Konfigurationsfelder beim ersten Öffnen an.
+  en: The settings page now reliably displays all configuration fields on first open.
+modules:
+  - shipping-labels
+  - go-express
+  - ups
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/14902

@@ -2,7 +2,7 @@
 
 {% set iconSize = (theme_config('zen-shop-navigation-icon-size') ? theme_config('zen-shop-navigation-icon-size') : 'md') %}
 
-{# shopware-block: 2983401327ae2e4046897477688d3bfb27c55e329c5257805aa6c64d7e8e088c@v6.7.0.0-rc2 #}
+{# shopware-block: 483796618293dc19f9ee1e34ddf0915d7de5d552785d31a5184cfdba50d49960@v6.7.14.1 #}
 {% block layout_header_search_input_group %}
     {# ... @zenit - add `has-validation` class to fit bootstrap styles for border-radius #}
     <div class="input-group has-validation"
@@ -31,10 +31,10 @@
             </button>
         {% endblock %}
 
-        {# shopware-block: 92deab7fc0e4f3120b11aa981c45b0bdc7db3a35b46866adaad4cbfeaccc4639@v6.7.2.0 #}
+        {# shopware-block: 0e4088fc118e05404f6a8c4f6c496fdb89f2841dd6db70df9b1534a537adced7@v6.7.10.0 #}
         {% block layout_header_close_button %}
             {# ... @zenit - add size to icon #}
-            <button class="btn header-close-btn js-search-close-btn d-none"
+            <button class="btn header-close-btn js-search-close-btn"
                     type="button"
                     aria-label="{{ 'header.searchCloseButton'|trans|striptags }}">
                 <span class="header-close-icon">

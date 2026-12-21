@@ -18,6 +18,8 @@ use Pickware\MoneyBundle\CurrencyConverterException;
 use Pickware\PickwareDhl\Api\ReturnShipmentOrder;
 use Pickware\PickwareDhl\Api\Shipment;
 use Pickware\PickwareDhl\Config\DhlConfig;
+use Pickware\ShippingBundle\CustomsInformation\CustomsCurrencyConverter;
+use Pickware\ShippingBundle\CustomsInformation\EuropeanUnionMembership;
 use Pickware\ShippingBundle\Shipment\Model\ShipmentDefinition;
 use Pickware\ShippingBundle\Shipment\Model\ShipmentEntity;
 use Pickware\ShippingBundle\Shipment\ShipmentBlueprint;
@@ -28,14 +30,15 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 class DhlShipmentFactory
 {
     public function __construct(
-        #[Autowire(service: 'Pickware\\MoneyBundle\\ShopwareCurrencyConverter')]
+        #[Autowire(service: CustomsCurrencyConverter::class)]
         private readonly CurrencyConverter $currencyConverter,
         private readonly EntityManager $entityManager,
         private readonly ClockInterface $clock,
+        private readonly EuropeanUnionMembership $europeanUnionMembership,
     ) {}
 
     /**
-     * @return Shipment[]
+     * @return list<Shipment>
      */
     public function createShipmentsForShipment(
         string $shipmentId,
@@ -51,8 +54,18 @@ class DhlShipmentFactory
         if (!$shipment) {
             throw DhlAdapterException::shipmentNotFound($shipmentId);
         }
-        $shipmentBlueprint = $shipment->getShipmentBlueprint();
 
+        return $this->createShipmentsForShipmentBlueprint($shipment->getShipmentBlueprint(), $dhlConfig, $context);
+    }
+
+    /**
+     * @return list<Shipment>
+     */
+    public function createShipmentsForShipmentBlueprint(
+        ShipmentBlueprint $shipmentBlueprint,
+        DhlConfig $dhlConfig,
+        Context $context,
+    ): array {
         $dhlShipmentConfig = new DhlShipmentConfig($shipmentBlueprint->getShipmentConfig());
         $product = $dhlShipmentConfig->getProduct();
         $shipmentOrderOptions = $dhlShipmentConfig->getShipmentOrderOptions(
@@ -76,17 +89,20 @@ class DhlShipmentFactory
                 permitNumbers: $shipmentBlueprint->getPermitNumbers(),
                 certificateNumbers: $shipmentBlueprint->getCertificateNumbers(),
                 dhlBillingInformation: $dhlConfig->getBillingInformation(),
-                shipmentDate: $this->clock->now(),
-                typeOfShipment: $shipmentBlueprint->getTypeOfShipment(),
-                officeOfOrigin: $shipmentBlueprint->getOfficeOfOrigin(),
+                shipmentDate: $dhlShipmentConfig->getShipDate($this->clock->now()),
+                betaFeaturesEnabled: $dhlConfig->isBetaFeaturesEnabled(),
+                typeOfShipment: $dhlShipmentConfig->getTypeOfShipment() ?? $shipmentBlueprint->getTypeOfShipment(),
                 explanationIfTypeOfShipmentIsOther: $shipmentBlueprint->getExplanationIfTypeOfShipmentIsOther(),
                 invoiceNumber: $shipmentBlueprint->getInvoiceNumber(),
                 movementReferenceNumber: $shipmentBlueprint->getMovementReferenceNumber(),
             );
 
-            $termsOfTrade = $dhlShipmentConfig->getTermsOfTrade();
-            if ($termsOfTrade !== null) {
-                $shipmentOrder->enableExportDocumentCreation($termsOfTrade);
+            // DHL ignores customs data within the EU customs territory but still rejects formal errors in it.
+            if (
+                $dhlShipmentConfig->getExportDocumentsActive()
+                && !$this->europeanUnionMembership->isInCustomsTerritory($shipmentBlueprint->getReceiverAddress(), $context)
+            ) {
+                $shipmentOrder->enableExportDocumentCreation($dhlShipmentConfig->getTermsOfTrade());
             }
             $shipmentOrders[] = $shipmentOrder;
         }
@@ -105,7 +121,7 @@ class DhlShipmentFactory
         $senderAddress = $shipmentBlueprint->getSenderAddress();
 
         if ($senderAddress->getCountry() === null) {
-            throw DhlAdapterException::missingAddressProperty('sender', 'country');
+            throw DhlAdapterException::returnSenderAddressMissingCountry();
         }
 
         if (count($shipmentBlueprint->getParcels()) === 0) {

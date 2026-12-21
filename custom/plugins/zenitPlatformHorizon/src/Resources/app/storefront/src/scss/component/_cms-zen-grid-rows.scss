@@ -1,0 +1,23 @@
+// line break between the rows of component/zen-grid-rows.html.twig, without column spacing
+.cms-row > .zen-grid-row-break,
+.cms-zen-tabs-row > .zen-grid-row-break,
+.cms-zen-grid-nested-row > .zen-grid-row-break {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+// rows of a nested column, like .cms-row, but keeps the gutters of the block row
+.cms-zen-grid-nested-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: calc(-1 * var(--#{$zen-prefix}gutter-y)); // stylelint-disable-line function-disallowed-list
+    margin-right: calc(-.5 * var(--#{$zen-prefix}gutter-x)); // stylelint-disable-line function-disallowed-list
+    margin-left: calc(-.5 * var(--#{$zen-prefix}gutter-x)); // stylelint-disable-line function-disallowed-list
+
+    > * {
+        @include make-cms-col-ready();
+    }
+}

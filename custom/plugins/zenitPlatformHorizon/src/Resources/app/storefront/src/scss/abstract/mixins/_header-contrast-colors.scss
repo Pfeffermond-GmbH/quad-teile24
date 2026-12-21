@@ -1,53 +1,46 @@
 @mixin header-contrast-colors($mode, $color, $bg, $border-color, $hover-color, $hover-bg, $border-hover-color) {
-    &.header-#{$mode} {
+    .header-#{$mode} {
         // transparent header classes
         @include media-breakpoint-up(lg) {
-            $i: 0;
-            @while $i < 100 {
-                &.header-bg-opacity-#{$i} {
-                    .header-main {
-                        &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
-                            .nav-header {
-                                @if $zen-header-style == "single-line" {
-                                    background: linear-gradient(to bottom, $zen-header-bg 50%, rgba($bg, 0.01 * $i) 50%) bottom;
-                                    background-size: 100% 200%;
-                                } @else {
-                                    background-color: rgba($bg, 0.01 * $i);
-                                }
+            &.header-bg-opacity {
+                .header-main {
+                    &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
+                        .nav-header {
+                            @if $zen-header-style == "single-line" {
+                                background: linear-gradient(to bottom, $zen-header-bg 50%, rgba($bg, calc(0.01 * var(--#{$zen-prefix}header-bg-opacity, 0))) 50%) bottom;
+                                background-size: 100% 200%;
+                            } @else {
+                                background-color: rgba($bg, calc(0.01 * var(--#{$zen-prefix}header-bg-opacity, 0)));
                             }
                         }
                     }
                 }
+            }
 
-                &.main-navigation-bg-opacity-#{$i} {
-                    .header-main {
-                        &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
-                            .nav-main {
-                                @if $zen-header-style == "single-line" {
-                                    .main-navigation {
-                                        background-color: rgba($bg, 0.01 * $i);
-                                    }
-                                } @else {
-                                    background-color: rgba($bg, 0.01 * $i);
+            &.main-navigation-bg-opacity {
+                .header-main {
+                    &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
+                        .nav-main {
+                            @if $zen-header-style == "single-line" {
+                                .main-navigation {
+                                    background-color: rgba($bg, calc(0.01 * var(--#{$zen-prefix}main-navigation-bg-opacity, 0)));
                                 }
+                            } @else {
+                                background-color: rgba($bg, calc(0.01 * var(--#{$zen-prefix}main-navigation-bg-opacity, 0)));
                             }
                         }
                     }
                 }
-                $i: $i + 5;
             }
         }
 
         .header-main {
-            .header-logo-picture-#{$mode}-header {
-                display: none;
-            }
-
             &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
                 @include media-breakpoint-up(lg) {
                     .header-logo-picture-#{$mode}-header {
                         display: block;
 
+                        // prevent hiding default header logo, if there is no .header-logo-picture-#{$mode}-header
                         ~ .header-logo-picture {
                             display: none;
                         }
@@ -129,14 +122,10 @@
                             border: 1px solid $conditional-border-color;
 
                             @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
-                                box-shadow: 0 0 0 0 $conditional-bg;
+                                @include zen-grow-shadow-base($conditional-bg);
                             }
                         } @else {
-                            box-shadow: 0 0 0 0 $conditional-bg;
-                        }
-
-                        .icon {
-                            color: $color;
+                            @include zen-grow-shadow-base($conditional-bg);
                         }
 
                         &:focus-visible {
@@ -167,10 +156,10 @@
                                 border-color: $conditional-border-color;
 
                                 @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
-                                    box-shadow: 0 0 0 .2rem $conditional-bg;
+                                    @include zen-grow-shadow($conditional-bg);
                                 }
                             } @else {
-                                box-shadow: 0 0 0 .2rem $conditional-bg;
+                                @include zen-grow-shadow($conditional-bg);
                             }
 
                             .icon {
@@ -203,10 +192,10 @@
                             border: 1px solid $conditional-border-color;
 
                             @if ($zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg) {
-                                box-shadow: 0 0 0 0 $conditional-bg;
+                                @include zen-grow-shadow-base($conditional-bg);
                             }
                         } @else {
-                            box-shadow: 0 0 0 0 $conditional-bg;
+                            @include zen-grow-shadow-base($conditional-bg);
                         }
 
                         .header-cart-total {
@@ -240,10 +229,10 @@
                                 border-color: $conditional-border-color;
 
                                 @if ($zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg) {
-                                    box-shadow: 0 0 0 .2rem $conditional-bg;
+                                    @include zen-grow-shadow($conditional-bg);
                                 }
                             } @else {
-                                box-shadow: 0 0 0 .2rem $conditional-bg;
+                                @include zen-grow-shadow($conditional-bg);
                             }
 
                             .icon,
@@ -267,6 +256,8 @@
                         --#{$prefix}btn-hover-border-color: #{$color};
                         --#{$prefix}btn-active-border-color: #{$color};
                         --#{$prefix}btn-disabled-border-color: #{$color};
+                        --#{$zen-prefix}btn-box-shadow-opacity: 1;
+                        --#{$zen-prefix}btn-box-shadow-rgb: rgba(#{to-rgb($bg)}, var(--#{$zen-prefix}btn-box-shadow-opacity, 1));
 
                         &:focus-visible {
                             @include focus-visible($color);
@@ -309,11 +300,9 @@
                 }
             }
         }
-    }
 
-    // search
-    &.is-srch-default {
-        &.header-#{$mode}  {
+        // search
+        &.is-srch-default {
             .header-main {
                 &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
                     @include media-breakpoint-up(lg) {

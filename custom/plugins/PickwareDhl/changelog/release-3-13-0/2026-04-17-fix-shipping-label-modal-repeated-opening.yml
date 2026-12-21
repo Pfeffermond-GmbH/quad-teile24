@@ -1,0 +1,11 @@
+id: 6414f5a120494589b42371875d2cfc33
+version_upgrade: patch
+message:
+  de: Das Modal zur Versandetikettenerstellung öffnet sich jetzt zuverlässig, wenn die Aktion mehrfach nacheinander aus der Bestellübersicht gestartet wird.
+  en: The shipping label creation modal now opens reliably when the action is triggered multiple times in a row from the order overview.
+modules:
+  - orders
+  - shipping-labels
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/12617
+origin: shipping-bundle 3.125.1

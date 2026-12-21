@@ -1,0 +1,11 @@
+id: 1bb4fe146d414d9991e1904c00a9de8f
+version_upgrade: minor
+title:
+  de: DHL-Etikettenformat pro Versandart
+  en: DHL label format per shipping method
+message:
+  de: Das Etikettenformat von DHL lässt sich je Versandart und beim Erstellen von Versandetiketten abweichend von den Einstellungen des Versanddienstleisters wählen.
+  en: The DHL label format can be chosen per shipping method and when creating shipping labels, overriding the carrier settings.
+modules:
+  - shipping-labels
+  - dhl

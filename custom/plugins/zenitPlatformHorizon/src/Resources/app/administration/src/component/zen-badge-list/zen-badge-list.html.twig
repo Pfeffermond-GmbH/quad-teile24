@@ -1,0 +1,14 @@
+{% block zen_badge_list %}
+<span
+    v-if="badges.length"
+    class="zen-badge-list"
+    :class="`zen-badge-list--${placement}`"
+>
+    <zen-badge
+        v-for="badge in badges"
+        :key="badge.label"
+        variant="solid"
+        :style="badge.style"
+    >{{ badge.label }}</zen-badge>
+</span>
+{% endblock %}

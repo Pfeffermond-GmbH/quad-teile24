@@ -1,0 +1,87 @@
+{% block sw_cms_element_zen_brand %}
+    <div
+        class="sw-cms-el-zen-brand"
+        :class="{ 'has--tile': element.config.customTile.value, 'has--navigation': hasNavigation }"
+        :style="elemStyles"
+    >
+        {% block sw_cms_element_zen_brand_title %}
+            <div
+                v-if="element.config.title.value"
+                class="sw-cms-el-zen-brand__title"
+            >
+                {{ element.config.title.value }}
+            </div>
+        {% endblock %}
+
+        {% block sw_cms_element_zen_brand_track %}
+            <div class="sw-cms-el-zen-brand__stage">
+                <mt-icon
+                    v-if="hasNavigation"
+                    class="sw-cms-el-zen-brand__arrow"
+                    name="regular-chevron-left"
+                    size="16px"
+                />
+
+                <div class="sw-cms-el-zen-brand__track">
+                    <div
+                        v-for="manufacturer in visibleManufacturers"
+                        :key="manufacturer.id"
+                        class="sw-cms-el-zen-brand__item"
+                    >
+                        <div class="sw-cms-el-zen-brand__logo">
+                            <img
+                                v-if="manufacturer.media && manufacturer.media.url"
+                                :src="manufacturer.media.url"
+                                :alt="manufacturer.translated.name"
+                            >
+                            <span
+                                v-else
+                                class="sw-cms-el-zen-brand__fallback"
+                            >
+                                {{ manufacturer.translated.name }}
+                            </span>
+                        </div>
+
+                        <span
+                            v-if="element.config.showName.value && manufacturer.media"
+                            class="sw-cms-el-zen-brand__name"
+                        >
+                            {{ manufacturer.translated.name }}
+                        </span>
+                    </div>
+
+                    <div
+                        v-for="index in placeholderCount"
+                        :key="`placeholder-${index}`"
+                        class="sw-cms-el-zen-brand__item is--placeholder"
+                    >
+                        <div class="sw-cms-el-zen-brand__logo">
+                            <mt-icon
+                                name="regular-image"
+                                size="20px"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <mt-icon
+                    v-if="hasNavigation"
+                    class="sw-cms-el-zen-brand__arrow"
+                    name="regular-chevron-right"
+                    size="16px"
+                />
+            </div>
+        {% endblock %}
+
+        {% block sw_cms_element_zen_brand_dots %}
+            <div
+                v-if="element.config.navigationDots.value"
+                class="sw-cms-el-zen-brand__dots"
+            >
+                <span class="sw-cms-el-zen-brand__dot is--active"></span>
+                <span class="sw-cms-el-zen-brand__dot"></span>
+                <span class="sw-cms-el-zen-brand__dot"></span>
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

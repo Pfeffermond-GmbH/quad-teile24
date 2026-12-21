@@ -1,37 +1,79 @@
 {% sw_extends '@Storefront/storefront/page/checkout/cart/index.html.twig' %}
 
-{% block zen_checkout_cart_add_product %}
-    {# ... @zenit - changed class to col-md-6 #}
-    <div class="col-md-6 cart-add-product-container">
-        <form action="{{ path('frontend.checkout.product.add-by-number') }}"
-              class="cart-add-product"
-              method="post">
-            {{ sw_block('page_checkout_cart_add_product_redirect') }}
+{# shopware-block: 6003c25ad06f09b6d7c821c314dc38b0c03bc06afca3b58fb0c6825c0dafad41@v6.7.15.0 #}
+{% block page_checkout_container %}
+    {% if page.cart.lineItems.count is same as(0) %}
+        {# ... @zenit - replaced generic info alert with a friendly, centered empty-state (icon, message, CTA) #}
+        <div class="zen-checkout-cart-empty">
+            {% block zen_checkout_cart_empty_icon %}
+                <img src="{{ asset('/assets/illustration/empty_cart.svg', 'theme') }}"
+                     class="zen-checkout-cart-empty-icon"
+                     alt=""
+                     aria-hidden="true"
+                     loading="lazy">
+            {% endblock %}
 
-            {{ sw_block('page_checkout_cart_add_product_label') }}
+            {% block zen_checkout_cart_empty_title %}
+                <p class="zen-checkout-cart-empty-title">
+                    {{ 'checkout.emptyCart'|trans|sw_sanitize }}
+                </p>
+            {% endblock %}
 
-            {{ sw_block('page_checkout_cart_add_product_input_group') }}
-        </form>
+            {% if not context.customer %}
+                {% block zen_checkout_cart_empty_subline %}
+                    <p class="zen-checkout-cart-empty-subline">
+                        {{ 'account.loginHeader'|trans|sw_sanitize }}
+                        <a href="{{ path('frontend.account.login.page') }}"
+                           class="zen-checkout-cart-empty-login">
+                            {{ 'account.loginSubmit'|trans|sw_sanitize }}
+                        </a>
+                    </p>
+                {% endblock %}
+            {% endif %}
+        </div>
+
+        {% set messages = app.flashes %}
+
+        {% if messages.danger|length > 0 %}
+            <div class="flashbags">
+                {% sw_include '@Storefront/storefront/utilities/alert.html.twig' with {
+                    type: 'danger',
+                    list: messages.danger,
+                    announceOnLoad: true,
+                    ariaLive: 'assertive'
+                } %}
+            </div>
+        {% endif %}
+
+        {# ... @zenit - add config for add-product-by-number #}
+        {% if theme_config('zen-cart-product-number-input') == 'always' %}
+            <div class="row mt-4"
+                 data-checkout-customer-storage-reset="true">
+                {% sw_include '@Storefront/storefront/component/checkout/add-product-by-number.html.twig' %}
+            </div>
+        {% endif %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block page_checkout_cart_header %}
+    <div class="cart-main-header-wrapper">
+        <h1 class="cart-main-header">
+            {{ 'checkout.cartHeader'|trans|sw_sanitize }}
+        </h1>
+        {% sw_include '@zenitPlatformHorizon/storefront/component/checkout/zen-item-count-badge.html.twig' %}
     </div>
 {% endblock %}
 
-{# shopware-block: d00f26e57c69828d7c00237915f99b0d9dc1a5f1ea6878e74994f13cd528edf7@v6.6.6.1 #}
-{% block page_checkout_container %}
-    {{ parent() }}
-
-    {% if theme_config('zen-cart-product-number-input') == 'always' and page.cart.lineItems.count is same as(0) %}
-        {{ sw_block('zen_checkout_cart_add_product') }}
-    {% endif %}
-{% endblock %}
-
-{# shopware-block: 5cec11fed35e580fc6649517dfa1ebf73721b07f0dd993ef7cbc739724722e48@v6.7.0.0 #}
+{# shopware-block: 4d051a7f0593f61453d00ab91efbe685984ff092a6f8e98a2b5522aefb212c3a@v6.7.11.0 #}
 {% block page_checkout_cart_add_product %}
     {% if theme_config('zen-cart-product-number-input') != 'hidden' %}
-        {{ sw_block('zen_checkout_cart_add_product') }}
+        {% sw_include '@Storefront/storefront/component/checkout/add-product-by-number.html.twig' %}
     {% endif %}
 {% endblock %}
 
-{# shopware-block: 31e37dee2f43e819bd2c8914c7ab5484c3a0f2a82f07105263ecd7f909aa44e8@v6.7.0.0 #}
+{# shopware-block: ae3d76be6e6f1c8b1fde793c1b4c427f2ad149e97b0b939860882f7be19bf146@v6.7.9.0 #}
 {% block page_checkout_cart_shipping_costs %}
     {# ... @zenit - add shipping costs collapsible functionality  #}
     {% set shippingCostsCollapseState = theme_config('zen-cart-shipping-costs-collapse-state') %}
@@ -45,10 +87,17 @@
 
             <div class="accordion" id="accordionExample">
                 <div class="accordion-item">
-                    {# shopware-block: 9149e8c95c7840819aaf78617bd2eb9bfe8cf898c03fec68470a96a079c86e9b@v6.7.0.0-rc2 #}
+                    {# shopware-block: 4d1eddd85bd8d3c2e4a30bd0cd45d20cf2557bbdc9b1bfba6edee2edd941fe06@v6.7.9.0 #}
                     {% block page_checkout_cart_shipping_costs_trigger %}
-                        {% set PHYSICAL_STATE = constant('Shopware\\Core\\Content\\Product\\State::IS_PHYSICAL') %}
-                        {% if page.cart.lineItems.hasLineItemWithState(PHYSICAL_STATE) %}
+                        {% if feature('v6.8.0.0') %}
+                            {% set PHYSICAL_STATE = constant('Shopware\\Core\\Content\\Product\\ProductDefinition::TYPE_PHYSICAL') %}
+                            {% set hasPhysicalItem = page.cart.lineItems.hasLineItemWithProductType(PHYSICAL_STATE) %}
+                        {% else %}
+                            {% set PHYSICAL_STATE = constant('Shopware\\Core\\Content\\Product\\State::IS_PHYSICAL') %}
+                            {% set hasPhysicalItem = page.cart.lineItems.hasLineItemWithState(PHYSICAL_STATE) %}
+                        {% endif %}
+
+                        {% if hasPhysicalItem %}
                             <div class="accordion-header">
                                 <button class="cart-shipping-costs-btn accordion-button{% if not shippingCostsCollapseState %} collapsed{% endif %}"
                                    data-bs-toggle="collapse"
@@ -82,24 +131,84 @@
     </div>
 {% endblock %}
 
-{# shopware-block: 46b8f58d4f87a838bb451430d917e4864c385c55dd9cabd7e97b597e375739d5@v6.6.8.2 #}
-{% block page_checkout_cart_add_product_submit %}
-    {# ... @zenit - change btn-outline-secondary to btn-secondary #}
-    <button class="btn btn-secondary add-product-button"
-            type="submit"
-            aria-labelledby="addProductInput"
-            id="addProductButton">
-        {% sw_icon 'checkmark' %}
-    </button>
+{# @deprecated tag:v6.8.0 - Block page_checkout_cart_add_product_input_group will be moved to add-product-by-number.html.twig #}
+{% block page_checkout_cart_add_product_input_group %}
+    {# ... @zenit - replaced .input-group with .d-flex.gap-1 #}
+    <div class="d-flex gap-1">
+        {# @deprecated tag:v6.8.0 - Block page_checkout_cart_add_product_input will be moved to add-product-by-number.html.twig #}
+        {{ sw_block('page_checkout_cart_add_product_input') }}
+
+        {# shopware-block: f6417d63fb30b920e476720e75b29a7268254b540b2966893fead2ec14587154@v6.7.5.0 #}
+        {% block page_checkout_cart_add_product_submit %}
+            {# @deprecated tag:v6.8.0 - block will be removed - use add-product-by-number.html.twig instead #}
+            {# ... @zenit - change btn-outline-secondary to btn-secondary #}
+            <button class="btn btn-secondary add-product-button"
+                    type="submit"
+                    aria-labelledby="addProductInput"
+                    id="addProductButton">
+                {% sw_icon 'checkmark' %}
+            </button>
+        {% endblock %}
+    </div>
 {% endblock %}
 
-{# shopware-block: f910d3b823790f7152bc826706793737e4f4311cb4f5b475e65c10b91fe58bd2@v6.6.8.2 #}
-{% block page_checkout_cart_add_promotion_submit %}
-    {# ... @zenit - change btn-outline-secondary to btn-secondary #}
-    <button class="btn btn-secondary checkout-aside-add-promotion-button"
-            type="submit"
-            aria-labelledby="addPromotionInput"
-            id="addPromotion">
-        {% sw_icon 'checkmark' %}
-    </button>
+{% block page_checkout_cart_add_promotion %}
+    {# ... @zenit - added class form-group to enable floating labels #}
+    <form action="{{ path('frontend.checkout.promotion.add') }}"
+          class="cart-add-promotion form-group"
+          method="post">
+        {{ sw_block('page_checkout_cart_add_promotion_forward') }}
+
+        {% if not theme_config('zen-layout-forms-floating-labels') %}
+            {{ sw_block('page_checkout_cart_add_promotion_label') }}
+        {% endif %}
+
+        {# shopware-block: 55d9b04cb9db5f28147319fb0226c225dae6d27b28bf81c3e45ba2d08eb3ac50@v6.7.11.0 #}
+        {% block page_checkout_cart_add_promotion_input_group %}
+        {# ... @zenit - replaced .input-group with .add-promotion-input-grou.zen-input-group #}
+            <div class="add-promotion-input-group zen-input-group checkout-aside-add-code">
+                {% sw_icon 'promotion-coupon' style { pack: 'zenit', namespace: 'zenitPlatformHorizon', class: 'offcanvas-cart-promotion', size: 'xl' } %}
+
+                {% if not theme_config('zen-layout-forms-floating-labels') %}
+                    {{ sw_block('page_checkout_cart_add_promotion_input') }}
+                {% else %}
+                    <div class="label-floating">
+                        {{ sw_block('page_checkout_cart_add_promotion_label') }}
+                        {{ sw_block('page_checkout_cart_add_promotion_input') }}
+                    </div>
+                {% endif %}
+
+                {# shopware-block: f910d3b823790f7152bc826706793737e4f4311cb4f5b475e65c10b91fe58bd2@v6.6.8.2 #}
+                {% block page_checkout_cart_add_promotion_submit %}
+                    {# ... @zenit - changed btn-outline-secondary to btn-secondary, added .btn-icon-only #}
+                    <button class="btn btn-secondary btn-icon-only checkout-aside-add-promotion-button"
+                            type="submit"
+                            aria-labelledby="addPromotionInput"
+                            id="addPromotion">
+                        {% sw_icon 'checkmark' %}
+                    </button>
+                {% endblock %}
+            </div>
+        {% endblock %}
+    </form>
+{% endblock %}
+
+{# shopware-block: a499d37e0fa08a5f7d57c8db8f1631560f0fec14a3d0dc64d1a21cf374d004be@v6.7.8.0 #}
+{% block page_checkout_cart_action_proceed %}
+    <div class="checkout-aside-action d-grid">
+        <a href="{{ path('frontend.checkout.confirm.page') }}"
+           class="btn btn-primary btn-lg begin-checkout-btn"
+           title="{{ 'checkout.proceedLink'|trans|striptags }}">
+
+            {# ... @zenit - add lock-closed icon, if server get HTTPS is secure #}
+            {% if theme_config('zen-cart-go-to-checkout-lock-icon') and app.request.server.get('HTTPS') == 'on' %}
+                {% sw_icon 'lock-closed' style {
+                    size: 'sm',
+                    class: ' me-2',
+                } %}
+            {% endif %}
+
+            {{ 'checkout.proceedLink'|trans|sw_sanitize }}
+        </a>
+    </div>
 {% endblock %}

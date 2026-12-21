@@ -13,9 +13,9 @@ namespace Pickware\ApiVersioningBundle;
 
 use Pickware\ApiVersioningBundle\Attributes\ApiLayer as ApiLayerAttribute;
 use Pickware\ApiVersioningBundle\Attributes\EntityApiLayer;
+use ReflectionAttribute;
 use ReflectionClass;
 use Shopware\Core\Framework\Api\Context\AdminApiSource;
-use Shopware\Core\Framework\Api\Controller\ApiController;
 use Shopware\Core\Framework\Routing\KernelListenerPriorities;
 use Shopware\Core\PlatformRequest;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -28,6 +28,7 @@ class ApiVersioningRequestSubscriber implements EventSubscriberInterface
 {
     private const API_LAYERS_REQUEST_ATTRIBUTE = 'pickware_api_layers';
 
+    /** @var array<string, ApiLayer> */
     private array $apiLayers = [];
 
     public function __construct() {}
@@ -87,6 +88,9 @@ class ApiVersioningRequestSubscriber implements EventSubscriberInterface
         }
     }
 
+    /**
+     * @return list<ApiLayer>
+     */
     private function findApplicableApiLayers(Request $request, callable $controllerAction): array
     {
         $requestVersion = ApiVersion::getVersionFromRequest($request);
@@ -95,18 +99,18 @@ class ApiVersioningRequestSubscriber implements EventSubscriberInterface
         }
 
         [$controller, $actionMethodName] = $controllerAction;
-        if ($controller instanceof ApiController) {
-            $applicableApiLayers = $this->findApplicableEntityApiLayers(
+
+        $applicableApiLayers = [
+            ...$this->findApplicableEntityApiLayers(
                 $request->attributes->get('_route'),
                 $requestVersion,
-            );
-        } else {
-            $applicableApiLayers = $this->findApplicableControllerActionApiLayers(
+            ),
+            ...$this->findApplicableControllerActionApiLayers(
                 $controller,
                 $actionMethodName,
                 $requestVersion,
-            );
-        }
+            ),
+        ];
 
         // Sort all applicable layers by their version, in ascending order (oldest first)
         usort(
@@ -117,6 +121,9 @@ class ApiVersioningRequestSubscriber implements EventSubscriberInterface
         return $applicableApiLayers;
     }
 
+    /**
+     * @return list<ApiLayer>
+     */
     private function findApplicableEntityApiLayers(string $requestRoute, ApiVersion $requestVersion): array
     {
         return array_values(array_filter(
@@ -145,11 +152,18 @@ class ApiVersioningRequestSubscriber implements EventSubscriberInterface
         ));
     }
 
+    /**
+     * @return list<ReflectionAttribute<EntityApiLayer>>
+     */
     protected function getEntityApiLayers(ApiLayer $apiLayer): array
     {
         return (new ReflectionClass($apiLayer))->getAttributes(EntityApiLayer::class);
     }
 
+    /**
+     * @param object|string $controller
+     * @return list<ApiLayer>
+     */
     private function findApplicableControllerActionApiLayers(
         $controller,
         string $actionMethodName,

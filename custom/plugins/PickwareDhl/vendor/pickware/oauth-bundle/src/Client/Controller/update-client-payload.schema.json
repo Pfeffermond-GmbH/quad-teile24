@@ -1,0 +1,40 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "title": "Pickware OAuth update-client payload",
+    "description": "POST request payload for api route _action/pickware-oauth/update-client. Allow-lists the fields an operator may change; everything else on a client is either immutable or managed by the client itself.",
+    "type": "object",
+    "required": ["clientId"],
+    "additionalProperties": false,
+    "properties": {
+        "clientId": {
+            "$ref": "#/definitions/uuid"
+        },
+        "name": {
+            "type": "string"
+        },
+        "redirectUris": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "allowedScopes": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "isActive": {
+            "type": "boolean"
+        }
+    },
+    "definitions": {
+        "uuid": {
+            "description": "A UUID in HEX format",
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 32,
+            "pattern": "^[0-9a-f]{32}$"
+        }
+    }
+}

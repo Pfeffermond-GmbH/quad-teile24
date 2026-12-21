@@ -16,7 +16,15 @@
 }
 
 .cart-shipping-costs-container {
-    $contrastBackground: if(is-not-transparent($zen-container-bg), $zen-container-bg, $body-bg);
+    // fix alignment of shipping details due to product number input label
+    @if $zen-layout-forms-floating-labels == 1 {
+        align-self: baseline;
+    } @else {
+        // product number input label has .mb-1
+        margin-top: .25rem;
+    }
+
+    $contrastBackground: $body-bg;
 
     .accordion-item {
         --#{$prefix}accordion-color: #{color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color)};
@@ -31,7 +39,6 @@
     .accordion-button {
         --#{$prefix}accordion-btn-color: #{color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color)};
         @include font-size($btn-font-size);
-        padding: $btn-padding-y $btn-padding-x;
 
         &:not(.collapsed) {
             --#{$prefix}accordion-active-color: #{color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color)};
@@ -42,5 +49,35 @@
 }
 
 .cart-shipping-costs-btn {
-    padding-left: var(--#{$prefix}accordion-btn-padding-y)
+    padding-left: var(--#{$prefix}accordion-btn-padding-y);
+    margin: 0;
+}
+
+// Friendly empty-state for the offcanvas cart (replaces the generic info alert)
+.zen-checkout-cart-empty {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: $spacer * 2 0;
+}
+
+.zen-checkout-cart-empty-icon {
+    display: block;
+    margin-bottom: $spacer * 1.5;
+}
+
+.zen-checkout-cart-empty-title {
+    max-width: 22rem;
+    margin-bottom: $spacer-xs;
+    font-size: $h4-font-size;
+    font-weight: $font-weight-bold;
+}
+
+.zen-checkout-cart-empty-subline {
+    max-width: 22rem;
+    margin-bottom: $spacer-xl;
+    color: $text-muted;
 }

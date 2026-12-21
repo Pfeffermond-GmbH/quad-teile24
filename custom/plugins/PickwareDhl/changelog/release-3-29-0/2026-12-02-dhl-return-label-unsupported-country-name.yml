@@ -1,0 +1,11 @@
+id: d7721cf0d78647ab9bbbb270cca37df3
+version_upgrade: patch
+message:
+  de: Die Meldung zu DHL-Retourenetiketten aus nicht unterstützten Ländern nennt den Landesnamen statt des Ländercodes.
+  en: The message about DHL return labels from unsupported countries names the country instead of its country code.
+modules:
+  - shipping-labels
+  - dhl
+  - returns
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/20416

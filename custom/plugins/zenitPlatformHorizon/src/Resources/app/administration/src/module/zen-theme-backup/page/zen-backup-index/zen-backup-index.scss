@@ -1,0 +1,231 @@
+@import "../../../../component/zen-variables";
+@import "../../../../component/zen-theme-grid";
+
+.zen-backup-index {
+    .smart-bar__header h2 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        img {
+            display: block;
+            flex: none;
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+    }
+
+    .zen-backup {
+        max-width: $zen-page-width;
+        margin: 0 auto;
+        padding-top: 24px;
+
+        &__section {
+            margin-top: 40px;
+        }
+
+        &__empty {
+            text-align: center;
+        }
+
+        &__title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 8px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        &__text {
+            margin: 0 0 16px;
+            color: $zen-text-secondary;
+        }
+
+        &__count {
+            padding: 1px 8px;
+            border-radius: 999px;
+            background: $zen-bg-subtle;
+            color: $zen-text-secondary;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        &__iap-hint {
+            margin-bottom: 16px;
+
+            .zen-button--iap {
+                margin-top: .5rem;
+            }
+        }
+    }
+
+    .zen-backup-intro {
+        max-width: 640px;
+        margin: 0 auto;
+        text-align: center;
+
+        &__title {
+            margin: 0 0 14px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        &__text {
+            margin: 0;
+            color: $zen-text-secondary;
+        }
+    }
+
+    // the form for a new backup, a quiet card like the choices of the start page
+    .zen-backup-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 28px;
+        @include zen-card(20px);
+
+        .zen-backup__text {
+            margin-bottom: 24px;
+        }
+
+        .zen-option-check {
+            margin-top: 8px;
+        }
+
+        &__actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 16px;
+        }
+
+        &__themes {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        &__label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+    }
+
+    .zen-backup__upload {
+        margin-bottom: 16px;
+
+        .sw-file-input__dropzone {
+            border-radius: 14px;
+        }
+    }
+
+    .zen-backup-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        &__item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 16px;
+            padding: 14px 18px;
+            @include zen-card;
+        }
+
+        &__info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        &__title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        &__note,
+        &__meta {
+            font-size: 12.5px;
+            color: $zen-text-secondary;
+        }
+
+        &__actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        &__remove {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            padding: 0;
+            border: 0;
+            border-radius: 8px;
+            background: none;
+            color: $zen-text-secondary;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+
+            &:hover:not(:disabled) {
+                background: $zen-bg-subtle;
+                color: var(--color-text-critical-default, #de294c);
+            }
+
+            &:focus-visible {
+                @include zen-focus-ring;
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: default;
+            }
+        }
+    }
+
+    .zen-backup-skeleton {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        &__row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 18px;
+            @include zen-card;
+        }
+
+        &__lines {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+    }
+}
+
+// the modals live outside the page, so nothing here can reuse the page's styles
+.zen-backup-modal__text {
+    margin: 0 0 20px;
+    color: var(--color-text-secondary-default, #52667a);
+}
+
+// room between the grid of the create form and what follows
+.zen-backup-panel .zen-theme-grid {
+    margin-bottom: 20px;
+}

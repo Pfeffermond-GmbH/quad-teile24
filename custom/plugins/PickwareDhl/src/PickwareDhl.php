@@ -15,6 +15,8 @@ use Doctrine\DBAL\Connection;
 use Monolog\Logger;
 use Pickware\ApiErrorHandlingBundle\PickwareApiErrorHandlingBundle;
 use Pickware\BundleInstaller\BundleInstaller;
+use Pickware\BundleInstaller\PluginMigrationSource;
+use Pickware\ClientVersionCheckBundle\PickwareClientVersionCheckBundle;
 use Pickware\DalBundle\PickwareDalBundle;
 use Pickware\DebugBundle\PickwareDebugBundle;
 use Pickware\DocumentBundle\PickwareDocumentBundle;
@@ -22,10 +24,10 @@ use Pickware\FeatureFlagBundle\PickwareFeatureFlagBundle;
 use Pickware\InstallationLibrary\DependencyAwareTableDropper;
 use Pickware\InstallationLibrary\PluginLifecycleErrorRecovery;
 use Pickware\MoneyBundle\PickwareMoneyBundle;
-use Pickware\PickwareDhl\Config\DhlConfig;
 use Pickware\PickwareDhl\Installation\PickwareDhlInstaller;
 use Pickware\ShippingBundle\Carrier\CarrierAdapterRegistryCompilerPass;
 use Pickware\ShippingBundle\PickwareShippingBundle;
+use Pickware\ShopwareMailBundle\PickwareShopwareMailBundle;
 use Shopware\Core\Framework\Bundle;
 use Shopware\Core\Framework\Migration\MigrationCollectionLoader;
 use Shopware\Core\Framework\Migration\MigrationRuntime;
@@ -52,13 +54,15 @@ class PickwareDhl extends Plugin
      * @var class-string<Bundle>[]
      */
     private const ADDITIONAL_BUNDLES = [
-        PickwareDalBundle::class,
-        PickwareDocumentBundle::class,
-        PickwareMoneyBundle::class,
         PickwareApiErrorHandlingBundle::class,
-        PickwareShippingBundle::class,
+        PickwareClientVersionCheckBundle::class,
+        PickwareDalBundle::class,
         PickwareDebugBundle::class,
+        PickwareDocumentBundle::class,
         PickwareFeatureFlagBundle::class,
+        PickwareMoneyBundle::class,
+        PickwareShippingBundle::class,
+        PickwareShopwareMailBundle::class,
     ];
 
     public const CARRIER_TECHNICAL_NAME_DHL = 'dhl';
@@ -91,9 +95,12 @@ class PickwareDhl extends Plugin
             $bundle::register($bundleCollection);
         }
 
-        return $bundleCollection->getElements();
+        return array_values($bundleCollection->getElements());
     }
 
+    /**
+     * @return list<array{name: string, version_normalized: string, autoload: array<string, mixed>, type: string, extra: array<string, mixed>}>
+     */
     public static function getDistPackages(): array
     {
         return include __DIR__ . '/../Packages.php';
@@ -102,6 +109,7 @@ class PickwareDhl extends Plugin
     public function build(ContainerBuilder $containerBuilder): void
     {
         parent::build($containerBuilder);
+        PluginMigrationSource::register($containerBuilder, $this->getName(), self::ADDITIONAL_BUNDLES);
 
         $configLoader = new YamlFileLoader(
             $containerBuilder,
@@ -109,14 +117,22 @@ class PickwareDhl extends Plugin
             $containerBuilder->getParameter('kernel.environment'),
         );
         $configLoader->load('Resources/config/packages/monolog.yaml');
+        $configLoader->load('Resources/config/packages/rate_limiter.yaml');
 
         $loader = new XmlFileLoader($containerBuilder, new FileLocator(__DIR__));
         $loader->load('Api/DependencyInjection/service.xml');
         $loader->load('Installation/DependencyInjection/service.xml');
-        $loader->load('LocationFinder/DependencyInjection/controller.xml');
         $loader->load('PreferredDelivery/DependencyInjection/service.xml');
 
         $containerBuilder->addCompilerPass(new CarrierAdapterRegistryCompilerPass());
+
+        // Register test services. Should never be loaded in production.
+        /** @var array<string, class-string> $registeredBundles */
+        $registeredBundles = $containerBuilder->getParameter('kernel.bundles');
+        if (in_array('Pickware\\ShopwarePlugins\\ShopwareIntegrationTestPlugin\\ShopwareIntegrationTestPlugin', $registeredBundles, true)) {
+            $testLoader = new XmlFileLoader($containerBuilder, new FileLocator(__DIR__));
+            $testLoader->load('../test/ApiEmulation/DependencyInjection/decorator.xml');
+        }
     }
 
     public function install(InstallContext $installContext): void
@@ -218,12 +234,6 @@ class PickwareDhl extends Plugin
             'pickware_dhl_tracking_code',
         ]);
 
-        $this->container->get(Connection::class)->executeStatement(
-            'DELETE FROM system_config
-            WHERE configuration_key LIKE :domain',
-            ['domain' => DhlConfig::CONFIG_DOMAIN . '.%'],
-        );
-
         PickwareDhlInstaller::initFromContainer($this->container)->uninstall($uninstallContext);
         BundleInstaller::createForContainerAndClass($this->container, self::class)->uninstall($uninstallContext);
     }
@@ -255,6 +265,6 @@ class PickwareDhl extends Plugin
     {
         $this->container
             ->get('pickware_dhl.bundle_supporting_asset_service')
-            ->copyAssetsFromBundle('PickwareShippingBundle');
+            ->copyAssetsFromBundles(self::ADDITIONAL_BUNDLES);
     }
 }

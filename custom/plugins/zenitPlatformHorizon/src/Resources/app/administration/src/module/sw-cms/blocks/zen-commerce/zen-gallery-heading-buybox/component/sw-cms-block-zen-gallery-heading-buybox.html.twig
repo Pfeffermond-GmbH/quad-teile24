@@ -7,6 +7,9 @@
             <slot name="left">
                 {% block sw_cms_block_zen_gallery_heading_buybox_slot_left %}{% endblock %}
             </slot>
+            <slot name="left-after">
+                {% block sw_cms_block_zen_gallery_heading_buybox_slot_left_after %}{% endblock %}
+            </slot>
         </div>
 
         <div class="sw-cms-block-zen-gallery-heading-buybox__right">
@@ -19,8 +22,14 @@
                 </slot>
             </div>
             <div class="sw-cms-block-zen-gallery-heading-buybox__right-bottom">
+                <slot name="right-bottom-before">
+                    {% block sw_cms_block_zen_gallery_heading_buybox_slot_right_bottom_before %}{% endblock %}
+                </slot>
                 <slot name="right-bottom">
                     {% block sw_cms_block_zen_gallery_heading_buybox_slot_right_bottom %}{% endblock %}
+                </slot>
+                <slot name="right-bottom-after">
+                    {% block sw_cms_block_zen_gallery_heading_buybox_slot_right_bottom_after %}{% endblock %}
                 </slot>
             </div>
         </div>

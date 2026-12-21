@@ -13,17 +13,16 @@ namespace Pickware\DocumentBundle\Installation;
 
 use Doctrine\DBAL\Connection;
 use League\Flysystem\FilesystemOperator;
+use Shopware\Core\Framework\Uuid\Uuid;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 class DocumentFileSizeMigrator
 {
-    private Connection $connection;
-    private FilesystemOperator $privateFileSystem;
-
-    public function __construct(Connection $connection, FilesystemOperator $privateFileSystem)
-    {
-        $this->connection = $connection;
-        $this->privateFileSystem = $privateFileSystem;
-    }
+    public function __construct(
+        private readonly Connection $connection,
+        #[Autowire(service: 'pickware_document_bundle.filesystem.private')]
+        private readonly FilesystemOperator $privateFileSystem,
+    ) {}
 
     /**
      * Refresh the file size of all documents that currently have a file size of -1
@@ -49,7 +48,7 @@ class DocumentFileSizeMigrator
                 SET `file_size_in_bytes` = :size
                 WHERE `id` = :id',
                 [
-                    'id' => hex2bin($fileWithNoFileSize['id']),
+                    'id' => Uuid::fromHexToBytes($fileWithNoFileSize['id']),
                     'size' => $size,
                 ],
             );

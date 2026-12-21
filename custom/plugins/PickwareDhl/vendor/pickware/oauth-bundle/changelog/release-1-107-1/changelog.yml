@@ -1,0 +1,20 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.107.1
+released-at: '2026-11-12'
+entries:
+  - id: 98145815d8c244ddb2263a4954e06f7b
+    version_upgrade: patch
+    message:
+      de: Nach dem Löschen eines inaktiven Plugins in der Shopware Administration lädt der Shop wieder fehlerfrei.
+      en: After deleting an inactive plugin in the Shopware Administration, the shop loads without errors again.
+    modules:
+      - general
+  - id: 4a9e5deacdbc4319b25038924c3c4100
+    version_upgrade: patch
+    message:
+      de: Kassenbons aus Pickware POS erscheinen im Kundenkonto der Storefront, wenn die Anzeige im Kundenkonto in den Dokumenteinstellungen aktiviert ist.
+      en: Receipts from Pickware POS appear in the storefront customer account when display in the customer account is enabled in the document settings.
+    modules:
+      - pos
+      - documents

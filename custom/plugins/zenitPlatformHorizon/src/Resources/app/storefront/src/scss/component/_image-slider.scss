@@ -165,6 +165,12 @@ based on "base-slider" component and "tiny-slider" (https://github.com/ganlanyua
                 background: $zen-image-slider-controls-dots-inside-hover-color;
                 border-color: $zen-image-slider-controls-dots-inside-hover-color;
             }
+
+            &:hover {
+                @if $zen-image-slider-controls-dots-style != 'expanding' {
+                    @include zen-grow-shadow($zen-image-slider-controls-dots-inside-hover-color);
+                }
+            }
         }
     }
 }
@@ -185,6 +191,12 @@ based on "base-slider" component and "tiny-slider" (https://github.com/ganlanyua
             &.tns-nav-active {
                 background: $zen-image-slider-controls-dots-outside-hover-color;
                 border-color: $zen-image-slider-controls-dots-outside-hover-color;
+            }
+
+            &:hover {
+                @if $zen-image-slider-controls-dots-style != 'expanding' {
+                    @include zen-grow-shadow($zen-image-slider-controls-dots-outside-hover-color);
+                }
             }
         }
     }

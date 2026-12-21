@@ -1,0 +1,12 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.196.1
+released-at: '2026-09-14'
+entries:
+  - id: c405830a874b463b9fac92bc58d811d1
+    version_upgrade: patch
+    message:
+      de: Behebt CVE-2026-53965 im mitgelieferten MCP SDK.
+      en: Addresses CVE-2026-53965 in the vendored MCP SDK.
+    modules:
+      - pickware-ai

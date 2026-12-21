@@ -1,0 +1,12 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.12.0
+released-at: '2026-04-07'
+entries:
+  - id: 80121508bf9449f5a65dff448857e6da
+    version_upgrade: patch
+    message:
+      de: Verbessert die Stabilität des Plugins.
+      en: Improves the stability of the plugin.
+    modules:
+      - general

@@ -1,3 +1,764 @@
+## 3.29.2
+
+### de
+
+**Fehlerbehebungen:**
+
+* Versandkosten einer Bestellung mit Unterpositionen behalten ihre Steuer, wenn die Bestellung bearbeitet wird.
+* Nach dem Abbrechen eines freien Versandetiketts in der Versandetiketten-Übersicht funktioniert die Navigation in der Administration wieder.
+* Beim Versand an eine Postfiliale erkennt Pickware DHL die Postnummer jetzt auch, wenn im Adresszusatz ein anderer Text davor steht, etwa „DHL-Nr.:“ oder „Kundennummer:“. Lässt sie sich nicht eindeutig erkennen, weist eine Warnung darauf hin, dass das Versandetikett ohne Postnummer erstellt wurde.
+
+### en
+
+**Bug fixes:**
+
+* Shipping costs of an order with sub-items keep their tax when the order is edited.
+* After cancelling a free shipping label in the shipping label overview, navigation in the Administration works again.
+* When shipping to a post office, Pickware DHL now also recognises the post number if other text precedes it in the address addition, such as "DHL-Nr.:" or "Kundennummer:". If it cannot be recognised unambiguously, a warning points out that the shipping label was created without a post number.
+
+
+## 3.29.1
+
+### de
+
+**Fehlerbehebungen:**
+
+* Verbessert die Stabilität des Plugins.
+
+### en
+
+**Bug fixes:**
+
+* Improves the stability of the plugin.
+
+
+## 3.29.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Das Hilfe-Menü oben rechts in der Administration enthält einen Link zum Pickware Help Center.
+
+**Fehlerbehebungen:**
+
+* Texte mit Emoji oder fett dargestellten Sonderbuchstaben werden in Dokumenten nicht mehr als Kästchen gedruckt, die Emoji entfallen dabei.
+* Die Liste der Versandetiketten ohne Bestellung lädt in Shops mit vielen Versandetiketten schneller.
+* Mehrere Versanddokumente lassen sich jetzt auch gemeinsam drucken, wenn eine Handelsrechnung von FedEx darunter ist.
+* Die Meldung zu DHL-Retourenetiketten aus nicht unterstützten Ländern nennt den Landesnamen statt des Ländercodes.
+* Lassen sich Versanddokumente nicht gemeinsam anzeigen oder drucken, nennt eine Fehlermeldung das betroffene Dokument.
+
+### en
+
+**New features and improvements:**
+
+* The help menu in the top right of the Administration contains a link to the Pickware Help Center.
+
+**Bug fixes:**
+
+* Texts with emoji or special bold letters are no longer printed as boxes in documents; the emoji are omitted.
+* The list of shipping labels without an order loads faster in shops with many shipping labels.
+* Several shipping documents can now also be printed together when one of them is a FedEx commercial invoice.
+* The message about DHL return labels from unsupported countries names the country instead of its country code.
+* If shipping documents cannot be shown or printed together, an error message names the affected document.
+
+
+## 3.28.1
+
+### de
+
+**Fehlerbehebungen:**
+
+* Bestellabschlüsse sind in Shops mit vielen Sendungen wieder so schnell wie gewohnt.
+
+### en
+
+**Bug fixes:**
+
+* In shops with many shipments, orders are completed as quickly as usual again.
+
+
+## 3.28.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* In der Flow-Aktion „E-Mail verschicken“ lassen sich unter „Anhänge“ auch die Retourenetiketten und Retouren-QR-Codes der Bestellung auswählen und mit den E-Mail-Templates für Retourenetiketten versenden. Auf Wunsch wird die E-Mail nur versendet, wenn die Bestellung ein Retourenetikett oder einen Retouren-QR-Code hat.
+
+**Fehlerbehebungen:**
+
+* Nach dem Löschen eines inaktiven Plugins in der Shopware Administration lädt der Shop wieder fehlerfrei.
+* Kassenbons aus Pickware POS erscheinen im Kundenkonto der Storefront, wenn die Anzeige im Kundenkonto in den Dokumenteinstellungen aktiviert ist.
+* „Vertragsdaten abrufen“ in den DHL-Einstellungen übernimmt Kundennummer und Abrechnungsnummern auch dann, wenn DHL keine Retourenempfänger liefert. Die Retourenempfänger werden mit „Retourenempfänger abrufen“ im Bereich „Retourenempfänger“ übernommen.
+* Fehlermeldungen beim Erstellen eines Dokuments in der Bestellung erscheinen in der Sprache der Administration.
+* Versandetiketten für Lieferadressen auf den Kanarischen Inseln (Ländercode IC) können jetzt erstellt werden.
+* Bei der Installation per Composer in Shopware 6.7.15.1 wird die aktuelle Version des Plugins installiert statt einer veralteten.
+
+### en
+
+**New features and improvements:**
+
+* In the "Send email" flow action, the return labels and return QR codes of the order can also be selected under "Attachments" and sent with the return label email templates. Optionally, the email is only sent if the order has a return label or return QR code.
+
+**Bug fixes:**
+
+* After deleting an inactive plugin in the Shopware Administration, the shop loads without errors again.
+* Receipts from Pickware POS appear in the storefront customer account when display in the customer account is enabled in the document settings.
+* "Retrieve contract data" in the DHL settings imports the customer number and billing numbers even if DHL provides no return recipients. The return recipients are imported with "Retrieve return recipients" in the "Return recipients" section.
+* Error messages when creating a document on an order appear in the language of the Administration.
+* Shipping labels can now be created for delivery addresses on the Canary Islands (country code IC).
+* Installing via Composer in Shopware 6.7.15.1 installs the current version of the plugin instead of an outdated one.
+
+
+## 3.27.1
+
+### de
+
+**Fehlerbehebungen:**
+
+* Mit papierloser Verzollung wird für DHL Paket International ohne Zolldokument oder Handelsrechnung kein Etikett mehr erstellt. Bisher erzeugte DHL stattdessen unbemerkt eine Zollinhaltserklärung (CN23) zum Ausdrucken.
+
+### en
+
+**Bug fixes:**
+
+* With paperless customs, a DHL Paket International label is no longer created without a customs document or commercial invoice. Previously, DHL silently generated a customs declaration (CN23) to print instead.
+
+
+## 3.27.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* DHL wird jetzt unter „Einstellungen > Erweiterungen > Versanddienstleister“ eingerichtet.
+* Die Nummern der Genehmigungen und Bescheinigungen befinden sich nicht mehr unter „Versandetiketten allgemein“, sondern in den DHL-Einstellungen.
+* Das Etikettenformat von DHL lässt sich je Versandart und beim Erstellen von Versandetiketten abweichend von den Einstellungen des Versanddienstleisters wählen.
+
+**Fehlerbehebungen:**
+
+* Fehlen beim Erstellen eines DHL-Tagesabschlusses die Zugangsdaten, weist eine verständliche Fehlermeldung auf die Einstellungen des Versanddienstleisters hin.
+* Tagesabschlüsse lassen sich nur noch für Versanddienstleister erstellen, die vollständig eingerichtet sind.
+
+### en
+
+**New features and improvements:**
+
+* DHL is now set up in "Settings > Extensions > Carriers".
+* The numbers of permits and certificates are no longer part of "Shipping labels common", but of the DHL settings.
+* The DHL label format can be chosen per shipping method and when creating shipping labels, overriding the carrier settings.
+
+**Bug fixes:**
+
+* When the credentials are missing while creating a DHL end-of-day report, a clear error message points to the carrier settings.
+* End-of-day reports can only be created for carriers that are completely configured.
+
+
+## 3.26.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Mit der Flow-Builder-Aktion „Datei als Dokument an Bestellung anhängen“ lässt sich eine Datei aus der Medienverwaltung, zum Beispiel eine Zollerklärung, automatisch als Dokument an Bestellungen anhängen.
+* In der Versandart lassen sich Dokumenttypen hinterlegen, deren Bestelldokumente mit dem Versandetikett an den Versanddienstleister übertragen werden. Im Reiter „Dokumente“ beim Erstellen eines Versandetiketts lässt sich die Auswahl anpassen.
+* Mit der neuen Einstellung „Papierlose Verzollung“ bei den Exportdokumenten überträgt DHL Paket International das Zolldokument oder die Handelsrechnung der Bestellung digital an DHL, in die Schweiz für die papierlose Verzollung und in die USA für die Verzollung.
+* Der neue Dokumenttyp „Handelsrechnung“ lässt sich mit der Flow-Builder-Aktion „Datei als Dokument an Bestellung anhängen“ an Bestellungen anhängen und mit dem Versandetikett an den Versanddienstleister übertragen.
+
+**Fehlerbehebungen:**
+
+* Auf Exportdokumenten werden die Zollwerte der Bestandteile einer Stückliste jetzt aus dem Preis der Stückliste berechnet, auch wenn die Stückliste mehrfach bestellt wurde.
+* Bei aktivierter Einstellung „Konfigurierter Zollwert statt Preis der Bestellposition priorisieren“ werden hinterlegte Zollwerte von Stücklistenbestandteilen auf Exportdokumenten nicht mehr durch anteilige Stücklistenpreise ersetzt.
+* Ohne ausgewähltes Etikettenformat werden DHL-Etiketten wieder mit dem Drucker für DHL-A5-Etiketten gedruckt, auch die seit dem letzten Update erstellten.
+
+### en
+
+**New features and improvements:**
+
+* The Flow Builder action "Attach file to order as document" automatically attaches a file from the media library, for example a customs declaration, to orders as a document.
+* Shipping methods can specify document types whose order documents are transmitted to the carrier with the shipping label. The selection can be adjusted in the "Documents" tab when creating a shipping label.
+* With the new setting "Paperless customs" under export documents, DHL Paket International transmits the order's customs document or commercial invoice to DHL digitally, for paperless customs clearance to Switzerland and for customs clearance in the USA.
+* The new document type "Commercial invoice" can be attached to orders with the Flow Builder action "Attach file to order as document" and transmitted to the carrier with the shipping label.
+
+**Bug fixes:**
+
+* On export documents, the customs values of a product set's components are now calculated from the price of the product set, also when the product set is ordered more than once.
+* With "Use customs value instead of item price" enabled, configured customs values of product set components are no longer replaced by allocated set prices on export documents.
+* Without a selected label format, DHL labels are printed with the printer for DHL A5 labels again, including those created since the last update.
+
+
+## 3.25.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* In der Übersicht „Versandetiketten“ lassen sich auch Versand- und Retourenetiketten für eine Bestellung erstellen.
+* Die Übersicht „Versandetiketten“ verlinkt die Einstellungen der Versanddienstleister und die Tagesabschlüsse, die sich dort auch für mehrere Versanddienstleister gleichzeitig erstellen lassen.
+* Pro DHL-Versandart lässt sich eine Kostenstelle hinterlegen, die auf das Versandetikett gedruckt wird.
+* DHL-Exportdokumente enthalten die zum Zielland passende Zollnummer, etwa die VOEC-Nummer für Sendungen an Privatkunden in Norwegen.
+* DHL-Tagesabschlüsse lassen sich in der Administration erstellen. Sie übergeben die heutigen Sendungen sofort an DHL und enthalten das Tagesmanifest von DHL.
+* Beim Erstellen von DHL-Versandetiketten lässt sich das Einlieferungsdatum angeben, an dem das Paket an DHL übergeben wird.
+* Für DHL Europaket lassen sich nur noch die von DHL unterstützten Incoterms DAP und DDP auswählen.
+* DHL-Retourenetiketten lassen sich zusätzlich als QR-Code erstellen, den Kunden ohne Drucker in einer Filiale oder an einer Packstation vorzeigen. Die Retouren-E-Mail zeigt den QR-Code mit der Retouren-ID.
+* Freie Retourenetiketten werden mit der Rücksendeetikett-E-Mail-Vorlage des jeweiligen Versanddienstleisters an den Kunden versendet.
+
+### en
+
+**New features and improvements:**
+
+* The "Shipping labels" overview can also create shipping and return labels for an order.
+* The "Shipping labels" overview links to the carrier settings and the end-of-day reports, which can also be created there for several carriers at once.
+* A cost centre that is printed on the shipping label can be set per DHL shipping method.
+* DHL export documents contain the customs number that matches the destination country, such as the VOEC number for shipments to private customers in Norway.
+* DHL end-of-day reports can be created in the administration. They hand today's shipments over to DHL right away and contain the daily manifest from DHL.
+* When creating DHL shipping labels, the handover date on which the parcel is handed over to DHL can be specified.
+* For DHL Europaket, only the Incoterms DAP and DDP supported by DHL can be selected.
+* DHL return labels can additionally be created as a QR code that customers without a printer show at a retail outlet or Packstation. The return label email shows the QR code with the return ID.
+* Standalone return labels are sent to the customer with the return label email template of the respective carrier.
+
+
+## 3.24.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Beim Erstellen eines Versandetiketts lässt sich die Art der Sendung für die Exportdokumente pro Sendung festlegen.
+* Versand- und Retourenetiketten lassen sich ohne Bestellung erstellen. Die neue Übersicht „Versandetiketten“ unter „Bestellungen“ listet sie auf.
+
+**Fehlerbehebungen:**
+
+* Beim Erstellen eines Versandetiketts wird eine Lieferadresse „Deutsche Post Filiale“ mit Postnummer wieder automatisch in das DHL-Format für Postfilialen umgewandelt.
+* Beim Erstellen von Rücksendeetiketten über Pickware AI oder die API wird beim Versanddienstleister nicht mehr in seltenen Fällen ein zusätzliches Etikett erstellt.
+
+### en
+
+**New features and improvements:**
+
+* When creating a shipping label, the type of shipment for the export documents can be set per shipment.
+* Shipping and return labels can be created without an order. The new "Shipping labels" overview under "Orders" lists them.
+
+**Bug fixes:**
+
+* When creating a shipping label, a delivery address "Deutsche Post Filiale" with a Postnummer is again converted automatically to the DHL format for post offices.
+* Creating return labels via Pickware AI or the API no longer occasionally creates an additional label with the carrier.
+
+
+## 3.23.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Beim Erstellen von Versandetiketten für mehrere Bestellungen zeigt das Modal die hinterlegten Versanddienstleister und Versandarten. Mit „Versandeinstellungen für alle Bestellungen überschreiben“ lassen sich Versanddienstleister, Produkt und Versandoptionen einmal für alle ausgewählten Bestellungen festlegen.
+
+### en
+
+**New features and improvements:**
+
+* When creating shipping labels for multiple orders, the modal shows the stored carriers and shipping methods. "Override shipping settings for all orders" sets the carrier, product and shipping options once for all selected orders.
+
+
+## 3.22.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Nicht abwärtskompatibel: In der Version 2026-06-unstable der Pickware API benötigt ein Feld, das auf einen anderen Typ verweist, den Lese-Scope dieses Typs. Beispielsweise liefert GoodsReceiptLineItem.product nur noch mit products:read Daten. Prüfe die Scopes Deiner API-Tokens anhand der Pickware-API-Dokumentation.
+* Neue Funktion: In der Bestellübersicht kannst du eine Spalte einblenden, die die Anzahl der Versandetiketten je Bestellung anzeigt. Stornierte Etiketten und Retourenetiketten zählen nicht mit. Über die Seitenleiste oder einen Klick auf das Icon filterst du nach Bestellungen mit oder ohne Versandetikett.
+
+**Fehlerbehebungen:**
+
+* Mails mit Rücksendeetiketten verwenden den Namen des Verkaufskanals als Absendernamen, wie die Mails von Shopware. Ein in der Administration angepasster Absendername bleibt unverändert.
+
+### en
+
+**New features and improvements:**
+
+* Breaking change: In version 2026-06-unstable of the Pickware API, a field that references another type requires the read scope of that type. For example, GoodsReceiptLineItem.product only returns data with products:read. Check the scopes of your API tokens against the Pickware API documentation.
+* New feature: In the order list, you can show a column that displays the number of shipping labels per order. Cancelled labels and return labels are not counted. Use the sidebar or click the icon to filter by orders with or without a shipping label.
+
+**Bug fixes:**
+
+* Return label mails use the sales channel name as the sender name, like the Shopware mails. A sender name customised in the administration remains unchanged.
+
+
+## 3.21.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* In der Bestellübersicht kannst du für ausgewählte Bestellungen direkt über „Versandetiketten erstellen" in der Auswahlleiste Versandetiketten erstellen.
+
+**Fehlerbehebungen:**
+
+* Ab Shopware 6.7.14 wird das veraltete Zusatzfeld "Zolltarifnummer (nach HS)" auf der Produktdetailseite wieder ausgeblendet. Zolltarifnummern werden ausschließlich in der Karte "Zollinformationen" gepflegt, die beim Erstellen von Sendungen verwendet wird. Zolltarifnummern, die zwischenzeitlich im veralteten Zusatzfeld eingetragen wurden, werden beim Update als Standard-Zolltarifnummer übernommen, sofern für das Produkt noch keine Standard-Zolltarifnummer hinterlegt ist.
+
+### en
+
+**New features and improvements:**
+
+* In the order overview, you can create shipping labels for selected orders directly via "Create shipping labels" in the selection bar.
+
+**Bug fixes:**
+
+* From Shopware 6.7.14, the outdated "HS customs tariff number" custom field is hidden again on the product detail page. Customs tariff numbers are maintained exclusively in the "Customs information" card, which is used when creating shipments. Customs tariff numbers entered in the outdated custom field in the meantime are adopted as the default customs tariff number during the update, provided the product does not have a default customs tariff number yet.
+
+
+## 3.20.1
+
+### de
+
+**Fehlerbehebungen:**
+
+* Verbessert die Stabilität des Plugins.
+
+### en
+
+**Bug fixes:**
+
+* Improves the stability of the plugin.
+
+
+## 3.20.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Für Zollzwecke können mehrere Zoll-Identifikationsnummern mit Typ (z. B. EORI, USt-IdNr.) und Ausstellerland hinterlegt werden, anstatt einer einzelnen Zollreferenz. Sie werden in den allgemeinen Versandeinstellungen je Verkaufskanal konfiguriert. Die Zoll-Identifikationsnummern von Absender, Empfänger und Importeur werden bei internationalen Sendungen an den Versanddienstleister übermittelt.
+
+**Fehlerbehebungen:**
+
+* Das Erstellen eines Versandetiketts schlägt nicht mehr fehl, wenn das Rechnungsdokument einer Bestellung kein Dokumentdatum enthält.
+* Die Kundenreferenz auf Versandetiketten zeigt bei der Ausgabe von Produktnummern Mengen größer als eins vor der jeweiligen Produktnummer an.
+
+### en
+
+**New features and improvements:**
+
+* Multiple customs identification numbers with a type (e.g. EORI, VAT ID) and issuing country can be stored for customs purposes instead of a single customs reference. They are configured per sales channel in the common shipping settings. The customs identification numbers of the sender, receiver and importer are transmitted to the shipping carrier for international shipments.
+
+**Bug fixes:**
+
+* Creating a shipping label no longer fails when an order's invoice document has no document date.
+* When displaying product numbers, the customer reference on shipping labels includes quantities greater than one before each product number.
+
+
+## 3.19.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Es ist jetzt möglich, pro Versandart festzulegen, welche Bestellinformation als Kundenreferenz auf dem Versandlabel verwendet wird: die Bestellnummer, ein Zusatzfeld der Bestellung oder die Produktnummern der Sendung.
+
+### en
+
+**New features and improvements:**
+
+* It is now possible to configure per shipping method which order information is used as the customer reference on the shipping label: the order number, a custom field of the order, or the product numbers of the shipment.
+
+
+## 3.18.1
+
+### de
+
+**Fehlerbehebungen:**
+
+* Wenn die DHL API vorübergehend nicht erreichbar ist, wird beim Erstellen von Versandetiketten jetzt eine verständliche Fehlermeldung mit dem Hinweis angezeigt, es erneut zu versuchen.
+
+### en
+
+**Bug fixes:**
+
+* When the DHL API is temporarily unavailable, creating shipping labels now shows a comprehensible error message with a hint to try again.
+
+
+## 3.18.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Im Upsell-Hinweis kann jetzt mit einem Klick eine kostenlose Testphase für die jeweilige Funktion angefragt werden.
+* Code-Blöcke im Pickware AI Chat können jetzt kopiert und als Datei heruntergeladen werden. Lange Blöcke werden auf 10 Zeilen begrenzt und lassen sich vollständig aufklappen.
+* Ein Doppelklick auf die linke Kante der Pickware AI Sidebar setzt die Breite wieder auf den Standardwert zurück.
+* Es ist jetzt möglich, per MCP mehrere Retouren-Etiketten für eine Bestellung zu erstellen.
+* Im Pickware AI Chat können jetzt Bilder und PDF-Dateien an eine Nachricht angehängt werden.
+* Der Zugriff auf schreibende MCP-Tools kann jetzt einzeln über die Berechtigungen einer Rolle vergeben werden.
+* Es ist jetzt möglich, Standard- und länderspezifische Zolltarifnummern über den Import/Export von Produkten zu pflegen. Bestehende Importprofile für die Zolltarifnummer funktionieren dabei weiterhin.
+
+**Fehlerbehebungen:**
+
+* Verbessert die Stabilität beim Verbinden von KI-Assistenten.
+* Die Installation und Aktualisierung der Pickware Plugins funktioniert jetzt auf mehr Serverkonfigurationen zuverlässig.
+
+### en
+
+**New features and improvements:**
+
+* The upsell hint can now request a free trial for the respective feature with a single click.
+* Code blocks in the Pickware AI chat can now be copied and downloaded as a file. Long blocks are limited to 10 lines and can be expanded to their full length.
+* Double-clicking the left edge of the Pickware AI sidebar resets the width back to its default value.
+* It is now possible to create several return labels for an order via MCP.
+* Images and PDF files can now be attached to a message in the Pickware AI chat.
+* Access to MCP tools that write data can now be granted individually via the permissions of a role.
+* It is now possible to maintain default and country-specific customs tariff numbers through the product import/export. Existing import profiles for the customs tariff number keep working.
+
+**Bug fixes:**
+
+* Improves the stability of connecting AI assistants.
+* Installing and updating the Pickware plugins now works reliably on more server configurations.
+
+
+## 3.17.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Zolltarifnummern können jetzt pro Zielland hinterlegt werden, einzeln am Produkt oder per Mehrfachänderung. Beim Erstellen von Sendungen wird die Zolltarifnummer passend zum Zielland der Sendung ermittelt, mit der Standard-Zolltarifnummer als Rückfallwert.
+* Der Pickware AI Chat kann jetzt den Filter einer geöffneten Administrations-Liste lesen und schreiben.
+
+**Fehlerbehebungen:**
+
+* Fehlermeldungen der DHL Parcel API werden jetzt auch angezeigt, wenn DHL die Fehlerbeschreibung verschachtelt in einem `status`-Objekt zurückgibt (z. B. bei ungültigen Druckeinstellungen), statt nur eine allgemeine Fehlermeldung anzuzeigen.
+
+### en
+
+**New features and improvements:**
+
+* Customs tariff numbers can now be maintained per destination country, either on the individual product or via bulk edit. When creating shipments, the customs tariff number matching the destination country of the shipment is used, with the default customs tariff number as fallback.
+* The Pickware AI chat can now read and write the filter of an open administration list.
+
+**Bug fixes:**
+
+* Error messages from the DHL Parcel API are now shown even when DHL nests the error detail inside a `status` object (e.g. for invalid print settings errors), instead of only showing a generic error message.
+
+
+## 3.16.2
+
+### de
+
+**Fehlerbehebungen:**
+
+* Die Einstellungsseite zeigt jetzt zuverlässig alle Konfigurationsfelder beim ersten Öffnen an.
+* Zollwerte für Stücklistenartikel auf Exportdokumenten werden jetzt korrekt berechnet, wenn der Fremdwährungspreis des Artikels an die Standardwährung gekoppelt ist.
+* Die Vorschau der verfügbaren Variablen in der E-Mail-Template-Konfiguration lädt jetzt zuverlässig.
+
+### en
+
+**Bug fixes:**
+
+* The settings page now reliably displays all configuration fields on first open.
+* Customs values for product set items on export documents are now calculated correctly when the item's foreign currency price is coupled to the default currency.
+* The preview of available variables in the email template configuration now loads reliably.
+
+
+## 3.16.1
+
+### de
+
+**Fehlerbehebungen:**
+
+* Versand-Tagesabschlüsse können nun auch von Benutzern ohne Administrator-Rolle erstellt werden, sofern sie das Bestellungen-Recht „Erstellen“ besitzen.
+
+### en
+
+**Bug fixes:**
+
+* Shipping end-of-day reports can now be created by non-admin users that have the "create orders" permission.
+
+
+## 3.16.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Neue Funktion: Eine neue Schaltfläche „Zum Helpcenter" in der Konfiguration öffnet direkt den passenden Hilfe-Artikel.
+
+**Fehlerbehebungen:**
+
+* DHL-Authentifizierungsfehler werden in der Administration jetzt mit einer verständlichen, handlungsorientierten Meldung angezeigt.
+
+### en
+
+**New features and improvements:**
+
+* New feature: A new "Go to Help Center" button in the configuration opens the matching help article directly.
+
+**Bug fixes:**
+
+* DHL authentication errors are now shown with a clear, actionable message in the administration.
+
+
+## 3.15.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Funktionen können jetzt schrittweise über Rollout-Feature-Flags ausgerollt und bei Bedarf wieder zurückgenommen werden.
+
+### en
+
+**New features and improvements:**
+
+* Features can now be rolled out gradually via rollout feature flags and rolled back again when needed.
+
+
+## 3.14.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Pro Versandart kann jetzt eingestellt werden, dass immer das Fallback-Paketgewicht anstatt des berechneten Paketgewichts verwendet wird.
+
+**Fehlerbehebungen:**
+
+* Verbessert die Kompatibilität zu Shopware 6.7 Versionen unter Version 6.7.5.0.
+
+### en
+
+**New features and improvements:**
+
+* It is now possible to configure per shipping method that the fallback parcel weight is always used instead of the calculated parcel weight.
+
+**Bug fixes:**
+
+* Improves the compatibility with Shopware 6.7 versions below version 6.7.5.0.
+
+
+## 3.13.4
+
+### de
+
+**Fehlerbehebungen:**
+
+* Verbessert die Stabilität des Plugins.
+
+### en
+
+**Bug fixes:**
+
+* Improves the stability of the plugin.
+
+
+## 3.13.3
+
+### de
+
+**Fehlerbehebungen:**
+
+* DHL Wunschzustellung und Paketshop-Suche funktionieren jetzt zuverlässiger in mehrsprachigen Shops.
+* Die Eingabegruppen Wunschtag, Wunschort, Wunschnachbar und Keine Nachbarschaftszustellung im DHL-Wunschpaket-Formular folgen jetzt der Shopware-Formularstruktur. Bestehende Theme-Anpassungen oder Styles für dieses Formular können dadurch anders greifen.
+
+### en
+
+**Bug fixes:**
+
+* DHL preferred delivery and location finder now work more reliably in multilingual shops.
+* The preferred day, preferred location, preferred neighbour, and no neighbour delivery input groups in the DHL preferred delivery form now follow the Shopware form structure. Existing theme customizations or styles for this form may therefore apply differently.
+
+
+## 3.13.2
+
+### de
+
+**Fehlerbehebungen:**
+
+* Das Pluginupdate funktioniert nun wieder.
+
+### en
+
+**Bug fixes:**
+
+* The plugin update works again.
+
+
+## 3.13.1
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Bestellnummern im Fehlerdialog der Mehrfach-Versandetikettenerstellung können jetzt angeklickt werden, um die betroffene Bestellung direkt in einem neuen Tab zu öffnen.
+* Im Flow Builder steht jetzt die neue Aktion „Retourenetikett erstellen“ zur Verfügung.
+* Im Flow Builder steht jetzt die neue Aktion „Versandlabel erstellen“ zur Verfügung.
+* Pickware E-Mail-Vorlagen können jetzt in der Shopware-Administration auf ihren Standardinhalt zurückgesetzt werden.
+
+**Fehlerbehebungen:**
+
+* Überschreibungen des Einzelzollwerts einer Position werden jetzt korrekt übernommen, wenn ein Versandetikett in der Administration für eine Bestellung erstellt wird.
+* Das Modal zur Versandetikettenerstellung öffnet sich jetzt zuverlässig, wenn die Aktion mehrfach nacheinander aus der Bestellübersicht gestartet wird.
+* Die Anzahl der Versandetiketten im Bestellungs-Tab aktualisiert sich jetzt zuverlässig beim Wechsel zwischen Bestellungen (z. B. über die Omnisearch).
+* Das Storefront-Plugin für DHL-Adressformulare ist jetzt mit Shopware 6.5+ (Bootstrap 5 ohne jQuery) kompatibel.
+* Verbessert die Stabilität des Plugins.
+
+### en
+
+**New features and improvements:**
+
+* Order numbers in the bulk shipping label creation error modal can now be clicked to open the affected order directly in a new tab.
+* The new action "Create return label" is now available in the Flow Builder.
+* The new action "Create shipping label" is now available in the Flow Builder.
+* Pickware email templates can now be restored to their default content in the Shopware administration.
+
+**Bug fixes:**
+
+* Overrides of the individual customs value of a line item are now correctly applied when creating a shipping label for an order in the administration.
+* The shipping label creation modal now opens reliably when the action is triggered multiple times in a row from the order overview.
+* The shipping label count in the order tab now updates reliably when switching between orders (e.g. via omnisearch).
+* The storefront plugin for DHL address forms is now compatible with Shopware 6.5+ (Bootstrap 5 without jQuery).
+* Improves the stability of the plugin.
+
+
+## 3.13.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Bestellnummern im Fehlerdialog der Mehrfach-Versandetikettenerstellung können jetzt angeklickt werden, um die betroffene Bestellung direkt in einem neuen Tab zu öffnen.
+* Im Flow Builder steht jetzt die neue Aktion „Retourenetikett erstellen“ zur Verfügung.
+* Im Flow Builder steht jetzt die neue Aktion „Versandlabel erstellen“ zur Verfügung.
+* Pickware E-Mail-Vorlagen können jetzt in der Shopware-Administration auf ihren Standardinhalt zurückgesetzt werden.
+
+**Fehlerbehebungen:**
+
+* Überschreibungen des Einzelzollwerts einer Position werden jetzt korrekt übernommen, wenn ein Versandetikett in der Administration für eine Bestellung erstellt wird.
+* Das Modal zur Versandetikettenerstellung öffnet sich jetzt zuverlässig, wenn die Aktion mehrfach nacheinander aus der Bestellübersicht gestartet wird.
+* Die Anzahl der Versandetiketten im Bestellungs-Tab aktualisiert sich jetzt zuverlässig beim Wechsel zwischen Bestellungen (z. B. über die Omnisearch).
+* Das Storefront-Plugin für DHL-Adressformulare ist jetzt mit Shopware 6.5+ (Bootstrap 5 ohne jQuery) kompatibel.
+
+### en
+
+**New features and improvements:**
+
+* Order numbers in the bulk shipping label creation error modal can now be clicked to open the affected order directly in a new tab.
+* The new action "Create return label" is now available in the Flow Builder.
+* The new action "Create shipping label" is now available in the Flow Builder.
+* Pickware email templates can now be restored to their default content in the Shopware administration.
+
+**Bug fixes:**
+
+* Overrides of the individual customs value of a line item are now correctly applied when creating a shipping label for an order in the administration.
+* The shipping label creation modal now opens reliably when the action is triggered multiple times in a row from the order overview.
+* The shipping label count in the order tab now updates reliably when switching between orders (e.g. via omnisearch).
+* The storefront plugin for DHL address forms is now compatible with Shopware 6.5+ (Bootstrap 5 without jQuery).
+
+
+## 3.12.0
+
+### de
+
+**Fehlerbehebungen:**
+
+* Verbessert die Stabilität des Plugins.
+
+### en
+
+**Bug fixes:**
+
+* Improves the stability of the plugin.
+
+
+## 3.11.4
+
+### de
+
+**Fehlerbehebungen:**
+
+* Verbessert die Stabilität des Plugins.
+
+### en
+
+**Bug fixes:**
+
+* Improves the stability of the plugin.
+
+
+## 3.11.3
+
+### de
+
+**Fehlerbehebungen:**
+
+* Die Versandkonfiguration funktioniert jetzt zuverlässiger beim Wechsel zwischen verschiedenen Versandprodukten.
+
+### en
+
+**Bug fixes:**
+
+* The shipping configuration now works more reliably when switching between different shipping products.
+
+
+## 3.11.2
+
+### de
+
+**Fehlerbehebungen:**
+
+* Verbessert die Stabilität des Plugins.
+
+### en
+
+**Bug fixes:**
+
+* Improves the stability of the plugin.
+
+
+## 3.11.1
+
+### de
+
+**Fehlerbehebungen:**
+
+* Das Herunterladen von Versandetiketten funktioniert jetzt auch zuverlässig, wenn die Paketreferenz Sonderzeichen enthält.
+* Der Fallback-Zollwert wird beim Erstellen von Zolldokumenten für Bestellungen in Fremdwährung nun mit dem konfigurierten Umrechnungskurs in die Bestellwährung umgerechnet.
+* Bei Packstationen wird keine Postnummer mehr automatisch als Fallback ergänzt, wenn sie nicht angegeben wurde.
+
+### en
+
+**Bug fixes:**
+
+* Downloading shipping labels now works reliably even when the parcel reference contains special characters.
+* When creating customs documents for orders in foreign currencies, the fallback customs value in the default currency is now converted into the order currency using the configured exchange rate.
+* For Packstations, no post number is automatically added as a fallback when it is missing.
+
+
+## 3.11.0
+
+### de
+
+**Neue Funktionen und Verbesserungen:**
+
+* Beim DHL Ident-Check werden Name und Geburtsdatum jetzt automatisch aus den Kundendaten vorausgefüllt.
+
+**Fehlerbehebungen:**
+
+* Die Berechnung des Gesamtgewichtes eines Pakets funktioniert jetzt wieder, wenn Produkte mit einem Gewicht von 0,00 kg enthalten sind.
+* In Shopware 6.7 kann die Karte zum Wählen von Packstationen, Postfilialen und Paketshops nun auch beim Ändern der Lieferadresse angezeigt werden.
+
+### en
+
+**New features and improvements:**
+
+* For the DHL Ident-Check, name and date of birth are now automatically pre-filled from the customer data.
+
+**Bug fixes:**
+
+* The calculation of a package's total weight now works correctly again when products with a weight of 0.00 kg are included.
+* In Shopware 6.7, the map for selecting Packstations, post offices, and parcel shops can now also be displayed when changing the delivery address.
+
+
 ## 3.10.2
 
 ### de

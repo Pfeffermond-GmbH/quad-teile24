@@ -13,6 +13,7 @@ namespace Pickware\ApiErrorHandlingBundle\JsonApiErrorTranslating;
 
 use Exception;
 use Pickware\DalBundle\EntityManager;
+use Pickware\HttpUtils\JsonApi\LocalizableJsonApiError;
 use Pickware\PhpStandardLibrary\Json\Json;
 use Pickware\ShopwareExtensionsBundle\Context\ContextExtension;
 use Psr\Log\LoggerInterface;
@@ -51,9 +52,14 @@ class AdminApiJsonApiErrorExceptionLocalization implements EventSubscriberInterf
             return;
         }
 
+        $responseContent = $response->getContent();
+        if ($responseContent === false || $responseContent === '') {
+            return;
+        }
+
         // We catch the error because we don't want to obfuscate the original error
         try {
-            $content = Json::decodeToArray($response->getContent());
+            $content = Json::decodeToArray($responseContent);
         } catch (Exception $error) {
             $this->logger->error(
                 sprintf(
@@ -61,7 +67,7 @@ class AdminApiJsonApiErrorExceptionLocalization implements EventSubscriberInterf
                     self::class,
                 ),
                 [
-                    'responseContent' => $response->getContent(),
+                    'responseContent' => $responseContent,
                     'caughtException' => $error,
                 ],
             );

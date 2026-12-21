@@ -37,7 +37,8 @@
                         "contentJS": {
                             "label": "JS"
                         }
-                    }
+                    },
+                    "readOnlyInfo": "Keine ausreichenden Benutzerrechte zum Bearbeiten dieses Elements. Erforderlich ist die Berechtigung „Twig-Code-Element bearbeiten“ (Zenit)."
                 }
             }
         }

@@ -9,7 +9,8 @@
 
     {% set elemClasses = [
         'hover-image-' ~ config.imageHover.value,
-        config.searchLarge.value ? 'has-form-control-lg' : null
+        config.searchLarge.value ? 'has-form-control-lg' : null,
+        config.shadow.value|default('none') != 'none' ? 'cms-element-shadow-' ~ config.shadow.value : null
     ] | filter(item => item is not null) %}
 
     {% set contentBeforeClasses = [
@@ -71,6 +72,10 @@
     {% else %}
         {% set contentStyles = config.contentMinWidth.value ? contentStyles|merge({ width: config.contentMinWidth.value }) : contentStyles %}
         {% set contentStyles = config.contentMaxWidth.value ? contentStyles|merge({ 'max-width': config.contentMaxWidth.value }) : contentStyles %}
+    {% endif %}
+
+    {% if not config.contentMinWidth.value %}
+        {% set contentStyles = contentStyles|merge({ 'min-width': config.contentMaxWidth.value ? 'min(20rem, ' ~ config.contentMaxWidth.value ~ ', 100%)' : 'min(20rem, 100%)' }) %}
     {% endif %}
 
     {% set searchStyles = {
@@ -205,7 +210,7 @@
                                                 loading: loading
                                             } %}
 
-                                            {% if element.config.useFetchPriority and element.data.media.getMediaType().getName() != 'VIDEO' %}
+                                            {% if element.config.useFetchPriority.value and element.data.media.getMediaType().getName() != 'VIDEO' %}
                                                 {% set attributes = attributes|merge({'fetchpriority': 'high'}) %}
                                             {% endif %}
 
@@ -277,14 +282,9 @@
 
                                                         {% block zen_element_search_banner_category_filter_wrapper %}
                                                             {% if theme_config('zen-search-category-filter') %}
-                                                                {% set categories = getCategoryById(context.saleschannel.navigationCategoryId, context, {
-                                                                    removeHiddenCategories: true,
-                                                                    loadFirstLevelOnly: true
-                                                                }) %}
-
                                                                 {% sw_include '@Storefront/storefront/component/search/zen-category-filter.html.twig' with {
                                                                     position: 'cms',
-                                                                    categories: categories
+                                                                    entryPointId: context.saleschannel.navigationCategoryId
                                                                 } %}
                                                             {% endif %}
                                                         {% endblock %}

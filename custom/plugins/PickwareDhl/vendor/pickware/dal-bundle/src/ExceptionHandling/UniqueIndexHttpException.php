@@ -12,15 +12,17 @@ declare(strict_types=1);
 namespace Pickware\DalBundle\ExceptionHandling;
 
 use Exception;
-use Pickware\ApiErrorHandlingBundle\ControllerExceptionHandling\ApiControllerHandlable;
-use Pickware\ApiErrorHandlingBundle\JsonApiErrorTranslating\LocalizableJsonApiError;
+use Pickware\HttpUtils\JsonApi\ApiControllerHandlable;
 use Pickware\HttpUtils\JsonApi\JsonApiError;
 use Pickware\HttpUtils\JsonApi\JsonApiErrors;
 use Pickware\HttpUtils\JsonApi\JsonApiErrorsSerializable;
+use Pickware\HttpUtils\JsonApi\LocalizableJsonApiError;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\WithHttpStatus;
 use Throwable;
 
+#[WithHttpStatus(Response::HTTP_BAD_REQUEST)]
 class UniqueIndexHttpException extends Exception implements ApiControllerHandlable, JsonApiErrorsSerializable
 {
     private readonly JsonApiErrors $jsonApiErrors;
@@ -49,7 +51,7 @@ class UniqueIndexHttpException extends Exception implements ApiControllerHandlab
 
     public static function create(
         UniqueIndexExceptionMapping $uniqueIndexExceptionMapping,
-        Exception $previousException,
+        Throwable $previousException,
     ): self {
         return new self(
             new LocalizableJsonApiError([
@@ -74,6 +76,33 @@ class UniqueIndexHttpException extends Exception implements ApiControllerHandlab
                     'index' => $uniqueIndexExceptionMapping->getUniqueIndexName(),
                     'entity' => $uniqueIndexExceptionMapping->getEntityName(),
                     'fields' => $uniqueIndexExceptionMapping->getFields(),
+                ],
+            ]),
+            $previousException,
+        );
+    }
+
+    /**
+     * @param string $primaryKeyIdentifier e.g. "pickware_wms_picking_process.PRIMARY"
+     */
+    public static function createForPrimaryKeyConstraintViolation(
+        string $primaryKeyIdentifier,
+        Throwable $previousException,
+    ): self {
+        return new self(
+            new LocalizableJsonApiError([
+                'detail' => [
+                    'en' => sprintf(
+                        'Entry could not be written. Primary key constraint violation for key "%s".',
+                        $primaryKeyIdentifier,
+                    ),
+                    'de' => sprintf(
+                        'Eintrag konnte nicht gespeichert werden. Primärschlüsselverletzung für Schlüssel "%s".',
+                        $primaryKeyIdentifier,
+                    ),
+                ],
+                'meta' => [
+                    'primaryKeyIdentifier' => $primaryKeyIdentifier,
                 ],
             ]),
             $previousException,

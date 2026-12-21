@@ -13,6 +13,9 @@ namespace Pickware\InstallationLibrary\Country;
 
 class Country
 {
+    /**
+     * @param array<string, string> $translatedNames
+     */
     public function __construct(
         private readonly array $translatedNames,
         private readonly string $iso2,
@@ -20,6 +23,9 @@ class Country
         private readonly int $position = 10,
     ) {}
 
+    /**
+     * @return array<string, string>
+     */
     public function getTranslatesName(): array
     {
         return $this->translatedNames;

@@ -47,9 +47,14 @@
                             "elementBorderRadiusTopLeft": "Oben links",
                             "elementBorderRadiusTopRight": "Oben rechts",
                             "elementBorderRadiusBottomRight": "Unten rechts",
-                            "elementBorderRadiusBottomLeft": "Unten links"
+                            "elementBorderRadiusBottomLeft": "Unten links",
+                            "lazyLoading": "Lazy Loading",
+                            "lazyLoadingHelpText": "<b>Vererbt</b><br>Du findest die Einstellung unter \"Erweiterungen\" > \"Meine Erweiterungen\" > Tab: \"Themes\" > \"Konfigurieren\" > \"Nicht sichtbare Bilder aufschieben\"<br><br><b>eager</b><br>Lädt die Bilder sofort, unabhängig davon, ob sie sich derzeit im sichtbaren Viewport befinden oder nicht.<br><br><b>lazy</b><br>Verzögert das Laden der Bilder, bis sie einen vom Browser berechneten Abstand zum Viewport erreichen. Bilder in ausgeblendeten Bereichen werden nicht geladen.<br><br><b>Einschränkungen</b><br>Der Shopware-Slider basiert auf der Bibliothek \"tiny-slider\", die Höhe und Position der Slides anhand der geladenen Bilder berechnet. Deshalb werden die Bilder in folgenden Fällen immer sofort geladen:<br>- Anzeigemodus \"Original\" und \"Feste Höhe\": Die Höhe des Sliders ergibt sich aus den Bildern.<br>- Achse \"Vertikal\": Der Slider wartet, bis alle Bilder geladen sind.<br>- Modus \"Galerie\": Die Bilder würden erst beim Einblenden geladen.<br>- Bilder mit \"Hohe Ladepriorität\".",
+                            "lazyLoadingInfoTitle": "Lazy Loading nur eingeschränkt verfügbar",
+                            "lazyLoadingInfo": "Lazy Loading wirkt wegen des zugrunde liegenden \"tiny-slider\" nur bei Anzeigemodus \"Zugeschnitten\", Modus \"Karussell\" und Achse \"Horizontal\". Details findest du im Hilfe-Tooltip der Einstellung."
                         },
                         "options": {
+                            "inherit": "Vererbt aus Konfiguration",
                             "horizontal": "Horizontal",
                             "vertical": "Vertikal",
                             "carousel": "Karussell",
@@ -117,6 +122,7 @@
                             "textMarginLeft": "Links",
                             "verticalImageAlign": "Vertikale Bildausrichtung",
                             "horizontalImageAlign": "Horizontale Bildausrichtung",
+                            "imageAlignHelpText": "Nur im Anzeigemodus \"cover\" verfügbar.",
                             "overlay": "Hintergrundbild mit Farbe überlagern",
                             "overlayColor": "Farbe",
                             "overlayOpacity": "Sichtbarkeit (%)",

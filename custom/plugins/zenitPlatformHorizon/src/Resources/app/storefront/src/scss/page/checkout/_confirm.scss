@@ -2,3 +2,22 @@
 .confirm-address-billing {
     margin-bottom: $spacer;
 }
+
+.confirm-main-header-wrapper,
+.cart-main-header-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacer-sm;
+    margin-bottom: $spacer-lg;
+}
+
+.confirm-main-header,
+.cart-main-header {
+    margin-bottom: 0;
+}
+
+// item count pill
+.zen-item-count-badge {
+    @include zen-count-pill;
+}

@@ -15,6 +15,12 @@ use BackedEnum;
 use Throwable;
 use UnitEnum;
 
+// We don't want to add a dependency to shopware/core here just for the Uuid class, so allow native bin2hex
+// phpcs:disable ShopwarePlugins.Functions.NativeHexBinConversion.NoBin2Hex
+
+/**
+ * @return array<string, mixed>
+ */
 function convertExceptionToArray(Throwable $exception): array
 {
     $details = [
@@ -34,6 +40,10 @@ function convertExceptionToArray(Throwable $exception): array
     return $details;
 }
 
+/**
+ * @param array<mixed> $array
+ * @return array<mixed>
+ */
 function escapeStringsInStacktrace(array $array): array
 {
     foreach ($array as $key => $value) {

@@ -1,0 +1,131 @@
+/*
+Category listing slider
+==============================================
+Styles for the category listing cms element slider,
+based on "base-slider" component and "tiny-slider" (https://github.com/ganlanyuan/tiny-slider)
+*/
+
+.category-listing-slider {
+    // prevents the shadow of the product box from being cut off
+    margin: calc(var(--#{$prefix}gutter-x) * -1);
+    padding: var(--#{$prefix}gutter-x);
+
+    &.js-slider-initialized {
+        .category-listing-slider-container {
+            margin-inline: 0;
+        }
+
+        .cms-category-listing-col {
+            padding-inline: 0;
+        }
+
+        .category-listing-slider-controls-container {
+            display: block;
+        }
+    }
+
+    $viewports: xs, sm, md, lg, xl, xxl;
+    @each $viewport in $viewports {
+        @include media-breakpoint-only($viewport) {
+            &.has-slider-#{$viewport} {
+                .cms-category-listing-col {
+                    width: calc(100% / var(--#{$zen-prefix}slider-items-#{$viewport}))
+                }
+
+                .category-listing-slider-container {
+                    flex-wrap: nowrap; // improves loading
+                }
+            }
+
+            &.has-slider-fractional-items-#{$viewport} {
+                margin-right: 0;
+            }
+        }
+    }
+
+    // prevents box shadow and borders from being visible on inactive slides.
+    .tns-item {
+        &:not(.tns-slide-active) {
+            padding-inline: 1px;
+            box-shadow: none;
+        }
+    }
+}
+
+.category-listing-slider-controls-prev {
+    left: max(.25rem, .25rem + calc(var(--#{$prefix}gutter-x) - (var(--#{$zen-prefix}block-container-padding-left, #{$zen-grid-gutter-single-width}) * .5)));
+
+    &.is-nav-prev-inside {
+        left: max(.25rem, .25rem + var(--#{$prefix}gutter-x));
+    }
+}
+
+.category-listing-slider-controls-next {
+    right: max(.25rem, .25rem + calc(var(--#{$prefix}gutter-x) - (var(--#{$zen-prefix}block-container-padding-right, #{$zen-grid-gutter-single-width}) * .5)));
+
+    &.is-nav-next-inside {
+        right: max(.25rem, .25rem + var(--#{$prefix}gutter-x));
+    }
+}
+
+.category-listing-slider-controls-container {
+    display: none;
+
+    .category-listing-slider-controls-prev,
+    .category-listing-slider-controls-next {
+        --#{$zen-prefix}slider-controls-shadow-color: #{$zen-category-listing-slider-controls-bg};
+        --#{$zen-prefix}slider-controls-shadow-hover-color: #{$zen-category-listing-slider-controls-hover-bg};
+
+        background: $zen-category-listing-slider-controls-bg;
+
+        @if is-transparent($zen-category-listing-slider-controls-bg) {
+            &::after {
+                display: none;
+            }
+        }
+
+        .icon {
+            color: $zen-category-listing-slider-controls-color;
+        }
+
+        &:hover {
+            background: $zen-category-listing-slider-controls-hover-bg;
+
+            .icon {
+                color: $zen-category-listing-slider-controls-hover-color;
+            }
+        }
+    }
+}
+
+@if $zen-category-listing-slider-controls-show-hover == 1 {
+    @include media-breakpoint-up(xl) {
+        .category-listing-slider {
+            .category-listing-slider-controls-prev {
+                opacity: 0;
+                visibility: hidden;
+                transform: translate3d(-100%,-50%,0);
+            }
+
+            .category-listing-slider-controls-next {
+                opacity: 0;
+                visibility: hidden;
+                transform: translate3d(100%,-50%,0);
+            }
+
+            &:hover {
+                .category-listing-slider-controls-prev {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translate3d(0,-50%,0);
+                }
+
+                .category-listing-slider-controls-next {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translate3d(0,-50%,0);
+                }
+            }
+        }
+    }
+}

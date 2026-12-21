@@ -1,0 +1,23 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Pickware\DocumentBundle\:
+    resource: '../../'
+    exclude:
+      - '../../**/*Collection.php'
+      - '../../**/*Entity.php'
+      - '../../**/*Error.php'
+      - '../../**/*Exception.php'
+      - '../../**/*Message.php'
+      - '../../**/*.unit.php'
+      - '../../**/*.integration.php'
+      - '../../Administration/'
+      - '../../Installation/'
+      - '../../Migration/'
+      - '../../MigrationOldNamespace/'
+      - '../../PickwareDocumentBundle.php'
+
+  Pickware\DocumentBundle\Installation\DocumentFileSizeMigrator:
+    public: true

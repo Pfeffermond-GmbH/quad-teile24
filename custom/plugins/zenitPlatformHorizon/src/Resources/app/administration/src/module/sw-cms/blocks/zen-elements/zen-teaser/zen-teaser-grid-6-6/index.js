@@ -3,7 +3,7 @@ import './preview';
 
 Shopware.Service('cmsService').registerCmsBlock({
     name: 'zen-teaser-grid-6-6',
-    label: 'sw-cms.blocks.zen-teaser-grid-6-6.label',
+    label: 'sw-cms.blocks.zenTeaser.zen-teaser-grid-6-6.label',
     category: 'blockCategoryZenHorizonElements',
     component: 'sw-cms-block-zen-teaser-grid-6-6',
     previewComponent: 'sw-cms-preview-zen-teaser-grid-6-6',
@@ -20,7 +20,7 @@ Shopware.Service('cmsService').registerCmsBlock({
             default: {
                 data: {
                     media: {
-                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview_one_large.webp',
+                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview-large-5.webp',
                         source: 'default',
                     }
                 }
@@ -31,7 +31,7 @@ Shopware.Service('cmsService').registerCmsBlock({
             default: {
                 data: {
                     media: {
-                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview_two_large.webp',
+                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview-large-3.webp',
                         source: 'default',
                     }
                 }

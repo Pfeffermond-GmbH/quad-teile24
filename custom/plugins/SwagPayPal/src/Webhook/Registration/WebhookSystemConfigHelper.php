@@ -12,6 +12,8 @@ use Shopware\Core\Framework\Log\Package;
 use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Swag\PayPal\Setting\Service\SettingsValidationServiceInterface;
 use Swag\PayPal\Setting\Settings;
+use Swag\PayPal\Util\Log\Log;
+use Swag\PayPal\Util\Log\LogCode;
 use Swag\PayPal\Webhook\WebhookServiceInterface;
 
 #[Package('checkout')]
@@ -63,7 +65,7 @@ class WebhookSystemConfigHelper
             }
 
             $oldDistinctSettings = $this->fetchSettings($salesChannelId);
-            if (empty($oldDistinctSettings)) {
+            if ($oldDistinctSettings === []) {
                 // Sales Channel previously had no own configuration
                 continue;
             }
@@ -74,7 +76,8 @@ class WebhookSystemConfigHelper
                 continue;
             }
 
-            if (!$this->configHasChangedSettings($newSettings, $oldActualSettings)) {
+            $isLocalEnvironment = $newSettings[Settings::IS_LOCAL_ENVIRONMENT] ?? $this->systemConfigService->getBool(Settings::IS_LOCAL_ENVIRONMENT, $salesChannelId);
+            if (!$isLocalEnvironment && !$this->configHasChangedSettings($newSettings, $oldActualSettings)) {
                 // No writing of new credentials in this Sales Channel
                 continue;
             }
@@ -84,7 +87,13 @@ class WebhookSystemConfigHelper
                 $this->webhookService->deregisterWebhook($salesChannelId);
             } catch (\Throwable $e) {
                 $errors[] = $e;
-                $this->logger->error($e->getMessage(), ['error' => $e]);
+                $webhookId = $this->systemConfigService->getString(Settings::WEBHOOK_ID, $salesChannelId);
+                $this->logger->warning('Could not remove the PayPal webhook, it stays registered at PayPal', Log::context(
+                    code: LogCode::WEBHOOK_DEREGISTRATION_FAILED,
+                    salesChannelId: $salesChannelId,
+                    webhookId: $webhookId,
+                    exception: $e,
+                ));
             }
         }
 
@@ -105,8 +114,12 @@ class WebhookSystemConfigHelper
                 $salesChannelId = null;
             }
 
+            if ($this->systemConfigService->get(Settings::IS_LOCAL_ENVIRONMENT, $salesChannelId)) {
+                continue;
+            }
+
             $newSettings = $this->fetchSettings($salesChannelId);
-            if (empty(\array_filter($newSettings))) {
+            if (\array_filter($newSettings) === []) {
                 // has no own valid configuration
                 continue;
             }
@@ -121,7 +134,11 @@ class WebhookSystemConfigHelper
                 $this->webhookService->registerWebhook($salesChannelId);
             } catch (\Throwable $e) {
                 $errors[] = $e;
-                $this->logger->error($e->getMessage(), ['error' => $e]);
+                $this->logger->error('Could not register the PayPal webhook, payment status changes only arrive through the status sync', Log::context(
+                    code: LogCode::WEBHOOK_REGISTRATION_FAILED,
+                    salesChannelId: $salesChannelId,
+                    exception: $e,
+                ));
             }
         }
 
@@ -133,7 +150,7 @@ class WebhookSystemConfigHelper
      */
     public function needsCheck(array $config): bool
     {
-        return !empty($this->filterSettings($config));
+        return $this->filterSettings($config) !== [];
     }
 
     private function fetchSettings(?string $salesChannelId, bool $inherit = false): array
@@ -154,7 +171,7 @@ class WebhookSystemConfigHelper
 
     private function configHasChangedSettings(array $newSettings, array $oldSettings): bool
     {
-        return !empty(\array_diff_assoc($this->filterSettings($newSettings), $oldSettings));
+        return \array_diff_assoc($this->filterSettings($newSettings), $oldSettings) !== [];
     }
 
     /**

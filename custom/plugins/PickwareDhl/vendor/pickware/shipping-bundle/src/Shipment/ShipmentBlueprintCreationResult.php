@@ -12,18 +12,28 @@ declare(strict_types=1);
 namespace Pickware\ShippingBundle\Shipment;
 
 use JsonSerializable;
+use Pickware\HttpUtils\JsonApi\JsonApiError;
 use Pickware\ShippingBundle\Privacy\RemovedFieldTree;
 
 class ShipmentBlueprintCreationResult implements JsonSerializable
 {
+    public const STATUS_SUCCESS = 'success';
+    public const STATUS_FAILED = 'failed';
+
+    /**
+     * @param list<JsonApiError> $errors
+     */
     public function __construct(
-        public readonly string $orderId,
+        public readonly ?string $orderId,
         public readonly ShipmentBlueprint $shipmentBlueprint,
-        public readonly string $status = 'success',
+        public readonly string $status = self::STATUS_SUCCESS,
         public readonly array $errors = [],
         public readonly ?RemovedFieldTree $removedFields = null,
     ) {}
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         return [

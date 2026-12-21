@@ -1,0 +1,12 @@
+id: ed95926d984c408f837fd2583cd15109
+version_upgrade: minor
+title:
+  de: E-Mail-Vorlage für freie Retourenetiketten
+  en: Email template for standalone return labels
+message:
+  de: Freie Retourenetiketten werden mit der Rücksendeetikett-E-Mail-Vorlage des jeweiligen Versanddienstleisters an den Kunden versendet.
+  en: Standalone return labels are sent to the customer with the return label email template of the respective carrier.
+modules:
+  - shipping-labels
+  - returns
+  - email

@@ -14,9 +14,11 @@ namespace Pickware\DalBundle;
 use Exception;
 use Pickware\HttpUtils\JsonApi\JsonApiError;
 use Pickware\HttpUtils\JsonApi\JsonApiErrorSerializable;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Throwable;
 
+/**
+ * @phpstan-import-type CriteriaEquivalent from EntityManager
+ */
 class EntityManagerException extends Exception implements JsonApiErrorSerializable
 {
     private const ERROR_CODE_NAMESPACE = 'PICKWARE_DAL_BUNDLE__ENTITY_MANAGER__';
@@ -28,11 +30,11 @@ class EntityManagerException extends Exception implements JsonApiErrorSerializab
     public function __construct(JsonApiError $jsonApiError, ?Throwable $previous = null)
     {
         $this->jsonApiError = $jsonApiError;
-        parent::__construct($jsonApiError->getDetail());
+        parent::__construct($jsonApiError->getDetail(), 0, $previous);
     }
 
     /**
-     * @param array|Criteria $criteria
+     * @param CriteriaEquivalent $criteria
      */
     public static function entityWithCriteriaNotFound(string $entityDefinitionClassName, $criteria): self
     {

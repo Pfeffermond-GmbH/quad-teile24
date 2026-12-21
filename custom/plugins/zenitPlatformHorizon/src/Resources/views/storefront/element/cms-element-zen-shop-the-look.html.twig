@@ -1,0 +1,167 @@
+{% block zen_element_shop_the_look %}
+    {% set config = element.fieldConfig.elements %}
+    {% set media = element.data.media %}
+    {% set products = element.data.products %}
+
+    {% if media.url %}
+        {% set customClasses = config.customClasses.value %}
+        {% set displayMode = config.displayMode.value|default('standard') %}
+        {% set headlineTag = config.headlineTag.value in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div'] ? config.headlineTag.value : 'h2' %}
+
+        {% set loading = 'eager' %}
+        {% if (config.lazyLoading.value == 'inherit' and config('zenitPlatformHorizon.config.lazyloading')) or config.lazyLoading.value == 'lazy' %}
+            {% set loading = 'lazy' %}
+        {% endif %}
+
+        {% set commonBorderRadius = config.imageBorderRadius.value ? config.imageBorderRadiusTopLeft.value ~ ' ' ~ config.imageBorderRadiusTopRight.value ~ ' ' ~ config.imageBorderRadiusBottomRight.value ~ ' ' ~ config.imageBorderRadiusBottomLeft.value : null %}
+
+        {% set isImageRight = config.imagePosition.value == 'right' %}
+
+        {% set elemClasses = [
+            'is-image-' ~ (isImageRight ? 'right' : 'left'),
+            'is-ratio-' ~ (config.columnRatio.value in ['60-40', '40-60'] ? config.columnRatio.value : '50-50'),
+            'is-text-' ~ (config.textAlign.value in ['center', 'right'] ? config.textAlign.value : 'left'),
+            config.shadow.value|default('none') != 'none' ? 'cms-element-shadow-' ~ config.shadow.value : null
+        ]|filter(item => item is not null) %}
+
+        {% set imageStyles = {
+            '--zen-cms-hotspot-size': config.hotspotSize.value,
+            '--zen-cms-hotspot-color': config.hotspotColor.value,
+            '--zen-cms-hotspot-icon-color': config.hotspotIconColor.value,
+            '--zen-cms-element-border-radius': commonBorderRadius,
+            'min-height': displayMode == 'cover' ? config.minHeight.value : null
+        }|filter(item => item is not null and item is not same as('')) %}
+
+        {% set imgStyles = {
+            'object-position': displayMode == 'cover' ? config.horizontalImageAlign.value|default('center') ~ ' ' ~ config.verticalImageAlign.value|default('center') : null
+        }|filter(item => item is not null) %}
+
+        {% set imageAttributes = {
+            alt: config.isDecorative.value ? '' : media.translated.alt|default(''),
+            title: config.isDecorative.value ? '' : media.translated.title|default(''),
+            loading: loading
+        } %}
+
+        {% if config.useFetchPriority.value %}
+            {% set imageAttributes = imageAttributes|merge({ fetchpriority: 'high' }) %}
+        {% endif %}
+
+        {# ... @zenit - slider options of this element, without autoplay and always with the default slider style #}
+        {% set shopTheLookSliderConfig = {
+            title: { value: null },
+            displayMode: config.sliderDisplayMode,
+            boxLayout: config.sliderBoxLayout,
+            sliderStyle: { value: 'default' },
+            elMinWidth: config.sliderElMinWidth,
+            border: config.sliderBorder,
+            navigationArrows: config.sliderNavigationArrows,
+            speed: config.sliderSpeed,
+            rotate: { value: false },
+            autoplayTimeout: { value: 5000 },
+            verticalAlign: { value: null }
+        } %}
+
+        {% set shopTheLookOptions = {
+            productIds: products ? products.keys|default([]) : []
+        } %}
+
+        {% block zen_element_shop_the_look_element %}
+            <div id="cms-element-{{ element.type }}-{{ element.id }}"
+                 class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }} {{ elemClasses|join(' ') }} {{ customClasses }}">
+
+                {% block zen_element_shop_the_look_style %}
+                    <style>
+                        {% if imageStyles %}
+                            .cms-element-{{ element.type }}-{{ element.id }} .cms-shop-the-look-image {
+                                {% for property, value in imageStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        {% endif %}
+
+                        {% if imgStyles %}
+                            .cms-element-{{ element.type }}-{{ element.id }} .zen-hotspot-image {
+                                {% for property, value in imgStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        {% endif %}
+                    </style>
+                {% endblock %}
+
+                {% block zen_element_shop_the_look_inner %}
+                    <div class="cms-shop-the-look"
+                         data-zen-shop-the-look="true"
+                         data-zen-shop-the-look-options="{{ shopTheLookOptions|json_encode }}">
+
+                        {% block zen_element_shop_the_look_intro %}
+                            {# ... @zenit - before the image, on small screens the texts are above everything #}
+                            {% if config.headline.value or config.description.value %}
+                                <div class="cms-shop-the-look-intro">
+                                    {% block zen_element_shop_the_look_headline %}
+                                        {% if config.headline.value %}
+                                            <{{ headlineTag }} class="cms-shop-the-look-headline">{{ config.headline.value }}</{{ headlineTag }}>
+                                        {% endif %}
+                                    {% endblock %}
+
+                                    {% block zen_element_shop_the_look_description %}
+                                        {% if config.description.value %}
+                                            <div class="cms-shop-the-look-description">
+                                                {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                                                    content: config.description.value
+                                                } %}
+                                            </div>
+                                        {% endif %}
+                                    {% endblock %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+
+                        {% if not isImageRight %}
+                            {% block zen_element_shop_the_look_image %}
+                                <div class="cms-shop-the-look-image cms-element-inner is-{{ displayMode }}">
+                                    {% sw_include '@zenitPlatformHorizon/storefront/component/zen-hotspot/zen-hotspot-media.html.twig' with {
+                                        media: media,
+                                        hotspots: element.data.hotspots,
+                                        idPrefix: 'cms-element-' ~ element.id,
+                                        displayMode: displayMode,
+                                        horizontalAlign: config.horizontalImageAlign.value,
+                                        verticalAlign: config.verticalImageAlign.value,
+                                        hotspotIcon: config.hotspotIcon.value,
+                                        hotspotPulse: config.hotspotPulse.value,
+                                        imageAttributes: imageAttributes,
+                                        popoverVariant: 'label',
+                                        sizes: {
+                                            xs: '100vw',
+                                            sm: '100vw',
+                                            md: '100vw',
+                                            lg: '60vw',
+                                            xl: '60vw',
+                                            xxl: '60vw'
+                                        }
+                                    } %}
+                                </div>
+                            {% endblock %}
+                        {% endif %}
+
+                        {% block zen_element_shop_the_look_slider %}
+                            {% if products and products.count > 0 %}
+                                <div class="cms-shop-the-look-slider">
+                                    {% sw_include '@Storefront/storefront/element/cms-element-product-slider.html.twig' with {
+                                        sliderConfig: shopTheLookSliderConfig,
+                                        config: shopTheLookSliderConfig
+                                    } %}
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+
+                        {# ... @zenit - image after the slider if it is placed on the right #}
+                        {% if isImageRight %}
+                            {{ block('zen_element_shop_the_look_image') }}
+                        {% endif %}
+                    </div>
+                {% endblock %}
+            </div>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

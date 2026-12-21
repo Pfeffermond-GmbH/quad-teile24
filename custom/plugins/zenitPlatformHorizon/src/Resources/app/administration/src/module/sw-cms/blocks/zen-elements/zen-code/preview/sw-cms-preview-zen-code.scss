@@ -8,8 +8,8 @@
         display: grid;
         grid-template-columns: auto 1fr;
         align-items: stretch;
-        color: $color-gray-700;
-        background: $color-gray-100;
+        color: var(--color-text-secondary-default, $color-gray-700);
+        background: var(--color-background-tertiary-default, $color-gray-100);
         border-radius: 8px;
         padding: 16px;
 
@@ -23,13 +23,13 @@
             align-items: center;
             justify-content: center;
             margin-right: 16px;
-            color: #b3bfcc;
+            color: var(--color-text-tertiary-default, #b3bfcc);
             width: 48px;
             height: 48px;
         }
 
         .sw-cms-preview-zen-code__text_col {
-            border-left: 2px solid $color-gray-200;
+            border-left: 2px solid var(--color-border-primary-default, $color-gray-200);
             padding: 0 8px;
         }
     }
@@ -39,7 +39,7 @@
             margin: 8px 0;
             height: 0.6em;
             border-radius: 4px;
-            background-color: $color-gray-200;
+            background-color: var(--color-border-primary-default, $color-gray-200);
             width: 50%;
         }
 

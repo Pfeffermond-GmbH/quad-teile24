@@ -2,12 +2,12 @@
 
 .sw-cms-el-zen-breadcrumb {
     width: 100%;
-    background: #fff;
+    background: var(--color-background-primary-default, #fff);
     padding: 20px 20px;
 
     .sw-cms-el-zen-breadcrumb__wrapper {
         display: flex;
-        color: #b3bfcc;
+        color: var(--color-text-tertiary-default, #b3bfcc);
         gap: 5px;
 
         .sw-cms-section__sidebar & {
@@ -17,7 +17,7 @@
         .sw-cms-el-zen-breadcrumb__element {
             height: 25px;
             border-radius: 4px;
-            background-color: $color-gray-200;
+            background-color: var(--color-background-tertiary-default, $color-gray-200);
             width: 100px;
 
             &:nth-child(3) {

@@ -1,0 +1,12 @@
+id: c9b5c620629141ae849e70a4264b6971
+version_upgrade: minor
+title:
+  de: Zollnummer passend zum Zielland bei DHL
+  en: Destination-specific customs number for DHL
+message:
+  de: DHL-Exportdokumente enthalten die zum Zielland passende Zollnummer, etwa die VOEC-Nummer für Sendungen an Privatkunden in Norwegen.
+  en: DHL export documents contain the customs number that matches the destination country, such as the VOEC number for shipments to private customers in Norway.
+modules:
+  - shipping-labels
+  - customs
+  - dhl

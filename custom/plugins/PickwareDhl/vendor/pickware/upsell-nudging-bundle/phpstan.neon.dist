@@ -1,0 +1,10 @@
+includes:
+	- ../../tools/phpstan/phpstan.neon
+	- phpstan-baseline.neon
+
+parameters:
+    pickwareJsonParameterConstraints:
+        enabled: true
+    tmpDir: ../../tools/phpstan/cache/upsell-nudging-bundle
+    paths:
+        - src

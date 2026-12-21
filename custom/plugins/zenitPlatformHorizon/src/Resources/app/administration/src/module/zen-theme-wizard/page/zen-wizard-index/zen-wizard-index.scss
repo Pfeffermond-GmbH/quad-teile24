@@ -1,0 +1,944 @@
+@import "../../../../component/zen-variables";
+@import "../../../../component/zen-theme-grid";
+
+.zen-wizard-index {
+    .smart-bar__header h2 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        img {
+            display: block;
+            flex: none;
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+    }
+
+    .zen-wizard {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding-top: 24px;
+
+        &--steps {
+            padding-top: 0;
+        }
+
+        // keeps the page column the TOC beside it is aligned to
+        &--page {
+            max-width: $zen-page-width;
+        }
+
+        &__empty {
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        &__themes {
+            margin-top: 32px;
+        }
+
+        &__center {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        &__button-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        // Shopware's vertical step display laid out in a row
+        &__stepper {
+            display: flex;
+            align-items: flex-start;
+            margin: 0 0 32px;
+
+            .sw-step-item {
+                flex: 1 1 0;
+                flex-direction: column;
+                gap: 8px;
+                height: auto;
+                margin: 0;
+                cursor: pointer;
+
+                &::before {
+                    top: calc(var(--scale-size-32) / 2 - 1.5px);
+                    right: calc(50% + var(--scale-size-32) / 2 + 8px);
+                    left: calc(-50% + var(--scale-size-32) / 2 + 8px);
+                    width: auto;
+                    height: 3px;
+                }
+
+                &:focus-visible {
+                    @include zen-focus-ring;
+                    border-radius: 8px;
+                }
+            }
+
+            .sw-step-item__description {
+                padding-left: 0;
+                text-align: center;
+            }
+
+            @media (max-width: 1100px) {
+                .sw-step-item:not(.sw-step-item--active) .sw-step-item__description {
+                    display: none;
+                }
+            }
+        }
+
+        &__card {
+            padding: 28px;
+            @include zen-card(20px);
+
+            @media (min-width: 1101px) {
+                display: flex;
+                flex-direction: column;
+                height: calc(100vh - 380px);
+                min-height: 480px;
+                overflow-y: auto;
+            }
+
+            &--split {
+                padding: 0;
+                overflow: hidden;
+            }
+        }
+
+        &__head {
+            margin-bottom: 24px;
+        }
+
+        &__title {
+            display: block;
+            margin: 0 0 8px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        &__subtitle {
+            margin: 8px 0 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        &__text {
+            margin: 0;
+            color: $zen-text-secondary;
+        }
+
+        &__split {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            height: 100%;
+
+            @media (max-width: 1100px) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        &__main {
+            min-width: 0;
+            min-height: 0;
+            padding: 28px;
+            overflow-y: auto;
+        }
+
+        &__fields {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+
+            // the gap does the spacing, not the fields' own margins
+            &--stack {
+                gap: 16px;
+
+                > * {
+                    margin-bottom: 0;
+                }
+
+                .zen-wizard__subtitle {
+                    margin-top: 12px;
+                }
+
+                .zen-wizard__subtitle + .zen-wizard__text {
+                    margin-top: -8px;
+                }
+            }
+
+            // Meteor centres the banner with auto margins, which shrinks it to its text in a flex column
+            .mt-banner {
+                width: 100%;
+                margin: 12px 0 0;
+            }
+        }
+
+        &__row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0 16px;
+
+            &--two {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            @media (max-width: 700px) {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        &__preview {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-width: 0;
+            min-height: 0;
+            padding: 40px;
+            overflow: auto;
+            background: $zen-bg-soft;
+
+            // the shop mock-up brings a panel of its own
+            .zen-theme-wizard__preview {
+                // full width, otherwise the mock-up shrinks to its content and changes size with the settings
+                width: 100%;
+                height: auto;
+                padding: 0;
+                background: none;
+                overflow: visible;
+            }
+        }
+
+        &__disclaimer {
+            margin: 0;
+            color: $zen-text-secondary;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        &__nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        &__or {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 28px 0;
+            color: $zen-text-secondary;
+            font-size: 14px;
+
+            &::before,
+            &::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: $zen-border;
+            }
+        }
+
+        &__nav--end {
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        &__nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-left: auto;
+        }
+
+        &__step-count {
+            color: $zen-text-secondary;
+            font-size: 14px;
+        }
+
+    }
+
+    .zen-wizard-head {
+        position: relative;
+        flex: none;
+        padding-top: 24px;
+        padding-bottom: 40px;
+
+        .zen-wizard-intro {
+            margin-bottom: 0;
+        }
+    }
+
+    .zen-wizard-toolbar {
+        position: absolute;
+        top: 24px;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        @media (max-width: 900px) {
+            position: static;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+    }
+
+    .zen-wizard-preset__footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px 16px;
+        margin-bottom: 24px;
+    }
+
+    .zen-wizard-preset .zen-carousel__stage {
+        width: clamp(420px, min(calc((100vh - 600px) * 1.6), 70vw), 1100px);
+    }
+
+    .zen-wizard-gallery {
+        display: grid;
+        flex: 1;
+        grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+        gap: 14px;
+        min-height: 0;
+        padding: 14px;
+        overflow: hidden;
+        border-radius: inherit;
+
+        &__media {
+            display: grid;
+            gap: 6px;
+            min-height: 0;
+            min-width: 0;
+
+            &.is-slider,
+            &.is-scroller {
+                grid-template-columns: 17% minmax(0, 1fr);
+            }
+
+            &.is-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-auto-rows: min-content;
+                align-content: start;
+            }
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        &__details {
+            display: flex;
+            flex-direction: column;
+            grid-column: 1 / -1;
+            gap: 8px;
+            padding: 6px 4px 0;
+        }
+
+        &__tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 4px;
+
+            i {
+                width: 54px;
+                height: 8px;
+                border-radius: 4px;
+                background: $zen-border-strong;
+
+                &:first-child {
+                    background: $zen-text;
+                }
+            }
+        }
+
+        &__buybox {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 7px;
+            padding-top: 4px;
+            text-align: left;
+        }
+
+        &__line {
+            display: block;
+            height: 6px;
+            border-radius: 999px;
+            background: $color-gray-200;
+
+            &.is-title {
+                height: 10px;
+                background: $color-gray-400;
+            }
+        }
+
+        &__price {
+            width: 38%;
+            height: 12px;
+            margin: 6px 0;
+            border-radius: 999px;
+            background: $color-gray-400;
+        }
+
+        &__variants {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+
+            span {
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+
+                &.is-active {
+                    box-shadow: 0 0 0 2px $zen-bg, 0 0 0 3px $zen-brand;
+                }
+            }
+
+            &--size span {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 22px;
+                height: 22px;
+                border: 1px solid $zen-border;
+                border-radius: 4px;
+                background: none;
+                box-shadow: none;
+                font-size: 9px;
+
+                &.is-active {
+                    border-color: $zen-brand;
+                    box-shadow: none;
+                    color: $zen-brand-text;
+                }
+            }
+        }
+
+        &__cart {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+        }
+
+        &__qty {
+            flex: none;
+            width: 34px;
+            height: 24px;
+            border: 1px solid $zen-border;
+            border-radius: 4px;
+        }
+
+        &__cta {
+            flex: 1;
+            height: 24px;
+            border-radius: 4px;
+            background: $zen-brand;
+        }
+
+        &__thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            overflow: hidden;
+
+            img {
+                flex: none;
+                height: auto;
+                aspect-ratio: 1;
+                opacity: 0.7;
+
+                &:first-child {
+                    opacity: 1;
+                    outline: 2px solid $zen-brand;
+                    outline-offset: -2px;
+                }
+            }
+        }
+
+        &__stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-height: 0;
+            overflow: hidden;
+
+            img {
+                flex: none;
+                height: auto;
+                aspect-ratio: 1;
+            }
+        }
+
+        &__media.is-grid img {
+            height: auto;
+            aspect-ratio: 1;
+        }
+
+        &__stage {
+            position: relative;
+            min-height: 0;
+        }
+
+        &__main {
+            aspect-ratio: auto;
+        }
+
+        &__chevron {
+            position: absolute;
+            top: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            color: $zen-text;
+            transform: translateY(-50%);
+
+            &.is-prev {
+                left: 6px;
+            }
+
+            &.is-next {
+                right: 6px;
+            }
+        }
+    }
+
+    .zen-wizard-fan {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+        margin: auto 0;
+        padding: 56px 56px 40px;
+
+        &__card {
+            position: relative;
+            z-index: 1;
+            // only the inner sides overlap, the outer cards stay inside the grid
+            margin: 0 -9%;
+
+            &:first-child {
+                margin-left: 0;
+            }
+
+            &:last-child {
+                margin-right: 0;
+            }
+            transform-origin: 50% 100%;
+            transform: translateY(var(--zen-fan-lift, 0)) rotate(var(--zen-fan-rotate, 0)) scale(var(--zen-fan-scale, 1));
+            display: flex;
+            flex-direction: column;
+            // the height follows the window, so the fan fits without scrolling
+            height: clamp(280px, calc(100vh - 560px), 440px);
+            padding: 0;
+            border: 1px solid $zen-border;
+            border-radius: 18px;
+            background: $zen-bg;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+            transition: box-shadow 0.25s ease, border-color 0.2s ease, transform 0.25s ease;
+
+            &:nth-child(2) {
+                z-index: 2;
+            }
+
+            // the outer cards sit behind until hovered
+            &:not(:nth-child(2)) {
+                --zen-fan-scale: 0.94;
+            }
+
+            &:hover,
+            &:focus-visible {
+                --zen-fan-scale: 1;
+                z-index: 3;
+                box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.3);
+            }
+
+            &:focus-visible {
+                @include zen-focus-ring(3px);
+            }
+
+            &.is-selected {
+                --zen-fan-scale: 1;
+                z-index: 3;
+                border-color: $zen-brand;
+                box-shadow: 0 0 0 2px $zen-brand;
+            }
+        }
+
+        &__badge {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        @media (max-width: 900px) {
+            grid-template-columns: 1fr;
+            gap: 56px;
+
+            &__card {
+                margin: 0;
+                transform: none;
+            }
+        }
+    }
+
+    .zen-wizard-intro {
+        max-width: 640px;
+        margin: 0 auto;
+        text-align: center;
+
+        &__title {
+            margin: 0 0 14px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        &__text {
+            margin: 0;
+            color: $zen-text-secondary;
+        }
+    }
+
+
+    .zen-wizard-collapse {
+        &__toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            border: 0;
+            background: none;
+            color: $zen-text;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+
+            &:focus-visible {
+                @include zen-focus-ring;
+                border-radius: 6px;
+            }
+        }
+
+        &__icon {
+            transition: transform 0.2s ease;
+
+            &.is-expanded {
+                transform: rotate(90deg);
+            }
+        }
+
+        &__content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 8px;
+            padding-left: 20px;
+        }
+    }
+
+    .zen-wizard-logo {
+        position: relative;
+        width: 100%;
+        max-width: 720px;
+        overflow: hidden;
+        border-radius: 14px;
+        background: $zen-bg;
+        box-shadow: -10px -8px 32px -12px rgba(0, 0, 0, 0.14);
+
+        // the bottom and the right fade into the panel colour
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        &::before {
+            inset: 40% 0 0;
+            background: linear-gradient(to bottom, transparent 0%, $zen-bg-soft 65%);
+        }
+
+        &::after {
+            inset: 0 0 0 40%;
+            background: linear-gradient(to right, transparent 0%, $zen-bg-soft 65%);
+        }
+
+        &__bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 16px;
+        }
+
+        &__dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: $zen-border-strong;
+        }
+
+        &__tab {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 10px;
+            padding: 5px 14px 5px 8px;
+            border-radius: 6px;
+            background: $color-gray-100;
+        }
+
+        &__tab-icon {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+            object-fit: contain;
+
+            &--empty {
+                background: $color-gray-200;
+            }
+        }
+
+        &__tab-title {
+            width: 70px;
+            height: 6px;
+            border-radius: 999px;
+            background: $color-gray-200;
+        }
+
+        &__header {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding: 24px 24px 24px 32px;
+        }
+
+        // a fixed height: an svg with a viewBox only has no size of its own and collapses in a flex row
+        &__logo {
+            width: auto;
+            max-width: 160px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        &__logo-empty {
+            width: 100px;
+            height: 22px;
+            border-radius: 4px;
+            background: $color-gray-200;
+        }
+
+        &__nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        &__nav-item {
+            height: 8px;
+            border-radius: 999px;
+            background: $color-gray-200;
+        }
+
+        &__body {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 220px;
+            padding: 8px 0 0 32px;
+        }
+
+        &__line {
+            height: 10px;
+            border-radius: 999px;
+            background: $color-gray-200;
+        }
+    }
+
+    .zen-wizard-type {
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+        max-width: 560px;
+        overflow: hidden;
+        border-radius: 14px;
+        background: $zen-bg;
+        box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.2);
+
+        &__media {
+            flex: 0 0 200px;
+
+            img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        &__text {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 4px;
+            min-width: 0;
+            padding: 24px;
+            text-align: left;
+        }
+
+        &__eyebrow {
+            display: inline-block;
+            margin-bottom: 8px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: $zen-bg-subtle;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        &__heading {
+            margin: 0 0 8px;
+            font-size: 24px;
+        }
+
+        &__body {
+            margin: 0 0 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        &__button {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: $zen-brand;
+            color: #fff;
+            font-size: 14px;
+        }
+    }
+
+    .zen-wizard-product {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 260px;
+        padding: 16px;
+        border-radius: 20px;
+        background: $zen-bg;
+        box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.2);
+
+        &__media {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 14px;
+            background: $zen-bg-subtle;
+
+            img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        &__overlay {
+            position: absolute;
+            inset: 0;
+        }
+
+        &__line {
+            display: block;
+            width: 100%;
+            border-radius: 999px;
+            background: $zen-border;
+
+            &--title {
+                width: 70%;
+                height: 12px;
+            }
+
+            &--price {
+                width: 35%;
+                height: 10px;
+                background: $zen-bg-subtle;
+            }
+
+            &--button {
+                height: 34px;
+                margin-top: 4px;
+                background: $zen-brand;
+            }
+        }
+    }
+
+    .zen-wizard-next {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin: 16px 0 0;
+        padding: 16px 20px;
+        @include zen-card(20px);
+        text-align: left;
+
+        @media (max-width: 720px) {
+            flex-direction: column;
+            align-items: stretch;
+            text-align: center;
+        }
+
+        &__info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        &__title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        &__text {
+            color: $zen-text-secondary;
+            font-size: 13.5px;
+            line-height: 1.45;
+        }
+    }
+
+    .zen-status-card {
+        --zen-tile-width: 380px;
+    }
+}

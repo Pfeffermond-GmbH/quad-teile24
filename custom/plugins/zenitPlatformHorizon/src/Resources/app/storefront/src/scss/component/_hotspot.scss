@@ -1,0 +1,361 @@
+// zenit hotspots on an image, shared by zen-hotspot-image and shop the look
+.zen-hotspot-media {
+    --#{$zen-prefix}hotspot-size: var(--#{$zen-prefix}cms-hotspot-size, 32px);
+    --#{$zen-prefix}hotspot-color: var(--#{$zen-prefix}cms-hotspot-color, #{$white});
+    --#{$zen-prefix}hotspot-icon-color: var(--#{$zen-prefix}cms-hotspot-icon-color, #{$body-color});
+    --#{$zen-prefix}hotspot-popover-offset: 12px;
+
+    position: relative;
+
+    @include media-breakpoint-down(md) {
+        --#{$zen-prefix}hotspot-size: max(24px, calc(var(--#{$zen-prefix}cms-hotspot-size, 32px) * .8));
+    }
+
+    // image
+    .zen-hotspot-media-image {
+        overflow: hidden; // ... border-radius, the popovers are outside of this container, so they are not clipped
+        border-radius: var(--#{$zen-prefix}cms-element-border-radius);
+    }
+
+    .zen-hotspot-image {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    &.is-stretch .zen-hotspot-image {
+        width: 100%;
+    }
+
+    &.is-cover {
+        .zen-hotspot-media-image {
+            position: absolute;
+            inset: 0;
+        }
+
+        .zen-hotspot-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    // the layer covers the image, the spots are positioned in percent on it
+    .zen-hotspot-layer {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        pointer-events: none;
+    }
+
+    // a point without size at the position, trigger and popover are placed around it
+    .zen-hotspot {
+        position: absolute;
+        z-index: 1;
+        width: 0;
+        height: 0;
+        pointer-events: auto;
+
+        &.is-open {
+            z-index: 3;
+        }
+
+        &.is-outside {
+            display: none;
+        }
+    }
+
+    // spot
+    .zen-hotspot-trigger {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--#{$zen-prefix}hotspot-size);
+        height: var(--#{$zen-prefix}hotspot-size);
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--#{$zen-prefix}hotspot-color);
+        box-shadow: 0 2px 8px rgba($black, .2);
+        color: var(--#{$zen-prefix}hotspot-icon-color);
+        text-decoration: none;
+        transform: translate(-50%, -50%);
+        transition: transform .2s ease, opacity .2s ease;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+
+        &:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        &:focus-visible {
+            @include focus-visible($primary, false, false, 50%);
+        }
+    }
+
+    .zen-hotspot.is-open .zen-hotspot-trigger {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    // highlight() of the plugin, e.g. while the product card of shop the look is hovered
+    .zen-hotspot.is-highlighted .zen-hotspot-trigger {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+
+    &.has-highlight .zen-hotspot:not(.is-highlighted) .zen-hotspot-trigger {
+        opacity: .5;
+    }
+
+    // pulse
+    &.has-pulse .zen-hotspot-trigger::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        border-radius: 50%;
+        background: var(--#{$zen-prefix}hotspot-color);
+        animation: zen-hotspot-pulse 2s ease-out infinite;
+        pointer-events: none;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+            opacity: 0;
+        }
+    }
+
+    &.has-pulse .zen-hotspot.is-open .zen-hotspot-trigger::before {
+        animation: none;
+        opacity: 0;
+    }
+
+    // icons
+    .zen-hotspot-icon {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        font-size: calc(var(--#{$zen-prefix}hotspot-size) * .42);
+        font-weight: $font-weight-semibold;
+        line-height: 1;
+    }
+
+    &.is-icon-plus .zen-hotspot-icon {
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40%;
+            height: 2px;
+            border-radius: 1px;
+            background: currentColor;
+            transform: translate(-50%, -50%);
+            transition: transform .2s ease;
+        }
+
+        &::after {
+            transform: translate(-50%, -50%) rotate(90deg);
+        }
+    }
+
+    // the plus turns into a close icon
+    &.is-icon-plus .zen-hotspot.is-open .zen-hotspot-icon {
+        &::before {
+            transform: translate(-50%, -50%) rotate(45deg);
+        }
+
+        &::after {
+            transform: translate(-50%, -50%) rotate(135deg);
+        }
+    }
+
+    // .is-icon-dot is a plain surface without icon
+
+    // popover, positioned by popper
+    .zen-hotspot-popover {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        left: 0;
+        width: 220px;
+        max-width: calc(100vw - 24px);
+        padding: .75rem;
+        border-radius: $zen-layout-element-radius * 1px;
+        background: $white;
+        box-shadow: 0 8px 30px rgba($black, .15);
+        color: $body-color;
+        font-size: $font-size-sm;
+        text-align: left;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(4px);
+        transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+        pointer-events: none;
+
+        @media (prefers-reduced-motion: reduce) {
+            transform: none;
+        }
+    }
+
+    .zen-hotspot.is-text .zen-hotspot-popover,
+    .zen-hotspot.is-link .zen-hotspot-popover {
+        width: 280px;
+    }
+
+    .zen-hotspot.is-open .zen-hotspot-popover {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity .2s ease, transform .2s ease;
+        pointer-events: auto;
+    }
+
+    // label variant, a compact label with name and price instead of the product card
+    &.is-popover-label .zen-hotspot-popover {
+        // the hotspot has no size, so the width has to come from the content
+        width: max-content;
+        max-width: min(240px, calc(100vw - 24px));
+        padding: .5rem .75rem;
+    }
+
+    .zen-hotspot-label,
+    .zen-hotspot-product {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+
+        @include zen-product-price-info;
+
+        // the product can't be added to the cart from here
+        .product-price-tax-link {
+            display: none;
+        }
+    }
+
+    .zen-hotspot-label {
+        gap: .125rem;
+    }
+
+    .zen-hotspot-label-name,
+    .zen-hotspot-product-name {
+        color: inherit;
+        font-weight: $font-weight-bold;
+        line-height: 1.3;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+
+        &:focus-visible {
+            @include focus-visible($primary);
+        }
+    }
+
+    // product
+    .zen-hotspot-product {
+        gap: .25rem;
+    }
+
+    .zen-hotspot-product-image {
+        overflow: hidden;
+        aspect-ratio: 1;
+        margin-bottom: .5rem;
+        border-radius: $zen-layout-element-radius * 1px;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .icon {
+            width: 100%;
+            height: 100%;
+            color: $gray-300;
+        }
+    }
+
+    .zen-hotspot-product-name {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+    }
+
+    .zen-hotspot-product-variation {
+        color: $text-muted;
+        font-size: .8em;
+    }
+
+    .zen-hotspot-product-footer {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: .5rem;
+        margin-top: .25rem;
+    }
+
+    // text & link
+    .zen-hotspot-text-title {
+        margin-bottom: .25rem;
+        font-weight: $font-weight-semibold;
+    }
+
+    .zen-hotspot-text-content {
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .zen-hotspot-text-footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: .5rem;
+    }
+
+    // arrow, same as the detail link of the quickview: no button, the arrow moves on hover
+    .zen-hotspot-arrow {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+        color: $body-color;
+        text-decoration: none;
+
+        .icon {
+            transition: transform .3s ease;
+        }
+
+        &:focus-visible {
+            @include focus-visible($primary);
+        }
+    }
+
+    .zen-hotspot-product:hover .zen-hotspot-arrow .icon,
+    .zen-hotspot-product:focus-within .zen-hotspot-arrow .icon,
+    a.zen-hotspot-arrow:hover .icon,
+    a.zen-hotspot-arrow:focus-visible .icon {
+        transform: translateX(6px);
+    }
+}
+
+@keyframes zen-hotspot-pulse {
+    0% {
+        opacity: .6;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.8);
+    }
+}

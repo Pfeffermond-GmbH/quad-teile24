@@ -34,20 +34,28 @@ class Parcel implements JsonSerializable
         private ?Weight $weightOverwrite = null,
         private ?string $customerReference = null,
         private ?ParcelCustomsInformation $customsInformation = null,
+        private Weight $packagingWeight = new Weight(0, 'kg'),
     ) {}
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         return [
             'items' => $this->items,
             'dimensions' => $this->dimensions,
             'fillerWeight' => $this->fillerWeight,
+            'packagingWeight' => $this->packagingWeight,
             'weightOverwrite' => $this->weightOverwrite,
             'customerReference' => $this->customerReference,
             'customsInformation' => $this->customsInformation,
         ];
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
         return new self(
@@ -56,6 +64,7 @@ class Parcel implements JsonSerializable
             dimensions: isset($array['dimensions']) ? BoxDimensions::fromArray($array['dimensions']) : null,
             weightOverwrite: isset($array['weightOverwrite']) ? Weight::fromArray($array['weightOverwrite']) : null,
             customerReference: $array['customerReference'] ?? null,
+            packagingWeight: isset($array['packagingWeight']) ? Weight::fromArray($array['packagingWeight']) : new Weight(0, 'kg'),
         );
     }
 
@@ -68,6 +77,7 @@ class Parcel implements JsonSerializable
         $self->fillerWeight = $this->fillerWeight;
         $self->dimensions = $this->dimensions;
         $self->weightOverwrite = $this->weightOverwrite;
+        $self->packagingWeight = $this->packagingWeight;
         $self->customerReference = $this->customerReference;
         $self->customsInformation = $this->customsInformation;
 
@@ -85,7 +95,7 @@ class Parcel implements JsonSerializable
             return null;
         }
 
-        return Weight::sum($this->fillerWeight, $totalItemWeight);
+        return Weight::sum($this->fillerWeight, $this->packagingWeight, $totalItemWeight);
     }
 
     private function getTotalItemWeight(): ?Weight
@@ -149,6 +159,16 @@ class Parcel implements JsonSerializable
     public function setFillerWeight(Weight $fillerWeight): void
     {
         $this->fillerWeight = $fillerWeight;
+    }
+
+    public function getPackagingWeight(): Weight
+    {
+        return $this->packagingWeight;
+    }
+
+    public function setPackagingWeight(Weight $packagingWeight): void
+    {
+        $this->packagingWeight = $packagingWeight;
     }
 
     public function getCustomerReference(): ?string

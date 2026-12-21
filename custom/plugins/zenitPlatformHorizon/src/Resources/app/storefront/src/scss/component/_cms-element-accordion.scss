@@ -1,0 +1,150 @@
+// zenit accordion element
+.cms-element-zen-accordion {
+    --#{$zen-prefix}cms-accordion-default-radius: #{$zen-layout-element-radius * 1px};
+
+    &.has-vertical-alignment {
+        display: flex;
+        height: 100%;
+
+        .cms-element-alignment {
+            width: 100%;
+        }
+    }
+
+    .cms-element-title {
+        @include headline-color-contrast;
+        font-family: $sw-font-family-headline;
+        @include font-size(1.5rem);
+    }
+
+    // the html tag of the title is selectable, so heading tags must not change its look
+    .cms-element-title-paragraph {
+        margin-top: 0;
+        margin-bottom: $paragraph-margin-bottom;
+        color: inherit;
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+    }
+
+    // empty element options fall back to the theme colors
+    .cms-accordion {
+        --#{$prefix}accordion-color: var(--#{$zen-prefix}cms-accordion-content-color, #{$body-color});
+        --#{$prefix}accordion-bg: var(--#{$zen-prefix}cms-accordion-content-bg, transparent);
+        --#{$prefix}accordion-border-color: var(--#{$zen-prefix}cms-accordion-border-color, #{$border-color});
+        --#{$prefix}accordion-border-radius: var(--#{$zen-prefix}cms-accordion-radius, var(--#{$zen-prefix}cms-accordion-default-radius));
+        --#{$prefix}accordion-inner-border-radius: var(--#{$zen-prefix}cms-accordion-radius, var(--#{$zen-prefix}cms-accordion-default-radius));
+        --#{$prefix}accordion-btn-color: var(--#{$zen-prefix}cms-accordion-title-color, #{$sw-text-color});
+        --#{$prefix}accordion-btn-bg: var(--#{$zen-prefix}cms-accordion-title-bg, transparent);
+        --#{$prefix}accordion-active-color: var(--#{$zen-prefix}cms-accordion-title-active-color, #{$primary});
+        --#{$prefix}accordion-active-bg: var(--#{$zen-prefix}cms-accordion-title-active-bg, var(--#{$prefix}accordion-btn-bg));
+        --#{$prefix}accordion-btn-focus-box-shadow: none;
+    }
+
+    .cms-accordion-header {
+        margin: 0;
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    .cms-accordion-button {
+        gap: .75rem;
+        font-weight: var(--#{$zen-prefix}cms-accordion-font-weight, #{$font-weight-semibold});
+        text-transform: var(--#{$zen-prefix}cms-accordion-text-transform, none);
+        text-align: start;
+
+        // the chevron is drawn as mask, so it always takes the current title color
+        &::after {
+            background-image: none;
+            background-color: currentColor;
+            -webkit-mask: #{escape-svg($accordion-button-icon)} no-repeat center / contain;
+            mask: #{escape-svg($accordion-button-icon)} no-repeat center / contain;
+        }
+
+        &:focus-visible {
+            @include focus-visible($sw-text-color, true);
+        }
+    }
+
+    &.has-font-size .cms-accordion-button {
+        font-size: #{"clamp( var(--#{$zen-prefix}font-size-min), var(--#{$zen-prefix}font-size-scale), var(--#{$zen-prefix}cms-accordion-font-size-max))"};
+    }
+
+    // 'cms-accordion-icon' ends up on the span as icon-cms-accordion-icon
+    .icon-cms-accordion-icon {
+        flex-shrink: 0;
+        align-self: center;
+        width: var(--#{$zen-prefix}cms-accordion-icon-size, 20px);
+        height: var(--#{$zen-prefix}cms-accordion-icon-size, 20px);
+        color: var(--#{$zen-prefix}cms-accordion-icon-color, currentColor);
+
+        > svg {
+            // .icon > svg nudges the graphic down by 0.25em, which pushes it out of the center
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .cms-accordion-title {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .cms-accordion-body {
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    // lines
+    &.is-style-lines {
+        .cms-accordion {
+            --#{$prefix}accordion-border-radius: 0;
+            --#{$prefix}accordion-inner-border-radius: 0;
+        }
+
+        .accordion-item {
+            border-right: 0;
+            border-left: 0;
+        }
+
+        .cms-accordion-button:not(.collapsed) {
+            box-shadow: none;
+        }
+    }
+
+    // cards and filled share the separated items with their own radius
+    &.is-style-cards,
+    &.is-style-filled {
+        .accordion-item {
+            overflow: hidden; // ... clips the button and body to the radius of each item
+            border-radius: var(--#{$prefix}accordion-border-radius);
+
+            &:not(:last-of-type) {
+                margin-bottom: var(--#{$zen-prefix}cms-accordion-spacing, 8px);
+            }
+        }
+    }
+
+    &.is-style-cards {
+        .accordion-item:not(:first-of-type) {
+            border-top: var(--#{$prefix}accordion-border-width) solid var(--#{$prefix}accordion-border-color);
+        }
+    }
+
+    &.is-style-filled {
+        .cms-accordion {
+            --#{$prefix}accordion-btn-bg: var(--#{$zen-prefix}cms-accordion-title-bg, #{$gray-100});
+        }
+
+        .accordion-item {
+            border: 0;
+        }
+
+        .cms-accordion-button:not(.collapsed) {
+            box-shadow: none;
+        }
+    }
+}

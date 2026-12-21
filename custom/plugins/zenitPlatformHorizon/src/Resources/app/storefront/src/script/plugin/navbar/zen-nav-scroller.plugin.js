@@ -19,13 +19,6 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
         activeRootId: '',
 
         /**
-         * CSS class which will be added to the .main-navigation / this.el
-         *
-         * @type {String}
-         */
-        mainNavigationClass: 'js-main-navigation-scroller',
-
-        /**
          * CSS selector for the listing container
          *
          * @type {String}
@@ -37,28 +30,7 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
          *
          * @type {String}
          */
-        listContainerSelector: '.main-navigation-menu',
-
-        /**
-         * CSS selector for the element list
-         *
-         * @type {String}
-         */
-        listSelector: '.main-navigation-menu',
-
-        /**
-         * CSS class which will be added to the listing
-         *
-         * @type {String}
-         */
-        listClass: 'js-main-navigation-scroller-menu',
-
-        /**
-         * CSS class which will be added to every list item
-         *
-         * @type {String}
-         */
-        itemClass: 'js-main-navigation-scroller-link',
+        mainNavigationSelector: '.main-navigation-menu',
 
         /**
          * CSS class selector for the prev control
@@ -128,6 +100,8 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
         controlOffset: 50,
 
         resizeDebounceTime: 200,
+
+        visibleClass: 'js-visible'
     };
 
     init() {
@@ -140,18 +114,8 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
          * @property $listContainer
          * @type {element}
          */
-        this._listContainer = this.el.querySelector(opts.listContainerSelector);
+        this._listContainer = this.el.querySelector(opts.mainNavigationSelector);
         if (!this._listContainer) return;
-
-        /**
-         * The list element of main-navigation
-         *
-         * @private
-         * @property $list
-         * @type {element}
-         */
-        this._list = this.el.querySelector(opts.listSelector);
-        if (!this._list) return;
 
         /**
          * Length in pixel the nav has to scroll when clicked on a button.
@@ -160,7 +124,7 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
          * @property scrollStep
          * @type {Number}
          */
-        this._scrollStep = (opts.scrollStep === 'auto') ? this._list.offsetWidth / 2 : parseFloat(opts.scrollStep);
+        this._scrollStep = (opts.scrollStep === 'auto') ? this._listContainer.clientWidth / 2 : parseFloat(opts.scrollStep);
 
         // Initialises the template by adding classes to the existing elements and the creation of the buttons.
         this.initTemplate();
@@ -174,7 +138,7 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
             this.updateButtons();
 
             const selector = opts.activeItemSelector.replace('{id}', this.options.activeRootId);
-            this._activeChild = this._list.querySelector(selector);
+            this._activeChild = this._listContainer.querySelector(selector);
 
             if (this._activeChild) {
                 this.jumpToElement(this._activeChild);
@@ -203,14 +167,14 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
         this._prevControl.addEventListener(clickEvent, this.onPrevControlClick.bind(this));
         this._nextControl.addEventListener(clickEvent, this.onNextControlClick.bind(this));
 
-        this._list.addEventListener( 'scroll', this.updateButtons.bind(this));
+        this._listContainer.addEventListener( 'scroll', this.updateButtons.bind(this));
 
-        this._list.addEventListener('keydown', (event) => {
+        this._listContainer.addEventListener('keydown', (event) => {
             if (event.code === 'Tab' || event.keyCode === 9) {
                 //setTimeout because otherwise the activeElement would not be updated yet
                 setTimeout(() => {
                     const focusedElement = document.activeElement;
-                    if (this._list.contains(focusedElement)) {
+                    if (this._listContainer.contains(focusedElement)) {
                         focusedElement.scrollIntoView({ behavior: "smooth", block: "end" });
                     }
                 }, 0);
@@ -228,14 +192,6 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
     initTemplate() {
         const opts = this.options;
         const _container = this.el.querySelector(opts.containerSelector);
-
-        this.el.classList.add(opts.mainNavigationClass);
-        this._list.classList.add(opts.listClass);
-
-        // Adds the item class to every list item
-        [...this._list.children].forEach(item => {
-            item.classList.add(opts.itemClass);
-        });
 
         // creates the control buttons if they are missing
         this._prevControl = this.el.querySelector(opts.prevControlSelector);
@@ -268,22 +224,17 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
      * @method updateButtons
      */
     updateButtons() {
-        const listContainerRect = this._listContainer.getBoundingClientRect();
-        const listContainerWidth = Math.ceil(listContainerRect.width);
-        const listWidth = this._list.scrollWidth;
-        const scrollLeft = this._list.scrollLeft;
+        const opts = this.options;
+        const listContainerWidth = Math.ceil(this._listContainer.clientWidth);
+        const listWidth = Math.ceil(this._listContainer.scrollWidth);
+        const scrollLeft = Math.ceil(this._listContainer.scrollLeft);
 
-        if (scrollLeft > 0) {
-            this._prevControl.style.display = 'block';
-        } else {
-            this._prevControl.style.display = 'none';
-        }
+        const hasOverflow  = listWidth > listContainerWidth;
+        const canScrollLeft = scrollLeft > 0;
+        const canScrollRight = scrollLeft < (listWidth - listContainerWidth);
 
-        if (listWidth > listContainerWidth && scrollLeft < (listWidth - listContainerWidth)) {
-            this._nextControl.style.display = 'block';
-        } else {
-            this._nextControl.style.display = 'none';
-        }
+        this._prevControl.classList.toggle (opts.visibleClass,hasOverflow && canScrollLeft);
+        this._nextControl.classList.toggle (opts.visibleClass,hasOverflow && canScrollRight);
 
         this.$emitter.publish('onUpdateButtons');
     }
@@ -298,11 +249,9 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
      */
     _onResize() {
         const opts = this.options;
-        const listContainerRect = this._listContainer.getBoundingClientRect();
-        const listContainerWidth = listContainerRect.width;
 
         if (opts.scrollStep === 'auto') {
-            this._scrollStep = listContainerWidth / 2;
+            this._scrollStep = this._listContainer.clientWidth / 2;
         }
 
         this.updateButtons();
@@ -348,7 +297,7 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
      * @param {Number} offset
      */
     addOffset(offset) {
-        this.setOffset(this._list.scrollLeft + offset);
+        this.setOffset(this._listContainer.scrollLeft + offset);
 
         this.$emitter.publish('onAddOffset');
     }
@@ -365,13 +314,12 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
     setOffset(offset, animate) {
         const opts = this.options;
         const animationDuration = opts.animationSpeed;
-        const listContainerRect = this._listContainer.getBoundingClientRect();
-        const listContainerWidth = listContainerRect.width;
-        const maxWidth = this._list.scrollWidth - listContainerWidth;
+        const listContainerWidth = Math.ceil(this._listContainer.clientWidth);;
+        const maxWidth = this._listContainer.scrollWidth - listContainerWidth;
         const newPos = Math.max(0, Math.min(maxWidth, offset));
 
         if (animate !== false) {
-            this._list.scrollTo({
+            this._listContainer.scrollTo({
                 left: newPos,
                 behavior: 'smooth'
             });
@@ -382,7 +330,7 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
             return;
         }
 
-        this._list.scrollTo({
+        this._listContainer.scrollTo({
             left: newPos
         });
 
@@ -399,19 +347,18 @@ export default class ZenNavScrollerPlugin extends window.PluginBaseClass {
      */
     jumpToElement(element) {
         const opts = this.options;
-        const listContainerRect = this._listContainer.getBoundingClientRect();
-        const listContainerWidth = listContainerRect.width;
-        const listScrollLeft = this._list.scrollLeft;
+        const listContainerWidth = Math.ceil(this._listContainer.clientWidth);
+        const listContainerScrollLeft = this._listContainer.scrollLeft;
         const elementRect = element.getBoundingClientRect();
         const elementLeftPos = element.offsetLeft;
         const elementRightPos = elementLeftPos + elementRect.width;
 
         let newPos;
 
-        if (elementLeftPos > listScrollLeft && elementRightPos > (listScrollLeft + listContainerWidth)) {
+        if (elementLeftPos > listContainerScrollLeft && elementRightPos > (listContainerScrollLeft + listContainerWidth)) {
             newPos = elementRightPos - listContainerWidth + opts.controlOffset;
         } else {
-            newPos = Math.min(elementLeftPos, listScrollLeft);
+            newPos = Math.min(elementLeftPos, listContainerScrollLeft);
         }
 
         this.setOffset(newPos, false);

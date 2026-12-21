@@ -1,0 +1,13 @@
+{% block zen_chip_list %}
+<ul class="zen-chip-list">
+    {% block zen_chip_list_chip %}
+    <li
+        v-for="chip in chips"
+        :key="chip.key"
+        :class="`is-${chip.state || 'pending'}`"
+    >
+        {{ chip.label }}
+    </li>
+    {% endblock %}
+</ul>
+{% endblock %}

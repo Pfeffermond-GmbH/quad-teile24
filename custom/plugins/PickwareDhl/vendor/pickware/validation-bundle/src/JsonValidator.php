@@ -12,8 +12,8 @@ declare(strict_types=1);
 namespace Pickware\ValidationBundle;
 
 use JsonException;
-use Opis\JsonSchema\Validator;
 use Pickware\PhpStandardLibrary\Json\Json;
+use stdClass;
 
 class JsonValidator
 {
@@ -33,15 +33,28 @@ class JsonValidator
             throw JsonValidatorException::invalidJson($exception);
         }
 
-        $validator = new Validator();
-        $result = $validator->schemaValidation(
-            data: $object,
-            schema: $jsonSchema->getOpisSchema(),
+        $validator = JsonSchema::createOpisValidator(fn(stdClass $document) => $document);
+        // Stop validation after the first error to avoid unnecessary processing. We only need to
+        // know that the validation failed, not collect all possible errors.
+        $validator->setMaxErrors(1);
+        $result = $validator->validate(
+            $object,
+            $jsonSchema->getSchemaObject(),
         );
 
-        if ($result->hasErrors()) {
+        if ($result->hasError()) {
+            // In opis/json-schema v2, $result->error() returns a single root ValidationError that wraps the actual
+            // errors as sub-errors (e.g. a "properties" root containing "oneOf", "type", etc.). In v1,
+            // $result->getErrors() returned these errors as a flat list. To preserve the same error granularity for
+            // consumers of this library, we unwrap the root error's sub-errors.
+            $error = $result->error();
+            $subErrors = $error->subErrors();
+            if (count($subErrors) === 0) {
+                $subErrors = [$error];
+            }
+
             throw new JsonDoesNotValidateAgainstSchemaException(
-                $result->getErrors(),
+                $subErrors,
                 Json::decodeToArray($json),
             );
         }

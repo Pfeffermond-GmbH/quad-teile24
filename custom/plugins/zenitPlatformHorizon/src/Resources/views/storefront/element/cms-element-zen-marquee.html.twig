@@ -1,0 +1,156 @@
+{% block zen_element_marquee %}
+    {% set config = element.fieldConfig.elements %}
+    {% set items = config.marqueeItems.value|default([])|filter(item => item.text|default('') is not empty) %}
+
+    {% if items|length > 0 %}
+        {% set customClasses = config.customClasses.value %}
+        {% set separator = config.separator.value %}
+        {% set hasBackBand = config.backBand.value %}
+
+        {% set elemClasses = [
+            'zen-font-family-' ~ config.fontFamily.value|default('base'),
+            'is-direction-' ~ config.direction.value|default('left'),
+            hasBackBand ? 'is-back-direction-' ~ config.backDirection.value|default('right') : null,
+            config.textStyle.value == 'outline' ? 'is-text-outline' : null,
+            config.border.value ? 'has-border' : null,
+            config.fadeEdges.value ? 'has-fade-edges' : null,
+            config.pauseOnHover.value ? 'has-pause-on-hover' : null,
+            config.verticalAlign.value ? 'has-vertical-alignment' : null
+        ]|filter(item => item is not null) %}
+
+        {% set elemStyles = {
+            '--zen-cms-marquee-font-size-max': config.fontSize.value,
+            '--zen-cms-marquee-font-weight': config.fontWeight.value,
+            '--zen-cms-marquee-letter-spacing': config.letterSpacing.value,
+            '--zen-cms-marquee-text-transform': config.textTransform.value,
+            '--zen-cms-marquee-item-spacing': config.itemSpacing.value,
+            '--zen-cms-marquee-band-padding': config.bandPadding.value,
+            '--zen-cms-marquee-outline-width': config.textStyle.value == 'outline' ? config.outlineWidth.value : null,
+            '--zen-cms-marquee-border-width': config.border.value ? config.borderWidth.value : null,
+            '--zen-cms-marquee-border-color': config.border.value ? config.borderColor.value : null,
+            '--zen-cms-marquee-fade-width': config.fadeEdges.value ? config.fadeWidth.value : null,
+            'justify-content': config.verticalAlign.value
+        }|filter(item => item is not null) %}
+
+        {% set bands = [{
+            name: 'front',
+            angle: config.angle.value|default(0),
+            speed: config.speed.value|default(30),
+            direction: config.direction.value|default('left'),
+            background: config.backgroundColor.value,
+            color: config.textColor.value,
+            iconColor: config.iconColor.value,
+            opacity: null,
+            offset: null
+        }] %}
+
+        {% if hasBackBand %}
+            {% set bands = bands|merge([{
+                name: 'back',
+                angle: config.backAngle.value|default(0),
+                speed: config.backSpeed.value|default(30),
+                direction: config.backDirection.value|default('right'),
+                background: config.backBackgroundColor.value,
+                color: config.backTextColor.value,
+                iconColor: config.backTextColor.value,
+                opacity: config.backOpacity.value,
+                offset: config.backOffset.value
+            }]) %}
+        {% endif %}
+
+        {% block zen_element_marquee_element %}
+            <div id="cms-element-{{ element.type }}-{{ element.id }}"
+                 class="cms-element-{{ element.type }} cms-element-{{ element.type }}-{{ element.id }} {{ elemClasses|sort|join(' ') }} {{ customClasses }}">
+
+                {% block zen_element_marquee_style %}
+                    <style>
+                        {% if elemStyles %}
+                            .cms-element-{{ element.type }}-{{ element.id }} {
+                                {% for property, value in elemStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        {% endif %}
+
+                        {% for band in bands %}
+                            {% set bandStyles = {
+                                '--zen-cms-marquee-angle': band.angle ~ 'deg',
+                                '--zen-cms-marquee-background': band.background,
+                                '--zen-cms-marquee-color': band.color,
+                                '--zen-cms-marquee-icon-color': band.iconColor,
+                                opacity: band.opacity,
+                                'margin-top': band.offset
+                            }|filter(item => item is not null) %}
+
+                            .cms-element-{{ element.type }}-{{ element.id }} .cms-marquee-band.is-{{ band.name }} {
+                                {% for property, value in bandStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        {% endfor %}
+                    </style>
+                {% endblock %}
+
+                {% block zen_element_marquee_bands %}
+                    {% for band in bands %}
+                        {% set marqueeOptions = {
+                            speed: band.speed
+                        } %}
+
+                        <div class="cms-marquee-band is-{{ band.name }}"
+                             {% if band.name == 'back' %}aria-hidden="true"{% endif %}
+                             data-zen-marquee="true"
+                             data-zen-marquee-options="{{ marqueeOptions|json_encode }}">
+                            <div class="cms-marquee-mask">
+                                <div class="cms-marquee-track">
+                                    {# the second group is a static fallback for the case that javascript is unavailable #}
+                                    {% for copy in 1..2 %}
+                                        <div class="cms-marquee-group"
+                                             {% if copy > 1 %}data-zen-marquee-clone="true" aria-hidden="true"{% endif %}>
+                                            {% for item in items %}
+                                                {% block zen_element_marquee_item %}
+                                                    {% set itemContent %}
+                                                        {% if item.icon|default('none') != 'none' %}
+                                                            {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-icon.html.twig' with { name: item.icon, class: 'cms-marquee-icon' } %}
+                                                        {% endif %}
+
+                                                        <span class="cms-marquee-text">
+                                                            {% if config('zenitPlatformHorizon.config.twigStringLoaderExtension') %}
+                                                                {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                                                                    content: item.text
+                                                                } %}
+                                                            {% else %}
+                                                                {{ item.text|raw }}
+                                                            {% endif %}
+                                                        </span>
+                                                    {% endset %}
+
+                                                    {% if item.url|default(null) and band.name == 'front' %}
+                                                        <a class="cms-marquee-item"
+                                                           href="{{ item.url }}"
+                                                           {% if copy > 1 %}tabindex="-1"{% endif %}
+                                                           {% if item.newTab|default(false) %}target="_blank" rel="noopener"{% endif %}>
+                                                            {{ itemContent|raw }}
+                                                        </a>
+                                                    {% else %}
+                                                        <span class="cms-marquee-item">
+                                                            {{ itemContent|raw }}
+                                                        </span>
+                                                    {% endif %}
+                                                {% endblock %}
+
+                                                {% if separator %}
+                                                    <span class="cms-marquee-separator" aria-hidden="true">{{ separator }}</span>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endblock %}
+            </div>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

@@ -1,9 +1,9 @@
 {% block zen_page_product_detail_video_embed %}
-    <div class="product-video product-detail-video ratio ratio-16x9" itemprop="video">
+    <div class="product-video product-detail-video ratio ratio-16x9">
         {% if videoConsent %}
             {% block zen_page_product_detail_video_placeholder %}
                 <div class="product-detail-video-placeholder"
-                     data-cms-gdpr-video-element="true"
+                     data-zen-lazy-tab-gdpr-video="true"
                      data-cms-gdpr-video-element-options="{{ pluginConfiguration|json_encode }}">
                     <div class="product-detail-video-placeholder-element">
                         {% if thumbnailUrl %}
@@ -17,7 +17,7 @@
         {% else %}
             {% set videoUrl = videoUrl ~ '?' ~ (queryParams | url_encode) %}
 
-            <iframe src="{{ videoUrl }}"
+            <iframe data-zen-lazy-tab-iframe-src="{{ videoUrl }}"
                     class="{{ iframeClass }}"
                     {% if videoTitle %}
                         title="{{ videoTitle|striptags }}"

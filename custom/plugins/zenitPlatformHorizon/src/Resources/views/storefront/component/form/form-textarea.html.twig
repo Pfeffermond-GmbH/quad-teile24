@@ -1,0 +1,9 @@
+{% sw_extends "@Storefront/storefront/component/form/form-textarea.html.twig" %}
+
+{# shopware-block: 62d1669294a5f9f2152da9332a51874aa2d825622969c1fee4a070359f7066a2@v6.7.10.0 #}
+{% block component_form_textarea_input %}
+    {# ... @zenit - we need a placeholder to control the floating label via css #}
+    {% set placeholder = placeholder|default(' ') %}
+
+    {{ parent() }}
+{% endblock %}

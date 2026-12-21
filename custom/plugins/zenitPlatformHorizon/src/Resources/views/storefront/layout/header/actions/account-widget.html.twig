@@ -1,22 +1,59 @@
 {% sw_extends '@Storefront/storefront/layout/header/actions/account-widget.html.twig' %}
 
-{# shopware-block: 0d04bbe00813ba70d50a7cafa388360c3ab8b736ce120a7107ff01dfc7da465a@v6.6.6.1 #}
+{# shopware-block: 703c116511ba1c27a504c7d1b68135322b63334f07784ae413c4934fe7a8d6ea@v6.7.8.0 #}
 {% block layout_header_actions_account_widget_dropdown_button %}
     {% set iconSize = (theme_config('zen-shop-navigation-icon-size') ? theme_config('zen-shop-navigation-icon-size') : 'md') %}
+    {% set isAccountCustomer = context.customer and not context.customer.guest %}
+    {% set showAccountInitials = theme_config('zen-shop-navigation-account-initials') and isAccountCustomer %}
+    {% set loadAccountInfo = showAccountInitials or (theme_config('zen-shop-navigation-account-menu-style') == 'tiles' and isAccountCustomer) %}
+
+    {# ... @zenit - personal data is loaded separately, the header is cached for all customers #}
+    {% if loadAccountInfo %}
+        {% set accountInfoOptions = {
+            url: zenIsPlatform|default(false)
+                ? path('widgets.zenit.platform.horizon.account.info')
+                : path('frontend.script_endpoint', { hook: 'zen-account-info' })
+        } %}
+    {% endif %}
 
     <button class="btn account-menu-btn header-actions-btn"
             type="button"
             id="accountWidget"
             data-account-menu="true"
             data-bs-toggle="dropdown"
-            aria-haspopup="true"
             aria-expanded="false"
             aria-label="{{ 'account.myAccount'|trans|striptags }}"
-            title="{{ 'account.myAccount'|trans|striptags }}">
+            title="{{ 'account.myAccount'|trans|striptags }}"
+            {% if loadAccountInfo %}
+            data-zen-account-info="true"
+            data-zen-account-info-options="{{ accountInfoOptions|json_encode }}"
+            {% endif %}>
         {% sw_icon 'avatar' style { size: iconSize } %}
 
+        {# ... @zenit - customer initials, replace the avatar icon once loaded #}
+        {% if showAccountInitials %}
+            <span class="header-account-initials" data-zen-account-info-field="initials" aria-hidden="true"></span>
+        {% endif %}
+
+        {% block zen_layout_header_actions_account_wishlist_widget %}
+            {% set showWishlistInAccount = theme_config('zen-shop-navigation-wishlist-account') or theme_config('zen-shop-navigation-wishlist-account-mobile') %}
+
+            {# ... @zenit - display wishlist #}
+            {% set wishlistColClasses = [
+                wishlistColClasses,
+                theme_config('zen-shop-navigation-wishlist-account-mobile') ? 'd-block' : 'd-none',
+                theme_config('zen-shop-navigation-wishlist-account') ? 'd-lg-block' : 'd-lg-none'
+            ]|join(' ') %}
+
+            {% if showWishlistInAccount %}
+                <span class="badge header-wishlist-badge {{ wishlistColClasses }}"
+                      data-zen-wishlist-widget="true"
+                ></span>
+            {% endif %}
+        {% endblock %}
+
         {# ... @zenit - added badge #}
-        {% if context.customer %}
+        {% if context.customer and not showAccountInitials %}
             <span class="badge header-account-badge">
                 {% sw_icon 'checkmark-small' style { pack: 'solid' } %}
             </span>

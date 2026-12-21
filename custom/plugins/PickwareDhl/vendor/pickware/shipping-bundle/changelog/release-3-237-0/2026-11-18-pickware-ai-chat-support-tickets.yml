@@ -1,0 +1,15 @@
+id: 9d51b680857f412c84155d27589ae0b1
+version_upgrade: minor
+title:
+  de: Support-Tickets aus dem Chat
+  en: Support tickets from the chat
+message:
+  de: Der Pickware AI Chat fasst ein Problem als Ticket an den Pickware Support zusammen, das sich vor dem Senden im Chat prüfen und ergänzen lässt.
+  en: The Pickware AI Chat summarises a problem as a ticket to Pickware support that can be checked and completed in the chat before sending.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/pickware-ai/issues/597
+prod-feature-flags:
+  - pickware-ai.prod.chat
+origin: ai-bundle 1.186.0

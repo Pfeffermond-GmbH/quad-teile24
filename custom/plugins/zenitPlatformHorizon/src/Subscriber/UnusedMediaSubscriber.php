@@ -2,6 +2,7 @@
 
 namespace zenit\PlatformHorizon\Subscriber;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Shopware\Core\Content\Media\Event\UnusedMediaSearchEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -41,7 +42,7 @@ class UnusedMediaSubscriber implements EventSubscriberInterface
         WHERE (cms_slot.type = 'zen-teaser' OR cms_slot.type = 'zen-text-banner' OR cms_slot.type = 'zen-search-banner')
         AND JSON_OVERLAPS(
             JSON_EXTRACT(config, "$.media.value"),
-            JSON_ARRAY(%s)
+            JSON_ARRAY(:ids)
         );
         SQL;
 
@@ -60,7 +61,7 @@ class UnusedMediaSubscriber implements EventSubscriberInterface
         WHERE (cms_slot.type = 'zen-image-slider')
         AND JSON_OVERLAPS(
             JSON_EXTRACT(config, "$.sliderItems.value[*].mediaId"),
-            JSON_ARRAY(%s)
+            JSON_ARRAY(:ids)
         );
         SQL;
 
@@ -73,7 +74,9 @@ class UnusedMediaSubscriber implements EventSubscriberInterface
     private function executeQueryWithIds(string $sql, UnusedMediaSearchEvent $event): array
     {
         $result = $this->connection->fetchFirstColumn(
-            \sprintf($sql, implode(',', array_map(fn (string $id) => \sprintf('"%s"', $id), $event->getUnusedIds())))
+            $sql,
+            ['ids' => $event->getUnusedIds()],
+            ['ids' => ArrayParameterType::STRING]
         );
 
         // json_decode each row and flatten the result to an array of ids

@@ -1,0 +1,234 @@
+{% block zen_font_detail %}
+<sw-page class="zen-font-detail">
+
+    {% block zen_font_detail_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>{{ folder ? folder.name : '' }}</h2>
+    </template>
+    {% endblock %}
+
+    {% block zen_font_detail_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            variant="secondary"
+            size="default"
+            @click="onCancel"
+        >
+            {{ $t('global.default.cancel') }}
+        </mt-button>
+
+        <sw-button-process
+            :is-loading="isLoading"
+            :process-success="isSaveSuccessful"
+            :disabled="!canEdit || undefined"
+            variant="primary"
+            @update:process-success="saveFinish"
+            @click.prevent="onSave"
+        >
+            {{ $t('global.default.save') }}
+        </sw-button-process>
+    </template>
+    {% endblock %}
+
+    {% block zen_font_detail_content %}
+    <template #content>
+        <sw-card-view>
+            <sw-skeleton v-if="isLoading && !folder" />
+
+            <template v-else-if="folder">
+                {% block zen_font_detail_general %}
+                <mt-card
+                    position-identifier="zen-font-detail-general"
+                    :title="$t('zen-theme-horizon-font.detail.cardGeneral')"
+                >
+                    <mt-text-field
+                        v-model="folder.name"
+                        name="zen-font-name"
+                        :label="$t('zen-theme-horizon-font.detail.labelName')"
+                        :help-text="$t('zen-theme-horizon-font.detail.helpTextName')"
+                        :disabled="!canEdit || undefined"
+                        required
+                    />
+
+                    <sw-single-select
+                        v-model:value="fallback"
+                        name="zen-font-fallback"
+                        :label="$t('zen-theme-horizon-font.detail.labelFallback')"
+                        :help-text="$t('zen-theme-horizon-font.detail.helpTextFallback')"
+                        :options="fallbackOptions"
+                        :disabled="!canEdit || undefined"
+                    />
+
+                    <template v-if="isSystemFont">
+                        <p class="zen-font-detail__hint">
+                            {{ $t('zen-theme-horizon-font.detail.textSystem') }}
+                        </p>
+
+                        <p
+                            class="zen-font-detail__system-preview"
+                            :style="{ fontFamily: `'${folder.name}', ${fallback}` }"
+                        >
+                            {{ previewText }}
+                        </p>
+                    </template>
+                </mt-card>
+                {% endblock %}
+
+                {% block zen_font_detail_files %}
+                <mt-card
+                    v-if="!isSystemFont"
+                    position-identifier="zen-font-detail-files"
+                    :title="$t('zen-theme-horizon-font.detail.cardFiles')"
+                    :is-loading="isLoading"
+                >
+                    <sw-upload-listener
+                        :upload-tag="uploadTag"
+                        auto-upload
+                        @media-upload-finish="onUploadFinish"
+                        @media-upload-fail="onUploadFail"
+                    />
+
+                    <sw-media-upload-v2
+                        v-if="canEdit"
+                        variant="regular"
+                        :upload-tag="uploadTag"
+                        :target-folder-id="folder.id"
+                        :label="$t('zen-theme-horizon-font.detail.labelUpload')"
+                        :help-text="$t('zen-theme-horizon-font.detail.helpTextUpload')"
+                        :extension-accept="extensionAccept"
+                        :extension-mime-types-by-extension="mimeTypesByExtension"
+                        allow-multi-select
+                        add-files-on-multiselect
+                    />
+
+                    <table
+                        v-if="files.length"
+                        class="zen-font-detail__files"
+                    >
+                        <thead>
+                            <tr>
+                                <th scope="col">{{ $t('zen-theme-horizon-font.detail.columnFile') }}</th>
+                                <th scope="col">{{ $t('zen-theme-horizon-font.detail.columnWeight') }}</th>
+                                <th scope="col">{{ $t('zen-theme-horizon-font.detail.columnStyle') }}</th>
+                                <th scope="col">
+                                    <span class="zen-font-detail__visually-hidden">{{ $t('zen-theme-horizon-font.detail.columnActions') }}</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                v-for="media in files"
+                                :key="media.id"
+                            >
+                                <td class="zen-font-detail__file-name">
+                                    {{ media.fileName }}.{{ media.fileExtension }}
+                                </td>
+                                <td v-if="fileStyles[media.id].weightMax > fileStyles[media.id].weight">
+                                    {{ fileStyles[media.id].weight }}–{{ fileStyles[media.id].weightMax }}
+                                    <span class="zen-font-detail__hint">({{ $t('zen-theme-horizon-font.detail.textVariable') }})</span>
+                                </td>
+                                <td v-else>
+                                    <sw-single-select
+                                        v-model:value="fileStyles[media.id].weight"
+                                        :name="`zen-font-weight-${media.id}`"
+                                        :aria-label="$t('zen-theme-horizon-font.detail.columnWeight')"
+                                        :options="weightOptions"
+                                        :disabled="!canEdit || undefined"
+                                        size="small"
+                                    />
+                                </td>
+                                <td>
+                                    <sw-single-select
+                                        v-model:value="fileStyles[media.id].style"
+                                        :name="`zen-font-style-${media.id}`"
+                                        :aria-label="$t('zen-theme-horizon-font.detail.columnStyle')"
+                                        :options="styleOptions"
+                                        :disabled="!canEdit || undefined"
+                                        size="small"
+                                    />
+                                </td>
+                                <td>
+                                    <mt-button
+                                        variant="secondary"
+                                        size="small"
+                                        square
+                                        :aria-label="$t('zen-theme-horizon-font.detail.buttonRemoveFile', { file: media.fileName })"
+                                        :disabled="!canEdit || undefined"
+                                        @click="fileToDelete = media"
+                                    >
+                                        <mt-icon
+                                            name="regular-trash"
+                                            size="14px"
+                                            aria-hidden="true"
+                                        />
+                                    </mt-button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p
+                        v-else
+                        class="zen-font-detail__empty"
+                    >
+                        {{ $t('zen-theme-horizon-font.detail.textNoFiles') }}
+                    </p>
+                </mt-card>
+                {% endblock %}
+
+                {% block zen_font_detail_preview %}
+                <mt-card
+                    v-if="previewFacesList.length"
+                    position-identifier="zen-font-detail-preview"
+                    :title="$t('zen-theme-horizon-font.detail.cardPreview')"
+                >
+                    <mt-text-field
+                        v-model="previewText"
+                        name="zen-font-preview-text"
+                        :label="$t('zen-theme-horizon-font.detail.labelPreviewText')"
+                    />
+
+                    <dl class="zen-font-detail__preview">
+                        <template
+                            v-for="face in previewFacesList"
+                            :key="`${face.weight}-${face.style}`"
+                        >
+                            <dt>{{ $t(`zen-theme-horizon-font.detail.weightOptions.${face.weight}`) }} · {{ $t(`zen-theme-horizon-font.detail.styleOptions.${face.style}`) }}</dt>
+                            <dd :style="getPreviewStyle(face)">{{ previewText }}</dd>
+                        </template>
+                    </dl>
+                </mt-card>
+                {% endblock %}
+            </template>
+        </sw-card-view>
+
+        <sw-modal
+            v-if="fileToDelete"
+            :title="$t('global.default.warning')"
+            variant="small"
+            @modal-close="fileToDelete = null"
+        >
+            <p>{{ $t('zen-theme-horizon-font.detail.textDeleteConfirm', { file: `${fileToDelete.fileName}.${fileToDelete.fileExtension}` }) }}</p>
+
+            <template #modal-footer>
+                <mt-button
+                    variant="secondary"
+                    size="small"
+                    @click="fileToDelete = null"
+                >
+                    {{ $t('global.default.cancel') }}
+                </mt-button>
+
+                <mt-button
+                    variant="critical"
+                    size="small"
+                    @click="onConfirmDelete"
+                >
+                    {{ $t('global.default.delete') }}
+                </mt-button>
+            </template>
+        </sw-modal>
+    </template>
+    {% endblock %}
+</sw-page>
+{% endblock %}

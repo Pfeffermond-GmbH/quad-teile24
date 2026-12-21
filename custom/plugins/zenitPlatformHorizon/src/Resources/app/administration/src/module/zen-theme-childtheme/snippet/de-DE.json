@@ -1,0 +1,83 @@
+{
+    "zen-theme-horizon-childtheme": {
+        "general": {
+            "menuItem": "Child-Theme",
+            "description": "Child-Theme"
+        },
+        "intro": {
+            "title": "Child-Theme erstellen",
+            "text": "Ein Child-Theme erbt alles vom Theme und bleibt bei Updates erhalten. So passt Du Templates, Styles und Code an, ohne das Theme zu ändern."
+        },
+        "theme": {
+            "empty": "Kein Zenit-Theme gefunden, aus dem ein Child-Theme erstellt werden kann."
+        },
+        "form": {
+            "heading": "Neues Child-Theme",
+            "name": "Name des Child-Themes",
+            "namePlaceholder": "Namen eingeben",
+            "author": "Name des Autors",
+            "authorPlaceholder": "Namen eingeben",
+            "preview": "Vorschaubild (optional)",
+            "previewHint": "Ohne Bild wird die Vorschau des Eltern-Themes verwendet.",
+            "button": "Child-Theme erstellen",
+            "error": {
+                "nameTooShort": "Der Name muss mindestens 3 Zeichen lang sein.",
+                "nameWrongFormat": "Der Name darf nur Buchstaben, Zahlen und Leerzeichen enthalten.",
+                "nameNoOpeningSpace": "Der Name darf nicht mit einem Leerzeichen beginnen.",
+                "nameNoCapital": "Der Name muss mit einem Großbuchstaben beginnen."
+            }
+        },
+        "done": {
+            "title": "Child-Theme erstellt",
+            "text": "Das Child-Theme wurde angelegt, installiert und aktiviert.",
+            "textManual": "Das Child-Theme wurde angelegt, konnte aber nicht automatisch installiert werden.",
+            "chips": {
+                "create": "Erstellt",
+                "install": "Installiert",
+                "activate": "Aktiviert"
+            },
+            "config": {
+                "title": "Theme konfigurieren",
+                "text": "Passe Farben, Schriften und Layout deines Child-Themes in der Konfiguration an.",
+                "button": "Konfiguration öffnen"
+            },
+            "wizard": {
+                "text": "Richte Dein Child-Theme Schritt für Schritt ein, mit Vorlage, Farben und Typografie.",
+                "button": "Assistent starten"
+            },
+            "install": {
+                "title": "Child-Theme installieren",
+                "text": "Installiere und aktiviere das Child-Theme unter Meine Erweiterungen.",
+                "button": "Zu den Erweiterungen"
+            }
+        },
+        "messages": {
+            "error": {
+                "somethingWentWrong": "Beim Erstellen des Child-Themes ist ein Fehler aufgetreten.",
+                "childThemeAlreadyExists": "Ein Child-Theme mit dem Namen „{name}“ existiert bereits.",
+                "invalidName": "Der Name des Child-Themes ist nicht gültig.",
+                "invalidAuthor": "Der Name des Autors ist leer oder zu lang.",
+                "invalidPreview": "Das Vorschaubild ist nicht gültig.",
+                "invalidParentTheme": "Dieses Theme kann nicht durch ein Child-Theme erweitert werden.",
+                "installFailed": "Das Child-Theme „{name}“ wurde angelegt, konnte aber nicht installiert werden. Installiere es unter Meine Erweiterungen."
+            }
+        },
+        "progress": {
+            "title": "Child-Theme wird erstellt",
+            "text": "Das Child-Theme wird angelegt, installiert und aktiviert. Das dauert einen Moment.",
+            "status": {
+                "create": "Child-Theme wird angelegt …",
+                "register": "Plugin wird registriert …",
+                "install": "Plugin wird installiert …",
+                "activate": "Theme wird aktiviert …",
+                "done": "Fertig"
+            },
+            "steps": {
+                "create": "Erstellen",
+                "register": "Registrieren",
+                "install": "Installieren",
+                "activate": "Aktivieren"
+            }
+        }
+    }
+}

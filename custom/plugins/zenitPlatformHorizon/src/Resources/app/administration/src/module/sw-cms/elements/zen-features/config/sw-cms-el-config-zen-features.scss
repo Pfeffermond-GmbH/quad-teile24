@@ -7,24 +7,55 @@
 
     .has-border-top {
         padding-top: 20px;
-        border-top: 1px solid $color-gray-300;
+        border-top: 1px solid var(--color-border-primary-default, $color-gray-300);
+    }
+
+    &__item {
+        padding: 16px;
+        margin-bottom: 16px;
+        border: 1px solid var(--color-border-primary-default, $color-gray-300);
+        border-radius: 4px;
+    }
+
+    &__item-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+
+        h3 {
+            margin: 0;
+        }
+    }
+
+    &__item-actions {
+        display: flex;
+        gap: 4px;
     }
 
     &__content-option {
         display: grid;
-        grid-template-columns: 8fr 1fr 8fr;
+        grid-template-columns: 1fr 1fr;
         gap: 0 16px;
+    }
 
-        .sw-cms-el-config-zen-features {
-            &__icon {
-                padding: 12px 16px;
-                margin: auto;
+    &__add-item {
+        margin-bottom: 8px;
+    }
 
-                svg {
-                    width: 25px;
-                    height: 25px;
-                }
-            }
+    &__icon-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__icon {
+        display: inline-flex;
+        flex: 0 0 auto;
+
+        svg {
+            width: 16px;
+            height: 16px;
         }
     }
 

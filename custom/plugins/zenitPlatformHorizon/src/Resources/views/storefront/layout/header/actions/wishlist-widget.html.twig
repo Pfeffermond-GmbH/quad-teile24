@@ -1,8 +1,9 @@
 {% sw_extends '@Storefront/storefront/layout/header/actions/wishlist-widget.html.twig' %}
 
-{# shopware-block: 73e937f2e5dbf630d59f0ca782cdc3a9aac77ed13d8fb6bcb7556acdd86ac0ec@v6.7.0.0-rc4 #}
+{% set iconSize = (theme_config('zen-shop-navigation-icon-size') ? theme_config('zen-shop-navigation-icon-size') : 'md') %}
+
+{# shopware-block: e258f06d7cb5708f6c4179da7fc530438f6e6368f4b9ddf443541bd8c0e92293@v6.7.7.0 #}
 {% block layout_header_actions_wishlist_widget %}
-    {% set iconSize = (theme_config('zen-shop-navigation-icon-size') ? theme_config('zen-shop-navigation-icon-size') : 'md') %}
     {% set showCounter = showCounter ?? true %}
 
     {% if showCounter %}
@@ -26,7 +27,6 @@
           data-wishlist-storage-options="{{ wishlistStorageOptions|json_encode }}"
           data-wishlist-widget="true"
           data-wishlist-widget-options="{{ wishlistWidgetOptions|json_encode }}"
-          aria-labelledby="wishlist-basket-live-area"
     ></span>
 
     <span class="visually-hidden"

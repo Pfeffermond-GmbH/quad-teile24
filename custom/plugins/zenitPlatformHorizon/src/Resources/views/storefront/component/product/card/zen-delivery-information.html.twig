@@ -2,7 +2,9 @@
     <div class="product-delivery-information">
         {% if product.active and product.stock >= product.minPurchase and product.deliveryTime and product.releaseDate and product.releaseDate|date('U') > 'now'|date('U') %}
             {% block zen_component_delivery_information_pre_order %}
-                <link itemprop="availability" href="https://schema.org/InStock">
+                {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                    <link itemprop="availability" href="https://schema.org/InStock">
+                {% endif %}
                 <p class="delivery-information delivery-preorder">
                     <span class="delivery-status-indicator bg-warning"></span>
                     <span class="delivery-status-text">{{ 'wishlist.deliveryShipping'|trans|sw_sanitize }} {{ product.releaseDate|format_date('long', locale=app.request.locale) }}</span>
@@ -10,7 +12,9 @@
             {% endblock %}
         {% elseif product.active and product.stock >= product.minPurchase and product.deliveryTime %}
             {% block zen_component_delivery_information_available %}
-                <link itemprop="availability" href="https://schema.org/InStock">
+                {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                    <link itemprop="availability" href="https://schema.org/InStock">
+                {% endif %}
                 <p class="delivery-information delivery-available">
                     <span class="delivery-status-indicator bg-success"></span>
                     <span class="delivery-status-text">{{ 'wishlist.deliveryTimeAvailable'|trans({
@@ -20,7 +24,9 @@
             {% endblock %}
         {% elseif product.isCloseout and product.stock < product.minPurchase %}
             {% block zen_component_delivery_information_soldout %}
-                <link itemprop="availability" href="https://schema.org/LimitedAvailability">
+                {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                    <link itemprop="availability" href="https://schema.org/LimitedAvailability">
+                {% endif %}
                 <p class="delivery-information delivery-soldout">
                     <span class="delivery-status-indicator bg-danger"></span>
                     <span class="delivery-status-text">{{ 'wishlist.currentlyNotAvailable'|trans|sw_sanitize }}</span>
@@ -28,7 +34,9 @@
             {% endblock %}
         {% elseif product.stock < product.minPurchase and product.deliveryTime and product.restockTime %}
             {% block zen_component_delivery_information_restock %}
-                <link itemprop="availability" href="https://schema.org/LimitedAvailability">
+                {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                    <link itemprop="availability" href="https://schema.org/LimitedAvailability">
+                {% endif %}
                 <p class="delivery-information delivery-restock">
                     <span class="delivery-status-indicator bg-warning"></span>
                     <span class="delivery-status-text">{{ 'wishlist.deliveryTimeRestock'|trans({

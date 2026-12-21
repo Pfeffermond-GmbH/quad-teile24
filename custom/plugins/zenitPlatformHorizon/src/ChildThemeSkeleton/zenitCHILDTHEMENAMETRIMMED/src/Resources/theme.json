@@ -1,0 +1,27 @@
+{
+    "name": "CHILDTHEMENAME",
+    "author": "CHILDTHEMEAUTHOR",
+    "previewMedia": "config/preview.png",
+    "views": [
+        "@Storefront",
+        "@zenitPlatformTHEMENAME",
+        "@Plugins",
+        "@zenitCHILDTHEMENAMETRIMMED"
+    ],
+    "style": [
+        "app/storefront/src/scss/overrides.scss",
+        "@zenitPlatformTHEMENAME",
+        "app/storefront/src/scss/base.scss"
+    ],
+    "script": [
+        "@Storefront",
+        "@zenitPlatformTHEMENAME",
+        "app/storefront/dist/storefront/js/zenit-CHILDTHEMENAMELOWER/zenit-CHILDTHEMENAMELOWER.js"
+    ],
+    "asset": [
+        "@Storefront",
+        "@zenitPlatformTHEMENAME",
+        "app/storefront/dist/assets"
+    ],
+    "configInheritance": ["@Storefront", "@zenitPlatformTHEMENAME"]
+}

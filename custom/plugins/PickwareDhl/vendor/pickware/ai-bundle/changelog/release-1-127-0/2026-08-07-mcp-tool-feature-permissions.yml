@@ -1,0 +1,10 @@
+id: 4d1d21019bb549368ebfdbe652be1f80
+version_upgrade: minor
+title:
+  de: Berechtigungen für schreibende MCP-Tools
+  en: Permissions for MCP tools that write data
+message:
+  de: Der Zugriff auf schreibende MCP-Tools kann jetzt einzeln über die Berechtigungen einer Rolle vergeben werden.
+  en: Access to MCP tools that write data can now be granted individually via the permissions of a role.
+modules:
+  - pickware-ai

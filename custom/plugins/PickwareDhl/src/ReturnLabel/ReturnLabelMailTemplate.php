@@ -27,6 +27,8 @@ class ReturnLabelMailTemplate extends MailTemplate
                 'order' => 'order',
                 'shopName' => null,
                 'returnLabelDocuments' => null,
+                'returnLabelQrCodes' => null,
+                'customerAddress' => null,
             ],
         );
     }

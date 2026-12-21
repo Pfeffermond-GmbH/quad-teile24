@@ -2,23 +2,26 @@
 
 {% set name = item.translated.name %}
 
-{# shopware-block: c18bc434b1128425851fa0c31d266015155d5450d9daee1dfd790513693dd22e@v6.7.1.0 #}
+{# shopware-block: 3ba1ba89b73a6cf8d7cb6bb920386d986969b3b7fb6a3bd91a10534fff1d44e8@v6.7.9.0 #}
 {% block layout_navigation_offcanvas_navigation_category_show_active_link %}
-    {# shopware-block: e4ef5b87a0cab35b030c91864359279c9bd4dea3caa2000097fdbd850d2c976a@v6.7.1.0 #}
+    {# shopware-block: 022880365320ccb6e7046fedf3ebd0474eaf93cc93812dff564a745ec300b7b2@v6.7.9.0 #}
     {% block layout_navigation_offcanvas_navigation_categories_list_current_category_item_link %}
 
-        {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'item.seoUrl' and 'category.shouldOpenInNewTab' #}
+        {# ... @zenit - @deprecated tag:v6.8.0 - added backwards compatibility for 'item.seoUrl' and 'category.shouldOpenInNewTab' #}
         {% set itemUrl = item.seoUrl is defined and item.seoUrl ? item.seoUrl : category_url(item) %}
         {% set openInNewTab = item.shouldOpenInNewTab is defined ? item.shouldOpenInNewTab : category_linknewtab(item) %}
 
+        {# @deprecated tag:v6.8.0 - SiteNavigationElement url/name microdata removed. Not supported as a rich result. #}
         <a class="nav-item nav-link navigation-offcanvas-link is-current-category"
            href="{{ itemUrl }}"
-           itemprop="url"
+            {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                itemprop="url"
+            {% endif %}
            {% if openInNewTab %}target="_blank"{% endif %}
            title="{{ name }}">
-            {# shopware-block: c538de83f5bbc1fca1e99a75e2f6e75024793d1cad732245b316c472acbb8f5a@v6.6.6.1 #}
+            {# shopware-block: 3fc31b2627dcb8139e363877df69d8586b43c15291e4f197869f92bf1a1dbb2f@v6.7.9.0 #}
             {% block layout_navigation_offcanvas_navigation_categories_list_current_category_item_text %}
-                <span class="nav-link-name" itemprop="name">
+                <span class="nav-link-name" {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}itemprop="name"{% endif %}>
                     {{ 'general.showCategory'|trans({'%category%': name})|sw_sanitize }}
                 </span>
                 <span class="navigation-offcanvas-link-icon">

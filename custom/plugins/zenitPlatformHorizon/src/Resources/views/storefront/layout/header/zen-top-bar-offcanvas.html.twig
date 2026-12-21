@@ -1,6 +1,6 @@
 {% sw_extends '@Storefront/storefront/utilities/offcanvas.html.twig' %}
 
-{# shopware-block: c35cac9cc41f797c77c99e550155ab6aef050fd560ab30871ddf4e71d95b325d@v6.6.6.1 #}
+{# shopware-block: 3f62c27c82cdd44206c7fdfadbd9d53fe965da602f3ccbfb57edf6c5b8bc45d8@v6.7.13.0 #}
 {% block utilities_offcanvas_close %}
     <button class="btn offcanvas-close js-offcanvas-close stretched-link" aria-label="{{ 'zentheme.general.hideTopBar'|trans|striptags }}">
         {# shopware-block: bbe556d07ea46076805b7fdb4aede72c69bf26f0ac0bf74d38eb659de80fe180@v6.6.6.1 #}
@@ -38,7 +38,7 @@
                                     {% if theme_config('zen-logo-offcanvas-desktop') %}
                                         <img src="{{ theme_config('zen-logo-offcanvas-desktop') |sw_encode_url }}"
                                              alt="{{ 'header.logoLink'|trans|striptags }}"
-                                             class="img-fluid top-bar-logo-main-img"/>
+                                             class="img-fluid top-bar-logo-main-img">
                                     {% endif %}
                                 {% endblock %}
                             </picture>
@@ -66,7 +66,22 @@
     {% endblock %}
 
     {% block zen_layout_header_top_bar_offcanvas_content %}
-        {% sw_include '@Storefront/storefront/layout/header/top-bar.html.twig' %}
+        {# ... @zenit - probe for plugins overriding layout_header_top_bar_inner (e.g. the SwagCommercial
+           B2B context switcher) so the top bar is still rendered when it is the only content left.
+           The local header stub stays inside its own block to keep header untouched for the include #}
+        {% set zenExternalTopBar %}
+            {% block zen_layout_header_top_bar_offcanvas_external_probe %}
+                {% set header = { languages: { count: 1 }, currencies: { count: 1 } } %}
+
+                {{ sw_block('layout_header_top_bar_inner', '@Storefront/storefront/layout/header/top-bar.html.twig')|raw }}
+            {% endblock %}
+        {% endset %}
+
+        {% if topBarLanguages or topBarCurrencies or topBarServiceNavigation or zenExternalTopBar|trim is not empty %}
+            {% sw_include '@Storefront/storefront/layout/header/top-bar.html.twig' with {
+                position: 'top-bar-offcanvas'
+            } %}
+        {% endif %}
     {% endblock %}
 
     {% block zen_layout_header_top_bar_offcanvas_footer %}

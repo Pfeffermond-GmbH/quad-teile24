@@ -19,6 +19,11 @@ Component.register('sw-cms-el-config-zen-code', {
     },
 
     computed: {
+        // content is executed as Twig on the server, the backend only accepts changes with this permission
+        zenReadOnly() {
+            return !Shopware.Service('acl').can('zen.cms_twig_code');
+        },
+
         tabItems() {
             return [
                 { label: this.$t('sw-cms.elements.zenCode.config.tab.contentHTML'), name: 'contentHTML' },

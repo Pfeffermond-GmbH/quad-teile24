@@ -1,0 +1,51 @@
+{% block zen_view_toggle %}
+<div
+    class="zen-view-toggle"
+    role="group"
+    :aria-label="label"
+>
+    {% block zen_view_toggle_button %}
+    <button
+        v-for="option in options"
+        :key="option.value"
+        type="button"
+        class="zen-view-toggle__button"
+        :class="{ 'is-active': option.value === value }"
+        :title="option.label"
+        :aria-label="option.label"
+        :aria-pressed="option.value === value"
+        @click="$emit('change', option.value)"
+    >
+        {# @zenit - own icons for the two views of the demo sets, other icons are Meteor icons #}
+        <svg
+            v-if="option.icon === 'zen-carousel'"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            aria-hidden="true"
+        >
+            <rect x="7" y="5" width="10" height="14" rx="2" fill="currentColor"/>
+            <rect x="2" y="7" width="3" height="10" rx="1" fill="currentColor" opacity="0.5"/>
+            <rect x="19" y="7" width="3" height="10" rx="1" fill="currentColor" opacity="0.5"/>
+        </svg>
+        <svg
+            v-else-if="option.icon === 'zen-grid'"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            aria-hidden="true"
+        >
+            <rect x="3" y="3" width="7.5" height="7.5" rx="1.5" fill="currentColor"/>
+            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" fill="currentColor"/>
+            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" fill="currentColor"/>
+            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5" fill="currentColor"/>
+        </svg>
+        <mt-icon
+            v-else
+            :name="option.icon"
+            size="18"
+        />
+    </button>
+    {% endblock %}
+</div>
+{% endblock %}

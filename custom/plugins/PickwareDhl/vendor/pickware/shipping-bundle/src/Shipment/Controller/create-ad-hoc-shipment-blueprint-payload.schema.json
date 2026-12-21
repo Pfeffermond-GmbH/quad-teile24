@@ -1,0 +1,94 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "title": "Shipping create-ad-hoc-shipment-blueprint payload",
+    "description": "POST request payload for api route _action/pickware-shipping/shipment/create-ad-hoc-shipment-blueprint",
+    "type": "object",
+    "required": ["salesChannelId", "shippingDirection"],
+    "definitions": {
+        "uuid": {
+            "description": "A UUID in HEX format",
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 32,
+            "pattern": "^[0-9a-f]{32}$"
+        }
+    },
+    "properties": {
+        "salesChannelId": {
+            "$ref": "#/definitions/uuid"
+        },
+        "shippingDirection": {
+            "type": "string",
+            "enum": ["outgoing", "incoming"]
+        },
+        "shippingMethodId": {
+            "oneOf": [
+                {
+                    "$ref": "#/definitions/uuid"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "customerAddressId": {
+            "oneOf": [
+                {
+                    "$ref": "#/definitions/uuid"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "merchantLocationId": {
+            "oneOf": [
+                {
+                    "$ref": "#/definitions/uuid"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "senderAddress": {
+            "oneOf": [
+                {
+                    "type": "object"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "receiverAddress": {
+            "oneOf": [
+                {
+                    "type": "object"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "products": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["productId", "quantity"],
+                "properties": {
+                    "productId": {
+                        "$ref": "#/definitions/uuid"
+                    },
+                    "quantity": {
+                        "type": "integer",
+                        "minimum": 1
+                    }
+                }
+            }
+        },
+        "skipParcelRepacking": {
+            "type": "boolean"
+        }
+    }
+}

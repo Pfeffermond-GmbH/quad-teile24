@@ -1,0 +1,9 @@
+id: a6215d9b26de4b9fac250f0c34dbc823
+version_upgrade: patch
+message:
+  de: Der Pickware AI Chat verwendet in Chats, die an einem späteren Tag fortgesetzt werden, das aktuelle Datum.
+  en: The Pickware AI chat now uses the current date when a chat is continued on a later day.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17760

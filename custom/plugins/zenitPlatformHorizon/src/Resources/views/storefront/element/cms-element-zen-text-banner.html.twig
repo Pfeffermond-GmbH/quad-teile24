@@ -6,6 +6,10 @@
     {% set elemClasses = [] %}
     {% set elemClasses = ['hover-image-' ~ config.imageHover.value]|merge(elemClasses) %}
 
+    {% if config.shadow.value|default('none') != 'none' %}
+        {% set elemClasses = elemClasses|merge(['cms-element-shadow-' ~ config.shadow.value]) %}
+    {% endif %}
+
     {% set contentClasses = [
         config.headlineScale.value ? 'has-headline-lg' : null,
         config.textScale.value ? 'has-text-lg' : null
@@ -144,7 +148,7 @@
                                                 loading: loading
                                             } %}
 
-                                            {% if element.config.useFetchPriority and element.data.media.getMediaType().getName() != 'VIDEO' %}
+                                            {% if element.config.useFetchPriority.value and element.data.media.getMediaType().getName() != 'VIDEO' %}
                                                 {% set attributes = attributes|merge({'fetchpriority': 'high'}) %}
                                             {% endif %}
 
@@ -193,16 +197,19 @@
                             </a>
                         {% endif %}
 
+                        {% block zen_element_text_banner_overlay %}
+                            {# ... @zenit - own animation wrapper outside .cms-text-banner-content-container, mirrors the container's animationClasses to stay in sync, so backdrop-filter on .cms-text-banner-content no longer has to sample the overlay a second time #}
+                            {% if config.overlay.value %}
+                                <div class="cms-text-banner-overlay-container {{ animationClasses|sort|join(' ') }}">
+                                    <div class="cms-text-banner-overlay"></div>
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+
                         {% block zen_element_text_banner_content_container %}
                             <div class="cms-text-banner-content-container {{ animationClasses|sort|join(' ') }} is-{{ element.translated.config.displayMode.value }}" {% if element.translated.config.minHeight.value and element.translated.config.displayMode.value == "cover" %} style="min-height: {{ element.translated.config.minHeight.value }};"{% endif %}
                                  {% if config.animationIn.value != 'none' or config.animationOut.value != 'none' %}data-zen-animation="true"{% endif %}
                             >
-                                {% block zen_element_text_banner_overlay %}
-                                    {% if config.overlay.value %}
-                                        <div class="cms-text-banner-overlay"></div>
-                                    {% endif %}
-                                {% endblock %}
-
                                 {% if element.data.content %}
                                     {% set content = element.data.content|raw %}
 

@@ -1,0 +1,18 @@
+.zen-badge-list {
+    position: absolute;
+    z-index: 2;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    pointer-events: none;
+
+    // on the active card of the carousel, which is scaled up by 6 %, so the offsets start 3 % further out
+    &--stage {
+        right: calc(-3% + 16px);
+        bottom: calc(-3% + 16px);
+        z-index: 10;
+    }
+}

@@ -12,8 +12,9 @@
 
     {% block zen_component_text_slider_wrapper %}
         {% if active %}
+            {# ... @zenit - interval configurable via zenitPlatformHorizon.config.marketingSliderInterval, fallback to previous default of 4s #}
             {% set textSliderOptions = {
-                interval: 4000
+                interval: (config('zenitPlatformHorizon.config.marketingSliderInterval')|default(4)) * 1000
             } %}
 
             {% block zen_component_text_slider_inner %}
@@ -62,7 +63,11 @@
                                    aria-label="{{ marketing.translated.buttonText }}"
                                    role="button"
                                    class="btn btn-outline-top-bar btn-sm">
-                                    {{ marketing.translated.buttonText }}
+                                    {# ... @zenit - chevron on small screens #}
+                                    <span class="text-slider-button-text">{{ marketing.translated.buttonText }}</span>
+                                    <span class="text-slider-button-icon">
+                                        {% sw_icon 'arrow-medium-right' style { pack: 'solid', size: 'xs' } %}
+                                    </span>
                                 </a>
                             </div>
                         {% endblock %}

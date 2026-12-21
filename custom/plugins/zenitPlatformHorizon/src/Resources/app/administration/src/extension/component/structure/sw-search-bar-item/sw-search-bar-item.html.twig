@@ -1,0 +1,30 @@
+{% block sw_search_bar_item_other_entity %}
+<router-link
+    v-if="type === 'theme_config'"
+    ref="routerLink"
+    class="sw-search-bar-item__link"
+    style="display: flex; align-items: baseline; width: 100%; min-width: 0;"
+    :to="zenThemeConfigRoute"
+>
+    {% block sw_search_bar_item_theme_config_label %}
+    <span
+        class="sw-search-bar-item__label"
+        style="display: flex; align-items: baseline; width: 100%; min-width: 0; gap: 16px;"
+    >
+        <sw-highlight-text
+            :search-term="searchTerm"
+            :text="zenThemeConfigDisplayLabel"
+            style="flex: 0 0 auto; white-space: nowrap;"
+        />
+
+        <sw-highlight-text
+            v-if="zenThemeConfigBreadcrumb"
+            :text="zenThemeConfigBreadcrumb"
+            style="flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"
+        />
+    </span>
+    {% endblock %}
+</router-link>
+
+{% parent %}
+{% endblock %}

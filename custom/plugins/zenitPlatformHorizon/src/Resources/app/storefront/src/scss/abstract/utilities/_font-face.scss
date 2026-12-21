@@ -2,7 +2,7 @@
 // for modern browsers only woff2 instead of woff eot woff2 woff ttf svg
 // check caniuse.com for more informations
 
-@mixin font-face($name, $family, $path, $weight: null, $style: null, $exts: woff2) {
+@mixin font-face($name, $family, $path, $weight: null, $style: null, $ascent-override: null, $exts: woff2) {
     $src: null;
 
     $extmods: (
@@ -31,7 +31,10 @@
         } @else {
             font-weight: $weight;
         }
-        font-display: fallback;
+        @if $ascent-override {
+            ascent-override: $ascent-override;
+        }
+        font-display: swap;
         src: $src;
     }
 }

@@ -1,0 +1,69 @@
+parameters:
+  pickware.oauth.remote_document.insecure_test_hosts: []
+
+shopware:
+  api:
+    rate_limiter:
+      pickware_oauth_token:
+        policy: 'sliding_window'
+        limit: 60
+        interval: '1 minute'
+
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Pickware\OAuthBundle\:
+    resource: '../../'
+    exclude:
+      - '../../**/*Event.php'
+      - '../../**/*Exception.php'
+      - '../../**/*Message.php'
+      - '../../Administration/'
+      - '../../Installation/'
+      - '../../OAuth/PrivateKeyJwt/PickwareAuthCodeGrant.php'
+      - '../../OAuth/PrivateKeyJwt/PickwareRefreshTokenGrant.php'
+
+  Pickware\OAuthBundle\OAuth\AuthorizationServerFactory:
+    bind:
+      # Type-only stand-in for the league framework's `CryptKey` requirement; the actual JWT
+      # signing happens in `PickwareOAuthAccessToken::initJwtConfiguration()` using the
+      # `$shopwareJwtConfig` injected on `PickwareOAuthAccessTokenRepository`. The legacy
+      # `%shopware.api.jwt_key.private_key_path%` / `%shopware.api.jwt_key.private_key_passphrase%`
+      # parameters were removed in Shopware 6.7, so binding them — even via core's `FakeCryptKey`
+      # — would couple us to `@internal` core API.
+      $privateKey: '@Pickware\OAuthBundle\OAuth\PickwareOAuthFakeCryptKey'
+      $encryptionKey: '%kernel.secret%'
+
+  # Remote OAuth document wiring for CIMD metadata documents and private_key_jwt JWKS documents:
+  # the host resolver points at system DNS, and the fetcher uses a dedicated Guzzle client so it
+  # cannot inherit middleware from other bundles (retry, auth headers, etc.) that would weaken the
+  # SSRF posture.
+  Pickware\OAuthBundle\RemoteDocument\RemoteDocumentHostResolver:
+    alias: Pickware\OAuthBundle\RemoteDocument\SystemRemoteDocumentHostResolver
+
+  Pickware\OAuthBundle\RemoteDocument\RemoteJsonDocumentFetcher:
+    arguments:
+      $httpClient: '@Pickware\OAuthBundle\RemoteDocument\RemoteDocumentGuzzleClient'
+
+  Pickware\OAuthBundle\RemoteDocument\RemoteDocumentSsrfGuard:
+    arguments:
+      $insecureTestHosts: '%env(default:pickware.oauth.remote_document.insecure_test_hosts:csv:PICKWARE_OAUTH_REMOTE_DOCUMENT_INSECURE_TEST_HOSTS)%'
+
+  Pickware\OAuthBundle\RemoteDocument\RemoteDocumentGuzzleClient:
+    class: GuzzleHttp\Client
+    arguments:
+      $config:
+        handler: '@Pickware\OAuthBundle\RemoteDocument\RemoteDocumentCurlHandler'
+
+  Pickware\OAuthBundle\RemoteDocument\RemoteDocumentCurlHandler:
+    class: GuzzleHttp\Handler\CurlHandler
+
+  Pickware\OAuthBundle\OAuth\PickwareOAuthWellKnownRouteScope:
+    autoconfigure: false
+    tags: ['shopware.route_scope']
+
+  League\OAuth2\Server\AuthorizationServer:
+    class: 'League\OAuth2\Server\AuthorizationServer'
+    factory: ['@Pickware\OAuthBundle\OAuth\AuthorizationServerFactory', 'create']

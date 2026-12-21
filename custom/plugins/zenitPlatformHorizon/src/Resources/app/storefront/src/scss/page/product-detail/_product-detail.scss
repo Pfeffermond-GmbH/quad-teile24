@@ -14,6 +14,18 @@
     }
 }
 
+// badges in tabs
+.product-detail-tabs {
+    .product-detail-tab-navigation,
+    .product-detail-tabs-content .offcanvas-title,
+    .product-detail-tabs-content .accordion-header,
+    .product-detail-tabs-content .product-detail-tab-title {
+        .badge {
+            @include zen-count-pill($zen-product-tabs-color, color-contrast($zen-product-tabs-color));
+        }
+    }
+}
+
 .product-detail-tabs,
 .product-detail-cross-selling {
     .product-detail-tab-navigation {
@@ -42,13 +54,6 @@
     &:not(.product-detail-cross-selling) {
         .product-detail-tabs-content {
             padding-bottom: $spacer;
-        }
-    }
-
-    .product-detail-tabs-content {
-        .badge {
-            background-color: $sw-color-brand-primary;
-            color: color-contrast($sw-color-brand-primary);
         }
     }
 
@@ -104,13 +109,6 @@
                 @include media-breakpoint-up(md) {
                     @include border-top-radius($zen-layout-element-radius * 1px);
                     @include border-bottom-radius(0);
-                }
-            }
-
-            .badge {
-                @if $zen-product-tabs-style != "default" {
-                    background-color: $zen-product-tabs-color;
-                    color: color-contrast($zen-product-tabs-color);
                 }
             }
 
@@ -171,83 +169,82 @@
     }
 }
 
-.cms-block-product-heading {
-    &:has(.product-heading-name-container) {
-        background: $zen-product-details-bg; // background is overridable by section-background
-        margin-bottom: 0;
-
-        @if is-not-transparent($zen-product-details-bg) {
+@if is-not-transparent($zen-product-details-bg) {
+    .cms-block-product-heading {
+        &:has(.product-heading-name-container) {
+            background: $zen-product-details-bg; // ... background is overridable by section-background
             color: color-contrast($zen-product-details-bg, $sw-text-color, $zen-light-text-color);
-        }
+            margin-bottom: 0;
 
-        &::before {
-            content: '';
-            position: absolute;
-            background: $zen-product-details-bg;
-            top: 0;
-            right: auto;
-            bottom: 0;
-            left: calc(-1 * (100vw - var(--#{$zen-prefix}scrollbar-width, 15px) - 100%) / 2);
-            width: calc(100vw - var(--#{$zen-prefix}scrollbar-width, 15px));
+            &::before {
+                content: '';
+                position: absolute;
+                background: $zen-product-details-bg;
+                top: 0;
+                right: auto;
+                bottom: 0;
+                left: calc(-1 * (100vw - var(--#{$zen-prefix}scrollbar-width, 15px) - 100%) / 2);
+                width: calc(100vw - var(--#{$zen-prefix}scrollbar-width, 15px));
+
+                // ... we don't want to overlay sidebar
+                .cms-section-sidebar-main-content & {
+                    left: 0;
+                }
+            }
+        }
+    }
+
+    [class*="cms-block-"][class*="gallery"][class*="buybox"] {
+        &:has(.product-detail-media):has(.product-detail-buy) { // ... make product-details-bg available on sections with gallery-buybox
+            background: $zen-product-details-bg; //... background is overridable by section-background
+            color: color-contrast($zen-product-details-bg, $sw-text-color, $zen-light-text-color);
+            margin-bottom: 0;
+
+            &::before {
+                content: '';
+                position: absolute;
+                background: $zen-product-details-bg;
+                top: 0;
+                right: auto;
+                bottom: 0;
+                left: calc(-1 * (100vw - var(--#{$zen-prefix}scrollbar-width, 15px) - 100%) / 2);
+                width: calc(100vw - var(--#{$zen-prefix}scrollbar-width, 15px));
+
+                // ... we don't want to overlay sidebar
+                .cms-section-sidebar-main-content & {
+                    left: 0;
+                }
+            }
         }
     }
 }
 
-.cms-block-gallery-buybox,
-.cms-block-zen-gallery-description-buybox,
-.cms-block-zen-gallery-description-buybox-component,
-.cms-block-zen-gallery-heading-buybox,
-.cms-block-zen-gallery-heading-buybox-component,
-.cms-block-zen-gallery-heading-description-buybox,
-.cms-block-zen-gallery-heading-description-buybox-component,
-.cms-block-zen-gallery-description-heading-buybox,
-.cms-block-zen-gallery-description-heading-buybox-component {
-    &:has(.product-detail-media):has(.product-detail-buy) { // ... make product-details-bg available on sections with gallery-buybox
-        background: $zen-product-details-bg; // background is overridable by section-background
-        margin-bottom: 0;
-
-        @if is-not-transparent($zen-product-details-bg) {
-            color: color-contrast($zen-product-details-bg, $sw-text-color, $zen-light-text-color);
-        }
-
-        &::before {
-            content: '';
-            position: absolute;
-            background: $zen-product-details-bg;
-            top: 0;
-            right: auto;
-            bottom: 0;
-            left: calc(-1 * (100vw - var(--#{$zen-prefix}scrollbar-width, 15px) - 100%) / 2);
-            width: calc(100vw - var(--#{$zen-prefix}scrollbar-width, 15px));
-        }
-    }
-}
-
-
-.cms-block-product-description-reviews:has(.product-detail-tabs),
-.cms-block-cross-selling:has(.product-detail-cross-selling) {
-    background: $zen-product-detail-tabs-bg;
-
-    @if is-not-transparent($zen-product-detail-tabs-bg) {
-        color: color-contrast($zen-product-detail-tabs-bg, $sw-text-color, $zen-light-text-color);
-    }
-
-    &::before {
-        content: '';
-        position: absolute;
+@if is-not-transparent($zen-product-detail-tabs-bg) {
+    .cms-block-product-description-reviews:has(.product-detail-tabs),
+    .cms-block-cross-selling:has(.product-detail-cross-selling) {
         background: $zen-product-detail-tabs-bg;
-        top: 0;
-        right: auto;
-        bottom: 0;
-        left: calc(-1 * (100vw - var(--#{$zen-prefix}scrollbar-width, 15px) - 100%) / 2);
-        width: calc(100vw - var(--#{$zen-prefix}scrollbar-width, 15px));
+        color: color-contrast($zen-product-detail-tabs-bg, $sw-text-color, $zen-light-text-color);
+
+        &::before {
+            content: '';
+            position: absolute;
+            background: $zen-product-detail-tabs-bg;
+            top: 0;
+            right: auto;
+            bottom: 0;
+            left: calc(-1 * (100vw - var(--#{$zen-prefix}scrollbar-width, 15px) - 100%) / 2);
+            width: calc(100vw - var(--#{$zen-prefix}scrollbar-width, 15px));
+
+            // ... we don't want to overlay sidebar
+            .cms-section-sidebar-main-content & {
+                left: 0;
+            }
+        }
     }
 }
 
 // @config - detail tabs position is 'buybox'
 .product-detail-buy .product-detail-tabs {
-    margin-top: $spacer-lg;
-    margin-bottom: $spacer-lg;
     background: $zen-product-detail-tabs-bg;
 
     @if is-not-transparent($zen-product-detail-tabs-bg) {
@@ -365,6 +362,8 @@
     @include media-breakpoint-up(lg) {
         .product-detail-review {
             .product-detail-review-content {
+                row-gap: $spacer-lg;
+
                 .col-sm-4 {
                     width: 100%;
                 }
@@ -500,17 +499,24 @@
 }
 
 .product-detail-manufacturer-logo {
-    max-width: px($zen-manufacturer-logo-height-mobile);
+    width: auto;
+    height: 100px;
+    max-width: px($zen-manufacturer-logo-width-mobile);
+    object-fit: contain;
 
     @include media-breakpoint-up(lg) {
-        max-width: px($zen-manufacturer-logo-height);
+        max-width: px($zen-manufacturer-logo-width);
     }
 }
 
 .product-detail-headline {
     margin-bottom: $spacer-md;
-    align-items: center;
     justify-content: space-between;
+
+    .product-detail-reviews-container,
+    .product-detail-review-container {
+        align-self: flex-end;
+    }
 }
 
 .product-detail-name-container {
@@ -533,7 +539,12 @@
     }
 }
 
-.product-detail-variant-characteristics {
+.product-detail-variant-characteristics,
+.product-detail-name-container .product-detail-variant-characteristics {
+    padding-left: 0;
+    @include font-size($font-size-sm);
+    font-weight: $font-weight-base;
+    color: inherit;
     min-height: auto;
 }
 
@@ -561,9 +572,65 @@
 .product-detail-tax-container {
     .product-detail-tax {
         margin-bottom: $spacer-md;
+    }
 
-        .product-detail-tax-link {
+    .product-detail-tax-link {
+        color: inherit;
+        @include font-size($font-size-sm);
+    }
+}
+
+// GARAN label as accordion
+.product-detail-garan-label-wrapper {
+    $contrastBackground: $body-bg;
+    $contrastBackground: if(is-not-transparent($zen-product-details-bg), $zen-product-details-bg, $contrastBackground);
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacer;
+    margin-bottom: $spacer;
+    padding: $spacer * .75;
+    border: 1px solid if(
+        contrast-ratio($contrastBackground, $white) >= $min-contrast-ratio,
+        rgba(255,255,255,.175),
+        rgba(0,0,0,.175)
+    );
+    @include border-radius($zen-layout-element-radius * 1px);
+
+    .product-detail-garan-label {
+        flex: 0 1 200px;
+        margin-bottom: 0;
+    }
+
+    .product-detail-garan-label-show-link {
+        flex: 1 1 0;
+        justify-content: flex-end;
+        min-width: 0;
+        margin-bottom: 0;
+        color: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
+        font-weight: $font-weight-bold;
+        text-align: right;
+        text-decoration: none;
+
+        .icon {
             color: inherit;
+        }
+
+        // own row below the label
+        @include media-breakpoint-down(sm) {
+            flex-basis: 100%;
+            justify-content: flex-start;
+            text-align: left;
+        }
+    }
+
+    .product-detail-garan-label-full {
+        flex: 0 0 100%;
+        margin-bottom: 0;
+
+        svg {
+            max-width: none;
         }
     }
 }
@@ -577,6 +644,23 @@
         .icon {
             @if is-not-transparent($zen-product-details-bg) {
                 color: color-contrast($zen-product-details-bg, $sw-text-color, $zen-light-text-color);
+            }
+        }
+    }
+
+    @if $zen-buy-quantity-style == "input" and is-not-transparent($zen-product-details-bg) {
+        $contrast-color: color-contrast($zen-product-details-bg, $sw-text-color, $zen-light-text-color);
+
+        .product-detail-quantity-group {
+            .btn-outline-light {
+                --#{$prefix}btn-color: #{$contrast-color};
+                --#{$prefix}btn-hover-color: #{$contrast-color};
+                --#{$prefix}btn-active-color: #{$contrast-color};
+                --#{$prefix}btn-disabled-color: #{rgba($contrast-color, .5)};
+            }
+
+            &:has(input:focus) .btn-outline-light {
+                --#{$prefix}btn-color: #{$contrast-color};
             }
         }
     }
@@ -621,12 +705,15 @@
 
         .btn-buy {
             min-width: $zen-btn-min-width;
-            max-width: $zen-btn-max-width;
         }
     }
 
     //fallback in case another extension overwrites the buybox
-    .col-8[class*='buy-button-container'],
+    .col-8:has(.btn-buy) {
+        flex-grow: 1;
+        flex-basis: 0;
+    }
+
     .col-4:has(> .product-detail-quantity-group) {
         width: 100%;
 
@@ -651,21 +738,48 @@
 }
 
 // product details
-.product-detail-container {
-    border-top: 1px solid $border-color;
-    padding-top: $spacer-md;
-    margin-top: $spacer-md;
-    margin-bottom: $spacer-sm;
+@if $zen-product-details-style == 'small' {
+    .product-details-container:has(.product-detail-container) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacer;
+        border-top: 1px solid $border-color;
+        padding-block: $spacer-md;
+        margin-top: $spacer-md;
 
-    ~ .product-detail-container {
-        border-top: none;
-        padding-top: 0;
-        margin-top: 0;
+        .product-detail-container {
+            min-width: 150px;
+        }
     }
-}
 
-.product-detail-label {
-    font-weight: $font-weight-bold;
+    .product-detail-label,
+    .product-detail-ordernumber-label {
+        display: block;
+        opacity: .75;
+        font-weight: $font-weight-light;
+        font-size: smaller;
+    }
+
+    .product-detail-ordernumber-container {
+        margin-bottom: 0;
+    }
+} @else {
+    .product-detail-container {
+        border-top: 1px solid $border-color;
+        padding-top: $spacer-md;
+        margin-top: $spacer-md;
+        margin-bottom: $spacer-sm;
+
+        ~ .product-detail-container {
+            border-top: none;
+            padding-top: 0;
+            margin-top: 0;
+        }
+    }
+
+    .product-detail-label {
+        font-weight: $font-weight-bold;
+    }
 }
 
 // sticky buy box
@@ -696,12 +810,7 @@
     }
 }
 
-//make sure that manufacturer logo is not sticked to title below in quickview
 .quickview-minimal-product {
-    .product-detail-manufacturer {
-        margin-block: 10px;
-    }
-
     .product-detail-form-container {
         &:not(:has(.product-detail-quantity-group .input-group-text)) {
             @include media-breakpoint-up(sm) {
@@ -718,10 +827,23 @@
 }
 
 .product-detail-buy {
+    display: flex;
+    flex-direction: column;
+    gap: $spacer-md;
+
+    .product-detail-headline {
+        margin-bottom: 0;
+    }
+
     .product-detail-short-description {
         border-bottom: 1px solid $border-color;
         padding-bottom: $spacer-md;
-        margin-bottom: $spacer-md;
+    }
+
+    .cms-element-buy-box {
+        display: flex;
+        flex-direction: column;
+        gap: $spacer-md;
     }
 }
 
@@ -822,7 +944,7 @@ body:not(.modal-open) {
 
             &:hover {
                 background: $sw-color-brand-primary;
-                box-shadow: 0 0 0 .2rem rgba($sw-color-brand-primary, 1);
+                @include zen-grow-shadow(rgba($sw-color-brand-primary, 1));
 
                 .icon {
                     color: color-contrast($sw-color-brand-primary);
@@ -840,6 +962,12 @@ body:not(.modal-open) {
     .gallery-slider-single-image {
         @include border-radius($zen-layout-element-radius * 1px);
 
+        // the spatial/3D canvas has no border-radius of its own, clip it to match this box's rounded corners
+        .gallery-slider-spatial-canvas-wrapper {
+            overflow: hidden;
+            @include border-radius($zen-layout-element-radius * 1px);
+        }
+
         @if $zen-product-gallery-img-color-overlay == 1 {
             position: relative;
             background-color: #fff;
@@ -852,7 +980,7 @@ body:not(.modal-open) {
                 right: 0;
                 bottom: 0;
                 left: 0;
-                opacity: .03;
+                opacity: ($zen-product-gallery-img-color-overlay-strength / 100);
                 pointer-events: none;
                 @include border-radius($zen-layout-element-radius * 1px);
             }
@@ -866,12 +994,12 @@ body:not(.modal-open) {
             .gallery-slider-item,
             .gallery-slider-single-image:not(.is-placeholder) {
                 // ... must use pseudo-element because aspect-ratio behaves incorrectly in combination with paddings / gutter on .gallery-slider-item-container
-                //  and because it leads to oversized container on .gallery-slider-item due to min-height property
+                // and because it leads to oversized container on .gallery-slider-item due to min-height property
                 // adding an extra div in twig is not a solution because other extensions will overwrite this blocks
                 &::before {
                     content: '';
                     display: block;
-                    aspect-ratio: if($zen-product-listing-card-img-width == 0 or $zen-product-listing-card-img-height == 0, 1 / ($zen-product-listing-card-img-padding / 100), strip-unit($zen-product-listing-card-img-width) / strip-unit($zen-product-listing-card-img-height));
+                    aspect-ratio: if($zen-product-media-width == 0 or $zen-product-media-height == 0, 1 / ($zen-product-media-ratio / 100), strip-unit($zen-product-media-width) / strip-unit($zen-product-media-height));
                 }
             }
         }
@@ -1003,7 +1131,7 @@ body:not(.modal-open) {
                 right: 0;
                 bottom: 0;
                 left: 0;
-                opacity: .03;
+                opacity: ($zen-product-gallery-img-color-overlay-strength / 100);
                 pointer-events: none;
                 @include border-radius($zen-layout-element-radius * 1px);
             }
@@ -1013,7 +1141,7 @@ body:not(.modal-open) {
 
         @if $zen-product-gallery-slider-gallery-image-ratio == 1 {
             padding: 0;
-            aspect-ratio: if($zen-product-listing-card-img-width == 0 or $zen-product-listing-card-img-height == 0, 1 / ($zen-product-listing-card-img-padding / 100), strip-unit($zen-product-listing-card-img-width) / strip-unit($zen-product-listing-card-img-height));
+            aspect-ratio: if($zen-product-media-width == 0 or $zen-product-media-height == 0, 1 / ($zen-product-media-ratio / 100), strip-unit($zen-product-media-width) / strip-unit($zen-product-media-height));
 
             @if $zen-product-gallery-slider-gallery-style == "alternate" {
                 border: none;
@@ -1036,41 +1164,37 @@ body:not(.modal-open) {
 }
 
 // gallery scroller
-.is-gallery-scroller {
-    .gallery-slider { // ... prevent affecting modal
-        .base-slider-dots {
-            display: none;
+.product-detail-media {
+    .is-gallery-scroller {
+        .gallery-slider { // ... prevent affecting modal
+            .base-slider-dots {
+                display: none;
+            }
+        }
+
+        .gallery-slider-item,
+        .gallery-slider-single-image {
+            margin-bottom: $spacer;
         }
     }
 
-    .gallery-slider-item,
-    .gallery-slider-single-image {
-        margin-bottom: $spacer;
-    }
-}
+    // gallery grid
+    .is-gallery-grid { // ... prevent flash of thumbnails, can not wait until js-gallery-grid is set
+        @include media-breakpoint-up(lg) {
+            .gallery-slider-thumbnails-col {
+                display: none;
+            }
 
-// gallery grid
-.is-gallery-grid { // ... prevent flash of thumbnails, can not wait until js-gallery-grid is set
-    @include media-breakpoint-up(lg) {
-        .gallery-slider-thumbnails-col {
-            display: none;
+            .gallery-slider { // ... prevent affecting modal
+                .base-slider-dots {
+                    display: none;
+                }
+            }
         }
-    }
 
-    .gallery-grid-container {
-        --#{$prefix}gutter-x: #{$spacer};
-        --#{$prefix}gutter-y: #{$spacer};
-    }
-
-    .product-wishlist { // ... gutter-y on gallery-grid-item-containers needs to be observed by the wishlist-icon
-        .product-wishlist-action {
-            top: $spacer-lg + $spacer;
-        }
-    }
-
-    .gallery-slider { // ... prevent affecting modal
-        .base-slider-dots {
-            display: none;
+        .gallery-grid-container {
+            --#{$prefix}gutter-x: #{$spacer};
+            --#{$prefix}gutter-y: #{$spacer};
         }
     }
 }
@@ -1084,37 +1208,90 @@ body:not(.modal-open) {
 
     &.col-4 {
         .gallery-slider-item {
-            min-height: calc(var(--#{$zen-prefix}min-height) * .3333333333%);
+            min-height: calc(var(--#{$zen-prefix}min-height) * .3333333333);
         }
     }
 }
 
 .product-block-prices-grid {
-    $contrastBackground: if(is-not-transparent($zen-container-bg), $zen-container-bg, $body-bg);
+    $contrastBackground: $body-bg;
     $contrastBackground: if(is-not-transparent($zen-product-details-bg), $zen-product-details-bg, $contrastBackground);
     $contrastColor: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
+
     --#{$prefix}table-color: #{$contrastColor};
+    --#{$prefix}table-bg: #{if(
+        contrast-ratio($contrastBackground, $white) >= $min-contrast-ratio,
+        rgba(255,255,255,.025),
+        rgba(0,0,0,.025)
+    )};
 
-    @if is-transparent($zen-product-details-bg) {
-        @if (contrast-ratio($contrastBackground, $white) >= $min-contrast-ratio) {
-            --#{$prefix}table-bg: rgba(255,255,255,.025);
-        } @else {
-            --#{$prefix}table-bg: rgba(0,0,0,.025);
-        }
-    } @else {
-        @if (contrast-ratio($zen-product-details-bg, $white) >= $min-contrast-ratio) {
-            --#{$prefix}table-bg: rgba(255,255,255,.025);
-        } @else {
-            --#{$prefix}table-bg: rgba(0,0,0,.025);
-        }
-    }
+    border-collapse: separate;
+    border-spacing: 0 4px;
 
-    thead {
+    thead,
+    thead th {
         background-color: transparent;
+        white-space: nowrap;
     }
 
-    .product-block-prices-body .product-block-prices-row {
-        border-top: none;
+    .product-block-prices-discount {
+        position: relative;
+        --#{$prefix}badge-color: #{$contrastColor};
+        --#{$zen-prefix}badge-bg: #{if(
+            contrast-ratio($contrastBackground, $white) >= $min-contrast-ratio,
+            rgba(255,255,255,.075),
+            rgba(0,0,0,.075)
+        )};
+
+        background-color: var(--#{$zen-prefix}badge-bg);
+        border-radius: min(px($zen-layout-element-radius), 5px);
+
+        &::before {
+            content: " ";
+            position: absolute;
+            right: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 4px 5px 4px 0;
+            border-color: transparent var(--#{$zen-prefix}badge-bg) transparent transparent;
+        }
+    }
+
+    .product-block-prices-cell {
+        padding: .5rem;
+
+        > div {
+            display: inline-block;
+        }
+
+        &:first-child {
+            @include border-start-radius($zen-layout-element-radius * 1px);
+        }
+
+        &:last-child {
+            @include border-end-radius($zen-layout-element-radius * 1px);
+        }
+    }
+
+    .product-block-prices-row {
+        &.js-highlighted {
+            --#{$prefix}table-border-color: #{if(
+                contrast-ratio($contrastBackground, $white) >= $min-contrast-ratio,
+                rgba(255,255,255,.5),
+                rgba(0,0,0,.5)
+            )};
+
+            outline: 1px dashed var(--#{$prefix}table-border-color);
+            @include border-radius($zen-layout-element-radius * 1px);
+
+            .product-block-prices-discount {
+                --#{$prefix}badge-color: #{color-contrast(saturate(tint-color($sw-color-danger, 90%), 40%), $black, $white)};
+                --#{$zen-prefix}badge-bg: #{saturate(tint-color($sw-color-danger, 90%), 40%)};
+            }
+        }
     }
 }
 
@@ -1169,4 +1346,3 @@ body:not(.modal-open) {
         flex: 1 0 100%;
     }
 }
-

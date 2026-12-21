@@ -12,6 +12,7 @@ The top bar contains the language switcher, the currency switcher and the servic
     color: $zen-top-bar-color;
     @include font-size(px($zen-top-bar-font-size));
     font-weight: $zen-top-bar-font-weight;
+    padding-top: 0;
 
     @if $zen-top-bar-border-bottom == 1 and $zen-top-bar-border-bottom-full-width == 1 {
         border-bottom: px($zen-top-bar-border-bottom-width) solid $zen-top-bar-border-bottom-color;
@@ -24,6 +25,33 @@ The top bar contains the language switcher, the currency switcher and the servic
         @if $zen-top-bar-border-bottom == 1 and $zen-top-bar-border-bottom-full-width == 0 {
             border-bottom: px($zen-top-bar-border-bottom-width) solid $zen-top-bar-border-bottom-color;
         }
+    }
+}
+
+// The center column takes its content width first, both outer columns share the rest equally,
+// so the marketing text is centered as long as there is enough space and gets priority otherwise.
+// The sections are spaced by margins instead of a gap, so a hidden section leaves no space behind.
+.top-bar-nav--grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
+    .top-bar-login-register {
+        grid-column: 1;
+        justify-self: start;
+        margin-right: $spacer;
+        white-space: nowrap;
+    }
+
+    .top-bar-marketing {
+        grid-column: 2;
+        justify-self: stretch;
+    }
+
+    .top-bar-navigation-group {
+        grid-column: 3;
+        justify-self: end;
+        margin-left: $spacer;
+        white-space: nowrap;
     }
 }
 
@@ -42,20 +70,18 @@ The top bar contains the language switcher, the currency switcher and the servic
 
     .top-bar-nav-item {
         flex: 0;
+        margin-right: $spacer-xs;
+
+        &:last-child {
+            margin-right: 0;
+        }
     }
 }
 
 .top-bar-nav-item {
     display: flex;
     align-items: center;
-    margin-right: $spacer-xs;
     flex: 1;
-
-    @if $zen-header-style != "multi-line" {
-        &:last-child {
-            margin-right: 0;
-        }
-    }
 
     &.d-none {
         display: none;
@@ -63,6 +89,12 @@ The top bar contains the language switcher, the currency switcher and the servic
 
     &.d-lg-flex {
         @include media-breakpoint-up(lg) {
+            display: flex;
+        }
+    }
+
+    &.d-xl-flex {
+        @include media-breakpoint-up(xl) {
             display: flex;
         }
     }
@@ -77,6 +109,7 @@ The top bar contains the language switcher, the currency switcher and the servic
         --#{$prefix}btn-bg: #{$zen-top-bar-bg};
         --#{$prefix}btn-border-color: #{$zen-top-bar-bg};
         --#{$prefix}btn-font-weight: #{$zen-top-bar-font-weight};
+        --#{$prefix}btn-line-height: 1.5; // overwrite shopware default
         @include button-size($zen-btn-top-bar-padding-y-sm, $btn-padding-x-sm, px($zen-top-bar-font-size), $btn-border-radius-sm);
         color: var(--#{$prefix}btn-color); // needed because shopware skin
         border: var(--#{$prefix}btn-border-width) solid var(--#{$prefix}btn-border-color); // needed because shopware skin
@@ -149,10 +182,7 @@ The top bar contains the language switcher, the currency switcher and the servic
 
     .text-slider {
         margin: 0 $spacer;
-    }
-
-    .text-slider-item {
-        position: absolute;
+        width: auto;
     }
 
     .text-slider-button {
@@ -161,6 +191,32 @@ The top bar contains the language switcher, the currency switcher and the servic
             $btn-marketing-text-slider-padding-y-sm: calc(#{$zen-btn-top-bar-padding-y-sm - $btn-border-width});
             @include button-variant(transparent, $zen-top-bar-color, $zen-top-bar-color, $zen-top-bar-color, $zen-top-bar-color, $zen-top-bar-bg);
             @include button-size($btn-marketing-text-slider-padding-y-sm, $btn-padding-x-sm, px($zen-top-bar-font-size), $btn-border-radius-sm);
+            white-space: nowrap;
+        }
+
+        .text-slider-button-icon {
+            display: none;
+        }
+    }
+
+    &.top-bar-nav-item {
+        padding-block: $spacer-xs;
+    }
+
+    // icon only - does not apply to offcanvas top bar
+    &.top-bar-nav-item .text-slider-button .btn-outline-top-bar {
+        @include media-breakpoint-down(sm) {
+            border: 0;
+            background: none;
+            color: inherit;
+
+            .text-slider-button-text {
+                @include visually-hidden;
+            }
+
+            .text-slider-button-icon {
+                display: flex;
+            }
         }
     }
 }
@@ -201,6 +257,21 @@ The top bar contains the language switcher, the currency switcher and the servic
     }
 }
 
-#topBarCollapse {
+// foreign top bar content (e.g. the SwagCommercial B2B context switcher) is rendered inside our
+// navigation group, so the plugin's own nav wrapper is unwrapped to align its items with ours
+.zen-top-bar-external {
+    > .top-bar-nav {
+        display: contents;
+    }
+}
+
+#top-bar-collapse {
     outline: 0;
+
+    // ensures on mobile devices the marketing text slider is visible
+    @include media-breakpoint-down(lg) {
+        &:has(.top-bar-marketing) {
+            display: block;
+        }
+    }
 }

@@ -1,101 +1,100 @@
 {% sw_extends '@Storefront/storefront/layout/header/top-bar.html.twig' %}
 
+{% set visibleClasses = [] %}
+{% if not showTopBarOffcanvas %}
+    {% set visibleClasses = ['d-none d-lg-flex']|merge(visibleClasses)  %}
+{% endif %}
+
 {# shopware-block: 5ad6af7fd6042d82f57124b5f3c4c72065ac0d0dc9cda386204f62acd3be905f@v6.7.0.0-rc2 #}
 {% block layout_header_top_bar %}
-    {% set visibleClasses = [] %}
-    {% set topBarStyleOffcanvas = true %}
-
-    {% if topBarStyle != 'offcanvas' %}
-        {% set visibleClasses = ['d-none d-lg-flex']|merge(visibleClasses)  %}
-        {% set topBarStyleOffcanvas = false %}
-    {% endif %}
-
-    {% set serviceNavigation = context.context.extensions['zenitPlatformHorizon'].serviceNavigation ?? context.context.extensions['horizonServiceNavigation'] %}
-
-    {% set topBarServiceNavigation = theme_config('zen-top-bar-service-navigation') and serviceNavigation is not empty %}
-    {% set topBarLanguages = header.languages.count > 1 %}
-    {% set topBarCurrencies = header.currencies.count > 1 %}
-    {% set isTwoLineHeader = theme_config('zen-header-style') == 'two-line' %}
-
-    {# ... @zenit - determine if the topbar has content #}
-    {% if topBarLanguages or topBarCurrencies or topBarServiceNavigation or (not topBarStyleOffcanvas and not isTwoLineHeader) or (config('zenitPlatformHorizon.config.marketingActive') and not topBarStyleOffcanvas) %}
-        {% set displayTopBarInner = true %}
-    {% endif %}
-
     <div class="top-bar{% if config('zenitPlatformHorizon.config.marketingActive') is not same as (true) %} {{ visibleClasses|join(' ') }}{% endif %}">
         <div class="container">
-            {# shopware-block: cf85f2e4298e4cd4b9a16bc83e02d1fae689d7e194d66b4cb453dd7cb0d58d50@v6.7.0.0-rc2 #}
-            {% block layout_header_top_bar_inner %}
-                {% if displayTopBarInner %}
-                    <nav class="top-bar-nav d-flex justify-content-end gap-3"
-                         aria-label="{{ 'header.topBarAriaLabel'|trans|striptags }}">
-                        {% block zen_layout_header_top_bar_login_register %}
-                            {% if not topBarStyleOffcanvas and not isTwoLineHeader %}
-                                {% sw_include '@zenitPlatformHorizon/storefront/component/zen-login-register.html.twig' with {
-                                    visibleClasses: visibleClasses
+            {# ... @zenit - own inner block: layout_header_top_bar_inner is claimed by plugins
+               (e.g. SwagCommercial B2B) which replace it without calling parent(), so our content
+               lives in an uncontested block and the foreign content gets a slot below #}
+            {% block zen_layout_header_top_bar_inner %}
+                <nav class="top-bar-nav{% if showTopBarOffcanvas %} gap-3 d-flex justify-content-end{% else %} top-bar-nav--grid{% endif %}"
+                     aria-label="{{ 'header.topBarAriaLabel'|trans|striptags }}">
+                    {% block zen_layout_header_top_bar_login_register %}
+                        {% if not isTwoLineHeader and not showTopBarOffcanvas %}
+                            {# ... @zenit - next to the marketing text only from XL on #}
+                            {% sw_include '@zenitPlatformHorizon/storefront/component/zen-login-register.html.twig' with {
+                                visibleClasses: topBarMarketing ? ['d-none d-xl-flex'] : visibleClasses
+                            } %}
+                        {% endif %}
+                    {% endblock %}
+
+                    {% block zen_layout_header_top_bar_marketing %}
+                        {% if not showTopBarOffcanvas and topBarMarketing %}
+                            <div class="top-bar-nav-item top-bar-marketing">
+                                {% sw_include '@zenitPlatformHorizon/storefront/component/zen-text-slider.html.twig' with {
+                                    active: topBarMarketing,
+                                    text: config('zenitPlatformHorizon.config.marketingText'),
+                                    buttonText: config('zenitPlatformHorizon.config.marketingButtonText'),
+                                    buttonLink: config('zenitPlatformHorizon.config.marketingButtonLink'),
+                                    buttonTarget: config('zenitPlatformHorizon.config.marketingButtonTarget')
                                 } %}
-                            {% endif %}
-                        {% endblock %}
-
-                        {% block zen_layout_header_top_bar_marketing %}
-                            {% if not topBarStyleOffcanvas and config('zenitPlatformHorizon.config.marketingActive') %}
-                                <div class="top-bar-nav-item top-bar-marketing">
-                                    {% sw_include '@zenitPlatformHorizon/storefront/component/zen-text-slider.html.twig' with {
-                                        active: config('zenitPlatformHorizon.config.marketingActive'),
-                                        text: config('zenitPlatformHorizon.config.marketingText'),
-                                        buttonText: config('zenitPlatformHorizon.config.marketingButtonText'),
-                                        buttonLink: config('zenitPlatformHorizon.config.marketingButtonLink'),
-                                        buttonTarget: config('zenitPlatformHorizon.config.marketingButtonTarget')
-                                    } %}
-                                </div>
-                            {% endif %}
-                        {% endblock %}
-
-                        {% if not isTwoLineHeader or (isTwoLineHeader and topBarStyleOffcanvas) %}
-                            <div class="top-bar-nav-item top-bar-navigation-group {{ visibleClasses|join(' ') }}">
-                                {# shopware-block: b8da8bc1fea1aca5db08a9b9680761e92d58d26df8eb70f9d90fb29506ff56dc@v6.6.6.1 #}
-                                {% block layout_header_top_bar_language %}
-                                    {% sw_include '@Storefront/storefront/layout/header/actions/language-widget.html.twig' %}
-                                {% endblock %}
-
-                                {# shopware-block: 8bbfda83362d43b2262e10c546f6416ed825472f94d5ced43bfb0140310b5829@v6.6.6.1 #}
-                                {% block layout_header_top_bar_currency %}
-                                    {% sw_include '@Storefront/storefront/layout/header/actions/currency-widget.html.twig' %}
-                                {% endblock %}
-
-                                {% block layout_header_top_bar_service %}
-                                    {% if theme_config('zen-top-bar-service-navigation') %}
-                                        {% if theme_config('zen-header-style') == 'two-line' %}
-                                            {% set position = 'header-actions' %}
-                                        {% else %}
-                                            {% set position = theme_config('zen-top-bar-style') == 'offcanvas' ? 'top-bar-offcanvas' : 'top-bar' %}
-                                        {% endif %}
-
-                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/header/actions/zen-service-menu-widget.html.twig' with {
-                                            position: position
-                                        } %}
-                                    {% endif %}
-                                {% endblock %}
-
-                                {% block zen_layout_header_top_bar_close %}
-                                    {% if topBarStyle == 'expandable' or topBarStyle == 'collapsible' %}
-                                        <button class="btn top-bar-nav-btn btn-close-top-bar"
-                                                type="button"
-                                                aria-label="{{ 'zentheme.general.hideTopBar'|trans|striptags }}"
-                                                data-bs-toggle="collapse"
-                                                data-bs-target="#topBarCollapse"
-                                                aria-expanded="true"
-                                                data-zen-collapse-top-bar-options="{{ collapseTopBarOptions|json_encode }}">
-                                            {% block zen_layout_header_top_bar_close_icon %}
-                                                {% sw_icon 'x' style { size: 'sm' } %}
-                                            {% endblock %}
-                                        </button>
-                                    {% endif %}
-                                {% endblock %}
                             </div>
                         {% endif %}
-                    </nav>
-                {% endif %}
+                    {% endblock %}
+
+                    {% if not isTwoLineHeader or (isTwoLineHeader and topBarStyleOffcanvas) %}
+                        <div class="top-bar-nav-item top-bar-navigation-group {{ visibleClasses|join(' ') }}">
+                            {# shopware-block: b8da8bc1fea1aca5db08a9b9680761e92d58d26df8eb70f9d90fb29506ff56dc@v6.6.6.1 #}
+                            {% block layout_header_top_bar_language %}
+                                {% sw_include '@Storefront/storefront/layout/header/actions/language-widget.html.twig' %}
+                            {% endblock %}
+
+                            {# shopware-block: 8bbfda83362d43b2262e10c546f6416ed825472f94d5ced43bfb0140310b5829@v6.6.6.1 #}
+                            {% block layout_header_top_bar_currency %}
+                                {% sw_include '@Storefront/storefront/layout/header/actions/currency-widget.html.twig' %}
+                            {% endblock %}
+
+                            {% block layout_header_top_bar_service %}
+                                {% if theme_config('zen-top-bar-service-navigation') %}
+                                    {% sw_include '@zenitPlatformHorizon/storefront/layout/header/actions/zen-service-menu-widget.html.twig' with {
+                                        position: position,
+                                        showServiceNavigation: true
+                                    } %}
+                                {% endif %}
+                            {% endblock %}
+
+                            {# ... @zenit - slot for plugins overriding layout_header_top_bar_inner (e.g. the
+                               SwagCommercial B2B context switcher). The local header stub keeps the plugin's
+                               language/currency gates closed since we render those widgets ourselves above;
+                               it must stay inside its own block so header is not overwritten for the rest of
+                               the top bar #}
+                            {% block zen_layout_header_top_bar_external %}
+                                {% set header = { languages: { count: 1 }, currencies: { count: 1 } } %}
+
+                                {% set zenExternalTopBar %}
+                                    {# shopware-block: cf85f2e4298e4cd4b9a16bc83e02d1fae689d7e194d66b4cb453dd7cb0d58d50@v6.7.0.0-rc2 #}
+                                    {% block layout_header_top_bar_inner %}{% endblock %}
+                                {% endset %}
+
+                                {% if zenExternalTopBar|trim is not empty %}
+                                    <div class="top-bar-nav-item zen-top-bar-external">{{ zenExternalTopBar }}</div>
+                                {% endif %}
+                            {% endblock %}
+
+                            {% block zen_layout_header_top_bar_close %}
+                                {% if topBarStyle == 'expandable' or topBarStyle == 'collapsible' %}
+                                    <button class="btn top-bar-nav-btn btn-close-top-bar"
+                                            type="button"
+                                            aria-label="{{ 'zentheme.general.hideTopBar'|trans|striptags }}"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#top-bar-collapse"
+                                            aria-expanded="true"
+                                            data-zen-collapse-top-bar-options="{{ collapseTopBarOptions|json_encode }}">
+                                        {% block zen_layout_header_top_bar_close_icon %}
+                                            {% sw_icon 'x' style { size: 'sm' } %}
+                                        {% endblock %}
+                                    </button>
+                                {% endif %}
+                            {% endblock %}
+                        </div>
+                    {% endif %}
+                </nav>
             {% endblock %}
         </div>
     </div>

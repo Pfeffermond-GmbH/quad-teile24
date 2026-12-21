@@ -1,5 +1,6 @@
 .alert {
     --#{$prefix}alert-border-radius: #{px($zen-layout-element-radius)};
+    --#{$prefix}alert-border: 0;
 
     &.alert-info {
         --#{$prefix}alert-color: #{color-contrast(saturate(tint-color($sw-color-info, 90%), 40%), $black, $white)};

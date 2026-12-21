@@ -1,0 +1,37 @@
+{
+    "zen-cms": {
+        "section": {
+            "animation": {
+                "type": {
+                    "label": "Animation type",
+                    "helpText": "Choose a scroll animation for this block (Animate On Scroll).",
+                    "placeholder": "No animation"
+                },
+                "duration": {
+                    "label": "Duration (ms)",
+                    "helpText": "Animation duration in milliseconds. Default: 1000 ms.",
+                    "placeholder": "Inherit from theme configuration"
+                },
+                "delay": {
+                    "label": "Delay (ms)",
+                    "helpText": "Wait time in milliseconds before the animation starts. Default: 250 ms.",
+                    "placeholder": "Inherit from theme configuration"
+                },
+                "offset": {
+                    "label": "Offset (px)",
+                    "helpText": "Distance in pixels from the bottom of the viewport at which the animation is triggered. Default: 0 px.",
+                    "placeholder": "0"
+                },
+                "once": {
+                    "label": "Nur einmal abspielen",
+                    "helpText": "Wenn aktiv, wird die Animation nur beim ersten Einblenden abgespielt."
+                },
+                "advancedSettings": "Advanced Settings"
+            },
+            "scrollOverlay": {
+                "label": "Scroll Overlay",
+                "helpText": "Die Sektion bleibt beim Scrollen fixiert und nachfolgender Inhalt scrollt darüber hinweg."
+            }
+        }
+    }
+}

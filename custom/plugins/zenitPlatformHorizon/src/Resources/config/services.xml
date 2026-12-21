@@ -4,21 +4,42 @@
            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
            xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
 
+    <imports>
+        <import resource="demodata-services.xml"/>
+    </imports>
+
     <services>
         <service id="zenit\PlatformHorizon\Subscriber\StorefrontRenderSubscriber">
-            <argument type="service" id="Shopware\Storefront\Theme\ThemeConfigValueAccessor" />
             <argument type="service" id="zenit\PlatformHorizon\Service\CategoryIconMediaService"/>
             <argument type="service" id="category.repository"/>
-            <argument type="service" id="theme.repository"/>
-            <argument type="service" id="sales_channel.repository"/>
-            <argument type="service" id="zenit\PlatformHorizon\Twig\GetCategoryById"/>
+            <argument type="service" id="Shopware\Core\Content\Category\Service\NavigationLoader"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
 
             <tag name="kernel.event_subscriber"/>
         </service>
 
+        <service id="zenit\PlatformHorizon\Service\ZenReviewCountService">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\ZenProductCardEnrichmentService">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\ProductVariantsLoaderService"/>
+            <argument type="service" id="Shopware\Storefront\Theme\ThemeConfigValueAccessor"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\ZenReviewCountService"/>
+        </service>
+
         <service id="zenit\PlatformHorizon\Subscriber\ProductListingSubscriber">
-            <argument type="service" id="Shopware\Storefront\Theme\ThemeConfigValueAccessor" />
-            <argument type="service" id="theme.repository"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\ProductVariantsLoaderService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\ZenReviewCountService"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\ZenProductCardEnrichmentService"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Subscriber\CodeElementAclSubscriber">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
             <tag name="kernel.event_subscriber"/>
         </service>
 
@@ -28,24 +49,40 @@
         </service>
 
         <service id="zenit\PlatformHorizon\Subscriber\QuickViewSubscriber">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
             <argument type="service" id="Shopware\Core\Content\Product\SalesChannel\Detail\ProductDetailRoute"/>
             <argument type="service" id="Swag\PayPal\Checkout\ExpressCheckout\Service\PayPalExpressCheckoutDataService" on-invalid="null"/>
             <tag name="kernel.event_subscriber"/>
         </service>
 
         <service id="zenit\PlatformHorizon\Subscriber\SearchCategoryFilterSubscriber">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
             <tag name="kernel.event_subscriber"/>
-        </service>
-
-        <service id="zenit\PlatformHorizon\Framework\Cookie\CustomCookieProvider"
-                 decorates="Shopware\Storefront\Framework\Cookie\CookieProviderInterface">
-            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService" />
-            <argument type="service" id="zenit\PlatformHorizon\Framework\Cookie\CustomCookieProvider.inner" />
         </service>
 
         <service id="zenit\PlatformHorizon\Storefront\Controller\QuickViewController" public="true">
             <argument type="service" id="Shopware\Storefront\Page\Product\QuickView\MinimalQuickViewPageLoader"/>
             <argument type="service" id="Shopware\Core\Content\Product\SalesChannel\FindVariant\FindProductVariantRoute"/>
+
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+
+            <tag name="controller.service_arguments"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Storefront\Controller\ZenAccountInfoController" public="true">
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+
+            <tag name="controller.service_arguments"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Storefront\Controller\ProductVariantSwitchController" public="true">
+            <argument type="service" id="sales_channel.product.repository" />
+            <argument type="service" id="zenit\PlatformHorizon\Service\ProductVariantsLoaderService" />
+            <argument type="service" id="event_dispatcher" />
 
             <call method="setContainer">
                 <argument type="service" id="service_container"/>
@@ -63,18 +100,70 @@
             <argument type="service" id="media.repository"/>
             <argument type="service" id="media_folder.repository"/>
             <argument type="service" id="Shopware\Core\Content\Media\File\FileSaver"/>
+            <argument type="service" id="Symfony\Component\HttpKernel\KernelInterface"/>
+            <argument type="service" id="shopware.filesystem.public"/>
+            <argument type="service" id="cache.app"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\ChildTheme\ChildThemeGenerator">
             <argument>%kernel.project_dir%</argument>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Administration\Controller\ChildThemeController" public="true">
+            <argument type="service" id="zenit\PlatformHorizon\Service\ChildTheme\ChildThemeGenerator"/>
+            <argument type="service" id="theme.repository"/>
+            <argument type="service" id="media.repository"/>
+            <argument type="service" id="shopware.filesystem.public"/>
+            <argument type="service" id="shopware.filesystem.private"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Administration\Controller\ZenFontController" public="true">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Font\ZenGoogleFontImporter"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Font\ZenThemeFontCatalog"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Font\ZenFontFolderService"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Administration\Controller\ThemeBackupController" public="true">
+            <argument type="service" id="media.repository"/>
+            <argument type="service" id="media_folder.repository"/>
+            <argument type="service" id="shopware.filesystem.private"/>
+            <argument type="service" id="Shopware\Core\Content\Media\MediaService"/>
+            <argument type="service" id="Shopware\Core\Content\Media\File\FileSaver"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\Changelog\ChangelogReader"/>
+
+        <service id="zenit\PlatformHorizon\Administration\Controller\ChangelogController" public="true">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Changelog\ChangelogReader"/>
         </service>
 
         <service id="Twig\Extension\StringLoaderExtension">
             <tag name="twig.extension"/>
         </service>
 
+        <service id="zenit\PlatformHorizon\Twig\GetSwVersion">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenShopwareVersionHelperService"/>
+            <tag name="twig.extension"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Twig\SwBlockExists">
+            <argument type="service" id="Shopware\Core\Framework\Adapter\Twig\TemplateFinder"/>
+            <tag name="twig.extension"/>
+        </service>
+
         <service id="zenit\PlatformHorizon\Twig\GetCategoryById" public="true">
             <argument type="service" id="category.repository"/>
-            <argument type="service" id="sales_channel.repository"/>
             <argument type="service" id="swag_dynamic_access_category_rule.repository" on-invalid="null"/>
+            <argument type="service" id="Acris\DisplayCategoryCustomerGroup\Components\DisplayCategoryService" on-invalid="null" />
             <tag name="twig.extension"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Twig\CmsPageUrlExtension">
+            <argument type="service" id="category.repository"/>
+            <argument type="service" id="Shopware\Core\Content\Seo\SeoUrlPlaceholderHandlerInterface"/>
+            <argument type="service" id="router"/>
+            <tag name="twig.extension"/>
+            <tag name="kernel.reset" method="reset"/>
         </service>
 
         <service id="zenit\PlatformHorizon\Twig\GetCustomFieldNameById" public="true">
@@ -82,8 +171,35 @@
             <tag name="twig.extension"/>
         </service>
 
+        <service id="zenit\PlatformHorizon\Twig\ZenPlatformExtension">
+            <tag name="twig.extension"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\Helper\ZenShopwareVersionHelperService"/>
+
+        <service id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService" public="true">
+            <argument type="service" id="request_stack"/>
+            <argument type="service" id="theme.repository" />
+            <argument type="service" id="Shopware\Storefront\Theme\ThemeConfigValueAccessor" />
+        </service>
+
         <service id="zenit\PlatformHorizon\Service\CategoryIconMediaService" public="true">
             <argument type="service" id="media.repository" />
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\ProductVariantsLoaderService" public="true">
+            <argument type="service" id="Shopware\Core\Content\Product\SalesChannel\Detail\AvailableCombinationLoader" />
+            <argument type="service" id="product.repository" />
+            <argument type="service" id="product_configurator_setting.repository"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Core\Content\Product\SalesChannel\Listing\ProductListingRouteDecorator"
+                 decorates="Shopware\Core\Content\Product\SalesChannel\Listing\ProductListingRoute">
+            <argument type="service" id="zenit\PlatformHorizon\Core\Content\Product\SalesChannel\Listing\ProductListingRouteDecorator.inner"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\ProductVariantsLoaderService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
         </service>
     </services>
 </container>

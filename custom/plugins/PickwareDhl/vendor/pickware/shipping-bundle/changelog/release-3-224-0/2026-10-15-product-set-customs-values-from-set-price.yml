@@ -1,0 +1,11 @@
+id: b8e142a85e9e4036a3c562e0fede1a6a
+version_upgrade: patch
+message:
+  de: Auf Exportdokumenten werden die Zollwerte der Bestandteile einer Stückliste jetzt aus dem Preis der Stückliste berechnet, auch wenn die Stückliste mehrfach bestellt wurde.
+  en: On export documents, the customs values of a product set's components are now calculated from the price of the product set, also when the product set is ordered more than once.
+modules:
+  - shipping-labels
+  - customs
+  - product-set
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17733

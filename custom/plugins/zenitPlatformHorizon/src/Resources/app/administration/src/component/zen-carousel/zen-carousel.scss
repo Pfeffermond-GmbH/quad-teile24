@@ -1,0 +1,105 @@
+@import "../zen-variables";
+
+.zen-carousel {
+    position: relative;
+    max-width: 1180px;
+    margin: 0 auto;
+
+    &__stage {
+        position: relative;
+        width: $zen-preview-width;
+        // the active card grows by 6 %, so it needs room above
+        margin: 28px auto 0;
+        aspect-ratio: 16 / 10;
+        outline: none;
+        cursor: grab;
+        touch-action: pan-y;
+        user-select: none;
+
+        @media (max-height: 800px) {
+            width: $zen-preview-width-short;
+        }
+
+        &.is-dragging {
+            cursor: grabbing;
+
+            .zen-carousel__card {
+                transition: none;
+            }
+        }
+    }
+
+    &__card {
+        position: absolute;
+        inset: 0;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid $zen-border;
+        border-radius: 20px;
+        background: $zen-bg-subtle;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+
+        &.is-active {
+            cursor: default;
+        }
+
+        // a card behind the active one slides out a little on hover
+        &:not(.is-active):hover {
+            --zen-carousel-pull: 5%;
+        }
+
+        &:focus-visible {
+            @include zen-focus-ring(3px);
+        }
+    }
+
+    &__caption {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        margin: 40px auto 0;
+
+        @media (max-height: 800px) {
+            margin-top: 28px;
+        }
+    }
+
+    &__dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 20px 0 28px;
+
+        @media (max-height: 800px) {
+            margin: 16px 0 12px;
+        }
+    }
+
+    &__dot {
+        width: 8px;
+        height: 8px;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: $zen-border-strong;
+        cursor: pointer;
+        transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+
+        &:hover {
+            background: $zen-text-secondary;
+        }
+
+        &.is-active {
+            width: 28px;
+            background: $zen-brand;
+        }
+
+        &:focus-visible {
+            @include zen-focus-ring(3px);
+        }
+    }
+}

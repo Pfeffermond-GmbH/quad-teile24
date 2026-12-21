@@ -1,0 +1,28 @@
+// zenit brand slider element
+.cms-element-zen-brand {
+    &.has-vertical-alignment {
+        display: flex;
+        height: 100%;
+
+        .cms-element-alignment {
+            width: 100%;
+        }
+    }
+
+    .cms-element-title {
+        @include headline-color-contrast;
+        font-family: $sw-font-family-headline;
+        @include font-size(1.5rem);
+    }
+
+    // the html tag of the title is selectable, so heading tags must not change its look
+    .cms-element-title-paragraph {
+        margin-top: 0;
+        margin-bottom: $paragraph-margin-bottom;
+        color: inherit;
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+    }
+}

@@ -1,0 +1,108 @@
+{% block zen_check_accordion %}
+<div class="zen-check-accordion">
+    {% block zen_check_accordion_group %}
+    <template
+        v-for="group in groups"
+        :key="group.key"
+    >
+        <h4
+            v-if="group.title"
+            class="zen-check-accordion__group"
+        >{{ group.title }}</h4>
+
+        {% block zen_check_accordion_entry %}
+        <section
+            v-for="entry in group.entries"
+            :key="entry.key"
+            class="zen-check-accordion__entry"
+            :class="{ 'is-open': entry.open }"
+        >
+            <header class="zen-check-accordion__header">
+                {% block zen_check_accordion_check %}
+                <button
+                    type="button"
+                    class="zen-check-accordion__check"
+                    :class="`is-${entry.state}`"
+                    role="checkbox"
+                    :aria-checked="ariaChecked(entry.state)"
+                    :aria-label="entry.title"
+                    :disabled="disabled"
+                    @click="$emit('toggle-entry', entry.key)"
+                >
+                    <mt-icon
+                        v-if="entry.state === 'all'"
+                        name="regular-checkmark-xs"
+                        size="12"
+                    />
+                    <mt-icon
+                        v-else-if="entry.state === 'some'"
+                        name="regular-minus-xs"
+                        size="12"
+                    />
+                </button>
+                {% endblock %}
+
+                {% block zen_check_accordion_toggle %}
+                <button
+                    type="button"
+                    class="zen-check-accordion__toggle"
+                    :aria-expanded="entry.open"
+                    @click="$emit('toggle-open', entry.key)"
+                >
+                    <img
+                        v-if="entry.image"
+                        class="zen-check-accordion__thumb"
+                        :src="entry.image"
+                        :alt="entry.title"
+                        draggable="false"
+                    />
+                    <span
+                        v-else
+                        class="zen-check-accordion__thumb zen-check-accordion__thumb--icon"
+                        aria-hidden="true"
+                    >
+                        <mt-icon
+                            v-if="entry.icon"
+                            :name="entry.icon"
+                            size="20"
+                        />
+                    </span>
+                    <span class="zen-check-accordion__info">
+                        <span class="zen-check-accordion__name">{{ entry.title }}</span>
+                        <span class="zen-check-accordion__meta">{{ entry.meta }}</span>
+                    </span>
+                    <mt-icon
+                        class="zen-check-accordion__chevron"
+                        name="regular-chevron-down-xs"
+                        size="16"
+                    />
+                </button>
+                {% endblock %}
+            </header>
+
+            {% block zen_check_accordion_rows %}
+            <ul
+                v-if="entry.open"
+                class="zen-check-accordion__rows"
+            >
+                <li
+                    v-for="row in entry.rows"
+                    :key="row.key"
+                >
+                    <zen-option-check
+                        variant="row"
+                        :checked="row.checked"
+                        :disabled="disabled"
+                        :title="row.title"
+                        :description="row.description || ''"
+                        @change="$emit('toggle-row', { entry: entry.key, row: row.key })"
+                    ></zen-option-check>
+                </li>
+            </ul>
+            {% endblock %}
+        </section>
+        {% endblock %}
+    </template>
+    {% endblock %}
+</div>
+{% endblock %}

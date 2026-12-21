@@ -1,0 +1,13 @@
+id: b87e2d6b1dad4722a137a97702810af8
+version_upgrade: minor
+title:
+  de: Flow-Builder-Aktion „Versandlabel erstellen“
+  en: Flow Builder action "Create shipping label"
+message:
+  de: Im Flow Builder steht jetzt die neue Aktion „Versandlabel erstellen“ zur Verfügung.
+  en: The new action "Create shipping label" is now available in the Flow Builder.
+modules:
+  - shipping-labels
+  - flow-builder
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/13220

@@ -1,0 +1,51 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenTabs": {
+                "label": "Tab-Leiste",
+                "placeholder": {
+                    "untitled": "Tab ohne Titel"
+                },
+                "config": {
+                    "tab": {
+                        "content": "Tabs",
+                        "basicSettings": "Grundeinstellungen"
+                    },
+                    "content": {
+                        "hint": "Zeilen und Spalten eines Tabs bearbeitest und füllst du in der Vorschau, dort wechselst du auch zwischen den Tabs.",
+                        "languageHint": "Tabs, Zeilen und Spalten gelten für alle Sprachen und lassen sich nur in der Standardsprache ändern. Hier pflegst du die Titel für diese Sprache.",
+                        "layoutHint": "Tabs, Zeilen und Spalten änderst du im Layout unter Inhalte > Erlebniswelten. Hier pflegst du die Titel für diese Seite.",
+                        "rowCount": "Keine Zeilen | 1 Zeile | {count} Zeilen",
+                        "label": {
+                            "title": "Titel",
+                            "addTab": "Tab hinzufügen",
+                            "removeTab": "Tab löschen",
+                            "moveUp": "Nach oben verschieben",
+                            "moveDown": "Nach unten verschieben"
+                        },
+                        "placeholder": {
+                            "title": "Titel eingeben ..."
+                        }
+                    },
+                    "settings": {
+                        "languageHint": "Stil, Ausrichtung und Klassen gelten für alle Sprachen und lassen sich nur in der Standardsprache ändern.",
+                        "layoutHint": "Stil, Ausrichtung und Klassen änderst du im Layout unter Inhalte > Erlebniswelten.",
+                        "headline": {
+                            "customClasses": "Benutzerdefinierte Klassen"
+                        },
+                        "label": {
+                            "tabStyle": "Stil der Tabs",
+                            "tabAlign": "Ausrichtung der Tabs",
+                            "customClasses": "CSS-Klassen",
+                            "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen."
+                        }
+                    },
+                    "options": {
+                        "styleUnderline": "Unterstrichen",
+                        "stylePills": "Pills"
+                    }
+                }
+            }
+        }
+    }
+}

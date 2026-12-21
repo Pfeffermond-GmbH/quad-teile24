@@ -47,6 +47,10 @@
         &:has(~ .form-control-lg) {
             --#{$prefix}btn-padding-x: 1.5rem;
         }
+
+        &:focus-visible {
+            @include focus-visible($zen-search-color);
+        }
     }
 
     .search-category-dropdown-list {
@@ -172,6 +176,23 @@
 
         .search-category-toggle-btn-text {
             max-width: none;
+        }
+    }
+
+    @if $zen-layout-forms-style != "underlined" and $zen-search-style != "expandable" and ($zen-search-focus-border == transparent or $zen-search-focus-border == $zen-search-focus-bg) {
+        .header-search-form,
+        .cms-search-form {
+            &:has(.header-search-input:focus-visible),
+            &:has(.cms-search-input:focus-visible) {
+                .search-category-toggle-btn {
+                    @include zen-grow-shadow-base($zen-search-bg);
+                }
+
+                .search-category-toggle-btn {
+                    border-color: $zen-search-focus-bg;
+                    @include zen-grow-shadow($zen-search-focus-bg);
+                }
+            }
         }
     }
 }

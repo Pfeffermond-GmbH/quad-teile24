@@ -15,14 +15,17 @@ use Doctrine\DBAL\Connection;
 use Pickware\DalBundle\DefaultTranslationProvider;
 use Pickware\DalBundle\EntityManager;
 use Pickware\InstallationLibrary\CustomFieldSet\CustomFieldSetInstaller;
-use Pickware\InstallationLibrary\MailTemplate\MailTemplateInstaller;
 use Pickware\InstallationLibrary\MailTemplate\MailTemplateUninstaller;
+use Pickware\InstallationLibrary\SystemConfig\SystemConfigUninstaller;
+use Pickware\PickwareDhl\Config\DhlConfig;
 use Pickware\PickwareDhl\PreferredDelivery\PreferredDeliveryCustomFieldSet;
 use Pickware\PickwareDhl\ReturnLabel\ReturnLabelMailTemplate;
 use Pickware\ShippingBundle\Installation\CarrierInstaller;
 use Pickware\ShippingBundle\Installation\CarrierUninstaller;
+use Pickware\ShopwareMailBundle\MailTemplate\MailTemplateInstaller;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\Dbal\EntityDefinitionQueryHelper;
+use Shopware\Core\Framework\DataAbstractionLayer\DefinitionInstanceRegistry;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
 use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\Framework\Plugin\Context\UpdateContext;
@@ -37,6 +40,7 @@ class PickwareDhlInstaller
     private CarrierInstaller $carrierInstaller;
     private CarrierUninstaller $carrierUninstaller;
     private CustomFieldSetInstaller $customFieldSetInstaller;
+    private SystemConfigUninstaller $systemConfigUninstaller;
 
     private function __construct()
     {
@@ -46,15 +50,22 @@ class PickwareDhlInstaller
     public static function initFromContainer(ContainerInterface $container): self
     {
         $self = new self();
-        /** @var Connection $db */
-        $db = $container->get(Connection::class);
-        $defaultTranslationProvider = new DefaultTranslationProvider($container, $db);
-        $entityManager = new EntityManager($container, $db, $defaultTranslationProvider, new EntityDefinitionQueryHelper());
-        $self->mailTemplateInstaller = new MailTemplateInstaller($entityManager);
+        /** @var Connection $connection */
+        $connection = $container->get(Connection::class);
+        $defaultTranslationProvider = new DefaultTranslationProvider($container, $connection);
+        $entityManager = new EntityManager(
+            container: $container,
+            db: $connection,
+            defaultTranslationProvider: $defaultTranslationProvider,
+            entityDefinitionQueryHelper: new EntityDefinitionQueryHelper(),
+            definitionRegistry: $container->get(DefinitionInstanceRegistry::class),
+        );
+        $self->mailTemplateInstaller = new MailTemplateInstaller($entityManager, $connection);
         $self->mailTemplateUninstaller = new MailTemplateUninstaller($entityManager);
-        $self->carrierInstaller = new CarrierInstaller($db);
+        $self->carrierInstaller = new CarrierInstaller($connection);
         $self->carrierUninstaller = CarrierUninstaller::createForContainer($container);
         $self->customFieldSetInstaller = new CustomFieldSetInstaller($entityManager);
+        $self->systemConfigUninstaller = new SystemConfigUninstaller($connection);
 
         return $self;
     }
@@ -87,6 +98,7 @@ class PickwareDhlInstaller
 
     public function uninstall(UninstallContext $uninstallContext): void
     {
+        $this->systemConfigUninstaller->uninstallConfigDomain(DhlConfig::CONFIG_DOMAIN);
         $this->carrierUninstaller->uninstallCarrier(DhlCarrier::TECHNICAL_NAME);
         $this->mailTemplateUninstaller->uninstallMailTemplate(new ReturnLabelMailTemplate(), $uninstallContext->getContext());
     }

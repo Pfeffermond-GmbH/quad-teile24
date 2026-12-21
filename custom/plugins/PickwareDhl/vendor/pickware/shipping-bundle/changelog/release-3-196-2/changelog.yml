@@ -1,0 +1,12 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.196.2
+released-at: '2026-09-17'
+entries:
+  - id: 3a0cb1033467411b9d64a48d4485a74e
+    version_upgrade: patch
+    message:
+      de: Der Pickware AI Chat funktioniert auch in Shops, die in einem Unterverzeichnis der Domain installiert sind.
+      en: The Pickware AI chat also works in shops installed in a subdirectory of their domain.
+    modules:
+      - pickware-ai

@@ -1,0 +1,103 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenBeforeAfter": {
+                "label": "Before / After",
+                "config": {
+                    "tab": {
+                        "content": "Content",
+                        "control": "Slider control",
+                        "settings": "Settings"
+                    },
+                    "content": {
+                        "headline": {
+                            "labels": "Labels",
+                            "customClasses": "Custom Classes"
+                        },
+                        "hint": {
+                            "media": "For the best result, both images should have the same size and aspect ratio."
+                        },
+                        "label": {
+                            "mediaBefore": "Before image",
+                            "mediaAfter": "After image",
+                            "lazyLoading": "Lazy Loading",
+                            "lazyLoadingHelpText": "<b>Inherit</b><br>You can find the setting in \"Extensions\" > \"My Extensions\" > Tab: \"Themes\" > \"Configure\" > \"Images Lazy-loading\"<br><br><b>eager</b><br>Loads the images immediately, regardless of whether or not they are currently within the visible viewport.<br><br><b>lazy</b><br>Defers loading the images until they reach a calculated distance from the viewport, as defined by the browser.",
+                            "useFetchPriority": "Fetch priority high",
+                            "useFetchPriorityHelpText": "Activate this option if the element is the first image on the page. The attribute 'fetchpriority=\"high\"' is then added to the before image, which can improve the Largest Contentful Paint (LCP).",
+                            "showLabels": "Show labels",
+                            "labelBefore": "Before label",
+                            "labelAfter": "After label",
+                            "labelHelpText": "If left empty, the default translation from the snippets is used.",
+                            "labelPosition": "Position",
+                            "labelVisibility": "Visibility",
+                            "labelVisibilityHelpText": "<b>Always visible</b><br>The labels are always shown.<br><br><b>Show on mouse-over only</b><br>The labels only appear while the mouse is over the element or the slider control is focused.<br><br><b>Hide on mouse-over</b><br>The labels are hidden while the mouse is over the element.<br><br>On touch devices the labels are always shown.",
+                            "labelColor": "Text color",
+                            "labelBackgroundColor": "Background",
+                            "labelBackgroundColorHelpText": "Transparent and semi-transparent backgrounds can also be set via the alpha channel in the color picker.",
+                            "labelBackgroundBlur": "Background blur (px)",
+                            "labelBackgroundBlurHelpText": "If the background color is transparent or semi-transparent, the image behind it can be blurred.",
+                            "customClasses": "CSS classes",
+                            "customClassesHelpText": "Multiple classes can be added separated by a space. No dots in front of the class names."
+                        },
+                        "placeholder": {
+                            "labelBefore": "Before",
+                            "labelAfter": "After"
+                        }
+                    },
+                    "control": {
+                        "headline": {
+                            "behaviour": "Behaviour",
+                            "appearance": "Appearance"
+                        },
+                        "label": {
+                            "startingPoint": "Starting point (%)",
+                            "startingPointHelpText": "Position of the slider control when the page is loaded. The value must be between 0 and 100.",
+                            "hoverStart": "Slider control follows the mouse",
+                            "hoverStartHelpText": "If active, the slider control follows the mouse without clicking. On touch devices the slider control is still dragged.",
+                            "smoothing": "Smooth movement (smoothing)",
+                            "smoothingHelpText": "The slider control eases towards the pointer instead of following it directly.",
+                            "smoothingAmount": "Smoothing amount (ms)",
+                            "smoothingAmountHelpText": "The higher the value, the slower the slider control follows.",
+                            "controlColor": "Slider control color",
+                            "controlShadow": "Show shadow",
+                            "addCircle": "Circle around the arrows",
+                            "addCircleHelpText": "Shows a circle as handle around the arrows of the slider control.",
+                            "addCircleBlur": "Blur circle",
+                            "addCircleBlurHelpText": "The area inside the circle is slightly blurred and lightened."
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "imageAlignment": "Image alignment",
+                            "elementAlignment": "Element alignment",
+                            "imageAdvanced": "Advanced settings"
+                        },
+                        "label": {
+                            "displayModeHelpText": "<b>Original</b><br>The height results from the aspect ratio of the before image.<br><br><b>Scaled</b><br>The images take the full width.<br><br><b>Cropped</b><br>The images fill the available area with the minimum height and are cropped if necessary.",
+                            "minHeight": "Minimum height",
+                            "horizontalImageAlign": "Horizontal image alignment",
+                            "verticalImageAlign": "Vertical image alignment",
+                            "imageBorderRadius": "Rounded corners",
+                            "imageBorderRadiusHelpText": "If active, the default definition of the element's rounded corners is overwritten.",
+                            "imageBorderRadiusTopLeft": "Top left",
+                            "imageBorderRadiusTopRight": "Top right",
+                            "imageBorderRadiusBottomRight": "Bottom right",
+                            "imageBorderRadiusBottomLeft": "Bottom left"
+                        },
+                        "placeholder": {
+                            "minHeight": "Enter minimum height ..."
+                        }
+                    },
+                    "options": {
+                        "inherit": "Inherit from configuration",
+                        "labelPositionTop": "Top",
+                        "labelPositionBottom": "Bottom",
+                        "labelVisibilityAlways": "Always visible",
+                        "labelVisibilityHoverShow": "Show on mouse-over only",
+                        "labelVisibilityHoverHide": "Hide on mouse-over"
+                    }
+                }
+            }
+        }
+    }
+}

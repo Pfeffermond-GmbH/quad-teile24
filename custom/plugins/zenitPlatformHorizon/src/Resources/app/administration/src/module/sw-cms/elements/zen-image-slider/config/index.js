@@ -9,7 +9,7 @@ const Criteria = Shopware.Data.Criteria;
 Component.register('sw-cms-el-config-zen-image-slider', {
     template,
 
-    inject: ['repositoryFactory'],
+    inject: ['repositoryFactory', 'feature'],
 
     emits: ['element-update'],
 
@@ -25,6 +25,7 @@ Component.register('sw-cms-el-config-zen-image-slider', {
             entity: this.element,
             mediaItems: [],
             replaceable: true,
+            duplicatable: true,
             replaceMediaModalIsOpen: false,
             replaceMediaUploadModalIsOpen: false,
             currentMediaItem: null,
@@ -171,6 +172,14 @@ Component.register('sw-cms-el-config-zen-image-slider', {
             return [
                 { value: 'horizontal', label: this.$t('sw-cms.elements.zenImageSlider.config.settings.options.horizontal') },
                 { value: 'vertical', label: this.$t('sw-cms.elements.zenImageSlider.config.settings.options.vertical') },
+            ];
+        },
+
+        lazyLoadingOptions() {
+            return [
+                { value: 'inherit', label: this.$t('sw-cms.elements.zenImageSlider.config.settings.options.inherit') },
+                { value: 'lazy', label: 'lazy' },
+                { value: 'eager', label: 'eager' },
             ];
         },
 
@@ -348,6 +357,10 @@ Component.register('sw-cms-el-config-zen-image-slider', {
         async createdComponent() {
             this.initElementConfig('zen-image-slider');
 
+            await this.initSliderItems();
+        },
+
+        async initSliderItems() {
             if (this.element.config.sliderItems.source !== 'default' && this.element.config.sliderItems.value.length > 0) {
                 const mediaIds = this.element.config.sliderItems.value.map((configElement) => {
                     return configElement.mediaId;
@@ -370,9 +383,15 @@ Component.register('sw-cms-el-config-zen-image-slider', {
             }
         },
 
-        onImageUpload(mediaItem) {
+        async onImageUpload(mediaItem) {
+            const resolvedMediaItem = await this.getMediaItem(mediaItem);
+
+            if (!resolvedMediaItem) {
+                return;
+            }
+
             if (this.replaceMediaModalIsOpen) {
-                this.onMediaReplace([mediaItem]);
+                this.onMediaReplace([resolvedMediaItem]);
                 return;
             }
 
@@ -384,32 +403,40 @@ Component.register('sw-cms-el-config-zen-image-slider', {
 
             // Check if mediaItem already exists in mediaItems
             const mediaItemExists = this.mediaItems.find((item) => {
-                return item.id === mediaItem.id;
+                return item.id === resolvedMediaItem.id;
             });
 
             // Remove previous mediaItem if it already exists
             if (mediaItemExists) {
                 this.mediaItems = this.mediaItems.filter((item) => {
-                    return item.id !== mediaItem.id;
+                    return item.id !== resolvedMediaItem.id;
                 });
 
                 sliderItems.value = sliderItems.value.filter((item) => {
-                    return item.mediaId !== mediaItem.id;
+                    return item.mediaId !== resolvedMediaItem.id;
                 });
             }
 
             sliderItems.value.push({
-                mediaUrl: mediaItem.url,
-                mediaId: mediaItem.id,
+                mediaUrl: resolvedMediaItem.url,
+                mediaId: resolvedMediaItem.id,
                 url: null,
                 newTab: false,
                 ...cloneDeep(this.$options.mediaItemDefaults)
             });
 
-            this.mediaItems.push(mediaItem);
+            this.mediaItems.push(resolvedMediaItem);
 
             this.updateMediaDataValue();
             this.emitUpdateEl();
+        },
+
+        async getMediaItem(mediaItem) {
+            if (!mediaItem?.targetId) {
+                return mediaItem;
+            }
+
+            return this.mediaRepository.get(mediaItem.targetId);
         },
 
         onItemRemove(mediaItem, index) {
@@ -427,6 +454,16 @@ Component.register('sw-cms-el-config-zen-image-slider', {
                     return (item.id !== key || i !== index);
                 },
             );
+
+            this.updateMediaDataValue();
+            this.emitUpdateEl();
+        },
+
+        onItemDuplicate(mediaItem, index) {
+            const sliderItems = this.element.config.sliderItems;
+
+            sliderItems.value.splice(index + 1, 0, cloneDeep(sliderItems.value[index]));
+            this.mediaItems.splice(index + 1, 0, this.mediaItems[index]);
 
             this.updateMediaDataValue();
             this.emitUpdateEl();

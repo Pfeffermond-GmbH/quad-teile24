@@ -42,6 +42,7 @@ class DhlCarrier extends Carrier
             supportsSenderAddressForShipments: true,
             supportsReceiverAddressForReturnShipments: false,
             supportsImporterOfRecordsAddress: false,
+            configurationDescription: new DhlCarrierConfigurationDescription(),
         );
     }
 }

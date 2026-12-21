@@ -5,12 +5,27 @@ Shows a cookie permission alert at the bottom of the page.
 */
 
 .cookie-permission-container {
-    background: if(is-transparent($zen-container-bg), $body-bg, $zen-container-bg);
+    background: $body-bg;
     @include text-color-contrast;
+
+    &:focus-visible {
+        box-shadow: none;
+    }
 
     .btn {
         @include media-breakpoint-down(lg) {
             margin: $spacer-xs;
+        }
+    }
+}
+
+.cookie-permission-actions {
+    gap: 0.5rem;
+
+    @include media-breakpoint-down(sm) {
+        .btn {
+            line-height: var(--#{$prefix}btn-line-height);
+            padding: var(--#{$prefix}btn-padding-y) var(--#{$prefix}btn-padding-x) ;
         }
     }
 }
@@ -31,7 +46,7 @@ Shows a cookie permission alert at the bottom of the page.
             position: fixed;
             right: $spacer;
             left: $spacer;
-            background: if(is-transparent($zen-container-bg), $body-bg, $zen-container-bg);
+            background: $body-bg;
             @include text-color-contrast;
             margin: auto;
             box-shadow: 0 .5rem 1rem rgba($black, .25);

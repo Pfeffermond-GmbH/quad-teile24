@@ -10,7 +10,7 @@ Shopware.Locale.extend('en-GB', enGB);
 Shopware.Service('cmsService').registerCmsBlock({
     name: 'zen-footer-navigation',
     label: 'sw-cms.blocks.zenFooterNavigation.label',
-    category: 'blockCategoryZenHorizonElements',
+    category: 'blockCategoryZenHorizonListing',
     component: 'sw-cms-block-zen-footer-navigation',
     previewComponent: 'sw-cms-preview-zen-footer-navigation',
     defaultConfig: {

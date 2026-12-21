@@ -1,0 +1,14 @@
+id: 2ed24034f86747aea6a833541a99cd4a
+version_upgrade: minor
+title:
+  de: Zolltarifnummern im Produkt-Import/Export
+  en: Customs tariff numbers in product import/export
+message:
+  de: Es ist jetzt möglich, Standard- und länderspezifische Zolltarifnummern über den Import/Export von Produkten zu pflegen. Bestehende Importprofile für die Zolltarifnummer funktionieren dabei weiterhin.
+  en: It is now possible to maintain default and country-specific customs tariff numbers through the product import/export. Existing import profiles for the customs tariff number keep working.
+modules:
+  - shipping-labels
+  - customs
+  - import-export
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/15566

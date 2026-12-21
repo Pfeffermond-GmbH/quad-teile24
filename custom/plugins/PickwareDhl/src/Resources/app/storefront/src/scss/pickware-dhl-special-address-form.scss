@@ -1,0 +1,8 @@
+.pickware-dhl-special-address-form__country-field-tooltip-trigger {
+    display: block;
+    width: 100%;
+}
+
+.pickware-dhl-special-address-form__country-field-tooltip-trigger .form-select[disabled] {
+    pointer-events: none;
+}

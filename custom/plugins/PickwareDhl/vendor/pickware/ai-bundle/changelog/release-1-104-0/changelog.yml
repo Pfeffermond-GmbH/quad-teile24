@@ -1,0 +1,15 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.104.0
+released-at: '2026-07-17'
+entries:
+  - id: 43f9b375470a4f91a18b5538a0d240bb
+    version_upgrade: minor
+    title:
+      de: Tabellen aus dem AI Chat als CSV
+      en: Tables from the AI chat as CSV
+    message:
+      de: Tabellen im Pickware AI Chat können jetzt als CSV-Datei heruntergeladen werden kann.
+      en: Tables in the Pickware AI chat can now be downloaded as a CSV file.
+    modules:
+      - pickware-ai

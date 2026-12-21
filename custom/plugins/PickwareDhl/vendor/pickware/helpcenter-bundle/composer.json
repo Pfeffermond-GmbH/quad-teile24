@@ -1,0 +1,73 @@
+{
+    "name": "pickware/helpcenter-bundle",
+    "description": "Provides Pickware help center article URLs to the Shopware administration via a central, decoratable service.",
+    "license": "proprietary",
+    "type": "library",
+    "version": "2.83.1",
+    "authors": [
+        {
+            "name": "Pickware GmbH",
+            "email": "info@pickware.de"
+        }
+    ],
+    "require": {
+        "php": ">= 8.2",
+        "pickware/bundle-installer": "^3.29.0",
+        "pickware/feature-flag-bundle": "^3.216.1",
+        "shopware/core": ">=6.6.10.15 <6.7.0.0 || >=6.7.2.0 <6.8",
+        "symfony/dependency-injection": "^7.0.0",
+        "symfony/http-kernel": "^7.0.0"
+    },
+    "require-dev": {
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "2.3.6",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "pickware/phpstan-extensions": "*@dev",
+        "pickware/unit-testing-tools": "*@dev"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../bundles/*"
+        },
+        {
+            "type": "path",
+            "url": "../../libraries/composer-packages/*"
+        },
+        {
+            "type": "path",
+            "url": "../../libraries-dev/composer-packages/*"
+        },
+        {
+            "type": "path",
+            "url": "../../plugins-dev/*"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Pickware\\HelpcenterBundle\\": "src"
+        },
+        "exclude-from-classmap": [
+            "**.unit.php",
+            "**.integration.php"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/package-versions-deprecated": true,
+            "ergebnis/composer-normalize": true,
+            "phpstan/extension-installer": true,
+            "pickware/dependency-loader": true,
+            "symfony/runtime": true,
+            "viison/composer-git-hooks-installer-plugin": true
+        },
+        "lock": false,
+        "process-timeout": 900
+    },
+    "extra": {
+        "ci-min-supported-shopware-version": "6.6.10.15"
+    },
+    "scripts": {
+        "phpstan": "./vendor/bin/phpstan analyse --memory-limit=4G --no-interaction --ansi -c phpstan.neon.dist"
+    }
+}

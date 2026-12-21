@@ -56,25 +56,24 @@ https://getbootstrap.com/docs/4.3/components/navs/
 
 // transparent header classes
 @include media-breakpoint-up(lg) {
-    $i: 0;
-    @while $i < 100 {
-        .main-navigation-bg-opacity-#{$i} {
-            .header-main {
-                &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
-                    .nav-main {
-                        @if $zen-header-style == "single-line" {
-                            .main-navigation {
-                                background-color: rgba($zen-main-navigation-bg, 0.01 * $i);
-                            }
-                        } @else {
-                            background-color: rgba($zen-main-navigation-bg, 0.01 * $i);
+    .header-bg-opacity {
+        .header-main {
+            &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
+                .nav-main {
+                    @if $zen-header-style == "single-line" {
+                        .main-navigation {
+                            background-color: rgba($zen-main-navigation-bg, calc(0.01 * var(--#{$zen-prefix}main-navigation-bg-opacity, 0)));
                         }
+                    } @else {
+                        background-color: rgba($zen-main-navigation-bg, calc(0.01 * var(--#{$zen-prefix}main-navigation-bg-opacity, 0)));
                     }
+                }
+
+                .js-main-navigation-scroller-controls {
+                    --#{$zen-prefix}btn-box-shadow-opacity: #{calc(0.01 * var(--#{$zen-prefix}main-navigation-bg-opacity, 0))};
                 }
             }
         }
-
-        $i: $i + 5;
     }
 }
 
@@ -92,31 +91,16 @@ https://getbootstrap.com/docs/4.3/components/navs/
     }
 
     .main-navigation-link {
-        $padding-x: if(
-            $zen-main-navigation-hover-animation != "hover-3" and $zen-main-navigation-hover-animation != "hover-4",
-            #{px($zen-main-navigation-padding)},
-            0
-        );
-
-        --#{$prefix}navbar-nav-link-padding-x: #{$padding-x};
-        --#{$prefix}nav-link-padding-x: #{$padding-x};
+        --#{$prefix}navbar-nav-link-padding-x: #{px($zen-main-navigation-padding)};
+        --#{$prefix}nav-link-padding-x: #{px($zen-main-navigation-padding)};
         --#{$prefix}nav-link-padding-y: 0;
-
         display: flex;
         flex-flow: nowrap;
         align-items: center;
 
-        /* remove default arrow because we add our own
-        but do not overwrite after for 'hover-1' */
-        @if $zen-main-navigation-hover-animation != 'hover-1' {
-            &.dropdown-toggle::after {
-                display: none;
-            }
-        } @else {
-            &.dropdown-toggle::after {
-                border: none;
-                vertical-align: initial;
-            }
+        // remove default arrow because we add our own
+        &.dropdown-toggle::after {
+            display: none;
         }
     }
 
@@ -124,7 +108,7 @@ https://getbootstrap.com/docs/4.3/components/navs/
     .main-navigation-link-text {
         > .navigation-badge {
             background: $zen-main-navigation-color;
-            color: $zen-main-navigation-bg;
+            color: if(is-not-transparent($zen-main-navigation-bg), $zen-main-navigation-bg, color-contrast($zen-main-navigation-color));
             @include border-radius($zen-layout-button-radius * 1px);
         }
     }
@@ -147,10 +131,14 @@ https://getbootstrap.com/docs/4.3/components/navs/
     margin-right: .5rem;
 }
 
+// navigation home icon
+.icon-main-navigation-link-home {
+    display: flex;
+    @include sw-icon-size(rem($zen-main-navigation-font-size * 1.25));
+}
+
 @include media-breakpoint-up(md) {
     .main-navigation-menu-list {
-        overflow-x: clip;
-
         > .main-navigation-item {
             margin: 0;
 
@@ -171,40 +159,16 @@ https://getbootstrap.com/docs/4.3/components/navs/
                     $negative-margin-sm: if($zen-layout-container-spacing-left / 2 < $zen-main-navigation-padding, $zen-layout-container-spacing-left, $zen-main-navigation-padding);
                     $negative-margin: if($zen-layout-container-spacing-left < $zen-main-navigation-padding, $zen-layout-container-spacing-left, $zen-main-navigation-padding);
 
-                    @if $zen-main-navigation-align == "flex-start" {
+                    @if $zen-main-navigation-align == "flex-start" or $zen-main-navigation-align == "space-between" {
                         &:first-child {
                             margin-left: px(-$negative-margin-sm);
 
                             @include media-breakpoint-up(lg) {
                                 margin-left: px(-$negative-margin);
-                            }
-                        }
-                    }
-
-                    @if $zen-main-navigation-align == "space-between" {
-                        &:first-child {
-                            margin-left: px(-$negative-margin-sm);
-
-                            @include media-breakpoint-up(lg) {
-                                margin-left: px(-$negative-margin);
-                            }
-                        }
-
-                        &:last-child {
-                            margin-right: px(-$negative-margin-sm);
-
-                            @include media-breakpoint-up(lg) {
-                                margin-right: px(-$negative-margin);
                             }
                         }
                     }
                 }
-            }
-        }
-
-        .main-navigation-link {
-            @if $zen-main-navigation-hover-animation == "hover-0" {
-                @include border-radius($zen-layout-button-radius * 1px);
             }
         }
 
@@ -235,13 +199,22 @@ https://getbootstrap.com/docs/4.3/components/navs/
     }
 
     .main-navigation-link {
+        --#{$prefix}nav-link-color: #{$zen-main-navigation-color};
+        --#{$prefix}navbar-hover-color: #{$zen-main-navigation-hover-color};
+        --#{$prefix}navbar-active-color: #{$zen-main-navigation-hover-color};
+        --#{$prefix}nav-link-hover-color: var(--#{$prefix}navbar-hover-color);
+        --#{$prefix}nav-link-active-color: var(--#{$prefix}navbar-active-color);
         position: relative;
         @include font-size(px($zen-main-navigation-font-size));
         font-weight: $zen-main-navigation-font-weight;
         line-height: rem($zen-main-navigation-height);
+        height: rem($zen-main-navigation-height);
         text-transform: $zen-main-navigation-text-transform;
-        color: $zen-main-navigation-color;
         @include main-navigation-hover($zen-main-navigation-hover-animation, $zen-main-navigation-color, $zen-main-navigation-bg, $zen-main-navigation-hover-color, $zen-main-navigation-hover-bg);
+
+        @if $zen-main-navigation-hover-animation == "hover-0" {
+            @include border-radius($zen-layout-button-radius * 1px);
+        }
 
         @if $zen-main-navigation-font-family == "headline" {
             font-family: $headings-font-family;
@@ -268,6 +241,7 @@ https://getbootstrap.com/docs/4.3/components/navs/
                     mask-repeat: no-repeat;
                     mask-size: .715em .715em;
                     background-color: $zen-main-navigation-color;
+                    @include transition($nav-link-transition);
                 }
             }
         }
@@ -277,6 +251,13 @@ https://getbootstrap.com/docs/4.3/components/navs/
             padding-bottom: 0;
             display: flex;
             gap: $spacer-xs;
+            align-items: center;
+            height: 100%; // needed for home-icon hover modes
+        }
+
+        .main-navigation-link-name {
+            display: flex;
+            height: 100%; // needed for home-icon hover modes
             align-items: center;
         }
 
@@ -292,33 +273,8 @@ https://getbootstrap.com/docs/4.3/components/navs/
             font-weight: $zen-main-navigation-active-font-weight;
         }
 
-        &:focus {
-            color: inherit;
-        }
-
         &:focus-visible {
-            @include focus-visible($zen-main-navigation-color, true);
-
-            @if $zen-main-navigation-hover-animation == "hover-3" {
-                .main-navigation-link-text {
-                    span:not(.icon):not(.badge)::before {
-                        // focus-ring should dominate the hover-background
-                        background: transparent;
-                    }
-                }
-            }
-
-            @if $zen-main-navigation-hover-animation == "hover-4" {
-                .main-navigation-link-text::before {
-                    transform: none;
-                    // focus-ring should dominate the hover-background
-                    background: transparent;
-                }
-
-                .main-navigation-link-name {
-                    opacity: 0
-                }
-            }
+            @include focus-visible($zen-main-navigation-color, true, true);
         }
     }
 

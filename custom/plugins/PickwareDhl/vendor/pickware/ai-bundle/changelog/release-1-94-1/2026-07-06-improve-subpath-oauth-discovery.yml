@@ -1,0 +1,8 @@
+id: c568bb94b5f4465999413fc4eff9da49
+version_upgrade: patch
+message:
+  de: OAuth-Clients können die Autorisierungsserver-Metadaten jetzt zuverlässiger finden, wenn der Shop unter einem URL-Unterpfad läuft.
+  en: OAuth clients can now discover the authorization server metadata more reliably when the shop runs under a URL subpath.
+modules:
+  - general
+origin: oauth-bundle 1.35.1

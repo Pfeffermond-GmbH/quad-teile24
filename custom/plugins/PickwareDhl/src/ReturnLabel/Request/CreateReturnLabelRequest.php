@@ -13,18 +13,19 @@ namespace Pickware\PickwareDhl\ReturnLabel\Request;
 
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Utils as GuzzleUtils;
+use Pickware\PickwareDhl\Api\DhlReturnLabelType;
 use Pickware\PickwareDhl\Api\ReturnShipmentOrder;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
 #[Exclude]
 class CreateReturnLabelRequest extends Request
 {
-    public function __construct(ReturnShipmentOrder $returnShipmentOrder)
+    public function __construct(ReturnShipmentOrder $returnShipmentOrder, DhlReturnLabelType $labelType)
     {
         parent::__construct(
             'POST',
             sprintf('orders?%s', http_build_query(
-                ['labelType' => 'SHIPMENT_LABEL'],
+                ['labelType' => $labelType->value],
             )),
             ['Content-Type' => 'application/json'],
             GuzzleUtils::jsonEncode($returnShipmentOrder),

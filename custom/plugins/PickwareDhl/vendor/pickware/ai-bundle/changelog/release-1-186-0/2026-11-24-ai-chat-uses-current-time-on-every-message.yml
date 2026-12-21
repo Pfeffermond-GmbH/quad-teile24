@@ -1,0 +1,11 @@
+id: 83bb10d1d382430ca62fe4c10e24b37b
+version_upgrade: patch
+message:
+  de: Der Pickware AI Chat kennt bei jeder Nachricht das aktuelle Datum und die aktuelle Uhrzeit, auch in länger geöffneten Chats.
+  en: The Pickware AI Chat knows the current date and time with every message, also in chats that stay open for longer.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17760
+prod-feature-flags:
+  - pickware-ai.prod.chat

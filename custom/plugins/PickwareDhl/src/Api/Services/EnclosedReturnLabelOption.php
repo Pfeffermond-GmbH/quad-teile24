@@ -21,6 +21,9 @@ class EnclosedReturnLabelOption extends AbstractShipmentOrderOption
 {
     public function __construct(private readonly DhlBillingInformation $dhlBillingInformation) {}
 
+    /**
+     * @param array<string, mixed> $shipmentOrderArray
+     */
     public function applyToShipmentArray(array &$shipmentOrderArray): void
     {
         $shipmentOrderArray['services']['dhlRetoure'] = [

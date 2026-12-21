@@ -58,6 +58,9 @@ class MailTemplateTranslation
         return self::fromArray($mailTemplateTranslation);
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
         $self = new self();

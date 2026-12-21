@@ -1,427 +1,291 @@
 import template from './sw-theme-manager-detail.html.twig';
 import './sw-theme-manager-detail.scss';
-import composerJson from '../../../../../../../../../../composer.json'
-
-const httpClient = Shopware.Application.getContainer('init').httpClient;
+import { zenThemeDetectionData, zenThemeDetectionComputed, zenThemeDetectionMethods } from './mixin/zen-theme-detection.mixin';
+import { zenTocData, zenTocMethods } from './mixin/zen-toc.mixin';
+import { zenSearchSpotlightData, zenSearchSpotlightComputed, zenSearchSpotlightMethods } from './mixin/zen-search-spotlight.mixin';
+import { zenSavePositionMethods } from './mixin/zen-save-position.mixin';
+import { zenThemeStructureMethods } from './mixin/zen-theme-structure.mixin';
+import { zenThemeLinksComputed, zenThemeLinksMethods } from './mixin/zen-theme-links.mixin';
+import { zenDocLinkMethods } from './mixin/zen-doc-link.mixin';
+import {
+    zenBuildFieldBadgeCss,
+    zenStripFieldLabelBadgeMarkers,
+} from '../../../../../utility/zen-theme-field-badges.util';
 
 const {Component} = Shopware;
+const registry = Component.getComponentRegistry();
 
-Component.override('sw-theme-manager-detail', {
-    template,
+// prevent registering this multiple times if multiple zenit themes are installed - the template
+// blocks would otherwise be rendered once per theme
+if (!registry.has('zen-theme-manager-detail-override')) {
+    Component.register('zen-theme-manager-detail-override', {});
 
-    inject: [
-        'loginService'
-    ],
+    Component.override('sw-theme-manager-detail', {
+        template,
 
-    data() {
-        return {
-            zenPrefix: 'zenitPlatform',
-            themeName: '',
-            themeNameUpper: '',
-            presets: [],
-            presetValues: [],
-            presetImage: null,
-            presetIndex: 0,
-            selectedPreset: null,
+        data() {
+            return {
+                ...zenThemeDetectionData(),
+                ...zenTocData(),
+                ...zenSearchSpotlightData(),
 
-            showImportModalHorizon: false,
-            importModalIsLoading: false,
-            presetJsonObjects: [],
-            demoCount: 0,
+                wizardAutoOpenHandled: false,
+                wizardPromoOpen: false,
 
-            plugin: null,
-            pluginJsonHorizon: composerJson,
-            structuredThemeFields: {},
-            activeToc: '',
-            tabObserver: null,
-        }
-    },
-
-    computed: {
-        // we have to check multiple things, because some variables could be null if the theme was duplicated
-        isZenTheme() {
-            if (this.parentTheme && this.parentTheme.technicalName.includes(this.zenPrefix) && this.parentTheme.themeJson.configImport && this.parentTheme.themeJson.configImport.active === true) {
-                this.demoCount = this.parentTheme.themeJson.configImport.demoCount;
-                return true;
-            } else if (this.theme && this.theme.technicalName && this.theme.technicalName.includes(this.zenPrefix) && this.theme.themeJson.configImport && this.theme.themeJson.configImport.active === true) {
-                this.demoCount = this.theme.themeJson.configImport.demoCount;
-                return true;
+                plugin: null,
+                structuredThemeFields: {},
             }
-            return false;
         },
 
-        isThemeHorizon() {
-            const pluginClass = this.pluginJsonHorizon['extra']['shopware-plugin-class'];
-            const pluginName = pluginClass.slice(pluginClass.lastIndexOf("\\") + 1);
+        computed: {
+            ...zenThemeDetectionComputed,
+            ...zenSearchSpotlightComputed,
+            ...zenThemeLinksComputed,
 
-            // Child themes have no parent theme, duplicates may have
-            if (this.parentTheme && !!this.parentTheme.technicalName) {
-                return this.parentTheme.technicalName === pluginName;
+            hasContent() {
+                return Object.values(this.structuredThemeFields).length > 0 && !this.isLoading;
+            },
+
+            assetFilter() {
+                return Shopware.Filter.getByName('asset');
+            },
+
+            inAppPurchaseCheckout() {
+                return Shopware.Store.get('inAppPurchaseCheckout');
+            },
+
+            // an untouched theme has no configValues at all
+            hasThemeBeenConfigured() {
+                return !!this.theme?.configValues && Object.keys(this.theme.configValues).length > 0;
+            },
+
+            zenFieldBadgeCss() {
+                return zenBuildFieldBadgeCss(
+                    this.structuredThemeFields?.tabs,
+                    field => this.zenGetRawFieldLabel(field),
+                );
             }
-
-            if (this.theme && !!this.theme.technicalName) {
-                return this.theme.technicalName.includes(pluginName);
-            }
-
-            return false;
         },
 
-        detailClasses: function () {
-            const classes = [];
+        watch: {
+            theme: {
+                immediate: true,
+                handler(newTheme) {
+                    this.loadZenThemeAncestorNames(newTheme);
+                }
+            },
 
-            classes.push('zenit');
-            classes.push('horizon');
+            // the admin menu only opens the entry of this theme
+            zenThemeRouteKey: {
+                handler(value) {
+                    Shopware.Store.get('zenThemeMenu').openThemeKey = value;
+                },
+                immediate: true,
+            },
 
-            return classes;
-        },
+            isZenTheme(value) {
+                this.setZenPageClasses();
 
-        hasContent() {
-            return Object.values(this.structuredThemeFields).length > 0 && !this.isLoading;
-        },
-
-        demoDataPlugin() {
-            return this.demoDataPluginInstalled();
-        },
-
-        assetFilter() {
-            return Shopware.Filter.getByName('asset');
-        }
-    },
-
-    watch: {
-        isThemeHorizon() {
-            this.setPageClassesHorizon();
-        },
-
-        hasContent(newVal) {
-            if (newVal) {
-                this.sortTabs();
-
-                if (this.isThemeHorizon) {
+                // child themes are only detected once their parents are loaded, which can be after the content
+                if (value && this.hasContent) {
                     this.replaceText();
+                    this.zenStripFieldLabels();
+                    this.maybeAutoOpenWizard();
                 }
+            },
+
+            isZenBaseTheme() {
+                this.setZenPageClasses();
+            },
+
+            zenFieldBadgeCss(value) {
+                if (this.zenFieldBadgeStyle) {
+                    this.zenFieldBadgeStyle.textContent = value;
+                }
+            },
+
+            hasContent(newVal) {
+                if (newVal) {
+                    this.sortTabs();
+                    this.sortSections();
+
+                    if (this.isZenTheme) {
+                        this.replaceText();
+                        this.zenStripFieldLabels();
+                    }
+
+                    this.maybeAutoOpenWizard();
+                    this.handleZenSearchNavigation();
+                    this.zenRestoreSavePosition();
+                }
+            },
+
+            shouldShowContent(newValue) {
+                if (newValue) {
+                    this.waitForDOMToUpdate();
+                }
+            },
+
+            // re-triggers the jump when another search result is clicked while this page is already open
+            zenSearchJumpKey(value) {
+                if (value && this.hasContent) {
+                    this.handleZenSearchNavigation();
+                }
+            },
+
+            // search should only search the selected theme configurations
+            themeId: {
+                handler(value) {
+                    Shopware.Service('searchTypeService').upsertType('theme_config', { themeId: value || null });
+                },
+                immediate: true,
+            },
+        },
+
+        mounted() {
+            this.setZenPageClasses();
+
+            // the guard keeps it to one stylesheet when several zenit themes override this component,
+            // as all their mounted() hooks run on the same instance
+            if (!this.zenFieldBadgeStyle) {
+                this.zenFieldBadgeStyle = document.createElement('style');
+                this.zenFieldBadgeStyle.textContent = this.zenFieldBadgeCss;
+                document.head.appendChild(this.zenFieldBadgeStyle);
             }
         },
 
-        shouldShowContent(newValue) {
-            if (newValue) {
+        unmounted() {
+            Shopware.Service('searchTypeService').upsertType('theme_config', { themeId: null });
+            Shopware.Store.get('zenThemeMenu').openThemeKey = null;
+            this.removeZenSpotlight(true);
+
+            this.zenTocDetach();
+
+            this.zenFieldBadgeStyle?.remove();
+            this.zenFieldBadgeStyle = null;
+        },
+
+        methods: {
+            ...zenThemeDetectionMethods,
+            ...zenTocMethods,
+            ...zenSearchSpotlightMethods,
+            ...zenSavePositionMethods,
+            ...zenThemeStructureMethods,
+            ...zenThemeLinksMethods,
+            ...zenDocLinkMethods,
+
+            onSaveTheme(clean = false) {
+                this.zenStoreSavePosition();
+
+                return this.$super('onSaveTheme', clean);
+            },
+
+            onChangeTab(activeTab = null) {
+                this.$super('onChangeTab', activeTab);
+
                 this.waitForDOMToUpdate();
-            }
-        }
-    },
+            },
 
-    mounted() {
-        this.setPageClassesHorizon();
-    },
-
-    methods: {
-        setThemeName() {
-            let selectedTheme;
-
-            if (this.parentTheme && this.parentTheme.technicalName) {
-                selectedTheme = this.parentTheme.technicalName;
-            } else if (this.theme && this.theme.technicalName) {
-                selectedTheme = this.theme.technicalName;
-            } else {
-                return;
-            }
-
-            selectedTheme = selectedTheme.startsWith(this.zenPrefix)
-                ? selectedTheme.slice(this.zenPrefix.length)
-                : selectedTheme;
-
-            this.themeNameUpper = selectedTheme;
-            this.themeName = selectedTheme.charAt(0).toLowerCase() + selectedTheme.slice(1);
-        },
-
-        selectPreset() {
-            this.selectedPreset = this.presets[Number(this.presetIndex)];
-            this.presetImage = this.presets[Number(this.presetIndex)];
-        },
-
-        getPreset(index) {
-            return fetch(this.assetFilter('/zenitplatform' + this.themeName + '/administration/static/themeconfiguration/' + this.themeName + index + '.json'))
-                .then(response => {
-                    if (!response.ok || response.status === 404) {
-                        return;
-                    }
-
-                    return response.json();
-                })
-                .then(jsonData => {
-                    if (jsonData) {
-                        this.presetJsonObjects.push(jsonData.config.fields);
-                    }
-                })
-                .catch(() => {
-                    //
-                });
-        },
-
-        async openImportConfigurationModal() {
-            this.setThemeName();
-
-            // empty arrays because they would add up when model opened/closed multiple times
-            this.presets = [];
-            this.presetValues = [];
-
-            if (this.themeName && this.demoCount !== 0) {
-                this.importModalIsLoading = true;
-
-                for(let index = 1; index <= this.demoCount; index++) {
-                    await this.getPreset(index);
-                }
-                this.importModalIsLoading = false;
-
-                for (let index = 1; index <= this.demoCount; index++) {
-                    this.presets.push(this.themeName + index);
-                    this.presetValues.push({
-                        value: index - 1,
-                        label: this.themeNameUpper + ' - Set ' + index
-                    });
-                }
-
-                if (this.selectedPreset === null) {
-                    this.selectedPreset = this.presets[0];
-                }
-
-                if (this.presetImage === null) {
-                    this.presetImage = this.presets[0];
-                }
-            }
-
-            this.showImportModalHorizon = true
-        },
-
-        closeImportModal() {
-            this.showImportModalHorizon = false
-        },
-
-        async importConfiguration() {
-            this.importModalIsLoading = true;
-
-            const preset = this.presetJsonObjects[this.presetIndex];
-            if (preset !== null) {
-                try {
-                    await this.processJsonObject();
-                    this.applyPresetToThemeConfig(this.presetJsonObjects[this.presetIndex]);
-                    this.closeImportModal();
-                } catch {
-                    //
-                }
-            }
-
-            this.importModalIsLoading = false;
-        },
-
-        async importAndSaveConfiguration() {
-            this.importModalIsLoading = true;
-
-            const preset = this.presetJsonObjects[this.presetIndex];
-            if (preset !== null) {
-                try {
-                    await this.processJsonObject();
-                    this.applyPresetToThemeConfig(this.presetJsonObjects[this.presetIndex]);
-                    this.closeImportModal();
-                    this.importModalIsLoading = false;
-                    return this.onSave();
-                } catch {
-                    this.importModalIsLoading = false;
-                }
-            }
-        },
-
-        // the jsonObject needs adjustments, because 'media'-fields need a UUID value and no URL
-        async processJsonObject() {
-            return new Promise((resolve, reject) => {
-                httpClient({
-                    method: 'post',
-                    headers: this.getBasicHeaders(),
-                    url: '/zen/theme/' + this.themeName + '/config-preset-processor',
-                    responseType: 'json',
-                    data: this.presetJsonObjects[this.presetIndex]
-                }).then((response) => {
-                    this.presetJsonObjects[this.presetIndex] = response['data'][0];
-                    resolve();
-                }).catch((error) => {
-                    this.createNotificationError({
-                        title: this.$t('global.default.error'),
-                        message: this.$t('global.default.error'),
-                    });
-                    reject(error);
-                });
-            });
-        },
-
-        applyPresetToThemeConfig(preset) {
-            // merge new values into current config
-            this.currentThemeConfig = Shopware.Utils.object.deepMergeObject(this.themeConfig, preset);
-
-            Object.keys(this.currentThemeConfig).forEach((key) => {
-                const themeField = this.themeConfig[key];
-
-                // remove unused or invalid fields
-                if (!themeField || typeof themeField.type === 'undefined' || themeField.type === null) {
-                    delete this.currentThemeConfig[key];
-                    if (this.theme.configValues?.[key]) {
-                        delete this.theme.configValues[key];
-                    }
+            maybeAutoOpenWizard() {
+                if (
+                    this.wizardAutoOpenHandled
+                    || !this.isZenTheme
+                    || this.hasThemeBeenConfigured
+                    || this.zenSearchJumpKey
+                ) {
                     return;
                 }
 
-                // apply the value to the current theme config and remove inheritance
-                const presetValue = preset[key]?.value ?? null;
+                this.wizardAutoOpenHandled = true;
 
-                this.currentThemeConfig[key].value = presetValue;
-                this.currentThemeConfig[key].isInherited = false;
+                // shown once per theme and browser
+                const key = `zenWizardPromoShown:${this.themeId}`;
 
-                if (!this.theme.configValues) {
-                    this.theme.configValues = {};
-                }
-
-                this.theme.configValues[key] = {
-                    value: presetValue,
-                    isInherited: false
-                };
-            });
-
-            this.currentThemeConfigInitial = Shopware.Utils.object.cloneDeep(this.currentThemeConfig);
-        },
-
-        sortTabs() {
-            if (!this.structuredThemeFields || !this.structuredThemeFields.tabs) {
-                return;
-            }
-
-            const tabOrder = [
-                'default',
-                'typoColor',
-                'logo',
-                'header',
-                'footer',
-                'component',
-                'listing',
-                'detail',
-                'account',
-                'checkout',
-            ];
-
-            const originalTabs = this.structuredThemeFields.tabs;
-            const sortedTabs = {};
-
-            // sort tabs
-            tabOrder.forEach(tabKey => {
-                if (originalTabs.hasOwnProperty(tabKey)) {
-                    sortedTabs[tabKey] = originalTabs[tabKey];
-                }
-            });
-
-            // add additional tabs just in case
-            Object.keys(originalTabs).forEach(tabKey => {
-                if (!sortedTabs.hasOwnProperty(tabKey)) {
-                    sortedTabs[tabKey] = originalTabs[tabKey];
-                }
-            });
-
-            this.structuredThemeFields.tabs = sortedTabs;
-        },
-
-        demoDataPluginInstalled() {
-            const apps = Shopware.Context.app.config.bundles;
-
-            for (const app in apps) {
-                if (app === 'zenitPlatformDemoData') {
-                    return true;
-                }
-            }
-
-            return false;
-        },
-
-        getBasicHeaders(additionalHeaders = {}) {
-            const basicHeaders = {
-                Accept: 'application/json',
-                Authorization: `Bearer ${this.loginService.getToken()}`,
-                'Content-Type': 'application/json',
-            };
-
-            return { ...basicHeaders, ...additionalHeaders };
-        },
-
-        setPageClassesHorizon: function() {
-            if (this.$el) {
-                this.detailClasses.forEach((cssClass) => {
-                    if (this.isThemeHorizon) {
-                        this.$el.classList.add(cssClass);
+                try {
+                    if (localStorage.getItem(key)) {
                         return;
                     }
-                    this.$el.classList.remove(cssClass)
-                });
-            }
-        },
 
-        replaceText() {
-            for (const tab of Object.values(this.structuredThemeFields.tabs)) {
-                for (const block of Object.values(tab.blocks)) {
-                    for (const section of Object.values(block.sections)) {
-                        const parts = section.label.split(' | ');
-                        section.label = parts[0];
-                        section.sublabel = parts[1];
+                    localStorage.setItem(key, '1');
+                } catch (error) {
+                    // storage blocked: show it, it cannot be remembered
+                }
+
+                this.wizardPromoOpen = true;
+            },
+
+            openWizardPromo() {
+                this.wizardPromoOpen = true;
+            },
+
+            closeWizardPromo() {
+                this.wizardPromoOpen = false;
+            },
+
+            startWizardFromPromo() {
+                this.wizardPromoOpen = false;
+                this.openWizard();
+            },
+
+            openWizard() {
+                // this override is only registered once, so the wizard of the opened theme is resolved at runtime
+                const name = this.zenThemeRouteKey
+                    ? `zen.theme.${this.zenThemeRouteKey}.wizard.index`
+                    : 'zen.theme.horizon.wizard.index';
+
+                this.$router.push({ name, query: { themeId: this.themeId } });
+            },
+
+            getFieldLabel(field, fieldName) {
+                return zenStripFieldLabelBadgeMarkers(this.$super('getFieldLabel', field, fieldName));
+            },
+
+            // label including its badge markers
+            // @deprecated tag:v6.8.0 - remove the field.zenRawLabel and field.label fallbacks, added because of
+            // backwards compatibility - getSnippet() only exists in newer Shopware 6.7 versions
+            zenGetRawFieldLabel(field) {
+                if (field.zenRawLabel !== undefined) {
+                    return field.zenRawLabel;
+                }
+
+                return typeof this.getSnippet === 'function'
+                    ? this.getSnippet(field.labelSnippetKey, field.label)
+                    : field.label;
+            },
+
+            // @deprecated tag:v6.8.0 - remove together with its calls, added because of backwards compatibility -
+            // without getSnippet() the template doesn't call getFieldLabel(), so the markers are
+            // stripped from field.label itself - the raw label is kept for zenFieldBadgeCss
+            zenStripFieldLabels() {
+                if (typeof this.getSnippet === 'function') {
+                    return;
+                }
+
+                for (const tab of Object.values(this.structuredThemeFields.tabs ?? {})) {
+                    for (const block of Object.values(tab.blocks ?? {})) {
+                        for (const section of Object.values(block.sections ?? {})) {
+                            for (const field of Object.values(section.fields ?? {})) {
+                                if (field.zenRawLabel !== undefined) {
+                                    continue;
+                                }
+
+                                field.zenRawLabel = field.label;
+                                field.label = zenStripFieldLabelBadgeMarkers(field.label);
+                            }
+                        }
                     }
                 }
-            }
+            },
+
+            // switch/checkbox fields render their label themselves (via getBind()'s config.label),
+            // bypassing getFieldLabel() entirely - see Core's isFieldHandlingLabelAndHelpText()
+            getBind(field, inheritance = null, inheritedValue = null) {
+                const bind = this.$super('getBind', field, inheritance, inheritedValue);
+
+                bind.config.label = zenStripFieldLabelBadgeMarkers(bind.config.label);
+
+                return bind;
+            },
         },
-
-        waitForDOMToUpdate() {
-            // use setTimeout with a small timeout, so the DOM has some time
-            setTimeout(() => {
-                this.$nextTick(() => {
-                    this.observeTabs();
-                });
-            }, 50);
-        },
-
-        onChangeTab() {
-            this.$super('onChangeTab');
-
-            this.waitForDOMToUpdate();
-        },
-
-        observeTabs() {
-            if (this.tabObserver) {
-                this.tabObserver.disconnect();
-            }
-
-            this.tabObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    const blockName = entry.target.id;
-                    if (entry.isIntersecting) {
-                        this.activeToc = blockName;
-                    }
-                });
-            }, { threshold: 0.5 });
-
-            const elements = document.querySelectorAll('.zen-theme-config-toc__anchor');
-            elements.forEach(element => this.tabObserver.observe(element));
-        },
-
-        onScrollTo(value = null) {
-            if (!value || value.length === 0) {
-                return;
-            }
-
-            const element = document.getElementById(value);
-            const container = document.querySelector('.sw-page .sw-page__main-content-inner');  // container element
-            if (element && container) {
-                const elementTop = element.getBoundingClientRect().top + container.scrollTop;
-                const scrollToPosition = elementTop - 250;
-
-                // scroll to target - take offset into account
-                container.scrollTo({
-                    top: scrollToPosition,
-                    behavior: 'smooth',
-                });
-            }
-        }
-    },
-});
+    });
+}

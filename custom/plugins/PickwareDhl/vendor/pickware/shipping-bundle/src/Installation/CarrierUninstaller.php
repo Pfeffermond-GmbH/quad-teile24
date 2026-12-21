@@ -28,8 +28,11 @@ class CarrierUninstaller
 
     public static function createForContainer(ContainerInterface $container): self
     {
+        /** @var Connection $connection */
+        $connection = $container->get(Connection::class);
+
         return new self(
-            $container->get(Connection::class),
+            $connection,
             DocumentUninstaller::createForContainer($container),
         );
     }

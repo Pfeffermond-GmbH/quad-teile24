@@ -3,7 +3,7 @@
     "description": "A bundle that contains functionality that is shared by our shipping plugins.",
     "license": "proprietary",
     "type": "library",
-    "version": "3.91.0",
+    "version": "3.251.0",
     "authors": [
         {
             "name": "Pickware GmbH",
@@ -22,22 +22,28 @@
         "guzzlehttp/psr7": "^2.4.5",
         "league/flysystem": "^3.10.3",
         "monolog/monolog": "^3.3.1",
-        "pickware/api-error-handling-bundle": "^3.60.0",
-        "pickware/api-versioning-bundle": "^3.23.0",
-        "pickware/bundle-installer": "^3.14.0",
-        "pickware/dal-bundle": "^5.44.0",
-        "pickware/document-bundle": "^4.74.0",
-        "pickware/feature-flag-bundle": "^3.52.0",
-        "pickware/http-utils": "^4.28.0",
-        "pickware/installation-library": "^4.51.0",
-        "pickware/money-bundle": "^4.44.0",
-        "pickware/php-standard-library": "^2.21.0",
-        "pickware/shopware-extensions-bundle": "^3.50.0",
-        "pickware/units-of-measurement": "^3.11.0",
-        "pickware/validation-bundle": "^3.57.0",
+        "pickware/ai-bundle": "^1.198.0",
+        "pickware/api-error-handling-bundle": "^3.223.0",
+        "pickware/api-versioning-bundle": "^3.62.0",
+        "pickware/bundle-installer": "^3.29.0",
+        "pickware/business-domain-bundle": "^1.2.0",
+        "pickware/dal-bundle": "^5.193.0",
+        "pickware/document-bundle": "^4.223.0",
+        "pickware/feature-flag-bundle": "^3.217.0",
+        "pickware/graphql-bundle": "^1.105.0",
+        "pickware/helpcenter-bundle": "^2.83.1",
+        "pickware/http-utils": "^4.62.0",
+        "pickware/installation-library": "^4.202.0",
+        "pickware/money-bundle": "^4.171.0",
+        "pickware/php-standard-library": "^2.51.0",
+        "pickware/shopware-extensions-bundle": "^3.211.0",
+        "pickware/units-of-measurement": "^3.21.0",
+        "pickware/upsell-nudging-bundle": "^1.184.0",
+        "pickware/usage-telemetry-contracts": "^1.5.0",
+        "pickware/validation-bundle": "^3.216.0",
         "psr/http-message": "^1.1 || ^2.0",
         "psr/log": "^3.0.0",
-        "shopware/core": ">=6.6.10.5 <6.8",
+        "shopware/core": ">=6.6.10.15 <6.7.0.0 || >=6.7.2.0 <6.8",
         "symfony/config": "^7.0.0",
         "symfony/console": "^7.0.0",
         "symfony/dependency-injection": "^7.0.0",
@@ -50,12 +56,14 @@
         "league/flysystem-memory": "~3.13.0",
         "mikey179/vfsstream": "^1.6",
         "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan": "2.1.29",
+        "phpstan/phpstan": "2.3.6",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpunit/phpunit": "^9.5.0",
+        "pickware/erp-bundle": "*@dev",
         "pickware/phpstan-extensions": "*@dev",
+        "pickware/shopware-integration-test-plugin": "@dev",
         "pickware/unit-testing-tools": "*@dev",
-        "shopware/storefront": ">=6.6.10.5 <6.8",
+        "shopware/storefront": ">=6.6.10.15 <6.8",
         "swiftmailer/swiftmailer": "^6.2.2"
     },
     "repositories": [
@@ -73,12 +81,19 @@
         },
         {
             "type": "path",
+            "url": "../../bundles-dev/*"
+        },
+        {
+            "type": "path",
             "url": "../../plugins-dev/*"
         }
     ],
     "autoload": {
         "psr-4": {
             "Pickware\\ShippingBundle\\": "src",
+            "Pickware\\ShippingBundle\\Test\\AddressCorrection\\": "test/AddressCorrection/",
+            "Pickware\\ShippingBundle\\Test\\ApiEmulation\\": "test/ApiEmulation/",
+            "Pickware\\ShippingBundle\\Test\\DummyCarrier\\": "test/DummyCarrier/",
             "Pickware\\ShippingBundle\\Test\\TestEntityCreation\\": "test/TestEntityCreation/"
         },
         "exclude-from-classmap": [
@@ -100,14 +115,17 @@
             "symfony/runtime": true,
             "viison/composer-git-hooks-installer-plugin": true
         },
-        "lock": false
+        "lock": false,
+        "process-timeout": 900
     },
     "extra": {
-        "ci-min-supported-shopware-version": "6.6.10.5"
+        "ci-min-supported-shopware-version": "6.6.10.15"
     },
     "scripts": {
         "phpstan": "./vendor/bin/phpstan analyse --memory-limit=4G --no-interaction --ansi -c phpstan.neon.dist",
         "test:integration": "${SHOPWARE_DIR}/vendor/bin/phpunit --config phpunit.integration.xml --testdox",
-        "test:unit": "composer install && ./vendor/bin/phpunit --config phpunit.unit.xml --testdox"
+        "test:integration:quiet": "${SHOPWARE_DIR}/vendor/bin/phpunit --config phpunit.integration.xml --printer 'Pickware\\UnitTestingTools\\PHPUnit\\QuietResultPrinter'",
+        "test:unit": "COMPOSER_POLICY_ADVISORIES_BLOCK=0 composer install && ./vendor/bin/phpunit --config phpunit.unit.xml --testdox",
+        "test:unit:quiet": "COMPOSER_POLICY_ADVISORIES_BLOCK=0 composer install --quiet && ./vendor/bin/phpunit --config phpunit.unit.xml --printer 'Pickware\\UnitTestingTools\\PHPUnit\\QuietResultPrinter'"
     }
 }

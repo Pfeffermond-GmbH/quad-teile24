@@ -235,6 +235,19 @@
                     }
                 }
             }
+
+            @if $zen-layout-forms-style != "underlined" and ($zen-search-focus-border == transparent or $zen-search-focus-border == $zen-search-focus-bg) {
+                &:focus-visible {
+                    border-color: $zen-search-focus-bg;
+                    @include zen-grow-shadow($zen-search-focus-bg);
+
+                    ~ .cms-search-btn,
+                    ~ .cms-close-btn {
+                        border-color: $zen-search-focus-bg;
+                        @include zen-grow-shadow($zen-search-focus-bg);
+                    }
+                }
+            }
         }
 
         .cms-search-btn,
@@ -261,6 +274,10 @@
 
             .icon {
                 color: inherit;
+            }
+
+            &:focus-visible {
+                @include focus-visible($zen-search-color);
             }
         }
 

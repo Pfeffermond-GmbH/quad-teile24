@@ -13,13 +13,16 @@ namespace Pickware\InstallationLibrary\CustomFieldSet;
 
 class CustomField
 {
+    /**
+     * @param array<string, mixed> $config
+     */
     public function __construct(
         private readonly string $technicalName,
         private readonly string $type,
         private readonly array $config,
         private readonly bool $active = true,
-        private readonly bool $allowCustomerWrite = false,
-        private readonly bool $allowCartExpose = false,
+        private readonly bool $allowCustomerWrite = true,
+        private readonly bool $allowCartExpose = true,
     ) {}
 
     public function getTechnicalName(): string
@@ -32,6 +35,9 @@ class CustomField
         return $this->type;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getConfig(): array
     {
         return $this->config;

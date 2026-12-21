@@ -1,0 +1,14 @@
+{% set zenCartItemCount = 0 %}
+
+{% if theme_config('zen-cart-count-type') == 'products' %}
+    {% for lineItem in page.cart.lineItems %}
+        {% set zenCartItemCount = (zenCartItemCount + (lineItem.quantity ?? 0)) %}
+    {% endfor %}
+{% else %}
+    {% set zenCartItemCount = page.cart.lineItems|length %}
+{% endif %}
+
+<span class="badge rounded-pill zen-item-count-badge">
+    <span aria-hidden="true">{{ zenCartItemCount }}</span>
+    <span class="visually-hidden">{{ 'checkout.itemCounter'|trans({'%count%': zenCartItemCount})|striptags }}</span>
+</span>

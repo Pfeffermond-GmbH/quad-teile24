@@ -2,6 +2,9 @@
 
 namespace zenit\PlatformHorizon\Core\Content\Media\Cms\Type;
 
+use zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService;
+use zenit\PlatformHorizon\Core\Content\Cms\SalesChannel\Struct\ZenTextImageStruct;
+use Shopware\Core\Content\Media\Cms\AbstractDefaultMediaResolver;
 use Shopware\Core\Content\Cms\Aggregate\CmsSlot\CmsSlotEntity;
 use Shopware\Core\Content\Cms\DataResolver\Element\ElementDataCollection;
 use Shopware\Core\Content\Cms\DataResolver\ResolverContext\EntityResolverContext;
@@ -9,9 +12,14 @@ use Shopware\Core\Content\Cms\DataResolver\ResolverContext\ResolverContext;
 use Shopware\Core\Content\Cms\SalesChannel\Struct\ImageStruct;
 use Shopware\Core\Content\Media\Cms\ImageCmsElementResolver;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
-use zenit\PlatformHorizon\Core\Content\Cms\SalesChannel\Struct\ZenTextImageStruct;
 
 class ZenSearchBannerTypeDataResolver extends ImageCmsElementResolver {
+    public function __construct(
+        private readonly ZenThemeEnvironmentHelperService $zenThemeEnvironmentHelperService,
+        AbstractDefaultMediaResolver $defaultMediaResolver
+    ) {
+        parent::__construct($defaultMediaResolver);
+    }
 
     public function getType(): string {
         return 'zen-search-banner';
@@ -19,6 +27,10 @@ class ZenSearchBannerTypeDataResolver extends ImageCmsElementResolver {
 
     public function enrich(CmsSlotEntity $slot, ResolverContext $resolverContext, ElementDataCollection $result): void
     {
+        if (!$this->zenThemeEnvironmentHelperService->isAnyThemeAssigned()) {
+            return;
+        }
+
         parent::enrich($slot, $resolverContext, $result);
 
         /** @var ImageStruct $imageStruct */

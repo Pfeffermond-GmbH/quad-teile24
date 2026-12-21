@@ -1,0 +1,11 @@
+id: ccd124444cd94861b3566c93ad315154
+version_upgrade: minor
+title:
+  de: Nur unterstützte Incoterms für DHL Europaket
+  en: Only supported Incoterms for DHL Europaket
+message:
+  de: Für DHL Europaket lassen sich nur noch die von DHL unterstützten Incoterms DAP und DDP auswählen.
+  en: For DHL Europaket, only the Incoterms DAP and DDP supported by DHL can be selected.
+modules:
+  - shipping-labels
+  - dhl

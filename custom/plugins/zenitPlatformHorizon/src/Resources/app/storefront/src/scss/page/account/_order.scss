@@ -1,12 +1,56 @@
-.order-table-header-context-menu-content-link {
-    color: var(--#{$prefix}dropdown-link-color);
+.order-table {
+    border-color: var(--#{$prefix}border-color);
+    @include border-radius($zen-layout-element-radius * 1px);
+    // NOTE: no overflow: hidden here - it would clip the context menu dropdown.
+    // Only the collapsible detail area needs clipping at the rounded bottom corners:
 
-    &:hover {
-        color: var(--#{$prefix}dropdown-link-hover-color);
+    .order-item-detail {
+        @include border-bottom-radius($zen-layout-element-radius * 1px);
+        overflow: hidden;
+    }
+
+    .order-detail-content {
+        border-top-color: var(--#{$prefix}border-color);
     }
 }
 
+.order-item-header {
+    padding: $spacer $order-grid-gutter-width;
+}
+
+.order-table-header-heading {
+    color: var(--#{$prefix}emphasis-color);
+    margin-bottom: 0;
+}
+
+.order-table-header-order-number {
+    font-size: $font-size-sm;
+    color: var(--#{$prefix}secondary-color);
+    margin-bottom: $spacer;
+
+    .order-table-header-label {
+        font-weight: $font-weight-normal;
+    }
+}
+
+.order-table-header-order-table-header {
+    font-weight: $zen-font-weight-medium;
+    font-size: $font-size-sm;
+    color: var(--#{$prefix}secondary-color);
+}
+
+.order-table-header-order-table-body {
+    border-top-color: var(--#{$prefix}border-color);
+}
+
 .order-table-header-context-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: $input-height;
+    width: $input-height;
+    padding: 0;
+
     .icon {
         > svg {
             color: var(--#{$prefix}btn-color);

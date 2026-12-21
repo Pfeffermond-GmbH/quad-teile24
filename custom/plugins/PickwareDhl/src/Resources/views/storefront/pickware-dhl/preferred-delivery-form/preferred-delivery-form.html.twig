@@ -44,7 +44,7 @@
                 </div>
 
                 {% if showPreferredDay and preferredDayAvailable and preferredDayValidDays|length > 0 %}
-                    <div class="pickware-dhl-preferred-delivery-selection">
+                    <div class="form-group pickware-dhl-preferred-delivery-selection">
                         <div class="form-label">
                             {{ "pickware-dhl.preferred-delivery.storefront.preferred-day.extended-label"|trans|sw_sanitize(null, true) }}
 
@@ -76,57 +76,61 @@
                     </div>
                 {% endif %}
                 {% if showPreferredLocation and preferredLocationAvailable %}
-                    <label
-                        class="form-label"
-                        for="pickware-dhl-preferred-location-input"
-                    >
-                        {{ "pickware-dhl.preferred-delivery.storefront.preferred-location.extended-label"|trans|sw_sanitize(null, true) }}
+                    <div class="form-group">
+                        <label
+                            class="form-label"
+                            for="pickware-dhl-preferred-location-input"
+                        >
+                            {{ "pickware-dhl.preferred-delivery.storefront.preferred-location.extended-label"|trans|sw_sanitize(null, true) }}
 
-                        <a data-bs-toggle="tooltip"
-                           data-placement="right"
-                           title="{{ "pickware-dhl.preferred-delivery.storefront.preferred-location.tooltip"|trans|sw_sanitize(null, true) }}">
-                            {% sw_icon 'help' style {
-                                'color': 'primary',
-                                'size': 'xs'
-                            } %}
-                        </a>
-                    </label>
-                    <input
-                        type="text"
-                        placeholder="{{ "pickware-dhl.preferred-delivery.storefront.preferred-location.placeholder"|trans|sw_sanitize(null, true) }}"
-                        value="{{ pickwareDhlPreferredDelivery.preferred_location ?? '' }}"
-                        id="pickware-dhl-preferred-location-input"
-                        name="pickware__dhl_preferred_delivery__preferred_location"
-                        class="form-control pickware-dhl-preferred-delivery-input"
-                    >
+                            <a data-bs-toggle="tooltip"
+                               data-placement="right"
+                               title="{{ "pickware-dhl.preferred-delivery.storefront.preferred-location.tooltip"|trans|sw_sanitize(null, true) }}">
+                                {% sw_icon 'help' style {
+                                    'color': 'primary',
+                                    'size': 'xs'
+                                } %}
+                            </a>
+                        </label>
+                        <input
+                            type="text"
+                            placeholder="{{ "pickware-dhl.preferred-delivery.storefront.preferred-location.placeholder"|trans|sw_sanitize(null, true) }}"
+                            value="{{ pickwareDhlPreferredDelivery.preferred_location ?? '' }}"
+                            id="pickware-dhl-preferred-location-input"
+                            name="pickware__dhl_preferred_delivery__preferred_location"
+                            class="form-control pickware-dhl-preferred-delivery-input"
+                        >
+                    </div>
                 {% endif %}
                 {% if showPreferredNeighbour and preferredNeighbourAvailable %}
-                    <label
-                        class="form-label"
-                        for="pickware-dhl-preferred-neighbour-input"
-                    >
-                        {{ "pickware-dhl.preferred-delivery.storefront.preferred-neighbour.extended-label"|trans|sw_sanitize(null, true) }}
+                    <div class="form-group">
+                        <label
+                            class="form-label"
+                            for="pickware-dhl-preferred-neighbour-input"
+                        >
+                            {{ "pickware-dhl.preferred-delivery.storefront.preferred-neighbour.extended-label"|trans|sw_sanitize(null, true) }}
 
-                        <a data-bs-toggle="tooltip"
-                           data-placement="right"
-                           title="{{ "pickware-dhl.preferred-delivery.storefront.preferred-neighbour.tooltip"|trans|sw_sanitize(null, true) }}">
-                            {% sw_icon 'help' style {
-                                'color': 'primary',
-                                'size': 'xs'
-                            } %}
-                        </a>
-                    </label>
-                    <input
-                        type="text"
-                        placeholder="{{ "pickware-dhl.preferred-delivery.storefront.preferred-neighbour.placeholder"|trans|sw_sanitize(null, true) }}"
-                        value="{{ pickwareDhlPreferredDelivery.preferred_neighbour ?? '' }}"
-                        id="pickware-dhl-preferred-neighbour-input"
-                        name="pickware__dhl_preferred_delivery__preferred_neighbour"
-                        class="form-control pickware-dhl-preferred-delivery-input"
-                    >
+                            <a data-bs-toggle="tooltip"
+                               data-placement="right"
+                               title="{{ "pickware-dhl.preferred-delivery.storefront.preferred-neighbour.tooltip"|trans|sw_sanitize(null, true) }}">
+                                {% sw_icon 'help' style {
+                                    'color': 'primary',
+                                    'size': 'xs'
+                                } %}
+                            </a>
+                        </label>
+                        <input
+                            type="text"
+                            placeholder="{{ "pickware-dhl.preferred-delivery.storefront.preferred-neighbour.placeholder"|trans|sw_sanitize(null, true) }}"
+                            value="{{ pickwareDhlPreferredDelivery.preferred_neighbour ?? '' }}"
+                            id="pickware-dhl-preferred-neighbour-input"
+                            name="pickware__dhl_preferred_delivery__preferred_neighbour"
+                            class="form-control pickware-dhl-preferred-delivery-input"
+                        >
+                    </div>
                 {% endif %}
                 {% if showNoNeighbourDelivery and preferredNoNeighbourDeliveryAvailable %}
-                    <div class="pickware-dhl-no-neighbour-delivery form-check">
+                    <div class="form-group pickware-dhl-no-neighbour-delivery form-check">
                         <input
                             type="checkbox"
                             value="true"

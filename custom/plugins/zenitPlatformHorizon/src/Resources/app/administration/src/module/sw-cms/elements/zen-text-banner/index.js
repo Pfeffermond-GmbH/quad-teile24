@@ -212,6 +212,10 @@ Shopware.Service('cmsService').registerCmsElement({
             source: 'static',
             value: null,
         },
+        shadow: {
+            source: 'static',
+            value: 'none',
+        },
         animationIn: {
             source: 'static',
             value: 'none',

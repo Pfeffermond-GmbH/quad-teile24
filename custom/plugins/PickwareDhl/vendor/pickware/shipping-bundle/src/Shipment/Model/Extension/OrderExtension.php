@@ -12,11 +12,13 @@ declare(strict_types=1);
 namespace Pickware\ShippingBundle\Shipment\Model\Extension;
 
 use Pickware\DalBundle\AbstractCompatibilityEntityExtension;
+use Pickware\ShippingBundle\ReturnTrackingCode\Model\OrderReturnTrackingCodeDefinition;
 use Pickware\ShippingBundle\Shipment\Model\ShipmentDefinition;
 use Pickware\ShippingBundle\Shipment\Model\ShipmentOrderMappingDefinition;
 use Shopware\Core\Checkout\Order\OrderDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\CascadeDelete;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\ManyToManyAssociationField;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\OneToManyAssociationField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 
 class OrderExtension extends AbstractCompatibilityEntityExtension
@@ -31,6 +33,14 @@ class OrderExtension extends AbstractCompatibilityEntityExtension
                 'order_id',
                 'shipment_id',
             ))->addFlags(new CascadeDelete()),
+        );
+        $collection->add(
+            (new OneToManyAssociationField(
+                propertyName: 'pickwareShippingReturnTrackingCodes',
+                referenceClass: OrderReturnTrackingCodeDefinition::class,
+                referenceField: 'order_id',
+                localField: 'id',
+            ))->addFlags(new CascadeDelete(cloneRelevant: false)),
         );
     }
 

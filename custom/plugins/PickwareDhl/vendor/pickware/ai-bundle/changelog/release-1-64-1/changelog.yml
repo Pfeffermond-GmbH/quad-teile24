@@ -1,0 +1,12 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.64.1
+released-at: '2026-05-28'
+entries:
+  - id: f40a0e6c28294ce2a07213ac310b273e
+    version_upgrade: patch
+    message:
+      de: Der Pickware AI-Chat sendet keine neue Anfrage mehr ab, solange die vorherige Anfrage noch beantwortet wird.
+      en: The Pickware AI chat no longer sends a new request while the previous request is still being answered.
+    modules:
+      - pickware-ai

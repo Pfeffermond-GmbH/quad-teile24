@@ -1,0 +1,93 @@
+@import "~scss/variables";
+
+.sw-cms-el-zen-hotspot-image {
+    display: flex;
+    height: 100%;
+
+    &__container {
+        display: flex;
+        position: relative;
+        overflow: hidden; // ... because of border-radius and spots in the cropped area
+
+        &.is--cover {
+            height: 100%;
+            width: 100%;
+        }
+
+        &.is--stretch {
+            width: 100%;
+        }
+    }
+
+    &__image-container {
+        display: flex;
+        width: 100%;
+
+        &.is--cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+    }
+
+    &__image {
+        display: block;
+        max-width: 100%;
+    }
+
+    &__container.is--stretch &__image {
+        width: 100%;
+    }
+
+    &__container.is--cover &__image {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+    }
+
+    // the layer covers the image, in cover mode its size is set to the rendered image
+    &__layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    &__spot {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--zen-cms-hotspot-size);
+        height: var(--zen-cms-hotspot-size);
+        border-radius: 50%;
+        background: var(--zen-cms-hotspot-color);
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25);
+        color: var(--zen-cms-hotspot-icon-color);
+        font-size: $font-size-xxs;
+        font-weight: $font-weight-semi-bold;
+        transform: translate(-50%, -50%);
+
+        &.has--pulse {
+            box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.4), 0 1px 6px rgba(0, 0, 0, 0.25);
+        }
+
+        &.is--plus::before,
+        &.is--plus::after {
+            content: "";
+            position: absolute;
+            width: 40%;
+            height: 2px;
+            border-radius: 1px;
+            background: currentColor;
+        }
+
+        &.is--plus::after {
+            transform: rotate(90deg);
+        }
+    }
+}

@@ -106,10 +106,12 @@
         {% endblock %}
 
         <div id="cms-element-{{ element.type }}-{{ element.id }}"
-             class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }}{% if config.verticalAlign.value %} has-vertical-alignment{% endif %}{% if config.horizontalAlign.value == "center" %} justify-content-center{% elseif config.horizontalAlign.value == "flex-end" %} justify-content-end{% else %} justify-content-start{% endif %} {{ customClasses }}">
+             class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }}{% if config.shadow.value|default('none') != 'none' %} cms-element-shadow-{{ config.shadow.value }}{% endif %} {{ customClasses }}">
 
             {% block zen_element_category_listing_wrapper_content %}
                 <div class="cms-element-category-listing">
+
+                    {% set hasNavigation = config.navigationArrows.value|default('outside') != 'none' %}
 
                     {% set categorySliderOptions = {
                         viewports: viewports,
@@ -117,7 +119,7 @@
                             gutter: gutterNumber,
                             autoplayButtonOutput: false,
                             nav: false,
-                            controls: config.navigationArrows.value|default('outside') != 'none' ? true : false,
+                            controls: hasNavigation,
                             mouseDrag: true,
                             ariaLive: true,
                             speed: 300,
@@ -151,10 +153,18 @@
                         }
                     }) %}
 
-                    <div class="base-slider category-listing-slider has-nav {{ viewports | map(viewport => 'has-slider-' ~ viewport|lower) | join(' ') }} {{ fractionalViewports | map(fractionalViewport => 'has-slider-fractional-items-' ~ fractionalViewport|lower) | join(' ') }}"
+                    {% set sliderClasses = [
+                        hasNavigation ? 'has-nav' : null
+                    ]|merge(viewports|map(viewport => 'has-slider-' ~ viewport|lower))|merge(fractionalViewports|map(fractionalViewport => 'has-slider-fractional-items-' ~ fractionalViewport|lower))|filter(item => item is not null) %}
+
+                    <div class="base-slider category-listing-slider {{ sliderClasses|join(' ') }}"
                          style="{% for key, value in items %}--zen-slider-items-{{ key }}: {{ value }}; {% endfor %}"
-                         data-zen-category-slider="true"
-                         data-zen-category-slider-options="{{ categorySliderOptions|json_encode }}"
+                         {% if viewports|length > 0 %}
+                             data-zen-category-slider="true"
+                             data-zen-category-slider-options="{{ categorySliderOptions|json_encode }}"
+                         {% endif %}
+                         role="region"
+                         aria-label="{{ 'zentheme.element.cmsCategoryListing.ariaLabel'|trans|striptags }}"
                          tabindex="0"
                     >
 
@@ -185,7 +195,7 @@
                             </div>
                         {% endblock %}
 
-                        {% if config.navigationArrows.value|default('outside') != 'none' %}
+                        {% if hasNavigation and viewports|length > 0 %}
                             <div class="category-listing-slider-controls-container">
                                 <div class="base-slider-controls"
                                      role="navigation"

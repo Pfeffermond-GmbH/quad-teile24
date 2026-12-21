@@ -6,3 +6,5 @@ parameters:
     tmpDir: ../../tools/phpstan/cache/dal-bundle
     paths:
         - src
+        - test/ApiEndpoint
+        - test/WriteRejection

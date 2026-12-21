@@ -1,0 +1,12 @@
+id: 1ccf0a3f2d2b460c9eac90161c5dd32a
+version_upgrade: minor
+title:
+  de: Breite der Pickware AI Sidebar zurücksetzen
+  en: Reset the Pickware AI sidebar width
+message:
+  de: Ein Doppelklick auf die linke Kante der Pickware AI Sidebar setzt die Breite wieder auf den Standardwert zurück.
+  en: Double-clicking the left edge of the Pickware AI sidebar resets the width back to its default value.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/15395

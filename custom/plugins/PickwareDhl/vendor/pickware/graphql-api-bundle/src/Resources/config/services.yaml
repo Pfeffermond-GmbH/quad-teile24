@@ -1,0 +1,46 @@
+parameters:
+  pickware_graphql_api.scheduled_task.remove_old_request_diagnostic_logs_after_days: 14
+
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Pickware\GraphqlApiBundle\:
+    resource: '../../'
+    exclude:
+      - '../../Installation/'
+      - '../../PickwareGraphqlApiBundle.php'
+      - '../../Sync/TestFixtures/'
+      - '../../Test/'
+
+  Pickware\GraphqlApiBundle\Controller\:
+    resource: '../../Controller/'
+    public: true
+    tags: ['controller.service_arguments']
+
+  Pickware\GraphqlApiBundle\AccessScope\Model\PickwareGraphqlAccessScopeDefinition:
+    tags: ['shopware.entity.definition']
+
+  Pickware\GraphqlApiBundle\ApiToken\Model\PickwareGraphqlApiTokenDefinition:
+    tags: ['shopware.entity.definition']
+
+  Pickware\GraphqlApiBundle\ApiTokenAccessScope\Model\PickwareGraphqlApiTokenAccessScopeDefinition:
+    tags: ['shopware.entity.definition']
+
+  Pickware\GraphqlApiBundle\StagedUpload\Model\PickwareGraphqlStagedUploadDefinition:
+    tags: ['shopware.entity.definition']
+
+  Pickware\GraphqlBundle\StagedUpload\StagedFileProvider:
+    alias: Pickware\GraphqlApiBundle\StagedUpload\StagedUploadService
+
+  pickware_graphql_api_bundle.filesystem.private:
+    class: Shopware\Core\Framework\Adapter\Filesystem\PrefixFilesystem
+    public: true
+    arguments:
+      - '@shopware.filesystem.private'
+      - 'plugins/pickware_graphql_api_bundle'
+
+  Pickware\LockingBundle\Lock\LockHandler:
+    factory: ['@Pickware\LockingBundle\Lock\LockHandlerFactory', 'createLockHandler']

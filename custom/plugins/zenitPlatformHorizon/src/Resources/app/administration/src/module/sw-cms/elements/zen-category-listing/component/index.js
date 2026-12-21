@@ -9,16 +9,21 @@ Component.register('sw-cms-el-zen-category-listing', {
     emits: ['element-update'],
 
     mixins: [
-        Mixin.getByName('cms-element')
+        Mixin.getByName('cms-element'),
+        Mixin.getByName('zen-cms-shadow'),
     ],
 
     data() {
         return {
             previewImages: [
-                '/zenitplatformhorizon/administration/static/img/cms/preview_one_large.webp',
-                '/zenitplatformhorizon/administration/static/img/cms/preview_two_large.webp',
-                '/zenitplatformhorizon/administration/static/img/cms/preview_three_large.webp',
-                '/zenitplatformhorizon/administration/static/img/cms/preview_four_large.webp'
+                '/zenitplatformhorizon/administration/static/img/cms/preview-large-1.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-large-2.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-large-3.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-large-4.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-large-5.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-large-6.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-large-7.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-large-8.webp'
             ]
         }
     },
@@ -74,18 +79,18 @@ Component.register('sw-cms-el-zen-category-listing', {
         gridStyles() {
             let styles = {};
 
-            if (this.currentDeviceView() === 'desktop') {
+            if (this.getCurrentDeviceView() === 'desktop') {
                 const itemsXXL = Math.round(this.element.config.itemsXXL.value);
                 styles['grid-template-columns'] = `repeat(${itemsXXL}, 1fr)`;
-            } else if (this.currentDeviceView() === 'tablet-landscape') {
+            } else if (this.getCurrentDeviceView() === 'tablet-landscape') {
                 const itemsLG = Math.round(this.element.config.itemsLG.value);
                 styles['grid-template-columns'] = `repeat(${itemsLG}, 1fr)`;
-            } else if (this.currentDeviceView() === 'mobile') {
+            } else if (this.getCurrentDeviceView() === 'mobile') {
                 const itemsXS = Math.round(this.element.config.itemsXS.value);
                 styles['grid-template-columns'] = `repeat(${itemsXS}, 1fr)`;
             }
 
-            styles['grid-gap'] = this.element.config.gutter.value;
+            styles['gap'] = this.element.config.gutter.value;
 
             return styles;
         },
@@ -274,7 +279,7 @@ Component.register('sw-cms-el-zen-category-listing', {
             this.initElementData('zen-category-listing');
         },
 
-        currentDeviceView() {
+        getCurrentDeviceView() {
             return Store.get('cmsPage').currentCmsDeviceView;
         },
 

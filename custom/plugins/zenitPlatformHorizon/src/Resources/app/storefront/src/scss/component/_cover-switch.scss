@@ -1,0 +1,247 @@
+// cover switch
+.zen-cover-switch {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; // clicks reach the stretched link of the product name
+}
+
+// own stacking context keeps the images below the stretched link
+.zen-cover-switch-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.zen-cover-switch-image {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    opacity: 0;
+
+    &.is-leaving {
+        z-index: 1;
+        opacity: 1;
+    }
+
+    &.is-active {
+        z-index: 2;
+        opacity: 1;
+    }
+}
+
+// cover
+.product-image-wrapper.zen-cover-switch-is-switched > .product-image {
+    opacity: 0;
+}
+
+.product-image-wrapper.zen-cover-switch-is-animated.zen-cover-switch-is-switched > .product-image {
+    @include transition(opacity 0s linear $zen-cover-switch-duration);
+}
+
+.product-image-wrapper.zen-cover-switch-is-slide > .product-image {
+    @include transition(transform $zen-cover-switch-duration ease-in-out);
+}
+
+.product-image-wrapper.zen-cover-switch-is-slide.zen-cover-switch-is-switched > .product-image {
+    transform: translateX(-100%);
+    @include transition(transform $zen-cover-switch-duration ease-in-out, opacity 0s linear $zen-cover-switch-duration);
+}
+
+// transitions
+.zen-cover-switch.is-transition-switch-crossfade {
+    .zen-cover-switch-image {
+        @include transition(opacity $zen-cover-switch-duration ease-in-out);
+    }
+}
+
+.zen-cover-switch.is-transition-switch {
+    .zen-cover-switch-image {
+        @include transition(opacity $zen-cover-switch-duration ease-in-out, transform $zen-cover-switch-duration ease-in-out);
+
+        &.is-active {
+            transform: scale($zen-cover-switch-zoom);
+        }
+    }
+}
+
+.zen-cover-switch.is-transition-switch-fade {
+    .zen-cover-switch-image {
+        transform: translateY(-$zen-cover-switch-offset);
+        @include transition(opacity $zen-cover-switch-duration ease-in-out, transform $zen-cover-switch-duration ease-in-out);
+
+        &.is-leaving,
+        &.is-active {
+            transform: translateY(0);
+        }
+    }
+}
+
+.zen-cover-switch.is-transition-switch-slide {
+    .zen-cover-switch-image {
+        transform: translateX(100%);
+        @include transition(transform $zen-cover-switch-duration ease-in-out);
+
+        &.is-before {
+            transform: translateX(-100%);
+        }
+
+        &.is-active {
+            transform: translateX(0);
+        }
+    }
+}
+
+.zen-cover-switch.is-transition-switch-flip {
+    .zen-cover-switch-image {
+        transform: rotateX($zen-cover-switch-flip-angle);
+        @include transition(opacity $zen-cover-switch-duration ease-in-out, transform $zen-cover-switch-duration ease-in-out);
+
+        &.is-leaving,
+        &.is-active {
+            transform: rotateX(0);
+        }
+    }
+}
+
+// indicator
+.zen-cover-switch-indicator {
+    position: absolute;
+    right: $zen-cover-switch-spacer;
+    bottom: $zen-cover-switch-spacer;
+    left: $zen-cover-switch-spacer;
+    display: flex;
+    gap: $zen-cover-switch-spacer * .5;
+    opacity: 0;
+    @include transition(opacity $zen-cover-switch-duration ease-in-out);
+}
+
+.zen-cover-switch-indicator-item {
+    flex: 1 1 0;
+    height: $zen-cover-switch-indicator-height;
+    background-color: rgba(color-contrast($white), .25);
+
+    &.is-active {
+        background-color: color-contrast($white);
+    }
+}
+
+// controls
+.zen-cover-switch-control {
+    position: absolute;
+    top: 50%;
+    z-index: $stretched-link-z-index + 1;
+    width: px($zen-slider-controls-size);
+    height: px($zen-slider-controls-size);
+    padding: 0;
+    border: none;
+    background: $white;
+    opacity: 0;
+    pointer-events: auto;
+    transform: translateY(-50%);
+    @include border-radius($zen-layout-button-radius * 1px);
+    @include transition($btn-transition, opacity $zen-cover-switch-duration ease-in-out);
+    @include zen-grow-shadow-base(rgba($white, 1));
+
+    // ... increase tap target size
+    &::before {
+        content: '';
+        position: absolute;
+        width: px($zen-slider-controls-tap-target-size);
+        height: px($zen-slider-controls-tap-target-size);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        @include border-radius($zen-layout-button-radius * 1px);
+        @include transition();
+        box-shadow: 0 2px 4px rgba($black, .15);
+        z-index: -1;
+    }
+
+    .icon {
+        width: 18px;
+        height: 18px;
+        color: color-contrast($white);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        > svg {
+            top: 0;
+        }
+    }
+
+    &:hover {
+        background: $sw-color-brand-primary;
+        @include zen-grow-shadow(rgba($sw-color-brand-primary, 1));
+
+        .icon {
+            color: color-contrast($sw-color-brand-primary);
+        }
+
+        &::after {
+            box-shadow: 0 0 0 rgba($black, .15);
+        }
+    }
+
+    &:focus-visible {
+        @include focus-visible($black);
+    }
+
+    &.is-prev {
+        left: $zen-cover-switch-spacer;
+    }
+
+    &.is-next {
+        right: $zen-cover-switch-spacer;
+    }
+}
+
+.product-box:hover,
+.zen-cover-switch:focus-within {
+    .zen-cover-switch-indicator,
+    .zen-cover-switch-control {
+        opacity: 1;
+    }
+}
+
+// the arrows of the mouse position mode are only a fallback for touch devices
+@media (hover: hover) {
+    .zen-cover-switch.is-mode-scrub .zen-cover-switch-control {
+        display: none;
+    }
+}
+
+// image switch on touch devices only as arrows in the selected viewports
+@media (hover: none) {
+    .zen-cover-switch-indicator,
+    .zen-cover-switch-control {
+        display: none;
+    }
+
+    @each $viewport in map-keys($grid-breakpoints) {
+        @include media-breakpoint-only($viewport) {
+            .zen-cover-switch.has-touch-arrows-#{$viewport} {
+                .zen-cover-switch-indicator {
+                    display: flex;
+                    opacity: 1;
+                }
+
+                .zen-cover-switch-control {
+                    display: block;
+                    opacity: 1;
+                }
+            }
+        }
+    }
+}

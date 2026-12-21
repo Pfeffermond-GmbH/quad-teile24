@@ -30,6 +30,9 @@ class DependencyAwareTableDropper
         return new self($container->get(Connection::class));
     }
 
+    /**
+     * @param string[] $tableNames
+     */
     public function dropTables(array $tableNames): self
     {
         $dependenciesByTableName = $this->resolveDependencies($tableNames);
@@ -69,6 +72,10 @@ class DependencyAwareTableDropper
         return $this;
     }
 
+    /**
+     * @param string[] $tableNames
+     * @return array<string, list<string>>
+     */
     private function resolveDependencies(array $tableNames): array
     {
         $result = $this->connection->fetchAllAssociative(

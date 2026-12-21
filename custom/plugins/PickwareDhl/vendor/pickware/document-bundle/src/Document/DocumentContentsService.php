@@ -17,22 +17,25 @@ use Pickware\DalBundle\EntityManager;
 use Pickware\DocumentBundle\Document\Model\DocumentDefinition;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\Uuid\Uuid;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Throwable;
 
 class DocumentContentsService
 {
-    private FilesystemOperator $privateFilesystem;
-    private EntityManager $entityManager;
+    public function __construct(
+        #[Autowire(service: 'pickware_document_bundle.filesystem.private')]
+        private readonly FilesystemOperator $privateFilesystem,
+        private readonly EntityManager $entityManager,
+    ) {}
 
-    public function __construct(FilesystemOperator $privateFilesystem, EntityManager $entityManager)
+    private function sanitizeFilename(string $filename): string
     {
-        $this->privateFilesystem = $privateFilesystem;
-        $this->entityManager = $entityManager;
+        return str_replace(['/', '\\'], '_', $filename);
     }
 
     /**
      * @param resource $resource A resource for the stream
-     * @param array $options Possible options are: string? id, string documentTypeTechnicalName (required),
+     * @param array<string, mixed> $options Possible options are: string? id, string documentTypeTechnicalName (required),
      *        ?string memeType, ?PageFormat pageFormat, ?string orientation ("portrait" or "landscape"),
      *        ?string fileName, ?array extensions
      * @return string the id of the created document
@@ -46,7 +49,7 @@ class DocumentContentsService
 
     /**
      * @param string $documentContents A string containing the document contents
-     * @param array $options Possible options are: string? id, string documentType (required), ?string memeType,
+     * @param array<string, mixed> $options Possible options are: string? id, string documentType (required), ?string memeType,
      *        ?PageFormat pageFormat, ?string orientation ("portrait" or "landscape"), ?string fileName,
      *        ?array extensions
      * @return string the id of the created document
@@ -62,6 +65,9 @@ class DocumentContentsService
         );
     }
 
+    /**
+     * @param array<string, mixed> $options
+     */
     private function saveFileAsDocument(callable $saveCallback, Context $context, array $options = []): string
     {
         if (!isset($options['documentTypeTechnicalName'])) {
@@ -71,6 +77,10 @@ class DocumentContentsService
             throw new InvalidArgumentException(
                 'Option "deepLinkCode" is not allowed. The deepLinkCode is generated automatically.',
             );
+        }
+
+        if (isset($options['fileName'])) {
+            $options['fileName'] = $this->sanitizeFilename($options['fileName']);
         }
 
         $options['id'] ??= Uuid::randomHex();

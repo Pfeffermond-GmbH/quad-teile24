@@ -129,8 +129,8 @@
 }
 
 @mixin layout-container-vertical-padding($gutter-top: $grid-gutter-width, $gutter-bottom: $grid-gutter-width) {
-    $gutter-sm-top: $gutter-top / 2;
-    $gutter-sm-bottom: $gutter-bottom / 2;
+    $gutter-sm-top: if($gutter-top / 2 < $zen-grid-gutter-single-width, $zen-grid-gutter-single-width, $gutter-top / 2);
+    $gutter-sm-bottom: if($gutter-bottom / 2 < $zen-grid-gutter-single-width, $zen-grid-gutter-single-width, $gutter-bottom / 2);
 
     padding-top: $gutter-sm-top;
     padding-bottom: $gutter-sm-bottom;
@@ -156,8 +156,9 @@
 }
 
 @mixin layout-container-negative-vertical-margin($gutter-top: $grid-gutter-width, $gutter-bottom: $grid-gutter-width) {
-    $gutter-sm-top: $gutter-top / 2;
-    $gutter-sm-bottom: $gutter-bottom / 2;
+    // ... make sure negative margin is not larger than gutter
+    $gutter-sm-top: if($gutter-top / 2 < $zen-grid-gutter-single-width, $zen-grid-gutter-single-width, $gutter-top / 2);
+    $gutter-sm-bottom: if($gutter-bottom / 2 < $zen-grid-gutter-single-width, $zen-grid-gutter-single-width, $gutter-bottom / 2);
 
     margin-top: -$gutter-sm-top;
     margin-bottom: -$gutter-sm-bottom;

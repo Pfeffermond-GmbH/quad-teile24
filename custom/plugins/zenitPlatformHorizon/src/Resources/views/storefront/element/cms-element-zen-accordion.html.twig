@@ -1,0 +1,158 @@
+{% block zen_element_accordion %}
+    {% set config = element.fieldConfig.elements %}
+    {% set items = config.accordionItems.value|default([])|filter(item => item.title|default('') is not empty) %}
+
+    {% if items|length > 0 %}
+        {% set customClasses = config.customClasses.value %}
+        {% set isSingle = config.displayMode.value|default('single') == 'single' %}
+        {% set accordionId = 'cms-accordion-' ~ element.id %}
+        {% set headlineTag = config.headlineTag.value in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div'] ? config.headlineTag.value : 'h2' %}
+        {% set titleTag = config.titleTag.value in ['h2', 'h3', 'h4', 'h5', 'h6', 'div'] ? config.titleTag.value : 'h3' %}
+
+        {# ... @zenit - in single mode only the first entry that is marked as expanded is opened #}
+        {% set firstExpanded = items|filter(item => item.expanded|default(false))|keys|first %}
+
+        {% set customColors = config.customColors.value %}
+        {% set customSpacing = config.customSpacing.value %}
+        {% set customTypography = config.customTypography.value %}
+
+        {% set elemClasses = [
+            'is-style-' ~ config.style.value|default('filled'),
+            config.verticalAlign.value ? 'has-vertical-alignment' : null,
+            customTypography and config.fontSize.value ? 'has-font-size' : null
+        ]|filter(item => item is not null) %}
+
+        {# ... @zenit - every group is only applied, if its switch deviates from the theme defaults #}
+        {% set elemStyles = {
+            '--zen-cms-accordion-title-color': customColors ? config.titleColor.value : null,
+            '--zen-cms-accordion-title-bg': customColors ? config.titleBackgroundColor.value : null,
+            '--zen-cms-accordion-title-active-color': customColors ? config.titleActiveColor.value : null,
+            '--zen-cms-accordion-title-active-bg': customColors ? config.titleActiveBackgroundColor.value : null,
+            '--zen-cms-accordion-content-color': customColors ? config.contentColor.value : null,
+            '--zen-cms-accordion-content-bg': customColors ? config.contentBackgroundColor.value : null,
+            '--zen-cms-accordion-border-color': customColors ? config.borderColor.value : null,
+            '--zen-cms-accordion-icon-color': customColors ? config.iconColor.value : null,
+            '--zen-cms-accordion-radius': customSpacing ? config.borderRadius.value : null,
+            '--zen-cms-accordion-spacing': customSpacing ? config.itemSpacing.value : null,
+            '--zen-cms-accordion-font-size-max': customTypography ? config.fontSize.value : null,
+            '--zen-cms-accordion-font-weight': customTypography ? config.fontWeight.value : null,
+            '--zen-cms-accordion-text-transform': customTypography ? config.textTransform.value : null,
+            '--zen-cms-accordion-icon-size': config.iconSize.value
+        }|filter(item => item is not null and item is not same as('')) %}
+
+        {% block zen_element_accordion_element %}
+            <div id="cms-element-{{ element.type }}-{{ element.id }}"
+                 class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }} {{ elemClasses|join(' ') }} {{ customClasses }}"
+                 data-zen-accordion="true">
+
+                {% block zen_element_accordion_style %}
+                    {% if elemStyles %}
+                        <style>
+                            .cms-element-{{ element.type }}-{{ element.id }} {
+                                {% for property, value in elemStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        </style>
+                    {% endif %}
+                {% endblock %}
+
+                {% if config.verticalAlign.value %}
+                    <div class="cms-element-alignment{% if config.verticalAlign.value == "center" %} align-self-center{% elseif config.verticalAlign.value == "flex-end" %} align-self-end{% else %} align-self-start{% endif %}">
+                {% endif %}
+
+                {% block zen_element_accordion_headline %}
+                    {% if config.headline.value %}
+                        <div class="cms-element-title">
+                            <{{ headlineTag }} class="cms-element-title-paragraph">{{ config.headline.value }}</{{ headlineTag }}>
+                        </div>
+                    {% endif %}
+                {% endblock %}
+
+                {% block zen_element_accordion_items %}
+                    {% set faqEntities = [] %}
+
+                    <div class="accordion cms-accordion" id="{{ accordionId }}">
+                        {% for index, item in items %}
+                            {% set itemId = item.anchor|default('') ?: accordionId ~ '-' ~ index %}
+                            {% set collapseId = accordionId ~ '-' ~ index ~ '-content' %}
+                            {% set isExpanded = isSingle ? index is same as(firstExpanded) : item.expanded|default(false) %}
+
+                            {% set itemTitle %}
+                                {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                                    content: item.title
+                                } %}
+                            {% endset %}
+
+                            {% set itemContent %}
+                                {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                                    content: item.content|default('')
+                                } %}
+                            {% endset %}
+
+                            {% block zen_element_accordion_item %}
+                                <div class="accordion-item cms-accordion-item" id="{{ itemId }}">
+                                    {% block zen_element_accordion_item_header %}
+                                        <{{ titleTag }} class="accordion-header cms-accordion-header">
+                                            <button class="accordion-button cms-accordion-button{% if customTypography %} zen-font-family-{{ config.fontFamily.value|default('base') }}{% endif %}{% if not isExpanded %} collapsed{% endif %}"
+                                                    type="button"
+                                                    id="{{ collapseId }}-button"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#{{ collapseId }}"
+                                                    aria-expanded="{{ isExpanded ? 'true' : 'false' }}"
+                                                    aria-controls="{{ collapseId }}">
+                                                {% if item.icon|default('none') != 'none' %}
+                                                    {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-icon.html.twig' with { name: item.icon, class: 'cms-accordion-icon' } %}
+                                                {% endif %}
+
+                                                <span class="cms-accordion-title">{{ itemTitle|trim|raw }}</span>
+                                            </button>
+                                        </{{ titleTag }}>
+                                    {% endblock %}
+
+                                    {% block zen_element_accordion_item_content %}
+                                        <div id="{{ collapseId }}"
+                                             class="accordion-collapse collapse{% if isExpanded %} show{% endif %}"
+                                             aria-labelledby="{{ collapseId }}-button"
+                                             {% if isSingle %}data-bs-parent="#{{ accordionId }}"{% endif %}>
+                                            <div class="accordion-body cms-accordion-body">
+                                                {{ itemContent|raw }}
+                                            </div>
+                                        </div>
+                                    {% endblock %}
+                                </div>
+                            {% endblock %}
+
+                            {% if config.faqSchema.value %}
+                                {% set faqEntities = faqEntities|merge([{
+                                    '@type': 'Question',
+                                    'name': itemTitle|striptags|trim,
+                                    'acceptedAnswer': {
+                                        '@type': 'Answer',
+                                        'text': itemContent|striptags('<p><br><ul><ol><li><a><b><strong><i><em><h2><h3><h4><h5><h6>')|trim
+                                    }
+                                }]) %}
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    {% block zen_element_accordion_faq_schema %}
+                        {% if config.faqSchema.value and faqEntities|length > 0 %}
+                            <script type="application/ld+json">
+                                {{ {
+                                    '@context': 'https://schema.org',
+                                    '@type': 'FAQPage',
+                                    'mainEntity': faqEntities
+                                }|json_encode(constant('JSON_UNESCAPED_UNICODE'))|raw }}
+                            </script>
+                        {% endif %}
+                    {% endblock %}
+                {% endblock %}
+
+                {% if config.verticalAlign.value %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

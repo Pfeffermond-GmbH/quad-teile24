@@ -11,8 +11,11 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Carrier;
 
+use Pickware\ShippingBundle\CarrierConfiguration\Description\CarrierConfigurationDescription;
 use Pickware\ShippingBundle\ParcelPacking\ParcelPackingConfiguration;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
+#[Exclude]
 class Carrier
 {
     public function __construct(
@@ -29,6 +32,8 @@ class Carrier
         private readonly bool $supportsSenderAddressForShipments = true,
         private readonly bool $supportsReceiverAddressForReturnShipments = false,
         private readonly bool $supportsImporterOfRecordsAddress = false,
+        private readonly bool $supportsReceiverAddressForShipments = true,
+        private readonly ?CarrierConfigurationDescription $configurationDescription = null,
     ) {}
 
     public function getTechnicalName(): string
@@ -102,6 +107,11 @@ class Carrier
         return $this->supportsSenderAddressForShipments;
     }
 
+    public function supportsReceiverAddressForShipments(): bool
+    {
+        return $this->supportsReceiverAddressForShipments;
+    }
+
     public function supportsReceiverAddressForReturnShipments(): bool
     {
         return $this->supportsReceiverAddressForReturnShipments;
@@ -110,5 +120,10 @@ class Carrier
     public function supportsImporterOfRecordsAddress(): bool
     {
         return $this->supportsImporterOfRecordsAddress;
+    }
+
+    public function getConfigurationDescription(): ?CarrierConfigurationDescription
+    {
+        return $this->configurationDescription;
     }
 }

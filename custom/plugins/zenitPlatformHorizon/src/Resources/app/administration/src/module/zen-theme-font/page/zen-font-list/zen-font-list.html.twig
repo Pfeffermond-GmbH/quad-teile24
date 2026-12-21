@@ -1,0 +1,141 @@
+{% block zen_font_list %}
+<sw-page class="zen-font-list">
+
+    {% block zen_font_list_smart_bar_header %}
+    <template #smart-bar-header>
+        <h2>{{ $t('zen-theme-horizon-font.list.textHeadline') }}</h2>
+    </template>
+    {% endblock %}
+
+    {% block zen_font_list_smart_bar_actions %}
+    <template #smart-bar-actions>
+        <mt-button
+            variant="secondary"
+            size="default"
+            :disabled="!acl.can('media.creator') || undefined"
+            @click="showGoogleImportModal = true"
+        >
+            {{ $t('zen-theme-horizon-font.list.buttonGoogleImport') }}
+        </mt-button>
+
+        <mt-button
+            variant="primary"
+            size="default"
+            :disabled="!acl.can('media.creator') || undefined"
+            @click="onOpenCreate"
+        >
+            {{ $t('zen-theme-horizon-font.list.buttonCreate') }}
+        </mt-button>
+    </template>
+    {% endblock %}
+
+    {% block zen_font_list_content %}
+    <template #content>
+        <sw-card-view>
+            {% block zen_font_list_table_only %}
+            <mt-card
+                position-identifier="zen-font-list-table"
+                :title="$t('zen-theme-horizon-font.list.textHeadline')"
+            >
+                <p class="zen-font-list__intro">
+                    {{ $t('zen-theme-horizon-font.list.textIntro') }}
+                </p>
+
+                <zen-theme-horizon-font-table
+                    :reload-key="reloadKey"
+                    @delete="fontToDelete = $event"
+                />
+            </mt-card>
+            {% endblock %}
+
+        </sw-card-view>
+
+        <sw-modal
+            v-if="showCreateModal"
+            :title="$t('zen-theme-horizon-font.list.buttonCreate')"
+            variant="small"
+            @modal-close="showCreateModal = false"
+        >
+            <form @submit.prevent="onCreate">
+                <mt-text-field
+                    v-model="newFontName"
+                    name="zen-font-name"
+                    :label="$t('zen-theme-horizon-font.list.labelName')"
+                    :help-text="$t('zen-theme-horizon-font.list.helpTextName')"
+                    :error="createError ? { detail: createError } : null"
+                    required
+                />
+
+                <mt-switch
+                    v-model="newFontSystem"
+                    name="zen-font-system"
+                    :label="$t('zen-theme-horizon-font.list.labelSystem')"
+                    :help-text="$t('zen-theme-horizon-font.list.helpTextSystem')"
+                />
+
+                <sw-single-select
+                    v-if="newFontSystem"
+                    v-model:value="newFontFallback"
+                    name="zen-font-fallback"
+                    :label="$t('zen-theme-horizon-font.detail.labelFallback')"
+                    :help-text="$t('zen-theme-horizon-font.detail.helpTextFallback')"
+                    :options="fallbackOptions"
+                />
+            </form>
+
+            <template #modal-footer>
+                <mt-button
+                    variant="secondary"
+                    size="small"
+                    @click="showCreateModal = false"
+                >
+                    {{ $t('global.default.cancel') }}
+                </mt-button>
+
+                <mt-button
+                    variant="primary"
+                    size="small"
+                    :disabled="!newFontName.trim() || undefined"
+                    @click="onCreate"
+                >
+                    {{ $t('zen-theme-horizon-font.list.buttonCreate') }}
+                </mt-button>
+            </template>
+        </sw-modal>
+
+        <sw-modal
+            v-if="fontToDelete"
+            :title="$t('global.default.warning')"
+            variant="small"
+            @modal-close="fontToDelete = null"
+        >
+            <p>{{ $t('zen-theme-horizon-font.list.textDeleteConfirm', { name: fontToDelete.name }) }}</p>
+
+            <template #modal-footer>
+                <mt-button
+                    variant="secondary"
+                    size="small"
+                    @click="fontToDelete = null"
+                >
+                    {{ $t('global.default.cancel') }}
+                </mt-button>
+
+                <mt-button
+                    variant="critical"
+                    size="small"
+                    @click="onConfirmDelete"
+                >
+                    {{ $t('global.default.delete') }}
+                </mt-button>
+            </template>
+        </sw-modal>
+
+        <zen-theme-horizon-font-google-import-modal
+            v-if="showGoogleImportModal"
+            @modal-close="showGoogleImportModal = false"
+            @imported="onGoogleImported"
+        />
+    </template>
+    {% endblock %}
+</sw-page>
+{% endblock %}

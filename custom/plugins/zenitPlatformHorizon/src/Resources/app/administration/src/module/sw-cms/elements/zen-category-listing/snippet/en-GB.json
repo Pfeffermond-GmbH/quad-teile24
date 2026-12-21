@@ -13,9 +13,9 @@
           },
           "tab": {
             "content": "Content",
-            "basicSettings": "Basic settings",
-            "textSettings": "Text settings",
-            "imageSettings": "Image settings"
+            "settings": "Settings",
+            "text": "Text",
+            "image": "Image"
           },
           "content": {
             "headline": {
@@ -32,7 +32,7 @@
           },
           "settings": {
             "headline": {
-              "items": "Categories per row",
+              "items": "Categories per viewport",
               "styling": "Styling",
               "animation": "Hover",
               "typography": "Typography",
@@ -43,22 +43,12 @@
             },
             "label": {
               "customEntryPoint": "Custom entry points",
+              "customEntryPointHelpText": "The subcategories of the selected entry points are displayed collectively in the category listing.",
               "customCategoryList": "Custom categories",
+              "customCategoryListHelpText": "The selected categories are displayed in the category listing.",
               "category": "Entry points",
               "layout": "Layout",
-              "itemsXS": "XS",
-              "itemsSM": "SM",
-              "itemsMD": "MD",
-              "itemsLG": "LG",
-              "itemsXL": "XL",
-              "itemsXXL": "XXL",
-              "slider": "Slider (per Viewport)",
-              "sliderXS": "XS",
-              "sliderSM": "SM",
-              "sliderMD": "MD",
-              "sliderLG": "LG",
-              "sliderXL": "XL",
-              "sliderXXL": "XXL",
+              "viewportsHelpText": "Define per screen size how many categories are visible at the same time (1 to 12). Without slider, the categories are shown as a grid there.",
               "gutter": "Gutter (in px)",
               "gutterHelpText": "Space between elements (in px)",
               "showHiddenCategories": "Show hidden categories",

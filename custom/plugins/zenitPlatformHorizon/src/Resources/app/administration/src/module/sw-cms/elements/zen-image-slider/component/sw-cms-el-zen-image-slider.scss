@@ -98,7 +98,13 @@
         }
     }
 
-    .sw-text-editor {
+    .mt-text-editor {
+        .mt-text-editor__footer {
+            display: none;
+        }
+    }
+
+    :is(.sw-text-editor, .mt-text-editor) {
         &.is--heading-lg {
             --zen-font-headline-scale: 2.5;
 
@@ -141,19 +147,10 @@
             }
         }
 
-        .sw-text-editor__content-editor {
-            h1,
-            h2,
-            h3,
-            h4,
-            h5,
-            h6,
-            p,
-            div,
-            ul li,
-            ol li,
-            blockquote,
-            blockquote::before {
+        :is(.sw-text-editor__content-editor, .mt-text-editor__content-editor) {
+            h1, h2, h3, h4, h5, h6,
+            p, div, ul li, ol li,
+            blockquote, blockquote::before {
                 color: inherit;
             }
         }
@@ -165,7 +162,7 @@
         margin: 10px 0;
         height: 16px;
         border-radius: 4px;
-        background-color: $color-gray-100;
+        background-color: var(--color-background-tertiary-default, $color-gray-100);
         width: 70%;
 
         .is--mobile & {
@@ -186,7 +183,7 @@
 .sw-cms-el-zen-image-slider__navigation {
     .is--nav-outside {
         .sw-cms-el-zen-image-slider__navigation-button {
-            color: $color-gray-400;
+            color: var(--color-icon-secondary-default, $color-gray-400);
         }
     }
 
@@ -195,7 +192,7 @@
         color: $color-gray-100;
 
         &:hover {
-            color: $color-gray-900;
+            color: var(--color-icon-primary-default, $color-gray-900);
         }
     }
 }
@@ -270,14 +267,14 @@
             bottom: -6px;
 
             .sw-cms-el-zen-image-slider__navigation-button {
-                background: $color-gray-400;
+                background: var(--color-icon-secondary-default, $color-gray-400);
 
                 &.is--active {
-                    background: $color-gray-900;
+                    background: var(--color-icon-primary-default, $color-gray-900);
                 }
 
                 &:hover {
-                    background: $color-gray-900;
+                    background: var(--color-icon-primary-default, $color-gray-900);
                 }
             }
         }

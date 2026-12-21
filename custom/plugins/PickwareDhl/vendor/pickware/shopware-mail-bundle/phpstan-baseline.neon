@@ -1,0 +1,25 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#2 \$connection of class Pickware\\DalBundle\\DefaultTranslationProvider constructor expects Doctrine\\DBAL\\Connection, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareShopwareMailBundleInstaller.php
+
+		-
+			message: '#^Parameter \$db of class Pickware\\DalBundle\\EntityManager constructor expects Doctrine\\DBAL\\Connection, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareShopwareMailBundleInstaller.php
+
+		-
+			message: '#^Parameter \$definitionRegistry of class Pickware\\DalBundle\\EntityManager constructor expects Shopware\\Core\\Framework\\DataAbstractionLayer\\Dbal\\CriteriaQueryBuilder\|Shopware\\Core\\Framework\\DataAbstractionLayer\\DefinitionInstanceRegistry\|null, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareShopwareMailBundleInstaller.php
+
+		-
+			message: '#^Method Pickware\\ShopwareMailBundle\\MailTemplate\\MailTemplateInstaller\:\:resolveShopwareMailTemplateId\(\) should return string\|null but returns array\<string, string\>\|string\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: src/MailTemplate/MailTemplateInstaller.php

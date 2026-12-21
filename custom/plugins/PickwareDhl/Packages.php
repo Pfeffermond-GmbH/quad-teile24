@@ -25,13 +25,13 @@ return array (
   ),
   1 => 
   array (
-    'name' => 'dompdf/php-font-lib',
-    'version_normalized' => '1.0.1.0',
+    'name' => 'firebase/php-jwt',
+    'version_normalized' => '7.1.0.0',
     'autoload' => 
     array (
       'psr-4' => 
       array (
-        'FontLib\\' => 'src/FontLib',
+        'Firebase\\JWT\\' => 'src',
       ),
       'classmap' => 
       array (
@@ -44,13 +44,36 @@ return array (
   ),
   2 => 
   array (
-    'name' => 'dompdf/php-svg-lib',
-    'version_normalized' => '1.0.0.0',
+    'name' => 'kcs/class-finder',
+    'version_normalized' => '0.6.1.0',
     'autoload' => 
     array (
       'psr-4' => 
       array (
-        'Svg\\' => 'src/Svg',
+        'Kcs\\ClassFinder\\' => 'lib/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'branch-alias' => 
+      array (
+        'dev-master' => '0.6.x-dev',
+      ),
+    ),
+  ),
+  3 => 
+  array (
+    'name' => 'mcp/sdk',
+    'version_normalized' => '0.9.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Mcp\\' => 'src/',
       ),
       'classmap' => 
       array (
@@ -61,10 +84,10 @@ return array (
     array (
     ),
   ),
-  3 => 
+  4 => 
   array (
     'name' => 'opis/json-schema',
-    'version_normalized' => '1.2.0.0',
+    'version_normalized' => '2.6.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -78,12 +101,202 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
+      'branch-alias' => 
+      array (
+        'dev-master' => '2.x-dev',
+      ),
     ),
   ),
-  4 => 
+  5 => 
+  array (
+    'name' => 'opis/string',
+    'version_normalized' => '2.1.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Opis\\String\\' => 'src/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'branch-alias' => 
+      array (
+        'dev-master' => '2.x-dev',
+      ),
+    ),
+  ),
+  6 => 
+  array (
+    'name' => 'opis/uri',
+    'version_normalized' => '1.1.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Opis\\Uri\\' => 'src/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'branch-alias' => 
+      array (
+        'dev-master' => '1.x-dev',
+      ),
+    ),
+  ),
+  7 => 
+  array (
+    'name' => 'php-http/discovery',
+    'version_normalized' => '1.20.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Http\\Discovery\\' => 'src/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'composer-plugin',
+    'extra' => 
+    array (
+      'class' => 'Http\\Discovery\\Composer\\Plugin',
+      'plugin-optional' => true,
+    ),
+  ),
+  8 => 
+  array (
+    'name' => 'phpdocumentor/reflection-common',
+    'version_normalized' => '2.2.1.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'phpDocumentor\\Reflection\\' => 'src/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'branch-alias' => 
+      array (
+        'dev-2.x' => '2.x-dev',
+      ),
+    ),
+  ),
+  9 => 
+  array (
+    'name' => 'phpdocumentor/reflection-docblock',
+    'version_normalized' => '5.6.7.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'phpDocumentor\\Reflection\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'branch-alias' => 
+      array (
+        'dev-master' => '5.x-dev',
+      ),
+    ),
+  ),
+  10 => 
+  array (
+    'name' => 'phpdocumentor/type-resolver',
+    'version_normalized' => '1.12.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'phpDocumentor\\Reflection\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'branch-alias' => 
+      array (
+        'dev-1.x' => '1.x-dev',
+      ),
+    ),
+  ),
+  11 => 
+  array (
+    'name' => 'pickware/acl-bundle',
+    'version_normalized' => '1.167.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\AclBundle\\' => 'src',
+        'Pickware\\AclBundle\\Test\\FeaturePermissions\\' => 'test/FeaturePermissions/',
+      ),
+      'files' => 
+      array (
+        0 => 'src/Acl/acl_role_functions.php',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  12 => 
+  array (
+    'name' => 'pickware/ai-bundle',
+    'version_normalized' => '1.198.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\AiBundle\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'changelog-propagation-allowlist' => 
+      array (
+        0 => 'pickware/pickware',
+        1 => 'pickware/pickware-shopify-integration',
+      ),
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  13 => 
   array (
     'name' => 'pickware/api-error-handling-bundle',
-    'version_normalized' => '3.60.0.0',
+    'version_normalized' => '3.223.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -97,13 +310,13 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  5 => 
+  14 => 
   array (
     'name' => 'pickware/api-versioning-bundle',
-    'version_normalized' => '3.23.0.0',
+    'version_normalized' => '3.62.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -117,13 +330,38 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  6 => 
+  15 => 
+  array (
+    'name' => 'pickware/audit-log-bundle',
+    'version_normalized' => '1.5.10.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\AuditLogBundle\\' => 'src/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'changelog-propagation-allowlist' => 
+      array (
+        0 => 'pickware/pickware',
+        1 => 'pickware/pickware-shopify-integration',
+      ),
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  16 => 
   array (
     'name' => 'pickware/bundle-installer',
-    'version_normalized' => '3.14.0.0',
+    'version_normalized' => '3.29.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -137,18 +375,59 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  7 => 
+  17 => 
+  array (
+    'name' => 'pickware/business-domain-bundle',
+    'version_normalized' => '1.2.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\BusinessDomainBundle\\' => 'src/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  18 => 
+  array (
+    'name' => 'pickware/client-version-check-bundle',
+    'version_normalized' => '1.107.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\ClientVersionCheckBundle\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  19 => 
   array (
     'name' => 'pickware/dal-bundle',
-    'version_normalized' => '5.44.0.0',
+    'version_normalized' => '5.193.0.0',
     'autoload' => 
     array (
       'psr-4' => 
       array (
         'Pickware\\DalBundle\\' => 'src',
+        'Pickware\\DalBundle\\Test\\' => 'test',
       ),
       'files' => 
       array (
@@ -161,13 +440,13 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  8 => 
+  20 => 
   array (
     'name' => 'pickware/debug-bundle',
-    'version_normalized' => '4.48.0.0',
+    'version_normalized' => '4.210.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -177,7 +456,8 @@ return array (
       'files' => 
       array (
         0 => 'src/PickwareDebugging.php',
-        1 => 'src/Profiling/Profiling.php',
+        1 => 'src/PickwareTelemetry.php',
+        2 => 'src/Profiling/Profiling.php',
       ),
       'classmap' => 
       array (
@@ -186,13 +466,13 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  9 => 
+  21 => 
   array (
     'name' => 'pickware/dependency-loader',
-    'version_normalized' => '5.16.0.0',
+    'version_normalized' => '5.30.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -206,19 +486,20 @@ return array (
     'type' => 'composer-plugin',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
       'class' => 'Pickware\\DependencyLoader\\DependencyLoaderComposerPlugin',
     ),
   ),
-  10 => 
+  22 => 
   array (
     'name' => 'pickware/document-bundle',
-    'version_normalized' => '4.74.0.0',
+    'version_normalized' => '4.223.0.0',
     'autoload' => 
     array (
       'psr-4' => 
       array (
         'Pickware\\DocumentBundle\\' => 'src',
+        'Pickware\\DocumentBundle\\Test\\DummyDocumentType\\' => 'test/DummyDocumentType/',
         'Pickware\\DocumentBundle\\Test\\TestEntityCreation\\' => 'test/TestEntityCreation/',
         'Pickware\\ShopwarePlugins\\DocumentBundle\\Migration\\' => 'src/MigrationOldNamespace',
       ),
@@ -229,13 +510,13 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  11 => 
+  23 => 
   array (
     'name' => 'pickware/document-utils',
-    'version_normalized' => '1.6.0.0',
+    'version_normalized' => '1.15.1.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -249,13 +530,13 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  12 => 
+  24 => 
   array (
     'name' => 'pickware/feature-flag-bundle',
-    'version_normalized' => '3.52.0.0',
+    'version_normalized' => '3.217.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -269,13 +550,73 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  13 => 
+  25 => 
+  array (
+    'name' => 'pickware/graphql-api-bundle',
+    'version_normalized' => '1.58.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\GraphqlApiBundle\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  26 => 
+  array (
+    'name' => 'pickware/graphql-bundle',
+    'version_normalized' => '1.105.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\GraphqlBundle\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  27 => 
+  array (
+    'name' => 'pickware/helpcenter-bundle',
+    'version_normalized' => '2.83.1.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\HelpcenterBundle\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  28 => 
   array (
     'name' => 'pickware/http-utils',
-    'version_normalized' => '4.28.0.0',
+    'version_normalized' => '4.62.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -290,18 +631,19 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  14 => 
+  29 => 
   array (
     'name' => 'pickware/incompatibility-bundle',
-    'version_normalized' => '2.44.0.0',
+    'version_normalized' => '2.203.0.0',
     'autoload' => 
     array (
       'psr-4' => 
       array (
         'Pickware\\IncompatibilityBundle\\' => 'src',
+        'Pickware\\IncompatibilityBundle\\Test\\DummyIncompatibility\\' => 'test/DummyIncompatibility/',
       ),
       'classmap' => 
       array (
@@ -310,13 +652,13 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  15 => 
+  30 => 
   array (
     'name' => 'pickware/installation-library',
-    'version_normalized' => '4.51.0.0',
+    'version_normalized' => '4.202.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -326,6 +668,8 @@ return array (
       'files' => 
       array (
         0 => 'src/Migration/collation_functions.php',
+        1 => 'src/Migration/foreign_key_functions.php',
+        2 => 'src/Migration/index_functions.php',
       ),
       'classmap' => 
       array (
@@ -334,13 +678,33 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  16 => 
+  31 => 
+  array (
+    'name' => 'pickware/locking-bundle',
+    'version_normalized' => '1.166.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\LockingBundle\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  32 => 
   array (
     'name' => 'pickware/money-bundle',
-    'version_normalized' => '4.44.0.0',
+    'version_normalized' => '4.171.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -354,13 +718,33 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  17 => 
+  33 => 
+  array (
+    'name' => 'pickware/oauth-bundle',
+    'version_normalized' => '1.125.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\OAuthBundle\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  34 => 
   array (
     'name' => 'pickware/php-standard-library',
-    'version_normalized' => '2.21.0.0',
+    'version_normalized' => '2.51.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -382,18 +766,21 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  18 => 
+  35 => 
   array (
     'name' => 'pickware/shipping-bundle',
-    'version_normalized' => '3.91.0.0',
+    'version_normalized' => '3.251.0.0',
     'autoload' => 
     array (
       'psr-4' => 
       array (
         'Pickware\\ShippingBundle\\' => 'src',
+        'Pickware\\ShippingBundle\\Test\\AddressCorrection\\' => 'test/AddressCorrection/',
+        'Pickware\\ShippingBundle\\Test\\ApiEmulation\\' => 'test/ApiEmulation/',
+        'Pickware\\ShippingBundle\\Test\\DummyCarrier\\' => 'test/DummyCarrier/',
         'Pickware\\ShippingBundle\\Test\\TestEntityCreation\\' => 'test/TestEntityCreation/',
       ),
       'classmap' => 
@@ -403,13 +790,13 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  19 => 
+  36 => 
   array (
     'name' => 'pickware/shopware-extensions-bundle',
-    'version_normalized' => '3.50.0.0',
+    'version_normalized' => '3.211.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -427,13 +814,33 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  20 => 
+  37 => 
+  array (
+    'name' => 'pickware/shopware-mail-bundle',
+    'version_normalized' => '1.105.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\ShopwareMailBundle\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  38 => 
   array (
     'name' => 'pickware/units-of-measurement',
-    'version_normalized' => '3.11.0.0',
+    'version_normalized' => '3.21.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -447,13 +854,53 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  21 => 
+  39 => 
+  array (
+    'name' => 'pickware/upsell-nudging-bundle',
+    'version_normalized' => '1.184.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\UpsellNudgingBundle\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  40 => 
+  array (
+    'name' => 'pickware/usage-telemetry-contracts',
+    'version_normalized' => '1.5.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Pickware\\UsageTelemetryContracts\\' => 'src',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'ci-min-supported-shopware-version' => '6.6.10.15',
+    ),
+  ),
+  41 => 
   array (
     'name' => 'pickware/validation-bundle',
-    'version_normalized' => '3.57.0.0',
+    'version_normalized' => '3.216.0.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -467,10 +914,10 @@ return array (
     'type' => 'library',
     'extra' => 
     array (
-      'ci-min-supported-shopware-version' => '6.6.10.5',
+      'ci-min-supported-shopware-version' => '6.6.10.15',
     ),
   ),
-  22 => 
+  42 => 
   array (
     'name' => 'psr/http-server-handler',
     'version_normalized' => '1.0.2.0',
@@ -493,7 +940,7 @@ return array (
       ),
     ),
   ),
-  23 => 
+  43 => 
   array (
     'name' => 'psr/http-server-middleware',
     'version_normalized' => '1.0.2.0',
@@ -516,10 +963,104 @@ return array (
       ),
     ),
   ),
-  24 => 
+  44 => 
+  array (
+    'name' => 'psr/simple-cache',
+    'version_normalized' => '3.0.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Psr\\SimpleCache\\' => 'src/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'branch-alias' => 
+      array (
+        'dev-master' => '3.0.x-dev',
+      ),
+    ),
+  ),
+  45 => 
+  array (
+    'name' => 'symfony/expression-language',
+    'version_normalized' => '7.4.14.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Symfony\\Component\\ExpressionLanguage\\' => '',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+    ),
+  ),
+  46 => 
+  array (
+    'name' => 'symfony/mcp-bundle',
+    'version_normalized' => '0.15.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Symfony\\AI\\McpBundle\\' => 'src/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'symfony-bundle',
+    'extra' => 
+    array (
+      'thanks' => 
+      array (
+        'url' => 'https://github.com/symfony/ai',
+        'name' => 'symfony/ai',
+      ),
+    ),
+  ),
+  47 => 
+  array (
+    'name' => 'symfony/polyfill-uuid',
+    'version_normalized' => '1.37.0.0',
+    'autoload' => 
+    array (
+      'files' => 
+      array (
+        0 => 'bootstrap.php',
+      ),
+      'psr-4' => 
+      array (
+        'Symfony\\Polyfill\\Uuid\\' => '',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'thanks' => 
+      array (
+        'url' => 'https://github.com/symfony/polyfill',
+        'name' => 'symfony/polyfill',
+      ),
+    ),
+  ),
+  48 => 
   array (
     'name' => 'symfony/runtime',
-    'version_normalized' => '7.2.8.0',
+    'version_normalized' => '7.4.8.0',
     'autoload' => 
     array (
       'psr-4' => 
@@ -537,7 +1078,49 @@ return array (
       'class' => 'Symfony\\Component\\Runtime\\Internal\\ComposerPlugin',
     ),
   ),
-  25 => 
+  49 => 
+  array (
+    'name' => 'symfony/uid',
+    'version_normalized' => '7.4.9.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Symfony\\Component\\Uid\\' => '',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+    ),
+  ),
+  50 => 
+  array (
+    'name' => 'thecodingmachine/graphqlite',
+    'version_normalized' => '8.5.0.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'TheCodingMachine\\GraphQLite\\' => 'src/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'branch-alias' => 
+      array (
+        'dev-master' => '5.0.x-dev',
+      ),
+    ),
+  ),
+  51 => 
   array (
     'name' => 'viison/address-splitter',
     'version_normalized' => '0.3.4.0',
@@ -546,6 +1129,53 @@ return array (
       'psr-4' => 
       array (
         'VIISON\\AddressSplitter\\' => 'src/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+    ),
+  ),
+  52 => 
+  array (
+    'name' => 'webmozart/assert',
+    'version_normalized' => '2.4.1.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'Webmozart\\Assert\\' => 'src/',
+      ),
+      'classmap' => 
+      array (
+      ),
+    ),
+    'type' => 'library',
+    'extra' => 
+    array (
+      'psalm' => 
+      array (
+        'pluginClass' => 'Webmozart\\Assert\\PsalmPlugin',
+      ),
+      'branch-alias' => 
+      array (
+        'dev-master' => '2.0-dev',
+        'dev-feature/2-0' => '2.0-dev',
+      ),
+    ),
+  ),
+  53 => 
+  array (
+    'name' => 'webonyx/graphql-php',
+    'version_normalized' => '15.52.7.0',
+    'autoload' => 
+    array (
+      'psr-4' => 
+      array (
+        'GraphQL\\' => 'src/',
       ),
       'classmap' => 
       array (

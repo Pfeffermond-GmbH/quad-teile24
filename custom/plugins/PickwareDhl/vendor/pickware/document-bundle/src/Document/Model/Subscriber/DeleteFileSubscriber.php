@@ -17,16 +17,16 @@ use Pickware\DalBundle\EntityPreWriteValidationEventDispatcher;
 use Pickware\DocumentBundle\Document\Model\DocumentDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Event\EntityDeletedEvent;
 use Shopware\Core\Framework\DataAbstractionLayer\Write\Command\DeleteCommand;
+use Shopware\Core\Framework\Uuid\Uuid;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class DeleteFileSubscriber implements EventSubscriberInterface
 {
-    private FilesystemOperator $privateFileSystem;
-
-    public function __construct(FilesystemOperator $privateFileSystem)
-    {
-        $this->privateFileSystem = $privateFileSystem;
-    }
+    public function __construct(
+        #[Autowire(service: 'pickware_document_bundle.filesystem.private')]
+        private readonly FilesystemOperator $privateFileSystem,
+    ) {}
 
     public static function getSubscribedEvents(): array
     {
@@ -36,6 +36,9 @@ class DeleteFileSubscriber implements EventSubscriberInterface
         ];
     }
 
+    /**
+     * @param object $event
+     */
     public function onPreWriteValidationEvent($event): void
     {
         if (!($event instanceof EntityPreWriteValidationEvent)) {
@@ -57,7 +60,7 @@ class DeleteFileSubscriber implements EventSubscriberInterface
             $changeSet = $writeResult->getChangeSet();
             $filePath = $changeSet->getBefore('path_in_private_file_system');
             if ($filePath === null) {
-                $filePath = 'documents/' . bin2hex($changeSet->getBefore('id'));
+                $filePath = 'documents/' . Uuid::fromBytesToHex($changeSet->getBefore('id'));
             }
             if ($this->privateFileSystem->fileExists($filePath)) {
                 $this->privateFileSystem->delete($filePath);

@@ -1,0 +1,37 @@
+{% block zen_option_check %}
+<button
+    type="button"
+    class="zen-option-check"
+    :class="[`zen-option-check--${variant}`, { 'is-selected': checked }]"
+    role="checkbox"
+    :aria-checked="checked"
+    :disabled="disabled"
+    @click="$emit('change', !checked)"
+>
+    {% block zen_option_check_box %}
+    <span
+        class="zen-option-check__box"
+        aria-hidden="true"
+    >
+        <mt-icon name="regular-checkmark-xs" size="12" />
+    </span>
+    {% endblock %}
+
+    {% block zen_option_check_content %}
+    <span class="zen-option-check__content">
+        <span class="zen-option-check__title">{{ title }}</span>
+        <span
+            v-if="description"
+            class="zen-option-check__text"
+        >{{ description }}</span>
+    </span>
+    {% endblock %}
+
+    {% block zen_option_check_count %}
+    <span
+        v-if="count !== null"
+        class="zen-option-check__count"
+    >{{ count }}</span>
+    {% endblock %}
+</button>
+{% endblock %}

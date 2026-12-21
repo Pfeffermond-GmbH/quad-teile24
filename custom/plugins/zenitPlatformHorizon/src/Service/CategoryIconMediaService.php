@@ -2,43 +2,51 @@
 
 namespace zenit\PlatformHorizon\Service;
 
+use zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService;
 use Shopware\Core\Content\Media\MediaCollection;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Content\Category\CategoryCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsAnyFilter;
 
 class CategoryIconMediaService {
     private EntityRepository $mediaRepository;
+    private array $cache = [];
 
-    public function __construct(EntityRepository $mediaRepository)
+    public function __construct(EntityRepository $mediaRepository, private readonly ZenThemeEnvironmentHelperService $zenThemeEnvironmentHelperService)
     {
         $this->mediaRepository = $mediaRepository;
     }
 
-    public function getCategoryIconMediaCollection(Context $context, CategoryCollection|null $navigationTree = null): MediaCollection {
-        if (!$navigationTree) {
+    public function getCategoryIconMediaCollection(Context $context, CategoryCollection|null $categories = null): MediaCollection {
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned() || !$categories) {
             return new MediaCollection([]);
         }
 
-        $categoryIconMediaIds = $this->getCategoryIconMediaIds($navigationTree);
+        $categoryIconMediaIds = $this->getCategoryIconMediaIds($categories);
 
         if (empty($categoryIconMediaIds)) {
             return new MediaCollection([]);
         }
 
-        $categoryIconMediaIds = array_values($categoryIconMediaIds);
+        $categoryIconMediaIds = array_values(array_unique($categoryIconMediaIds));
+        sort($categoryIconMediaIds);
 
-        $criteria = new Criteria();
-        $criteria->addFilter(new EqualsAnyFilter('id', $categoryIconMediaIds));
-        $result = $this->mediaRepository->search($criteria, $context);
+        $cacheKey = implode('|', [
+            'zenitPlatformHorizonCategoryIconMediaCollection',
+            $context->getLanguageId(),
+            $context->getVersionId(),
+            md5(json_encode($categoryIconMediaIds)),
+        ]);
 
-        if ($result->getTotal() === 0) {
-            return new MediaCollection([]);
+        if (isset($this->cache[$cacheKey])) {
+            return $this->cache[$cacheKey];
         }
 
-        return new MediaCollection($result->getEntities());
+        $criteria = new Criteria($categoryIconMediaIds);
+        $result = $this->mediaRepository->search($criteria, $context);
+
+        return $this->cache[$cacheKey] = $result->getTotal() === 0 ? new MediaCollection([]) : new MediaCollection($result->getEntities());
     }
 
     private function getCategoryIconMediaIds(CategoryCollection $navigationTree, array &$categoryIconMediaIds = []): array {

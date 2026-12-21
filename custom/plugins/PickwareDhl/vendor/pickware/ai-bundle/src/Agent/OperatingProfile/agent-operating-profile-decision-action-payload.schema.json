@@ -1,0 +1,24 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "title": "Pickware AI agent operating profile decision action payload",
+    "description": "Payload of an inbox message action with which the Pickware agent posts a proposal for a change of an agent's operating profile",
+    "type": "object",
+    "required": ["agentId", "pickwareAgentRunId", "draftRevision"],
+    "properties": {
+        "agentId": {
+            "description": "The agent the proposal is for, a UUID in HEX format",
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+        },
+        "pickwareAgentRunId": {
+            "description": "The review run that proposed the change, a lowercase UUID with dashes",
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "draftRevision": {
+            "description": "The draft of the proposal the message describes",
+            "type": "integer",
+            "minimum": 1
+        }
+    }
+}

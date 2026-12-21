@@ -18,12 +18,15 @@ use Shopware\Core\Checkout\Shipping\ShippingMethodDefinition;
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityWriteResult;
 use Shopware\Core\Framework\DataAbstractionLayer\Event\EntityWrittenEvent;
+use Shopware\Core\Framework\Uuid\Uuid;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**
  * Writes the shipping method technical name into the shipment config of the shipping method config for a passed
  * carrier technical name when a shipping method or a shipping method config is updated.
  */
+#[Exclude]
 class ShippingMethodConfigUpdater implements EventSubscriberInterface
 {
     public function __construct(
@@ -70,10 +73,10 @@ class ShippingMethodConfigUpdater implements EventSubscriberInterface
             WHERE pickwareShippingMethodConfig.`id` IN (:shippingMethodConfigIds)
             AND pickwareShippingMethodConfig.`carrier_technical_name` = :carrierTechnicalName;',
             [
-                'shippingMethodConfigIds' => array_map('hex2bin', $shippingMethodConfigIds),
+                'shippingMethodConfigIds' => Uuid::fromHexToBytesList($shippingMethodConfigIds),
                 'carrierTechnicalName' => $this->carrierTechnicalName,
             ],
-            ['shippingMethodConfigIds' => ArrayParameterType::STRING],
+            ['shippingMethodConfigIds' => ArrayParameterType::BINARY],
         );
     }
 
@@ -105,10 +108,10 @@ class ShippingMethodConfigUpdater implements EventSubscriberInterface
             WHERE shippingMethod.`id` IN (:shippingMethodIds)
             AND pickwareShippingMethodConfig.`carrier_technical_name` = :carrierTechnicalName;',
             [
-                'shippingMethodIds' => array_map('hex2bin', $shippingMethodIds),
+                'shippingMethodIds' => Uuid::fromHexToBytesList($shippingMethodIds),
                 'carrierTechnicalName' => $this->carrierTechnicalName,
             ],
-            ['shippingMethodIds' => ArrayParameterType::STRING],
+            ['shippingMethodIds' => ArrayParameterType::BINARY],
         );
     }
 }

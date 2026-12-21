@@ -14,7 +14,9 @@ namespace Pickware\ShippingBundle\Config;
 use Pickware\ShippingBundle\Shipment\Address;
 use Pickware\ShippingBundle\Shipment\ShipmentBlueprint;
 use Pickware\ShippingBundle\Shipment\ShipmentType;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
+#[Exclude]
 class CommonShippingConfig
 {
     use ConfigDecoratorTrait;
@@ -54,11 +56,14 @@ class CommonShippingConfig
         return (bool) ($this->config['prioritizeProductCustomsValueForParcelItemCustomsValue'] ?? false);
     }
 
+    public function getTypeOfShipment(): ?ShipmentType
+    {
+        return isset($this->config['customsInformationTypeOfShipment']) ? ShipmentType::tryFrom($this->config['customsInformationTypeOfShipment']) : ShipmentType::Other;
+    }
+
     public function assignCustomsInformationToShipmentBlueprint(ShipmentBlueprint $shipmentBlueprint): void
     {
-        $shipmentBlueprint->setTypeOfShipment(
-            isset($this->config['customsInformationTypeOfShipment']) ? ShipmentType::tryFrom($this->config['customsInformationTypeOfShipment']) : ShipmentType::Other,
-        );
+        $shipmentBlueprint->setTypeOfShipment($this->getTypeOfShipment());
         $shipmentBlueprint->setExplanationIfTypeOfShipmentIsOther(
             $this->config['customsInformationExplanation'] ?? null,
         );

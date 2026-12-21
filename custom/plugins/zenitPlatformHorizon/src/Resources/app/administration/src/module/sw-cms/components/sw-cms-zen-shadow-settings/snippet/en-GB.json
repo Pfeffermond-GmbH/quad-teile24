@@ -1,0 +1,20 @@
+{
+    "zen-cms": {
+        "component": {
+            "shadowSettings": {
+                "headline": "Shadow",
+                "label": "Shadow",
+                "options": {
+                    "none": "No shadow",
+                    "sm": "Small",
+                    "md": "Medium",
+                    "lg": "Large",
+                    "smooth-sm": "Smooth small",
+                    "smooth-md": "Smooth medium",
+                    "smooth-lg": "Smooth large",
+                    "long": "Long"
+                }
+            }
+        }
+    }
+}

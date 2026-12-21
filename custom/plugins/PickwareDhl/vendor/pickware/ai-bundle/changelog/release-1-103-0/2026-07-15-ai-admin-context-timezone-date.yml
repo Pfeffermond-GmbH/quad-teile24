@@ -1,0 +1,12 @@
+id: 201a108c68454372abac8074ab2cacba
+version_upgrade: minor
+title:
+  de: AI-Chat zuverlässiger bei Datum und Uhrzeit
+  en: AI chat more reliable with date and time
+message:
+  de: Der AI-Chat ist jetzt zuverlässiger im Umgang mit Datum und Uhrzeit.
+  en: The AI chat is now more reliable when handling date and time.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/15005

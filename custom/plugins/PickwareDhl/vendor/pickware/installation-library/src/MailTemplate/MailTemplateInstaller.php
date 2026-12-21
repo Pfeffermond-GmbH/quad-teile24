@@ -13,6 +13,7 @@ namespace Pickware\InstallationLibrary\MailTemplate;
 
 use Pickware\DalBundle\EntityManager;
 use Shopware\Core\Content\MailTemplate\Aggregate\MailTemplateType\MailTemplateTypeDefinition;
+use Shopware\Core\Content\MailTemplate\Aggregate\MailTemplateType\MailTemplateTypeEntity;
 use Shopware\Core\Content\MailTemplate\MailTemplateDefinition;
 use Shopware\Core\Content\MailTemplate\MailTemplateEntity;
 use Shopware\Core\Framework\Context;
@@ -46,7 +47,7 @@ class MailTemplateInstaller
         MailTemplate $mailTemplate,
         Context $context,
     ): string {
-        /** @var MailTemplateEntity|null $existingMailTemplateType */
+        /** @var MailTemplateTypeEntity|null $existingMailTemplateType */
         $existingMailTemplateType = $this->entityManager->findOneBy(
             MailTemplateTypeDefinition::class,
             ['technicalName' => $mailTemplate->getTechnicalName()],
@@ -82,6 +83,7 @@ class MailTemplateInstaller
             ->addSorting(new FieldSorting('createdAt', FieldSorting::ASCENDING))
             ->setLimit(1);
 
+        /** @var MailTemplateEntity|null $existingMailTemplate */
         $existingMailTemplate = $this->entityManager->findOneBy(
             MailTemplateDefinition::class,
             $criteria,

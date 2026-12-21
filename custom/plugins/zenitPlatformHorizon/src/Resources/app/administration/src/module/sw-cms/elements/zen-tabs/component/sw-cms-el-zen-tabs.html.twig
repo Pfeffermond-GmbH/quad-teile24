@@ -1,0 +1,23 @@
+{% block sw_cms_element_zen_tabs %}
+    <div
+        class="sw-cms-el-zen-tabs"
+        :class="elemClasses"
+    >
+        <div
+            class="sw-cms-el-zen-tabs__list"
+            :style="listStyles"
+        >
+            {# ... @zenit - switch the tab without opening the element settings #}
+            <button
+                v-for="tab in tabs"
+                :key="tab.id"
+                type="button"
+                class="sw-cms-el-zen-tabs__tab"
+                :class="{ 'is--active': tab.id === activeTabId }"
+                @click.stop="onSelectTab(tab)"
+            >
+                {{ tab.title || $t('sw-cms.elements.zenTabs.placeholder.untitled') }}
+            </button>
+        </div>
+    </div>
+{% endblock %}

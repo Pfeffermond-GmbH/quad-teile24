@@ -82,7 +82,7 @@ class PaymentMethodDataRegistry
         $criteria->addFilter(new EqualsFilter('handlerIdentifier', $method->getHandler()));
 
         /** @var PaymentMethodEntity|null $paymentMethod */
-        $paymentMethod = $this->paymentMethodRepository->search($criteria, $context)->first();
+        $paymentMethod = $this->paymentMethodRepository->search($criteria, $context)->getEntities()->first();
 
         return $paymentMethod;
     }
@@ -93,7 +93,7 @@ class PaymentMethodDataRegistry
     public function getPaymentHandlers(): array
     {
         return \array_map(
-            fn (AbstractMethodData $method) => $method->getHandler(),
+            static fn (AbstractMethodData $method) => $method->getHandler(),
             $this->getPaymentMethods()
         );
     }

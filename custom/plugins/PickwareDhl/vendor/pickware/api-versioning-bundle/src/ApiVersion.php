@@ -16,7 +16,7 @@ use Symfony\Component\HttpFoundation\Request;
 
 class ApiVersion
 {
-    private const PICKWARE_API_VERSION_REQUEST_HEADER = 'X-Pickware-Api-Version';
+    public const PICKWARE_API_VERSION_REQUEST_HEADER = 'X-Pickware-Api-Version';
 
     private readonly int $year;
     private readonly int $month;
@@ -43,6 +43,9 @@ class ApiVersion
         $rawRequestVersion = $request->headers->get(self::PICKWARE_API_VERSION_REQUEST_HEADER);
         if ($rawRequestVersion === null) {
             return null;
+        }
+        if (preg_match('/^\\d{4}-\\d{2}-\\d{2}$/D', $rawRequestVersion) !== 1) {
+            throw InvalidApiVersionHeaderException::malformed($rawRequestVersion);
         }
 
         return new ApiVersion($rawRequestVersion);

@@ -28,6 +28,8 @@ class ShipmentEntity extends Entity
 
     /**
      * carrier specific meta information for this shipment
+     *
+     * @var array<string, mixed>|null
      */
     protected ?array $metaInformation;
 
@@ -39,6 +41,7 @@ class ShipmentEntity extends Entity
     protected ?TrackingCodeCollection $trackingCodes = null;
     protected ?DocumentCollection $documents = null;
     protected ?OrderCollection $orders = null;
+    protected ?ShipmentOrderMappingCollection $orderMappings = null;
     protected ?string $salesChannelId;
     protected ?SalesChannelEntity $salesChannel = null;
 
@@ -52,11 +55,17 @@ class ShipmentEntity extends Entity
         $this->shipmentBlueprint = $shipmentBlueprint;
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getMetaInformation(): ?array
     {
         return $this->metaInformation;
     }
 
+    /**
+     * @param array<string, mixed>|null $metaInformation
+     */
     public function setMetaInformation(?array $metaInformation): void
     {
         $this->metaInformation = $metaInformation;
@@ -140,6 +149,20 @@ class ShipmentEntity extends Entity
     public function setOrders(OrderCollection $orders): void
     {
         $this->orders = $orders;
+    }
+
+    public function getOrderMappings(): ShipmentOrderMappingCollection
+    {
+        if ($this->orderMappings === null) {
+            throw new AssociationNotLoadedException('orderMappings', $this);
+        }
+
+        return $this->orderMappings;
+    }
+
+    public function setOrderMappings(ShipmentOrderMappingCollection $orderMappings): void
+    {
+        $this->orderMappings = $orderMappings;
     }
 
     public function getSalesChannel(): ?SalesChannelEntity

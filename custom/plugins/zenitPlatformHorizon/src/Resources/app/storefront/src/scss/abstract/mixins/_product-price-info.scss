@@ -1,0 +1,75 @@
+/// Price info of a product card (price-unit.html.twig), shared by the product box and the hotspot popover
+@mixin zen-product-price-info {
+    .product-price-info {
+        margin-top: auto; // generates auto spacing, to ensure that price is always at the bottom of the product box, needs display flex on parents
+
+        > *:first-child {
+            margin-top: $spacer-sm;
+        }
+
+        .product-price-wrapper {
+            @include font-size(px($zen-product-listing-card-description-font-size));
+            text-align: $zen-product-listing-card-price-font-align;
+            color: $zen-product-listing-card-price-color;
+        }
+
+        .product-price-unit {
+            color: $zen-product-listing-card-product-price-unit-color;
+            @include font-size(px($zen-product-listing-card-product-price-unit-font-size));
+            font-weight: $zen-product-listing-card-product-price-unit-font-weight;
+            text-align: $zen-product-listing-card-product-price-unit-font-align;
+            height: auto; // ... can remove min-height because of flexbox
+            line-height: 1.4;
+            margin-bottom: $spacer-xs;
+        }
+
+        .product-cheapest-price {
+            color: $zen-product-listing-card-cheapest-price-color;
+            @include font-size(px($zen-product-listing-card-cheapest-price-font-size));
+            font-weight: $zen-product-listing-card-cheapest-price-font-weight;
+            text-align: $zen-product-listing-card-cheapest-price-font-align;
+            margin-bottom: $spacer-xs;
+            min-height: auto; // ... can remove min-height because of flexbox
+
+            &.with-regulation-price,
+            &.with-list-price {
+                margin-bottom: $spacer-xs;
+            }
+        }
+
+        .product-price {
+            margin-top: 0;
+            @include font-size(px($zen-product-listing-card-price-font-size));
+            font-weight: $zen-product-listing-card-price-font-weight;
+            color: $zen-product-listing-card-price-color;
+            text-transform: $zen-product-listing-card-name-text-transform;
+
+            &.with-list-price {
+                color: $sw-color-danger;
+            }
+        }
+
+        .list-price {
+            color: rgba($zen-product-listing-card-description-color, 0.75);
+            text-decoration-color: rgba($zen-product-listing-card-description-color, 0.5);
+            font-weight: 500;
+        }
+
+        .regulation-price {
+            color: rgba($zen-product-listing-card-description-color, 0.75);
+        }
+    }
+
+    .product-price-tax {
+        text-align: $zen-product-listing-card-price-font-align;
+        font-size: .75rem;
+    }
+
+    .product-price-tax-marker {
+        --#{$prefix}btn-color: inherit;
+        --#{$prefix}btn-hover-color: inherit;
+        --#{$prefix}btn-font-weight: inherit;
+        --#{$prefix}btn-line-height: inherit;
+        text-decoration: none;
+    }
+}

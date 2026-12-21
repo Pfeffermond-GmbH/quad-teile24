@@ -11,27 +11,32 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Shipment\Controller;
 
-use Pickware\ApiErrorHandlingBundle\JsonApiErrorTranslating\LocalizableJsonApiError;
 use Pickware\ApiVersioningBundle\Attributes\ApiLayer;
 use Pickware\DalBundle\EntityManager;
+use Pickware\HttpUtils\JsonApi\LocalizableJsonApiError;
 use Pickware\HttpUtils\ResponseFactory;
 use Pickware\ShippingBundle\Carrier\CarrierAdapterException;
 use Pickware\ShippingBundle\Config\ConfigException;
 use Pickware\ShippingBundle\Notifications\NotificationService;
 use Pickware\ShippingBundle\Shipment\ApiVersioning\ApiVersion20240426\ShipmentBlueprintApiLayer as ApiVersion20240426ShipmentBlueprintApiLayer;
+use Pickware\ShippingBundle\Shipment\Blueprint\ShipmentBlueprintOverride;
 use Pickware\ShippingBundle\Shipment\Model\ShipmentDefinition;
 use Pickware\ShippingBundle\Shipment\Model\ShipmentEntity;
 use Pickware\ShippingBundle\Shipment\ShipmentBlueprint;
 use Pickware\ShippingBundle\Shipment\ShipmentBlueprintCreationConfiguration;
+use Pickware\ShippingBundle\Shipment\ShipmentBlueprintCreationItem;
 use Pickware\ShippingBundle\Shipment\ShipmentException;
 use Pickware\ShippingBundle\Shipment\ShipmentService;
+use Pickware\ValidationBundle\Annotation\JsonParameterAsUuid;
 use Pickware\ValidationBundle\Annotation\JsonValidation;
 use Shopware\Core\Framework\Context;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Annotation\Route;
 
+#[AsController]
 #[Route(defaults: ['_routeScope' => ['api']])]
 class ShipmentController
 {
@@ -89,19 +94,25 @@ class ShipmentController
     )]
     public function createShipmentBlueprintsForOrders(Request $request, Context $context): Response
     {
-        $orderIds = $request->get('orderIds');
+        $shipmentBlueprintOverride = null;
+        if ($request->request->has('shipmentBlueprintOverride')) {
+            /** @var array{carrierTechnicalName: string, shipmentConfig?: array<string, mixed>} $shipmentBlueprintOverridePayload */
+            $shipmentBlueprintOverridePayload = $request->request->all('shipmentBlueprintOverride');
+            $shipmentBlueprintOverride = ShipmentBlueprintOverride::fromArray($shipmentBlueprintOverridePayload);
+        }
+        $shipmentBlueprintCreationItems = [];
+        foreach ($request->request->all()['orderIds'] ?? [] as $orderId) {
+            $shipmentBlueprintCreationItems[] = new ShipmentBlueprintCreationItem(
+                orderId: $orderId,
+                configuration: ShipmentBlueprintCreationConfiguration::makeDefault(),
+                shipmentBlueprintOverride: $shipmentBlueprintOverride,
+            );
+        }
 
         $notifications = $this->notificationService->collectNotificationsInCallback(
-            function() use ($context, $orderIds, &$result): void {
-                $shipmentBlueprintCreationConfigurationByOrderId = [];
-                $productsInParcelByOrderId = [];
-                foreach ($orderIds as $orderId) {
-                    $shipmentBlueprintCreationConfigurationByOrderId[$orderId] = ShipmentBlueprintCreationConfiguration::makeDefault();
-                    $productsInParcelByOrderId[$orderId] = null; // Not implemented yet, can be added if needed.
-                }
+            function() use ($context, $shipmentBlueprintCreationItems, &$result): void {
                 $result = $this->shipmentService->createShipmentBlueprintsForOrders(
-                    $shipmentBlueprintCreationConfigurationByOrderId,
-                    $productsInParcelByOrderId,
+                    $shipmentBlueprintCreationItems,
                     $context,
                 );
             },
@@ -119,14 +130,17 @@ class ShipmentController
         name: 'api.action.pickware-shipping.shipment.create-shipment-for-order',
         methods: ['POST'],
     )]
-    public function createShipmentForOrder(Request $request, Context $context): Response
-    {
-        $orderId = $request->request->getAlnum('orderId');
-        $shipmentBlueprintArray = $request->get('shipmentBlueprint');
-
-        $shipmentBlueprint = ShipmentBlueprint::fromArray($shipmentBlueprintArray);
+    public function createShipmentForOrder(
+        Request $request,
+        #[JsonParameterAsUuid] string $orderId,
+        Context $context,
+    ): Response {
         try {
-            $result = $this->shipmentService->createShipmentForOrder($shipmentBlueprint, $orderId, $context);
+            $result = $this->shipmentService->createShipmentForOrder(
+                ShipmentBlueprint::fromArray($request->request->all()['shipmentBlueprint']),
+                $orderId,
+                $context,
+            );
         } catch (ConfigException | CarrierAdapterException | ShipmentException $exception) {
             return $exception
                 ->serializeToJsonApiError()
@@ -145,21 +159,20 @@ class ShipmentController
     )]
     public function createShipmentsForOrders(Request $request, Context $context): Response
     {
-        $shipmentBlueprintsWithOrderIdArrays = $request->get('shipmentBlueprintsWithOrderId');
-
-        $shipmentPayloads = [];
-        foreach ($shipmentBlueprintsWithOrderIdArrays as $shipmentBlueprintWithOrderArray) {
-            $shipmentPayloads[] = [
-                'orders' => [
-                    ['id' => $shipmentBlueprintWithOrderArray['orderId']],
-                ],
-                'shipmentBlueprint' => ShipmentBlueprint::fromArray($shipmentBlueprintWithOrderArray['shipmentBlueprint']),
-            ];
-        }
+        $shipmentBlueprintsWithOrderIdArrays = $request->request->all()['shipmentBlueprintsWithOrderId'];
 
         try {
+            $shipmentPayloads = [];
+            foreach ($shipmentBlueprintsWithOrderIdArrays as $shipmentBlueprintWithOrderArray) {
+                $shipmentPayloads[] = [
+                    'orders' => [
+                        ['id' => $shipmentBlueprintWithOrderArray['orderId']],
+                    ],
+                    'shipmentBlueprint' => ShipmentBlueprint::fromArray($shipmentBlueprintWithOrderArray['shipmentBlueprint']),
+                ];
+            }
             $result = $this->shipmentService->createShipmentsForOrders($shipmentPayloads, $context);
-        } catch (ConfigException | CarrierAdapterException $exception) {
+        } catch (ConfigException | CarrierAdapterException | ShipmentException $exception) {
             return $exception
                 ->serializeToJsonApiError()
                 ->setStatus(Response::HTTP_BAD_REQUEST)
@@ -196,9 +209,9 @@ class ShipmentController
         name: 'api.action.pickware-shipping-shipment.cancel',
         methods: ['POST'],
     )]
-    public function cancelShipment(Request $request, Context $context): JsonResponse
+    public function cancelShipment(Context $context, #[JsonParameterAsUuid] ?string $shipmentId = null): JsonResponse
     {
-        $shipmentId = $request->request->getAlnum('shipmentId');
+        // The Uuid constraint lets an empty string pass.
         if (!$shipmentId) {
             return ResponseFactory::createParameterMissingResponse('shipmentId');
         }
@@ -217,8 +230,8 @@ class ShipmentController
                     'en' => 'Shipment not found',
                 ],
                 'detail' => [
-                    'de' => 'Die angegebene Sendung existiert nicht.',
-                    'en' => 'The specified shipment does not exist.',
+                    'de' => 'Die Sendung wurde nicht gefunden. Lade die Seite neu.',
+                    'en' => 'The shipment was not found. Reload the page.',
                 ],
             ]))->toJsonApiErrorResponse();
         }
@@ -237,9 +250,9 @@ class ShipmentController
     public function createReturnShipmentBlueprintForOrder(Request $request, Context $context): Response
     {
         $orderId = $request->request->getAlnum('orderId');
-        $shipmentBlueprintCreationConfigurationParameter = $request->request->all('configuration') ?? null;
+        $shipmentBlueprintCreationConfigurationParameter = $request->request->all('configuration');
         $shipmentBlueprintCreationConfiguration = ShipmentBlueprintCreationConfiguration::fromArray(
-            $shipmentBlueprintCreationConfigurationParameter ?? [],
+            $shipmentBlueprintCreationConfigurationParameter,
         );
 
         $notifications = $this->notificationService->collectNotificationsInCallback(
@@ -265,14 +278,17 @@ class ShipmentController
         name: 'api.action.pickware-shipping.shipment.create-return-shipment-for-order',
         methods: ['POST'],
     )]
-    public function createReturnShipmentForOrder(Request $request, Context $context): Response
-    {
-        $orderId = $request->request->getAlnum('orderId');
-        $returnShipmentBlueprintArray = $request->get('shipmentBlueprint');
-
-        $returnShipmentBlueprint = ShipmentBlueprint::fromArray($returnShipmentBlueprintArray);
+    public function createReturnShipmentForOrder(
+        Request $request,
+        #[JsonParameterAsUuid] string $orderId,
+        Context $context,
+    ): Response {
         try {
-            $result = $this->shipmentService->createReturnShipmentForOrder($returnShipmentBlueprint, $orderId, $context);
+            $result = $this->shipmentService->createReturnShipmentForOrder(
+                ShipmentBlueprint::fromArray($request->request->all()['shipmentBlueprint']),
+                $orderId,
+                $context,
+            );
         } catch (ConfigException | CarrierAdapterException | ShipmentException $exception) {
             return $exception
                 ->serializeToJsonApiError()

@@ -1,38 +1,40 @@
 {% sw_extends '@Storefront/storefront/layout/header/logo.html.twig' %}
 
-{# shopware-block: 8c09504835781644b22f93a9a94e6818bfeafaa3afffe8d8d8fb08435e4e1226@v6.6.10.1 #}
-{% block layout_header_logo_image %}
-    {% block zen_layout_header_logo_image_inverted %}
-        {% if (controllerName|lower == 'navigation' or controllerName|lower == 'landingpage') %}
-            {% set lightHeaderConfig = zenHeaderContrastConfig.lightHeader %}
-            {% set darkHeaderConfig = zenHeaderContrastConfig.darkHeader %}
-            {% set invertedHeaderConfig = zenHeaderContrastConfig.invertedHeader %}
+{# shopware-block: 2aa8cb9d7171088a069488ff6da2cdde89a1d2a54af5f1f9f5e7256a6766ee9e@v6.7.14.1 #}
+{% block layout_header_logo_link %}
+    <a class="header-logo-main-link"
+       href="{{ path('frontend.home.page') }}">
 
-            {% if lightHeaderConfig.active and lightHeaderConfig.logoUrl %}
-                <picture class="header-logo-picture header-logo-picture-light-header m-auto">
-                    <img src="{{ lightHeaderConfig.logoUrl }}"
+        {% block zen_layout_header_logo_image_inverted %}
+            {% if theme_config('zen-logo-inverted-desktop') %}
+                <picture class="header-logo-picture header-logo-picture-inverted d-none m-auto">
+                    <img src="{{ theme_config('zen-logo-inverted-desktop')|sw_encode_url }}"
                          alt="{{ 'header.logoLink'|trans|striptags }}"
                          class="img-fluid header-logo-main-img">
                 </picture>
             {% endif %}
+        {% endblock %}
 
-            {% if darkHeaderConfig.active and darkHeaderConfig.logoUrl %}
-                <picture class="header-logo-picture header-logo-picture-dark-header m-auto">
-                    <img src="{{ darkHeaderConfig.logoUrl }}"
+        {% block zen_layout_header_logo_image_light_header %}
+            {% if theme_config('zen-logo-light-header-desktop') %}
+                <picture class="header-logo-picture header-logo-picture-light-header d-none m-auto">
+                    <img src="{{ theme_config('zen-logo-light-header-desktop')|sw_encode_url }}"
                          alt="{{ 'header.logoLink'|trans|striptags }}"
                          class="img-fluid header-logo-main-img">
                 </picture>
             {% endif %}
+        {% endblock %}
 
-            {% if invertedHeaderConfig.active and invertedHeaderConfig.logoUrl %}
-                <picture class="header-logo-picture header-logo-picture-inverted m-auto">
-                    <img src="{{ invertedHeaderConfig.logoUrl }}"
+        {% block zen_layout_header_logo_image_dark_header %}
+            {% if theme_config('zen-logo-dark-header-desktop') %}
+                <picture class="header-logo-picture header-logo-picture-dark-header d-none m-auto">
+                    <img src="{{ theme_config('zen-logo-dark-header-desktop')|sw_encode_url }}"
                          alt="{{ 'header.logoLink'|trans|striptags }}"
                          class="img-fluid header-logo-main-img">
                 </picture>
             {% endif %}
-        {% endif %}
-    {% endblock %}
+        {% endblock %}
 
-    {{ parent() }}
+        {{ sw_block('layout_header_logo_image') }}
+    </a>
 {% endblock %}

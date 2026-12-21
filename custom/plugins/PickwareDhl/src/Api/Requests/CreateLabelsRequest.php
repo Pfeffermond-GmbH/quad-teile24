@@ -13,14 +13,19 @@ namespace Pickware\PickwareDhl\Api\Requests;
 
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Utils as GuzzleUtils;
+use Pickware\PickwareDhl\Api\DhlLabelRequestOptions;
+use Pickware\PickwareDhl\Api\Shipment;
 
 class CreateLabelsRequest extends Request
 {
-    public function __construct(array $shipments, bool $mustEncode)
+    /**
+     * @param list<Shipment> $shipments
+     */
+    public function __construct(array $shipments, DhlLabelRequestOptions $options)
     {
         parent::__construct(
             'POST',
-            sprintf('orders?combine=false&mustEncode=%s', $mustEncode ? 'true' : 'false'),
+            sprintf('orders?%s', http_build_query($options->toQueryParameters())),
             [
                 'Content-Type' => 'application/json',
             ],

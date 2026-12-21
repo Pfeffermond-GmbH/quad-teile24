@@ -14,6 +14,7 @@ namespace Pickware\IncompatibilityBundle\Incompatibility;
 use InvalidArgumentException;
 use Pickware\DalBundle\EntityManager;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\System\SalesChannel\SalesChannelCollection;
 use Shopware\Core\System\SalesChannel\SalesChannelDefinition;
 use Shopware\Core\System\SalesChannel\SalesChannelEntity;
 
@@ -34,17 +35,20 @@ class SalesChannelIncompatibilityVerifier implements IncompatibilityVerifier
             }
             $incompatibleSalesChannelTypeIds[] = $incompatibility->getSalesChannelTypeId();
         }
+        /** @var SalesChannelIncompatibility[] $incompatibilities */
 
+        /** @var SalesChannelCollection $activeSalesChannels */
+        $activeSalesChannels = $this->entityManager->findBy(
+            SalesChannelDefinition::class,
+            [
+                'typeId' => $incompatibleSalesChannelTypeIds,
+                'active' => true,
+            ],
+            $context,
+        );
         $activeSalesChannelTypeIds = array_map(
             fn(SalesChannelEntity $salesChannel) => $salesChannel->getTypeId(),
-            $this->entityManager->findBy(
-                SalesChannelDefinition::class,
-                [
-                    'typeId' => $incompatibleSalesChannelTypeIds,
-                    'active' => true,
-                ],
-                $context,
-            )->getElements(),
+            $activeSalesChannels->getElements(),
         );
 
         return array_filter(

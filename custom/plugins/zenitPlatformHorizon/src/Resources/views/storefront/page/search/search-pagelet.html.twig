@@ -2,7 +2,7 @@
 
 {# shopware-block: fa8e66070340ca995767e175086a2f98bc7d43c99c6be0ff73bb5527db88132d@v6.6.6.1 #}
 {% block element_product_listing_wrapper %}
-    {% set boxLayout = theme_config("zen-search-product-box-layout-type")|default('minimal') %}
+    {% set boxLayout = theme_config('zen-search-product-box-layout-type')|default('minimal') %}
 
     {% sw_include '@Storefront/storefront/element/cms-element-sidebar-filter.html.twig' with {
         listing: page.listing,

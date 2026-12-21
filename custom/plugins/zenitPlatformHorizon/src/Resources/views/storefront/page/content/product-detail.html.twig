@@ -1,25 +1,48 @@
 {% sw_extends '@Storefront/storefront/page/content/product-detail.html.twig' %}
 
-{# shopware-block: 7ba4f9bc33d21540137ef5f94179162e029be6318a5eb023e6ea9d36406088c3@v6.6.6.1 #}
+{# shopware-block: c529e1c08b81381cbcad40c8baabd3a0b9146719b1556241da5a08521063a55c@v6.7.16.0 #}
 {% block page_content %}
-    {# ... @zenit - checks if custom zen-breadcrumb is in use #}
+    {# ... @zenit - checks if there is a header overlaying the content #}
+    {% set headerPosition = headerPositionCustomField is empty or headerPositionCustomField == 'inherit'
+        ? headerPositionThemeConfig
+        : headerPositionCustomField
+    %}
+    {% set sectionOverlay = headerPosition == 'absolute' %}
+
     {% set defaultBreadcrumbs = true %}
-    {% for section in page.cmsPage.sections %}
-        {% for block in section.blocks %}
-            {% if block.type == 'zen-breadcrumb' %}
-                {% set defaultBreadcrumbs = false %}
-            {% endif %}
+
+    {% if not theme_config('zen-breadcrumbs') %}
+        {% set defaultBreadcrumbs = false %}
+    {% else %}
+        {# ... @zenit - checks if custom zen-breadcrumb is in use #}
+        {% for section in page.cmsPage.sections %}
+            {% for block in section.blocks %}
+                {% if block.type == 'zen-breadcrumb' %}
+                    {% set defaultBreadcrumbs = false %}
+                {% endif %}
+            {% endfor %}
         {% endfor %}
-    {% endfor %}
+    {% endif %}
 
     {% if defaultBreadcrumbs %}
-        {# shopware-block: bec6f7eecc5a9943698523864e68a99df2aedb14f0cb274275e3aa586f7ad2c8@v6.6.7.0 #}
+        {# shopware-block: 3defb16f5b83829ff64af15f69e90b9cdc0e0400b4739d96afbb8f7d1a3fc645@v6.7.16.0 #}
         {% block cms_breadcrumb %}
-            {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
-                context: context,
-                themeIconConfig: themeIconConfig,
-                category: page.product.seoCategory
-            } only %}
+            {# ... @zenit - remove class .container #}
+            <div class="cms-breadcrumb">
+                {% if getAllFeatures()['BREADCRUMB_REWORK']|default(false) === true and feature('BREADCRUMB_REWORK') %}
+                    {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
+                        context: context,
+                        themeIconConfig: themeIconConfig,
+                        breadcrumb: page.breadcrumb
+                    } only %}
+                {% else %}
+                    {% sw_include '@Storefront/storefront/layout/breadcrumb.html.twig' with {
+                        context: context,
+                        themeIconConfig: themeIconConfig,
+                        category: page.product.seoCategory
+                    } only %}
+                {% endif %}
+            </div>
         {% endblock %}
     {% endif %}
 

@@ -1,0 +1,22 @@
+@import "~scss/variables";
+
+// the root element is the one of sw-cms-el-config-zen-hotspot-image, these classes are used inside of it
+.sw-cms-el-config-zen-shop-the-look {
+    &__headline-row {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 0 16px;
+    }
+
+    &__description {
+        clear: both; // ... the label of sw-cms-inherit-wrapper is floated
+        margin-bottom: 22px;
+    }
+
+    &__field-label {
+        margin-bottom: 8px;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semi-bold;
+        color: var(--color-text-primary-default, $color-darkgray-200);
+    }
+}

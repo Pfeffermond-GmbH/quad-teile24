@@ -1,0 +1,44 @@
+{% block zen_page_toc %}
+<nav
+    class="zen-page-toc"
+    :aria-label="$tc('zen-theme-horizon.general.mainMenuItemGeneral')"
+>
+    <ul class="zen-page-toc__list">
+        <template
+            v-for="item in items"
+            :key="item.key"
+        >
+            <li
+                v-if="item.heading"
+                class="zen-page-toc__heading"
+            >{{ item.heading }}</li>
+
+            <li v-else>
+                {# @zenit - external entry opens in a new tab #}
+                <a
+                    v-if="item.external"
+                    class="zen-page-toc__item sw-external-link"
+                    :href="docsUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    {{ item.label }}
+                    <mt-icon
+                        name="regular-external-link-s"
+                        size="14"
+                        aria-hidden="true"
+                    />
+                </a>
+
+                <router-link
+                    v-else
+                    class="zen-page-toc__item"
+                    :class="{ 'is-active': item.active }"
+                    :to="{ name: item.route }"
+                    :aria-current="item.active ? 'page' : undefined"
+                >{{ item.label }}</router-link>
+            </li>
+        </template>
+    </ul>
+</nav>
+{% endblock %}

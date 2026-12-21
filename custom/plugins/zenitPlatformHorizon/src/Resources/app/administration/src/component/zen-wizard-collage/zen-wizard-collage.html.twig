@@ -1,0 +1,49 @@
+{% block zen_wizard_collage %}
+    <div
+        class="zen-wizard-collage"
+        :class="{ 'zen-wizard-collage--minimal': minimal }"
+        aria-hidden="true"
+    >
+        <span class="zen-wizard-collage__shop">
+            <span class="zen-wizard-collage__shop-bar"></span>
+            <span class="zen-wizard-collage__shop-hero"></span>
+            <span class="zen-wizard-collage__shop-grid">
+                <span></span><span></span><span></span><span></span>
+            </span>
+        </span>
+        <span
+            v-if="!minimal"
+            class="zen-wizard-collage__tile zen-wizard-collage__tile--header"
+        >
+            <span class="zen-wizard-collage__header-logo"></span>
+            <span class="zen-wizard-collage__header-nav">
+                <span></span><span></span><span></span>
+            </span>
+            <span class="zen-wizard-collage__header-icons">
+                <span></span><span></span>
+            </span>
+        </span>
+        <span class="zen-wizard-collage__tile zen-wizard-collage__tile--product">
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/wizard/products/wizard-designer-floor-lamp-02-detail.webp')"
+                alt=""
+            >
+            <span class="zen-wizard-collage__line" style="width: 82%"></span>
+            <span class="zen-wizard-collage__line zen-wizard-collage__line--soft" style="width: 48%"></span>
+            <span class="zen-wizard-collage__cta"></span>
+        </span>
+        <span class="zen-wizard-collage__tile zen-wizard-collage__tile--colors">
+            <span v-for="color in ['#c9b79c', '#3f3f3d', '#8c9a78', '#d39a73']" :key="color" :style="{ background: color }"></span>
+        </span>
+        <span class="zen-wizard-collage__tile zen-wizard-collage__tile--type">Aa</span>
+        <span
+            v-if="!minimal"
+            class="zen-wizard-collage__badge"
+        >
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                alt=""
+            >
+        </span>
+    </div>
+{% endblock %}

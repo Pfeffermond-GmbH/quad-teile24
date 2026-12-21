@@ -1,0 +1,49 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$array of static method Pickware\\AiBundle\\Inbox\\Model\\InboxMessageAgentSnapshot\:\:fromArray\(\) expects array\{label\: array\<string, string\>\}, array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Inbox/InboxService.php
+
+		-
+			message: '#^Parameter \$definitionRegistry of class Pickware\\DalBundle\\EntityManager constructor expects Shopware\\Core\\Framework\\DataAbstractionLayer\\Dbal\\CriteriaQueryBuilder\|Shopware\\Core\\Framework\\DataAbstractionLayer\\DefinitionInstanceRegistry\|null, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareAiBundleInstaller.php
+
+		-
+			message: '#^Parameter \#2 \$filter of method Pickware\\AiBundle\\Mcp\\Tool\\AbstractEntityTool\:\:executeCountSearch\(\) expects list\<array\{type\: string, field\: string, value\?\: mixed, parameters\?\: array\<string, mixed\>\}\>\|null, list\<array\<string, mixed\>\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mcp/Tool/AbstractEntityTool.php
+
+		-
+			message: '#^Parameter \#3 \$filter of method Pickware\\AiBundle\\Mcp\\Tool\\AbstractEntityTool\:\:executeCompleteSearch\(\) expects list\<array\{type\: string, field\: string, value\?\: mixed, parameters\?\: array\<string, mixed\>\}\>\|null, list\<array\<string, mixed\>\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mcp/Tool/AbstractEntityTool.php
+
+		-
+			message: '#^Parameter \#3 \$filter of method Pickware\\AiBundle\\Mcp\\Tool\\AbstractEntityTool\:\:executePageSearch\(\) expects list\<array\{type\: string, field\: string, value\?\: mixed, parameters\?\: array\<string, mixed\>\}\>\|null, list\<array\<string, mixed\>\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mcp/Tool/AbstractEntityTool.php
+
+		-
+			message: '#^Parameter \#2 \$fields of method Pickware\\AiBundle\\Mcp\\Tool\\FilterValueVocabulary\:\:findDeclaredValues\(\) expects list\<Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Field\>, array\<Shopware\\Core\\Framework\\DataAbstractionLayer\\Field\\Field\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mcp/Tool/FilterValueVocabulary.php
+
+		-
+			message: '#^Parameter \#4 \$tags of static method Shopware\\Core\\Profiling\\Profiler\:\:trace\(\) expects array\<string\>, array\<string, int\|string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mcp/ToolCallRequestHandler.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of function in_array expects array, array\|bool\|float\|int\|string\|UnitEnum\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/PickwareAiBundle.php

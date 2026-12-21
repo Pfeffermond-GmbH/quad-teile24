@@ -35,6 +35,10 @@
         }
     }
 
+    .account-aside-list-group {
+        padding-bottom: $spacer;
+    }
+
     .header-single-line & {
         margin-top: px((($zen-header-height-mobile - 40) * .5) - (($zen-header-height-mobile - $zen-main-navigation-height) * .25 - 15));
 
@@ -52,8 +56,175 @@
     }
 }
 
+.account-aside-item {
+    .badge {
+        --#{$prefix}badge-color: #{color-contrast($zen-shop-navigation-badge-color)};
+        --#{$zen-prefix}badge-bg: #{$zen-shop-navigation-badge-color};
+
+        color: var(--#{$prefix}badge-color);
+        background-color: var(--#{$zen-prefix}badge-bg);
+
+        .icon {
+            color: inherit;
+        }
+    }
+}
+
 .account-menu-header {
     @include text-color-contrast;
+}
+
+@if $zen-shop-navigation-account-menu-style == "tiles" {
+    .account-menu-dropdown {
+        min-width: 20rem;
+    }
+
+    // logout styled like the menu items
+    .account-menu-links {
+        .account-aside-footer {
+            margin-top: $spacer-xs;
+            padding-top: $spacer-sm;
+            border-top: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+        }
+
+        .account-aside-btn {
+            --#{$prefix}btn-color: var(--#{$prefix}body-color);
+            --#{$prefix}btn-hover-color: var(--#{$prefix}emphasis-color);
+            --#{$prefix}btn-active-color: var(--#{$prefix}emphasis-color);
+            --#{$prefix}btn-font-weight: #{$font-weight-normal};
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding-right: 0;
+            padding-left: 0;
+            text-decoration: none;
+        }
+    }
+
+    // personal greeting (logged in)
+    .account-menu-header-personal {
+        display: flex;
+        align-items: center;
+        gap: $spacer-sm;
+        padding: $spacer 0;
+        font-weight: $font-weight-normal;
+    }
+
+    .account-menu-initials {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background: color-mix(in srgb, currentColor #{$zen-account-aside-item-active-tint}, transparent);
+        color: var(--#{$prefix}emphasis-color);
+        font-size: $font-size-sm;
+        font-weight: $zen-font-weight-semi-bold;
+        line-height: 1;
+    }
+
+    .account-menu-greeting {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .account-menu-greeting-name {
+        color: var(--#{$prefix}emphasis-color);
+        font-weight: $zen-font-weight-semi-bold;
+    }
+
+    .account-menu-greeting-email {
+        overflow: hidden;
+        color: var(--#{$prefix}secondary-color);
+        font-size: $font-size-sm;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    // tiles (logged out) - the login box is only rendered for logged out visitors
+    .account-menu-login + .account-menu-links {
+        .account-aside-list-group {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: $spacer-sm;
+            padding-top: $spacer-sm;
+        }
+
+        .account-aside-item {
+            grid-column: 1 / -1;
+            align-items: center;
+            justify-content: space-between;
+            padding: $spacer-sm $spacer;
+            border: var(--#{$prefix}border-width) solid var(--#{$prefix}border-color);
+            @include border-radius($zen-account-aside-item-radius);
+            @include transition(background-color .15s ease, color .15s ease);
+
+            &:hover,
+            &:focus-visible {
+                background: color-mix(in srgb, currentColor #{$zen-account-aside-item-hover-tint}, transparent);
+                color: var(--#{$prefix}emphasis-color);
+            }
+        }
+
+        .account-aside-tile {
+            display: flex;
+            grid-column: auto;
+            justify-content: center;
+            gap: $spacer-sm;
+            padding: $spacer-sm;
+            text-align: center;
+
+            .icon {
+                @include sw-icon-size(20px);
+                flex-shrink: 0;
+                color: inherit;
+
+                > svg {
+                    top: 0;
+                }
+            }
+
+            .badge {
+                position: absolute;
+                top: $spacer-xs;
+                right: $spacer-xs;
+            }
+        }
+
+        // three tiles in one row, icon above the label - only where the wishlist tile is shown
+        @if $zen-shop-navigation-wishlist-account-mobile == 1 {
+            @include media-breakpoint-down(lg) {
+                .account-aside-list-group {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                }
+
+                .account-aside-tile {
+                    flex-direction: column;
+                    gap: $spacer-xs;
+                    padding: $spacer-sm $spacer-xs;
+                    font-size: $font-size-sm;
+                }
+            }
+        }
+
+        @if $zen-shop-navigation-wishlist-account == 1 {
+            @include media-breakpoint-up(lg) {
+                .account-aside-list-group {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                }
+
+                .account-aside-tile {
+                    flex-direction: column;
+                    gap: $spacer-xs;
+                    padding: $spacer-sm $spacer-xs;
+                    font-size: $font-size-sm;
+                }
+            }
+        }
+    }
 }
 
 .account-menu-offcanvas {

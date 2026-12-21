@@ -1,12 +1,12 @@
 {% sw_extends '@Storefront/storefront/component/buy-widget/configurator.html.twig' %}
 
-{# shopware-block: a7d47d53c19b2b0e32bd498d82ff07ac3488ea2810b2f6b96c5c8bb584bcbcb1@v6.7.0.0-rc2 #}
+{# shopware-block: 5e49a985b7f4f6664646aa92f9d098680f04afc87867d9df855cf3d261be7823@v6.7.10.0 #}
 {% block buy_widget_configurator_form %}
     {% set product = product ?? page.product %}
 
-    {% if quickviewContext and context.context.extensions['zenitPlatformHorizon'].system is defined %}
+    {% if quickviewContext and zenIsPlatform|default(false) %}
         {% set config = {
-            url: url('widgets.zenit.PlatformHorizon.quickview.variant', { productId: product.parentId }),
+            url: url('widgets.zenit.platform.horizon.quickview.variant', { productId: product.parentId }),
             elementId: 'zenitQuickview'
         } %}
     {% endif %}
@@ -14,7 +14,7 @@
     {{ parent() }}
 {% endblock %}
 
-{# shopware-block: 2b5045db42be215eb9eef1d15b37b47a72ff6bcb815eb1f7085b25d08af1560c@v6.7.0.0-rc2 #}
+{# shopware-block: f50141c36c5ed9133fef7e6dccdfb2ad47ad297111852d4f884bf5cec4ba519d@v6.7.10.0 #}
 {% block buy_widget_configurator_option %}
     {% set configuratorTooltips = theme_config('zen-product-details-configurator-tooltips') %}
 

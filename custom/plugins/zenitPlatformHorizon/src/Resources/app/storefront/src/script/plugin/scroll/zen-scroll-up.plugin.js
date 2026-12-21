@@ -57,6 +57,10 @@ export default class ZenScrollUpPlugin extends window.PluginBaseClass {
      * @private
      */
     _toggleVisibility() {
+        if (!this._button) {
+            return;
+        }
+
         let scrollHeight = Math.max(
             document.body.scrollHeight, document.documentElement.scrollHeight,
             document.body.offsetHeight, document.documentElement.offsetHeight,

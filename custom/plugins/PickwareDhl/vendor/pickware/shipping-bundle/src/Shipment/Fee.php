@@ -13,7 +13,9 @@ namespace Pickware\ShippingBundle\Shipment;
 
 use JsonSerializable;
 use Pickware\MoneyBundle\MoneyValue;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
+#[Exclude]
 class Fee implements JsonSerializable
 {
     public function __construct(
@@ -21,6 +23,9 @@ class Fee implements JsonSerializable
         private readonly MoneyValue $amount,
     ) {}
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -29,6 +34,9 @@ class Fee implements JsonSerializable
         ];
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
         return new self(

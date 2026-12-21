@@ -1,0 +1,71 @@
+@import "../zen-variables";
+
+// takes no room in the content, the list hangs in the free space left of the page column
+.zen-page-toc {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: 0;
+
+    @media screen and (max-width: 1450px) {
+        display: none;
+    }
+
+    &__list {
+        position: absolute;
+        top: 24px;
+        left: calc(50% - #{$zen-page-width * 0.5} - 28px - 180px);
+        width: 180px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__heading {
+        padding: 18px 0 4px;
+        color: $zen-text-secondary;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    &__item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 10px;
+        border-left: 2px solid $zen-border;
+        color: $zen-text-secondary;
+        font-size: 14px;
+        text-decoration: none;
+        transition: color 0.2s ease, border-color 0.2s ease;
+
+        &:hover {
+            color: $zen-text;
+        }
+
+        &:focus-visible {
+            @include zen-focus-ring(0);
+        }
+
+        // the class sw-external-link keeps the global external link style off, which brings its own
+        &[target='_blank'] {
+            display: flex;
+            color: $zen-text-secondary;
+            font-size: 14px;
+            text-decoration: none;
+
+            &:hover,
+            &:focus-visible {
+                color: $zen-text;
+            }
+        }
+
+        &.is-active {
+            border-color: $zen-brand;
+            color: $zen-text;
+            font-weight: 600;
+        }
+    }
+}

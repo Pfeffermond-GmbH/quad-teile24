@@ -1,0 +1,10 @@
+id: 04bf6be5caab4a349a9ad9005ba11b37
+version_upgrade: patch
+message:
+  de: Tabellen im Pickware AI Chat werden wieder mit getrennten Zeilen und Spalten dargestellt.
+  en: Tables in Pickware AI Chat are displayed with separate rows and columns again.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/18481
+origin: ai-bundle 1.170.1

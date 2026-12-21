@@ -1,0 +1,43 @@
+{% block zen_demo_showcase %}
+<div class="zen-demo-showcase">
+    {% block zen_demo_showcase_info %}
+    <div class="zen-demo-showcase__info">
+        <span class="zen-demo-showcase__title">{{ title }}</span>
+        <span class="zen-demo-showcase__text">{{ text }}</span>
+        <mt-button
+            :variant="buttonVariant"
+            size="default"
+            @click="$emit('click', $event)"
+        >
+            <span class="zen-demo-showcase__button-label">
+                {{ buttonLabel }}
+                <mt-icon name="regular-long-arrow-right" size="16" aria-hidden="true" />
+            </span>
+        </mt-button>
+    </div>
+    {% endblock %}
+
+    {% block zen_demo_showcase_scheme %}
+    <slot name="scheme">
+        <div
+            class="zen-demo-showcase__scheme zen-demo-showcase__scheme--art"
+            aria-hidden="true"
+        >
+            <span class="zen-art">
+                <span class="zen-art__tile zen-art__page" style="--l: 8%; --t: 4%; --w: 60%; --h: 78%; --r: -3deg">
+                    <span class="zen-art__bar zen-art__bar--head"></span>
+                    <span class="zen-art__grid"><span></span><span></span></span>
+                </span>
+                <span class="zen-art__tile zen-art__product" style="--l: 56%; --t: 14%; --w: 26%; --r: 5deg; --z: 2">
+                    <img :src="assetFilter('/zenitplatformhorizon/administration/static/img/wizard/products/wizard-designer-floor-lamp-02-detail.webp')" alt="">
+                    <span class="zen-art__bar zen-art__bar--dark"></span>
+                </span>
+                <span class="zen-art__badge" style="--l: 4%; --t: 58%; --z: 4">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M12 6v11m0 0-5-5m5 5 5-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+            </span>
+        </div>
+    </slot>
+    {% endblock %}
+</div>
+{% endblock %}

@@ -13,6 +13,8 @@ export default class ZenQuickviewVariantSwitchPlugin extends window.PluginBaseCl
      * @returns {void}
      */
     init() {
+        this._handleUpdateBuyWidget = this._handleUpdateBuyWidget.bind(this);
+
         this._registerEvents();
     }
 
@@ -22,7 +24,8 @@ export default class ZenQuickviewVariantSwitchPlugin extends window.PluginBaseCl
      * @private
      */
     _registerEvents() {
-        document.$emitter.subscribe('updateBuyWidget', this._handleUpdateBuyWidget.bind(this));
+        document.$emitter.unsubscribe('updateBuyWidget.ZenQuickviewVariantSwitchPlugin', this._handleUpdateBuyWidget);
+        document.$emitter.subscribe('updateBuyWidget.ZenQuickviewVariantSwitchPlugin', this._handleUpdateBuyWidget);
     }
 
     /**
@@ -38,16 +41,26 @@ export default class ZenQuickviewVariantSwitchPlugin extends window.PluginBaseCl
         ElementLoadingIndicatorUtil.create(this.el);
 
         fetch(event.detail.url, {
-            header: { 'X-Requested-With': 'XMLHttpRequest' },
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
         })
-            .then(response => response.text())
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Request failed with status ${response.status}`);
+                }
+                return response.text();
+            })
             .then(response => {
                 ElementReplaceHelper.replaceFromMarkup(response, `#${this.options.elementId}`, false);
-                ElementLoadingIndicatorUtil.remove(this.el);
 
                 window.PluginManager.initializePlugins();
 
                 this.$emitter.publish('onChange');
+            })
+            .catch(() => {
+                // swallow – guaranteed loader removal happens in finally
+            })
+            .finally(() => {
+                ElementLoadingIndicatorUtil.remove(this.el);
             });
     }
 }

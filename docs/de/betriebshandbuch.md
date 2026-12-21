@@ -52,6 +52,14 @@ Achtung: Der Shop schreibt bei jedem neuen PartStream-Artikel in `custom/plugins
 3. Per SSH: `bin/console plugin:refresh`, bei neuer Version `bin/console plugin:update <Plugin>`, dann `bin/console cache:clear`; bei Theme-Änderungen zusätzlich `bin/console theme:compile`.
 4. Shop prüfen (Checkliste in `docs/setup.md`).
 
+## Design-Anpassungen im Admin
+Ein Teil des Shop-Designs liegt nicht im Repository, sondern wird im Admin gepflegt:
+- **Eigenes CSS**: Erweiterungen → Horizon → Konfiguration → Custom CSS. Enthält u. a. Header-Layout, PartStream-Darstellung und Aktions-Styles (z. B. Weihnachten). Vor jeder Änderung den aktuellen Inhalt als Datei sichern. Stand nach Update 1: `docs/update-1/horizon-custom-css.after.css`.
+- **Theme-Einstellungen**: Inhalte → Themes → Horizon Set 1 (Farben, Schriften, Header-Höhe, Logo-Größe, Abstände der Navigation). Nach dem Speichern wird das Theme neu kompiliert.
+- **„Home“ in der Hauptnavigation**: Verkaufskanal → „Startseite konfigurieren“ → Anzeige in der Hauptnavigation.
+
+Nach Änderungen Shop auf Desktop und Smartphone prüfen (Header, Menü).
+
 ## Shopware-Updates
 Updates werden zuerst lokal getestet. Vor dem Update auf Live Datenbank und Dateien sichern; Update per SSH oder Update-Panel durchführen; danach Cache leeren, Theme kompilieren und den Shop prüfen.
 

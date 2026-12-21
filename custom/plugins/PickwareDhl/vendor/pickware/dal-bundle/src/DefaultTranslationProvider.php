@@ -14,6 +14,7 @@ namespace Pickware\DalBundle;
 use Doctrine\DBAL\Connection;
 use Exception;
 use Shopware\Core\Defaults;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\AssociationField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Field;
@@ -49,7 +50,8 @@ class DefaultTranslationProvider
      * See also: https://github.com/shopware/shopware/blob/0aaa7c6ba42ac31a16176a9ae5c2c201b13aacbc/src/Core/Framework/DataAbstractionLayer/FieldSerializer/TranslationsAssociationFieldSerializer.php#L213-L218
      * Coming from: https://github.com/pickware/shopware-plugins/issues/2551
      *
-     * @param array $payload DAL payload, i.e. an array of multiple entity payloads
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClassName
+     * @param array<array<string,mixed>> $payload DAL payload i.e., an array of multiple entity payloads
      */
     public function ensureSystemDefaultTranslationInEntityWritePayload(
         string $entityDefinitionClassName,
@@ -64,13 +66,14 @@ class DefaultTranslationProvider
     }
 
     /**
-     * @param array $payload DAL payload of a single entity
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClassName
+     * @param array<string,mixed> $payload DAL payload of a single entity
      */
     private function ensureSystemDefaultTranslationInSingleEntityWritePayload(
         string $entityDefinitionClassName,
         array &$payload,
     ): void {
-        /** @var EntityDefinition $entityDefinition */
+        /** @var EntityDefinition<Entity> $entityDefinition */
         $entityDefinition = $this->container->get($entityDefinitionClassName);
 
         /** @var TranslatedField $translatedField */
@@ -177,9 +180,9 @@ class DefaultTranslationProvider
     }
 
     /**
-     * @param string|array $translations
+     * @param array<string, mixed> $translations
      */
-    private function ensureSystemDefaultTranslations(&$translations): void
+    private function ensureSystemDefaultTranslations(array &$translations): void
     {
         if (!array_key_exists('de-DE', $translations) || !array_key_exists('en-GB', $translations)) {
             throw new Exception('Translations must support locale codes \'de-DE\' and \'en-GB\'.');
@@ -197,12 +200,12 @@ class DefaultTranslationProvider
                 'SELECT
                     locale.code AS localeCode
                 FROM language
-                LEFT JOIN locale ON locale.id = language.locale_id
+                LEFT JOIN locale ON locale.id = language.translation_code_id
                 WHERE language.id = UNHEX(:languageId)',
                 ['languageId' => Defaults::LANGUAGE_SYSTEM],
             );
             if (!$localeCode) {
-                throw new Exception('The system default language has no associated locale.');
+                throw new Exception('The system default language has no associated translation code.');
             }
 
             $this->systemDefaultLocaleCode = $localeCode;

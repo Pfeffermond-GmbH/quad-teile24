@@ -1,0 +1,11 @@
+id: 13a8431de94c47dc943c6495ba4e8753
+version_upgrade: minor
+title:
+  de: DHL unter Versanddienstleister
+  en: DHL under Carriers
+message:
+  de: DHL wird jetzt unter „Einstellungen > Erweiterungen > Versanddienstleister“ eingerichtet.
+  en: DHL is now set up in "Settings > Extensions > Carriers".
+modules:
+  - shipping-labels
+  - dhl

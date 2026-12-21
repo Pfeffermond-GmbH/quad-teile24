@@ -1,0 +1,22 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.162.0
+released-at: '2026-10-15'
+entries:
+  - id: 068bfdb88cba4338b4566840c0b42533
+    version_upgrade: patch
+    message:
+      de: Kann der Pickware AI Chat die Artikel einer Bestellung nicht ändern, nennt er jetzt den Grund, etwa einen im Verkaufskanal nicht sichtbaren Artikel.
+      en: If the Pickware AI chat cannot change the products of an order, it now names the reason, such as a product not visible in the sales channel.
+    modules:
+      - pickware-ai
+  - id: 3b843f2e80474b3b97492010bd4395a9
+    version_upgrade: minor
+    title:
+      de: CSV-Exporte aus dem Pickware AI Chat
+      en: CSV exports from the Pickware AI chat
+    message:
+      de: Exporte, die im Pickware AI Chat angefordert werden, stehen als CSV-Datei zum Herunterladen bereit, auch bei großen Listen.
+      en: Exports requested in the Pickware AI chat are available as a CSV file to download, even for large lists.
+    modules:
+      - pickware-ai

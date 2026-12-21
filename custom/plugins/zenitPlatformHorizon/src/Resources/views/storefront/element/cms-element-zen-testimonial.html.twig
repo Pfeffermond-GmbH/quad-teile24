@@ -1,0 +1,246 @@
+{% block zen_element_testimonial %}
+    {% set config = element.fieldConfig.elements %}
+    {% set items = element.data.items|default([]) %}
+
+    {% if items|length > 0 %}
+        {% set customClasses = config.customClasses.value %}
+        {% set blockId = block.id|default(element.id) %}
+        {% set arrows = config.navigationArrows.value|default('none') %}
+        {% set hasDots = config.navigationDots.value ? true : false %}
+        {% set avatarSize = config.avatarSize.value|default('110px') %}
+        {% set showAvatar = config.showAvatar.value is same as(false) ? false : true %}
+        {% set gutter = config.gutter.value|default('40px') %}
+        {% set titleTag = config.titleTag.value in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div'] ? config.titleTag.value : 'h2' %}
+        {% set customColors = config.customColors.value %}
+        {% set customSpacing = config.customSpacing.value %}
+
+        {% set viewportKeys = ['XS', 'SM', 'MD', 'LG', 'XL', 'XXL'] %}
+        {% set itemDefaults = { 'XS': 1, 'SM': 1, 'MD': 3, 'LG': 3, 'XL': 3, 'XXL': 3 } %}
+        {% set viewports = [] %}
+        {% set viewportItems = {} %}
+
+        {% for key in viewportKeys %}
+            {% set sliderValue = config['slider' ~ key].value %}
+
+            {% if sliderValue is null or sliderValue %}
+                {% set viewports = viewports|merge([key]) %}
+            {% endif %}
+
+            {% set viewportItems = viewportItems|merge({(key|lower): min(12, max(1, config['items' ~ key].value|default(itemDefaults[key])|round))}) %}
+        {% endfor %}
+
+        {% set elemClasses = [
+            'is-avatar-' ~ config.avatarPosition.value|default('top'),
+            'is-align-' ~ config.textAlign.value|default('center'),
+            config.showQuotationMarks.value ? 'has-quotation-marks' : null,
+            config.verticalAlign.value ? 'has-vertical-alignment' : null
+        ]|filter(item => item is not null) %}
+
+        {% set elemStyles = {
+            '--zen-cms-testimonial-card-background': customColors ? config.cardBackground.value : null,
+            '--zen-cms-testimonial-color': config.textColor.value,
+            '--zen-cms-testimonial-font-size': config.fontSize.value,
+            '--zen-cms-testimonial-font-weight': config.fontWeight.value,
+            '--zen-cms-testimonial-card-padding': customSpacing ? config.cardPadding.value : null,
+            '--zen-cms-testimonial-card-radius': customSpacing ? config.cardBorderRadius.value : null,
+            '--zen-cms-testimonial-avatar-size': avatarSize,
+            '--zen-cms-testimonial-avatar-radius': config.avatarBorderRadius.value|default('50%'),
+            '--zen-cms-testimonial-gutter': (gutter|intval) ~ 'px'
+        }|filter(item => item is not null and item is not same as('')) %}
+
+        {% set sliderOptions = {
+            viewports: viewports,
+            slider: {
+                navPosition: 'bottom',
+                mouseDrag: true,
+                nav: hasDots,
+                controls: arrows != 'none',
+                autoHeight: false,
+                autoplay: config.autoplay.value ? true : false,
+                ariaLive: config.autoplay.value ? false : true,
+                autoplayTimeout: config.autoplayTimeout.value is not null ? config.autoplayTimeout.value : 5000,
+                autoplayHoverPause: true,
+                autoplayButtonOutput: false,
+                speed: config.speed.value is not null ? config.speed.value : 500,
+                mode: 'carousel',
+                axis: 'horizontal',
+                rewind: true,
+                loop: false,
+                gutter: gutter|intval,
+                preventScrollOnTouch: 'auto',
+                swipeAngle: 45,
+                responsive: {
+                    xs: { items: viewportItems.xs },
+                    sm: { items: viewportItems.sm },
+                    md: { items: viewportItems.md },
+                    lg: { items: viewportItems.lg },
+                    xl: { items: viewportItems.xl },
+                    xxl: { items: viewportItems.xxl }
+                }
+            }
+        } %}
+
+        {% block zen_element_testimonial_element %}
+            <div id="cms-element-{{ element.type }}-{{ element.id }}"
+                 class="cms-element-{{ element.type }} cms-element-{{ element.type }}-{{ element.id }} {{ elemClasses|join(' ') }} {{ customClasses }}">
+
+                {% block zen_element_testimonial_style %}
+                    {% if elemStyles %}
+                        <style>
+                            .cms-element-{{ element.type }}-{{ element.id }} {
+                                {% for property, value in elemStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        </style>
+                    {% endif %}
+                {% endblock %}
+
+                {% if config.verticalAlign.value %}
+                    <div class="cms-element-alignment{% if config.verticalAlign.value == "center" %} align-self-center{% elseif config.verticalAlign.value == "flex-end" %} align-self-end{% else %} align-self-start{% endif %}">
+                {% endif %}
+
+                {% block zen_element_testimonial_title %}
+                    {% if config.title.value %}
+                        <div class="cms-element-title">
+                            <{{ titleTag }} class="cms-element-title-paragraph">{{ config.title.value }}</{{ titleTag }}>
+                        </div>
+                    {% endif %}
+                {% endblock %}
+
+                <div class="base-slider testimonial-slider{% if arrows != 'none' %} has-nav{% endif %}{% if hasDots %} has-dots-outside{% endif %}{% for viewport in viewports %} has-slider-{{ viewport|lower }}{% endfor %}"
+                     style="{% for key, value in viewportItems %}--zen-slider-items-{{ key }}: {{ value }}; {% endfor %}"
+                     {% if viewports|length > 0 %}
+                         data-zen-testimonial-slider="true"
+                         data-zen-testimonial-slider-options='{{ sliderOptions|json_encode }}'
+                     {% endif %}
+                     role="region"
+                     aria-roledescription="carousel"
+                     aria-label="{{ config.title.value ?: 'zentheme.element.cmsTestimonial.ariaLabel'|trans|striptags }}"
+                     tabindex="0">
+
+                    {% block zen_element_testimonial_skip_slider %}
+                        {% if viewports|length > 0 %}
+                            {% sw_include '@Storefront/storefront/component/skip-target.html.twig' with {
+                                targetId: blockId,
+                                snippet: 'zentheme.element.cmsTestimonial.skipSlider'
+                            } %}
+                        {% endif %}
+                    {% endblock %}
+
+                    {% block zen_element_testimonial_inner %}
+                        <div class="testimonial-slider-container" data-zen-testimonial-slider-container="true">
+                            {% for item in items %}
+                                {% block zen_element_testimonial_item %}
+                                    <div class="testimonial-slider-item"
+                                         role="group"
+                                         aria-roledescription="slide"
+                                         aria-label="{{ loop.index }} / {{ loop.length }}">
+                                        <figure class="testimonial-slider-card">
+                                            {% block zen_element_testimonial_avatar %}
+                                                {% if showAvatar %}
+                                                    {% if item.media %}
+                                                        <div class="testimonial-slider-avatar">
+                                                            {% sw_thumbnails 'testimonial-slider-avatar-thumbnails' with {
+                                                                media: item.media,
+                                                                sizes: { 'default': avatarSize },
+                                                                attributes: {
+                                                                    class: 'testimonial-slider-avatar-image',
+                                                                    alt: item.name|default(''),
+                                                                    title: ''
+                                                                }
+                                                            } %}
+                                                        </div>
+                                                    {% else %}
+                                                        {% set nameParts = item.name|default('')|trim|split(' ')|filter(part => part != '') %}
+                                                        {% set initials = nameParts|length > 0 ? (nameParts|first|slice(0, 1) ~ (nameParts|length > 1 ? nameParts|last|slice(0, 1) : ''))|upper : '' %}
+
+                                                        <div class="testimonial-slider-avatar is-placeholder" aria-hidden="true">
+                                                            {% if initials %}
+                                                                <span class="testimonial-slider-avatar-initials">{{ initials }}</span>
+                                                            {% else %}
+                                                                {% sw_icon 'avatar' %}
+                                                            {% endif %}
+                                                        </div>
+                                                    {% endif %}
+                                                {% endif %}
+                                            {% endblock %}
+
+                                            <div class="testimonial-slider-content">
+                                                {% block zen_element_testimonial_rating %}
+                                                    {% if item.rating > 0 %}
+                                                        <div class="testimonial-slider-rating">
+                                                            {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+                                                                points: item.rating,
+                                                                size: 'sm'
+                                                            } %}
+                                                        </div>
+                                                    {% endif %}
+                                                {% endblock %}
+
+                                                {% block zen_element_testimonial_quote %}
+                                                    <blockquote class="testimonial-slider-quote zen-font-family-{{ config.fontFamily.value|default('base') }}">
+                                                        {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                                                            content: item.quote
+                                                        } %}
+                                                    </blockquote>
+                                                {% endblock %}
+
+                                                {% block zen_element_testimonial_author %}
+                                                    {% if item.name or item.subline %}
+                                                        <figcaption class="testimonial-slider-author">
+                                                            {% if item.name %}
+                                                                <span class="testimonial-slider-name">{{ item.name }}</span>
+                                                            {% endif %}
+
+                                                            {% if item.subline %}
+                                                                {% if item.url %}
+                                                                    <a href="{{ item.url }}"
+                                                                       class="testimonial-slider-subline"
+                                                                       {% if item.newTab %}target="_blank" rel="noopener"{% endif %}>{{ item.subline }}</a>
+                                                                {% else %}
+                                                                    <span class="testimonial-slider-subline">{{ item.subline }}</span>
+                                                                {% endif %}
+                                                            {% endif %}
+                                                        </figcaption>
+                                                    {% endif %}
+                                                {% endblock %}
+                                            </div>
+                                        </figure>
+                                    </div>
+                                {% endblock %}
+                            {% endfor %}
+                        </div>
+
+                        {% block zen_element_testimonial_controls %}
+                            {% if arrows != 'none' and viewports|length > 0 %}
+                                <div class="testimonial-slider-controls-container">
+                                    <div class="base-slider-controls"
+                                         role="navigation"
+                                         data-zen-testimonial-slider-controls="true">
+                                        <button class="base-slider-controls-prev testimonial-slider-controls-prev is-nav-prev-{{ arrows }}"
+                                                aria-label="{{ 'general.previous'|trans|striptags }}">
+                                            {% sw_icon 'arrow-head-left' %}
+                                        </button>
+                                        <button class="base-slider-controls-next testimonial-slider-controls-next is-nav-next-{{ arrows }}"
+                                                aria-label="{{ 'general.next'|trans|striptags }}">
+                                            {% sw_icon 'arrow-head-right' %}
+                                        </button>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    {% endblock %}
+                </div>
+
+                {% block zen_element_testimonial_target_after_slider %}
+                    <div id="content-after-target-{{ blockId }}"></div>
+                {% endblock %}
+
+                {% if config.verticalAlign.value %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

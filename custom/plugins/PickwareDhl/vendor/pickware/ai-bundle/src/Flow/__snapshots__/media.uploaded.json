@@ -1,0 +1,7 @@
+{
+    "id": "018f65f6b8e770c3a50c5df98447ef02",
+    "trigger": "media.uploaded",
+    "payload": {
+        "mediaId": "018f65f6b8e770c3a50c5df98447ef01"
+    }
+}

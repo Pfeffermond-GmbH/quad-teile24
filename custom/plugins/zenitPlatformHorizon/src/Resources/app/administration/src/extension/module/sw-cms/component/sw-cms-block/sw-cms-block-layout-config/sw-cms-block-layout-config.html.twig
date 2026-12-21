@@ -2,12 +2,13 @@
     {% parent() %}
 
     {% block sw_cms_block_layout_config_zen_horizon_grid_gap_field %}
-        <mt-text-field
-            v-if="block.isZenHorizonBlock && typeof block.customFields == 'object'"
-            placeholder="40px"
-            v-model="block.customFields.zenit_grid_gap"
-            :label="$t('zen-theme-horizon.extension.sw-cms.detail.label.blockGridGapField')"
-            :help-text="$t('zen-theme-horizon.extension.sw-cms.detail.helpText.blockGridGapField')"
-        />
+        <template v-if="block.isZenHorizonBlock && typeof block.customFields == 'object' && block.customFields !== null && block.customFields.zen_cms_block_config">
+            <mt-text-field
+                placeholder="40px"
+                v-model="block.customFields.zen_cms_block_config.grid.gap"
+                :label="$t('zen-theme-horizon.extension.sw-cms.detail.label.blockGridGapField')"
+                :help-text="$t('zen-theme-horizon.extension.sw-cms.detail.helpText.blockGridGapField')"
+            />
+        </template>
     {% endblock %}
 {% endblock %}

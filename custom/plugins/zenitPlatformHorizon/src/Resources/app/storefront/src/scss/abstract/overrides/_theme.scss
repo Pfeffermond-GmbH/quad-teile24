@@ -23,8 +23,17 @@ $sw-background-color:                       if(is-transparent($sw-background-col
 
 $contrast-background:                       if(is-not-transparent($zen-container-bg), $zen-container-bg, $sw-background-color);
 // Check if it is a dark oder a light theme layout
-$zen-theme-mode:                            if(contrast-ratio($contrast-background, $sw-text-color) >= $min-contrast-ratio, light, dark) !default;
+$zen-theme-mode:                            if(contrast-ratio($contrast-background, $color-contrast-dark) >= $min-contrast-ratio, light, dark) !default;
 $contrast-color:                            if($zen-theme-mode == light, $sw-text-color, $zen-light-text-color) !default;
+
+$body-color:                                $contrast-color !default;
+
+// $body-bg is the surface that content actually sits on (= the container background,
+// falling back to the outer page/canvas background when the container is transparent).
+// This makes the SCSS variable identical to the generated CSS variable --#{$prefix}body-bg,
+// so all Bootstrap contrast calculations operate on the same color the content is rendered on.
+// The outer canvas ($sw-background-color) is painted explicitly on `body` (see base/_base.scss).
+$body-bg:                                   $contrast-background !default;
 
 // A11y: Checks the contrast between the background ($contrast-background) and the primary color ($sw-color-brand-primary).
 // If the contrast is greater than $min-contrast-ratio, the active component colors are set using the primary color.
@@ -41,8 +50,6 @@ $focus-ring-opacity:                        1 !default;
 $focus-ring-color:                          rgba(ensure-contrast($contrast-background, $component-active-bg, $min-contrast-ratio, $contrast-color), $focus-ring-opacity) !default;
 $focus-ring-blur:                           0 !default;
 $focus-ring-box-shadow:                     0 0 $focus-ring-blur $focus-ring-outer-width $contrast-background, 0 0 $focus-ring-blur $focus-ring-width $focus-ring-color !default; // should be the same within _focus-visible.scss
-
-
 
 // fonts
 // override variable, if there are theme default fonts in use
@@ -70,47 +77,6 @@ $sw-font-family-headline: 'Inter', sans-serif !default; // global scope
     $zen-font-families-headline:            get-fontfamilies($zen-font-family-headline-default, '[') !default; // 'Rubik', sans-serif
     $sw-font-family-headline:               $zen-font-families-headline;
 }
-
-// config components forms
-$zen-input-bg:                              #ffffff !default;
-$input-bg:                                  $zen-input-bg !default;
-
-$zen-input-focus-bg:                        #ffffff !default;
-$input-focus-bg:                            $zen-input-focus-bg !default;
-
-$zen-input-color:                           $sw-text-color !default;
-$input-color:                               $zen-input-color !default;
-
-$input-placeholder-color:                   rgba($zen-input-color, .5) !default;
-
-$zen-input-focus-color:                     $sw-color-brand-primary !default;
-$input-focus-color:                         $zen-input-focus-color !default;
-
-$zen-input-disabled-color:                  $zen-input-color !default;
-$input-disabled-color:                      $zen-input-disabled-color !default;
-
-$zen-input-disabled-bg:                     darken($input-bg, 5%) !default;
-$input-disabled-bg:                         $zen-input-disabled-bg !default;
-
-$zen-input-font-size:                       14 !default;
-$input-font-size:                           rem($zen-input-font-size) !default;
-
-$zen-input-font-weight:                     400 !default;
-$input-font-weight:                         $zen-input-font-weight;
-
-$zen-input-border-color:                    $sw-border-color !default;
-$input-border-color:                        $zen-input-border-color !default;
-
-$zen-input-focus-border-color:              $sw-color-brand-primary !default;
-$input-focus-border-color:                  $zen-input-focus-border-color !default;
-
-$zen-layout-element-radius:                 3 !default;
-$tooltip-border-radius:                     $zen-layout-element-radius * 1px !default;
-$dropdown-border-radius:                    $zen-layout-element-radius * 1px !default;
-
-// config product listing
-$zen-product-listing-card-padding:          30 !default;
-$cms-element-product-listing-gutter-width:  $zen-product-listing-card-padding * 1px !default;
 
 // ... gray based on custom border-colors hue and saturation
 $gray-hue:                                  hue($sw-border-color) !default;
@@ -146,6 +112,53 @@ $font-weight-base:                          $zen-font-weight-base !default;
 
 $zen-headings-font-weight:                  500 !default;
 $headings-font-weight:                      $zen-headings-font-weight !default;
+
+// config components forms
+$zen-input-bg:                              #ffffff !default;
+$input-bg:                                  $zen-input-bg !default;
+
+$zen-input-color:                           $sw-text-color !default;
+$input-color:                               $zen-input-color !default;
+
+$zen-input-border-color:                    $sw-border-color !default;
+$input-border-color:                        $zen-input-border-color !default;
+
+$input-placeholder-color:                   rgba($zen-input-color, .5) !default;
+
+$zen-input-focus-bg:                        #ffffff !default;
+$input-focus-bg:                            $zen-input-focus-bg !default;
+
+$zen-input-focus-color:                     $sw-color-brand-primary !default;
+$input-focus-color:                         $zen-input-focus-color !default;
+
+$zen-input-focus-border-color:              $sw-color-brand-primary !default;
+$input-focus-border-color:                  $zen-input-focus-border-color !default;
+
+$zen-input-disabled-color:                  rgba($zen-input-color, .5) !default;
+$input-disabled-color:                      $zen-input-disabled-color !default;
+
+$zen-input-disabled-bg:                     mix($gray-400, $input-bg, 40%) !default;
+$input-disabled-bg:                         $zen-input-disabled-bg !default;
+
+$zen-input-disabled-border-color:           mix($gray-400, $input-border-color, 40%) !default;
+$input-disabled-border-color:               $zen-input-disabled-border-color !default;
+
+$zen-input-font-size:                       14 !default;
+$input-font-size:                           rem($zen-input-font-size) !default;
+
+$zen-input-font-weight:                     400 !default;
+$input-font-weight:                         $zen-input-font-weight !default;
+
+$zen-layout-element-radius:                 3 !default;
+$tooltip-border-radius:                     min($zen-layout-element-radius * 1px, 5px) !default;
+$dropdown-border-radius:                    $zen-layout-element-radius * 1px !default;
+$dropdown-link-hover-color:                 $zen-link-color !default;
+
+// config product listing
+$zen-product-listing-card-padding:          30 !default;
+$zen-product-listing-card-padding-mobile:          15 !default;
+$cms-element-product-listing-gutter-width:  $zen-product-listing-card-padding * 1px !default;
+$cms-element-product-listing-gutter-width-mobile:  $zen-product-listing-card-padding-mobile * 1px !default;
 
 // Buttons
 $zen-layout-button-radius:                  3 !default;
@@ -191,3 +204,13 @@ $pagination-border-width:                   0 !default; // global scope (watcher
 // Offcanvas
 $zen-offcanvas-width:                       600 !default;
 $offcanvas-horizontal-width:                $zen-offcanvas-width  * 1px !default;
+
+// Modals
+$zen-modal-width-sm:                        300px !default;
+$modal-sm:                                  $zen-modal-width-sm !default;
+$zen-modal-width-md:                        500px !default;
+$modal-md:                                  px($zen-modal-width-md) !default;
+$zen-modal-width-lg:                        800px !default;
+$modal-lg:                                  px($zen-modal-width-lg) !default;
+$zen-modal-width-xl:                        1140px !default;
+$modal-xl:                                  px($zen-modal-width-xl) !default;

@@ -26,6 +26,8 @@ class Migration1621510875MakeCarrierForShipmentMandatory extends MigrationStep
         return 1621510875;
     }
 
+    // phpcs:disable ShopwarePlugins.Migration.ForeignKeyIndexPair.MissingDropIndex
+    // Is already re-created in this migration and we do not touch it retrospectively.
     public function update(Connection $connection): void
     {
         $connection->executeStatement(

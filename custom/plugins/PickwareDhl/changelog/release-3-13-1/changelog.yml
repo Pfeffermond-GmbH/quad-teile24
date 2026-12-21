@@ -1,0 +1,86 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.13.1
+released-at: '2026-05-11'
+entries:
+  - id: 08c1322977a944a99fafccf2e0466a02
+    version_upgrade: minor
+    title:
+      de: Klickbare Bestellnummern im Fehlerdialog
+      en: Clickable order numbers in the error modal
+    message:
+      de: Bestellnummern im Fehlerdialog der Mehrfach-Versandetikettenerstellung können jetzt angeklickt werden, um die betroffene Bestellung direkt in einem neuen Tab zu öffnen.
+      en: Order numbers in the bulk shipping label creation error modal can now be clicked to open the affected order directly in a new tab.
+    modules:
+      - shipping-labels
+  - id: d37b9ea1adb649ad962e51ed4c97e5d6
+    version_upgrade: patch
+    message:
+      de: Überschreibungen des Einzelzollwerts einer Position werden jetzt korrekt übernommen, wenn ein Versandetikett in der Administration für eine Bestellung erstellt wird.
+      en: Overrides of the individual customs value of a line item are now correctly applied when creating a shipping label for an order in the administration.
+    modules:
+      - shipping-labels
+      - customs
+  - id: 6414f5a120494589b42371875d2cfc33
+    version_upgrade: patch
+    message:
+      de: Das Modal zur Versandetikettenerstellung öffnet sich jetzt zuverlässig, wenn die Aktion mehrfach nacheinander aus der Bestellübersicht gestartet wird.
+      en: The shipping label creation modal now opens reliably when the action is triggered multiple times in a row from the order overview.
+    modules:
+      - orders
+      - shipping-labels
+  - id: f3b295d6079c489a95bd7faabc20cee6
+    version_upgrade: minor
+    title:
+      de: Flow-Builder-Aktion „Retourenetikett erstellen“
+      en: Flow Builder action "Create return label"
+    message:
+      de: Im Flow Builder steht jetzt die neue Aktion „Retourenetikett erstellen“ zur Verfügung.
+      en: The new action "Create return label" is now available in the Flow Builder.
+    modules:
+      - shipping-labels
+      - returns
+      - flow-builder
+  - id: f4e4e0f44c444c35988924a2524dc467
+    version_upgrade: patch
+    message:
+      de: Die Anzahl der Versandetiketten im Bestellungs-Tab aktualisiert sich jetzt zuverlässig beim Wechsel zwischen Bestellungen (z. B. über die Omnisearch).
+      en: The shipping label count in the order tab now updates reliably when switching between orders (e.g. via omnisearch).
+    modules:
+      - shipping-labels
+  - id: b87e2d6b1dad4722a137a97702810af8
+    version_upgrade: minor
+    title:
+      de: Flow-Builder-Aktion „Versandlabel erstellen“
+      en: Flow Builder action "Create shipping label"
+    message:
+      de: Im Flow Builder steht jetzt die neue Aktion „Versandlabel erstellen“ zur Verfügung.
+      en: The new action "Create shipping label" is now available in the Flow Builder.
+    modules:
+      - shipping-labels
+      - flow-builder
+  - id: fe263af9f6ce4219ab8b32111531dda7
+    version_upgrade: patch
+    message:
+      de: Das Storefront-Plugin für DHL-Adressformulare ist jetzt mit Shopware 6.5+ (Bootstrap 5 ohne jQuery) kompatibel.
+      en: The storefront plugin for DHL address forms is now compatible with Shopware 6.5+ (Bootstrap 5 without jQuery).
+    modules:
+      - shipping-labels
+      - dhl
+  - id: 08c0dd45f2da4d36ad803d77e729ff7b
+    version_upgrade: minor
+    title:
+      de: E-Mail-Vorlagen zurücksetzen
+      en: Restore email templates
+    message:
+      de: Pickware E-Mail-Vorlagen können jetzt in der Shopware-Administration auf ihren Standardinhalt zurückgesetzt werden.
+      en: Pickware email templates can now be restored to their default content in the Shopware administration.
+    modules:
+      - email
+  - id: 80121508bf9449f5a65dff448857e6da
+    version_upgrade: patch
+    message:
+      de: Verbessert die Stabilität des Plugins.
+      en: Improves the stability of the plugin.
+    modules:
+      - general

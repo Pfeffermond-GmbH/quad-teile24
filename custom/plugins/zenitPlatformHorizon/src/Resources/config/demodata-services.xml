@@ -1,0 +1,111 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <service id="zenit\PlatformHorizon\Service\DemoData\DemoDataApiClient">
+            <argument type="service" id="Symfony\Contracts\HttpClient\HttpClientInterface"/>
+            <argument type="service" id="cache.app"/>
+            <argument type="service" id="shopware.filesystem.public"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\DemoSetProvider">
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\DemoDataApiClient"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\DemoIdCollector"/>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\MediaFolderService">
+            <argument type="service" id="media_folder.repository"/>
+            <argument type="service" id="media_folder_configuration.repository"/>
+            <argument type="service" id="media_thumbnail_size.repository"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\MediaImportService">
+            <argument type="service" id="media.repository"/>
+            <argument type="service" id="Shopware\Core\Content\Media\File\FileSaver"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\MediaFolderService"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\CategoryImportService">
+            <argument type="service" id="category.repository"/>
+            <argument type="service" id="language.repository"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\MediaImportService"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\DemoManufacturerService">
+            <argument type="service" id="product_manufacturer.repository"/>
+            <argument type="service" id="language.repository"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\MediaImportService"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\ProductImportService">
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="tax.repository"/>
+            <argument type="service" id="property_group.repository"/>
+            <argument type="service" id="language.repository"/>
+            <argument type="service" id="sales_channel.repository"/>
+            <argument type="service" id="delivery_time.repository"/>
+            <argument type="service" id="unit.repository"/>
+            <argument type="service" id="category.repository"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\MediaImportService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\DemoManufacturerService"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\CmsImportService">
+            <argument type="service" id="cms_page.repository"/>
+            <argument type="service" id="category.repository"/>
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\MediaImportService"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\SalesChannelAssignService">
+            <argument type="service" id="sales_channel.repository"/>
+            <argument type="service" id="category.repository"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\DemoDataImportService">
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\DemoSetProvider"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\CategoryImportService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\ProductImportService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\CmsImportService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\DemoManufacturerService"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\DemoDataCleanupService">
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="category.repository"/>
+            <argument type="service" id="cms_page.repository"/>
+            <argument type="service" id="product_manufacturer.repository"/>
+            <argument type="service" id="property_group.repository"/>
+            <argument type="service" id="unit.repository"/>
+            <argument type="service" id="media.repository"/>
+            <argument type="service" id="media_folder.repository"/>
+            <argument type="service" id="media_folder_configuration.repository"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\DemoIdCollector"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\DemoData\DemoDataOverviewService">
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\DemoSetProvider"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\DemoIdCollector"/>
+            <argument type="service" id="product.repository"/>
+            <argument type="service" id="category.repository"/>
+            <argument type="service" id="cms_page.repository"/>
+            <argument type="service" id="product_manufacturer.repository"/>
+            <argument type="service" id="property_group.repository"/>
+            <argument type="service" id="media.repository"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Administration\Controller\DemoDataController" public="true">
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\DemoSetProvider"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\DemoDataImportService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\DemoDataCleanupService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\DemoDataOverviewService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\DemoData\SalesChannelAssignService"/>
+        </service>
+    </services>
+</container>

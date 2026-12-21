@@ -41,6 +41,35 @@
     .is-act-checkoutregisterpage,
     .is-act-confirmpage,
     .is-act-finishpage,
+    .is-act-editorder {
+        .content-main {
+            @if $contrast-background == $zen-header-bg and $zen-header-minimal-border-bottom != 1 {
+                border-top: 1px solid $sw-border-color;
+            }
+
+            @if $contrast-background == $zen-footer-bottom-bg {
+                border-bottom: 1px solid $sw-border-color;
+            }
+        }
+    }
+
+    // @deprecated tag:v6.8.0 - Body class `is-act-*` will be removed, use active route class `is-active-route-frontend-*` instead.
+    .is-act-cartpage {
+        .content-main {
+            @if $contrast-background == $zen-header-bg and $zen-header-border-bottom != 1 {
+                border-top: 1px solid $sw-border-color;
+            }
+
+            @if $contrast-background == $zen-footer-bg {
+                border-bottom: 1px solid $sw-border-color;
+            }
+        }
+    }
+
+    // @deprecated tag:v6.8.0 - Body class `is-act-*` will be removed, use active route class `is-active-route-frontend-*` instead.
+    .is-act-checkoutregisterpage,
+    .is-act-confirmpage,
+    .is-act-finishpage,
     .is-act-editorder,
     .is-act-cartpage {
         .checkout {
@@ -50,18 +79,10 @@
                 min-height: 50vh;
                 @include layout-container-negative-horizontal-margin(px($zen-layout-container-spacing-left), px($zen-layout-container-spacing-right));
 
+                // set negative vertical space only when checkout-container is the first element
+                // prevents overlapping checkout messages for example
                 &:first-child {
-                    // ... make sure grid .row negative margin is not larger than gutter
-                    $margin-top-mobile: if($zen-layout-container-spacing-top / 2 < $zen-grid-gutter-single-width, $zen-grid-gutter-single-width, $zen-layout-container-spacing-top / 2);
-                    $margin-bottom-mobile: if($zen-layout-container-spacing-bottom / 2 < $zen-grid-gutter-single-width, $zen-grid-gutter-single-width, $zen-layout-container-spacing-bottom / 2);
-
-                    margin-top: px($margin-top-mobile * -1);
-                    margin-bottom: px($margin-bottom-mobile * -1);
-
-                    @include media-breakpoint-up(lg) {
-                        margin-top: px($zen-layout-container-spacing-top * -1);
-                        margin-bottom: px($zen-layout-container-spacing-bottom * -1);
-                    }
+                    @include layout-container-negative-vertical-margin(px($zen-layout-container-spacing-top), px($zen-layout-container-spacing-bottom));
                 }
             }
 
@@ -90,8 +111,6 @@
                 }
 
                 .checkout-aside-container {
-                    z-index: 1;
-
                     &:not([data-zen-sticky]) {
                         position: unset;
                     }
@@ -102,11 +121,18 @@
 }
 
 @if $zen-checkout-steps == 1 {
+    $zen-step-size: 22px;
+    $zen-step-line-gap: 8px;
+
     .checkout-breadcrumb {
         display: block;
 
         .breadcrumb-steps {
-            margin-bottom: $spacer-xl;
+            margin-bottom: $spacer-lg;
+
+            @include media-breakpoint-up(md) {
+                margin-bottom: $spacer-xl;
+            }
         }
 
         .breadcrumb-steps-item {
@@ -115,7 +141,6 @@
             flex-direction: column;
             position: relative;
             text-align: center;
-            line-height: rem($zen-breadcrumbs-height);
 
             + .breadcrumb-steps-item {
                 padding-left: 0;
@@ -124,9 +149,9 @@
                     content: "";
                     height: 1px;
                     background-color: rgba($zen-breadcrumbs-color, .25);
-                    left: -40%;
-                    top: 18px;
-                    width: 80%;
+                    left: calc(-50% + #{$zen-step-size * .5 + $zen-step-line-gap});
+                    top: ($zen-step-size - 1px) * .5;
+                    width: calc(100% - #{$zen-step-size + $zen-step-line-gap * 2});
                     position: absolute;
                     z-index: 0;
                     padding-top: 0; // overwrite default breadcrumb padding
@@ -143,6 +168,10 @@
 
         .breadcrumb-steps-title {
             position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: $spacer * 1.25;
             font-size: unset;
 
             &.active {
@@ -153,8 +182,8 @@
 
                 .breadcrumb-steps-indicator {
                     background: transparent;
-                    color: color-contrast($zen-breadcrumbs-hover-color, $sw-text-color, $zen-light-text-color);
-                    box-shadow: 0 0 0 0.1rem $zen-breadcrumbs-hover-color;
+                    color: $zen-breadcrumbs-hover-color;
+                    box-shadow: 0 0 0 .1rem $zen-breadcrumbs-hover-color;
                 }
 
                 .breadcrumb-steps-text {
@@ -169,29 +198,30 @@
             &.completed {
                 .breadcrumb-steps-indicator {
                     background: $zen-breadcrumbs-hover-color;
+                    color: color-contrast($zen-breadcrumbs-hover-color, $sw-text-color, $zen-light-text-color);
                     box-shadow: 0 0 0 0 $zen-breadcrumbs-hover-color;
                 }
 
                 &:hover {
                     .breadcrumb-steps-indicator {
-                        box-shadow: 0 0 0 .2rem $zen-breadcrumbs-hover-color;
+                        transform: scale(1.2);
                     }
                 }
             }
         }
 
         .breadcrumb-steps-indicator {
-            display: inline-block;
+            @include zen-count-pill(transparent, rgba($zen-breadcrumbs-color, .6), $zen-step-size);
+            box-shadow: 0 0 0 .1rem rgba($zen-breadcrumbs-color, .25);
             position: relative;
-            width: $spacer;
-            height: $spacer;
-            margin: auto;
-            padding: 0;
+            flex-shrink: 0;
+            margin: 0;
             z-index: 10;
-            @include transition($btn-transition);
-            background: transparent;
-            color: color-contrast($zen-breadcrumbs-hover-color, $sw-text-color, $zen-light-text-color);
-            box-shadow: 0 0 0 0.1rem rgba($zen-breadcrumbs-color, .25);
+            transition: background-color .15s ease-in-out, color .15s ease-in-out, box-shadow .15s ease-in-out, transform .15s ease-in-out;
+
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
 
             // ensure consistent styling when hovering over the indicator
             &:has(+ a) {
@@ -206,7 +236,7 @@
         .breadcrumb-steps-text {
             display: inline-block;
             width: 100%;
-            line-height: 1;
+            line-height: normal;
             padding: 0 $spacer-sm;
             @include font-size(px($zen-breadcrumbs-font-size));
             color: inherit;

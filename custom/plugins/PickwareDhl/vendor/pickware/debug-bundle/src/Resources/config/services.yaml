@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Pickware\DebugBundle\FeatureFlag\:
+    resource: '../../FeatureFlag'
+
+  Pickware\DebugBundle\Telemetry\:
+    resource: '../../Telemetry'
+    exclude:
+      - '../../Telemetry/TelemetryServiceInterface.php'
+      - '../../Telemetry/CollectTelemetryEvent.php'
+
+  Pickware\DebugBundle\Telemetry\TelemetryServiceInterface: '@Pickware\DebugBundle\Telemetry\NullTelemetryService'

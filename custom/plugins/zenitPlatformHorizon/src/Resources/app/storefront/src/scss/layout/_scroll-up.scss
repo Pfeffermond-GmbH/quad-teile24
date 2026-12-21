@@ -24,10 +24,10 @@
     height: px($zen-layout-scroll-up-btn-size);
     padding: 0;
     margin-inline: auto;
-    box-shadow: 0 0 0 0 var(--#{$prefix}btn-bg);
+    @include zen-grow-shadow-base(var(--#{$prefix}btn-bg));
 
     &:hover {
-        box-shadow: 0 0 0 .2rem var(--#{$prefix}btn-hover-bg);
+        @include zen-grow-shadow(var(--#{$prefix}btn-hover-bg));
     }
 
     .icon {

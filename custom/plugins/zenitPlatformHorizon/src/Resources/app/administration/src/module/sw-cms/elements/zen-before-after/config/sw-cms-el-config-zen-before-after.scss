@@ -1,0 +1,31 @@
+@import "~scss/variables";
+
+.sw-cms-el-config-zen-before-after {
+    .has-border-top {
+        padding-top: 20px;
+        border-top: 1px solid var(--color-border-primary-default, $color-gray-300);
+    }
+
+    &__media-hint {
+        margin-bottom: 22px;
+    }
+
+    &__media {
+        clear: both; // ... the label of sw-cms-inherit-wrapper is floated and would sit next to the upload field otherwise
+    }
+
+    &__media-label {
+        margin-bottom: 8px;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semi-bold;
+        color: var(--color-text-primary-default, $color-darkgray-200);
+    }
+
+    .sw-media-upload-v2 {
+        margin-bottom: 22px;
+
+        .sw-media-upload-v2__header {
+            display: none;
+        }
+    }
+}

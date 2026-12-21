@@ -23,6 +23,10 @@ class DatabaseBulkInsertService
 {
     public function __construct(private readonly Connection $connection) {}
 
+    /**
+     * @param array<string, mixed>[] $dataset
+     * @param array<string, int|string|Type|null> $types
+     */
     public function insert(string $tableName, array $dataset, array $types = []): void
     {
         $this->insertOnDuplicateKeyUpdate($tableName, $dataset, $types);
@@ -62,6 +66,9 @@ class DatabaseBulkInsertService
         return $this->connection->executeStatement($sql, parameters($dataset), types($types, count($dataset)));
     }
 
+    /**
+     * @param string[] $updateColumns
+     */
     private function addOnDuplicateKey(string $sql, array $updateColumns): string
     {
         if (mb_substr($sql, -1) !== ';') {
@@ -77,6 +84,9 @@ class DatabaseBulkInsertService
         );
     }
 
+    /**
+     * @param string[] $updateColumns
+     */
     private function makeUpdateStatementContent(array $updateColumns): string
     {
         $update = [];

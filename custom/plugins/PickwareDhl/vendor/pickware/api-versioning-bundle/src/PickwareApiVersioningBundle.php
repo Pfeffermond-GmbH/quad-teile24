@@ -13,36 +13,42 @@ namespace Pickware\ApiVersioningBundle;
 
 use Pickware\ApiVersioningBundle\DependencyInjection\ApiLayerAnnotationCachingCompilerPass;
 use Pickware\ApiVersioningBundle\DependencyInjection\ApiLayerCollectionCompilerPass;
+use Pickware\BundleInstaller\BundleInstaller;
+use Pickware\BundleInstaller\BundleRegistration;
 use Shopware\Core\Framework\Bundle;
 use Shopware\Core\Framework\Migration\MigrationSource;
+use Shopware\Core\Framework\Plugin\Context\InstallContext;
+use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\Framework\Struct\Collection;
-use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Loader\XmlFileLoader;
 
 class PickwareApiVersioningBundle extends Bundle
 {
     /**
      * @var class-string<Bundle>[]
      */
-    private const ADDITIONAL_BUNDLES = [];
+    public const ADDITIONAL_BUNDLES = [];
 
     private static ?PickwareApiVersioningBundle $instance = null;
     private static bool $registered = false;
     private static bool $migrationsRegistered = false;
 
+    /**
+     * @param Collection<Bundle> $bundleCollection
+     */
     public static function register(Collection $bundleCollection): void
     {
-        if (self::$registered) {
+        if (self::$registered && BundleRegistration::shouldSkipRepeatedRegistration(self::getInstance(), $bundleCollection)) {
             return;
         }
 
         $bundleCollection->add(self::getInstance());
+        self::$registered = true;
+
+        // @phpstan-ignore foreach.emptyArray (Registers bundles once they are added to ADDITIONAL_BUNDLES)
         foreach (self::ADDITIONAL_BUNDLES as $bundle) {
             $bundle::register($bundleCollection);
         }
-
-        self::$registered = true;
     }
 
     public static function registerMigrations(MigrationSource $migrationSource): void
@@ -56,6 +62,7 @@ class PickwareApiVersioningBundle extends Bundle
 
         self::$migrationsRegistered = true;
 
+        // @phpstan-ignore foreach.emptyArray (Registers migrations once bundles are added to ADDITIONAL_BUNDLES)
         foreach (self::ADDITIONAL_BUNDLES as $bundle) {
             $bundle::registerMigrations($migrationSource);
         }
@@ -80,9 +87,6 @@ class PickwareApiVersioningBundle extends Bundle
             ->addTag(ApiLayerCollectionCompilerPass::API_LAYER_TAG);
         $containerBuilder->addCompilerPass(new ApiLayerCollectionCompilerPass());
         $containerBuilder->addCompilerPass(new ApiLayerAnnotationCachingCompilerPass());
-
-        $loader = new XmlFileLoader($containerBuilder, new FileLocator(__DIR__));
-        $loader->load('DependencyInjection/subscriber.xml');
     }
 
     public function shutdown(): void
@@ -94,5 +98,22 @@ class PickwareApiVersioningBundle extends Bundle
         // We reset the registration flag when the kernel is shut down. This will cause the bundles to be registered
         // again in the (re)boot process.
         self::$registered = false;
+    }
+
+    public function install(InstallContext $installContext): void
+    {
+        BundleInstaller::createForContainerAndClass($this->container, self::class)
+            ->install(self::ADDITIONAL_BUNDLES, $installContext);
+    }
+
+    public function onAfterActivate(InstallContext $installContext): void
+    {
+        BundleInstaller::createForContainerAndClass($this->container, self::class)
+            ->onAfterActivate(self::ADDITIONAL_BUNDLES, $installContext);
+    }
+
+    public function uninstall(UninstallContext $uninstallContext): void
+    {
+        BundleInstaller::createForContainerAndClass($this->container, self::class)->uninstall($uninstallContext);
     }
 }

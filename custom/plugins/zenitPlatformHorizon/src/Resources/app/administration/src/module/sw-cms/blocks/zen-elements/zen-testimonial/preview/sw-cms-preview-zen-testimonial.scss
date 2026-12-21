@@ -1,0 +1,88 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-testimonial {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    padding: 15px;
+
+    // the arrows sit next to the cards, like the outside navigation in the storefront
+    &__stage {
+        display: grid;
+        grid-template-columns: 10px minmax(0, 1fr) 10px;
+        align-items: center;
+        gap: 5px;
+        width: 100%;
+    }
+
+    &__track {
+        display: grid;
+        flex: 1 1 auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    &__card {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        height: 36px;
+        padding: 0 7px;
+        border-radius: 5px;
+        background: var(--color-background-tertiary-default, $color-gray-100);
+    }
+
+    &__avatar {
+        flex: 0 0 auto;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: $color-gray-300;
+    }
+
+    &__lines {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        gap: 3px;
+        min-width: 0;
+    }
+
+    &__stars {
+        font-size: 6px;
+        line-height: 1;
+        color: #ffb400;
+    }
+
+    &__line {
+        height: 3px;
+        border-radius: 2px;
+        background: $color-gray-300;
+
+        &.is--short {
+            width: 60%;
+        }
+    }
+
+    &__progress {
+        display: flex;
+        gap: 3px;
+    }
+
+    &__progress-step {
+        display: block;
+        width: 8px;
+        height: 3px;
+        border-radius: 2px;
+        background: $color-gray-300;
+
+        &.is--active {
+            width: 16px;
+            background: $color-gray-500;
+        }
+    }
+}

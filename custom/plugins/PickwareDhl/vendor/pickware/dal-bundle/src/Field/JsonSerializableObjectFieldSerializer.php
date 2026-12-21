@@ -41,6 +41,9 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 #[AutoconfigureTag('shopware.field_serializer')]
 class JsonSerializableObjectFieldSerializer implements FieldSerializerInterface
 {
+    /**
+     * @var array<string, list<NotNull>>
+     */
     private array $cachedConstraints = [];
 
     public function __construct(
@@ -84,6 +87,9 @@ class JsonSerializableObjectFieldSerializer implements FieldSerializerInterface
         yield from $this->jsonFieldSerializerEncode($field, $existence, $data, $parameters);
     }
 
+    /**
+     * @return list<NotNull>
+     */
     private function getConstraints(Field $field): array
     {
         if (!($field instanceof JsonSerializableObjectField)) {
@@ -100,7 +106,7 @@ class JsonSerializableObjectFieldSerializer implements FieldSerializerInterface
         return $data;
     }
 
-    public static function encodeJson($value): string
+    public static function encodeJson(mixed $value): string
     {
         return Json::stringify($value, JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION | JSON_INVALID_UTF8_IGNORE);
     }
@@ -134,6 +140,10 @@ class JsonSerializableObjectFieldSerializer implements FieldSerializerInterface
         yield $field->getStorageName() => $value;
     }
 
+    /**
+     * @param string|null $value
+     * @return array<array-key, mixed>|scalar|null
+     */
     public function jsonFieldSerializerDecode(Field $field, $value)
     {
         if (!$field instanceof JsonField) {
@@ -170,6 +180,10 @@ class JsonSerializableObjectFieldSerializer implements FieldSerializerInterface
         return $decoded;
     }
 
+    /**
+     * @param array<string, mixed> $data
+     * @return array<string, mixed>
+     */
     private function validateMapping(JsonField $field, array $data, WriteParameterBag $parameters): array
     {
         if (\array_key_exists('_class', $data)) {
@@ -259,6 +273,9 @@ class JsonSerializableObjectFieldSerializer implements FieldSerializerInterface
         $this->validate($constraints, $data, $parameters->getPath());
     }
 
+    /**
+     * @param list<NotNull> $constraints
+     */
     private function validate(
         array $constraints,
         KeyValuePair $data,
@@ -307,7 +324,7 @@ class JsonSerializableObjectFieldSerializer implements FieldSerializerInterface
     private function requiresValidation(
         Field $field,
         EntityExistence $existence,
-        $value,
+        mixed $value,
         WriteParameterBag $parameters,
     ): bool {
         if ($value !== null) {
@@ -346,6 +363,9 @@ class JsonSerializableObjectFieldSerializer implements FieldSerializerInterface
         return $field->is(Inherited::class);
     }
 
+    /**
+     * @return list<NotNull>
+     */
     private function getCachedConstraints(Field $field): array
     {
         $key = $field->getPropertyName() . spl_object_id($field);

@@ -1,0 +1,12 @@
+id: cf07a71cc6929df83646dc41a04ee08b
+version_upgrade: minor
+title:
+  de: Pickware-Einstellungen per KI lesen und ändern
+  en: Read and change Pickware settings with AI
+message:
+  de: Pickware AI und MCP-Clients können Einstellungen von ERP, WMS, POS, Versand, Bankabgleich, DATEV und Amazon finden, lesen und ändern.
+  en: Pickware AI and MCP clients can find, read and change the settings of ERP, WMS, POS, shipping, bank reconciliation, DATEV and Amazon.
+modules:
+  - pickware-ai
+dev-feature-flags:
+  - pickware-ai.dev.mcp-setting-tools

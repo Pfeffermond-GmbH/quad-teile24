@@ -14,8 +14,8 @@
                         {% set documentMedia = mediaCollection.get(documentId) %}
 
                         {% block zen_component_product_documents_list_item %}
-                            {# ... @zenit - use existing shopware snippet here to reduce the amount of own not translated snippets #}
-                            {% set documentLabel = 'account.documentFileButton'|trans|sw_sanitize %}
+                            {# ... @zenit – using existing Shopware snippets to avoid maintaining additional custom, untranslated snippets. #}
+                            {% set documentLabel = 'account.downloadFileButton'|trans|sw_sanitize %}
 
                             <li class="list-group-item documents-item bg-transparent">
                                 {% block zen_component_product_documents_list_item_media_type %}

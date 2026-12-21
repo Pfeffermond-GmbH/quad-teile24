@@ -1,1 +1,1 @@
-{"base":"/bundles/pickwaredhl/administration/","entryPoints":{"pickware-dhl":{"js":["/bundles/pickwaredhl/administration/js/pickware-dhl.js"],"legacy":false,"preload":[]}},"legacy":false,"metadatas":{},"version":["3.10.2",[3,10,2]],"viteServer":null}
+{"base":"/bundles/pickwaredhl/administration/","entryPoints":{"pickware-dhl":{"js":["/bundles/pickwaredhl/administration/js/pickware-dhl.js?t=1797598049704"],"legacy":false,"preload":[]}},"legacy":false,"metadatas":{},"version":["3.29.2",[3,29,2]],"viteServer":null}

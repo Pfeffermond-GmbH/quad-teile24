@@ -1,0 +1,92 @@
+{% block zen_font_google_import_modal %}
+<sw-modal
+    class="zen-font-google-import-modal"
+    :title="$t('zen-theme-horizon-font.googleImport.title')"
+    variant="small"
+    :is-loading="isLoading"
+    @modal-close="$emit('modal-close')"
+>
+    <p class="zen-font-google-import-modal__intro">
+        {{ $t('zen-theme-horizon-font.googleImport.intro') }}
+    </p>
+
+    <form @submit.prevent="onImport">
+        <mt-text-field
+            v-model="family"
+            name="zen-font-google-family"
+            :label="$t('zen-theme-horizon-font.googleImport.labelFamily')"
+            :help-text="$t('zen-theme-horizon-font.googleImport.helpTextFamily')"
+            :placeholder="$t('zen-theme-horizon-font.googleImport.placeholderFamily')"
+        />
+    </form>
+
+    <a
+        class="zen-font-google-import-modal__browse"
+        href="https://fonts.google.com"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        {{ $t('zen-theme-horizon-font.googleImport.linkBrowse') }}
+    </a>
+
+    <div class="zen-font-google-import-modal__preview">
+        <mt-button
+            variant="secondary"
+            size="small"
+            :is-loading="previewState === 'loading'"
+            :disabled="!family.trim() || undefined"
+            @click="onLoadPreview"
+        >
+            {{ $t('zen-theme-horizon-font.googleImport.buttonPreview') }}
+        </mt-button>
+
+        <p class="zen-font-google-import-modal__preview-hint">
+            {{ $t('zen-theme-horizon-font.googleImport.previewHint') }}
+        </p>
+
+        <p
+            v-if="previewState === 'ready'"
+            class="zen-font-google-import-modal__preview-text"
+            :style="{ fontFamily: `'${previewFamily}', sans-serif` }"
+        >
+            {{ $t('zen-theme-horizon-font.general.previewText') }}
+        </p>
+
+        <p
+            v-if="previewState === 'notFound'"
+            class="zen-font-google-import-modal__preview-error"
+            role="alert"
+        >
+            {{ $t('zen-theme-horizon-font.googleImport.previewNotFound', { family: previewFamily }) }}
+        </p>
+    </div>
+
+    <mt-banner
+        v-if="errorMessage"
+        variant="critical"
+        role="alert"
+    >
+        {{ errorMessage }}
+    </mt-banner>
+
+    <template #modal-footer>
+        <mt-button
+            variant="secondary"
+            size="small"
+            @click="$emit('modal-close')"
+        >
+            {{ $t('global.default.cancel') }}
+        </mt-button>
+
+        <mt-button
+            variant="primary"
+            size="small"
+            :is-loading="isLoading"
+            :disabled="!family.trim() || isLoading || undefined"
+            @click="onImport"
+        >
+            {{ $t('zen-theme-horizon-font.googleImport.buttonImport') }}
+        </mt-button>
+    </template>
+</sw-modal>
+{% endblock %}

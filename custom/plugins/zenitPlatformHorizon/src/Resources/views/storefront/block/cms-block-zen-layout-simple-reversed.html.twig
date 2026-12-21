@@ -1,8 +1,7 @@
 {% block block_zen_layout_simple_reversed %}
     {% set columns = 2 %}
     {% set isInSidebar = block.sectionPosition == 'sidebar' %}
-    {% set customFields = block.getCustomFields() %}
-    {% set gridGap = (customFields and customFields['zenit_grid_gap'] is defined) ? customFields['zenit_grid_gap'] : '' %}
+    {% set gridGap = block.customFields.zen_cms_block_config.grid.gap ?? '' %}
 
     {% block block_zen_layout_simple_reversed_left %}
         <div class="{% if isInSidebar %}col-12{% else %}col-md-6{% endif %}">

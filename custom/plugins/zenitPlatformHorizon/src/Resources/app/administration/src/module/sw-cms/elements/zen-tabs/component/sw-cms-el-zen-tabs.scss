@@ -1,0 +1,48 @@
+@import "~scss/variables";
+
+.sw-cms-el-zen-tabs {
+    width: 100%;
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    &__tab {
+        padding: 10px 16px;
+        border: 0;
+        background: none;
+        color: $color-darkgray-200;
+        font-family: inherit;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semi-bold;
+        white-space: nowrap;
+        cursor: pointer;
+    }
+
+    &.is--underline &__list {
+        gap: 0;
+        border-bottom: 1px solid $color-gray-300;
+    }
+
+    &.is--underline &__tab {
+        margin-bottom: -1px;
+        border-bottom: 2px solid transparent;
+
+        &.is--active {
+            border-bottom-color: currentColor;
+            color: $color-darkgray-500;
+        }
+    }
+
+    &.is--pills &__tab {
+        border-radius: 999px;
+        background: $color-gray-100;
+
+        &.is--active {
+            background: $color-darkgray-500;
+            color: #fff;
+        }
+    }
+}

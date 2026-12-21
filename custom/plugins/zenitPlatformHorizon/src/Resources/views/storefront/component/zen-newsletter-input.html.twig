@@ -13,7 +13,11 @@
                 {% endblock %}
 
                 {% block zen_element_form_input_input %}
-                    <div class="input-group">
+                    <div class="footer-newsletter-input-group zen-input-group">
+                        {% block zen_form_newsletter_icon %}
+                            {% sw_icon 'envelope' style { class: 'newsletter-input', size: 'xl' }%}
+                        {% endblock %}
+
                         <input name="{{ fieldName }}"
                                type="{{ type ?? 'text'}}"
                                id="{{ id }}"
@@ -24,12 +28,8 @@
                                {% if required  %}aria-required="true"{% endif %}
                                class="form-control {{ id }}">
 
-                        {% block zen_form_newsletter_icon %}
-                            {% sw_icon 'envelope' style { class: 'newsletter-input', size: 'sm' }%}
-                        {% endblock %}
-
                         {% block zen_form_newsletter_submit %}
-                            <button type="submit" class="btn btn-primary"
+                            <button type="submit" class="btn btn-footer-newsletter btn-icon-only"
                                     aria-label="{{ 'newsletter.formSubmit'|trans|striptags }}">
                                 {% sw_icon 'arrow-head-right' %}
                             </button>

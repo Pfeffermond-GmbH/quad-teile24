@@ -56,9 +56,9 @@ Component.register('sw-cms-el-config-zen-category-listing', {
         tabItems() {
             return [
                 { label: this.$t('sw-cms.elements.zenCategoryListing.config.tab.content'), name: 'content' },
-                { label: this.$t('sw-cms.elements.zenCategoryListing.config.tab.basicSettings'), name: 'basicSettings' },
-                { label: this.$t('sw-cms.elements.zenCategoryListing.config.tab.textSettings'), name: 'textSettings' },
-                { label: this.$t('sw-cms.elements.zenCategoryListing.config.tab.imageSettings'), name: 'imageSettings' },
+                { label: this.$t('sw-cms.elements.zenCategoryListing.config.tab.settings'), name: 'settings' },
+                { label: this.$t('sw-cms.elements.zenCategoryListing.config.tab.text'), name: 'text' },
+                { label: this.$t('sw-cms.elements.zenCategoryListing.config.tab.image'), name: 'image' },
             ];
         },
 
@@ -455,19 +455,6 @@ Component.register('sw-cms-el-config-zen-category-listing', {
 
         onChangeMinHeight(value) {
             this.element.config.minHeight.value = value === null ? '' : value;
-
-            this.$emit('element-update', this.element);
-        },
-
-        onChangeSlider(val) {
-            if (val === false) {
-                this.element.config.sliderXS.value = false;
-                this.element.config.sliderSM.value = false;
-                this.element.config.sliderMD.value = false;
-                this.element.config.sliderLG.value = false;
-                this.element.config.sliderXL.value = false;
-                this.element.config.sliderXXL.value = false;
-            }
 
             this.$emit('element-update', this.element);
         },

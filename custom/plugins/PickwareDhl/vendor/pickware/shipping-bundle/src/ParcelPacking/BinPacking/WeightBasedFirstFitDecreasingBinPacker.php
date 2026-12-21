@@ -53,7 +53,11 @@ class WeightBasedFirstFitDecreasingBinPacker implements WeightBasedBinPacker
             // B)
             foreach ($parcels as $parcel) {
                 $availableWeight = $binCapacity->subtract($parcel->getTotalWeight());
-                $maxQuantityToPutIn = (int) floor($availableWeight->divideBy($itemToDistribute->getUnitWeight()));
+                if ($itemToDistribute->getUnitWeight()->isZero()) {
+                    $maxQuantityToPutIn = $itemToDistribute->getQuantity();
+                } else {
+                    $maxQuantityToPutIn = (int) floor($availableWeight->divideBy($itemToDistribute->getUnitWeight()));
+                }
                 $quantityToPutIn = min($itemToDistribute->getQuantity(), $maxQuantityToPutIn);
                 if ($quantityToPutIn > 0) {
                     $itemToDistribute->setQuantity($itemToDistribute->getQuantity() - $quantityToPutIn);

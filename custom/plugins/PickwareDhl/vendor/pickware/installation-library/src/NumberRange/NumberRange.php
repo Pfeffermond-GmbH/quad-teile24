@@ -16,24 +16,38 @@ class NumberRange
     private string $technicalName;
     private string $pattern;
     private int $start;
+
+    /**
+     * @var array<string, string>
+     */
     private array $translations;
+
+    private bool $global;
 
     /**
      * @param string $technicalName Matches number_range_type.technical_name. Use the name of the entity if this number
      * range belongs to an entity
      * @param string $pattern Matches number_range.pattern (e.g. '{n}')
      * @param int $start Matches number_range.start (e.g. 1000)
-     * @param array $translations Number range and number range type name for the locale codes de-DE and en-GB. E.g. [
+     * @param array<string, string> $translations Number range and number range type name for the locale codes de-DE and en-GB. E.g. [
      *   'de-DE' => 'Lieferanten',
      *   'en-GB' => 'Suppliers',
      * ]
+     * @param bool $global Matches number_range_type.global. Only a non-global type can have number ranges per sales
+     * channel. The number range created by the installer is the global fallback either way.
      */
-    public function __construct(string $technicalName, string $pattern, int $start, array $translations)
-    {
+    public function __construct(
+        string $technicalName,
+        string $pattern,
+        int $start,
+        array $translations,
+        bool $global = true,
+    ) {
         $this->technicalName = $technicalName;
         $this->pattern = $pattern;
         $this->start = $start;
         $this->translations = $translations;
+        $this->global = $global;
     }
 
     public function getTechnicalName(): string
@@ -51,11 +65,22 @@ class NumberRange
         return $this->start;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getTranslations(): array
     {
         return $this->translations;
     }
 
+    public function isGlobal(): bool
+    {
+        return $this->global;
+    }
+
+    /**
+     * @return array<string, string>
+     */
     public function getTypeNameTranslations(): array
     {
         $translations = [];

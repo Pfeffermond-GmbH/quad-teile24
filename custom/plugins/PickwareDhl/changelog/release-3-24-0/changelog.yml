@@ -1,0 +1,45 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.24.0
+released-at: '2026-10-21'
+entries:
+  - id: bd937159c2d543638fe0a603eb380ac5
+    version_upgrade: minor
+    title:
+      de: Art der Sendung pro Sendung festlegen
+      en: Type of shipment per shipment
+    message:
+      de: Beim Erstellen eines Versandetiketts lässt sich die Art der Sendung für die Exportdokumente pro Sendung festlegen.
+      en: When creating a shipping label, the type of shipment for the export documents can be set per shipment.
+    modules:
+      - shipping-labels
+      - customs
+      - dhl
+  - id: 06635c0b9c0841f4b99429f3b89abf9b
+    version_upgrade: patch
+    message:
+      de: Beim Erstellen eines Versandetiketts wird eine Lieferadresse „Deutsche Post Filiale“ mit Postnummer wieder automatisch in das DHL-Format für Postfilialen umgewandelt.
+      en: When creating a shipping label, a delivery address "Deutsche Post Filiale" with a Postnummer is again converted automatically to the DHL format for post offices.
+    modules:
+      - shipping-labels
+      - dhl
+  - id: dcb35acd80ea401186cf123497e573b2
+    version_upgrade: patch
+    message:
+      de: Beim Erstellen von Rücksendeetiketten über Pickware AI oder die API wird beim Versanddienstleister nicht mehr in seltenen Fällen ein zusätzliches Etikett erstellt.
+      en: Creating return labels via Pickware AI or the API no longer occasionally creates an additional label with the carrier.
+    modules:
+      - pickware-ai
+      - shipping-labels
+      - returns
+  - id: 38f846f1a338460ea95286abf1a1afdd
+    version_upgrade: minor
+    title:
+      de: Versand- und Retourenetiketten ohne Bestellung
+      en: Shipping and return labels without an order
+    message:
+      de: Versand- und Retourenetiketten lassen sich ohne Bestellung erstellen. Die neue Übersicht „Versandetiketten“ unter „Bestellungen“ listet sie auf.
+      en: Shipping and return labels can be created without an order. The new "Shipping labels" overview under "Orders" lists them.
+    modules:
+      - shipping-labels
+      - returns

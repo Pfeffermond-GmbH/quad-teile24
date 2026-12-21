@@ -1,0 +1,16 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.185.0
+released-at: '2026-11-23'
+entries:
+  - id: 9739f29998864ff68c0dc37bc7a5f709
+    version_upgrade: minor
+    title:
+      de: E-Mail-Entwürfe im AI Chat
+      en: E-mail drafts in the AI chat
+    message:
+      de: Der Pickware AI Chat entwirft E-Mails mit Anhängen, die sich im Chat bearbeiten und senden lassen.
+      en: The Pickware AI chat drafts e-mails with attachments that can be edited and sent from the chat.
+    modules:
+      - pickware-ai
+      - email

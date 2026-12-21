@@ -39,6 +39,9 @@ class ParcelCustomsInformation implements JsonSerializable
         $parcel->setCustomsInformation($this);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         $fees = [];

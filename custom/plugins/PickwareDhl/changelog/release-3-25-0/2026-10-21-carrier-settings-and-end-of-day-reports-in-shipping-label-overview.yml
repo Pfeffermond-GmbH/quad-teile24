@@ -1,0 +1,11 @@
+id: 4e916f0f6a394c62bf48b47e06029bee
+version_upgrade: minor
+title:
+  de: Tagesabschlüsse in der Übersicht „Versandetiketten“
+  en: End-of-day reports in the "Shipping labels" overview
+message:
+  de: Die Übersicht „Versandetiketten“ verlinkt die Einstellungen der Versanddienstleister und die Tagesabschlüsse, die sich dort auch für mehrere Versanddienstleister gleichzeitig erstellen lassen.
+  en: The "Shipping labels" overview links to the carrier settings and the end-of-day reports, which can also be created there for several carriers at once.
+modules:
+  - shipping-labels
+origin: shipping-bundle 3.219.0

@@ -4,11 +4,11 @@
     "type": "project",
     "require": {
         "composer-runtime-api": "^2.0",
-        "shopware/administration": "6.7.4.0",
-        "shopware/core": "6.7.4.0",
-        "shopware/elasticsearch": "6.7.4.0",
-        "shopware/storefront": "6.7.4.0",
-        "swag/paypal": "10.2.0",
+        "shopware/administration": "6.7.17.1",
+        "shopware/core": "6.7.17.1",
+        "shopware/elasticsearch": "6.7.17.1",
+        "shopware/storefront": "6.7.17.1",
+        "swag/paypal": "10.10.1",
         "symfony/flex": "~2",
         "symfony/runtime": ">=5"
     },

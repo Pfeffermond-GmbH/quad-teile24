@@ -7,7 +7,7 @@ const { createTextEditorDataMappingButton } = Component.getComponentHelper();
 Component.register('sw-cms-el-config-zen-text-banner', {
     template,
 
-    inject: ['repositoryFactory'],
+    inject: ['repositoryFactory', 'feature'],
 
     emits: ['element-update'],
 
@@ -27,8 +27,8 @@ Component.register('sw-cms-el-config-zen-text-banner', {
         tabItems() {
             return [
                 { label: this.$t('sw-cms.elements.zenTextBanner.config.tab.content'), name: 'content' },
-                { label: this.$t('sw-cms.elements.zenTextBanner.config.tab.contentSettings'), name: 'contentSettings' },
-                { label: this.$t('sw-cms.elements.zenTextBanner.config.tab.basicSettings'), name: 'basicSettings' },
+                { label: this.$t('sw-cms.elements.zenTextBanner.config.tab.text'), name: 'text' },
+                { label: this.$t('sw-cms.elements.zenTextBanner.config.tab.settings'), name: 'settings' },
             ];
         },
 

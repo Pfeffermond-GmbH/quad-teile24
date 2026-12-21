@@ -13,6 +13,8 @@ namespace Pickware\ShippingBundle\ParcelHydration\Processor;
 
 use Pickware\ShippingBundle\Notifications\NotificationService;
 use Pickware\ShippingBundle\Parcel\ParcelItem;
+use Pickware\ShippingBundle\ParcelHydration\DangerousGoodsCustomFieldSet;
+use Pickware\ShippingBundle\ParcelHydration\Event\ParcelItemsCreatedEvent;
 use Pickware\ShippingBundle\ParcelHydration\OrderLineItemParcelMapping;
 use Pickware\ShippingBundle\ParcelHydration\ParcelHydrationNotification;
 use Pickware\ShippingBundle\ParcelHydration\ParcelItemHydrator;
@@ -20,6 +22,7 @@ use Pickware\UnitsOfMeasurement\Dimensions\BoxDimensions;
 use Pickware\UnitsOfMeasurement\PhysicalQuantity\Length;
 use Pickware\UnitsOfMeasurement\PhysicalQuantity\Weight;
 use Shopware\Core\Checkout\Cart\LineItem\LineItem;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 /**
  * This processor creates a `ParcelItem` for each order line item that represents a product
@@ -30,6 +33,7 @@ class CreateParcelItemsProcessor implements ParcelItemsProcessor
 {
     public function __construct(
         private readonly NotificationService $notificationService,
+        private readonly EventDispatcherInterface $eventDispatcher,
     ) {}
 
     /**
@@ -63,8 +67,24 @@ class CreateParcelItemsProcessor implements ParcelItemsProcessor
 
             $productName = $product->getName() ?: $product->getTranslation('name');
             $parcelItem->setName($productName);
-            $parcelItem->setUnitWeight($product->getWeight() ? new Weight($product->getWeight(), 'kg') : null);
+            $parcelItem->setUnitWeight($product->getWeight() !== null ? new Weight($product->getWeight(), 'kg') : null);
             $parcelItem->setProductNumber($product->getProductNumber());
+            $parcelItem->setEan($product->getEan());
+            $parcelItem->setManufacturerNumber($product->getManufacturerNumber());
+
+            $customFields = $product->getTranslation('customFields') ?? [];
+            $dangerousGoodsUnitWeight = $customFields[DangerousGoodsCustomFieldSet::CUSTOM_FIELD_NAME_DANGEROUS_GOODS_UNIT_WEIGHT] ?? null;
+            if (is_numeric($dangerousGoodsUnitWeight)) {
+                $parcelItem->setDangerousGoodsUnitWeight(new Weight((float) $dangerousGoodsUnitWeight, 'kg'));
+            }
+            $unNumber = (string) preg_replace(
+                '/^UN\\s*/i',
+                '',
+                trim((string) ($customFields[DangerousGoodsCustomFieldSet::CUSTOM_FIELD_NAME_DANGEROUS_GOODS_UN_NUMBER] ?? '')),
+            );
+            if ($unNumber !== '') {
+                $parcelItem->setUnNumber($unNumber);
+            }
 
             if (
                 ($product->getWidth() ?? 0.0) > 0.0
@@ -78,6 +98,14 @@ class CreateParcelItemsProcessor implements ParcelItemsProcessor
                 ));
             }
         }
+
+        $this->eventDispatcher->dispatch(new ParcelItemsCreatedEvent(
+            array_values(array_filter(
+                $items,
+                fn(OrderLineItemParcelMapping $item) => $item->getParcelItem() !== null && $item->getOrderLineItem()->getProduct() !== null,
+            )),
+            $processorContext->getShopwareContext(),
+        ));
 
         return $items;
     }

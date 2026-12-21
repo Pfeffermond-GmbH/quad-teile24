@@ -27,6 +27,9 @@ class ElasticsearchIndexInstaller
         $this->eventDispatcher = $eventDispatcher;
     }
 
+    /**
+     * @param string[] $entities
+     */
     public function installElasticsearchIndices(array $entities): void
     {
         if (!EntityDefinitionQueryHelper::tableExists($this->db, 'admin_elasticsearch_index_task')) {

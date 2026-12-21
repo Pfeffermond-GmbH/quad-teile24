@@ -1,0 +1,79 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$path of function dirname expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Client/Controller/ClientController.unit.php
+
+		-
+			message: '#^Cannot access offset ''request'' on Psr\\Http\\Message\\RequestInterface\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/ClientIdMetadataDocument/CimdMetadataFetcher.unit.php
+
+		-
+			message: '#^Property Pickware\\OAuthBundle\\ClientIdMetadataDocument\\CimdMetadataFetcherTest\:\:\$sentRequests \(list\<Psr\\Http\\Message\\RequestInterface\>\) does not accept array\|ArrayAccess\<int, array\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: src/ClientIdMetadataDocument/CimdMetadataFetcher.unit.php
+
+		-
+			message: '#^Parameter \#1 \$identifier of method Pickware\\OAuthBundle\\OAuth\\PickwareOAuthAccessToken\:\:setUserIdentifier\(\) expects non\-empty\-string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/OAuth/PickwareOAuthAccessToken.php
+
+		-
+			message: '#^Parameter \#1 \$issuer of method Lcobucci\\JWT\\Builder\:\:issuedBy\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/OAuth/PickwareOAuthAccessToken.php
+
+		-
+			message: '#^Parameter \#1 \$subject of method Lcobucci\\JWT\\Builder\:\:relatedTo\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/OAuth/PickwareOAuthAccessToken.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$audiences of method Lcobucci\\JWT\\Builder\:\:permittedFor\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/OAuth/PickwareOAuthAccessToken.php
+
+		-
+			message: '#^Parameter \#1 \$contents of static method Lcobucci\\JWT\\Signer\\Key\\InMemory\:\:plainText\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/OAuth/PickwareOAuthAccessToken.unit.php
+
+		-
+			message: '#^Parameter \#1 \$identifier of method Pickware\\OAuthBundle\\OAuth\\PickwareOAuthScope\:\:setIdentifier\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/OAuth/PickwareOAuthAccessToken.unit.php
+
+		-
+			message: '#^Parameter \#1 \$jwt of method Lcobucci\\JWT\\Parser\:\:parse\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/OAuth/PickwareOAuthAccessToken.unit.php
+
+		-
+			message: '#^Parameter \#1 \$jwt of method Lcobucci\\JWT\\Parser\:\:parse\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/OAuth/PickwareOAuthAccessTokenRepository.unit.php
+
+		-
+			message: '#^Cannot access offset ''key'' on array\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: src/OAuth/PickwareOAuthAccessTokenShopwareCompatibility.unit.php
+
+		-
+			message: '#^Parameter \#1 \$identifier of method Pickware\\OAuthBundle\\OAuth\\PickwareOAuthScope\:\:setIdentifier\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/OAuth/PickwareOAuthScopeRepository.php

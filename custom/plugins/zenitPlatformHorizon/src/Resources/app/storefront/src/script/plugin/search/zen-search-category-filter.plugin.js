@@ -116,7 +116,7 @@ export default class ZenSearchCategoryFilterPlugin extends window.PluginBaseClas
             button.addEventListener('click', this._onClickButton.bind(this, button));
         });
 
-        this._searchWidgetPlugin.$emitter.subscribe('afterSuggest', this._updateAllResultsBtn.bind(this));
+        this._searchWidgetPlugin.$emitter.subscribe('afterSuggest.ZenSearchCategoryFilterPlugin', this._updateAllResultsBtn.bind(this));
     }
 
     _onClickButton(button) {

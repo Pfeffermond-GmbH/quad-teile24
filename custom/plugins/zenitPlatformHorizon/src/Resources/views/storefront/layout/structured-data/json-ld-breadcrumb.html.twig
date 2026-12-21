@@ -1,0 +1,59 @@
+{% sw_extends '@Storefront/storefront/layout/structured-data/json-ld-breadcrumb.html.twig' %}
+
+{% set breadcrumbsHome = theme_config('zen-breadcrumbs-home') %}
+
+{# shopware-block: b727133c2c905ab99acb05d6343680069e559e7deeaaff6685583fa736ec4c53@v6.7.16.0 #}
+{% block layout_structured_data_breadcrumb %}
+    {# ... @zenit - add home as listItem #}
+    {% if breadcrumbsHome %}
+        {% if not (getAllFeatures()['BREADCRUMB_REWORK']|default(false) === true and feature('BREADCRUMB_REWORK')) %}
+            {% if category is defined and category %}
+                {% set breadcrumbItems = sw_breadcrumb_full(category, context) %}
+            {% elseif categoryId is defined and categoryId %}
+                {% set breadcrumbItems = sw_breadcrumb_full_by_id(categoryId, context) %}
+            {% endif %}
+        {% endif %}
+
+        {% if breadcrumbItems is defined and breadcrumbItems|length > 0 %}
+            {% set itemListElement = [{
+                '@type': 'ListItem',
+                position: 1,
+                name: context.salesChannel.translated.homeName|default('general.homeLink'|trans)|striptags,
+                item: url('frontend.home.page')
+            }] %}
+
+            {% for breadcrumbCategory in breadcrumbItems %}
+                {% if getAllFeatures()['BREADCRUMB_REWORK']|default(false) === true and feature('BREADCRUMB_REWORK') %}
+                    {% set listItem = {
+                        '@type': 'ListItem',
+                        position: loop.index + 1,
+                        name: breadcrumbCategory.name
+                    } %}
+                    {% if breadcrumbCategory.type !== 'folder' %}
+                        {% set listItem = listItem|merge({item: seoUrl('frontend.navigation.page', { navigationId: breadcrumbCategory.categoryId })}) %}
+                    {% endif %}
+                {% else %}
+                    {% set listItem = {
+                        '@type': 'ListItem',
+                        position: loop.index + 1,
+                        name: breadcrumbCategory.translated.name
+                    } %}
+                    {% if breadcrumbCategory.seoUrl %}
+                        {% set listItem = listItem|merge({item: breadcrumbCategory.seoUrl}) %}
+                    {% endif %}
+                {% endif %}
+                {% set itemListElement = itemListElement|merge([listItem]) %}
+            {% endfor %}
+
+            {% set breadcrumbData = {
+                '@context': 'https://schema.org',
+                '@type': 'BreadcrumbList',
+                itemListElement: itemListElement
+            } %}
+
+            {{ sw_block('layout_structured_data_breadcrumb_script') }}
+        {% endif %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

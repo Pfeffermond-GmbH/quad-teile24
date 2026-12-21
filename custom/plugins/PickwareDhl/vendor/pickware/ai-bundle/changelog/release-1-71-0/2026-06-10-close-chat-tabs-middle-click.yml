@@ -1,0 +1,10 @@
+id: b55b1be373674806b990d71eec6f425d
+version_upgrade: minor
+title:
+  de: Chat-Tabs per Mittelklick schließen
+  en: Close chat tabs with middle click
+message:
+  de: Chat-Tabs können jetzt per Mittelklick geschlossen werden.
+  en: Chat tabs can now be closed with middle click.
+modules:
+  - pickware-ai

@@ -1,0 +1,10 @@
+id: 068bfdb88cba4338b4566840c0b42533
+version_upgrade: patch
+message:
+  de: Kann der Pickware AI Chat die Artikel einer Bestellung nicht ändern, nennt er jetzt den Grund, etwa einen im Verkaufskanal nicht sichtbaren Artikel.
+  en: If the Pickware AI chat cannot change the products of an order, it now names the reason, such as a product not visible in the sales channel.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17575
+origin: ai-bundle 1.162.0

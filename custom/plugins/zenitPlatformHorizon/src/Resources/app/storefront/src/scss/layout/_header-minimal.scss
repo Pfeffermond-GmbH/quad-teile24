@@ -107,10 +107,10 @@
 
     @if $zen-shop-navigation-border == 1 {
         @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
-            box-shadow: 0 0 0 0 $zen-shop-navigation-bg;
+            @include zen-grow-shadow-base($zen-shop-navigation-bg);
         }
     } @else {
-        box-shadow: 0 0 0 0 $zen-shop-navigation-bg;
+        @include zen-grow-shadow-base($zen-shop-navigation-bg);
     }
 
     &:focus-visible {
@@ -121,10 +121,10 @@
     &:active {
         @if $zen-shop-navigation-border == 1 {
             @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
-                box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+                @include zen-grow-shadow($zen-shop-navigation-hover-bg);
             }
         } @else {
-            box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+            @include zen-grow-shadow($zen-shop-navigation-hover-bg);
         }
     }
 }

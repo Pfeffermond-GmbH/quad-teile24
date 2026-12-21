@@ -34,13 +34,26 @@ export default class ZenContentLinearPlugin extends window.PluginBaseClass {
          * string of allowed viewports
          * array would be merged, but default value should be overwritten
          */
-        viewports: '["LG", "XL", "XXL"]'
+        viewports: '["LG", "XL", "XXL"]',
+
+        /**
+         * Element type used for the generated headline.
+         * In most cases, the content already contains its own heading,
+         * so a `div` is used by default to avoid invalid or redundant heading markup.
+         * This value can be overridden in Twig, for example to use `h2` or `h3`.
+         */
+        elementType: 'div'
     };
 
     init() {
-        this._productDetailTabs = this.el.querySelectorAll(this.options.tabSelector);
+        const opts = this.options;
 
-        if (!this._productDetailTabs) return;
+        this._productDetailTabs = this.el.querySelectorAll(opts.tabSelector);
+
+        if (this._productDetailTabs.length === 0) return;
+
+        // convert the string to array
+        this._allowedViewports = Array.isArray(opts.viewports) ? opts.viewports : JSON.parse(opts.viewports || "[]");
 
         this._onViewportHasChanged();
         this._registerEvents();
@@ -78,7 +91,8 @@ export default class ZenContentLinearPlugin extends window.PluginBaseClass {
      */
     _onViewportHasChanged() {
         const opts = this.options;
-        if (this._isInAllowedViewports(opts.viewports)) {
+
+        if (this._isInAllowedViewports(this._allowedViewports)) {
             // Initialises the template by adding headlines
             if (opts.headlines) {
                 this.initTemplate('create');
@@ -94,6 +108,8 @@ export default class ZenContentLinearPlugin extends window.PluginBaseClass {
     }
 
     _setHeadlines(tab) {
+        const opts = this.options;
+
         if (tab.getAttribute('aria-controls').includes('review-tab-') && !tab.id) {
             tab.id = this._reviewTabNavId;
         }
@@ -117,20 +133,16 @@ export default class ZenContentLinearPlugin extends window.PluginBaseClass {
         const selector = `.product-detail-${tab.id}-title`;
         let headline = this.el.querySelector(selector)
 
-        if (headline) {
-            this._reviewTabNavId = tab.id;
-            tab.removeAttribute('id');
-            return;
-        }
+        if (headline) return;
 
         const tabTarget = tab.getAttribute('href');
         const target = document.querySelector(tabTarget);
-        const html = `<h2 class="product-detail-tab-title product-detail-${tab.id}-title">${content}</h2>`;
+        const html = `<${opts.elementType} class="product-detail-tab-title product-detail-${tab.id}-title js-content-linear h2">${content}</${opts.elementType}>`;
 
         target.insertAdjacentHTML('beforebegin', html);
         this.$emitter.publish('onSetHeadlines');
 
-        //get headline again because it didn't exist yet
+        // get headline again because it didn't exist yet
         headline = this.el.querySelector(selector)
 
         //id should be removed from hidden tab-navigation and set to review section to ensure that the page can scroll to it
@@ -143,14 +155,14 @@ export default class ZenContentLinearPlugin extends window.PluginBaseClass {
     }
 
     _removeHeadlines(tab) {
-        //id needs to be set due to previous removal
+        // id needs to be set due to previous removal
         if (tab.getAttribute('aria-controls')?.includes('review-tab-') && !tab.id) {
             tab.setAttribute('id', this._reviewTabNavId);
         }
 
         if (this.options.hasDescriptionTitle === true && tab.id === 'description-tab') return;
 
-        const selector = `.product-detail-${tab.id}-title`;
+        const selector = `.product-detail-${tab.id}-title.js-content-linear`;
         const headline = this.el.querySelector(selector)
 
         if (!headline) return;

@@ -10,6 +10,7 @@
             decorates="Shopware\Core\Framework\Api\Controller\ApiController"
         >
             <argument type="service" id=".inner" />
+            <argument type="service" id="Shopware\Core\Framework\DataAbstractionLayer\DefinitionInstanceRegistry" />
         </service>
     </services>
 </container>

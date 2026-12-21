@@ -20,6 +20,9 @@ class TechnicalNameToIdConverter
         $this->entityIdResolver = $entityIdResolver;
     }
 
+    /**
+     * @param array<string, mixed> $orderPayload
+     */
     public function convertTechnicalNamesToIdsInOrderPayload(array &$orderPayload): void
     {
         if (isset($orderPayload['stateMachineState']['technicalName'])) {
@@ -52,6 +55,9 @@ class TechnicalNameToIdConverter
         unset($orderTransactionPayload);
     }
 
+    /**
+     * @param array<string, mixed> $orderDeliveryPayload
+     */
     public function convertTechnicalNamesToIdsInOrderDeliveryPayload(array &$orderDeliveryPayload): void
     {
         if (isset($orderDeliveryPayload['stateMachineState']['technicalName'])) {
@@ -76,6 +82,9 @@ class TechnicalNameToIdConverter
         }
     }
 
+    /**
+     * @param array<string, mixed> $orderTransactionPayload
+     */
     public function convertTechnicalNamesToIdsInOrderTransactionPayload(array &$orderTransactionPayload): void
     {
         if (isset($orderTransactionPayload['stateMachineState']['technicalName'])) {

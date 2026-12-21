@@ -1,0 +1,33 @@
+{% block zen_element_tabs %}
+    {% set settings = tabSettings ?? {} %}
+    {% set tabStyle = (settings.tabStyle ?? null) in ['underline', 'pills'] ? settings.tabStyle : 'underline' %}
+    {% set tabAlign = (settings.tabAlign ?? null) in ['flex-start', 'center', 'flex-end'] ? settings.tabAlign : 'flex-start' %}
+    {% set idPrefix = 'zen-tabs-' ~ element.blockId %}
+
+    {% if tabs is defined and tabs|length > 0 %}
+        <div class="cms-element-{{ element.type }} is-style-{{ tabStyle }} {{ settings.customClasses ?? '' }}">
+            {% block zen_element_tabs_list %}
+                <div class="cms-tabs-list"
+                     role="tablist"
+                     style="justify-content: {{ tabAlign }};">
+                    {% for tab in tabs %}
+                        {% block zen_element_tabs_tab %}
+                            {# ... @zenit - bootstrap tab #}
+                            <button type="button"
+                                    id="{{ idPrefix }}-tab-{{ tab.id }}"
+                                    class="cms-tabs-tab{% if loop.first %} active{% endif %}"
+                                    role="tab"
+                                    aria-selected="{{ loop.first ? 'true' : 'false' }}"
+                                    aria-controls="{{ idPrefix }}-panel-{{ tab.id }}"
+                                    tabindex="{{ loop.first ? '0' : '-1' }}"
+                                    data-bs-toggle="tab"
+                                    data-bs-target="#{{ idPrefix }}-panel-{{ tab.id }}">
+                                {{ tab.title ?: loop.index }}
+                            </button>
+                        {% endblock %}
+                    {% endfor %}
+                </div>
+            {% endblock %}
+        </div>
+    {% endif %}
+{% endblock %}

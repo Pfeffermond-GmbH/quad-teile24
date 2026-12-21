@@ -57,10 +57,11 @@ class VenmoOrderBuilder extends AbstractOrderBuilder
 
         $salesChannel = $order->getSalesChannel();
         \assert($salesChannel !== null);
-        $experienceContext = $this->createExperienceContext($order, $salesChannel, $context, $paymentTransaction);
+        /** @phpstan-ignore method.deprecated */
+        $experienceContext = $this->createExperienceContext($order, $salesChannel, $context, $paymentTransaction, new RequestDataBag($request->request->all()));
         $venmo->setExperienceContext($experienceContext);
 
-        if (!$request->attributes->getBoolean(self::PRELIMINARY_ATTRIBUTE) && $token = $this->vaultTokenService->getAvailableToken($paymentTransaction, $orderTransaction, $order, $context)) {
+        if (!$request->attributes->getBoolean(self::PRELIMINARY_ATTRIBUTE) && $token = $this->vaultTokenService->getTokenForPayment($paymentTransaction, $orderTransaction, $order, $context, $this->isRecurringOrder($request))) {
             $venmo->setVaultId($token->getToken());
         } else {
             $customer = $order->getOrderCustomer();
@@ -71,11 +72,7 @@ class VenmoOrderBuilder extends AbstractOrderBuilder
             $venmo->setEmailAddress($customer->getEmail());
         }
 
-        if ($this->vaultTokenService->getSubscription($paymentTransaction)) {
-            $this->vaultTokenService->requestVaulting($venmo);
-        }
-
-        if ($request->request->getBoolean(VaultTokenService::REQUEST_CREATE_VAULT)) {
+        if ($this->vaultTokenService->shouldRequestVaulting(bag: $request->request, paymentTransaction: $paymentTransaction)) {
             $this->vaultTokenService->requestVaulting($venmo);
         }
     }
@@ -85,7 +82,8 @@ class VenmoOrderBuilder extends AbstractOrderBuilder
         $venmo = new Venmo();
         $paymentSource->setVenmo($venmo);
 
-        $venmo->setExperienceContext($this->createExperienceContext($cart, $salesChannelContext->getSalesChannel(), $salesChannelContext->getContext()));
+        /** @phpstan-ignore method.deprecated */
+        $venmo->setExperienceContext($this->createExperienceContext($cart, $salesChannelContext->getSalesChannel(), $salesChannelContext->getContext(), null, $requestDataBag));
 
         $customer = $salesChannelContext->getCustomer();
         if ($customer === null) {
@@ -94,11 +92,7 @@ class VenmoOrderBuilder extends AbstractOrderBuilder
 
         $venmo->setEmailAddress($customer->getEmail());
 
-        if ($salesChannelContext->hasExtension('subscription')) {
-            $this->vaultTokenService->requestVaulting($venmo);
-        }
-
-        if ($requestDataBag->getBoolean(VaultTokenService::REQUEST_CREATE_VAULT)) {
+        if ($this->vaultTokenService->shouldRequestVaulting($salesChannelContext, $requestDataBag)) {
             $this->vaultTokenService->requestVaulting($venmo);
         }
     }

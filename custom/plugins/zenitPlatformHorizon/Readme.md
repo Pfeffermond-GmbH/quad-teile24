@@ -1,4 +1,4 @@
-#Licenses & Credits
+# Licenses & Credits
 ## Google Fonts - [Attribution](https://fonts.google.com/attribution)
 
 - Catamaran - SIL Open Font License, 1.1 - Copyright 2020 The Catamaran Project Authors (https://github.com/VanillaandCream/Catamaran-Tamil)
@@ -28,6 +28,7 @@
 - Fluent Icons - Open Source - Copyright Colton Griffith (https://github.com/coltongriffith/fluenticons)
 - Heroic Icons - MIT License (MIT) - Copyright (c) 2020 Refactoring UI Inc. (https://github.com/tailwindlabs/heroicons/blob/master/LICENSE)
 - Iconic Icons - "do wtf you want with" pixel-perfect icons
+- Iconly Icons - MIT License (MIT) - Copyright Junior Garcia (https://github.com/jrgarciadev/react-iconly), based on Iconly by piqo design
 - Ionicons - MIT License MIT) - Copyright @ 2022 2015-present Ionic (https://github.com/ionic-team/ionicons/blob/main/LICENSE)
 - Material Icons - Apache License 2.0 - Copyright Google (https://design.google/)
 - Simple Line Icons - MIT License (MIT) - Copyright 2016 Sabbir Ahmed & All Contributors (https://github.com/thesabbir/simple-line-icons)

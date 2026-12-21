@@ -1,0 +1,11 @@
+id: efbf3565319e448c9ebf54dd0a4d5d32
+version_upgrade: minor
+title:
+  de: Unterhaltungsverlauf für Pickware AI
+  en: Conversation history for Pickware AI
+message:
+  de: Es ist jetzt möglich, frühere Unterhaltungen mit Pickware AI über den Verlauf in der Seitenleiste erneut zu öffnen oder zu löschen. Unterhaltungen werden bis zu 90 Tage gespeichert.
+  en: It is now possible to reopen or delete earlier Pickware AI conversations from the history in the sidebar. Conversations are stored for up to 90 days.
+modules:
+  - pickware-ai
+origin: ai-bundle 1.149.0

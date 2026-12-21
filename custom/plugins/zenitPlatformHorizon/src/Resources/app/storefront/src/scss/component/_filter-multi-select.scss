@@ -5,6 +5,10 @@
         }
     }
 
+    .filter-multi-select-item:hover {
+        color: inherit;
+    }
+
     &.disabled {
         opacity: 0.5;
 

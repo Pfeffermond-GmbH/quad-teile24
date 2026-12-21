@@ -25,6 +25,9 @@ class UniqueIndexExceptionHandler implements ExceptionHandlerInterface
      */
     private array $uniqueIndexExceptionMappings;
 
+    /**
+     * @param list<UniqueIndexExceptionMapping> $uniqueIndexExceptionMappings
+     */
     public function __construct(array $uniqueIndexExceptionMappings)
     {
         $this->uniqueIndexExceptionMappings = $uniqueIndexExceptionMappings;

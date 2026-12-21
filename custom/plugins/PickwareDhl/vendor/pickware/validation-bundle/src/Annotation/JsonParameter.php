@@ -29,6 +29,8 @@ class JsonParameter extends ValueResolver
         /** @var Constraint[] */
         public readonly array $validations = [],
         string $resolver = JsonRequestValueResolver::class,
+        // Why any value is acceptable, what prevents its misuse and which test proves that.
+        public readonly ?string $unconstrainedBecause = null,
     ) {
         parent::__construct($resolver);
     }

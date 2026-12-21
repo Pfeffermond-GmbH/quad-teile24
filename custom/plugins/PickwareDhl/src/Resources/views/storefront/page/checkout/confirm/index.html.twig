@@ -80,12 +80,14 @@
                 </div>
 
                 <div class="card-actions">
+                    {% set pickwareDhlSalesChannelBaseUrl = app.request.attributes.get('sw-sales-channel-base-url') %}
                     {% set pseudoModalOptions = {
-                        url: path('pickware-dhl.frontend.preferred-delivery.page'),
-                        zipCode: context.shippingLocation.address.zipCode
+                        url: pickwareDhlSalesChannelBaseUrl ~ path('pickware-dhl.frontend.preferred-delivery.page'),
+                        zipCode: context.shippingLocation.address.zipCode,
+                        street: context.shippingLocation.address.street
                     } %}
 
-                    <button href="{{ path('pickware-dhl.frontend.preferred-delivery.page', {'zipCode': context.shippingLocation.address.zipCode}) }}"
+                    <button href="{{ pickwareDhlSalesChannelBaseUrl ~ path('pickware-dhl.frontend.preferred-delivery.page', {'zipCode': context.shippingLocation.address.zipCode, 'street': context.shippingLocation.address.street}) }}"
                        title="{{ "pickware-dhl.preferred-delivery.storefront.configure"|trans }}"
                        class="btn btn-outline-primary"
                        data-pickware-storefront-pseudo-modal

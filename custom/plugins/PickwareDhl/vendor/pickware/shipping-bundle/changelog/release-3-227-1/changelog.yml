@@ -1,0 +1,12 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.227.1
+released-at: '2026-11-04'
+entries:
+  - id: 794cb9f86424480f975c39cb452f6dcc
+    version_upgrade: patch
+    message:
+      de: Tagesabschlüsse lassen sich nur noch für Versanddienstleister erstellen, die vollständig eingerichtet sind.
+      en: End-of-day reports can only be created for carriers that are completely configured.
+    modules:
+      - shipping-labels

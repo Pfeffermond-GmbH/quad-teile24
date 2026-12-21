@@ -14,8 +14,10 @@ namespace Pickware\PickwareDhl\Api;
 use GuzzleHttp\Client;
 use GuzzleHttp\HandlerStack;
 use Pickware\HttpUtils\Sanitizer\HttpSanitizing;
+use Pickware\ShippingBundle\Authentication\OAuthBodySanitizer;
 use Pickware\ShippingBundle\Http\HttpLogger;
 use Pickware\ShippingBundle\Rest\BadResponseExceptionHandlingMiddleware;
+use Pickware\ShippingBundle\Rest\ConnectExceptionHandlingMiddleware;
 use Pickware\ShippingBundle\Rest\GuzzleLoggerMiddleware;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -37,6 +39,9 @@ class DhlParcelOAuthApiClientFactory
             $this->dhlRequestLogger,
             new HttpSanitizing(new OAuthBodySanitizer()),
         )));
+        $handlerStack->unshift(new ConnectExceptionHandlingMiddleware(
+            DhlApiClientException::fromConnectException(...),
+        ));
         $handlerStack->unshift(new BadResponseExceptionHandlingMiddleware(
             DhlApiClientException::fromClientException(...),
             DhlApiClientException::fromServerException(...),
@@ -48,6 +53,9 @@ class DhlParcelOAuthApiClientFactory
         ]);
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     protected function createRestClient(array $config): Client
     {
         return new Client($config);

@@ -1,0 +1,22 @@
+{
+    "zen-theme-horizon-changelog": {
+        "general": {
+            "menuItem": "Changelog",
+            "description": "Changelog"
+        },
+        "intro": {
+            "title": "Changelog",
+            "text": "Features and optimizations of your current version."
+        },
+        "empty": "The changelog could not be loaded.",
+        "groups": {
+            "feature": "Features",
+            "optimization": "Optimizations",
+            "bugfix": "Bugfixes",
+            "compatibility": "Compatibility",
+            "accessibility": "Accessibility",
+            "breaking": "Breaking changes",
+            "info": "Info"
+        }
+    }
+}

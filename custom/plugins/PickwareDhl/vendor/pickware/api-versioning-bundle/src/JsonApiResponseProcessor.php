@@ -22,9 +22,10 @@ class JsonApiResponseProcessor
      * a given type to a callable function. If the content type is not 'application/vnd.api+json' or cannot be decoded,
      * it returns an empty array.
      *
-     * @param string $content The content of the response
+     * @param mixed $content The decoded content of the response, as returned by parseContent()
      * @param string $type The type of entity to be modified
      * @param callable $mapContent The mapping to be applied. Should have one argument of type array and should return an array with 'key' and 'values' keys. I.e. `function (array $jsonContent): array`
+     * @return array<int|string, array<mixed>>
      */
     public static function groupValuesOfJsonApiContentForType(mixed $content, string $type, callable $mapContent): array
     {
@@ -68,6 +69,9 @@ class JsonApiResponseProcessor
         }
     }
 
+    /**
+     * @return list<array<string, mixed>>
+     */
     public static function getElements(mixed &$content, string $type): array
     {
         $elements = [];

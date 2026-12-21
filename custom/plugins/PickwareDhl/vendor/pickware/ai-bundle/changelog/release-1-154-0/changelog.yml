@@ -1,0 +1,15 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.154.0
+released-at: '2026-10-05'
+entries:
+  - id: 93d18cec59d74510a734cc2affe1bc68
+    version_upgrade: minor
+    title:
+      de: Pickware AI Chat antwortet auch nach dem Schließen
+      en: Pickware AI chat answers even after closing
+    message:
+      de: Der Pickware AI Chat beantwortet deine Anfrage auch dann zu Ende, wenn du die Seitenleiste schließt oder die Seite neu lädst. Öffnest du den Chat aus dem Verlauf, während er noch arbeitet, zeigt er die Antwort, sobald sie fertig ist.
+      en: The Pickware AI chat finishes answering your request even when you close the sidebar or reload the page. If you open the chat from the history while it is still working, it shows the answer as soon as it is finished.
+    modules:
+      - pickware-ai

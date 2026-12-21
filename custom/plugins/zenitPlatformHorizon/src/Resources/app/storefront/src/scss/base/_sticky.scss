@@ -8,7 +8,8 @@ Contains the sticky styles added by Sticky Plugin
     --#{$zen-prefix}sticky-header-height: 0px;
     --#{$zen-prefix}main-navigation-height: 0px;
     --#{$zen-prefix}top-bar-height: 0px;
-    --#{$zen-prefix}sticky-offset: #{remToPx($spacer-lg)};
+    // align with the actual padding-top of the surrounding cms-block-container, falling back to the default spacing
+    --#{$zen-prefix}sticky-offset: var(--#{$zen-prefix}block-container-padding-top, #{remToPx($spacer-lg)});
 
     // if the header is sticky, the variables should change its value
     .js-header-sticky ~ .content-main & {
@@ -98,6 +99,11 @@ Contains the sticky styles added by Sticky Plugin
             scrollbar-width: thin;
             z-index: 1;
             padding-bottom: $spacer-xl;
+            scrollbar-gutter: stable;
+
+            > .cms-block {
+                margin-right: calc(var(--zen-scrollbar-thin-width) * -1); // remove scrollbar gutter
+            }
 
             .js-top-bar-open &,
             .is-tb-default & {

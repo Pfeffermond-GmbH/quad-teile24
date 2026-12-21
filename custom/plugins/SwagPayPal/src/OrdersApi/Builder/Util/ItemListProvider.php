@@ -14,7 +14,9 @@ use Shopware\Core\Checkout\Cart\Price\Struct\CalculatedPrice;
 use Shopware\Core\Checkout\Cart\Price\Struct\CartPrice;
 use Shopware\Core\Checkout\Order\Aggregate\OrderLineItem\OrderLineItemEntity;
 use Shopware\Core\Checkout\Order\OrderEntity;
+use Shopware\Core\Content\Product\ProductDefinition;
 use Shopware\Core\Content\Product\State;
+use Shopware\Core\Framework\Feature;
 use Shopware\Core\Framework\Log\Package;
 use Shopware\Core\System\Currency\CurrencyEntity;
 use Shopware\PayPalSDK\Struct\V2\Common\Money;
@@ -23,12 +25,15 @@ use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\Item;
 use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\ItemCollection;
 use Swag\PayPal\OrdersApi\Builder\Event\PayPalV2ItemFromCartEvent;
 use Swag\PayPal\OrdersApi\Builder\Event\PayPalV2ItemFromOrderEvent;
+use Swag\PayPal\Util\Log\Log;
 use Swag\PayPal\Util\PriceFormatter;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 #[Package('checkout')]
 class ItemListProvider
 {
+    private const WHITESPACE_PATTERN = '/[\s\x{0085}\x{2028}\x{2029}]+/u';
+
     /**
      * @internal
      */
@@ -55,7 +60,19 @@ class ItemListProvider
             $item = new Item();
             $this->setName($lineItem, $item);
             $this->setSku($lineItem, $item);
-            $item->setCategory(\in_array(State::IS_DOWNLOAD, $lineItem->getStates(), true) ? Item::CATEGORY_DIGITAL_GOODS : Item::CATEGORY_PHYSICAL_GOODS);
+
+            /** @deprecated tag:v11.0.0 - state will be removed without replacement */
+            /** @phpstan-ignore classConstant.deprecatedClass, method.deprecated */
+            $category = \in_array(State::IS_DOWNLOAD, $lineItem->getStates(), true) ? Item::CATEGORY_DIGITAL_GOODS : Item::CATEGORY_PHYSICAL_GOODS;
+            if (
+                Feature::isActive('v6.8.0.0')
+                && \defined(ProductDefinition::class . '::TYPE_DIGITAL')
+                && \method_exists($lineItem, 'getPayloadValue') // @phpstan-ignore function.alreadyNarrowedType
+            ) {
+                $category = $lineItem->getPayloadValue('productType') === ProductDefinition::TYPE_DIGITAL ? Item::CATEGORY_DIGITAL_GOODS : Item::CATEGORY_PHYSICAL_GOODS;
+            }
+
+            $item->setCategory($category);
             $this->buildPriceData($lineItem, $item, $currencyCode, $isNet);
 
             $event = new PayPalV2ItemFromOrderEvent($item, $lineItem);
@@ -77,7 +94,16 @@ class ItemListProvider
             $item = new Item();
             $this->setName($lineItem, $item);
             $this->setSku($lineItem, $item);
-            $item->setCategory(\in_array(State::IS_DOWNLOAD, $lineItem->getStates(), true) ? Item::CATEGORY_DIGITAL_GOODS : Item::CATEGORY_PHYSICAL_GOODS);
+
+            /** @deprecated tag:v11.0.0 - state will be removed without replacement */
+            /** @phpstan-ignore classConstant.deprecatedClass, method.deprecated */
+            $category = \in_array(State::IS_DOWNLOAD, $lineItem->getStates(), true) ? Item::CATEGORY_DIGITAL_GOODS : Item::CATEGORY_PHYSICAL_GOODS;
+            if (Feature::isActive('v6.8.0.0') && \defined(ProductDefinition::class . '::TYPE_DIGITAL')) {
+                /** @deprecated tag:v11.0.0 - reason:return-type-change - will use "strong" return type `mixed` */
+                $category = $lineItem->getPayloadValue('productType') === ProductDefinition::TYPE_DIGITAL ? Item::CATEGORY_DIGITAL_GOODS : Item::CATEGORY_PHYSICAL_GOODS;
+            }
+
+            $item->setCategory($category);
             $this->buildPriceData($lineItem, $item, $currencyCode, $isNet);
 
             $event = new PayPalV2ItemFromCartEvent($item, $lineItem);
@@ -92,11 +118,12 @@ class ItemListProvider
     private function setName(OrderLineItemEntity|LineItem $lineItem, Item $item): void
     {
         $label = $lineItem->getLabel() ?? '';
+        $label = \trim(\preg_replace(self::WHITESPACE_PATTERN, ' ', $label) ?? $label);
 
         try {
             $item->setName($label);
         } catch (\LengthException $e) {
-            $this->logger->warning($e->getMessage(), ['lineItem' => $lineItem]);
+            $this->logger->debug('Shortened the item name of line item {lineItemId} to PayPal\'s maximum length', Log::context(lineItemId: $lineItem->getId()));
             $item->setName(\mb_substr($label, 0, Item::MAX_LENGTH_NAME));
         }
     }
@@ -113,7 +140,7 @@ class ItemListProvider
         try {
             $item->setSku($productNumber);
         } catch (\LengthException $e) {
-            $this->logger->warning($e->getMessage(), ['lineItem' => $lineItem]);
+            $this->logger->debug('Shortened the SKU of line item {lineItemId} to PayPal\'s maximum length', Log::context(lineItemId: $lineItem->getId()));
             $item->setSku(\mb_substr($productNumber, 0, Item::MAX_LENGTH_SKU));
         }
     }

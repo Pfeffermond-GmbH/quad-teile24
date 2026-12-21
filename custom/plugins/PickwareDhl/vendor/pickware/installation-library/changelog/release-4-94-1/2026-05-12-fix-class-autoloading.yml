@@ -1,0 +1,8 @@
+id: b47eab2d68fd4c96872ca7f321456b33
+version_upgrade: patch
+message:
+  de: Das Pluginupdate funktioniert nun wieder.
+  en: The plugin update works again.
+modules:
+  - general
+origin: dal-bundle 5.82.1

@@ -11,7 +11,9 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Carrier\Model\Subscriber;
 
+use Pickware\ShippingBundle\Carrier\Capabilities\OrderDocumentTransmissionCapability;
 use Pickware\ShippingBundle\Carrier\CarrierAdapterRegistry;
+use Pickware\ShippingBundle\Carrier\Model\CarrierEntity;
 use Pickware\ShippingBundle\Carrier\Model\CarrierEvents;
 use Shopware\Core\Framework\DataAbstractionLayer\Event\EntityLoadedEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -33,6 +35,9 @@ class CarrierEntitySubscriber implements EventSubscriberInterface
         ];
     }
 
+    /**
+     * @param EntityLoadedEvent<CarrierEntity> $event
+     */
     public function onEntityLoaded(EntityLoadedEvent $event): void
     {
         foreach ($event->getEntities() as $carrier) {
@@ -46,11 +51,15 @@ class CarrierEntitySubscriber implements EventSubscriberInterface
                 $carrier->assign([
                     'active' => true,
                     'capabilities' => $adapter->getCapabilities(),
+                    'maxCustomerReferenceLength' => $adapter->getMaxCustomerReferenceLength(),
+                    'transmittableOrderDocumentTypeTechnicalNames' => $adapter instanceof OrderDocumentTransmissionCapability ? $adapter->getTransmittableOrderDocumentTypeTechnicalNames() : [],
                 ]);
             } else {
                 $carrier->assign([
                     'active' => false,
                     'capabilities' => null,
+                    'maxCustomerReferenceLength' => null,
+                    'transmittableOrderDocumentTypeTechnicalNames' => null,
                 ]);
             }
         }

@@ -28,8 +28,10 @@ Component.register('sw-cms-block-zen-grid-6-3-3', {
                 $parent = $parent.$parent;
             }
 
-            if ($parent.block.customFields && $parent.block.customFields.zenit_grid_gap) {
-                return {gridGap: $parent.block.customFields.zenit_grid_gap}
+            const gap = $parent.block.customFields?.zen_cms_block_config?.grid?.gap;
+
+            if (gap) {
+                return { gridGap: gap };
             }
         }
     }

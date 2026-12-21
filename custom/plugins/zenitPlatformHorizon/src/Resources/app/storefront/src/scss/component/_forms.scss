@@ -20,7 +20,7 @@ https://getbootstrap.com/docs/4.3/components/forms/
     }
 }
 
-input {// increase priority level
+input { // increase priority level
     &.form-control {
         height: auto; // needed, because some extension define a fix height for forms.
     }
@@ -56,6 +56,28 @@ input {// increase priority level
 
     &:disabled {
         cursor: not-allowed;
+
+        @if $zen-layout-forms-style == "underlined" {
+            // we need an disabled indicator for underlined form fields without floating labels
+            // with floating labels the background will be set to transparent, because the label indicates disabled state
+            background-color: rgba($gray-400, .25);
+        } @else {
+            background-color: $input-disabled-bg;
+        }
+
+        ~ .input-group-text {
+            color: $input-disabled-color;
+            border-color: $input-disabled-border-color;
+            opacity: 1; // iOS fix for unreadable disabled content; see https://github.com/twbs/bootstrap/issues/11655.
+
+            @if $zen-layout-forms-style == "underlined" {
+                // we need an disabled indicator for underlined form fields without floating labels
+                // with floating labels the background will be set to transparent, because the label indicates disabled state
+                background-color: rgba($gray-400, .25);
+            } @else {
+                background-color: $input-disabled-bg;
+            }
+        }
     }
 }
 
@@ -70,6 +92,15 @@ input {// increase priority level
     border-color: $zen-input-border-color;
 }
 
+// set the background color for options directly in case of underline to avoid color issues on Windows
+@if $zen-layout-forms-style != "underlined" {
+    .form-select {
+        option {
+            background-color: $zen-input-focus-bg;
+        }
+    }
+}
+
 @if $zen-layout-forms-style != "underlined" and $zen-layout-input-radius == 100 {
     textarea {
         &.form-control {
@@ -80,202 +111,166 @@ input {// increase priority level
 
 // floating labels
 @if $zen-layout-forms-floating-labels == 1 {
-    .has-lbl-floating { // needed because older child-themes use `"scss": false` on `$zen-layout-forms-floating-labels`
-        .content-main,
-        .offcanvas,
-        .js-pseudo-modal {
-            $allowed-types-selector: 'input[type="range"], input[type="date"], input[type="datetime-local"], input[type="email"], input[type="month"], input[type="number"], input[type="password"], input[type="search"], input[type="tel"], input[type="text"], input[type="time"], input[type="url"], input[type="week"], select, textarea';
-            $forbidden-forms-selector: '.pickware-dhl-packstation-address-form .form-group, .pickware-dhl-post-office-address-form .form-group, .pickware-dhl-paketshop-address-form .form-group';
+    .has-lbl-floating :is(.content-main, .offcanvas, .js-pseudo-modal) {
+        $allowed-types-selector: 'input[type="range"], input[type="date"], input[type="datetime-local"], input[type="email"], input[type="month"], input[type="number"], input[type="password"], input[type="search"], input[type="tel"], input[type="text"], input[type="time"], input[type="url"], input[type="week"], input[type="shipping"], input[type="billing"], label + select, textarea';
+        $forbidden-forms-selector: '.pickware-dhl-packstation-address-form .form-group, .pickware-dhl-post-office-address-form .form-group, .pickware-dhl-paketshop-address-form .form-group, .swag-customized-products .form-group, .confirm-payment-shipping .form-group';
 
+        --#{$zen-prefix}input-color: #{$zen-input-color};
+        --#{$zen-prefix}input-placeholder-color: #{lighten($zen-input-color, 10%)};
+        --#{$zen-prefix}input-label-color: #{rgba($zen-input-color, 70%)};
+        --#{$zen-prefix}input-focus-color: #{$zen-input-focus-color};
+        --#{$zen-prefix}form-select-color: #{$form-select-color};
+
+        @if $zen-layout-forms-style == "underlined" {
             .cms-section-hero {
                 &.light-text {
-                    .cms-element-form {
-                        @if $zen-layout-forms-style == "underlined" {
-                            .form-group:not(.js-label-floating-prevent) {
-                                &:has(#{$allowed-types-selector}) {
-                                    label {
-                                        color: $zen-light-text-color;
-                                    }
+                    --#{$zen-prefix}input-color: #{$zen-light-text-color};
+                    --#{$zen-prefix}input-placeholder-color: #{lighten($zen-light-text-color, 10%)};
+                    --#{$zen-prefix}input-label-color: #{rgba($zen-light-text-color, 70%)};
+                    --#{$zen-prefix}input-focus-color: #{$zen-light-text-color};
+                    --#{$zen-prefix}form-select-color: #{$zen-light-text-color};
+                }
+                &.dark-text {
+                    --#{$zen-prefix}input-color: #{$sw-text-color};
+                    --#{$zen-prefix}input-placeholder-color: #{lighten($sw-text-color, 10%)};
+                    --#{$zen-prefix}input-label-color: #{rgba($sw-text-color, 70%)};
+                    --#{$zen-prefix}input-focus-color: #{$sw-text-color};
+                    --#{$zen-prefix}form-select-color: #{$sw-text-color};
+                }
+            }
+        }
 
-                                    &:has(label) {
-                                        input,
-                                        textarea {
-                                            &::placeholder {
-                                                color: transparent;
-                                            }
-                                        }
+        .form-group:not(:where(#{$forbidden-forms-selector})):has(#{$allowed-types-selector}) {
+            label {
+                position: absolute;
+                margin-bottom: 0;
+                pointer-events: none;
+                cursor: text;
+                transition: top .15s ease-in-out, left .15s ease-in-out, right .15s ease-in-out, font-size .15s ease-in-out;
+                line-height: $input-line-height;
+                @include font-size($input-font-size);
+                color: var(--#{$zen-prefix}input-placeholder-color);
+                font-weight: $zen-input-font-weight;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                z-index: 6;
 
-                                        select.form-select {
-                                            color: transparent;
+                // prevent iOS from zooming in on input fields
+                @include media-breakpoint-down(md) {
+                    font-size: max(1rem, $input-font-size);
+                }
 
-                                            option { //needed to fix a firefox issue where options are transparent when <select> is not focused while clicking
-                                                color: $zen-light-text-color;
+                @if $zen-layout-forms-style == "underlined" {
+                    top: $input-padding-y;
+                    left: $input-padding-x;
+                    right: $input-padding-x;
+                } @else {
+                    top: calc(#{$input-padding-y} + var(--#{$prefix}border-width));
+                    left: calc(#{$input-padding-x} + var(--#{$prefix}border-width));
+                    right: calc(#{$input-padding-x} + var(--#{$prefix}border-width));
+                }
+            }
 
-                                                &[disabled='disabled'] {
-                                                    color: $zen-light-text-color;
-                                                }
-                                            }
-                                        }
+            &[class~="col"],
+            &[class*="col-"] {
+                label {
+                    margin-inline: calc((var(--#{$prefix}gutter-x) * .5)); // ... margin is required in this case because (var(--#{$prefix}gutter-x) * 0.5) can cause the left/right calc values to evaluate to 0 in some scenarios. e.g. by row with `g-0` class
+                }
+            }
 
-                                        &.js-floated,
-                                        &.js-label-floating:has(:-webkit-autofill) {
-                                            label {
-                                                color: $zen-light-text-color;
-                                            }
+            &:has(label) {
+                position: relative;
 
-                                            select.form-select {
-                                                color: $zen-light-text-color;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
+                input,
+                textarea {
+                    &::placeholder {
+                        color: transparent;
+                    }
+                }
+
+                select.form-select {
+                    color: transparent;
+
+                    option { // needed to fix a firefox issue where options are transparent when <select> is not focused while clicking
+                        color: var(--#{$zen-prefix}form-select-color);
+
+                        &[disabled='disabled'] {
+                            color: var(--#{$zen-prefix}form-select-color);
                         }
                     }
                 }
 
-                &.dark-text {
-                    .cms-element-form {
-                        @if $zen-layout-forms-style == "underlined" {
-                            .form-group:not(.js-label-floating-prevent) {
-                                &:has(#{$allowed-types-selector}) {
-                                    label {
-                                        color: $sw-text-color;
-                                    }
+                // float the label when the field is focused, has input, a valid selection or is filled by browser autofill
+                &:where(
+                    :focus-within,
+                    :has(select:valid),
+                    :has(input:-webkit-autofill),
+                    :has(textarea:-webkit-autofill),
+                    :has(input[placeholder]:not(:placeholder-shown)),
+                    :has(textarea[placeholder]:not(:placeholder-shown))
+                ) {
+                    label {
+                        top: $input-padding-y - rem(4px);
+                        @include font-size(10px);
+                        color: var(--#{$zen-prefix}input-label-color);
+                    }
+                }
 
-                                    &:has(label) {
-                                        input,
-                                        textarea {
-                                            &::placeholder {
-                                                color: transparent;
-                                            }
-                                        }
+                &:where(
+                    :has(input:-webkit-autofill),
+                    :has(input[placeholder]:not(:placeholder-shown)),
+                    :has(textarea:-webkit-autofill),
+                    :has(textarea[placeholder]:not(:placeholder-shown)),
+                    :has(input:focus),
+                    :has(textarea:focus)
+                ) {
+                    :is(input, textarea) {
+                        padding-top: $input-padding-y + rem(7px);
+                        padding-bottom: $input-padding-y - rem(7px);
+                    }
+                }
 
-                                        select.form-select {
-                                            color: transparent;
+                &:has(select:valid) {
+                    select.form-select {
+                        color: var(--#{$zen-prefix}form-select-color);
+                        padding-top: $form-select-padding-y + rem(7px);
+                        padding-bottom: $form-select-padding-y - rem(7px);
+                    }
+                }
 
-                                            option { //needed to fix a firefox issue where options are transparent when <select> is not focused while clicking
-                                                color: $sw-text-color;
+                &:focus-within {
+                    label {
+                        color: var(--#{$zen-prefix}input-focus-color);
+                    }
 
-                                                &[disabled='disabled'] {
-                                                    color: $sw-text-color;
-                                                }
-                                            }
-                                        }
-
-                                        &.js-floated,
-                                        &.js-label-floating:has(:-webkit-autofill) {
-                                            label {
-                                                color: $sw-text-color;
-                                            }
-
-                                            select.form-select {
-                                                color: $sw-text-color;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
+                    select.form-select {
+                        color: var(--#{$zen-prefix}form-select-color);
                     }
                 }
             }
 
-            .form-group:not(.js-label-floating-prevent, :where(#{$forbidden-forms-selector})) {
-                &:has(#{$allowed-types-selector}) {
-                    label {
-                        position: absolute;
-                        margin-bottom: 0;
-                        pointer-events: none;
-                        cursor: text;
-                        transition: top .1s ease-in-out, left .1s ease-in-out, right .1s ease-in-out;
-                        line-height: $input-line-height;
-                        @include font-size($input-font-size);
-                        color: lighten($zen-input-color, 10%);
-                        font-weight: $zen-input-font-weight;
-                        white-space: nowrap;
-                        overflow: hidden;
-                        text-overflow: ellipsis;
-                        z-index: 6;
+            &:has(:disabled) {
+                --#{$zen-prefix}input-placeholder-color: #{$zen-input-disabled-color};
 
-                        // prevent iOS from zooming in on input fields
-                        @include media-breakpoint-down(md) {
-                            font-size: max(1rem, $input-font-size);
-                        }
-
-                        @if $zen-layout-forms-style == "underlined" {
-                            top: $input-padding-y;
-                            left: $input-padding-x;
-                            right: $input-padding-x;
-                        } @else {
-                            top: calc(#{$input-padding-y} + var(--#{$prefix}border-width));
-                            left: calc(#{$input-padding-x} + var(--#{$prefix}border-width));
-                            right: calc(#{$input-padding-x} + var(--#{$prefix}border-width));
-                        }
-                    }
-
-                    &[class*="col-"],
-                    &[class*="col "],
-                    &[class*=" col"] {
-                        label {
-                            margin-inline: calc((var(--#{$prefix}gutter-x) * .5)); // ... margin is required in this case because (var(--#{$prefix}gutter-x) * 0.5) can cause the left/right calc values to evaluate to 0 in some scenarios. e.g. by row with `g-0` class
-                        }
-                    }
-
-                    &:has(label) {
-                        position: relative;
-
-                        input,
-                        textarea {
-                            &::placeholder {
-                                color: transparent;
-                            }
-                        }
-
-                        select.form-select {
-                            color: transparent;
-                        }
-
-                        &.js-floated,
-                        &.js-label-floating:has(:-webkit-autofill) {
-                            label {
-                                top: $input-padding-y - rem(4px);
-                                @include font-size(10px);
-                                color: rgba($zen-input-color, 70%);
-                            }
-
-                            input,
-                            .form-control {
-                                padding-top: $input-padding-y + rem(6px);
-                                padding-bottom: $input-padding-y - rem(6px);
-                            }
-
-                            select.form-select {
-                                color: $form-select-color;
-                                padding-top: $form-select-padding-y + rem(6px);
-                                padding-bottom: $form-select-padding-y - rem(6px);
-                            }
-                        }
-
-                        &.js-focus {
-                            label {
-                                color: $zen-input-focus-color;
-                            }
-
-                            select.form-select {
-                                color: $form-select-color;
-                            }
-                        }
-
-                        &.js-hover {
-                            label {
-                                color: $zen-input-focus-color;
-                            }
-                        }
+                @if $zen-layout-forms-style == "underlined" {
+                    input.form-control,
+                    select.form-select {
+                        // with floating labels the background will be set to transparent, because the label indicates disabled state
+                        background-color: transparent;
                     }
                 }
             }
         }
+    }
+
+    // helper class to wrap label and input
+    .label-floating {
+        display: flex;
+        position: relative;
+        flex: 1 1 auto;
+        width: 100%;
+        min-width: 0;
     }
 }
 
@@ -290,7 +285,7 @@ input {// increase priority level
                 position: relative;
 
                 .form-control {
-                    padding-right: calc(#{$input-padding-y} * 2 + #{$input-font-size} * #{$input-line-height})
+                    padding-right: calc(#{$input-padding-y} * 2 + #{$input-font-size} * #{$input-line-height});
                 }
 
                 // prevent overlaying validation icon

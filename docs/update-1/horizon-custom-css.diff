@@ -1,0 +1,46 @@
+--- horizon-custom-css.before.css	2026-12-21 17:03:37
++++ horizon-custom-css.after.css	2026-12-21 17:03:37
+@@ -39,7 +39,7 @@
+ /* Replace Header Actions */
+ .nav-header .header-actions-col{
+     position: absolute;
+-    top: -50px;
++    top: -36px;
+     right: 20px;
+ }
+ 
+@@ -573,13 +573,7 @@
+     display: none;
+ }
+ body:not(.is-act-checkoutregisterpage) .header-logo-main-img {
+-    margin-top: -30px
+-}
+-
+-.header-row.row.gx-1.align-items-center {
+-    height: 110px;
+-    min-height:110px;
+-
++    margin-top: -14px
+ }
+ }
+ 
+@@ -733,5 +727,19 @@
+     .weihnachten-promo .cms-block-container-row .col-md-6:first-child{
+         padding-right: 20px;
+     }
++
++}
+ 
++/* Mobile/tablet header: menu button at the far right, after the action icons */
++@media only screen and (max-width: 991.98px) {
++    .header-row > .header-menu-button {
++        order: 2;
++        margin-left: 0 !important;
++    }
++    .header-row > .header-search-col {
++        order: 3;
++    }
++    .header-row > .header-actions-col {
++        margin-left: auto !important;
++    }
+ }

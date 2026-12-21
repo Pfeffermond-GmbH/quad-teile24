@@ -26,10 +26,12 @@ class TableService
     public function tableExists(string $tableName): bool
     {
         $functionName = 'tablesExist';
+        // @phpstan-ignore function.alreadyNarrowedType (DBAL 3 has no tableExists())
         if (method_exists(AbstractSchemaManager::class, 'tableExists')) {
             $functionName = 'tableExists';
         }
 
+        // @phpstan-ignore argument.type (DBAL 3 tablesExist() also accepts a single table name)
         return $this->db->createSchemaManager()->$functionName($tableName);
     }
 }

@@ -18,10 +18,13 @@ use JsonSerializable;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 use Traversable;
 
+/**
+ * @implements IteratorAggregate<string, FeatureFlag>
+ */
 #[Exclude]
 final class FeatureFlagCollection implements JsonSerializable, IteratorAggregate
 {
-    /** @var FeatureFlag[] */
+    /** @var array<string, FeatureFlag> */
     private array $featureFlags = [];
 
     public function __construct(FeatureFlag ...$featureFlags)
@@ -30,7 +33,7 @@ final class FeatureFlagCollection implements JsonSerializable, IteratorAggregate
     }
 
     /**
-     * @return Traversable<int, FeatureFlag>
+     * @return Traversable<string, FeatureFlag>
      */
     public function getIterator(): Traversable
     {
@@ -46,24 +49,68 @@ final class FeatureFlagCollection implements JsonSerializable, IteratorAggregate
                     $featureFlag->getName(),
                 ));
             }
-            $this->featureFlags[] = $featureFlag;
+            $this->featureFlags[$featureFlag->getName()] = $featureFlag;
         }
     }
 
+    /**
+     * @return FeatureFlag[]
+     */
     public function getItems(): array
     {
-        return $this->featureFlags;
+        return array_values($this->featureFlags);
     }
 
     public function getByName(string $name): ?FeatureFlag
     {
+        return $this->featureFlags[$name] ?? null;
+    }
+
+    /**
+     * Returns a new collection of all feature flags that have the given tag.
+     */
+    public function getByTag(string $tag): self
+    {
+        return new self(...array_filter(
+            $this->featureFlags,
+            fn(FeatureFlag $featureFlag) => $featureFlag->hasTag($tag),
+        ));
+    }
+
+    /**
+     * Returns a map of tag => collection of feature flags that have that tag. Feature flags without tags are not
+     * included. A feature flag with multiple tags will appear in multiple groups.
+     *
+     * @return array<string, self>
+     */
+    public function groupByTag(): array
+    {
+        $groups = [];
         foreach ($this->featureFlags as $featureFlag) {
-            if ($featureFlag->getName() === $name) {
-                return $featureFlag;
+            foreach ($featureFlag->getTags() as $tag) {
+                $groups[$tag] ??= new self();
+                $groups[$tag]->add($featureFlag);
             }
         }
 
-        return null;
+        return $groups;
+    }
+
+    /**
+     * Returns the unique list of all tags across all registered feature flags.
+     *
+     * @return list<string>
+     */
+    public function getAllTags(): array
+    {
+        $tags = [];
+        foreach ($this->featureFlags as $featureFlag) {
+            foreach ($featureFlag->getTags() as $tag) {
+                $tags[$tag] = true;
+            }
+        }
+
+        return array_keys($tags);
     }
 
     /**
@@ -71,12 +118,7 @@ final class FeatureFlagCollection implements JsonSerializable, IteratorAggregate
      */
     public function jsonSerialize(): array
     {
-        $featureFlags = [];
-        foreach ($this->featureFlags as $featureFlag) {
-            $featureFlags[$featureFlag->getName()] = $featureFlag->isActive();
-        }
-
-        return $featureFlags;
+        return array_map(fn(FeatureFlag $featureFlag) => $featureFlag->isActive(), $this->featureFlags);
     }
 
     public function __clone(): void

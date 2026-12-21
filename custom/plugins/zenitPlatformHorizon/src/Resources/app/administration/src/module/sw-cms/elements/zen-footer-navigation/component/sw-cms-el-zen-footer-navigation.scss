@@ -2,16 +2,16 @@
 
 .sw-cms-el-zen-footer-navigation {
   width: 100%;
-  border: 1px solid #dadee5;
+  border: 1px solid var(--color-border-primary-default, #dadee5);
   border-radius: 4px;
-  background: $color-white;
+  background: var(--color-background-primary-default, $color-white);
   padding: 10px;
 
   .sw-cms-el-zen-footer-placeholder-listing div {
     margin: 15px 30px;
     height: 1.5em;
     border-radius: 4px;
-    background-color: $color-gray-100;
+    background-color: var(--color-background-tertiary-default, $color-gray-100);
 
     &.sw-cms-el-zen-footer-navigation__placeholder--subcategory {
       margin: 15px 30px 15px 70px;
@@ -22,7 +22,7 @@
     &.sw-cms-el-zen-footer-navigation__divider {
       max-width: 90%;
       margin: 10px auto;
-      border: 1px solid $color-gray-300;
+      border: 1px solid var(--color-border-primary-default, $color-gray-300);
     }
   }
 

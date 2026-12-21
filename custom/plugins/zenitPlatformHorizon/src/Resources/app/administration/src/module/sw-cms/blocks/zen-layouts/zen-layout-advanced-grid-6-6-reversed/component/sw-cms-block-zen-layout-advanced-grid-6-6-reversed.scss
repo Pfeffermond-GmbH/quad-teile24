@@ -1,7 +1,7 @@
 .sw-cms-block-zen-layout-advanced-grid-6-6-reversed {
     display: grid;
     grid-template-columns: 1fr;
-    grid-gap: 40px;
+    gap: 40px;
 
     .is--tablet-landscape &,
     .is--desktop & {

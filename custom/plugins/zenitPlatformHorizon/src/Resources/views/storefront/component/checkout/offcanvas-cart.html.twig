@@ -42,7 +42,7 @@
     </button>
 {% endblock %}
 
-{# shopware-block: 29d82c6e2dfbe04cdf8b14d74f071e3f5c0b367f56b4eaf889b7efdc9e8cb0bb@v6.7.0.0-rc2 #}
+{# shopware-block: 5782195fb00abb6342e6fbc57c92fae061161423326e91bd583551c4294d5cd3@v6.7.15.0 #}
 {% block component_offcanvas_cart %}
     {% set isCartNotEmpty = (page.cart.lineItems|length > 0) %}
 
@@ -50,7 +50,7 @@
     {% set offcanvasCartClasses = [] %}
     {% set offcanvasCartClasses = (page.extensions.SwagAmazonPayButton is not null or expressSettings.offCanvasEnabled) ? ['offcanvas-cart-btns']|merge(offcanvasCartClasses) : ['offcanvas-cart-scroll']|merge(offcanvasCartClasses) %}
 
-    <div class="offcanvas-cart {{ offcanvasCartClasses|join(' ') }}">
+    <div class="offcanvas-cart {{ offcanvasCartClasses|join(' ') }}"{% if not isCartNotEmpty %} data-checkout-customer-storage-reset="true"{% endif %}>
         {# ... @zenit - removed block component_offcanvas_cart_header #}
 
         {{ sw_block('component_offcanvas_cart_flashbags') }}
@@ -82,7 +82,40 @@
 {% block component_offcanvas_cart_empty %}
     {{ sw_block('zen_offcanvas_cart_add_product') }}
 
-    {{ parent() }}
+    {# ... @zenit - replaced generic info alert with a friendly, centered empty-state (icon, message, CTA) #}
+    <div class="zen-offcanvas-cart-empty">
+        {% block zen_offcanvas_cart_empty_icon %}
+            <img src="{{ asset('/assets/illustration/empty_cart.svg', 'theme') }}"
+                 class="zen-offcanvas-cart-empty-icon"
+                 alt=""
+                 aria-hidden="true"
+                 loading="lazy">
+        {% endblock %}
+
+        {% block zen_offcanvas_cart_empty_title %}
+            <p class="zen-offcanvas-cart-empty-title">
+                {{ 'checkout.emptyCart'|trans|sw_sanitize }}
+            </p>
+        {% endblock %}
+
+        {% if not context.customer %}
+            {% block zen_offcanvas_cart_empty_subline %}
+                <p class="zen-offcanvas-cart-empty-subline">
+                    {{ 'account.loginHeader'|trans|sw_sanitize }}
+                    <a href="{{ path('frontend.account.login.page') }}"
+                       class="zen-offcanvas-cart-empty-login">
+                        {{ 'account.loginSubmit'|trans|sw_sanitize }}
+                    </a>
+                </p>
+            {% endblock %}
+        {% endif %}
+
+        {% block zen_offcanvas_cart_empty_action %}
+            <button type="button" class="btn btn-primary js-offcanvas-close zen-offcanvas-cart-empty-btn">
+                {{ 'checkout.continueShopping'|trans|sw_sanitize }}
+            </button>
+        {% endblock %}
+    </div>
 {% endblock %}
 
 {% block zen_offcanvas_cart_add_product %}
@@ -93,45 +126,23 @@
         {% set label = 'checkout.addProductLabel' %}
 
         <div class="cart-add-product-container">
+            {# ... @zenit - added class form-group to enable floating labels #}
             <form action="{{ path('frontend.checkout.product.add-by-number') }}"
-                  class="cart-add-product"
+                  class="cart-add-product form-group"
                   data-zen-add-by-number-offcanvas="true"
                   method="post">
 
-                {% block zen_offcanvas_cart_add_product_input_group %}
-                    <div class="input-group">
-                        {% block zen_offcanvas_cart_add_product_label %}
-                            <label class="visually-hidden" for="addProductInput-offcanvas">
-                                {{ 'checkout.addProductLabel'|trans|sw_sanitize }}
-                            </label>
-                        {% endblock %}
+                {% if not theme_config('zen-layout-forms-floating-labels') %}
+                    {{ sw_block('page_checkout_cart_add_product_label', '@Storefront/storefront/component/checkout/add-product-by-number.html.twig')|raw }}
+                {% endif %}
 
-                        {% block zen_offcanvas_cart_add_product_input %}
-                            <input type="text"
-                                   name="number"
-                                   class="form-control"
-                                   id="addProductInput-offcanvas"
-                                   placeholder="{{ 'checkout.addProductPlaceholder'|trans|striptags }}"
-                                   aria-label="{{ labelPrefix|trans|striptags }} {{ label|trans|striptags }}"
-                                   aria-describedby="addProductButton"
-                                   required="required">
-                        {% endblock %}
-
-                        {% block zen_offcanvas_cart_add_product_submit %}
-                            <button class="btn btn-secondary"
-                                    type="submit"
-                                    id="addProductButton">
-                                {% sw_icon 'checkmark' %}
-                            </button>
-                        {% endblock %}
-                    </div>
-                {% endblock %}
+                {{ sw_block('page_checkout_cart_add_product_input_group', '@Storefront/storefront/component/checkout/add-product-by-number.html.twig')|raw }}
             </form>
         </div>
     {% endif %}
 {% endblock %}
 
-{# shopware-block: eb1c121ad94e1df2b98b558ac95bf048be30a64304e840f3c1c816eeaa8b1950@v6.7.3.1 #}
+{# shopware-block: afc0f8d27d6932c1d7e0ebed152bc8b3a60bd98eb8fb32e4f76a6a8f3996b004@v6.7.12.1 #}
 {% block component_offcanvas_cart_actions_promotion %}
     {% set showPromotion = theme_config('zen-cart-offcanvas-actions-promotion-input') %}
 
@@ -140,7 +151,7 @@
     {% endif %}
 {% endblock %}
 
-{# shopware-block: c23e3e2101509147797be64b523f463e517391ad1355aa7fce3407ba500a0824@v6.7.3.1 #}
+{# shopware-block: 2f887a04aade625728247592ec30bbcc81fd0cb5eb921cac59eb28a5bdaf7621@v6.7.12.1 #}
 {% block component_offcanvas_cart_actions_promotion_form %}
     {# ... @zenit - added class form-group to enable floating labels #}
     <form action="{{ path('frontend.checkout.promotion.add') }}"
@@ -148,19 +159,72 @@
           method="post">
         {{ sw_block('component_offcanvas_cart_actions_promotion_redirect') }}
 
-        {{ sw_block('component_offcanvas_cart_actions_promotion_label') }}
+        {% if not theme_config('zen-layout-forms-floating-labels') %}
+            {{ sw_block('component_offcanvas_cart_actions_promotion_label') }}
+        {% endif %}
 
-        {{ sw_block('component_offcanvas_cart_actions_promotion_input_group') }}
+        {# shopware-block: c1974a165a24c42fbf61b25f0f5dcb068dce3e821bd416508e3e1da6bd56d056@v6.7.12.1 #}
+        {% block component_offcanvas_cart_actions_promotion_input_group %}
+            {# ... @zenit - replaced .input-group with .add-by-number-input-group.zen-input-group #}
+            <div class="add-promotion-input-group  zen-input-group">
+                {% sw_icon 'promotion-coupon' style { pack: 'zenit', namespace: 'zenitPlatformHorizon', class: 'offcanvas-cart-promotion', size: 'xl' } %}
+
+                {% if not theme_config('zen-layout-forms-floating-labels') %}
+                    {{ sw_block('component_offcanvas_cart_actions_promotion_input') }}
+                {% else %}
+                    <div class="label-floating">
+                        {{ sw_block('component_offcanvas_cart_actions_promotion_label') }}
+                        {{ sw_block('component_offcanvas_cart_actions_promotion_input') }}
+                    </div>
+                {% endif %}
+
+                {# shopware-block: abf44a8440a2527cac95d425d97ff41fcf362cd0d7e00bc38baffebfb8dad4c0@v6.7.12.1 #}
+                {% block component_offcanvas_cart_actions_promotion_submit %}
+                    {# ... @zenit - changed btn-outline-secondary to btn-secondary, added .btn-icon-only #}
+                    {# ... @zenit - @deprecated tag:v6.8.0 - use aria-label="{{ 'checkout.addPromotionApplyAction'|trans|striptags }}" instead of ria-labelledby="addPromotionOffcanvasCartInput" #}
+                    <button class="btn btn-secondary btn-icon-only offcanvas-cart-promotion-button"
+                            type="submit"
+                            id="addPromotionOffcanvasCart"
+                            aria-labelledby="addPromotionOffcanvasCartInput">
+                        {% sw_icon 'checkmark' %}
+                    </button>
+                {% endblock %}
+            </div>
+        {% endblock %}
     </form>
 {% endblock %}
 
-{# shopware-block: bbbfbb4bf758c9a7bfc0da6143e69941c87a5b39cb31d30f6dd70d24b513dea4@v6.6.9.0 #}
-{% block component_offcanvas_cart_actions_promotion_submit %}
-    {# ... @zenit - change btn-outline-secondary to btn-secondary #}
-    <button class="btn btn-secondary offcanvas-cart-promotion-button"
-            type="submit"
-            id="addPromotionOffcanvasCart"
-            aria-labelledby="addPromotionOffcanvasCartInput">
-        {% sw_icon 'checkmark' %}
-    </button>
+{# shopware-block: 40ebc4ca6e104a689de01ce9cf99621c90a380ec9bd42cab3d1717ff31abcb83@v6.7.13.0 #}
+{% block component_offcanvas_cart_actions %}
+    {# ... @zenit - remove div.offcanvas-cart-actions to make sticky checkout-btn works #}
+    {{ sw_block('component_offcanvas_cart_actions_promotion') }}
+
+    {# shopware-block: 129a45b3e2aeebd595b246443b1a5922d9cb9a0d2d47c9de3c5ed827dcc08cbd@v6.7.13.0 #}
+    {% block component_offcanvas_cart_actions_checkout %}
+        {# ... @zenit - add .sticky-bottom.sticky-begin-checkout-btn #}
+        <div class="zen-offcanvas-cart-actions-checkout d-grid{% if isCartNotEmpty %} sticky-bottom{% endif %}">
+            <a href="{{ path('frontend.checkout.confirm.page') }}"
+               class="btn begin-checkout-btn{% if isCartNotEmpty %} btn-primary{% else %} btn-light disabled{% endif %}"
+               title="{{ 'checkout.proceedToCheckout'|trans|striptags }}">
+
+                {# ... @zenit - add lock-closed icon, if server get HTTPS is secure #}
+                {% if theme_config('zen-cart-go-to-checkout-lock-icon') and app.request.server.get('HTTPS') == 'on' %}
+                    {% sw_icon 'lock-closed' style {
+                        size: 'xs',
+                        class: ' me-2'
+                    } %}
+                {% endif %}
+
+                {{ 'checkout.proceedToCheckout'|trans|sw_sanitize }}
+            </a>
+        </div>
+    {% endblock %}
+
+    {# shopware-block: cd7375b524235e11c52414a50a1d523b4a4dff7188d3666857668b803c6b235e@v6.7.8.0 #}
+    {% block component_offcanvas_cart_actions_cart %}
+        {# ... @zenit - add .sticky-bottom.sticky-begin-checkout-btn #}
+        <div class="zen-offcanvas-cart-actions-cart">
+            {{ parent() }}
+        </div>
+    {% endblock %}
 {% endblock %}

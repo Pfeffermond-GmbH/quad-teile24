@@ -37,13 +37,13 @@
                     {{ "pickware-dhl.location-finder.storefront.data-protection-policy"|trans|sw_sanitize(null, true) }}
                 </a>.
             </p>
-            <button class ="d-flex btn btn-primary col pickware-dhl-dsgvo-confirmation-window__accept-button">
+            <button type="button" class="d-flex btn btn-primary col pickware-dhl-dsgvo-confirmation-window__accept-button">
                 {{ "pickware-dhl.location-finder.storefront.dsgvo-button"|trans|sw_sanitize(null, true) }}
             </button>
         </div>
     </div>
     <div
-        class="pickware-dhl-location-finder"
+        class="pickware-dhl-location-finder d-none"
         data-google-maps-api-key="{{ pickwareDhlConfiguration['googleMapsApiKey'] }}"
         data-google-maps-zoom-threshold="15"
     >
@@ -56,7 +56,7 @@
 
             <div class="card-body">
                 <div
-                    data-action="{{ path('pickware-dhl.frontend.location-finder.locations') }}"
+                    data-action="{{ app.request.attributes.get('sw-sales-channel-base-url') ~ path('pickware-dhl.frontend.location-finder.locations') }}"
                     class="pickware-dhl-location-finder-form"
                 >
                     <div class="pickware-dhl-location-finder-form__actions d-flex flex-row align-items-end">

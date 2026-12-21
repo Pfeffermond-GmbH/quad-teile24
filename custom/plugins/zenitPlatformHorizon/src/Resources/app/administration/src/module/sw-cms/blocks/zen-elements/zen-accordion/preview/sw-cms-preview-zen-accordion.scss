@@ -1,0 +1,61 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-accordion {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: 15px;
+    color: var(--color-border-primary-default, $color-gray-500);
+
+    &__wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &__item {
+        overflow: hidden;
+        border-radius: 4px;
+    }
+
+    &__title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 5px 10px;
+        background-color: var(--color-background-tertiary-default, $color-gray-100);
+    }
+
+    &__item.is--expanded &__title {
+        background-color: var(--color-border-secondary-default, $color-gray-200);
+    }
+
+    &__line,
+    &__text {
+        display: block;
+        height: 6px;
+        width: 70%;
+        border-radius: 2px;
+        background-color: var(--color-border-primary-default, $color-gray-400);
+
+        &.is--short {
+            width: 45%;
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 6px 10px;
+        border: 1px solid var(--color-background-tertiary-default, $color-gray-100);
+        border-top: 0;
+        border-radius: 0 0 4px 4px;
+    }
+
+    &__text {
+        background-color: var(--color-border-secondary-default, $color-gray-200);
+    }
+}

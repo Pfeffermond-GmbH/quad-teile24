@@ -1,0 +1,8 @@
+id: f91cad84485b461394b4b988ed55a133
+version_upgrade: patch
+message:
+  de: Ohne ausgewähltes Etikettenformat werden DHL-Etiketten wieder mit dem Drucker für DHL-A5-Etiketten gedruckt, auch die seit dem letzten Update erstellten.
+  en: Without a selected label format, DHL labels are printed with the printer for DHL A5 labels again, including those created since the last update.
+modules:
+  - shipping-labels
+  - dhl

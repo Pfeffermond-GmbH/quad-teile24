@@ -49,7 +49,7 @@
                             backdropClasses: [ 'video-backdrop' ],
                             confirmButtonText: 'component.cms.vimeo.acceptButtonLabel'|trans,
                             overlayText: 'component.cms.vimeo.privacyNoticeText'|trans({
-                                '%url%': path('frontend.cms.page', { id: config('core.basicInformation.privacyPage') }),
+                                '%url%': zenCmsPageUrlById(config('core.basicInformation.privacyPage'), context),
                                 '%platform%': 'YouTube'
                             })|raw
                         } %}
@@ -119,7 +119,7 @@
                             backdropClasses: [ 'video-backdrop' ],
                             confirmButtonText: 'component.cms.vimeo.acceptButtonLabel'|trans,
                             overlayText: 'component.cms.vimeo.privacyNoticeText'|trans({
-                                '%url%': path('frontend.cms.page',{ id: config('core.basicInformation.privacyPage') }),
+                                '%url%': zenCmsPageUrlById(config('core.basicInformation.privacyPage'), context),
                                 '%platform%': 'Vimeo'
                             })|raw
                         } %}
@@ -156,7 +156,7 @@
 {% endblock %}
 
 {% block utilities_offcanvas_close_text %}
-    <h4 data-id="off-canvas-headline" class="offcanvas-title">
+    <span data-id="off-canvas-headline" class="h2 offcanvas-title">
         {{ 'zentheme.detail.tabsVideo'|trans|sw_sanitize }}
 
         {% if totalVideoCount > 0 %}
@@ -164,6 +164,6 @@
                 {{ totalVideoCount }}
             </span>
         {% endif %}
-    </h4>
+    </span>
 {% endblock %}
 

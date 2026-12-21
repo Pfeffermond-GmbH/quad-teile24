@@ -1,0 +1,16 @@
+id: 295fffe40a624ce9b7afdfaf897508c2
+version_upgrade: minor
+title:
+  de: Änderungen durch Pickware AI
+  en: Changes by Pickware AI
+message:
+  de: Pickware AI kann Änderungen im Shop vornehmen, sofern die Rolle des Agenten die nötigen Rechte hat.
+  en: Pickware AI can make changes in the shop, provided the agent's role holds the required permissions.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/pickware-ai/issues/910
+dev-feature-flags:
+  - pickware-ai.dev.graphql-mutation-tools
+prod-feature-flags:
+  - pickware-ai.prod.mcp-mutation-tools

@@ -11,7 +11,6 @@ declare(strict_types=1);
 
 namespace Pickware\FeatureFlagBundle;
 
-use InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
 /**
@@ -43,19 +42,24 @@ class ProductionFeatureFlag extends FeatureFlag
      * @param string $name The name of the feature flag. The name must contain ".prod."
      * @param bool $isActiveOnPremises Whether the feature is active on premises or has to be enabled by another bundle
      *     or plugin.
+     * @param list<string> $tags Tags can be used to dynamically group feature flags (e.g. by domain or team).
+     * @param bool $isDeactivatableByFeaturePlan Whether the feature plans of the license may deactivate the feature
+     *     flag. Feature plans may activate it either way.
      */
-    public function __construct(string $name, bool $isActiveOnPremises)
-    {
-        if (!str_contains($name, '.prod.') && !str_contains($name, '.feature.')) {
-            // .feature. is only allowed for compatibility reasons
-            throw new InvalidArgumentException(
-                'The name of a production feature flag must contain ".prod.".',
-            );
-        }
-        if (str_contains($name, '.dev.')) {
-            throw new InvalidArgumentException('The name of a production feature flag must not contain ".dev.".');
-        }
+    public function __construct(
+        string $name,
+        bool $isActiveOnPremises,
+        array $tags = [],
+        bool $isDeactivatableByFeaturePlan = true,
+    ) {
+        FeatureFlagNameValidator::validate($name, FeatureFlagType::Production);
 
-        parent::__construct(name: $name, isActive: $isActiveOnPremises, type: FeatureFlagType::Production);
+        parent::__construct(
+            name: $name,
+            isActive: $isActiveOnPremises,
+            type: FeatureFlagType::Production,
+            tags: $tags,
+            isDeactivatableByFeaturePlan: $isDeactivatableByFeaturePlan,
+        );
     }
 }

@@ -1,0 +1,9 @@
+.account-overview-card {
+    > .card {
+       @include border-radius($zen-layout-element-radius * 1px);
+    }
+
+    .card-title {
+        border: none;
+    }
+}

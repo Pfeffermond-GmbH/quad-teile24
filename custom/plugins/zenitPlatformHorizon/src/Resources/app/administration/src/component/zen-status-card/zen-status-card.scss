@@ -1,0 +1,168 @@
+@import "../zen-variables";
+
+.zen-status-card {
+    --zen-tile-width: min(#{$zen-preview-width}, #{$zen-page-width});
+
+    max-width: 720px;
+    margin: 0 auto 32px;
+    text-align: center;
+
+    @media (max-height: 800px) {
+        --zen-tile-width: min(#{$zen-preview-width-short}, #{$zen-page-width});
+    }
+
+    &.is-wide {
+        max-width: 880px;
+    }
+
+    &__visual {
+        position: relative;
+        width: var(--zen-tile-width);
+        margin-inline: calc((100% - var(--zen-tile-width)) / 2);
+        aspect-ratio: 16 / 10;
+        margin-bottom: 20px;
+        overflow: hidden;
+        border: 1px solid $zen-border;
+        border-radius: 20px;
+        background: $zen-bg-subtle;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        animation: zen-status-pulse 2.4s ease-in-out infinite;
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        filter: saturate(0.85);
+    }
+
+    &__shine {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+        transform: translateX(-100%);
+        animation: zen-status-shine 1.8s ease-in-out infinite;
+    }
+
+    &__title {
+        margin: 12px 0 6px;
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    &__text {
+        margin: 0 0 16px;
+        color: $zen-text-secondary;
+    }
+
+    // the picture and what sits around it, so nothing clips it
+    &__frame {
+        position: relative;
+        width: var(--zen-tile-width);
+        margin-inline: calc((100% - var(--zen-tile-width)) / 2);
+
+        .zen-status-card__visual {
+            width: 100%;
+            margin: 0;
+            animation: none;
+        }
+
+        .zen-status-card__image {
+            filter: none;
+        }
+    }
+
+    &--stack {
+        // two narrower sheets peeking out above the picture like a neat stack of cards
+        .zen-status-card__frame {
+            margin-bottom: 20px;
+        }
+
+        .zen-status-card__visual {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+        }
+
+        // the picture scrolls by hand, it fills the frame
+        .zen-status-card__visual .zen-preview-tile {
+            position: absolute;
+            inset: 0;
+            width: auto;
+            height: auto;
+        }
+    }
+
+    &__sheet {
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        border: 1px solid $zen-border;
+        background: $zen-bg;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+
+        &--back {
+            inset: -20px 28px 16px;
+        }
+
+        &--middle {
+            inset: -10px 14px 8px;
+        }
+    }
+
+    &--done {
+        .zen-status-card__frame {
+            margin-bottom: 48px;
+        }
+
+        .zen-status-card__visual {
+            box-shadow: 0 12px 40px rgba(55, 208, 70, 0.22);
+        }
+    }
+
+    &__check {
+        position: absolute;
+        bottom: -34px;
+        left: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 68px;
+        height: 68px;
+        border: 5px solid $zen-bg-soft;
+        border-radius: 50%;
+        background: #37d046;
+        color: #fff;
+        transform: translateX(-50%);
+        animation: zen-status-pop 0.55s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+    }
+}
+
+@keyframes zen-status-pulse {
+    0%,
+    100% {
+        box-shadow: 0 12px 40px rgba(24, 158, 255, 0.12);
+    }
+
+    50% {
+        box-shadow: 0 16px 56px rgba(24, 158, 255, 0.32);
+    }
+}
+
+@keyframes zen-status-shine {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes zen-status-pop {
+    from {
+        transform: translateX(-50%) scale(0.4);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+}

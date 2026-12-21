@@ -1,0 +1,9 @@
+id: 30593866f73a49f78299ec6f9739b3b3
+version_upgrade: patch
+message:
+  de: Verbessert die Kompatibilität zu Shopware 6.7 Versionen unter Version 6.7.5.0.
+  en: Improves the compatibility with Shopware 6.7 versions below version 6.7.5.0.
+modules:
+  - general
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/13759

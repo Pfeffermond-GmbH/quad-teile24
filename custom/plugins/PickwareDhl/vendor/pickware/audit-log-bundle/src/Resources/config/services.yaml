@@ -1,0 +1,16 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Pickware\AuditLogBundle\:
+    resource: '../../'
+    exclude:
+      - '../../**/*Message.php'
+      - '../../**/*Event.php'
+      - '../../**/*Exception.php'
+      - '../../**/*.unit.php'
+      - '../../**/*.integration.php'
+      - '../../Administration/'
+      - '../../Recording/AuditLogScope.php'
+      - '../../PickwareAuditLogBundle.php'

@@ -1,0 +1,10 @@
+id: 81cc9d72d0f543538d73aaafa23530dd
+version_upgrade: patch
+message:
+  de: Die Installation und Aktualisierung der Pickware Plugins funktioniert jetzt auf mehr Serverkonfigurationen zuverlässig.
+  en: Installing and updating the Pickware plugins now works reliably on more server configurations.
+modules:
+  - general
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/15577
+origin: shopware-extensions-bundle 3.154.1

@@ -48,7 +48,7 @@ class PluginIncompatibilityVerifier implements IncompatibilityVerifier
 
         return array_filter(
             $incompatibilities,
-            fn(PluginIncompatibility $incompatibility) =>
+            fn(PluginIncompatibility $incompatibility): bool =>
                 $activePlugins->filter(
                     function(PluginEntity $plugin) use ($incompatibility): bool {
                         if ($plugin->getName() !== $incompatibility->getConflictingPlugin()) {

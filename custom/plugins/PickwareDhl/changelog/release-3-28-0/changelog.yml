@@ -1,0 +1,63 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.28.0
+released-at: '2026-11-18'
+entries:
+  - id: 1ed50cbea42c43f189460faf54775b1f
+    version_upgrade: minor
+    title:
+      de: Retourenetiketten als E-Mail-Anhang im Flow
+      en: Return labels as flow email attachments
+    message:
+      de: In der Flow-Aktion „E-Mail verschicken“ lassen sich unter „Anhänge“ auch die Retourenetiketten und Retouren-QR-Codes der Bestellung auswählen und mit den E-Mail-Templates für Retourenetiketten versenden. Auf Wunsch wird die E-Mail nur versendet, wenn die Bestellung ein Retourenetikett oder einen Retouren-QR-Code hat.
+      en: In the "Send email" flow action, the return labels and return QR codes of the order can also be selected under "Attachments" and sent with the return label email templates. Optionally, the email is only sent if the order has a return label or return QR code.
+    modules:
+      - shipping-labels
+      - returns
+      - email
+      - flow-builder
+  - id: 98145815d8c244ddb2263a4954e06f7b
+    version_upgrade: patch
+    message:
+      de: Nach dem Löschen eines inaktiven Plugins in der Shopware Administration lädt der Shop wieder fehlerfrei.
+      en: After deleting an inactive plugin in the Shopware Administration, the shop loads without errors again.
+    modules:
+      - general
+  - id: 4a9e5deacdbc4319b25038924c3c4100
+    version_upgrade: patch
+    message:
+      de: Kassenbons aus Pickware POS erscheinen im Kundenkonto der Storefront, wenn die Anzeige im Kundenkonto in den Dokumenteinstellungen aktiviert ist.
+      en: Receipts from Pickware POS appear in the storefront customer account when display in the customer account is enabled in the document settings.
+    modules:
+      - pos
+      - documents
+  - id: 97fd891839cd4944ad5a9d42c13ab369
+    version_upgrade: patch
+    message:
+      de: „Vertragsdaten abrufen“ in den DHL-Einstellungen übernimmt Kundennummer und Abrechnungsnummern auch dann, wenn DHL keine Retourenempfänger liefert. Die Retourenempfänger werden mit „Retourenempfänger abrufen“ im Bereich „Retourenempfänger“ übernommen.
+      en: '"Retrieve contract data" in the DHL settings imports the customer number and billing numbers even if DHL provides no return recipients. The return recipients are imported with "Retrieve return recipients" in the "Return recipients" section.'
+    modules:
+      - shipping-labels
+      - dhl
+      - returns
+  - id: 83163495bffc43e4a8ba24ce0f04d78f
+    version_upgrade: patch
+    message:
+      de: Fehlermeldungen beim Erstellen eines Dokuments in der Bestellung erscheinen in der Sprache der Administration.
+      en: Error messages when creating a document on an order appear in the language of the Administration.
+    modules:
+      - documents
+  - id: a3609cd8ea1c4305b217e98a92e38529
+    version_upgrade: patch
+    message:
+      de: Versandetiketten für Lieferadressen auf den Kanarischen Inseln (Ländercode IC) können jetzt erstellt werden.
+      en: Shipping labels can now be created for delivery addresses on the Canary Islands (country code IC).
+    modules:
+      - shipping-labels
+  - id: f19f2717867242f4b36a5cc055af8398
+    version_upgrade: patch
+    message:
+      de: Bei der Installation per Composer in Shopware 6.7.15.1 wird die aktuelle Version des Plugins installiert statt einer veralteten.
+      en: Installing via Composer in Shopware 6.7.15.1 installs the current version of the plugin instead of an outdated one.
+    modules:
+      - general

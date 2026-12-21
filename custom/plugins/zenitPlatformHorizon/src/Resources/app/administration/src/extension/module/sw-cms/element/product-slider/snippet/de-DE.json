@@ -1,0 +1,21 @@
+{
+    "zen-theme-horizon": {
+        "sw-cms": {
+            "elements": {
+                "productSlider": {
+                    "config": {
+                        "sliderStyle": {
+                            "label": "Slider-Stil",
+                            "helpText": "\"Expanded\" lässt die benachbarten Slides über den Inhaltsbereich hinausragen (abgeschwächt dargestellt) — der Slider wirkt dadurch offener. \"Vererbt aus Konfiguration\" übernimmt den global in der Theme-Konfiguration hinterlegten Stil (zen-product-slider-style). Die Auswahl hier übersteuert die Theme-Einstellung nur für dieses Element.",
+                            "options": {
+                                "inherit": "Vererbt aus Konfiguration",
+                                "default": "Standard",
+                                "expanded": "Expanded"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

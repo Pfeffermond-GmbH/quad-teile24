@@ -1,0 +1,13 @@
+{% sw_extends "@Storefront/storefront/element/cms-element-cross-selling.html.twig" %}
+
+{# shopware-block: 364ef07b5bb31a1254ec4e45e658c43720850de1d1527162e274cdae48ec65bb@v6.7.5.1 #}
+{% block cms_element_cross_selling_tabs_content_container_slider %}
+    {# ... @zenit - fix missing cross-selling slider transition with defaults #}
+    {% if not sliderConfig.autoplayTimeout.value and not sliderConfig.speed.value %}
+        {% set config = config|replace_recursive({
+            speed: { value: sliderConfig.speed.value ?: 300 },
+        }) %}
+    {% endif %}
+
+    {{ parent() }}
+{% endblock %}

@@ -14,13 +14,28 @@
     border-radius: var(--#{$zen-prefix}cms-box-border-radius);
     border: var(--#{$zen-prefix}cms-box-border-width) var(--#{$zen-prefix}cms-box-border-style) var(--#{$zen-prefix}cms-box-border-color);
     background: var(--#{$zen-prefix}cms-box-background);
-    box-shadow: 0 0 0 0 var(--#{$zen-prefix}cms-box-box-shadow-color);
+    @include zen-grow-shadow-base(var(--#{$zen-prefix}cms-box-box-shadow-color));
     @include transition(box-shadow 0.2s ease, border-color .2s .2s ease);
 
     &:hover {
         border-color: transparent;
-        box-shadow: 0 0 0 .2rem var(--#{$zen-prefix}cms-box-box-shadow-color);
+        @include zen-grow-shadow(var(--#{$zen-prefix}cms-box-box-shadow-color));
         @include transition(box-shadow .2s ease, border-color 0s ease);
+    }
+
+    &.is-active {
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 1;
+            border: $zen-category-listing-active-border-width solid $zen-category-listing-active-border-color;
+            border-radius: var(--#{$zen-prefix}cms-box-border-radius);
+            pointer-events: none;
+        }
     }
 
     .card-body {
@@ -139,7 +154,7 @@
     .category-listing-label {
         position: relative;
         font-size: #{"clamp( var(--#{$zen-prefix}font-size-min), var(--#{$zen-prefix}font-size-scale), var(--#{$zen-prefix}cms-label-font-size-max))"};
-        line-height: 1;
+        line-height: 1.25;
         border-radius: var(--#{$zen-prefix}cms-label-border-radius);
         padding: var(--#{$zen-prefix}cms-label-padding);
         background: var(--#{$zen-prefix}cms-label-background);
@@ -173,8 +188,8 @@
 
     // triggers the opposite animation
     .js-animation-in {
-        .animation-in-fade-out { @extend .zen-fadeout }
-        .animation-in-fade-out-top { @extend .zen-fadeout-top }
+        .animation-in-fade-out { @extend .zen-fade-out }
+        .animation-in-fade-out-top { @extend .zen-fade-out-top }
         .animation-in-slide-out-top { @extend .zen-slide-out-top }
         .animation-in-slide-out-bottom { @extend .zen-slide-out-bottom }
         .animation-in-slide-out-left { @extend .zen-slide-out-left }
@@ -183,8 +198,8 @@
         .animation-in-slide-out-blurred-top { @extend .zen-slide-out-blurred-top }
         .animation-in-slide-out-blurred-bottom { @extend .zen-slide-out-blurred-bottom }
         .animation-in-puff-out-center { @extend .zen-puff-out-center }
-        .animation-in-flip-out-hor-top { @extend .zen-flip--out-hor-top }
-        .animation-in-flip-out-hor-bottom { @extend .zen-flip--out-hor-bottom }
+        .animation-in-flip-out-hor-top { @extend .zen-flip-out-hor-top }
+        .animation-in-flip-out-hor-bottom { @extend .zen-flip-out-hor-bottom }
         .animation-in-fade-in { @extend .zen-fade-in }
         .animation-in-fade-in-top { @extend .zen-fade-in-top }
         .animation-in-slide-in-top { @extend .zen-slide-in-top }
@@ -200,8 +215,8 @@
     }
 
     .js-animation-out {
-        .animation-out-fade-out { @extend .zen-fadeout }
-        .animation-out-fade-out-top { @extend .zen-fadeout-top }
+        .animation-out-fade-out { @extend .zen-fade-out }
+        .animation-out-fade-out-top { @extend .zen-fade-out-top }
         .animation-out-slide-out-top { @extend .zen-slide-out-top }
         .animation-out-slide-out-bottom { @extend .zen-slide-out-bottom }
         .animation-out-slide-out-left { @extend .zen-slide-out-left }
@@ -210,8 +225,8 @@
         .animation-out-slide-out-blurred-top { @extend .zen-slide-out-blurred-top }
         .animation-out-slide-out-blurred-bottom { @extend .zen-slide-out-blurred-bottom }
         .animation-out-puff-out-center { @extend .zen-puff-out-center }
-        .animation-out-flip-out-hor-top { @extend .zen-flip--out-hor-top }
-        .animation-out-flip-out-hor-bottom { @extend .zen-flip--out-hor-bottom }
+        .animation-out-flip-out-hor-top { @extend .zen-flip-out-hor-top }
+        .animation-out-flip-out-hor-bottom { @extend .zen-flip-out-hor-bottom }
         .animation-out-fade-in { @extend .zen-fade-in }
         .animation-out-fade-in-top { @extend .zen-fade-in-top }
         .animation-out-slide-in-top { @extend .zen-slide-in-top }
@@ -271,130 +286,5 @@
 
     [tabindex="0"]:focus-visible {
         outline-offset: -2px; // A11y - prevent ':focus-visible' outline from being cut off by `overflow: hidden;`
-    }
-}
-
-// category listing slider
-.category-listing-slider {
-    margin-inline: calc(var(--#{$prefix}gutter-x) * -1);
-    padding-inline: var(--#{$prefix}gutter-x);
-
-    &.js-slider-initialized {
-        .category-listing-slider-container {
-            margin-inline: 0;
-        }
-
-        .cms-category-listing-col {
-            padding-inline: 0;
-        }
-
-        .category-listing-slider-controls-container {
-            display: block;
-        }
-    }
-
-    $viewports: xs, sm, md, lg, xl, xxl;
-    @each $viewport in $viewports {
-        @include media-breakpoint-only($viewport) {
-            &.has-slider-#{$viewport} {
-                .cms-category-listing-col {
-                    width: calc(100% / var(--#{$zen-prefix}slider-items-#{$viewport}))
-                }
-
-                .category-listing-slider-container {
-                    flex-wrap: nowrap; // improves loading
-                }
-            }
-
-            &.has-slider-fractional-items-#{$viewport} {
-                margin-right: 0;
-            }
-        }
-    }
-
-    // prevents box shadow and borders from being visible on inactive slides.
-    .tns-item {
-        &:not(.tns-slide-active) {
-            padding-inline: 1px;
-            box-shadow: none;
-        }
-    }
-}
-
-.category-listing-slider-controls-prev {
-    left: max(.25rem, .25rem + calc(var(--#{$prefix}gutter-x) - (var(--#{$zen-prefix}block-container-padding-left, #{$zen-grid-gutter-single-width}) * .5)));
-
-    &.is-nav-prev-inside {
-        left: max(.25rem, .25rem + var(--#{$prefix}gutter-x));
-    }
-}
-
-.category-listing-slider-controls-next {
-    right: max(.25rem, .25rem + calc(var(--#{$prefix}gutter-x) - (var(--#{$zen-prefix}block-container-padding-right, #{$zen-grid-gutter-single-width}) * .5)));
-
-    &.is-nav-next-inside {
-        right: max(.25rem, .25rem + var(--#{$prefix}gutter-x));
-    }
-}
-
-.category-listing-slider-controls-container {
-    display: none;
-
-    .category-listing-slider-controls-prev,
-    .category-listing-slider-controls-next {
-        --#{$zen-prefix}slider-controls-shadow-color: #{$zen-category-listing-slider-controls-bg};
-        --#{$zen-prefix}slider-controls-shadow-hover-color: #{$zen-category-listing-slider-controls-hover-bg};
-
-        background: $zen-category-listing-slider-controls-bg;
-
-        @if is-transparent($zen-category-listing-slider-controls-bg) {
-            &::after {
-                display: none;
-            }
-        }
-
-        .icon {
-            color: $zen-category-listing-slider-controls-color;
-        }
-
-        &:hover {
-            background: $zen-category-listing-slider-controls-hover-bg;
-
-            .icon {
-                color: $zen-category-listing-slider-controls-hover-color;
-            }
-        }
-    }
-}
-
-@if $zen-category-listing-slider-controls-show-hover == 1 {
-    @include media-breakpoint-up(xl) {
-        .category-listing-slider {
-            .category-listing-slider-controls-prev {
-                opacity: 0;
-                visibility: hidden;
-                transform: translate3d(-100%,-50%,0);
-            }
-
-            .category-listing-slider-controls-next {
-                opacity: 0;
-                visibility: hidden;
-                transform: translate3d(100%,-50%,0);
-            }
-
-            &:hover {
-                .category-listing-slider-controls-prev {
-                    opacity: 1;
-                    visibility: visible;
-                    transform: translate3d(0,-50%,0);
-                }
-
-                .category-listing-slider-controls-next {
-                    opacity: 1;
-                    visibility: visible;
-                    transform: translate3d(0,-50%,0);
-                }
-            }
-        }
     }
 }

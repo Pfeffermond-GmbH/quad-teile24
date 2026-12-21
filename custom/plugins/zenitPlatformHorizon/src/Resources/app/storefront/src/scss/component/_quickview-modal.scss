@@ -6,7 +6,13 @@
     }
 }
 
-.quickview-modal:has(#zenitQuickview) {
+.modal:has(#zenitQuickview) {
+    // let the modal's rounded corners clip the full-bleed gallery instead of
+    // rounding the image itself - so the image/gallery stay square
+    .modal-content {
+        overflow: hidden;
+    }
+
     .modal-header {
         position: absolute;
         right: 0;
@@ -17,19 +23,28 @@
 
 .quickview-minimal-container {
     padding-block: calc(var(--#{$prefix}gutter-x) * .5);
+
+    // gallery and single image stay square; the modal provides the rounding
+    .gallery-slider-container,
+    .gallery-slider,
+    .quickview-minimal-image .gallery-slider-image {
+        border-radius: 0;
+    }
 }
 
 .quickview-minimal-product-manufacturer-logo {
     @extend .product-detail-manufacturer-logo;
-    max-width: px($zen-manufacturer-logo-height-mobile);
+    max-width: px($zen-manufacturer-logo-width-mobile);
 
     @include media-breakpoint-up(lg) {
-        max-width: px($zen-manufacturer-logo-height);
+        max-width: px($zen-manufacturer-logo-width);
     }
 }
 
 .quickview-minimal-product {
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: var(--#{$prefix}modal-padding);
 }
 
 .quickview-minimal-product-name {
@@ -54,17 +69,129 @@
 }
 
 .quickview-minimal-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: auto;
+
     .btn-detail {
-        position: absolute;
-        top: calc(100% + 16px);
-        left: 0;
-        right: 0;
-        margin: auto;
-        max-width: 320px;
+        // no grey btn-light background in any state
+        --#{$prefix}btn-bg: transparent;
+        --#{$prefix}btn-border-color: transparent;
+        --#{$prefix}btn-hover-bg: transparent;
+        --#{$prefix}btn-hover-border-color: transparent;
+        --#{$prefix}btn-active-bg: transparent;
+        --#{$prefix}btn-active-border-color: transparent;
+        --#{$prefix}btn-color: var(--#{$prefix}body-color);
+        --#{$prefix}btn-hover-color: var(--#{$prefix}body-color);
+        --#{$prefix}btn-active-color: var(--#{$prefix}body-color);
+
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+
+        // arrow slides away on hover (same idea as the teaser element arrow, but
+        // transform-only so only the icon moves, never the label)
+        .icon {
+            transition: transform .3s ease;
+        }
+
+        &:hover,
+        &:focus-visible {
+            .icon {
+                transform: translateX(6px);
+            }
+        }
+
+        // A11y - keep a visible focus indicator even without the btn-light variant
+        &:focus-visible {
+            @include focus-visible($primary);
+        }
+    }
+}
+
+.quickview-modal .product-block-prices-grid {
+    $contrastBackground: $body-bg;
+    $contrastColor: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
+
+    --#{$prefix}table-color: #{$contrastColor};
+    --#{$prefix}table-bg: #{if(
+        contrast-ratio($contrastBackground, $white) >= $min-contrast-ratio,
+        rgba(255,255,255,.075),
+        rgba(0,0,0,.05)
+    )};
+
+    .product-block-prices-discount {
+        --#{$prefix}badge-color: #{$contrastColor};
+        --#{$zen-prefix}badge-bg: #{if(
+            contrast-ratio($contrastBackground, $white) >= $min-contrast-ratio,
+            rgba(255,255,255,.075),
+            rgba(0,0,0,.075)
+        )};
+    }
+
+    .product-block-prices-row.js-highlighted {
+        --#{$prefix}table-border-color: #{if(
+            contrast-ratio($contrastBackground, $white) >= $min-contrast-ratio,
+            rgba(255,255,255,.5),
+            rgba(0,0,0,.5)
+        )};
+    }
+}
+
+.quickview-modal .product-detail-garan-label-wrapper {
+    $contrastBackground: $body-bg;
+
+    border-color: if(
+        contrast-ratio($contrastBackground, $white) >= $min-contrast-ratio,
+        rgba(255,255,255,.175),
+        rgba(0,0,0,.175)
+    );
+
+    .product-detail-garan-label-show-link {
+        color: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
+    }
+}
+
+// align the manufacturer accordion's border/radius/colors with the
+// GARAN label box above it, instead of Bootstrap's unrelated accordion defaults
+.quickview-modal .quickview-minimal-product-manufacturer-info {
+    $contrastBackground: $body-bg;
+    $contrastColor: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
+
+    .accordion-item {
+        --#{$prefix}accordion-border-radius: #{px($zen-layout-element-radius)};
+        --#{$prefix}accordion-inner-border-radius: #{px($zen-layout-element-radius)};
+        --#{$prefix}accordion-border-color: #{if(
+            contrast-ratio($contrastBackground, $white) >= $min-contrast-ratio,
+            rgba(255,255,255,.175),
+            rgba(0,0,0,.175)
+        )};
+        --#{$prefix}accordion-bg: transparent;
+        --#{$prefix}accordion-active-bg: transparent;
+        --#{$prefix}accordion-btn-bg: transparent;
+        --#{$prefix}accordion-btn-color: #{$contrastColor};
+        --#{$prefix}accordion-active-color: #{$contrastColor};
     }
 }
 
 .quickview-minimal-top,
 .quickview-minimal-image {
     margin-bottom: 0;
+}
+
+.quickview-minimal-image {
+    margin: calc(var(--#{$prefix}modal-padding) * -1) calc(var(--#{$prefix}modal-padding)) calc(var(--#{$prefix}modal-padding) * -1) calc(var(--#{$prefix}modal-padding) * -1);
+
+    .cms-element-,
+    .gallery-slider-row,
+    .gallery-slider-col,
+    .gallery-slider,
+    .tns-outer,
+    .tns-ovh,
+    .tns-inner,
+    .gallery-slider-container,
+    .gallery-slider-item-container,
+    .gallery-slider-item {
+        height: 100%;
+    }
 }

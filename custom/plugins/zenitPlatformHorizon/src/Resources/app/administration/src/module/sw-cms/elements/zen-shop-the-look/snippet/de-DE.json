@@ -1,0 +1,41 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenShopTheLook": {
+                "label": "Shop the Look",
+                "config": {
+                    "tab": {
+                        "texts": "Texte",
+                        "slider": "Slider"
+                    },
+                    "texts": {
+                        "label": {
+                            "headline": "Überschrift",
+                            "headlineTag": "HTML-Tag der Überschrift",
+                            "description": "Text",
+                            "textAlign": "Ausrichtung der Texte"
+                        },
+                        "placeholder": {
+                            "headline": "z. B. Shop the Look"
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "image": "Bild"
+                        },
+                        "label": {
+                            "imagePosition": "Position des Bildes",
+                            "imagePositionHelpText": "Auf kleinen Bildschirmen steht das Bild bei „Links“ über dem Slider und bei „Rechts“ darunter.",
+                            "columnRatio": "Breitenverhältnis Bild / Slider",
+                            "columnRatioHelpText": "Aufteilung der Breite zwischen Bild und Slider. Auf kleinen Bildschirmen nehmen beide die volle Breite ein."
+                        }
+                    },
+                    "options": {
+                        "imageLeft": "Links",
+                        "imageRight": "Rechts"
+                    }
+                }
+            }
+        }
+    }
+}

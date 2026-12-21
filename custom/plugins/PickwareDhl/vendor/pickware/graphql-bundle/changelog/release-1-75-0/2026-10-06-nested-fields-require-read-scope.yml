@@ -1,0 +1,14 @@
+id: 13046af1ee1349a6bdbab79d4a2b77c7
+version_upgrade: minor
+title:
+  de: Lese-Scopes in der Pickware API
+  en: Read scopes in the Pickware API
+message:
+  de: 'Nicht abwärtskompatibel: In der Version 2026-06-unstable der Pickware API benötigt ein Feld, das auf einen anderen Typ verweist, den Lese-Scope dieses Typs. Beispielsweise liefert GoodsReceiptLineItem.product nur noch mit products:read Daten. Prüfe die Scopes Deiner API-Tokens anhand der Pickware-API-Dokumentation.'
+  en: 'Breaking change: In version 2026-06-unstable of the Pickware API, a field that references another type requires the read scope of that type. For example, GoodsReceiptLineItem.product only returns data with products:read. Check the scopes of your API tokens against the Pickware API documentation.'
+modules:
+  - api
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17354
+prod-feature-flags:
+  - pickware-graphql.prod.api

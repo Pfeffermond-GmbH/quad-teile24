@@ -1,0 +1,14 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.199.1
+released-at: '2026-09-24'
+entries:
+  - id: 8b3e137b8d28471cbdc0d338a188eca3
+    version_upgrade: patch
+    message:
+      de: Ab Shopware 6.7.14 wird das veraltete Zusatzfeld "Zolltarifnummer (nach HS)" auf der Produktdetailseite wieder ausgeblendet. Zolltarifnummern werden ausschließlich in der Karte "Zollinformationen" gepflegt, die beim Erstellen von Sendungen verwendet wird. Zolltarifnummern, die zwischenzeitlich im veralteten Zusatzfeld eingetragen wurden, werden beim Update als Standard-Zolltarifnummer übernommen, sofern für das Produkt noch keine Standard-Zolltarifnummer hinterlegt ist.
+      en: From Shopware 6.7.14, the outdated "HS customs tariff number" custom field is hidden again on the product detail page. Customs tariff numbers are maintained exclusively in the "Customs information" card, which is used when creating shipments. Customs tariff numbers entered in the outdated custom field in the meantime are adopted as the default customs tariff number during the update, provided the product does not have a default customs tariff number yet.
+    modules:
+      - shipping-labels
+      - customs
+      - products

@@ -36,14 +36,27 @@
 }
 
 .page-link {
-    box-shadow: 0 0 0 0 var(--#{$prefix}pagination-bg);
+    @if $zen-layout-pagination-border == 1 {
+        @if ($pagination-hover-border-color == $pagination-hover-bg) {
+            @include zen-grow-shadow-base(var(--#{$prefix}pagination-bg));
+        }
+    } @else {
+        @include zen-grow-shadow-base(var(--#{$prefix}pagination-bg));
+    }
+
 
     .icon > svg {
         color: $pagination-color;
     }
 
     &:hover {
-        box-shadow: 0 0 0 .2rem var(--#{$prefix}pagination-hover-bg);
+        @if $zen-layout-pagination-border == 1 {
+            @if ($pagination-hover-border-color == $pagination-hover-bg) {
+                @include zen-grow-shadow(var(--#{$prefix}pagination-hover-bg));
+            }
+        } @else {
+            @include zen-grow-shadow(var(--#{$prefix}pagination-hover-bg));
+        }
 
         .icon > svg {
             color: $pagination-hover-color;
@@ -53,7 +66,13 @@
     &.active,
     .active > & {
         &:hover {
-            box-shadow: 0 0 0 .2rem var(--#{$prefix}pagination-active-bg);
+            @if $zen-layout-pagination-border == 1 {
+                @if ($pagination-active-border-color == $pagination-active-bg) {
+                    @include zen-grow-shadow(var(--#{$prefix}pagination-active-bg));
+                }
+            } @else {
+                @include zen-grow-shadow(var(--#{$prefix}pagination-active-bg));
+            }
         }
     }
 }

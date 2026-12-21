@@ -21,6 +21,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ResponseFactory
 {
+    /**
+     * @param string $expectedContentType
+     */
     public static function createInvalidPosContentType($expectedContentType): JsonResponse
     {
         return (new JsonApiError([

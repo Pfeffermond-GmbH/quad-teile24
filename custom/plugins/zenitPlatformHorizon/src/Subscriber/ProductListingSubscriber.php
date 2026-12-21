@@ -2,20 +2,23 @@
 
 namespace zenit\PlatformHorizon\Subscriber;
 
+use zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService;
+use zenit\PlatformHorizon\Service\ProductVariantsLoaderService;
+use zenit\PlatformHorizon\Service\ZenProductCardEnrichmentService;
+use zenit\PlatformHorizon\Service\ZenReviewCountService;
+use Shopware\Core\Content\Product\Events\ProductCrossSellingsLoadedEvent;
 use Shopware\Core\Content\Product\Events\ProductCrossSellingStreamCriteriaEvent;
 use Shopware\Core\Content\Product\Events\ProductCrossSellingIdsCriteriaEvent;
+use Shopware\Core\Content\Product\Events\ProductListingResultEvent;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
+use Shopware\Core\System\SystemConfig\SystemConfigService;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
-use Shopware\Core\Framework\Context;
-use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
-use Shopware\Storefront\Theme\ThemeConfigValueAccessor;
 use Shopware\Core\Content\Product\Events\ProductListingCriteriaEvent;
 use Shopware\Core\Content\Product\Events\ProductSearchCriteriaEvent;
-use Shopware\Core\Content\Product\Events\ProductSuggestCriteriaEvent;
+use Shopware\Storefront\Page\Wishlist\WishlistPageLoadedEvent;
+use Shopware\Storefront\Pagelet\Wishlist\GuestWishlistPageletLoadedEvent;
 use Shopware\Storefront\Page\Wishlist\WishListPageProductCriteriaEvent;
-
+use Shopware\Storefront\Pagelet\Wishlist\GuestWishListPageletProductCriteriaEvent;
 
 class ProductListingSubscriber implements EventSubscriberInterface
 {
@@ -27,126 +30,198 @@ class ProductListingSubscriber implements EventSubscriberInterface
     /**
      * @var string
      */
-    private $pluginName = 'zenitPlatformHorizon';
-
-    /**
-     * @var ThemeConfigValueAccessor
-     */
-    private $themeConfigAccessor;
-
-    /**
-     * @var EntityRepository
-     */
-    private $themeRepository;
-
-    /**
-     * @var string
-     */
     private $themeId;
 
-    public function __construct(ThemeConfigValueAccessor $themeConfigAccessor, EntityRepository $themeRepository)
-    {
-        $this->themeConfigAccessor = $themeConfigAccessor;
-        $this->themeRepository = $themeRepository;
-    }
+    public function __construct(
+        private readonly ZenThemeEnvironmentHelperService $zenThemeEnvironmentHelperService,
+        private readonly ProductVariantsLoaderService $productVariantsLoaderService,
+        private readonly ZenReviewCountService $zenReviewCountService,
+        private readonly SystemConfigService $systemConfigService,
+        private readonly ZenProductCardEnrichmentService $zenProductCardEnrichmentService
+    ) {}
 
     public static function getSubscribedEvents(): array
     {
         return [
-            ProductSuggestCriteriaEvent::class => 'handleSuggestRequest',
             ProductCrossSellingIdsCriteriaEvent::class => 'handleCrossSellingRequest',
-            ProductCrossSellingStreamCriteriaEvent::class => 'handleCrossSellingLoadRequest',
+            ProductCrossSellingStreamCriteriaEvent::class => 'handleCrossSellingStreamLoadRequest',
+            ProductCrossSellingsLoadedEvent::class => 'handleCrossSellingLoadedRequest',
             ProductListingCriteriaEvent::class => 'handleListingRequest',
             ProductSearchCriteriaEvent::class => 'handleSearchRequest',
-            WishListPageProductCriteriaEvent::class => 'handleWishlistRequest'
+            ProductListingResultEvent::class => 'onListingResult',
+            WishlistPageLoadedEvent::class => 'onWishlistPageLoaded',
+            GuestWishlistPageletLoadedEvent::class => 'onGuestWishlistPageletLoaded',
+            WishListPageProductCriteriaEvent::class => 'handleWishlistRequest',
+            GuestWishListPageletProductCriteriaEvent::class => 'handleWishlistRequest',
         ];
     }
 
-    public function handleCrossSellingRequest(ProductCrossSellingIdsCriteriaEvent $event)
+    public function handleCrossSellingRequest(ProductCrossSellingIdsCriteriaEvent $event): void
     {
-        $this->salesChannelContext = $event->getSalesChannelContext();
-        $this->themeId = $this->getThemeIdByTechnicalName($this->pluginName, $event->getContext());
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned()) {
+            return;
+        }
 
-        if ($this->hasCardImgSwitch() || $this->hasQuickView()) {
-            $criteria = $event->getCriteria();
-            $criteria->addAssociation('media.media');
+        $this->salesChannelContext = $event->getSalesChannelContext();
+        $this->themeId = $this->zenThemeEnvironmentHelperService->getThemeId($event->getSalesChannelContext());
+
+        $this->zenProductCardEnrichmentService->addAssociations($event->getCriteria(), $event->getSalesChannelContext());
+    }
+
+    public function handleCrossSellingStreamLoadRequest(ProductCrossSellingStreamCriteriaEvent $event): void
+    {
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned()) {
+            return;
+        }
+
+        $this->salesChannelContext = $event->getSalesChannelContext();
+        $this->themeId = $this->zenThemeEnvironmentHelperService->getThemeId($event->getSalesChannelContext());
+
+        $this->zenProductCardEnrichmentService->addAssociations($event->getCriteria(), $event->getSalesChannelContext());
+    }
+
+    public function handleCrossSellingLoadedRequest(ProductCrossSellingsLoadedEvent $event): void
+    {
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned()) {
+            return;
+        }
+
+        $this->salesChannelContext = $event->getSalesChannelContext();
+        $this->themeId = $this->zenThemeEnvironmentHelperService->getThemeId($event->getSalesChannelContext());
+
+        if ($this->hasCardVariantSwitch()) {
+            $productStreams = $event->getCrossSellings()->getElements();
+
+            foreach ($productStreams as $streams) {
+                $this->productVariantsLoaderService->loadVariantsBulk($streams->getProducts(), $event->getSalesChannelContext());
+            }
+        }
+
+        if ($this->hasReviewCount($this->salesChannelContext)) {
+            foreach ($event->getCrossSellings()->getElements() as $element) {
+                $this->zenReviewCountService->enrichProducts($element->getProducts()->getElements());
+            }
         }
     }
 
-    public function handleCrossSellingLoadRequest(ProductCrossSellingStreamCriteriaEvent $event)
+    public function handleListingRequest(ProductListingCriteriaEvent $event): void
     {
-        $this->salesChannelContext = $event->getSalesChannelContext();
-        $this->themeId = $this->getThemeIdByTechnicalName($this->pluginName, $event->getContext());
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned()) {
+            return;
+        }
 
-        if ($this->hasCardImgSwitch() || $this->hasQuickView()) {
-            $criteria = $event->getCriteria();
-            $criteria->addAssociation('media.media');
+        $this->salesChannelContext = $event->getSalesChannelContext();
+        $this->themeId = $this->zenThemeEnvironmentHelperService->getThemeId($event->getSalesChannelContext());
+
+        $this->zenProductCardEnrichmentService->addAssociations($event->getCriteria(), $event->getSalesChannelContext());
+    }
+
+    public function handleSearchRequest(ProductSearchCriteriaEvent $event): void
+    {
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned()) {
+            return;
+        }
+
+        $this->salesChannelContext = $event->getSalesChannelContext();
+        $this->themeId = $this->zenThemeEnvironmentHelperService->getThemeId($event->getSalesChannelContext());
+
+        $this->zenProductCardEnrichmentService->addAssociations($event->getCriteria(), $event->getSalesChannelContext());
+    }
+
+    public function onListingResult(ProductListingResultEvent $event): void
+    {
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned()) {
+            return;
+        }
+
+        $context = $event->getSalesChannelContext();
+
+        if (!$this->hasReviewCount($context)) {
+            return;
+        }
+
+        $this->zenReviewCountService->enrichProducts($event->getResult()->getEntities()->getElements());
+    }
+
+    public function onWishlistPageLoaded(WishlistPageLoadedEvent $event): void
+    {
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned()) {
+            return;
+        }
+
+        $context = $event->getSalesChannelContext();
+
+        if ($this->hasCardVariantSwitch()) {
+            $page = $event->getPage();
+            $wishlist = $page->getWishlist();
+
+            if ($wishlist !== null) {
+                $products = $wishlist->getProductListing()->getEntities();
+                $this->productVariantsLoaderService->loadVariantsBulk($products, $context);
+            }
+        }
+
+        if ($this->hasReviewCount($context)) {
+            $wishlist = $event->getPage()->getWishlist();
+
+            if ($wishlist !== null) {
+                $this->zenReviewCountService->enrichProducts(
+                    $wishlist->getProductListing()->getEntities()->getElements()
+                );
+            }
         }
     }
 
-    public function handleListingRequest(ProductListingCriteriaEvent $event)
+    public function onGuestWishlistPageletLoaded(GuestWishlistPageletLoadedEvent $event): void
     {
-        $this->salesChannelContext = $event->getSalesChannelContext();
-        $this->themeId = $this->getThemeIdByTechnicalName($this->pluginName, $event->getContext());
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned()) {
+            return;
+        }
 
-        if ($this->hasCardImgSwitch() || $this->hasQuickView()) {
-            $criteria = $event->getCriteria();
-            $criteria->addAssociation('media.media');
+        $context = $event->getSalesChannelContext();
+        $products = $event->getPagelet()->getSearchResult()->getProducts();
+
+        if ($products && $this->hasCardVariantSwitch()) {
+            $this->productVariantsLoaderService->loadVariantsBulk($products, $context);
+        }
+
+        if ($products && $this->hasReviewCount($context)) {
+            $this->zenReviewCountService->enrichProducts($products->getElements());
         }
     }
 
-    public function handleSuggestRequest(ProductSuggestCriteriaEvent $event)
+    public function handleWishlistRequest(WishListPageProductCriteriaEvent|GuestWishListPageletProductCriteriaEvent $event): void
     {
-        $this->salesChannelContext = $event->getSalesChannelContext();
-        $this->themeId = $this->getThemeIdByTechnicalName($this->pluginName, $event->getContext());
-
-        if ($this->hasCardImgSwitch() || $this->hasQuickView()) {
-            $criteria = $event->getCriteria();
-            $criteria->addAssociation('media');
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned()) {
+            return;
         }
-    }
 
-    public function handleSearchRequest(ProductSearchCriteriaEvent $event)
-    {
         $this->salesChannelContext = $event->getSalesChannelContext();
-        $this->themeId = $this->getThemeIdByTechnicalName($this->pluginName, $event->getContext());
+        $this->themeId = $this->zenThemeEnvironmentHelperService->getThemeId($event->getSalesChannelContext());
 
-        if ($this->hasCardImgSwitch() || $this->hasQuickView()) {
-            $criteria = $event->getCriteria();
-            $criteria->addAssociation('media.media');
+        $this->zenProductCardEnrichmentService->addAssociations($event->getCriteria(), $event->getSalesChannelContext());
+    }
+
+    private function hasCardVariantSwitch(): ?bool
+    {
+        $cardVariantSwitchValue = $this->zenThemeEnvironmentHelperService->getThemeConfigValue('zen-product-listing-card-variant-switcher-position', $this->salesChannelContext, $this->themeId);
+        $cardVariantSwitchValueMobile = $this->zenThemeEnvironmentHelperService->getThemeConfigValue('zen-product-listing-card-variant-switcher-position-mobile', $this->salesChannelContext, $this->themeId);
+
+        return !in_array($cardVariantSwitchValue, [null, 'none', 'hidden'], true) || !in_array($cardVariantSwitchValueMobile, [null, 'none', 'hidden'], true);
+    }
+
+    private function hasReviewCount(SalesChannelContext $context): bool
+    {
+        if (!$this->systemConfigService->get('core.listing.showReview', $context->getSalesChannelId())) {
+            return false;
         }
-    }
 
-    public function handleWishlistRequest(WishListPageProductCriteriaEvent $event)
-    {
-        $this->salesChannelContext = $event->getSalesChannelContext();
-        $this->themeId = $this->getThemeIdByTechnicalName($this->pluginName, $event->getContext());
+        $themeId = $this->zenThemeEnvironmentHelperService->getThemeId($context);
 
-        if ($this->hasCardImgSwitch()) {
-            $criteria = $event->getCriteria();
-            $criteria->addAssociation('media.media');
-        }
-    }
-
-    private function getThemeIdByTechnicalName(string $technicalName, Context $context): ?string
-    {
-        return $this->themeRepository->searchIds(
-            (new Criteria())->addFilter(new EqualsFilter('technicalName', $technicalName)),
-            $context
-        )->firstId();
-    }
-
-    private function hasCardImgSwitch(): ?bool
-    {
-        $cardImgSwitchValue = $this->themeConfigAccessor->get('zen-product-listing-card-img-switch', $this->salesChannelContext, $this->themeId);
-
-        return $cardImgSwitchValue !== null and $cardImgSwitchValue !== 'none';
-    }
-
-    private function hasQuickView(): ?bool
-    {
-        $quickViewSwitchValue = $this->themeConfigAccessor->get('zen-product-listing-card-actions-quickview', $this->salesChannelContext, $this->themeId);
-
-        return $quickViewSwitchValue !== null and $quickViewSwitchValue !== 'none';
+        return (bool) $this->zenThemeEnvironmentHelperService->getThemeConfigValue(
+            'zen-product-listing-card-rating-count',
+            $context,
+            $themeId
+        );
     }
 }

@@ -15,7 +15,9 @@ use InvalidArgumentException;
 use JsonSerializable;
 use Pickware\UnitsOfMeasurement\Dimensions\RectangleDimensions;
 use Pickware\UnitsOfMeasurement\PhysicalQuantity\Length;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
+#[Exclude]
 class PageFormat implements JsonSerializable
 {
     /**
@@ -39,6 +41,9 @@ class PageFormat implements JsonSerializable
         private readonly ?string $id = null,
     ) {}
 
+    /**
+     * @return array{description: string, size: RectangleDimensions, id: string|null}
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -48,6 +53,9 @@ class PageFormat implements JsonSerializable
         ];
     }
 
+    /**
+     * @param array{description: string, size: array{width: array{value?: float|int, unit: string}, height: array{value?: float|int, unit: string}}, id?: string|null} $array
+     */
     public static function fromArray(array $array): self
     {
         return new self(

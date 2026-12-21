@@ -1,12 +1,22 @@
-{{ order.orderCustomer.salutation.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }},
+{% if order %}{{ order.orderCustomer.salutation.letterName }} {{ order.orderCustomer.firstName }} {{ order.orderCustomer.lastName }}{% else %}Guten Tag {{ customerAddress.firstName }} {{ customerAddress.lastName }}{% endif %},
 
 {% if returnLabelDocuments|length  > 1 %}
-    im Anhang dieser E-Mail finden Sie {{ returnLabelDocuments|length }} Versandetikett von DHL zur Rücksendung ihrer Bestellung mit der Nummer {{ order.orderNumber }}.
+    im Anhang dieser E-Mail finden Sie {{ returnLabelDocuments|length }} Versandetikett von DHL zur Rücksendung ihrer Bestellung{% if order %} mit der Nummer {{ order.orderNumber }}{% endif %}.
     Bitte drucken Sie diese aus und nutzen Sie sie, um die kostenfreie Rücksendung in Anspruch zu nehmen.
     Es wurden Ihnen mehrere Rücksendeetiketten zugesendet, da Sie ihre Rücksendung womöglich auf mehrere Pakete aufteilen müssen, um die Gewichtsbegrenzung von DHL (31,5 kg) einzuhalten.
 {% else %}
-    im Anhang dieser E-Mail finden Sie ein Versandetikett von DHL zur Rücksendung ihrer Bestellung mit der Nummer {{ order.orderNumber }}.
+    im Anhang dieser E-Mail finden Sie ein Versandetikett von DHL zur Rücksendung ihrer Bestellung{% if order %} mit der Nummer {{ order.orderNumber }}{% endif %}.
     Bitte drucken Sie es aus und nutzen Sie es, um die kostenfreie Rücksendung in Anspruch zu nehmen.
 {%  endif %}
+{% if returnLabelQrCodes|length > 0 %}
+
+Sie haben keinen Drucker? Zeigen Sie bei der Abgabe des Pakets stattdessen den QR-Code vor. Kann er nicht gescannt werden, nennen Sie die Retouren-ID.
+{% for qrCode in returnLabelQrCodes %}
+{% if qrCode.returnId %}
+Retouren-ID: {{ qrCode.returnId }}
+{% endif %}
+{% endfor %}
+
+{% endif %}
 
 Ihr Team von {{ shopName }}.

@@ -1,0 +1,12 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.28.1
+released-at: '2026-11-19'
+entries:
+  - id: 6a95f2efa3544d2eaeb1314708212777
+    version_upgrade: patch
+    message:
+      de: Bestellabschlüsse sind in Shops mit vielen Sendungen wieder so schnell wie gewohnt.
+      en: In shops with many shipments, orders are completed as quickly as usual again.
+    modules:
+      - orders

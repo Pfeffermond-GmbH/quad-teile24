@@ -1,0 +1,49 @@
+{
+    "sw-cms": {
+        "components": {
+            "zenHotspotEditor": {
+                "hint": "Click into the image to add a hotspot. Drag to move, arrow keys to adjust, Delete to remove.",
+                "spotLabel": "Hotspot {number}",
+                "empty": {
+                    "text": "Select an image first to place hotspots.",
+                    "button": "Select image"
+                },
+                "list": {
+                    "empty": "No hotspots yet."
+                },
+                "fullscreen": {
+                    "open": "Enlarge",
+                    "title": "Edit hotspots",
+                    "close": "Done"
+                },
+                "type": {
+                    "product": "Product",
+                    "link": "Link",
+                    "text": "Text"
+                },
+                "label": {
+                    "type": "Hotspot type",
+                    "product": "Product",
+                    "title": "Title",
+                    "content": "Content",
+                    "newTab": "Open link in new tab"
+                },
+                "placeholder": {
+                    "untitled": "New hotspot",
+                    "productSelect": "Select product ...",
+                    "title": "Enter title ..."
+                },
+                "warning": {
+                    "noProduct": "No product is selected. The hotspot will not be shown in the storefront.",
+                    "productUnavailable": "The product is inactive or has been deleted. The hotspot will not be shown in the storefront."
+                },
+                "action": {
+                    "add": "Add hotspot",
+                    "moveUp": "Move up",
+                    "moveDown": "Move down",
+                    "remove": "Remove"
+                }
+            }
+        }
+    }
+}

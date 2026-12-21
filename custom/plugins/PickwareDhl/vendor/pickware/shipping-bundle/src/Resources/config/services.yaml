@@ -1,0 +1,49 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Pickware\ShippingBundle\:
+    resource: '../../'
+    exclude:
+      - '../../**/*Collection.php'
+      - '../../**/*CompilerPass.php'
+      - '../../**/*Configuration.php'
+      - '../../**/*CustomField.php'
+      - '../../**/*CustomFieldSet.php'
+      - '../../**/*Entity.php'
+      - '../../**/*Event.php'
+      - '../../**/*Exception.php'
+      - '../../**/*Message.php'
+      - '../../**/*Notification.php'
+      - '../../**/*Request.php'
+      - '../../**/*Result.php'
+      - '../../**/*.unit.php'
+      - '../../**/*.integration.php'
+      - '../../Acl/'
+      - '../../Administration/'
+      - '../../ApiVersion/'
+      - '../../Authentication/'
+      - '../../Http/'
+      - '../../Installation/'
+      - '../../Migration/'
+      - '../../Parcel/'
+      - '../../Rest/'
+      - '../../Soap/'
+      - '../../PickwareShippingBundle.php'
+
+  Pickware\ShippingBundle\Flow\FlowActionShippingLabelCreator:
+    alias: Pickware\ShippingBundle\Flow\OrderScopedFlowActionShippingLabelCreator
+
+  Pickware\ShippingBundle\ParcelHydration\ParcelItemHydrator:
+    factory: [null, 'create']
+
+  # Published as the ids to decorate or replace for custom parcel packing, so the interfaces resolve through them.
+  Pickware\ShippingBundle\ParcelPacking\ParcelPacker:
+    alias: pickware_shipping.parcel_packer
+  pickware_shipping.parcel_packer:
+    alias: Pickware\ShippingBundle\ParcelPacking\WeightBasedParcelPacker
+  Pickware\ShippingBundle\ParcelPacking\BinPacking\WeightBasedBinPacker:
+    alias: pickware_shipping.weight_based_bin_packer
+  pickware_shipping.weight_based_bin_packer:
+    alias: Pickware\ShippingBundle\ParcelPacking\BinPacking\WeightBasedFirstFitDecreasingBinPacker

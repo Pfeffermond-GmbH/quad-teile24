@@ -2,33 +2,31 @@
     {%  set config = element.fieldConfig.elements %}
     {% set textValues = [] %}
     {% set iconValues = [] %}
-    {% set itemsCount = [] %}
 
-    {% for item in config %}
-        {% if 'Icon' in item.name %}
-            {% set iconValues = iconValues|merge([item.value]) %}
-        {% elseif 'feature' in item.name %}
-            {% if item.value is not iterable %}
-                {% set textValues = textValues|merge([item.value]) %}
-            {% endif %}
+    {# ... @zenit - elements created before the count was configurable carry four fields and no featureCount #}
+    {% set featureCount = config.count.value|default(4) %}
 
-            {% if item.value is not empty and item.value is not iterable %}
-                {% set itemsCount = itemsCount|merge([item.value]) %}
-            {% endif %}
+    {% for i in 1..featureCount %}
+        {% set textField = attribute(config, 'feature' ~ i)|default(null) %}
+        {% set iconField = attribute(config, 'feature' ~ i ~ 'Icon')|default(null) %}
+
+        {% if textField and textField.value is not empty and textField.value is not iterable %}
+            {% set textValues = textValues|merge([textField.value]) %}
+            {% set iconValues = iconValues|merge([iconField ? iconField.value : 'none']) %}
         {% endif %}
     {% endfor %}
 
-    {% set itemsCount = itemsCount|length %}
+    {% set itemsCount = textValues|length %}
     {% if itemsCount > 0 %}
         {% set gridColumns = [] %}
 
         {% if section and section.type == 'sidebar' %}
             {% set gridColumns = ['col-12'] %}
         {% else %}
-            {% set gridColumns = ['col-' ~ 12]|merge(gridColumns) %}
+            {% set gridColumns = ['col-items-1']|merge(gridColumns) %}
             {% if itemsCount > 1 %}
-                {% set gridColumns = ['col-md-' ~ 12 / 2]|merge(gridColumns) %}
-                {% set gridColumns = ['col-lg-' ~ 12 / itemsCount]|merge(gridColumns) %}
+                {% set gridColumns = ['col-md-items-2']|merge(gridColumns) %}
+                {% set gridColumns = ['col-lg-items-' ~ itemsCount]|merge(gridColumns) %}
             {% endif %}
         {% endif %}
 
@@ -127,22 +125,12 @@
                         {% if item is not empty %}
                             {% set content = item|raw %}
 
-                            {% set customIcons = [
-                                'chart-bar-pie',
-                                'recycle',
-                                'sync'
-                            ] %}
-
                             {% block zen_element_features_item %}
                                 <div class="{{ gridColumns|join(' ') }}">
                                     <div class="cms-element-{{ element.type }}-element cms-element-inner">
                                         {% block zen_element_features_item_icon %}
                                             {% if iconValues[loop.index0] != 'none' %}
-                                                {% if iconValues[loop.index0] in customIcons %}
-                                                    {% sw_include '@Storefront/storefront/utilities/icon.html.twig' with { name: iconValues[loop.index0], size: 'md', class: 'cms-element-zen-features-icon', pack: 'meteor', namespace: 'zenitPlatformHorizon', ariaHidden: 'true' } %}
-                                                {% else %}
-                                                    {% sw_include '@Storefront/storefront/utilities/icon.html.twig' with { name: iconValues[loop.index0], size: 'md', class: 'cms-element-zen-features-icon', ariaHidden: 'true' } %}
-                                                {% endif %}
+                                                {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-icon.html.twig' with { name: iconValues[loop.index0], class: 'cms-element-zen-features-icon' } %}
                                             {% endif %}
                                         {% endblock %}
 

@@ -8,11 +8,69 @@ https://getbootstrap.com/docs/4.3/components/forms/
 
 .input-group {
     .btn {
-        --#{$prefix}btn-padding-x: 0.75rem;
+        --#{$prefix}btn-padding-x: 0.625rem;
         @include border-radius($zen-layout-input-radius * 1px);
     }
 }
 
 .input-group-text {
     @include border-radius($zen-layout-input-radius * 1px);
+
+    .icon > svg {
+        top: 0;
+    }
+}
+
+.zen-input-group {
+    --#{$zen-prefix}input-color: #{$input-color};
+    --#{$zen-prefix}input-bg: #{$input-bg};
+    --#{$zen-prefix}input-border-color: #{$zen-input-border-color};
+    --#{$zen-prefix}input-border-style: solid;
+    --#{$zen-prefix}input-focus-color: #{$input-focus-color};
+    --#{$zen-prefix}input-focus-bg: #{$input-focus-bg};
+    --#{$zen-prefix}input-focus-border-color: #{$zen-input-focus-border-color};
+
+    display: flex;
+    gap: $spacer-sm;
+    padding: $spacer-xs;
+    border: 1px var(--#{$zen-prefix}input-border-style) var(--#{$zen-prefix}input-border-color);
+    @include border-radius($zen-layout-input-radius * 1px);
+    color: var(--#{$zen-prefix}input-color);
+
+    @if $zen-layout-forms-style != "underlined" {
+        background: var(--#{$zen-prefix}input-bg);
+    }
+
+    &:focus-within {
+        color: var(--#{$zen-prefix}input-focus-color);
+        border: 1px solid var(--#{$zen-prefix}input-focus-border-color);
+
+        @if $zen-layout-forms-style != "underlined" {
+            background: var(--#{$zen-prefix}input-focus-bg);
+        }
+    }
+
+    .icon {
+        margin-inline: $spacer-sm;
+        color: inherit;
+
+        > svg {
+            top: 0;
+        }
+    }
+
+    .form-control,
+    .form-select {
+        border: transparent;
+        background-color: transparent;
+    }
+
+    .btn {
+        // inset padding to match group radius
+        @include border-radius(max(0px, calc(#{$zen-layout-input-radius * 1px} - #{$spacer-xs})));
+    }
+}
+
+.add-promotion-input-group {
+    --#{$zen-prefix}input-border-style: dashed;
 }

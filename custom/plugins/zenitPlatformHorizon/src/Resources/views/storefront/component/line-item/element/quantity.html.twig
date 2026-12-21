@@ -1,6 +1,6 @@
 {% sw_extends '@Storefront/storefront/component/line-item/element/quantity.html.twig' %}
 
-{# shopware-block: 5cc710f9f9c25b4c5d3cf9c7970f445bf0897cab027dab14771d37cad10d2b78@v6.6.9.0 #}
+{# shopware-block: b50a9f7bb35c1c1324d74ba7f16d2bc1bec45a668f679f8a9f9b88a942c73695@v6.7.15.0 #}
 {% block component_line_item_quantity_select %}
     {% set purchaseSteps = quantityInformation.purchaseSteps|default(1) %}
     {% set selectQuantityThreshold = 100 %}
@@ -10,12 +10,19 @@
     {% endif %}
 
     <fieldset>
-        {# shopware-block: f4e7887139f44d43f179227fcf5c3d9b3655a0ca6c3a7e7ee11f48081fb34c4d@v6.6.9.0 #}
+        {# shopware-block: 048ffa4cc0bd51e267281579b815d11aabbdf73b73749d4978d8557986ee4b89@v6.7.15.0 #}
         {% block component_line_item_quantity_select_input %}
+            {# @deprecated tag:v6.8.0 - @zenit ... check snippet existence because of backwards compatibility #}
+            {% set zenCartUpdateHint = 'component.product.quantitySelect.cartUpdateHint'|trans|striptags %}
+
             {% if theme_config('zen-buy-quantity-style') == 'select' and not selectQuantityThresholdExceeded %}
                 {% block zen_component_line_item_quantity_select_legend %}
                     <legend class="form-label visually-hidden">
                         {{ 'component.product.quantitySelect.legend'|trans|striptags }}
+                        {# ... @zenit - add cart update hint #}
+                        {% if zenCartUpdateHint != 'component.product.quantitySelect.cartUpdateHint' %}
+                            {{ zenCartUpdateHint }}
+                        {% endif %}
                     </legend>
                 {% endblock %}
 
@@ -60,10 +67,15 @@
             {% else %}
                 <legend class="form-label visually-hidden">
                     {{ 'component.product.quantitySelect.legend'|trans|striptags }}
+                    {# ... @zenit - add cart update hint #}
+                    {% if zenCartUpdateHint != 'component.product.quantitySelect.cartUpdateHint' %}
+                        {{ zenCartUpdateHint }}
+                    {% endif %}
                 </legend>
 
                 {% set quantitySelectorOptions = {
                     ariaLiveUpdateMode: 'onload',
+                    submitOnFinish: true,
                 } %}
                 <div id="line-item-quantity-group-{{ lineItem.id }}"
                      class="input-group line-item-quantity-group quantity-selector-group"
@@ -91,7 +103,7 @@
                         value="{{ lineItem.quantity }}"
                         aria-label="{{ 'component.product.quantitySelect.labelWithProduct'|trans({ '%product%': lineItem.label })|striptags }}"
                         data-focus-id="line-item-{{ displayMode }}-quantity-{{ lineItem.id }}"
-                    />
+                    >
                     <button
                         {% if isDigital %}disabled="disabled"{% endif %}
                         type="button"

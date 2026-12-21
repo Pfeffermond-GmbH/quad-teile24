@@ -1,15 +1,18 @@
 .sw-cms-block-zen-gallery-description-buybox {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    grid-gap: 15px;
+    gap: 15px;
 
     &.is--mobile {
         grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
     }
 
-    .sw-cms-block-zen-gallery-description-buybox__right {
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-gap: 15px;
+    &__left,
+    &__right-top,
+    &__right,
+    &__right-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
     }
 }

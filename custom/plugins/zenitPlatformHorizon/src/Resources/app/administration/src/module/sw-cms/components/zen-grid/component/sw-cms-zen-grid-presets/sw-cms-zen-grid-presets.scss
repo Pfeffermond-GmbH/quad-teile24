@@ -1,0 +1,114 @@
+@import "~scss/variables";
+
+.sw-cms-zen-grid-presets {
+    --zen-grid-presets-gap: 4px;
+
+    padding: 16px;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    &__title {
+        color: var(--color-text-primary-default, $color-darkgray-200);
+        font-size: $font-size-s;
+        font-weight: $font-weight-semi-bold;
+    }
+
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item {
+        width: 148px;
+    }
+
+    // like the previews of the grid blocks in the sidebar (sw-cms-zen-preview.scss)
+    &__preset {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        height: 100%;
+        padding: 10px;
+        border: 1px solid var(--color-border-primary-default, $color-gray-300);
+        border-radius: 4px;
+        background: var(--color-elevation-surface-raised, $color-white);
+        color: var(--color-text-primary-default, $color-darkgray-200);
+        cursor: pointer;
+
+        &:hover {
+            border-color: var(--color-border-brand-default, $color-shopware-brand-500);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--color-border-brand-default, $color-shopware-brand-500);
+            outline-offset: 2px;
+        }
+    }
+
+    &__sketch {
+        display: flex;
+        flex-direction: column;
+        gap: var(--zen-grid-presets-gap);
+        height: 64px;
+    }
+
+    &__sketch-row {
+        display: flex;
+        flex: 1 1 0;
+        gap: var(--zen-grid-presets-gap);
+        min-height: 0;
+    }
+
+    &__sketch-column {
+        flex-grow: 0;
+        flex-shrink: 0;
+        min-width: 0;
+        border: 1px dashed var(--color-border-primary-default, $color-gray-600);
+        border-radius: 4px;
+        background: var(--color-background-tertiary-default, $color-gray-100);
+
+        &.is--nested {
+            display: flex;
+            flex-direction: column;
+            gap: var(--zen-grid-presets-gap);
+            border: 0;
+            background: none;
+        }
+    }
+
+    &__preset.is--custom &__sketch {
+        align-items: center;
+        justify-content: center;
+        border: 1px dashed var(--color-border-primary-default, $color-gray-600);
+        border-radius: 4px;
+        color: var(--color-text-secondary-default, $color-gray-700);
+    }
+
+    &__preset.is--custom:hover &__sketch,
+    &__preset.is--custom:focus-visible &__sketch {
+        border-color: var(--color-border-brand-default, $color-shopware-brand-500);
+        color: var(--color-text-brand-default, $color-shopware-brand-500);
+    }
+
+    &__preset:hover &__sketch-column:not(.is--nested),
+    &__preset:focus-visible &__sketch-column:not(.is--nested) {
+        border-color: var(--color-border-brand-default, $color-shopware-brand-500);
+    }
+
+    &__label {
+        font-size: $font-size-xxs;
+        line-height: 1.3;
+        text-align: center;
+    }
+}

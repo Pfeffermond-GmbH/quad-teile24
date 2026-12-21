@@ -11,8 +11,8 @@ declare(strict_types=1);
 
 namespace Pickware\ValidationBundle;
 
-use Opis\JsonSchema\ValidationError;
-use Pickware\ApiErrorHandlingBundle\JsonApiErrorTranslating\LocalizableJsonApiError;
+use Opis\JsonSchema\Errors\ValidationError;
+use Pickware\HttpUtils\JsonApi\LocalizableJsonApiError;
 use Pickware\PhpStandardLibrary\Json\Json;
 
 class SchemaError
@@ -34,14 +34,14 @@ class SchemaError
 
     public static function fromValidationError(ValidationError $error): self
     {
-        $data = $error->data();
-        $path = implode('.', $error->dataPointer());
+        $data = $error->data()->value();
+        $path = implode('.', $error->data()->fullPath());
         $keyword = $error->keyword();
-        $keywordArgs = $error->keywordArgs();
+        $keywordArgs = $error->args();
 
         // Process sub-errors recursively
         $subErrors = [];
-        if ($error->subErrorsCount() > 0) {
+        if (count($error->subErrors()) > 0) {
             foreach ($error->subErrors() as $subError) {
                 $subErrors[] = self::fromValidationError($subError);
             }
@@ -75,7 +75,7 @@ class SchemaError
         switch ($this->keyword) {
             case 'type':
                 $expectedType = is_string($this->keywordArgs['expected'] ?? null) ? $this->keywordArgs['expected'] : 'unknown';
-                $actualType = is_string($this->keywordArgs['used'] ?? null) ? $this->keywordArgs['used'] : 'unknown';
+                $actualType = is_string($this->keywordArgs['type'] ?? null) ? $this->keywordArgs['type'] : 'unknown';
                 $messageEn .= sprintf("\nExpected type: %s, Actual type: %s", $expectedType, $actualType);
                 $messageDe .= sprintf("\nErwarteter Typ: %s, Tatsächlicher Typ: %s", $expectedType, $actualType);
                 break;

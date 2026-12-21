@@ -3,11 +3,13 @@
     .product-detail-reviews {
         margin-bottom: 0;
     }
+}
 
-    .product-review-rating {
-        display: inline-block;
-        white-space: nowrap; // Safari fix
-    }
+.product-detail-reviews .product-review-rating,
+.product-detail-headline .product-review-rating,
+.cms-block-product-heading .product-review-rating {
+    display: inline-block;
+    white-space: nowrap; // Safari fix
 }
 
 .product-detail-review-filter {
@@ -16,6 +18,17 @@
 
 .product-detail-review-progressbar-container {
     @include border-radius($zen-layout-element-radius * 1px);
+}
+
+// equalize comment font-size
+.product-detail-review-item-comment {
+    .blockquote {
+        @include font-size($font-size-base);
+
+        .blockquote-footer {
+            font-size: unset;
+        }
+    }
 }
 
 .product-detail-review-form-actions {

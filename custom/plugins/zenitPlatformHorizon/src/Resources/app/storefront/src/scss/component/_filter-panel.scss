@@ -155,8 +155,9 @@
                 color: fade-out(desaturate($zen-category-filter-color, .2), .4);
             }
         }
+
         &:focus-visible {
-            @include focus-visible($zen-category-filter-color, true);
+            @include focus-visible($zen-category-filter-color, $radius: null);
         }
     }
 }
@@ -203,7 +204,7 @@
             }
 
             &:focus-visible {
-                @include focus-visible($zen-category-filter-color, true);
+                @include focus-visible($zen-category-filter-color, false);
             }
         }
 
@@ -248,7 +249,7 @@
             }
 
             &:focus-visible {
-                @include focus-visible($zen-category-filter-active-color, true);
+                @include focus-visible($zen-category-filter-active-color, true, $radius: null);
             }
         }
     }
@@ -329,6 +330,22 @@
     --#{$prefix}btn-hover-color: #{$zen-category-filter-hover-color};
     --#{$prefix}btn-hover-bg: #{$zen-category-filter-hover-bg};
     --#{$prefix}btn-border-color: #{$zen-category-filter-active-bg};
+
+    // core renders the remove icon as "×" text glyph, replaced by the btn-close icon as mask to center it independently of the font metrics
+    > .fs-4 {
+        display: none;
+    }
+
+    &::after {
+        content: '';
+        flex-shrink: 0;
+        width: .75em;
+        height: .75em;
+        margin-inline-start: .375rem;
+        background-color: currentColor;
+        -webkit-mask: #{escape-svg($btn-close-bg)} no-repeat center / contain;
+        mask: #{escape-svg($btn-close-bg)} no-repeat center / contain;
+    }
 }
 
 // filter reset button
@@ -382,14 +399,16 @@
 }
 
 .btn.filter-panel-wrapper-toggle {
-    &:hover {
-        background-color: var(--#{$prefix}btn-hover-bg);
-        color: var(--#{$prefix}btn-hover-color);
+    --#{$prefix}btn-padding-x: #{$btn-padding-x};
+    --#{$prefix}btn-padding-y: #{$btn-padding-y};
+    width: fit-content;
 
-        .icon {
-            color: var(--#{$prefix}btn-hover-color);
-        }
+    @include media-breakpoint-down(md) {
+        margin-inline: auto;
     }
+
+    $color: adaptive-color($primary, $body-bg, $zen-theme-mode);
+    @include button-outline-variant($color);
 }
 
 // mobile offcanvas
@@ -428,6 +447,41 @@
 
         .filter-panel-item-dropdown {
             width: 100%;
+        }
+    }
+}
+
+// filter limit
+.zen-filter-panel-more {
+    margin-bottom: 12px;
+
+    @include media-breakpoint-down(lg) {
+        display: none;
+    }
+
+    .is--sidebar & {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.btn.zen-filter-panel-more-toggle {
+    @include border-radius($zen-layout-button-radius * 1px);
+    @include font-size(px($zen-category-filter-font-size));
+    line-height: $zen-filter-panel-line-height;
+    text-transform: $zen-category-filter-text-transform;
+}
+
+@include media-breakpoint-up(lg) {
+    @if $zen-category-filter-horizontal-collapse == 1 and $zen-category-filter-horizontal-limit > 0 {
+        .filter-panel:not(.is--sidebar) .is--zen-filter-limited.is--collapsed > .filter-panel-item:nth-child(n + #{$zen-category-filter-horizontal-limit + 1}) {
+            display: none;
+        }
+    }
+
+    @if $zen-category-filter-sidebar-collapse == 1 and $zen-category-filter-sidebar-limit > 0 {
+        .filter-panel.is--sidebar .is--zen-filter-limited.is--collapsed > .filter-panel-item:nth-child(n + #{$zen-category-filter-sidebar-limit + 1}) {
+            display: none;
         }
     }
 }

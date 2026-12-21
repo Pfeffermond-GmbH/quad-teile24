@@ -15,6 +15,7 @@ use Doctrine\DBAL\Connection;
 use Pickware\PhpStandardLibrary\Json\Json;
 use Pickware\ShippingBundle\Privacy\DataTransferPolicy;
 use Shopware\Core\Framework\Migration\MigrationStep;
+use Shopware\Core\Framework\Uuid\Uuid;
 
 class Migration1719407928AddPrivacyConfigurationToShippingMethodConfig extends MigrationStep
 {
@@ -49,6 +50,7 @@ class Migration1719407928AddPrivacyConfigurationToShippingMethodConfig extends M
             $shippingMethodConfigCarriers = $transaction->fetchAllAssociative(
                 'SELECT LOWER(HEX(`id`)) AS `id`, `carrier_technical_name` FROM `pickware_shipping_shipping_method_config`;',
             );
+            /** @var list<array{configuration_key: string, configuration_value: string}> $systemConfiguration */
             $systemConfiguration = $transaction->fetchAllAssociative(
                 'SELECT `configuration_key`, `configuration_value` FROM `system_config`;',
             );
@@ -67,7 +69,7 @@ class Migration1719407928AddPrivacyConfigurationToShippingMethodConfig extends M
                     'UPDATE `pickware_shipping_shipping_method_config` SET `privacy_configuration` = :privacyConfiguration WHERE `id` = :id',
                     [
                         'privacyConfiguration' => Json::stringify($privacyConfiguration),
-                        'id' => hex2bin($shippingMethodConfigCarrier['id']),
+                        'id' => Uuid::fromHexToBytes($shippingMethodConfigCarrier['id']),
                     ],
                 );
             }
@@ -84,7 +86,7 @@ class Migration1719407928AddPrivacyConfigurationToShippingMethodConfig extends M
     }
 
     /**
-     * @param array<array{string, string}> $systemConfiguration
+     * @param list<array{configuration_key: string, configuration_value: string}> $systemConfiguration
      */
     private function findBooleanConfigValueForCarrier(
         string $carrierTechnicalName,

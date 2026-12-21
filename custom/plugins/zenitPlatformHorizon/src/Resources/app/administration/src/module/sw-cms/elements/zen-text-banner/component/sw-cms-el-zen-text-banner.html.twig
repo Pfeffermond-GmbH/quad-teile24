@@ -1,15 +1,15 @@
-{% block sw_cms_el_zen_text_banner %}
+{% block sw_cms_element_zen_text_banner %}
     <div
         class="sw-cms-el-zen-text-banner"
         :style="horizontalAlign"
     >
         <div
             class="sw-cms-el-zen-text-banner__container"
-            :class="displayModeClass"
+            :class="[displayModeClass, shadowClass]"
             :style="elemStyles"
         >
-            {% block sw_cms_el_zen_text_banner_content %}
-                {% block sw_cms_el_zen_text_banner_content_img %}
+            {% block sw_cms_element_zen_text_banner_content %}
+                {% block sw_cms_element_zen_text_banner_content_img %}
                     <div
                         class="sw-cms-el-zen-text-banner__image-container"
                         :class="displayModeClass"
@@ -33,7 +33,7 @@
                     </div>
                 {% endblock %}
 
-                {% block sw_cms_el_zen_text_banner_content_overlay %}
+                {% block sw_cms_element_zen_text_banner_content_overlay %}
                     <div
                         class="sw-cms-el-zen-text-banner__overlay"
                         v-if="element.config.overlay.value"
@@ -42,7 +42,7 @@
                     </div>
                 {% endblock %}
 
-                {% block sw_cms_el_zen_text_banner_content_text %}
+                {% block sw_cms_element_zen_text_banner_content_text %}
                     <div
                         class="sw-cms-el-zen-text-banner__content-container"
                         :class="displayModeClass"
@@ -58,7 +58,7 @@
                                 v-html="$sanitize(demoValue)"
                             ></div>
                             <sw-text-editor
-                                v-else
+                                v-else-if="!feature.isActive('METEOR_TEXT_EDITOR')"
                                 v-model:value="element.config.text.value"
                                 :class="textEditorClasses"
                                 :disabled="disabled"
@@ -69,6 +69,15 @@
                                 :custom-buttons="customTextEditorButtons"
                                 @blur="onBlurText"
                                 @update:value="onInputText"
+                            />
+                            <mt-text-editor
+                                v-else
+                                :model-value="element.config.text.value"
+                                :class="textEditorClasses"
+                                :custom-buttons="customTextEditorButtons"
+                                is-inline-edit
+                                :style="editorStyles"
+                                @update:model-value="onInputText"
                             />
                         </div>
                     </div>

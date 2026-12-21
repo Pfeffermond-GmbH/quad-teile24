@@ -1,0 +1,64 @@
+@import "../zen-variables";
+@import "../zen-art";
+
+// a call to action: text and button beside a stylised collage
+.zen-demo-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 220px;
+    overflow: hidden;
+    @include zen-card(20px);
+    text-align: left;
+
+    &--compact {
+        min-height: 0;
+    }
+
+    // inside a status card it follows the chips, which sit right above
+    .zen-status-card & {
+        margin-top: 28px;
+    }
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 8px;
+        padding: 32px;
+    }
+
+    &__title {
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    &__text {
+        margin-bottom: 12px;
+        color: $zen-text-secondary;
+        line-height: 1.5;
+    }
+
+    &__scheme {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        padding: 24px 32px;
+        overflow: hidden;
+        background: $zen-bg;
+
+        .zen-art {
+            height: auto;
+            aspect-ratio: 5 / 2;
+        }
+    }
+
+    &__scheme--art > * {
+        flex: 1;
+    }
+}

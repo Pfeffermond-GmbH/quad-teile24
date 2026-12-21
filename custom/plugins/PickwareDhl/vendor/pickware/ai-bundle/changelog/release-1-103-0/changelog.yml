@@ -1,0 +1,15 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.103.0
+released-at: '2026-07-15'
+entries:
+  - id: 201a108c68454372abac8074ab2cacba
+    version_upgrade: minor
+    title:
+      de: AI-Chat zuverlässiger bei Datum und Uhrzeit
+      en: AI chat more reliable with date and time
+    message:
+      de: Der AI-Chat ist jetzt zuverlässiger im Umgang mit Datum und Uhrzeit.
+      en: The AI chat is now more reliable when handling date and time.
+    modules:
+      - pickware-ai

@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace Pickware\DebugBundle;
 
+use Pickware\DebugBundle\Telemetry\TelemetryCollector;
+use Pickware\DebugBundle\Telemetry\TelemetryServiceInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -49,5 +51,15 @@ class PickwareDebug
     public function getSqlLockLogger(): SqlLockLogger
     {
         return $this->container->get('pickware_debug.sql_lock_logger');
+    }
+
+    public function getTelemetryService(): TelemetryServiceInterface
+    {
+        return $this->container->get(TelemetryServiceInterface::class);
+    }
+
+    public function getTelemetryCollector(): TelemetryCollector
+    {
+        return $this->container->get(TelemetryCollector::class);
     }
 }

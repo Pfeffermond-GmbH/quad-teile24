@@ -14,26 +14,26 @@ use Twig\TwigFunction;
 class GetCategoryById extends AbstractExtension
 {
     private EntityRepository $categoryRepository;
-    private EntityRepository $salesChannelRepository;
     private ?EntityRepository $swagDynamicAccessCategoryRuleRepository;
-    private SalesChannelContext $salesChannelContext;
+    private ?object $acrisDisplayCategoryService;
+    private array $cache = [];
 
     public function __construct(
         EntityRepository $categoryRepository,
-        EntityRepository $salesChannelRepository,
-        ?EntityRepository $swagDynamicAccessCategoryRuleRepository) {
+        ?EntityRepository $swagDynamicAccessCategoryRuleRepository,
+        ?object $acrisDisplayCategoryService ) {
         $this->categoryRepository = $categoryRepository;
-        $this->salesChannelRepository = $salesChannelRepository;
         $this->swagDynamicAccessCategoryRuleRepository = $swagDynamicAccessCategoryRuleRepository;
+        $this->acrisDisplayCategoryService = $acrisDisplayCategoryService;
     }
 
     public function getFunctions(): array {
         return [
-            new TwigFunction('getCategoryById', [$this, 'getCategoryById']),
+            new TwigFunction('zenGetCategoryById', [$this, 'zenGetCategoryById']),
         ];
     }
 
-    public function getCategoryById(string|null $id, SalesChannelContext $context, array $params = []): CategoryEntity|array|null {
+    public function zenGetCategoryById(string|null $id, SalesChannelContext $context, array $params = []): CategoryEntity|array|null {
         if (!is_string($id) || $id === '') {
             return null;
         }
@@ -47,14 +47,22 @@ class GetCategoryById extends AbstractExtension
         ];
 
         $mergedParams = array_replace_recursive($defaultParams, $params);
-        extract($mergedParams);
 
-        $criteria = new Criteria();
+        $cacheKey = 'zenitGetCategoryById_' . $id . '_' . $context->getContext()->getLanguageId() . '_' . implode(',', $context->getRuleIds()) . '_' . md5(serialize($mergedParams));
+
+        if (isset($this->cache[$cacheKey])) {
+            return $this->cache[$cacheKey];
+        }
+
+        $loadChildren = $mergedParams['loadChildren'];
+        $loadFirstLevelOnly = $mergedParams['loadFirstLevelOnly'];
+        $sortChildren = $mergedParams['sortChildren'];
+        $removeHiddenCategories = $mergedParams['removeHiddenCategories'];
+        $returnAsTree = $mergedParams['returnAsTree'];
+
+        $criteria = new Criteria([$id]);
         $criteria->addAssociation('media');
-        $criteria->addFilter(new EqualsFilter('id', $id));
         $criteria->addFilter(new EqualsFilter('active', true));
-
-        $this->salesChannelContext = $context;
 
         if ($loadChildren) {
             //add associations recursive
@@ -82,92 +90,145 @@ class GetCategoryById extends AbstractExtension
 
         //return if category is not in a navigation
         if ($category && $category->getLevel() <= 1) {
-            $criteria = new Criteria();
-            $criteria->addFilter(new EqualsFilter('id', $context->getSalesChannel()->getId()));
+            $salesChannel = $context->getSalesChannel();
 
-            $result = $this->salesChannelRepository->search($criteria, $context->getContext());
-            $salesChannel = $result->getEntities()?->first();
-
-            $navigationCategoryId = $salesChannel?->getNavigationCategoryId();
-            $footerCategoryId = $salesChannel?->getFooterCategoryId();
-            $serviceCategoryId = $salesChannel?->getServiceCategoryId();
+            $navigationCategoryId = $salesChannel->getNavigationCategoryId();
+            $footerCategoryId = $salesChannel->getFooterCategoryId();
+            $serviceCategoryId = $salesChannel->getServiceCategoryId();
 
             if (!in_array($id, [$navigationCategoryId, $footerCategoryId, $serviceCategoryId])) {
-                return null;
+                return $this->cache[$cacheKey] = null;
             }
         }
 
         if ($loadChildren) {
             if ($sortChildren && $category && $category->getChildren()) {
-                $this->sortCategoryChildrenRecursively($category, $navigationDepth);
+                $this->sortCategoryChildrenRecursively($category);
             }
 
             if ($category && $category->getChildren()) {
-                $children = $this->getChildrenRecursively($category, $removeHiddenCategories);
+                $forbiddenCategoryIds = $this->getForbiddenCategoryIds($context);
+
+                $children = $this->getChildrenRecursively($category, $removeHiddenCategories, $forbiddenCategoryIds, $context);
                 $category->setChildren(new CategoryCollection($children));
             }
 
             if ($returnAsTree && $category && $category->getChildren()) {
-                return $this->getTree($category);
+                return $this->cache[$cacheKey] = $this->getTree($category);
             }
         }
 
-        return $category ?? null;
+        return $this->cache[$cacheKey] = $category;
     }
 
     protected function getTree(CategoryEntity $category): array {
         $tree = [];
 
-        foreach ($category->getChildren() as $id => $category) {
+        foreach ($category->getChildren() as $id => $child) {
             $tree[$id] = [
-                'category' => $category,
-                'afterCategoryId' => $category->getAfterCategoryId(),
-                'children' => $category->getChildren()
+                'category' => $child,
+                'afterCategoryId' => $child->getAfterCategoryId(),
+                'children' => $child->getChildren() !== null ? $this->getTree($child) : [],
             ];
         }
 
         return $tree;
     }
 
-    private function sortCategoryChildrenRecursively(CategoryEntity $category, int $navigationDepth, int $currentDepth = 1): void {
-        if ($category->getChildren()) {
-            $sortedChildren = [];
-            $unsortedChildren = $category->getChildren()->getElements();
+    private function sortCategoryChildrenRecursively(CategoryEntity $category): void {
+        $childrenCollection = $category->getChildren();
 
-            while (!empty($unsortedChildren)) {
-                $initialSortedChildCount = count($sortedChildren);
-
-                foreach ($unsortedChildren as $id => $unsortedChild) {
-                    $afterCategoryId = $unsortedChild->getAfterCategoryId();
-
-                    if ($afterCategoryId === null || array_key_exists($afterCategoryId, $sortedChildren)) {
-                        $sortedChildren[$id] = $unsortedChild;
-                        unset($unsortedChildren[$id]);
-                    }
-                }
-
-                if ($initialSortedChildCount === count($sortedChildren)) {
-                    // just in case some unsorted children are left, we append them to the array (should never happen with consistent data)
-                    foreach ($unsortedChildren as $id => $unsortedChild) {
-                        $sortedChildren[$id] = $unsortedChild;
-                    }
-
-                    break;
+        if ($childrenCollection === null || $childrenCollection->count() <= 1) {
+            if ($childrenCollection !== null) {
+                foreach ($childrenCollection->getElements() as $childCategory) {
+                    $this->sortCategoryChildrenRecursively($childCategory);
                 }
             }
 
-            $category->setChildren(new CategoryCollection($sortedChildren));
+            return;
+        }
 
-            // loop if  another navigation level is available
-            if ($currentDepth < $navigationDepth) {
-                foreach ($category->getChildren()->getElements() as $childCategory) {
-                    $this->sortCategoryChildrenRecursively($childCategory, $navigationDepth, $currentDepth + 1);
-                }
+        $children = $childrenCollection->getElements();
+
+        $childrenByPredecessor  = [];
+        $rootNodes = [];
+
+        foreach ($children as $id => $child) {
+            $after = $child->getAfterCategoryId();
+
+            if ($after === null || !array_key_exists($after, $children)) {
+                $rootNodes[] = $child;
+            } else {
+                $childrenByPredecessor[$after][] = $child;
             }
+        }
+
+        $sorted = [];
+
+        $appendChain = function (CategoryEntity $node) use (&$sorted, &$childrenByPredecessor, &$appendChain): void {
+            $nodeId = $node->getId();
+
+            if (isset($sorted[$nodeId])) {
+                return;
+            }
+
+            $sorted[$nodeId] = $node;
+
+            if (isset($childrenByPredecessor[$nodeId])) {
+                foreach ($childrenByPredecessor[$nodeId] as $nextChild) {
+                    $appendChain($nextChild);
+                }
+                unset($childrenByPredecessor[$nodeId]);
+            }
+        };
+
+        foreach ($rootNodes as $nodes) {
+            $appendChain($nodes);
+        }
+
+        foreach ($childrenByPredecessor as $list) {
+            foreach ($list as $child) {
+                $appendChain($child);
+            }
+        }
+
+        $category->setChildren(new CategoryCollection($sorted));
+
+        foreach ($category->getChildren()->getElements() as $childCategory) {
+            $this->sortCategoryChildrenRecursively($childCategory);
         }
     }
 
-    protected function getChildrenRecursively(CategoryEntity $category, Bool $removeHiddenCategories): array {
+    /**
+     * Loads the dynamic access rules once for the current rule context
+     * and returns the ids of the categories that are forbidden for it.
+     */
+    private function getForbiddenCategoryIds(SalesChannelContext $context): array {
+        if ($this->swagDynamicAccessCategoryRuleRepository === null) {
+            return [];
+        }
+
+        $currentRuleIds = $context->getRuleIds();
+        $cacheKey = 'zenitForbiddenCategoryIds_' . implode(',', $currentRuleIds);
+
+        if (isset($this->cache[$cacheKey])) {
+            return $this->cache[$cacheKey];
+        }
+
+        $result = $this->swagDynamicAccessCategoryRuleRepository->search(new Criteria(), $context->getContext());
+
+        $forbiddenCategoryIds = [];
+
+        foreach ($result->getEntities() as $rule) {
+            if (!in_array($rule->getRuleId(), $currentRuleIds, true)) {
+                $forbiddenCategoryIds[$rule->getCategoryId()] = true;
+            }
+        }
+
+        return $this->cache[$cacheKey] = $forbiddenCategoryIds;
+    }
+
+    protected function getChildrenRecursively(CategoryEntity $category, bool $removeHiddenCategories, array $forbiddenCategoryIds, SalesChannelContext $context): array {
         $children = $category->getChildren()->getElements();
         $visibleChildren = [];
 
@@ -176,13 +237,18 @@ class GetCategoryById extends AbstractExtension
                 continue;
             }
 
-            if ($this->swagDynamicAccessCategoryRuleRepository && $this->swagDynamicAccessCategoryForbidden($child->getId())) {
+            // compatibility with restriction extensions
+            if (isset($forbiddenCategoryIds[$child->getId()])) {
+                continue;
+            }
+
+            if ($this->isAcrisCategoryForbidden($child, $context)) {
                 continue;
             }
 
             if ($removeHiddenCategories && $child->getVisible() || !$removeHiddenCategories) {
                 if ($child->getChildren()) {
-                    $child->setChildren(new CategoryCollection($this->getChildrenRecursively($child, $removeHiddenCategories)));
+                    $child->setChildren(new CategoryCollection($this->getChildrenRecursively($child, $removeHiddenCategories, $forbiddenCategoryIds, $context)));
                 }
 
                 $visibleChildren[$id] = $child;
@@ -192,21 +258,19 @@ class GetCategoryById extends AbstractExtension
         return $visibleChildren;
     }
 
-    private function swagDynamicAccessCategoryForbidden(string $categoryId): bool {
-        $isForbidden = false;
-        $criteria = new Criteria();
-        $criteria->addFilter(new EqualsFilter('categoryId', $categoryId));
-        $currentRuleIds = $this->salesChannelContext->getRuleIds();
-
-        $result = $this->swagDynamicAccessCategoryRuleRepository->search($criteria, $this->salesChannelContext->getContext());
-        $rules = $result->getEntities()?->getElements();
-
-        foreach ($rules as $rule) {
-            if (!in_array($rule->getRuleId(), $currentRuleIds)) {
-                $isForbidden = true;
-            }
+    private function isAcrisCategoryForbidden(?CategoryEntity $category, SalesChannelContext $context): bool
+    {
+        if ($category === null) {
+            return false;
         }
-        
-        return $isForbidden;
+
+        if ($this->acrisDisplayCategoryService === null) {
+            return false;
+        }
+
+        return !$this->acrisDisplayCategoryService->isCategoryAllowedForCustomerGroup(
+            $category->getId(),
+            $context
+        );
     }
 }

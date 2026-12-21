@@ -1,0 +1,23 @@
+{% block sw_cms_block_zen_marquee_preview %}
+    <div class="sw-cms-preview-zen-marquee">
+        <div class="sw-cms-preview-zen-marquee__band is-back">
+            <span>{{ $t('sw-cms.blocks.zenMarquee.label') }}</span>
+            <span>{{ $t('sw-cms.blocks.zenMarquee.label') }}</span>
+            <span>{{ $t('sw-cms.blocks.zenMarquee.label') }}</span>
+        </div>
+        <div class="sw-cms-preview-zen-marquee__band is-front">
+            <span>{{ $t('sw-cms.blocks.zenMarquee.label') }}</span>
+            <span>{{ $t('sw-cms.blocks.zenMarquee.label') }}</span>
+            <span>{{ $t('sw-cms.blocks.zenMarquee.label') }}</span>
+        </div>
+        <div class="sw-cms-preview-zen-branding"
+             v-tooltip="{
+                 message: $t('zen-theme-horizon.extension.general.brandingHelptext')
+             }">
+            <img
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                :alt="$tc('zen-theme-horizon.extension.general.brandingText')"
+            >
+        </div>
+    </div>
+{% endblock %}

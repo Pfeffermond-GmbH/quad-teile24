@@ -4,6 +4,7 @@
 >
     <template #avatar>
         <img
+            class="swag-paypal-method-card__avatar"
             :src="assetFilter('swagpaypal/administration/static/img/paypal-logo-avatar.svg')"
             :alt="$t('swag-paypal-method.appImageAlt')"
         >
@@ -89,6 +90,10 @@
                 {% endblock %}
             </div>
         </template>
+
+        {% block swag_paypal_method_card_partner_offer %}
+        <swag-paypal-method-partner-offer />
+        {% endblock %}
 
         {% block swag_paypal_method_card_payment_methods %}
         <p class="swag-paypal-method-card__payment-method-headline">

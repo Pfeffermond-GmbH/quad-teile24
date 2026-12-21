@@ -37,18 +37,16 @@ class ContextFactory
 
         // See Shopware's code:
         // https://github.com/shopware/shopware/blob/d36be415b939a03d5db294e294fc8004ee840889/src/Core/Checkout/Order/SalesChannel/OrderService.php#L500-L518
-        return new Context(
-            $context->getSource(),
-            $context->getRuleIds(),
-            $order->getCurrencyId(),
-            self::makeLanguageIdChain($order->getLanguage()),
-            $context->getVersionId(),
-            $order->getCurrencyFactor(),
-            // Unlike Shopware, I don't think it is a good idea to change the inheritance behavior when you change into
-            // the context of an order.
-            $context->considerInheritance(),
-            $order->getTaxStatus(),
-        );
+        // Unlike Shopware, the extensions are kept: flows on Shopware 6.6 read the acting user from one.
+        $orderContext = Context::createFrom($context);
+        $orderContext->assign([
+            'currencyId' => $order->getCurrencyId(),
+            'languageIdChain' => self::makeLanguageIdChain($order->getLanguage()),
+            'currencyFactor' => $order->getCurrencyFactor(),
+            'taxState' => $order->getTaxStatus(),
+        ]);
+
+        return $orderContext;
     }
 
     public function createLocalizedContext(string $languageId, Context $context): Context

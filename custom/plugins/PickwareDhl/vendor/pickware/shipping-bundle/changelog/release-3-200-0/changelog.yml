@@ -1,0 +1,16 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.200.0
+released-at: '2026-09-24'
+entries:
+  - id: e0090abac3e04647aa55b0bfbe41b425
+    version_upgrade: minor
+    title:
+      de: Versandetiketten für ausgewählte Bestellungen
+      en: Shipping labels for selected orders
+    message:
+      de: In der Bestellübersicht kannst du für ausgewählte Bestellungen direkt über „Versandetiketten erstellen" in der Auswahlleiste Versandetiketten erstellen.
+      en: In the order overview, you can create shipping labels for selected orders directly via "Create shipping labels" in the selection bar.
+    modules:
+      - orders
+      - shipping-labels

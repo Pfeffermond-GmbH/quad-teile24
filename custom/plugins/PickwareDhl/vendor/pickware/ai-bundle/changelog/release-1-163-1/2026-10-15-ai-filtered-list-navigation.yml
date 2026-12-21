@@ -1,0 +1,11 @@
+id: 10035125542b49b9a9e3c0e24dafb371
+version_upgrade: patch
+message:
+  de: Der Pickware AI Chat kann gefilterte Bestell- und Produktlisten wieder unabhängig von den verfügbaren Listenfiltern öffnen.
+  en: The Pickware AI Chat can again open filtered order and product lists independently of the available list filters.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17756
+prod-feature-flags:
+  - pickware-ai.prod.chat

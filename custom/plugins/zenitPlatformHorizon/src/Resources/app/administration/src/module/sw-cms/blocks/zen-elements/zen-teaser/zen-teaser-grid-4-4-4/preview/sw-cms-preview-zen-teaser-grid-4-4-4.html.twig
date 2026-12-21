@@ -4,7 +4,7 @@
             <div class="sw-cms-preview-zen-teaser-grid-4-4-4__col">
                 <div class="sw-cms-preview-zen-teaser-grid-4-4-4__teaser">
                     <img
-                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/preview_one_small.webp')"
+                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/preview-small-5.webp')"
                         alt
                     >
                     <div class="sw-cms-preview-zen-teaser-grid-4-4-4__text-container">
@@ -16,7 +16,7 @@
             <div class="sw-cms-preview-zen-teaser-grid-4-4-4__col">
                 <div class="sw-cms-preview-zen-teaser-grid-4-4-4__teaser">
                     <img
-                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/preview_two_small.webp')"
+                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/preview-small-3.webp')"
                         alt
                     >
                     <div class="sw-cms-preview-zen-teaser-grid-4-4-4__text-container">
@@ -28,7 +28,7 @@
             <div class="sw-cms-preview-zen-teaser-grid-4-4-4__col">
                 <div class="sw-cms-preview-zen-teaser-grid-4-4-4__teaser">
                     <img
-                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/preview_three_small.webp')"
+                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/preview-small-4.webp')"
                         alt
                     >
                     <div class="sw-cms-preview-zen-teaser-grid-4-4-4__text-container">
@@ -38,10 +38,13 @@
                 </div>
             </div>
         </div>
-        <div class="sw-cms-preview-zen-badge">
+        <div class="sw-cms-preview-zen-branding"
+             v-tooltip="{
+                 message: $t('zen-theme-horizon.extension.general.brandingHelptext')
+             }">
             <img
-                :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/zenit-icon.svg')"
-                alt="by Zenit Design"
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                :alt="$tc('zen-theme-horizon.extension.general.brandingText')"
             >
         </div>
     </div>

@@ -6,9 +6,9 @@
 
     {# ... @zenit - added container #}
     <div class="container">
-        {# shopware-block: bec85c2e44501e69afec5f20d5bea8cd354ea12a8b8ea3550246d86f409fc6e9@v6.7.0.0-rc3 #}
+        {# shopware-block: 43b7acf4c2e34da80db01f104619a3aafaaa00ffe6aa6144cf658d775799013b@v6.7.9.0 #}
         {% block layout_navbar_content_row %}
-            <div class="row navigation-flyout-bar{% if not theme_config('zen-flyout-navigation-header') %} zen-visually-hidden-focusable{% endif %}">
+            <div class="row navigation-flyout-bar py-4 {% if not theme_config('zen-flyout-navigation-header') %} zen-visually-hidden-focusable{% endif %}">
                 {{ sw_block('layout_navbar_content_row_category') }}
 
                 {{ sw_block('layout_navbar_content_row_close') }}
@@ -51,28 +51,63 @@
     </div>
 {% endblock %}
 
+ {% block layout_navbar_content_row_category_link %}
+     {% if category.type == 'page' %}
+         <a href="{{ seoUrl('frontend.navigation.page', { navigationId: category.id }) }}"
+            {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                itemprop="url"
+            {% endif %}
+            title="{{ name }}">
+             {% block layout_navbar_content_row_category_link_text %}
+                 {{ 'general.toCategory'|trans|sw_sanitize }} {{ name }}
+             {% endblock %}
+         </a>
+     {% elseif category.type == 'link' %}
+         {# ... @zenit - added category.type == 'link' into flyout navigation header #}
+         {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
+         {% set link = category.seoUrl is defined and category.seoUrl ? category.seoUrl : category_url(category) %}
+         {% set openInNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
+
+         <a href="{{ link }}"
+            {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                itemprop="url"
+            {% endif %}
+            {% if openInNewTab %}target="_blank"{% endif %}
+            title="{{ name }}">
+             {{ sw_block('layout_navbar_content_row_category_link_text') }}
+         </a>
+     {% endif %}
+ {% endblock %}
+
 {# shopware-block: c60e616e97b21c0c95ec10a29d51fa9fed2be79f0add9f0c6ebbe1dde3957625@v6.7.1.0 #}
 {% block layout_navbar_content_row_content_teaser_image %}
     {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
     {% set categoryUrl = category.seoUrl is defined and category.seoUrl ? category.seoUrl : category_url(category) %}
     {% set openInNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
 
+    {# ... @zenit - thumbnail size based on flyout column width #}
+    {% if theme_config('zen-flyout-navigation-full-width') %}
+        {% set teaserImageSize = (100 / theme_config('zen-flyout-navigation-cols'))|round ~ 'vw' %}
+    {% else %}
+        {% set teaserImageSize = (theme_config('zen-layout-container-width') / theme_config('zen-flyout-navigation-cols'))|round ~ 'px' %}
+    {% endif %}
+
     {# ... @zenit - enables lazy loading for images #}
     <a class="navigation-flyout-teaser-image-container"
        href="{{ categoryUrl }}"
        {% if openInNewTab %}target="_blank"
-       {% if category.linkType == 'external' %}rel="noopener noreferrer"{% endif %}
+       {% if category.translated.linkType == 'external' %}rel="noopener noreferrer"{% endif %}
         {% endif %}
        title="{{ name }}">
         {% sw_thumbnails 'navigation-flyout-teaser-image-thumbnails' with {
             media: category.media,
             sizes: {
-                default: '310px'
+                default: teaserImageSize
             },
             attributes: {
                 class: 'navigation-flyout-teaser-image img-fluid',
-                alt: (category.media.translated.alt|default(category.media.fileName)),
-                title: (category.media.translated.title|default(category.media.fileName)),
+                alt: (category.media.translated.alt|default(name)),
+                title: (category.media.translated.title|default('')),
                 'data-object-fit': 'cover',
                 loading: config('zenitPlatformHorizon.config.lazyloading') ? 'lazy' : 'eager'
             }

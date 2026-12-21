@@ -1,0 +1,333 @@
+{% block zen_theme_wizard_shop_mock %}
+    <div class="zen-theme-wizard__preview zen-theme-wizard__preview--center">
+        <div class="zen-theme-wizard__preview-content">
+        <div class="zen-theme-wizard__browser" :class="{ 'is--truncated': truncated }">
+            <div class="zen-theme-wizard__browser-bar">
+                <span class="zen-theme-wizard__browser-dot"></span>
+                <span class="zen-theme-wizard__browser-dot"></span>
+                <span class="zen-theme-wizard__browser-dot"></span>
+            </div>
+
+            <div class="zen-theme-wizard__shop-mock">
+            <div
+                class="zen-theme-wizard__shop-mock-topbar"
+                :class="popClass('topbar', 'layout')"
+                v-if="showTopBar"
+                :style="{ background: !layoutMode.bgFull ? (backgroundColor || '#f0f2f5') : undefined }"
+            >
+                <div
+                    class="zen-theme-wizard__shop-mock-topbar-bg"
+                    :class="{ 'zen-theme-wizard__shop-mock-section-inner--boxed': !layoutMode.bgFull }"
+                >
+                    <div
+                        class="zen-theme-wizard__shop-mock-topbar-inner zen-theme-wizard__shop-mock-section-inner"
+                        :class="{ 'zen-theme-wizard__shop-mock-section-inner--boxed': contentBoxed('header') }"
+                    >
+                        <div class="zen-theme-wizard__shop-mock-topbar-zone">
+                            <template v-if="showTopBarSides">
+                                <span class="zen-theme-wizard__shop-mock-topbar-item" style="width: 42px"></span>
+                                <span class="zen-theme-wizard__shop-mock-topbar-item" style="width: 56px"></span>
+                            </template>
+                        </div>
+
+                        <div class="zen-theme-wizard__shop-mock-topbar-zone zen-theme-wizard__shop-mock-topbar-zone--center">
+                            <span class="zen-theme-wizard__shop-mock-topbar-arrow zen-theme-wizard__shop-mock-topbar-arrow--prev"></span>
+                            <span class="zen-theme-wizard__shop-mock-topbar-item" style="width: 150px"></span>
+                            <span class="zen-theme-wizard__shop-mock-topbar-arrow zen-theme-wizard__shop-mock-topbar-arrow--next"></span>
+                        </div>
+
+                        <div class="zen-theme-wizard__shop-mock-topbar-zone zen-theme-wizard__shop-mock-topbar-zone--end">
+                            <template v-if="showTopBarSides">
+                                <span class="zen-theme-wizard__shop-mock-topbar-item" style="width: 34px"></span>
+                                <span class="zen-theme-wizard__shop-mock-topbar-item" style="width: 28px"></span>
+                                <span class="zen-theme-wizard__shop-mock-topbar-item" style="width: 62px"></span>
+                            </template>
+
+                            <img
+                                v-if="showTopBarClose && topBarCloseIconPath"
+                                :src="topBarCloseIconPath"
+                                alt=""
+                                class="zen-theme-wizard__shop-mock-topbar-close"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="zen-theme-wizard__shop-mock-section"
+                :class="popClass('page', 'layout')"
+                :style="{ background: !layoutMode.bgFull ? (backgroundColor || '#f0f2f5') : undefined }"
+            >
+                <div
+                    class="zen-theme-wizard__shop-mock-header-bg"
+                    :class="[{ 'zen-theme-wizard__shop-mock-section-inner--boxed': !layoutMode.bgFull }, popClass('header', 'container', 'layout')]"
+                    :style="{ background: containerColor || '#ffffff' }"
+                >
+                <div
+                    class="zen-theme-wizard__shop-mock-header zen-theme-wizard__shop-mock-section-inner"
+                    :class="{ 'zen-theme-wizard__shop-mock-section-inner--boxed': contentBoxed('header') }"
+                >
+                    {# @zenit - zone by zone, so the DOM order is the visual order (no CSS order) #}
+                    <div class="zen-theme-wizard__shop-mock-header-row zen-theme-wizard__shop-mock-header-row--main">
+                        <div
+                            v-for="zone in headerZones"
+                            :key="zone.name"
+                            class="zen-theme-wizard__shop-mock-header-zone"
+                            :class="`zen-theme-wizard__shop-mock-header-zone--${zone.name}`"
+                        >
+                            {# @zenit - a plain v-if per element, a chain across nested templates swallowed the centred logo #}
+                            <template v-for="item in zone.items" :key="item">
+                                <img
+                                    v-if="item === 'logo' && logoUrl"
+                                    class="zen-theme-wizard__shop-mock-logo-img"
+                                    :src="logoUrl"
+                                    alt=""
+                                />
+                                <span
+                                    v-if="item === 'logo' && !logoUrl"
+                                    class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--logo"
+                                ></span>
+
+                                <div class="zen-theme-wizard__shop-mock-nav" v-if="item === 'nav'">
+                                    <span
+                                        v-for="(width, navIndex) in [46, 34, 58, 30, 42]"
+                                        :key="width"
+                                        class="zen-theme-wizard__shop-mock-nav-item"
+                                    >
+                                        <span class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--nav" :style="{ width: width + 'px' }"></span>
+
+                                        <div
+                                            v-if="showSubmenu && navIndex === 1 && subnavigationStyle === 'dropdown'"
+                                            class="zen-theme-wizard__shop-mock-submenu zen-theme-wizard__shop-mock-submenu--dropdown"
+                                            :class="popClass('submenu')"
+                                        >
+                                            <span
+                                                class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--nav"
+                                                v-for="dropWidth in [72, 56, 66, 48]"
+                                                :key="dropWidth"
+                                                :style="{ width: dropWidth + 'px' }"
+                                            ></span>
+                                        </div>
+                                    </span>
+                                </div>
+
+                                <div
+                                    v-if="showSubmenu && item === 'nav' && subnavigationStyle !== 'dropdown'"
+                                    class="zen-theme-wizard__shop-mock-submenu zen-theme-wizard__shop-mock-submenu--flyout"
+                                    :class="popClass('submenu')"
+                                >
+                                        <div class="zen-theme-wizard__shop-mock-submenu-col" v-for="col in 3" :key="col">
+                                            <span class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--footer-heading"></span>
+                                            <span
+                                                class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--footer-link"
+                                                v-for="colWidth in [85, 60, 72]"
+                                                :key="colWidth"
+                                                :style="{ width: colWidth + '%' }"
+                                            ></span>
+                                        </div>
+                                </div>
+
+                                <span
+                                    v-if="item === 'search'"
+                                    class="zen-theme-wizard__shop-mock-search"
+                                    :class="{ 'zen-theme-wizard__shop-mock-search--compact': zone.name !== 'center' }"
+                                >
+                                    <img v-if="searchIconPath" :src="searchIconPath" alt="" class="zen-theme-wizard__shop-mock-search-icon" />
+                                </span>
+
+                                <div class="zen-theme-wizard__shop-mock-icons" :class="popClass('icons', 'topbar')" v-if="item === 'actions'">
+                                    <div class="zen-theme-wizard__shop-mock-topbar-merged" :class="popClass('topbar')" v-if="topBarMerged">
+                                        <span
+                                            class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--nav"
+                                            v-for="width in [22, 18, 26]"
+                                            :key="width"
+                                            :style="{ width: width + 'px' }"
+                                        ></span>
+                                    </div>
+                                    <img v-for="path in iconPaths" :key="path" :src="path" alt="" class="zen-theme-wizard__shop-mock-icon" />
+
+                                    <img
+                                        v-if="showTopBarToggle && topBarToggleIconPath"
+                                        :src="topBarToggleIconPath"
+                                        alt=""
+                                        class="zen-theme-wizard__shop-mock-icon"
+                                    />
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <div class="zen-theme-wizard__shop-mock-header-row" v-if="!navInline">
+                        <span
+                            v-for="(width, navIndex) in [46, 34, 58, 30, 42]"
+                            :key="width"
+                            class="zen-theme-wizard__shop-mock-nav-item"
+                        >
+                            <span class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--nav" :style="{ width: width + 'px' }"></span>
+
+                            <div
+                                v-if="showSubmenu && navIndex === 1 && subnavigationStyle === 'dropdown'"
+                                class="zen-theme-wizard__shop-mock-submenu zen-theme-wizard__shop-mock-submenu--dropdown"
+                                :class="popClass('submenu')"
+                            >
+                                <span
+                                    class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--nav"
+                                    v-for="dropWidth in [72, 56, 66, 48]"
+                                    :key="dropWidth"
+                                    :style="{ width: dropWidth + 'px' }"
+                                ></span>
+                            </div>
+                        </span>
+
+                        <div
+                            v-if="showSubmenu && subnavigationStyle !== 'dropdown'"
+                            class="zen-theme-wizard__shop-mock-submenu zen-theme-wizard__shop-mock-submenu--flyout"
+                            :class="popClass('submenu')"
+                        >
+                                        <div class="zen-theme-wizard__shop-mock-submenu-col" v-for="col in 3" :key="col">
+                                            <span class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--footer-heading"></span>
+                                            <span
+                                                class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--footer-link"
+                                                v-for="colWidth in [85, 60, 72]"
+                                                :key="colWidth"
+                                                :style="{ width: colWidth + '%' }"
+                                            ></span>
+                                        </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div
+                v-if="!truncated"
+                class="zen-theme-wizard__shop-mock-section"
+                :class="popClass('page', 'layout')"
+                :style="{ background: !layoutMode.bgFull ? (backgroundColor || '#f0f2f5') : undefined }"
+            >
+                <div
+                    class="zen-theme-wizard__shop-mock-body-bg"
+                    :class="[{ 'zen-theme-wizard__shop-mock-section-inner--boxed': !layoutMode.bgFull }, popClass('container', 'layout')]"
+                    :style="{ background: containerColor || '#ffffff' }"
+                >
+                <div
+                    class="zen-theme-wizard__shop-mock-body zen-theme-wizard__shop-mock-section-inner"
+                    :class="{ 'zen-theme-wizard__shop-mock-section-inner--boxed': contentBoxed('body') }"
+                >
+                    <div class="zen-theme-wizard__shop-mock-hero">
+                        <div class="zen-theme-wizard__shop-mock-hero-text">
+                            <div class="zen-theme-wizard__shop-mock-hero-headline">
+                                <span class="zen-theme-wizard__shop-mock-hero-title" style="width: 88%"></span>
+                                <span class="zen-theme-wizard__shop-mock-hero-title" style="width: 62%"></span>
+                                <span class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--text" style="width: 94%"></span>
+                                <span class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--text" style="width: 72%"></span>
+                            </div>
+                            <div class="zen-theme-wizard__shop-mock-hero-actions">
+                                <span
+                                    class="zen-theme-wizard__shop-mock-hero-button"
+                                    :class="popClass('primary', 'buttons')"
+                                    :style="{ background: primaryColor || undefined, borderRadius: `${buttonRadius || 0}px` }"
+                                ></span>
+                                <span
+                                    class="zen-theme-wizard__shop-mock-hero-button"
+                                    :class="popClass('secondary', 'buttons')"
+                                    :style="{ background: secondaryColor || undefined, borderRadius: `${buttonRadius || 0}px` }"
+                                ></span>
+                            </div>
+                        </div>
+
+                        <div
+                            class="zen-theme-wizard__shop-mock-hero-media"
+                            :style="{ borderRadius: `${elementRadius || 0}px` }"
+                        >
+                            <img :src="heroImagePath" alt="" loading="lazy" />
+                        </div>
+                    </div>
+
+                    <div class="zen-theme-wizard__shop-mock-toolbar">
+                        <div class="zen-theme-wizard__shop-mock-pagination">
+                            <span
+                                class="zen-theme-wizard__shop-mock-pagination-bullet"
+                                :class="n === 1 ? popClass('primary') : null"
+                                v-for="n in 4"
+                                :key="n"
+                                :style="{ background: n === 1 ? (primaryColor || undefined) : undefined }"
+                            ></span>
+                        </div>
+
+                        <div class="zen-theme-wizard__shop-mock-sort" :class="popClass('sort')" :style="{ borderRadius: `${inputRadius || 0}px` }">
+                            <span class="zen-theme-wizard__shop-mock-sort-label"></span>
+                            <span class="zen-theme-wizard__shop-mock-sort-chevron"></span>
+                        </div>
+                    </div>
+
+                    <div class="zen-theme-wizard__shop-mock-listing">
+                        <div
+                            class="zen-theme-wizard__shop-mock-product"
+                            :class="{ 'is--hint': n > 3 }"
+                            v-for="n in 5"
+                            :key="n"
+                        >
+                            <div
+                                class="zen-theme-wizard__shop-mock-product-media"
+                                :class="popClass('media')"
+                                :style="{ borderRadius: `${elementRadius || 0}px` }"
+                            >
+                                <img
+                                    v-if="n <= 3"
+                                    :src="productImagePaths[(n - 1) % productImagePaths.length]"
+                                    alt=""
+                                    loading="lazy"
+                                />
+                            </div>
+                            <template v-if="n <= 3">
+                                <span
+                                    class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--text"
+                                    :style="{ width: [85, 70, 90][n - 1] + '%' }"
+                                ></span>
+                                <span
+                                    class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--text"
+                                    :style="{ width: [40, 32, 48][n - 1] + '%' }"
+                                ></span>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+            <div
+                v-if="!truncated"
+                class="zen-theme-wizard__shop-mock-section"
+                :class="popClass('page', 'layout')"
+                :style="{ background: !layoutMode.bgFull ? (backgroundColor || '#f0f2f5') : undefined }"
+            >
+                <div
+                    class="zen-theme-wizard__shop-mock-footer-bg"
+                    :class="[{ 'zen-theme-wizard__shop-mock-section-inner--boxed': !layoutMode.bgFull }, popClass('container', 'layout')]"
+                    :style="{ background: containerColor || '#ffffff' }"
+                >
+                <div
+                    class="zen-theme-wizard__shop-mock-footer zen-theme-wizard__shop-mock-section-inner"
+                    :class="{ 'zen-theme-wizard__shop-mock-section-inner--boxed': contentBoxed('footer') }"
+                >
+                    <div class="zen-theme-wizard__shop-mock-footer-col" v-for="n in 3" :key="n">
+                        <span class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--footer-heading"></span>
+                        <span
+                            class="zen-theme-wizard__shop-mock-skeleton zen-theme-wizard__shop-mock-skeleton--footer-link"
+                            v-for="width in [80, 58]"
+                            :key="width"
+                            :style="{ width: width + '%' }"
+                        ></span>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        </div>
+
+        <p class="zen-theme-wizard__preview-disclaimer">{{ $t('zen-theme-horizon-wizard.previewDisclaimer') }}</p>
+    </div>
+{% endblock %}

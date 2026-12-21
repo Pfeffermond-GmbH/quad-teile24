@@ -1,23 +1,24 @@
-{% block element_zen_category_navigation %}
+{% block zen_element_category_navigation %}
     {% set customEntryPoint = element.config.category.value %}
     {% set activeResultId = shopware.navigation.id %}
     {% set activePathIds = shopware.navigation.pathIdList %}
     {% set customNavigationTree = [] %}
+    {% set isHomePage = controllerAction|lower === 'home' or page.navigationId === context.saleschannel.navigationCategoryId %}
 
-    {# ... @zenit - getCategoryById is needed because not every category is present in the navigation tree  #}
+    {# ... @zenit - zenGetCategoryById is needed because not every category is present in the navigation tree  #}
     {% if element.config.mode.value == 'customEntryPoint' and customEntryPoint %}
-        {% set customNavigationTree = getCategoryById(customEntryPoint, context) %}
+        {% set customNavigationTree = zenGetCategoryById(customEntryPoint, context) %}
     {% elseif element.config.mode.value == 'subcategoriesOnly' %}
-        {% if controllerAction != 'home' %}
-            {% set customNavigationTree = getCategoryById(activeResultId, context) %}
+        {% if not isHomePage %}
+            {% set customNavigationTree = zenGetCategoryById(activeResultId, context) %}
         {% else %}
-            {% set navigationTree = getCategoryById(activeResultId, context) %}
+            {% set navigationTree = zenGetCategoryById(activeResultId, context) %}
             {% set customNavigationTree = navigationTree %}
         {% endif %}
     {% elseif element.config.mode.value == 'inPathOnly' %}
-        {% set headerNavigationTree = getCategoryById(context.saleschannel.navigationCategoryId, context) %}
+        {% set headerNavigationTree = zenGetCategoryById(context.saleschannel.navigationCategoryId, context) %}
 
-        {% if controllerAction != 'home' %}
+        {% if not isHomePage %}
             {# ... @zenit - search in the navigation tree #}
             {% set activeCategoryNavigationCategory = headerNavigationTree|filter(item => item.category.id == activeResultId) %}
             {% set inPathCategoryNavigationCategory = headerNavigationTree|filter(item => item.category.id in activePathIds) %}
@@ -26,7 +27,7 @@
 
             {# ... @zenit - search in the footer navigation tree #}
             {% if customNavigationTree is empty %}
-                {% set footerNavigationTree = getCategoryById(context.saleschannel.footerCategoryId, context) %}
+                {% set footerNavigationTree = zenGetCategoryById(context.saleschannel.footerCategoryId, context) %}
                 {% set activeCategoryNavigationCategory = footerNavigationTree|filter(item => item.category.id == activeResultId) %}
                 {% set inPathCategoryNavigationCategory = footerNavigationTree|filter(item => item.category.id in activePathIds) %}
                 {% set customNavigationTree = activeCategoryNavigationCategory ?: inPathCategoryNavigationCategory %}
@@ -38,8 +39,11 @@
         {% else %}
             {% set customNavigationTree = headerNavigationTree %}
         {% endif %}
-    {% else %}
-        {% set headerNavigationTree = getCategoryById(context.saleschannel.navigationCategoryId, context) %}
+    {% endif %}
+
+    {# ... @zenit - fallback if selected mode is 'default' or entrypoint got deleted #}
+    {% if customNavigationTree is empty %}
+        {% set headerNavigationTree = zenGetCategoryById(context.saleschannel.navigationCategoryId, context) %}
         {% set customNavigationTree = headerNavigationTree %}
     {% endif %}
 
@@ -49,12 +53,12 @@
         {% set iconMediaCollection = context.context.extensions['zenitPlatformHorizon'].categoryIconMediaCollection ?? context.context.extensions['horizonCategoryIconMediaCollection'] %} {# ... @zenit - fallback app # #}
     {% endif %}
 
-    {% block element_zen_category_navigation_element %}
+    {% block zen_element_category_navigation_element %}
         <div id="cms-element-{{ element.type }}-{{ element.id }}"
              class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }}">
-            {% block element_zen_category_navigation_element_inner %}
+            {% block zen_element_category_navigation_element_inner %}
                 <div class="category-navigation-box">
-                    {% block element_zen_category_navigation_box %}
+                    {% block zen_element_category_navigation_box %}
                         {% sw_include '@Storefront/storefront/layout/sidebar/category-navigation.html.twig' with {
                             navigationTree: customNavigationTree,
                             showCategoryIcon: showCategoryIcon,

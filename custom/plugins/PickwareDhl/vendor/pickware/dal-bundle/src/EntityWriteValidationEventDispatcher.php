@@ -11,10 +11,10 @@ declare(strict_types=1);
 
 namespace Pickware\DalBundle;
 
-use Psr\EventDispatcher\EventDispatcherInterface;
 use Shopware\Core\Framework\DataAbstractionLayer\DefinitionInstanceRegistry;
 use Shopware\Core\Framework\DataAbstractionLayer\Write\Validation\PostWriteValidationEvent;
 use Shopware\Core\Framework\DataAbstractionLayer\Write\Validation\PreWriteValidationEvent;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Contracts\EventDispatcher\Event;
 
@@ -43,6 +43,19 @@ use Symfony\Contracts\EventDispatcher\Event;
  */
 class EntityWriteValidationEventDispatcher implements EventSubscriberInterface
 {
+    /**
+     * If an error is thrown from a pre-/post-validation subscriber and the write was triggered by a shopware entity
+     * repository (e.g. `orderRepository.save(...)`) in the admin, the admin will crash while trying to handle this
+     * write error. Shopware's entity repositories include custom error handling which expects each error to have a
+     * code. Use this generic error code for errors thrown from pre-/post-validation subscribers, that may be triggered
+     * by such admin code instead of introducing new error codes, which we don't want.
+     *
+     * This generic error code does not a trigger growl notification in the administration because there are no
+     * respective i18n translations. (But ensures that no JS error is thrown).
+     * We can still show a notification manually if our error is a correct LocalizableJsonApiError.
+     */
+    public const ENTITY_WRITE_VALIDATION_ERROR_CODE = 'PICKWARE_DAL_ENTITY_WRITE_VALIDATION_ERROR';
+
     public function __construct(
         private readonly EventDispatcherInterface $eventDispatcher,
         private readonly DefinitionInstanceRegistry $definitionRegistry,
@@ -75,7 +88,7 @@ class EntityWriteValidationEventDispatcher implements EventSubscriberInterface
         }
 
         foreach ($writeCommandsByEntityNames as $entityName => $writeCommands) {
-            /** @var EntityPreWriteValidationEvent|EntityPostWriteValidationEvent $entityPreWriteValidationEvent */
+            /** @var EntityPreWriteValidationEvent|EntityPostWriteValidationEvent $entityWriteValidationEvent */
             $entityWriteValidationEvent = $this->eventDispatcher->dispatch(
                 new ($entityWriteValidationEventType->getPickwareEventClass())(
                     $event->getWriteContext(),

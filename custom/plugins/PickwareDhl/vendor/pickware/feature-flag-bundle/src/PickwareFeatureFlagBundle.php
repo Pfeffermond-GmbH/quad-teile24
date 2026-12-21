@@ -11,9 +11,14 @@ declare(strict_types=1);
 
 namespace Pickware\FeatureFlagBundle;
 
+use Pickware\BundleInstaller\BundleInstaller;
+use Pickware\BundleInstaller\BundleRegistration;
 use Pickware\IncompatibilityBundle\PickwareIncompatibilityBundle;
+use Pickware\ShopwareExtensionsBundle\PickwareShopwareExtensionsBundle;
 use Shopware\Core\Framework\Bundle;
 use Shopware\Core\Framework\Migration\MigrationSource;
+use Shopware\Core\Framework\Plugin\Context\InstallContext;
+use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\Framework\Struct\Collection;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -24,26 +29,30 @@ class PickwareFeatureFlagBundle extends Bundle
     /**
      * @var class-string<Bundle>[]
      */
-    private const ADDITIONAL_BUNDLES = [
+    public const ADDITIONAL_BUNDLES = [
         PickwareIncompatibilityBundle::class,
+        PickwareShopwareExtensionsBundle::class,
     ];
 
     private static ?PickwareFeatureFlagBundle $instance = null;
     private static bool $registered = false;
     private static bool $migrationsRegistered = false;
 
+    /**
+     * @param Collection<Bundle> $bundleCollection
+     */
     public static function register(Collection $bundleCollection): void
     {
-        if (self::$registered) {
+        if (self::$registered && BundleRegistration::shouldSkipRepeatedRegistration(self::getInstance(), $bundleCollection)) {
             return;
         }
 
         $bundleCollection->add(self::getInstance());
+        self::$registered = true;
+
         foreach (self::ADDITIONAL_BUNDLES as $bundle) {
             $bundle::register($bundleCollection);
         }
-
-        self::$registered = true;
     }
 
     public static function registerMigrations(MigrationSource $migrationSource): void
@@ -75,6 +84,10 @@ class PickwareFeatureFlagBundle extends Bundle
     {
         $container->registerForAutoconfiguration(FeatureFlag::class)
             ->addTag('pickware_feature_flag.feature_flag');
+        $container->registerForAutoconfiguration(AbstractFeature::class)
+            ->addTag('pickware_feature_flag.feature');
+        $container->registerForAutoconfiguration(FeatureActivationProvider::class)
+            ->addTag('pickware_feature_flag.feature_activation_provider');
 
         parent::build($container);
 
@@ -91,5 +104,26 @@ class PickwareFeatureFlagBundle extends Bundle
         // We reset the registration flag when the kernel is shut down. This will cause the bundles to be registered
         // again in the (re)boot process.
         self::$registered = false;
+    }
+
+    public function install(InstallContext $installContext): void
+    {
+        BundleInstaller::createForContainerAndClass($this->container, self::class)
+            ->install(self::ADDITIONAL_BUNDLES, $installContext);
+    }
+
+    public function onAfterActivate(InstallContext $installContext): void
+    {
+        BundleInstaller::createForContainerAndClass($this->container, self::class)
+            ->onAfterActivate(self::ADDITIONAL_BUNDLES, $installContext);
+    }
+
+    public function uninstall(UninstallContext $uninstallContext): void
+    {
+        if ($uninstallContext->keepUserData()) {
+            return;
+        }
+
+        BundleInstaller::createForContainerAndClass($this->container, self::class)->uninstall($uninstallContext);
     }
 }

@@ -50,7 +50,7 @@ class GuzzleLoggerMiddleware
         return function(Throwable $reason) use ($request) {
             $response = $reason instanceof RequestException ? $reason->getResponse() : null;
 
-            $this->httpLogger->logError($reason, $request, $response);
+            $this->httpLogger->logWarning($reason, $request, $response);
 
             return Create::rejectionFor($reason);
         };

@@ -11,7 +11,6 @@ declare(strict_types=1);
 
 namespace Pickware\ShopwareExtensionsBundle\StateTransitioning;
 
-use DateTimeInterface;
 use Pickware\DalBundle\EntityCollectionExtension;
 use Pickware\DalBundle\EntityManager;
 use Shopware\Core\Framework\Context;
@@ -36,6 +35,7 @@ class StateTransitionBatchService
      * Each event that would normally be triggered by the Shopware service is triggered asynchronously over the message
      * queue.
      *
+     * @param EntityStateDefinition<Entity> $entityStateDefinition
      * @param string[] $entityIds
      */
     public function ensureTargetStateForEntities(
@@ -43,7 +43,6 @@ class StateTransitionBatchService
         array $entityIds,
         string $targetStateTechnicalName,
         Context $context,
-        ?DateTimeInterface $transitionedAt = null,
     ): void {
         $entities = $this->entityManager->findBy(
             $entityStateDefinition->getEntityDefinitionClassName(),
@@ -80,7 +79,7 @@ class StateTransitionBatchService
                     $fromState->getTechnicalName(),
                     $targetStateTechnicalName,
                     $entityStateDefinition->getEntityDefinitionClassName(),
-                    $entitiesInState->first()->getId(),
+                    $entitiesInState->first()->getUniqueIdentifier(),
                 );
             }
 
@@ -94,7 +93,6 @@ class StateTransitionBatchService
                     ),
                     EntityCollectionExtension::getField($entitiesInState, 'id'),
                     $context,
-                    $transitionedAt,
                 );
             }
         }

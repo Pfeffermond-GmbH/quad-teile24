@@ -13,19 +13,24 @@ namespace Pickware\DalBundle\BulkInsert;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\Identifier;
+use Doctrine\DBAL\Types\Type;
 
 /**
  * This is a copy of https://github.com/franzose/doctrine-bulk-insert
  */
 class Query
 {
-    private $connection;
+    private Connection $connection;
 
     public function __construct(Connection $connection)
     {
         $this->connection = $connection;
     }
 
+    /**
+     * @param array<string, mixed>[] $dataset
+     * @param array<string, int|string|Type|null> $types
+     */
     public function execute(string $table, array $dataset, array $types = []): int
     {
         if (empty($dataset)) {
@@ -34,13 +39,13 @@ class Query
 
         $sql = sql($this->connection->getDatabasePlatform(), new Identifier($table), $dataset);
 
-        if (method_exists($this->connection, 'executeStatement')) {
-            return $this->connection->executeStatement($sql, parameters($dataset), types($types, count($dataset)));
-        }
-
-        return $this->connection->executeUpdate($sql, parameters($dataset), types($types, count($dataset)));
+        return $this->connection->executeStatement($sql, parameters($dataset), types($types, count($dataset)));
     }
 
+    /**
+     * @param array<string, mixed>[] $dataset
+     * @param array<string, int|string|Type|null> $types
+     */
     public function transactional(string $table, array $dataset, array $types = []): int
     {
         return $this->connection->transactional(fn() => $this->execute($table, $dataset, $types));

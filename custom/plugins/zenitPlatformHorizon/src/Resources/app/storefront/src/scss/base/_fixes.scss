@@ -44,11 +44,17 @@
     }
 }
 
+// fix missing div.row.g-2 of form fields
+.form-group:not(.row > .form-group) {
+    --#{$prefix}gutter-x: 0;
+}
+
 // Prevent AOS `.aos-animate` from burying filter dropdowns in a new stacking context;
 // raise the parent’s layer so the dropdown appears above following elements.
 // NOTE: ensure the element is positioned (e.g. position: relative) so z-index takes effect.
 .zen-animate {
     &.aos-animate {
+        &.cms-section-default:has(.cms-block-sidebar-filter),
         &.cms-block-sidebar-filter,
         .cms-block-sidebar-filter {
             position: relative;

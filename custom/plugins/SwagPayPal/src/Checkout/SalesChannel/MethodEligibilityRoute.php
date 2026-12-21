@@ -13,12 +13,14 @@ use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\Log\Package;
 use Shopware\Core\Framework\Plugin\Exception\DecorationPatternException;
 use Shopware\Core\Framework\Routing\RoutingException;
+use Shopware\Core\PlatformRequest;
 use Shopware\Core\System\SalesChannel\NoContentResponse;
+use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Swag\PayPal\Checkout\Payment\Method\ACDCHandler;
-use Swag\PayPal\Checkout\Payment\Method\ApplePayHandler;
 use Swag\PayPal\Checkout\Payment\Method\PayLaterHandler;
 use Swag\PayPal\Checkout\Payment\Method\SEPAHandler;
 use Swag\PayPal\Checkout\Payment\Method\VenmoHandler;
+use Swag\PayPal\Util\Log\Log;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -32,19 +34,23 @@ class MethodEligibilityRoute extends AbstractMethodEligibilityRoute
         'SEPA' => SEPAHandler::class,
         'VENMO' => VenmoHandler::class,
         'PAYLATER' => PayLaterHandler::class,
-        'APPLEPAY' => ApplePayHandler::class,
     ];
 
     public const SESSION_KEY = 'payPalIneligiblePaymentMethods';
 
     private LoggerInterface $logger;
 
+    private MethodEligibilityStateService $methodEligibilityStateService;
+
     /**
      * @internal
      */
-    public function __construct(LoggerInterface $logger)
-    {
+    public function __construct(
+        LoggerInterface $logger,
+        MethodEligibilityStateService $methodEligibilityStateService,
+    ) {
         $this->logger = $logger;
+        $this->methodEligibilityStateService = $methodEligibilityStateService;
     }
 
     public function getDecorated(): AbstractMethodEligibilityRoute
@@ -55,7 +61,7 @@ class MethodEligibilityRoute extends AbstractMethodEligibilityRoute
     #[OA\Post(
         path: '/paypal/payment-method-eligibility',
         operationId: 'setPaymentMethodEligibility',
-        description: 'Sets ineligible payment methods to be removed from the session',
+        description: 'Sets ineligible payment methods to be removed from the current sales channel context',
         requestBody: new OA\RequestBody(content: new OA\JsonContent(properties: [
             new OA\Property(
                 property: 'paymentMethods',
@@ -73,7 +79,7 @@ class MethodEligibilityRoute extends AbstractMethodEligibilityRoute
         /** @var array $paymentMethods */
         $paymentMethods = $request->request->all()['paymentMethods'] ?? null;
         if (!\is_array($paymentMethods)) {
-            RoutingException::invalidRequestParameter('paymentMethods');
+            throw RoutingException::invalidRequestParameter('paymentMethods');
         }
 
         $handlers = [];
@@ -83,8 +89,13 @@ class MethodEligibilityRoute extends AbstractMethodEligibilityRoute
             }
         }
 
-        $request->getSession()->set(self::SESSION_KEY, $handlers);
-        $this->logger->info('Removed ineligible PayPal payment methods from session', ['handlers' => $handlers]);
+        $salesChannelContext = $request->attributes->get(PlatformRequest::ATTRIBUTE_SALES_CHANNEL_CONTEXT_OBJECT);
+        $this->methodEligibilityStateService->setIneligiblePaymentMethods(
+            $request,
+            $salesChannelContext instanceof SalesChannelContext ? $salesChannelContext : null,
+            $handlers,
+        );
+        $this->logger->debug('Hid PayPal payment methods the browser reported as not eligible', Log::context(handlers: \array_map(static fn (string $handler) => \basename(\str_replace('\\', '/', $handler)), $handlers)));
 
         return new NoContentResponse();
     }

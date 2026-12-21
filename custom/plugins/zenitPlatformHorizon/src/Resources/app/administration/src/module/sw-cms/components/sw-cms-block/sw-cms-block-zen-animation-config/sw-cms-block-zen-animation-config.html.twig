@@ -1,0 +1,95 @@
+{% block sw_cms_block_zen_animation_config %}
+    <div class="sw-cms-block-zen-animation-config">
+        <template v-if="typeof block.customFields == 'object' && block.customFields !== null && block.customFields.zen_cms_block_config">
+            {% block sw_cms_block_zen_animation_config_type %}
+            <mt-select
+                v-model="block.customFields.zen_cms_block_config.animation.type"
+                :label="$t('zen-cms.block.animation.type.label')"
+                :placeholder="$t('zen-cms.block.animation.type.placeholder')"
+                :help-text="$t('zen-cms.block.animation.type.helpText')"
+                :options="animationOptions"
+                @update:model-value="onChangeAnimationType"
+            />
+            {% endblock %}
+
+            {% block sw_cms_block_zen_animation_config_scroll_overlay %}
+            <mt-switch
+                v-model="block.customFields.zen_cms_block_config.scrollOverlay"
+                :label="$t('zen-cms.block.scrollOverlay.label')"
+                :help-text="$t('zen-cms.block.scrollOverlay.helpText')"
+                bordered
+                :disabled="scrollOverlayDisabled"
+            />
+            {% endblock %}
+
+            {% block sw_cms_block_zen_animation_config_advanced_settings %}
+            <mt-button
+                variant="primary-ghost"
+                size="small"
+                @click="showAnimationAdvancedModal = true"
+                :disabled="isAnimationTypeEmpty"
+            >
+                {{ $t('zen-cms.block.animation.advancedSettings') }}
+            </mt-button>
+            {% endblock %}
+
+            {% block sw_cms_block_zen_animation_config_modal %}
+            <sw-modal
+                v-if="showAnimationAdvancedModal"
+                :title="$t('zen-cms.block.animation.advancedSettings')"
+                @modal-close="showAnimationAdvancedModal = false"
+            >
+                <div class="sw-cms-zen-settings-group-grid--2">
+                    {% block sw_cms_block_zen_animation_config_duration %}
+                    <mt-number-field
+                        v-model="block.customFields.zen_cms_block_config.animation.duration"
+                        number-type="int"
+                        :label="$t('zen-cms.block.animation.duration.label')"
+                        :placeholder="$t('zen-cms.block.animation.duration.placeholder')"
+                        :help-text="$t('zen-cms.block.animation.duration.helpText')"
+                    />
+                    {% endblock %}
+
+                    {% block sw_cms_block_zen_animation_config_delay %}
+                    <mt-number-field
+                        v-model="block.customFields.zen_cms_block_config.animation.delay"
+                        number-type="int"
+                        :label="$t('zen-cms.block.animation.delay.label')"
+                        :placeholder="$t('zen-cms.block.animation.delay.placeholder')"
+                        :help-text="$t('zen-cms.block.animation.delay.helpText')"
+                    />
+                    {% endblock %}
+
+                    {% block sw_cms_block_zen_animation_config_offset %}
+                    <mt-number-field
+                        v-model="block.customFields.zen_cms_block_config.animation.offset"
+                        number-type="int"
+                        :label="$t('zen-cms.block.animation.offset.label')"
+                        :placeholder="$t('zen-cms.block.animation.offset.placeholder')"
+                        :help-text="$t('zen-cms.block.animation.offset.helpText')"
+                    />
+                    {% endblock %}
+
+                    {% block sw_cms_block_zen_animation_config_once %}
+                    <mt-switch
+                        v-model="block.customFields.zen_cms_block_config.animation.once"
+                        :label="$t('zen-cms.block.animation.once.label')"
+                        :help-text="$t('zen-cms.block.animation.once.helpText')"
+                        bordered
+                    />
+                    {% endblock %}
+                </div>
+
+                <template #modal-footer>
+                    <mt-button
+                        variant="primary"
+                        @click="showAnimationAdvancedModal = false"
+                    >
+                        {{ $t('global.default.apply') }}
+                    </mt-button>
+                </template>
+            </sw-modal>
+        </template>
+        {% endblock %}
+    </div>
+{% endblock %}

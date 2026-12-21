@@ -26,8 +26,8 @@ Component.register('sw-cms-el-config-zen-teaser', {
         tabItems() {
             return [
                 { label: this.$t('sw-cms.elements.zenTeaser.config.tab.content'), name: 'content' },
-                { label: this.$t('sw-cms.elements.zenTeaser.config.tab.contentSettings'), name: 'contentSettings' },
-                { label: this.$t('sw-cms.elements.zenTeaser.config.tab.basicSettings'), name: 'basicSettings' },
+                { label: this.$t('sw-cms.elements.zenTeaser.config.tab.text'), name: 'text' },
+                { label: this.$t('sw-cms.elements.zenTeaser.config.tab.settings'), name: 'settings' },
             ];
         },
 

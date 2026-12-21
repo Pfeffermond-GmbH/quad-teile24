@@ -1,0 +1,41 @@
+@import "../zen-variables";
+
+.zen-progress-bar {
+    margin-bottom: 24px;
+
+    &__info {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+        text-align: left;
+    }
+
+    &__status {
+        font-size: 14px;
+        color: $zen-text-secondary;
+    }
+
+    &__percent {
+        font-size: 20px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: $zen-brand;
+    }
+
+    &__track {
+        height: 8px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: $zen-border;
+
+        span {
+            display: block;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #189eff, #4cb8ff);
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    }
+}

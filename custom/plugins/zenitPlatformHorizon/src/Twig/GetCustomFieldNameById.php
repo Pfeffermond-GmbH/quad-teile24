@@ -5,7 +5,6 @@ namespace zenit\PlatformHorizon\Twig;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsAnyFilter;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFunction;
 
@@ -19,17 +18,16 @@ class GetCustomFieldNameById extends AbstractExtension
 
     public function getFunctions(): array {
         return [
-            new TwigFunction('searchCustomFieldNames', [$this, 'searchCustomFieldNames']),
+            new TwigFunction('zenSearchCustomFieldNames', [$this, 'zenSearchCustomFieldNames']),
         ];
     }
 
-    public function searchCustomFieldNames(array $customFieldIds, Context $context): array {
+    public function zenSearchCustomFieldNames(array $customFieldIds, Context $context): array {
         if (empty($customFieldIds)) {
             return [];
         }
 
-        $criteria = new Criteria();
-        $criteria->addFilter(new EqualsAnyFilter('id', $customFieldIds));
+        $criteria = new Criteria($customFieldIds);
         $customFields = $this->customFieldRepository->search($criteria, $context);
 
         $customFieldNames = [];

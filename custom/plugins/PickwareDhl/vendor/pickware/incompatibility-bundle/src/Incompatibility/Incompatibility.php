@@ -21,7 +21,9 @@ interface Incompatibility
     public function getVerifierServiceName(): string;
 
     /**
-     * @return array translated warnings for each supported locale
+     * @return array<string, string> translated warnings for each supported locale
      */
     public function getTranslatedWarnings(): array;
+
+    public function getAdministrationComponentName(): ?string;
 }

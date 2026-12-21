@@ -1,0 +1,10 @@
+id: ee79c71a425c41189081a59019607252
+version_upgrade: patch
+message:
+  de: Pickware AI findet alle Dokumente einer Bestellung, etwa ihre Rechnung.
+  en: Pickware AI finds all documents of an order, such as its invoice.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17761
+origin: ai-bundle 1.163.0

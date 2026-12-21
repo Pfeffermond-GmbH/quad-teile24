@@ -44,25 +44,39 @@ class CustomFieldSetInstaller
             ['name' => $customFieldSet->getTechnicalName()],
             $context,
         );
-        $customFieldSetId = $existingCustomFieldSet ? $existingCustomFieldSet->getId() : Uuid::randomHex();
+
+        $config = $customFieldSet->getConfig();
+        $requiredFeatureFlags = $customFieldSet->getRequiredFeatureFlags();
+        if (count($requiredFeatureFlags) > 0) {
+            $config[CustomFieldSet::CONFIG_KEY_REQUIRED_FEATURE_FLAGS] = $requiredFeatureFlags;
+        } else {
+            unset($config[CustomFieldSet::CONFIG_KEY_REQUIRED_FEATURE_FLAGS]);
+        }
+
+        $upsertPayload = [
+            'config' => $config,
+            'position' => $customFieldSet->getPosition(),
+            'global' => $customFieldSet->isGlobal(),
+        ];
+        if ($existingCustomFieldSet) {
+            $upsertPayload['id'] = $existingCustomFieldSet->getId();
+        } else {
+            $upsertPayload['id'] = Uuid::randomHex();
+            $upsertPayload['name'] = $customFieldSet->getTechnicalName();
+        }
 
         $this->entityManager->upsert(
             CustomFieldSetDefinition::class,
-            [
-                [
-                    'id' => $customFieldSetId,
-                    'name' => $customFieldSet->getTechnicalName(),
-                    'config' => $customFieldSet->getConfig(),
-                    'position' => $customFieldSet->getPosition(),
-                    'global' => $customFieldSet->isGlobal(),
-                ],
-            ],
+            [$upsertPayload],
             $context,
         );
 
-        return $customFieldSetId;
+        return $upsertPayload['id'];
     }
 
+    /**
+     * @param string[] $customFieldSetRelationEntityNames
+     */
     public function ensureCustomFieldSetRelationsExist(
         string $customFieldSetId,
         array $customFieldSetRelationEntityNames,
@@ -98,6 +112,9 @@ class CustomFieldSetInstaller
         );
     }
 
+    /**
+     * @param CustomField[] $customFields
+     */
     public function ensureCustomFieldsExist(
         string $customFieldSetId,
         array $customFields,
@@ -117,22 +134,25 @@ class CustomFieldSetInstaller
         $payloads = [];
         /** @var CustomField $customField */
         foreach ($customFields as $customField) {
-            $customFieldId = Uuid::randomHex();
-            if (array_key_exists($customField->getTechnicalName(), $existingEntitiesIndexedByName)) {
-                $existingEntity = $existingEntitiesIndexedByName[$customField->getTechnicalName()];
-                $customFieldId = $existingEntity->getId();
-            }
-
-            $payloads[] = [
-                'id' => $customFieldId,
+            $upsertPayload = [
                 'customFieldSetId' => $customFieldSetId,
-                'name' => $customField->getTechnicalName(),
-                'type' => $customField->getType(),
                 'config' => $customField->getConfig(),
                 'active' => $customField->isActive(),
                 'allowCustomerWrite' => $customField->allowsCustomerWrite(),
                 'allowCartExpose' => $customField->allowsCartExpose(),
             ];
+
+            if (array_key_exists($customField->getTechnicalName(), $existingEntitiesIndexedByName)) {
+                $existingEntity = $existingEntitiesIndexedByName[$customField->getTechnicalName()];
+                $upsertPayload['id'] = $existingEntity->getId();
+            } else {
+                $upsertPayload['id'] = Uuid::randomHex();
+                // Immutable fields that cannot be updated.
+                $upsertPayload['name'] = $customField->getTechnicalName();
+                $upsertPayload['type'] = $customField->getType();
+            }
+
+            $payloads[] = $upsertPayload;
         }
 
         $this->entityManager->upsert(

@@ -6,21 +6,47 @@
             </mt-banner>
         {% endblock %}
 
-        <mt-select
-            v-model="element.config.mode.value"
-            :label="$t('sw-cms.elements.zenCategoryNavigation.config.settings.label.mode')"
-            :options="modeOptions"
-            hideClearableButton
-        ></mt-select>
+        {% block sw_cms_element_zen_category_navigation_config_mode %}
+            <sw-cms-zen-inherit-wrapper
+                field="mode"
+                :element="element"
+                :label="$t('sw-cms.elements.zenCategoryNavigation.config.settings.label.mode')"
+            >
+                <template #default="inheritSlotProps">
+                    <mt-select
+                        v-model="element.config.mode.value"
+                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                            ? null
+                            : $t('sw-cms.elements.zenCategoryNavigation.config.settings.label.mode')"
+                        :options="modeOptions"
+                        hideClearableButton
+                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                    ></mt-select>
+                </template>
+            </sw-cms-zen-inherit-wrapper>
+        {% endblock %}
 
-        <sw-category-tree-field
-            v-if="element.config.mode.value === 'customEntryPoint'"
-            :label="$t('sw-cms.elements.zenCategoryNavigation.config.settings.label.customEntryPoint')"
-            :placeholder="$t('sw-text-editor-toolbar.link.placeholderCategory')"
-            :categories-collection="categoryCollection"
-            :single-select="true"
-            @selection-add="replaceCategorySelection"
-            @selection-remove="removeCategorySelection"
-        />
+        {% block sw_cms_element_zen_category_navigation_config_custom_entry_point %}
+            <sw-cms-zen-inherit-wrapper
+                v-if="element.config.mode.value === 'customEntryPoint'"
+                field="customEntryPoint"
+                :element="element"
+                :label="$t('sw-cms.elements.zenCategoryNavigation.config.settings.label.customEntryPoint')"
+            >
+                <template #default="inheritSlotProps">
+                    <sw-category-tree-field
+                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                            ? null
+                            : $t('sw-cms.elements.zenCategoryNavigation.config.settings.label.customEntryPoint')"
+                        :placeholder="$t('sw-text-editor-toolbar.link.placeholderCategory')"
+                        :categories-collection="categoryCollection"
+                        :single-select="true"
+                        @selection-add="replaceCategorySelection"
+                        @selection-remove="removeCategorySelection"
+                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                    />
+                </template>
+            </sw-cms-zen-inherit-wrapper>
+        {% endblock %}
     </div>
 {% endblock %}

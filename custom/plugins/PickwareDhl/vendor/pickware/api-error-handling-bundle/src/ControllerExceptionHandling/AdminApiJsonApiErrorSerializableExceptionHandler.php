@@ -12,8 +12,10 @@ declare(strict_types=1);
 namespace Pickware\ApiErrorHandlingBundle\ControllerExceptionHandling;
 
 use DateTimeInterface;
+use Pickware\ApiErrorHandlingBundle\ExceptionClassification\JsonApiExceptionBoundaryPolicy;
+use Pickware\ApiErrorHandlingBundle\ExceptionClassification\JsonApiExceptionClassifier;
 use Pickware\ApiErrorHandlingBundle\ServerOverloadException\ServerOverloadException;
-use Pickware\HttpUtils\JsonApi\JsonApiErrors;
+use Pickware\DalBundle\DirectEntityWriteRouteMatcher;
 use Pickware\HttpUtils\JsonApi\JsonApiErrorSerializable;
 use Pickware\HttpUtils\JsonApi\JsonApiErrorsSerializable;
 use Pickware\PhpStandardLibrary\Json\Json;
@@ -32,14 +34,12 @@ class AdminApiJsonApiErrorSerializableExceptionHandler implements EventSubscribe
     // Shopware. Otherwise, Shopware would handle our error.
     public const PRIORITY = 0;
 
-    private bool $debug;
-    private LoggerInterface $logger;
-
-    public function __construct(bool $debug, LoggerInterface $logger)
-    {
-        $this->debug = $debug;
-        $this->logger = $logger;
-    }
+    public function __construct(
+        private readonly LoggerInterface $logger,
+        private readonly JsonApiExceptionClassifier $jsonApiExceptionClassifier,
+        private readonly DirectEntityWriteRouteMatcher $directEntityWriteRouteMatcher,
+        private readonly bool $debug,
+    ) {}
 
     public static function getSubscribedEvents(): array
     {
@@ -53,45 +53,32 @@ class AdminApiJsonApiErrorSerializableExceptionHandler implements EventSubscribe
 
     public function onKernelException(ExceptionEvent $event): void
     {
-        $throwable = $event->getThrowable();
-        if (!($throwable instanceof JsonApiErrorSerializable) && !($throwable instanceof JsonApiErrorsSerializable)) {
-            return;
-        }
-
         $routeScopes = $event->getRequest()->attributes->get(PlatformRequest::ATTRIBUTE_ROUTE_SCOPE) ?? [];
         // Only the Admin API uses JSON API therefore we can only respond with JSON API error here.
         if (!in_array(ApiRouteScope::ID, $routeScopes)) {
             return;
         }
 
-        if ($throwable instanceof JsonApiErrorSerializable) {
-            $errors = new JsonApiErrors([$throwable->serializeToJsonApiError()]);
-        } else {
-            $errors = $throwable->serializeToJsonApiErrors();
+        $throwable = $event->getThrowable();
+        $classification = $this->jsonApiExceptionClassifier->classify(
+            $throwable,
+            new JsonApiExceptionBoundaryPolicy(
+                writeAuthoredByClient: $this->directEntityWriteRouteMatcher->matches($event->getRequest()),
+                statusWithoutHttpStatusAttribute: Response::HTTP_INTERNAL_SERVER_ERROR,
+            ),
+        );
+        if ($classification === null) {
+            return;
         }
-        $exceptionDetails = $this->getExceptionDetails($throwable);
-        $this->logger->error(
-            sprintf('Caught JsonApiErrorSerializable exception in admin controller: %s', $throwable->getMessage()),
-            [
-                'exception' => $exceptionDetails,
-                'jsonApiErrors' => $errors,
-                'request' => [
-                    // No headers are logged because they may contain sensitive information like API keys
-                    'url' => $event->getRequest()->getUri(),
-                    'method' => $event->getRequest()->getMethod(),
-                    'body' => $event->getRequest()->getContent(),
-                ],
-            ],
+
+        // Setting a response stops propagation, so Symfony's ErrorListener never logs the exception itself.
+        $classification->log(
+            $this->logger,
+            sprintf('Admin API exception serialized to JSON:API error response: %s', $throwable->getMessage()),
+            ['exception' => $throwable],
         );
 
-        if ($throwable instanceof ServerOverloadException) {
-            $httpStatusCode = Response::HTTP_SERVICE_UNAVAILABLE;
-        } else {
-            $httpStatusCode = Response::HTTP_INTERNAL_SERVER_ERROR;
-        }
-
-        $response = $errors->toJsonApiErrorResponse($httpStatusCode);
-
+        $response = $classification->getErrors()->toJsonApiErrorResponse($classification->getStatus());
         if ($throwable instanceof ServerOverloadException && $throwable->getRetryAfter()) {
             $response->headers->set(
                 'Retry-After',
@@ -101,13 +88,16 @@ class AdminApiJsonApiErrorSerializableExceptionHandler implements EventSubscribe
 
         if ($this->debug) {
             $json = Json::decodeToObject($response->getContent());
-            $json->_exceptionDetails = $exceptionDetails;
+            $json->_exceptionDetails = $this->getExceptionDetails($throwable);
             $response->setData($json);
         }
 
         $event->setResponse($response);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function getExceptionDetails(Throwable $exception): array
     {
         $details = convertExceptionToArray($exception);

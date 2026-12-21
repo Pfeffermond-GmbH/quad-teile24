@@ -1,0 +1,15 @@
+id: 7947f248bdaa4d3bae3ba0b013132d39
+version_upgrade: minor
+title:
+  de: Bilder im Chat vergrößern
+  en: Enlarge images in the chat
+message:
+  de: Im Pickware AI Chat lassen sich angehängte Bilder und Bilder in Antworten per Klick in voller Größe anzeigen.
+  en: In the Pickware AI Chat, attached images and images in answers can be shown in full size with a click.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/20506
+prod-feature-flags:
+  - pickware-ai.prod.chat
+origin: ai-bundle 1.193.0

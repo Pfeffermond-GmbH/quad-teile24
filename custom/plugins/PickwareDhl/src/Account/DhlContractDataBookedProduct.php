@@ -22,10 +22,13 @@ class DhlContractDataBookedProduct implements JsonSerializable
     private DhlProduct $product;
 
     /**
-     * @var string[]
+     * @var list<string>
      */
     private array $billingNumbers;
 
+    /**
+     * @param list<string> $billingNumbers
+     */
     public function __construct(DhlProduct $product, array $billingNumbers)
     {
         $this->product = $product;
@@ -37,11 +40,17 @@ class DhlContractDataBookedProduct implements JsonSerializable
         return $this->product;
     }
 
+    /**
+     * @return list<string>
+     */
     public function getBillingNumbers(): array
     {
         return $this->billingNumbers;
     }
 
+    /**
+     * @return array{product: DhlProduct, billingNumbers: list<string>}
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -50,6 +59,9 @@ class DhlContractDataBookedProduct implements JsonSerializable
         ];
     }
 
+    /**
+     * @return list<self>
+     */
     public static function createFromMyAccountApi(stdClass $response)
     {
         $allProducts = DhlProduct::getList();

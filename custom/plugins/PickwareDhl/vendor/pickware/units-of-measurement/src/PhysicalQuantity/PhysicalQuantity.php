@@ -22,6 +22,9 @@ trait PhysicalQuantity
         $this->valueInBasicSiUnit = $value * self::getUnitFactor($unit);
     }
 
+    /**
+     * @return array{value: float, unit: string}
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -35,6 +38,9 @@ trait PhysicalQuantity
         return array_key_exists($unit, self::METRIC_UNITS);
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
         return new self((float) ($array['value'] ?? 0.0), $array['unit']);
@@ -51,10 +57,6 @@ trait PhysicalQuantity
             return '0 ' . self::BASIC_SI_UNIT;
         }
 
-        $minAbsLog = null;
-        $bestUnit = null;
-        $bestFactor = null;
-
         // Explanation of the algorithm:
         // The common logarithm (logarithm with base 10) returns the "length" of a number.
         // Examples:
@@ -70,18 +72,13 @@ trait PhysicalQuantity
         // in m: 0.1 m => log(0.1) = -1;
         // Therefore: Choose 1 dm
 
-        foreach (self::UNITS as $unit => $factor) {
-            if (!$this->isMetricUnit($unit)) {
-                continue;
-            }
-            $absLog = abs(log10(abs($this->valueInBasicSiUnit) / $factor) - $significantDigits + 1);
-            if ($minAbsLog === null || $absLog < $minAbsLog) {
-                $bestUnit = $unit;
-                $bestFactor = $factor;
-                $minAbsLog = $absLog;
-            }
-        }
-        $displayValue = $this->valueInBasicSiUnit / $bestFactor;
+        $absLogsByUnit = array_map(
+            fn(float $factor) => abs(log10(abs($this->valueInBasicSiUnit) / $factor) - $significantDigits + 1),
+            self::METRIC_UNITS,
+        );
+        asort($absLogsByUnit);
+        $bestUnit = array_key_first($absLogsByUnit);
+        $displayValue = $this->valueInBasicSiUnit / self::METRIC_UNITS[$bestUnit];
         $decimalDigits = (int) floor($significantDigits - log10($displayValue));
 
         if ($decimalDigits < 0) {
@@ -138,6 +135,11 @@ trait PhysicalQuantity
     public function isEqualTo(self $otherQuantity, self $epsilon): bool
     {
         return abs($this->valueInBasicSiUnit - $otherQuantity->valueInBasicSiUnit) - abs($epsilon->valueInBasicSiUnit) <= PHP_FLOAT_EPSILON;
+    }
+
+    public function isZero(): bool
+    {
+        return abs($this->valueInBasicSiUnit) < PHP_FLOAT_EPSILON;
     }
 
     public function compareTo(self $otherQuantity): int

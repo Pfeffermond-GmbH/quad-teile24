@@ -1,69 +1,62 @@
 {
     "zen-theme-horizon": {
-        "name": "Zenit Theme",
         "general": {
             "updateAvailable": "Update verfügbar",
-            "updateAvailableChildThemeTitle": "Child-Theme Update ({updatePriority})",
-            "updateAvailableChildThemeMessage": "Child-Theme Update auf Version <b>{updateVersion}</b> verfügbar. Dieses Update-Paket ist kumulativ und beinhaltet Fehler-Korrekturen und neue Features in der Theme-Konfiguration. <br><br>Besuche <a href=\"https://themes.zenit.design/#demos\" class=\"btn\" target=\"_blank\" rel=\"noreferrer noopener\">Downloads</a> um die aktuellen Child-Themes kostenlos herunterzuladen. <br><br>Besuche unseren <a href=\"https://childtheme-update.zenit.design\" target=\"_blank\" rel=\"noreferrer noopener\">Update Guide</a> um mehr über Child-Theme Updates zu erfahren.",
-            "updateAvailableChildThemePriority": {
-                "info": "optional",
-                "warning": "erforderlich"
-            },
             "mainMenuItemGeneral": "Theme Horizon",
             "settingsMenuItemDashboard": "Dashboard (Horizon)",
             "settingsMenuItemSettings": "Einstellungen (Horizon)",
+            "menuItemDashboard": "Dashboard",
             "descriptionTextModule": "Themes bearbeiten.",
             "footerText": "made with love by"
         },
-        "sidebar": {
-            "styling": "Styling",
-            "settings": "Einstellungen",
-            "documentation": "Doku & Support",
-            "changelog": "Changelog"
-        },
-        "sales-channel-actions": {
-            "view": "Edit Sales Channel",
-            "edit": "Theme bearbeiten"
-        },
-        "styling": {
-            "title": "Styling",
-            "salesChannel": "Das Theme ist folgenden Verkaufskanälen zugewiesen:",
-            "noSalesChannel": "Das Theme ist noch keinem Verkaufskanal zugewiesen.",
-            "childThemeLabel": "Child / Duplikat"
-        },
-        "settings": {
-            "title": "Einstellungen",
-            "introText": "Neben den Konfigurationen für das Aussehen des Themes (Styling) kannst Du hier noch weitere Konfigurationen und Inhalte (Einstellungen) für Zusatzfunktionen vornehmen.",
-            "config": "Konfiguration",
-            "updateAvailable": "Update verfügbar",
-            "configCustomCss": "Eigener CSS Code",
-            "configCustomJs": "Eigener Javascript Code"
-        },
         "support": {
-            "title": "Support",
-            "introText": "<b>Du hast ein Problem entdeckt?</b><br>Das Theme lässt sich ganz einfach als Ursache überführen oder ausschließen. Wechsel dazu einfach kurz auf das Standard-Theme und prüfe, ob das Problem weiterhin besteht. Konnte das Theme erfolgreich als Ursache identifiziert werden, erstelle ein Ticket über Deinen Shopware Account.",
-            "support": "Support",
-            "docs": "Dokumentation",
-            "faq": "FAQ"
-        },
-        "start": {
-            "title": "Schnellstart",
-            "firstSteps": "Erste Schritte",
-            "demoData": "Demodaten-Import",
-            "sets": "Vorlagen"
-        },
-        "links": {
-            "title": "Nützliche Links",
-            "hint0": "<b>Tipp:</b> Erstelle Dir unter Inhalte > Themes > Theme Horizon im Kontextmenü 'Duplikat erstellen' eine Kopie des Themes um für verschiedene Sales Channels unterschiedliche Einstellungen vornehmen zu können.",
-            "hint1": "<b>Tipp:</b> <strong>[!]</strong> markiert Felder mit Abhängigkeiten. Erfahre beim Hilfe-Tooltip des jeweiligen Feldes mehr über dessen Abhängigkeit. ",
-            "hint2": "<b>Tipp:</b> <strong>[≡]</strong> markiert Felder mit einer weiteren Einstellung in den Kategorien oder Artikeln. Die Einstellung kann dort für jede Kategorie geerbt oder überschrieben werden.",
-            "basics": "Grundkonfiguration",
-            "swThemeDoc": "Shopware Grundlagen",
-            "childTheme": "Child-Theme",
-            "fonts": "Fonts"
+            "docsUrl": "https://themedocs.zenit.design/de"
         },
         "changelog": {
             "title": "Changelog"
+        },
+        "dashboard": {
+            "areas": {
+                "demodata": "Demo-Konfigurationen und Demodaten-Sets importieren.",
+                "backup": "Importieren, Exportieren und Speichern von Konfigurationen.",
+                "childTheme": "Mehr Flexibilität durch personalisierte Child-Themes.",
+                "wizard": "Richte Dein Theme Schritt für Schritt mit Vorschau ein.",
+                "cms": "Gestalte Deine Seiten mit Elementen und Blöcken.",
+                "customizer": "Passe Farben, Typografie und Header an.",
+                "font": "Eigene Schriften hochladen und Google Fonts importieren."
+            },
+            "docs": {
+                "title": "Dokumentation",
+                "text": "Anleitungen, Beispiele und Tipps zum Theme."
+            },
+            "changelog": {
+                "text": "Neuigkeiten und Änderungen des Themes."
+            },
+            "intro": {
+                "title": "Willkommen!",
+                "text": "Dein Dashboard bietet Dir alle wichtigen Einrichtungshilfen, Anleitungen und Schnellzugriffe auf einen Blick."
+            },
+            "sections": {
+                "cms": {
+                    "title": "CMS Bundle",
+                    "text": "67+ Elemente & Blöcke für starke Seiten"
+                },
+                "studio": {
+                    "title": "Studio",
+                    "text": "Alles für die kreative Gestaltung Deines Onlineshops"
+                },
+                "customizer": {
+                    "title": "Customizer",
+                    "text": "Dein Shop, Dein Design"
+                },
+                "tools": {
+                    "title": "Tools",
+                    "text": "Backups, Hilfe & Neuigkeiten"
+                }
+            },
+            "customizer": {
+                "title": "Theme-Konfiguration"
+            }
         }
     }
 }

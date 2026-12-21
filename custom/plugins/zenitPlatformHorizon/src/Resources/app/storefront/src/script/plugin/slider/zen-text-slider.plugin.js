@@ -13,11 +13,6 @@ export default class ZenTextSliderPlugin extends window.PluginBaseClass {
         sliderItem: '.text-slider-item',
 
         /**
-         * text slider item selector
-         */
-        sliderItemEntry: '.item-entry',
-
-        /**
          * animation in class
          */
         animationIn: 'js-animate-in',
@@ -26,18 +21,6 @@ export default class ZenTextSliderPlugin extends window.PluginBaseClass {
          * animation out class
          */
         animationOut: 'js-animate-out',
-
-        /**
-         * ID selector for the collapse toggler target
-         *
-         * @type {String}
-         */
-        collapseTarget: '#topBarCollapse',
-
-        /**
-         * helperclass to get non-collapsed height of a collapsed element
-         */
-        hidden: 'js-hidden',
 
         /**
          * slider interval
@@ -50,54 +33,53 @@ export default class ZenTextSliderPlugin extends window.PluginBaseClass {
 
         this._sliderItems = this.el.querySelector(opts.sliderItems);
         this._sliderItem = this.el.querySelectorAll(opts.sliderItem);
-        this._sliderItemEntry = this.el.querySelectorAll(opts.sliderItemEntry);
         this._counter = 0;
         this._sliderSetTimeout = null;
-        this._sliderSetTimeoutResize = null;
         this._sliderItemPrev = null;
         this._sliderFirstLoad = false;
 
         if (this._sliderItem.length > 0) {
             this._registerEvents();
+            this._loadSlider();
         }
     }
 
     _registerEvents() {
-        const shownEvent = 'shown.bs.collapse';
-        const collapseTarget = document.querySelector(this.options.collapseTarget);
+        const collapse = this.el.closest('.collapse');
 
-        document.fonts.ready.then(() => {
-            this._getHolderDimension();
-            this._loadSlider();
-        });
-
-        // rebuild slider on collapse show event
-        if (!collapseTarget) return;
-        collapseTarget.addEventListener(shownEvent, () => {
-            this._rebuildSlider();
-        });
-
-        window.addEventListener('resize', this._resizeHandler.bind(this));
-        window.addEventListener('orientationchange', this._resizeHandler.bind(this));
-    }
-
-    _getHolderDimension() {
-        const itemsHeight = [];
-        const itemsWidth = [];
-
-        /* ... must be set so that a clientWidth can be determined */
-        this.el.style.flexGrow = "1";
-        this.el.style.height = 'auto';
-        this.el.style.maxWidth = 'none';
-
-        for (let i = 0; i < this._sliderItemEntry.length; i++) {
-            itemsHeight.push(this._sliderItemEntry[i].clientHeight);
-            itemsWidth.push(this._sliderItemEntry[i].clientWidth + 1);
+        if (!collapse) {
+            return;
         }
 
-        this.el.style.height = Math.max.apply(null, itemsHeight) + 'px';
-        this.el.style.maxWidth = Math.max.apply(null, itemsWidth) + 'px';
-        this.el.style.flexGrow = "0";
+        // Animations don't run while the slider is hidden, so the slider pauses
+        // in a collapsed top bar and starts again with the first item on opening.
+        collapse.addEventListener('hide.bs.collapse', (event) => {
+            if (event.target === collapse) {
+                clearTimeout(this._sliderSetTimeout);
+            }
+        });
+
+        collapse.addEventListener('show.bs.collapse', (event) => {
+            if (event.target === collapse) {
+                this._restartSlider();
+            }
+        });
+    }
+
+    _restartSlider() {
+        const opts = this.options;
+
+        clearTimeout(this._sliderSetTimeout);
+
+        this._sliderItem.forEach((item) => {
+            item.classList.remove(opts.animationIn, opts.animationOut);
+        });
+
+        this._counter = 0;
+        this._sliderItemPrev = null;
+        this._sliderFirstLoad = false;
+
+        this._loadSlider();
     }
 
     _loadSlider() {
@@ -105,12 +87,6 @@ export default class ZenTextSliderPlugin extends window.PluginBaseClass {
 
         clearTimeout(this._sliderSetTimeout);
         this._sliderSetTimeout = setTimeout(this._buildSlider.bind(this), this._sliderFirstLoad ? opts.interval : 100);
-    }
-
-    _resizeHandler() {
-        clearTimeout(this._sliderSetTimeout);
-        clearTimeout(this._sliderSetTimeoutResize);
-        this._sliderSetTimeoutResize = setTimeout(this._rebuildSlider.bind(this), 50);
     }
 
     _buildSlider() {
@@ -135,32 +111,5 @@ export default class ZenTextSliderPlugin extends window.PluginBaseClass {
         }
 
         this._loadSlider();
-    }
-
-    _rebuildSlider() {
-        const sliderItems = this._getSliderItems();
-
-        // remove all animation classes before rebuild
-        sliderItems.forEach(sliderItem => {
-            sliderItem.classList.remove(this.options.animationIn);
-            sliderItem.classList.remove(this.options.animationOut);
-        });
-
-        // reset slider index to first item
-        this._counter = 0;
-
-        // get holder height
-        this._getHolderDimension();
-
-        this._buildSlider();
-    }
-
-    /**
-     * Determine list of existing overlays
-     * @returns {NodeListOf<Element>}
-     * @private
-     */
-    _getSliderItems() {
-        return document.querySelectorAll(this.options.sliderItem);
     }
 }

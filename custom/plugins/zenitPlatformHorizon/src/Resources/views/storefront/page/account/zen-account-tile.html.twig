@@ -1,0 +1,15 @@
+{% block zen_page_account_tile %}
+    <a href="{{ href }}"
+       title="{{ label }}"
+       class="list-group-item list-group-item-action account-aside-item account-aside-tile{% if additionalClass %} {{ additionalClass }}{% endif %}">
+        {% sw_icon icon %}
+
+        <span class="account-aside-tile-label">{{ label }}</span>
+
+        {% if showWishlistBadge %}
+            <span class="badge header-wishlist-badge"
+                  data-zen-wishlist-widget="true"
+            ></span>
+        {% endif %}
+    </a>
+{% endblock %}

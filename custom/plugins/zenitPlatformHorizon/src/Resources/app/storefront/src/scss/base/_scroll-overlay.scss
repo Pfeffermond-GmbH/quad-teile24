@@ -7,7 +7,7 @@ body {
     }
 
     &:has(.zen-scroll-overlay) {
-        --#{$zen-prefix}sticky-top: 0;
+        --#{$zen-prefix}sticky-top: 0px;
 
         @include media-breakpoint-up(lg) {
             &.js-top-bar-open,
@@ -23,7 +23,7 @@ body {
         }
 
         // if header is initially sticky, zen-scroll-overlay should have sticky-top height of the header #}
-        &:has(.header-sticky-offset) {
+        &:has(.sticky-header-no-offset) {
             --#{$zen-prefix}sticky-top: calc(var(--#{$zen-prefix}top-bar-height, 0px) + var(--#{$zen-prefix}sticky-header-height, 0px) + var(--#{$zen-prefix}main-navigation-height, 0px));
         }
     }
@@ -32,13 +32,13 @@ body {
 .cms-section:has(.zen-scroll-overlay),
 .cms-section.zen-scroll-overlay {
     position: sticky;
-    top: var(--#{$zen-prefix}sticky-top, 0);
+    top: var(--#{$zen-prefix}sticky-top, 0px);
 
     ~ .cms-section:not(.zen-scroll-overlay):not(:has(.zen-scroll-overlay)) {
         position: relative;
         -webkit-backface-visibility: hidden;
         backface-visibility: hidden;
-        background: if($zen-container-bg != transparent, $zen-container-bg, $body-bg);
+        background: $body-bg;
         transform: translateZ(0);
     }
 }

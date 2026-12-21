@@ -4,7 +4,8 @@
 const partstream = { wait: '#ariPartStream' };
 
 export const pages = [
-    { name: 'startseite', path: '/' },
+    // "Neue Artikel": order of equally ranked products varies between requests without HTTP cache
+    { name: 'startseite', path: '/', mask: ['.cms-element-product-slider'] },
     { name: 'ersatzteile', path: '/ersatzteile', ...partstream },
     { name: 'ersatzteile-kymco', path: '/ersatzteile/kymco?aribrand=KYG&arilangcode=de', ...partstream },
     { name: 'ersatzteile-yamaha', path: '/ersatzteile/yamaha?aribrand=YAM&arilangcode=de', ...partstream },

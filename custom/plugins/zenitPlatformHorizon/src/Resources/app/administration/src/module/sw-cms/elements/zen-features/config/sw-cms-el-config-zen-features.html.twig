@@ -3,140 +3,143 @@
 
         {% block sw_cms_element_zen_features_config_tabs %}
             <mt-tabs
-                position-identifier="sw-cms-element-config-features"
-                class="sw-cms-el-config-zen-features__tabs"
-                :items="tabItems"
-                :default-item="defaultTabItem"
-                @new-item-active="setActiveTabItem"
+                    position-identifier="sw-cms-element-config-zen-features"
+                    class="sw-cms-el-config-zen-features__tabs"
+                    :items="tabItems"
+                    :default-item="defaultTabItem"
+                    @new-item-active="setActiveTabItem"
             />
 
             {% block sw_cms_element_zen_features_config_content %}
                 <sw-container
-                    v-if="activeTabItem === 'content'"
-                    class="sw-cms-el-config-zen-features__tab-content zen-tabs-content"
+                        v-if="activeTabItem === 'content'"
+                        class="sw-cms-el-config-zen-features__tab-content zen-tabs-content"
                 >
-                    {% block sw_cms_element_zen_features_config_content_icons_preview %}
-                        <mt-banner
-                            variant="info"
-                            class="sw-cms-el-config-zen-features__info"
+                    {% block sw_cms_element_zen_features_config_content_features %}
+                        <template
+                            v-for="index in featureIndexes"
+                            :key="index"
                         >
-                            {{ $t('sw-cms.elements.zenFeatures.config.content.iconsPreview') }}
-                            <a href="https://horizon-cms-element-features-icons.zenit.design" class="zen-theme-horizon-settings-item sw-settings-item" target="_blank" rel="noopener">
-                                {{ $t('sw-cms.elements.zenFeatures.config.content.iconsPreviewLinkText') }}
-                            </a>
-                        </mt-banner>
+                            <div class="sw-cms-el-config-zen-features__item">
+                                {% block sw_cms_element_zen_features_config_content_header %}
+                                    <div class="sw-cms-el-config-zen-features__item-header">
+                                        <h3>{{ $t('sw-cms.elements.zenFeatures.config.content.headline.feature') }} {{ index }}</h3>
+
+                                        <div class="sw-cms-el-config-zen-features__item-actions">
+                                            <mt-button
+                                                variant="secondary"
+                                                size="small"
+                                                square
+                                                :disabled="index === 1"
+                                                :aria-label="$t('sw-cms.elements.zenFeatures.config.content.label.moveUp')"
+                                                v-tooltip="{ message: $t('sw-cms.elements.zenFeatures.config.content.label.moveUp') }"
+                                                @click="onMoveFeature(index, -1)"
+                                            >
+                                                <mt-icon name="regular-chevron-up" size="12px"/>
+                                            </mt-button>
+
+                                            <mt-button
+                                                variant="secondary"
+                                                size="small"
+                                                square
+                                                :disabled="index === featureIndexes.length"
+                                                :aria-label="$t('sw-cms.elements.zenFeatures.config.content.label.moveDown')"
+                                                v-tooltip="{ message: $t('sw-cms.elements.zenFeatures.config.content.label.moveDown') }"
+                                                @click="onMoveFeature(index, 1)"
+                                            >
+                                                <mt-icon name="regular-chevron-down" size="12px"/>
+                                            </mt-button>
+
+                                            <mt-button
+                                                variant="critical"
+                                                size="small"
+                                                square
+                                                :disabled="featureIndexes.length === 1"
+                                                :aria-label="$t('sw-cms.elements.zenFeatures.config.content.label.removeItem')"
+                                                v-tooltip="{ message: $t('sw-cms.elements.zenFeatures.config.content.label.removeItem') }"
+                                                @click="onRemoveFeature(index)"
+                                            >
+                                                <mt-icon name="regular-trash" size="12px"/>
+                                            </mt-button>
+                                        </div>
+                                    </div>
+                                {% endblock %}
+
+                                <div class="sw-cms-el-config-zen-features__content-option">
+                                    {% block sw_cms_element_zen_features_config_content_icon %}
+                                        <sw-cms-zen-inherit-wrapper
+                                            :field="'feature' + index + 'Icon'"
+                                            :element="element"
+                                            :label="$t('sw-cms.elements.zenFeatures.config.content.icon.label')"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-select
+                                                    v-model="element.config['feature' + index + 'Icon'].value"
+                                                    class="sw-cms-el-config-zen-features__icon-select"
+                                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenFeatures.config.content.icon.label')"
+                                                    :options="featureIconOptions"
+                                                    hideClearableButton
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                >
+                                                    <template #prefix>
+                                                        <span
+                                                            class="sw-cms-el-config-zen-features__icon"
+                                                            v-html="getIconSVG(element.config['feature' + index + 'Icon'].value)"
+                                                        ></span>
+                                                    </template>
+
+                                                    <template #result-label-property="{ item: iconOption }">
+                                                        <span class="sw-cms-el-config-zen-features__icon-option">
+                                                            <span
+                                                                class="sw-cms-el-config-zen-features__icon"
+                                                                v-html="getIconSVG(iconOption.value)"
+                                                            ></span>
+                                                            {{ iconOption.label }}
+                                                        </span>
+                                                    </template>
+
+                                                </mt-select>
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+                                    {% endblock %}
+
+                                    {% block sw_cms_element_zen_features_config_content_label %}
+                                        <sw-cms-zen-inherit-wrapper
+                                            :field="'feature' + index"
+                                            :element="element"
+                                            :label="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config['feature' + index].value"
+                                                    class="sw-cms-el-config-zen-features__title-input"
+                                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenFeatures.config.content.input.label')"
+                                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+                                    {% endblock %}
+                                </div>
+                            </div>
+                        </template>
                     {% endblock %}
 
-                    {% block sw_cms_element_zen_features_config_content_feature1 %}
-                        <h3>{{ $t('sw-cms.elements.zenFeatures.config.content.headline.feature1') }}</h3>
-                        <div class="sw-cms-el-config-zen-features__content-option">
-                            {% block sw_cms_element_zen_features_config_content_icon1 %}
-                                <mt-select
-                                    v-model="element.config.feature1Icon.value"
-                                    class="sw-cms-el-config-zen-features__icon-1"
-                                    :label="$t('sw-cms.elements.zenFeatures.config.content.icon.label')"
-                                    :options="featureIconOptions"
-                                    hideClearableButton
-                                />
-                            {% endblock %}
-
-                            {% block sw_cms_element_zen_features_config_content_icon_preview1 %}
-                                <div class="sw-cms-el-config-zen-features__icon" v-html="getIconSVG(element.config.feature1Icon.value)"></div>
-                            {% endblock %}
-
-                            {% block sw_cms_element_zen_features_config_content_label1 %}
-                                <mt-text-field
-                                    v-model="element.config.feature1.value"
-                                    class="sw-cms-el-config-zen-features__title-input"
-                                    :label="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
-                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
-                                />
-                            {% endblock %}
-                        </div>
-                    {% endblock %}
-
-                    {% block sw_cms_element_zen_features_config_content_feature2 %}
-                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenFeatures.config.content.headline.feature2') }}</h3>
-                        <div class="sw-cms-el-config-zen-features__content-option">
-                            {% block sw_cms_element_zen_features_config_content_icon2 %}
-                                <mt-select
-                                    v-model="element.config.feature2Icon.value"
-                                    class="sw-cms-el-config-zen-features__icon-2"
-                                    :label="$t('sw-cms.elements.zenFeatures.config.content.icon.label')"
-                                    :options="featureIconOptions"
-                                    hideClearableButton
-                                />
-                            {% endblock %}
-
-                            {% block sw_cms_element_zen_features_config_content_icon_preview2 %}
-                                <div class="sw-cms-el-config-zen-features__icon" v-html="getIconSVG(element.config.feature2Icon.value)"></div>
-                            {% endblock %}
-
-                            {% block sw_cms_element_zen_features_config_content_label2 %}
-                                <mt-text-field
-                                    v-model="element.config.feature2.value"
-                                    class="sw-cms-el-config-zen-features__title-input"
-                                    :label="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
-                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
-                                />
-                            {% endblock %}
-                        </div>
-                    {% endblock %}
-
-                    {% block sw_cms_element_zen_features_config_content_feature3 %}
-                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenFeatures.config.content.headline.feature3') }}</h3>
-                        <div class="sw-cms-el-config-zen-features__content-option">
-                            {% block sw_cms_element_zen_features_config_content_icon3 %}
-                                <mt-select
-                                    v-model="element.config.feature3Icon.value"
-                                    class="sw-cms-el-config-zen-features__icon-3"
-                                    :label="$t('sw-cms.elements.zenFeatures.config.content.icon.label')"
-                                    :options="featureIconOptions"
-                                    hideClearableButton
-                                />
-                            {% endblock %}
-
-                            {% block sw_cms_element_zen_features_config_content_icon_preview3 %}
-                                <div class="sw-cms-el-config-zen-features__icon" v-html="getIconSVG(element.config.feature3Icon.value)"></div>
-                            {% endblock %}
-
-                            {% block sw_cms_element_zen_features_config_content_label3 %}
-                                <mt-text-field
-                                    v-model="element.config.feature3.value"
-                                    class="sw-cms-el-config-zen-features__title-input"
-                                    :label="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
-                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
-                                />
-                            {% endblock %}
-                        </div>
-                    {% endblock %}
-
-                    {% block sw_cms_element_zen_features_config_content_feature4 %}
-                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenFeatures.config.content.headline.feature4') }}</h3>
-                        <div class="sw-cms-el-config-zen-features__content-option">
-                            {% block sw_cms_element_zen_features_config_content_icon4 %}
-                                <mt-select
-                                    v-model="element.config.feature4Icon.value"
-                                    class="sw-cms-el-config-zen-features__icon-4"
-                                    :label="$t('sw-cms.elements.zenFeatures.config.content.icon.label')"
-                                    :options="featureIconOptions"
-                                    hideClearableButton
-                                />
-                            {% endblock %}
-
-                            {% block sw_cms_element_zen_features_config_content_icon_preview4 %}
-                                <div class="sw-cms-el-config-zen-features__icon" v-html="getIconSVG(element.config.feature4Icon.value)"></div>
-                            {% endblock %}
-
-                            {% block sw_cms_element_zen_features_config_content_label4 %}
-                                <mt-text-field
-                                    v-model="element.config.feature4.value"
-                                    class="sw-cms-el-config-zen-features__title-input"
-                                    :label="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
-                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.content.input.label')"
-                                />
-                            {% endblock %}
-                        </div>
+                    {% block sw_cms_element_zen_features_config_content_add_item %}
+                        <mt-button
+                            variant="secondary"
+                            size="small"
+                            class="sw-cms-el-config-zen-features__add-item"
+                            :disabled="featureIndexes.length >= maxFeatures"
+                            @click="onAddFeature"
+                        >
+                            <mt-icon name="regular-plus" size="12px"/>
+                            {{ $t('sw-cms.elements.zenFeatures.config.content.label.addItem') }}
+                        </mt-button>
                     {% endblock %}
 
                 </sw-container>
@@ -144,30 +147,52 @@
 
             {% block sw_cms_element_zen_features_config_settings %}
                 <sw-container
-                    v-if="activeTabItem === 'settings'"
-                    class="sw-cms-el-config-zen-features__tab-settings zen-tabs-content"
+                        v-if="activeTabItem === 'settings'"
+                        class="sw-cms-el-config-zen-features__tab-settings zen-tabs-content"
                 >
                     {% block sw_cms_element_zen_features_config_settings_basic_settings %}
                         <h3>{{ $t('sw-cms.elements.zenFeatures.config.settings.headline.appearance') }}</h3>
                         <div class="sw-cms-el-config-zen-features__font sw-cms-el-config-zen-features__setting-option">
                             {% block sw_cms_element_zen_features_config_settings_appearance %}
-                                <mt-select
-                                    v-model="element.config.appearance.value"
-                                    class="sw-cms-el-config-zen-features__appearance"
+                                <sw-cms-zen-inherit-wrapper
+                                    field="appearance"
+                                    :element="element"
                                     :label="$t('sw-cms.elements.zenFeatures.config.settings.label.appearance')"
-                                    :options="appearanceOptions"
-                                    hideClearableButton
-                                />
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                            v-model="element.config.appearance.value"
+                                            class="sw-cms-el-config-zen-features__appearance"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenFeatures.config.settings.label.appearance')"
+                                            :options="appearanceOptions"
+                                            hideClearableButton
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
                             {% endblock %}
 
                             {% block sw_cms_element_zen_features_config_settings_text_align %}
-                                <mt-select
-                                    v-model="element.config.alignment.value"
-                                    class="sw-cms-el-config-zen-features__alignment"
+                                <sw-cms-zen-inherit-wrapper
+                                    field="alignment"
+                                    :element="element"
                                     :label="$t('sw-cms.elements.zenFeatures.config.settings.label.alignment')"
-                                    :options="alignmentOptions"
-                                    hideClearableButton
-                                />
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                            v-model="element.config.alignment.value"
+                                            class="sw-cms-el-config-zen-features__alignment"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenFeatures.config.settings.label.alignment')"
+                                            :options="alignmentOptions"
+                                            hideClearableButton
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
                             {% endblock %}
                         </div>
                     {% endblock %}
@@ -176,86 +201,175 @@
                         <h3>{{ $t('sw-cms.elements.zenFeatures.config.settings.headline.typography') }}</h3>
                         <div class="sw-cms-el-config-zen-features__font sw-cms-el-config-zen-features__setting-option">
                             {% block sw_cms_element_zen_features_config_settings_font_family %}
-                                <mt-select
-                                    v-model="element.config.fontFamily.value"
-                                    class="sw-cms-el-config-zen-features__font-family"
+                                <sw-cms-zen-inherit-wrapper
+                                    field="fontFamily"
+                                    :element="element"
                                     :label="$t('sw-cms.elements.zenFeatures.config.settings.label.fontFamily')"
-                                    :options="fontFamilyOptions"
-                                    hideClearableButton
-                                />
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                            v-model="element.config.fontFamily.value"
+                                            class="sw-cms-el-config-zen-features__font-family"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenFeatures.config.settings.label.fontFamily')"
+                                            :options="fontFamilyOptions"
+                                            hideClearableButton
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
                             {% endblock %}
 
                             {% block sw_cms_element_zen_features_config_settings_font_weight %}
-                                <mt-select
-                                    v-model="element.config.fontWeight.value"
-                                    class="sw-cms-el-config-zen-features__font-weight"
+                                <sw-cms-zen-inherit-wrapper
+                                    field="fontWeight"
+                                    :element="element"
                                     :label="$t('sw-cms.elements.zenFeatures.config.settings.label.fontWeight')"
-                                    :options="fontWeightOptions"
-                                    hideClearableButton
-                                />
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                            v-model="element.config.fontWeight.value"
+                                            class="sw-cms-el-config-zen-features__font-weight"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenFeatures.config.settings.label.fontWeight')"
+                                            :options="fontWeightOptions"
+                                            hideClearableButton
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
                             {% endblock %}
                         </div>
 
                         <div class="sw-cms-el-config-zen-features__font sw-cms-el-config-zen-features__setting-option">
                             {% block sw_cms_element_zen_features_config_settings_font_size %}
-                                <mt-text-field
-                                    v-model="element.config.fontSize.value"
+                                <sw-cms-zen-inherit-wrapper
+                                    field="fontSize"
+                                    :element="element"
                                     :label="$t('sw-cms.elements.zenFeatures.config.settings.label.fontSize')"
-                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.settings.label.fontSize')"
-                                />
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-text-field
+                                            v-model="element.config.fontSize.value"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenFeatures.config.settings.label.fontSize')"
+                                            :placeholder="$t('sw-cms.elements.zenFeatures.config.settings.label.fontSize')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
                             {% endblock %}
 
                             {% block sw_cms_element_zen_features_config_settings_text_color %}
-                                <mt-colorpicker
-                                    v-model="element.config.textColor.value"
+                                <sw-cms-zen-inherit-wrapper
+                                    field="textColor"
+                                    :element="element"
                                     :label="$t('sw-cms.elements.zenFeatures.config.settings.label.textColor')"
-                                    :z-index="1001"
-                                    :alpha="false"
-                                />
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-colorpicker
+                                            v-model="element.config.textColor.value"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenFeatures.config.settings.label.textColor')"
+                                            :z-index="1001"
+                                            :alpha="false"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
                             {% endblock %}
                         </div>
 
                         {% block sw_cms_element_zen_features_config_settings_font_align %}
-                            <mt-select
-                                v-model="element.config.textAlignment.value"
-                                class="sw-cms-el-config-zen-features__font-alignment"
+                            <sw-cms-zen-inherit-wrapper
+                                field="textAlignment"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenFeatures.config.settings.label.textAlignment')"
-                                :options="textAlignmentOptions"
-                                hideClearableButton
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.textAlignment.value"
+                                        class="sw-cms-el-config-zen-features__font-alignment"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenFeatures.config.settings.label.textAlignment')"
+                                        :options="textAlignmentOptions"
+                                        hideClearableButton
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
                     {% endblock %}
 
                     {% block sw_cms_element_zen_features_config_settings_icon %}
-                    <h3>{{ $t('sw-cms.elements.zenFeatures.config.settings.headline.icon') }}</h3>
-                    <div class="sw-cms-el-config-zen-features__font sw-cms-el-config-zen-features__setting-option">
-                        {% block sw_cms_element_zen_features_config_settings_icon_size %}
-                            <mt-text-field
-                                v-model="element.config.iconSize.value"
-                                :label="$t('sw-cms.elements.zenFeatures.config.settings.label.iconSize')"
-                                :placeholder="$t('sw-cms.elements.zenFeatures.config.settings.label.iconSize')"
-                            />
-                        {% endblock %}
+                        <h3>{{ $t('sw-cms.elements.zenFeatures.config.settings.headline.icon') }}</h3>
+                        <div class="sw-cms-el-config-zen-features__font sw-cms-el-config-zen-features__setting-option">
+                            {% block sw_cms_element_zen_features_config_settings_icon_size %}
+                                <sw-cms-zen-inherit-wrapper
+                                    field="iconSize"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.settings.label.iconSize')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-text-field
+                                            v-model="element.config.iconSize.value"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenFeatures.config.settings.label.iconSize')"
+                                            :placeholder="$t('sw-cms.elements.zenFeatures.config.settings.label.iconSize')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
 
-                        {% block sw_cms_element_zen_features_config_settings_icon_color %}
-                            <mt-colorpicker
-                                v-model="element.config.iconColor.value"
-                                :label="$t('sw-cms.elements.zenFeatures.config.settings.label.iconColor')"
-                                :z-index="1001"
-                                :alpha="false"
-                            />
-                        {% endblock %}
-                    </div>
+                            {% block sw_cms_element_zen_features_config_settings_icon_color %}
+                                <sw-cms-zen-inherit-wrapper
+                                    field="iconColor"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.zenFeatures.config.settings.label.iconColor')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-colorpicker
+                                            v-model="element.config.iconColor.value"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenFeatures.config.settings.label.iconColor')"
+                                            :z-index="1001"
+                                            :alpha="false"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+                        </div>
                     {% endblock %}
 
                     {% block sw_cms_element_zen_features_config_settings_css_classes %}
                         <h3 class="has-border-top">{{ $t('sw-cms.elements.zenFeatures.config.settings.headline.customClasses') }}</h3>
-                        <mt-text-field
-                            v-model="element.config.customClasses.value"
+
+                        <sw-cms-zen-inherit-wrapper
+                            field="customClasses"
+                            :element="element"
                             :label="$t('sw-cms.elements.zenFeatures.config.settings.label.customClasses')"
-                            :placeholder="$t('sw-cms.elements.zenFeatures.config.settings.placeholder.customClasses')"
-                            :help-text="$t('sw-cms.elements.zenFeatures.config.settings.label.customClassesHelpText')"
-                        />
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                    v-model="element.config.customClasses.value"
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenFeatures.config.settings.label.customClasses')"
+                                    :placeholder="$t('sw-cms.elements.zenFeatures.config.settings.placeholder.customClasses')"
+                                    :help-text="$t('sw-cms.elements.zenFeatures.config.settings.label.customClassesHelpText')"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
                     {% endblock %}
                 </sw-container>
             {% endblock %}

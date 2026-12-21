@@ -2,6 +2,10 @@
     "sw-cms": {
         "blocks": {
             "zenGrids": {
+                "zen-grid-dynamic": {
+                    "label": "Flexible grid",
+                    "previewHint": "Rows and columns freely adjustable"
+                },
                 "zen-grid-12": {
                     "label": "One column"
                 },

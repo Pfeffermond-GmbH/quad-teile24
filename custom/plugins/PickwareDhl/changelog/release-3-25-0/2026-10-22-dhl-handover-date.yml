@@ -1,0 +1,11 @@
+id: 8f2dff4d09a64d11aa0061a7bc0cb64e
+version_upgrade: minor
+title:
+  de: Einlieferungsdatum für DHL-Versandetiketten
+  en: Handover date for DHL shipping labels
+message:
+  de: Beim Erstellen von DHL-Versandetiketten lässt sich das Einlieferungsdatum angeben, an dem das Paket an DHL übergeben wird.
+  en: When creating DHL shipping labels, the handover date on which the parcel is handed over to DHL can be specified.
+modules:
+  - shipping-labels
+  - dhl

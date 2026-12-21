@@ -1,0 +1,21 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 4.216.1
+released-at: '2026-12-02'
+entries:
+  - id: 5d4ee4e148024136b7152392f4d96552
+    version_upgrade: patch
+    message:
+      de: Texte mit Emoji oder fett dargestellten Sonderbuchstaben werden in Dokumenten nicht mehr als Kästchen gedruckt, die Emoji entfallen dabei.
+      en: Texts with emoji or special bold letters are no longer printed as boxes in documents; the emoji are omitted.
+    modules:
+      - documents
+  - id: 29245dd875bc4c4ea2c7303d034052f1
+    version_upgrade: patch
+    message:
+      de: Mehrere Versanddokumente lassen sich jetzt auch gemeinsam drucken, wenn eine Handelsrechnung von FedEx darunter ist.
+      en: Several shipping documents can now also be printed together when one of them is a FedEx commercial invoice.
+    modules:
+      - shipping-labels
+      - customs
+      - fedex

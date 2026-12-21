@@ -11,9 +11,10 @@ declare(strict_types=1);
 
 namespace Pickware\PickwareDhl\Config;
 
-use Pickware\ApiErrorHandlingBundle\JsonApiErrorTranslating\LocalizableJsonApiError;
 use Pickware\HttpUtils\JsonApi\JsonApiErrorLinks;
 use Pickware\HttpUtils\JsonApi\JsonApiLinkObject;
+use Pickware\HttpUtils\JsonApi\LocalizableJsonApiError;
+use Pickware\ShippingBundle\CarrierConfiguration\Description\TranslatedText;
 use Pickware\ShippingBundle\Config\ConfigException;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
@@ -23,22 +24,22 @@ class DhlConfigException extends ConfigException
     public const ERROR_CODE_NAMESPACE = 'PICKWARE_DHL__SHIPPING__CONFIG__';
     public const ERROR_CODE_UNSUPPORTED_RETURN_RECEIVER = self::ERROR_CODE_NAMESPACE . 'UNSUPPORTED_RETURN_RECEIVER';
 
-    public static function unsupportedReturnReceiver(string $returnReceiverId): self
+    public static function unsupportedReturnReceiver(TranslatedText $countryName): self
     {
         return new self(new LocalizableJsonApiError([
             'code' => self::ERROR_CODE_UNSUPPORTED_RETURN_RECEIVER,
             'title' => [
-                'de' => 'Retourenempfänger wird nicht unterstützt',
-                'en' => 'Unsupported return receiver',
+                'de' => 'Land für Retouren nicht unterstützt',
+                'en' => 'Country not supported for returns',
             ],
             'detail' => [
                 'de' => sprintf(
-                    'Das Erstellen von Retourenetiketten durch DHL Retoure International wird für das ausgewählte Land (%s) aktuell nicht unterstützt.',
-                    mb_strtoupper($returnReceiverId),
+                    'DHL Retoure International unterstützt keine Retourenetiketten aus dem Land %s.',
+                    $countryName->getGerman(),
                 ),
                 'en' => sprintf(
-                    'Creating return labels for the selected country (%s) is currently not supported by DHL Retoure International.',
-                    mb_strtoupper($returnReceiverId),
+                    'DHL Retoure International does not support return labels from the country %s.',
+                    $countryName->getEnglish(),
                 ),
             ],
             'links' => [
@@ -56,6 +57,23 @@ class DhlConfigException extends ConfigException
                         hreflang: 'en-GB',
                     ),
                 ),
+            ],
+            'meta' => [
+                'configDomain' => self::ERROR_CODE_NAMESPACE,
+            ],
+        ]));
+    }
+
+    public static function unknownReturnShipmentSenderCountry(): self
+    {
+        return new self(new LocalizableJsonApiError([
+            'title' => [
+                'de' => 'Land der Absenderadresse unbekannt',
+                'en' => 'Unknown country of the sender address',
+            ],
+            'detail' => [
+                'de' => 'Die Absenderadresse der Retoure hat kein gültiges Land.',
+                'en' => 'The sender address of the return has no valid country.',
             ],
             'meta' => [
                 'configDomain' => self::ERROR_CODE_NAMESPACE,

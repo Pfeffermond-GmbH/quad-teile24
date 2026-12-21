@@ -3,13 +3,19 @@ declare(strict_types=1);
 
 namespace zenit\PlatformHorizon\Subscriber;
 
+use zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService;
 use Shopware\Core\Content\Product\Events\ProductSearchCriteriaEvent;
 use Shopware\Core\Content\Product\Events\ProductSuggestCriteriaEvent;
-use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsAnyFilter;
+use Shopware\Core\Framework\Uuid\Uuid;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 final class SearchCategoryFilterSubscriber implements EventSubscriberInterface
 {
+    public function __construct(
+        private readonly ZenThemeEnvironmentHelperService $zenThemeEnvironmentHelperService
+    ){}
+
     public static function getSubscribedEvents(): array
     {
         return [
@@ -30,6 +36,10 @@ final class SearchCategoryFilterSubscriber implements EventSubscriberInterface
 
     private function applyCategoryFilter($event): void
     {
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned()) {
+            return;
+        }
+
         $request = $event->getRequest();
         $criteria = $event->getCriteria();
 
@@ -39,8 +49,15 @@ final class SearchCategoryFilterSubscriber implements EventSubscriberInterface
             return;
         }
 
-        // normalize to array
-        $cat = is_array($raw) ? $raw : [$raw];
+        // normalize to array and drop everything that is not a valid uuid (nested arrays, garbage)
+        $cat = array_values(array_filter(
+            is_array($raw) ? $raw : [$raw],
+            static fn ($id): bool => is_string($id) && Uuid::isValid($id)
+        ));
+
+        if ($cat === []) {
+            return;
+        }
 
         $criteria->addFilter(new EqualsAnyFilter('product.categoryTree', $cat));
     }

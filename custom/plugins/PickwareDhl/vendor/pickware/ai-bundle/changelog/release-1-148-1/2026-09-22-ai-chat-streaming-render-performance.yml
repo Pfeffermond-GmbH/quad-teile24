@@ -1,0 +1,9 @@
+id: f4b80e0d387e448dbc85fb4e1a9c14fa
+version_upgrade: patch
+message:
+  de: Lange Antworten von Pickware AI, etwa Tabellen mit vielen Zeilen, werden während der Ausgabe nicht mehr zunehmend langsamer angezeigt.
+  en: Long Pickware AI answers, such as tables with many rows, no longer appear increasingly slowly while they are written.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/16623

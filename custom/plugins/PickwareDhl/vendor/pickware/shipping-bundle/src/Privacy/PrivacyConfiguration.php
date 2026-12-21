@@ -26,6 +26,9 @@ class PrivacyConfiguration implements JsonSerializable
         $this->isPhoneTransferAllowed = $isPhoneTransferAllowed ?? true;
     }
 
+    /**
+     * @param array{emailTransferPolicy?: string, isPhoneTransferAllowed?: bool} $array
+     */
     public static function fromArray(array $array): self
     {
         return new self(
@@ -44,6 +47,9 @@ class PrivacyConfiguration implements JsonSerializable
         return $this->isPhoneTransferAllowed;
     }
 
+    /**
+     * @return array{emailTransferPolicy: DataTransferPolicy, isPhoneTransferAllowed: bool}
+     */
     public function jsonSerialize(): array
     {
         return [

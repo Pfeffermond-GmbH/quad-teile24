@@ -33,7 +33,7 @@ Shopware.Service('cmsService').registerCmsBlock({
                                 url: null,
                                 newTab: false,
                                 mediaId: null,
-                                fileName: 'zenitplatformhorizon/static/img/cms/preview_two_large.webp',
+                                fileName: 'zenitplatformhorizon/static/img/cms/preview-large-2.webp',
                                 mediaUrl: null,
                                 text: null,
                                 color: '#ffffff',

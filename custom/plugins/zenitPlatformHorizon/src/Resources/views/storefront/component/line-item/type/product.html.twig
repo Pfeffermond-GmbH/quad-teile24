@@ -17,3 +17,23 @@
         {{ parent() }}
     {% endif %}
 {% endblock %}
+
+{# shopware-block: 050e382ba0dbe6171caab2d8775b8715c129276a8988c0e515da4aa4ba279f02@v6.7.16.0 #}
+{% block component_line_item_type_product_image_inner %}
+    {{ parent() }}
+
+    {# ... @zenit - add quantity badge #}
+    {% if displayMode == 'order' or (displayMode == 'offcanvas' and showQuantitySelect is defined and not showQuantitySelect) %}
+        <span class="badge rounded-pill zen-line-item-quantity-badge">
+            <span class="visually-hidden">{{ 'checkout.cartHeaderQuantity'|trans|sw_sanitize }}</span>
+            {{ lineItem.quantity }}
+        </span>
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: 0012199a8b6ce825473c67e3726d7fb0f3b86b20602a057cc520d122e25bf408@v6.7.16.0 #}
+{% block component_line_item_type_product_wishlist %}
+    {% if theme_config('zen-cart-wishlist') %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

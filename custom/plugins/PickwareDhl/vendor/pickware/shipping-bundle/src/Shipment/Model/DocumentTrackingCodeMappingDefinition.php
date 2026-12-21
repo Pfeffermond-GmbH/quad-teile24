@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Shipment\Model;
 
+use Pickware\BusinessDomainBundle\BusinessDomain;
+use Pickware\BusinessDomainBundle\Domain;
 use Pickware\DocumentBundle\Document\Model\DocumentDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\FkField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\PrimaryKey;
@@ -19,11 +21,14 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\ManyToOneAssociationField
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\MappingEntityDefinition;
 
+#[BusinessDomain(Domain::Shipping)]
 class DocumentTrackingCodeMappingDefinition extends MappingEntityDefinition
 {
+    public const ENTITY_NAME = 'pickware_shipping_document_tracking_code_mapping';
+
     public function getEntityName(): string
     {
-        return 'pickware_shipping_document_tracking_code_mapping';
+        return self::ENTITY_NAME;
     }
 
     protected function defineFields(): FieldCollection

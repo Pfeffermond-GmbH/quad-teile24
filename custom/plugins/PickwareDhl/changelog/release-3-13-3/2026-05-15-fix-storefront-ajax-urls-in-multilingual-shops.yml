@@ -1,0 +1,10 @@
+id: 7ad01bc0a0874294b8c48e3202747492
+version_upgrade: patch
+message:
+  de: DHL Wunschzustellung und Paketshop-Suche funktionieren jetzt zuverlässiger in mehrsprachigen Shops.
+  en: DHL preferred delivery and location finder now work more reliably in multilingual shops.
+modules:
+  - shipping-labels
+  - dhl
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/13590

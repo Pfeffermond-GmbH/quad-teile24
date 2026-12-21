@@ -1,0 +1,34 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.17.0
+released-at: '2026-07-29'
+entries:
+  - id: abde7e1d0dd54fb48b0f16f338a892ba
+    version_upgrade: minor
+    title:
+      de: Zolltarifnummern pro Zielland
+      en: Customs tariff numbers per destination country
+    message:
+      de: Zolltarifnummern können jetzt pro Zielland hinterlegt werden, einzeln am Produkt oder per Mehrfachänderung. Beim Erstellen von Sendungen wird die Zolltarifnummer passend zum Zielland der Sendung ermittelt, mit der Standard-Zolltarifnummer als Rückfallwert.
+      en: Customs tariff numbers can now be maintained per destination country, either on the individual product or via bulk edit. When creating shipments, the customs tariff number matching the destination country of the shipment is used, with the default customs tariff number as fallback.
+    modules:
+      - shipping-labels
+      - customs
+  - id: 8ef728adffbe45fd9fb79c9126463284
+    version_upgrade: minor
+    title:
+      de: AI Chat liest und setzt Listenfilter
+      en: AI chat reads and writes list filters
+    message:
+      de: Der Pickware AI Chat kann jetzt den Filter einer geöffneten Administrations-Liste lesen und schreiben.
+      en: The Pickware AI chat can now read and write the filter of an open administration list.
+    modules:
+      - pickware-ai
+  - id: e6aec7398e484822811c431dd2a8b815
+    version_upgrade: patch
+    message:
+      de: Fehlermeldungen der DHL Parcel API werden jetzt auch angezeigt, wenn DHL die Fehlerbeschreibung verschachtelt in einem `status`-Objekt zurückgibt (z. B. bei ungültigen Druckeinstellungen), statt nur eine allgemeine Fehlermeldung anzuzeigen.
+      en: Error messages from the DHL Parcel API are now shown even when DHL nests the error detail inside a `status` object (e.g. for invalid print settings errors), instead of only showing a generic error message.
+    modules:
+      - shipping-labels
+      - dhl

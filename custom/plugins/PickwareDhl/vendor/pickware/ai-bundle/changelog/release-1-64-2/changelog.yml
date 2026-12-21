@@ -1,0 +1,12 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.64.2
+released-at: '2026-06-01'
+entries:
+  - id: c3feebb0222f4d7ba06a63861cf9659d
+    version_upgrade: patch
+    message:
+      de: Der Pickware MCP-Server funktioniert jetzt zusammen mit dem MCP-Server von Shopware.
+      en: The Pickware MCP server now works alongside the Shopware MCP server.
+    modules:
+      - pickware-ai

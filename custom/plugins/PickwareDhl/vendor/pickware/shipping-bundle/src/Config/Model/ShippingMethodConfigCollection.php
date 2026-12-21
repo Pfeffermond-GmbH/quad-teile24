@@ -14,12 +14,6 @@ namespace Pickware\ShippingBundle\Config\Model;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 
 /**
- * @method void             add(ShippingMethodConfigEntity $entity)
- * @method void             set(string $key, ShippingMethodConfigEntity $entity)
- * @method ShippingMethodConfigEntity[]    getIterator()
- * @method ShippingMethodConfigEntity[]    getElements()
- * @method ShippingMethodConfigEntity|null get(string $key)
- * @method ShippingMethodConfigEntity|null first()
- * @method ShippingMethodConfigEntity|null last()
+ * @extends EntityCollection<ShippingMethodConfigEntity>
  */
 class ShippingMethodConfigCollection extends EntityCollection {}

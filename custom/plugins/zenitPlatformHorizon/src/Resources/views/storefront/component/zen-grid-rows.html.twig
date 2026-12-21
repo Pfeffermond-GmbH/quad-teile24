@@ -1,0 +1,95 @@
+{% block zen_grid_rows %}
+    {% set renderedRows = 0 %}
+
+    {% for row in rows is iterable ? rows : [] %}
+        {% if row.id is defined and row.id matches '/^[a-z0-9]+$/' and row.columns is defined and row.columns is iterable %}
+            {# ... @zenit - start every row in a new line #}
+            {% if renderedRows > 0 %}
+                <div class="zen-grid-row-break" aria-hidden="true"></div>
+            {% endif %}
+            {% set renderedRows = renderedRows + 1 %}
+
+            {# ... @zenit - columns with a width per tier, same tiers as getDeviceTier() in the administration #}
+            {% for column in row.columns %}
+                {% if column.id is defined and column.id matches '/^[a-z0-9]+$/' %}
+                    {% set gridClasses = [] %}
+
+                    {% set columns = 12 %}
+
+                    {% for tier, infix in { mobile: '', tablet: '-md', desktop: '-xl' } %}
+                        {% set colValue = column.width[tier] ?? 12 %}
+
+                        {% if not (colValue matches '/^items-([1-9]|1[0-2])$/' or colValue in 1..12) %}
+                            {% set colValue = 12 %}
+                        {% endif %}
+
+                        {# ... @zenit - thumbnail columns of the widest tier from tablet on #}
+                        {% if tier != 'mobile' %}
+                            {% set tierColumns = colValue starts with 'items-' ? colValue|replace({'items-': ''})|intval : (12 / colValue)|intval %}
+                            {% set columns = min(columns, tierColumns) %}
+                        {% endif %}
+
+                        {% set gridClasses = gridClasses|merge(['col' ~ infix ~ '-' ~ colValue]) %}
+                    {% endfor %}
+
+                    {# ... @zenit - columns of a nested column are relative to it #}
+                    {% set columns = columns * (columnsFactor ?? 1) %}
+
+                    {# ... @zenit - offset of the column per tier #}
+                    {% set previousOffset = 0 %}
+
+                    {% for tier, infix in { mobile: '', tablet: '-md', desktop: '-xl' } %}
+                        {% set offsetValue = column.offset[tier] ?? 0 %}
+
+                        {% if offsetValue not in 0..11 %}
+                            {% set offsetValue = 0 %}
+                        {% endif %}
+
+                        {% if offsetValue != previousOffset %}
+                            {% set gridClasses = gridClasses|merge(['offset' ~ infix ~ '-' ~ offsetValue]) %}
+                        {% endif %}
+
+                        {% set previousOffset = offsetValue %}
+                    {% endfor %}
+
+                    {% if loop.first %}
+                        {% set gridClasses = gridClasses|merge(['col-first']) %}
+                    {% endif %}
+
+                    {% if loop.last %}
+                        {% set gridClasses = gridClasses|merge(['col-last']) %}
+                    {% endif %}
+
+                    {% if column.rows is defined and column.rows is iterable %}
+                        {# ... @zenit - nested column with its own rows, one level only #}
+                        {% if (nestingLevel ?? 0) < 1 %}
+                            <div class="{{ gridClasses|join(' ') }}">
+                                <div class="cms-zen-grid-nested-row">
+                                    {% sw_include '@zenitPlatformHorizon/storefront/component/zen-grid-rows.html.twig' with {
+                                        rows: column.rows,
+                                        slots: slots,
+                                        columnsFactor: columns,
+                                        nestingLevel: (nestingLevel ?? 0) + 1
+                                    } %}
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        {% set element = slots.getSlot(column.id) %}
+
+                        <div class="{{ gridClasses|join(' ') }}"{% if element %} data-cms-element-id="{{ element.id }}"{% endif %}>
+                            {% if element %}
+                                {% block zen_grid_rows_column_element %}
+                                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing with {
+                                        element: element,
+                                        columns: columns
+                                    } %}
+                                {% endblock %}
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endfor %}
+{% endblock %}

@@ -1,0 +1,140 @@
+@import "../zen-variables";
+
+.zen-check-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    &__group {
+        margin: 14px 0 0;
+        color: $zen-text-secondary;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    &__entry {
+        overflow: hidden;
+        @include zen-card;
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+    }
+
+    &__check {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        border: 1.5px solid $zen-border;
+        border-radius: 6px;
+        background: $zen-bg;
+        color: transparent;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+        &.is-all,
+        &.is-some {
+            border-color: $zen-brand;
+            background: $zen-brand;
+            color: #fff;
+        }
+
+        &:focus-visible {
+            @include zen-focus-ring;
+        }
+
+        &:disabled {
+            cursor: default;
+            opacity: 0.6;
+        }
+    }
+
+    &__toggle {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+
+        &:focus-visible {
+            @include zen-focus-ring(4px);
+            border-radius: 8px;
+        }
+    }
+
+    &__thumb {
+        flex: none;
+        width: 64px;
+        height: 36px;
+        border-radius: 6px;
+        object-fit: cover;
+        object-position: top center;
+        background: $zen-bg-subtle;
+
+        &--icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3f3f3d;
+        }
+    }
+
+    &__info {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    &__name {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    &__meta {
+        overflow: hidden;
+        font-size: 12.5px;
+        color: $zen-text-secondary;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__chevron {
+        flex: none;
+        color: $zen-text-secondary;
+        transition: transform 0.2s ease;
+    }
+
+    &__entry.is-open &__chevron {
+        transform: rotate(180deg);
+    }
+
+    &__rows {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin: 0;
+        padding: 4px 10px 10px;
+        list-style: none;
+    }
+}

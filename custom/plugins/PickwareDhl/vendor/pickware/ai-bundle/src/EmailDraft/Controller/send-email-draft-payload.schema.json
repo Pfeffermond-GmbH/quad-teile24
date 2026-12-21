@@ -1,0 +1,100 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "title": "Pickware AI send-email-draft payload",
+    "description": "POST request payload for api route _action/pickware-ai/send-email-draft",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["emailDraft"],
+    "properties": {
+        "emailDraft": {
+            "description": "The e-mail draft of the chat, as the user edited it",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["salesChannelId", "to", "cc", "bcc", "subject", "body", "attachments"],
+            "properties": {
+                "salesChannelId": {
+                    "description": "The sales channel the e-mail is sent as, a UUID in HEX format, or null for none",
+                    "type": ["string", "null"],
+                    "pattern": "^[0-9a-f]{32}$"
+                },
+                "to": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "items": { "$ref": "#/definitions/emailAddress" }
+                },
+                "cc": {
+                    "type": "array",
+                    "maxItems": 20,
+                    "items": { "$ref": "#/definitions/emailAddress" }
+                },
+                "bcc": {
+                    "type": "array",
+                    "maxItems": 20,
+                    "items": { "$ref": "#/definitions/emailAddress" }
+                },
+                "subject": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                },
+                "body": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "attachments": {
+                    "type": "array",
+                    "items": {
+                        "oneOf": [
+                            {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": ["type", "documentType", "documentId"],
+                                "properties": {
+                                    "type": { "const": "document" },
+                                    "documentType": {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    "documentId": {
+                                        "description": "A UUID in HEX format",
+                                        "type": "string",
+                                        "pattern": "^[0-9a-f]{32}$"
+                                    }
+                                }
+                            },
+                            {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "required": ["type", "fileName", "mimeType", "contentBase64"],
+                                "properties": {
+                                    "type": { "const": "file" },
+                                    "fileName": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 255
+                                    },
+                                    "mimeType": {
+                                        "type": "string",
+                                        "minLength": 1
+                                    },
+                                    "contentBase64": {
+                                        "description": "At most 20 MiB of content, as Base64",
+                                        "type": "string",
+                                        "maxLength": 27962028
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "emailAddress": {
+            "type": "string",
+            "format": "email"
+        }
+    }
+}

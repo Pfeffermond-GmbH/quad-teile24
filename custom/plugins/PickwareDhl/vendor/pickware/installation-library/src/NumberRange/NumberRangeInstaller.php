@@ -40,13 +40,25 @@ class NumberRangeInstaller
                         'id' => $numberRangeTypeId,
                         'technicalName' => $numberRange->getTechnicalName(),
                         'typeName' => $numberRange->getTypeNameTranslations(),
-                        'global' => true,
+                        'global' => $numberRange->isGlobal(),
                     ],
                 ],
                 $context,
             );
         } else {
             $numberRangeTypeId = $existingNumberRangeType->getId();
+            if ($existingNumberRangeType->getGlobal() !== $numberRange->isGlobal()) {
+                $this->entityManager->update(
+                    NumberRangeTypeDefinition::class,
+                    [
+                        [
+                            'id' => $numberRangeTypeId,
+                            'global' => $numberRange->isGlobal(),
+                        ],
+                    ],
+                    $context,
+                );
+            }
         }
 
         /** @var NumberRangeEntity|null $existingNumberRange */

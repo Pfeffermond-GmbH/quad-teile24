@@ -98,36 +98,13 @@ The sliding direction can be left or right.
         }
 
         .badge {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            --#{$prefix}badge-padding-x: .45em;
-            --#{$prefix}badge-padding-y: .25em;
-            --#{$prefix}badge-font-weight: #{$badge-font-weight};
-            line-height: 1;
-            height: 26px;
-            min-width: 26px;
-            box-sizing: border-box;
+            @include zen-count-pill;
             top: 0;
-
-            @if is-transparent($zen-container-bg) {
-                color: darken($body-bg, 5%);
-            } @else {
-                color: darken($zen-container-bg, 5%);
-            }
-
-            @if is-transparent($zen-container-bg) {
-                background-color: color-contrast($body-bg, $sw-text-color, $zen-light-text-color);
-            } @else {
-                background-color: color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color);
-            }
         }
     }
 
     .offcanvas-close {
-        $contrast-color: if(is-transparent($zen-container-bg),
-                color-contrast($body-bg, $sw-text-color, $zen-light-text-color),
-                color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color));
+        $contrast-color: color-contrast($body-bg, $sw-text-color, $zen-light-text-color);
         @include button-variant(transparent, transparent, $contrast-color, transparent, transparent, $contrast-color);
         color: var(--#{$prefix}btn-hover-color);
         display: flex;
@@ -190,4 +167,70 @@ The sliding direction can be left or right.
             white-space: nowrap;
         }
     }
+}
+
+
+/*
+Offcanvas swipe-to-close handle
+==============================================
+Decorative drag handle injected by ZenOffcanvasSwipeToClose (touch only).
+Position and orientation are derived from the offcanvas position class.
+*/
+
+.offcanvas-swipe-handle {
+    --swipe-handle-length: 2.5rem;     // long side of the pill
+    --swipe-handle-thickness: 0.25rem; // short side of the pill
+    --swipe-handle-gap: 0.5rem;        // distance from the swiped edge
+
+    position: absolute;
+    z-index: 2;
+    @include border-radius(1rem);
+    background-color: var(--#{$zen-prefix}offcanvas-swipe-handle-color, rgba($black, 0.2));
+
+    // ... act as a guaranteed drag zone: receive touches and let the plugin fully
+    // own gestures that start here (no browser scroll interference)
+    pointer-events: auto;
+    touch-action: none;
+    cursor: grab;
+
+    // ... enlarge the touch target around the visible pill without changing its look
+    &::after {
+        content: '';
+        position: absolute;
+        inset: -0.75rem;
+    }
+}
+
+// horizontal pill (top / bottom sheets)
+.offcanvas-top .offcanvas-swipe-handle,
+.offcanvas-bottom .offcanvas-swipe-handle {
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--swipe-handle-length);
+    height: var(--swipe-handle-thickness);
+}
+
+.offcanvas-bottom .offcanvas-swipe-handle {
+    top: var(--swipe-handle-gap);
+}
+
+.offcanvas-top .offcanvas-swipe-handle {
+    bottom: var(--swipe-handle-gap);
+}
+
+// vertical pill (start / end panels)
+.offcanvas-start .offcanvas-swipe-handle,
+.offcanvas-end .offcanvas-swipe-handle {
+    top: 50%;
+    transform: translateY(-50%);
+    width: var(--swipe-handle-thickness);
+    height: var(--swipe-handle-length);
+}
+
+.offcanvas-start .offcanvas-swipe-handle {
+    right: var(--swipe-handle-gap);
+}
+
+.offcanvas-end .offcanvas-swipe-handle {
+    left: var(--swipe-handle-gap);
 }

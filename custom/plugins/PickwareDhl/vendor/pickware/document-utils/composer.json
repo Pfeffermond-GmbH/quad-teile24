@@ -3,7 +3,7 @@
     "description": "A library with utils for documents",
     "license": "proprietary",
     "type": "library",
-    "version": "1.6.0",
+    "version": "1.15.1",
     "authors": [
         {
             "name": "Pickware",
@@ -13,15 +13,27 @@
     "require": {
         "php": ">= 8.2",
         "setasign/fpdf": "^1.8.6",
-        "setasign/fpdi": "^2.6.0"
+        "setasign/fpdi": "^2.6.3"
     },
     "require-dev": {
         "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan": "2.1.29",
+        "phpstan/phpstan": "2.3.6",
         "phpstan/phpstan-phpunit": "^2.0",
         "phpunit/phpunit": "^9.5.0",
+        "pickware/phpstan-extensions": "*@dev",
+        "pickware/unit-testing-tools": "*@dev",
         "smalot/pdfparser": "^2.0.0"
     },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../../libraries/composer-packages/*"
+        },
+        {
+            "type": "path",
+            "url": "../../../libraries-dev/composer-packages/*"
+        }
+    ],
     "autoload": {
         "psr-4": {
             "Pickware\\DocumentUtils\\": "src"
@@ -37,13 +49,15 @@
             "symfony/runtime": true,
             "viison/composer-git-hooks-installer-plugin": true
         },
-        "lock": false
+        "lock": false,
+        "process-timeout": 900
     },
     "extra": {
-        "ci-min-supported-shopware-version": "6.6.10.5"
+        "ci-min-supported-shopware-version": "6.6.10.15"
     },
     "scripts": {
         "phpstan": "./vendor/bin/phpstan analyse --memory-limit=4G --no-interaction --ansi -c phpstan.neon.dist",
-        "test:unit": "composer install && ./vendor/bin/phpunit --config phpunit.unit.xml --testdox"
+        "test:unit": "COMPOSER_POLICY_ADVISORIES_BLOCK=0 composer install && ./vendor/bin/phpunit --config phpunit.unit.xml --testdox",
+        "test:unit:quiet": "COMPOSER_POLICY_ADVISORIES_BLOCK=0 composer install --quiet && ./vendor/bin/phpunit --config phpunit.unit.xml --printer 'Pickware\\UnitTestingTools\\PHPUnit\\QuietResultPrinter'"
     }
 }

@@ -24,7 +24,7 @@ export default class ZenHeaderTooltipsPlugin extends window.PluginBaseClass {
         const opts = this.options;
 
         this._tooltipElements = document.querySelectorAll(opts.tooltipElementSelector);
-        if (!this._tooltipElements) return;
+        if (this._tooltipElements.length === 0) return;
 
         this._showTooltips(this._tooltipElements, opts.tooltipPlacement);
         this._preventTooltips(this._tooltipElements);

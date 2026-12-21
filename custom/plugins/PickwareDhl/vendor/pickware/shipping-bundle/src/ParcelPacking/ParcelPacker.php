@@ -18,7 +18,7 @@ interface ParcelPacker
     /**
      * Repack a parcel into multiple parcels based on a parcel packing configuration
      *
-     * @return Parcel[]
+     * @return list<Parcel>
      */
     public function repackParcel(Parcel $parcel, ParcelPackingConfiguration $parcelPackingConfiguration): array;
 }

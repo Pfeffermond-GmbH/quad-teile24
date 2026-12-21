@@ -52,15 +52,27 @@ export default class ZenContentAccordionPlugin extends window.PluginBaseClass {
          * ... needed to check if sticky header is active
          */
         stickyHeaderSelector: '.header-main[data-zen-sticky-header]',
+
+        /**
+         * Element type used for the generated headline.
+         * In most cases, the content already contains its own heading,
+         * so a `div` is used by default to avoid invalid or redundant heading markup.
+         * This value can be overridden in Twig, for example to use `h2` or `h3`.
+         */
+        elementType: 'div'
     };
 
     init() {
-        this._productDetailTabs = this.el.querySelectorAll(this.options.tabSelector);
-        this._productDetailTabsContent = this.el.querySelector(this.options.tabContentSelector);
-        if (!this._productDetailTabs && !this._productDetailTabsContent) return;
+        const opts = this.options;
+        this._productDetailTabs = this.el.querySelectorAll(opts.tabSelector);
+        this._productDetailTabsContent = this.el.querySelector(opts.tabContentSelector);
+        if (this._productDetailTabs.length === 0 || !this._productDetailTabsContent) return;
 
         this._templateInitialized = false;
         this._reviewTabNavId = '';
+
+        // convert the string to array
+        this._allowedViewports = Array.isArray(opts.viewports) ? opts.viewports : JSON.parse(opts.viewports || "[]");
 
         this._onViewportHasChanged();
         this._registerEvents();
@@ -73,9 +85,7 @@ export default class ZenContentAccordionPlugin extends window.PluginBaseClass {
      * @private
      */
     _onViewportHasChanged() {
-        const opts = this.options;
-
-        if (this._isInAllowedViewports(opts.viewports)) {
+        if (this._isInAllowedViewports(this._allowedViewports)) {
             this.initTemplate('create');
             this.$emitter.publish('onTemplateCreated');
         } else if (this._templateInitialized === true) {
@@ -197,6 +207,7 @@ export default class ZenContentAccordionPlugin extends window.PluginBaseClass {
 
         // get the target tab content
         const accordionCollapse = document.querySelector(tabTargetSelector);
+        if (!accordionCollapse) return;
         accordionCollapse.classList.add(opts.accordionCollapseClass, opts.collapseClass);
 
         // Omit the data-bs-parent attribute on each .accordion-collapse on mobile devices
@@ -216,7 +227,7 @@ export default class ZenContentAccordionPlugin extends window.PluginBaseClass {
         accordionButton.setAttribute('type', 'button');
         accordionButton.setAttribute('data-bs-toggle', 'collapse');
         accordionButton.setAttribute('data-bs-target', tabTargetSelector);
-        accordionButton.setAttribute('aria-controls', tabTargetSelector);
+        accordionButton.setAttribute('aria-controls', tabTargetSelector.slice(1));
         accordionButton.innerHTML = content;
 
         if (!isFirst) {
@@ -228,7 +239,7 @@ export default class ZenContentAccordionPlugin extends window.PluginBaseClass {
         }
 
         // Create a div element with class accordion-header
-        const accordionHeaderContainer = document.createElement('div');
+        const accordionHeaderContainer = document.createElement(opts.elementType);
         accordionHeaderContainer.classList.add(opts.accordionHeaderClass, `product-detail-${tab.id}-title`);
         accordionHeaderContainer.innerHTML = accordionButton.outerHTML;
 

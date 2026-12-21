@@ -1,0 +1,890 @@
+{% block zen_wizard_index %}
+    <sw-page class="zen-wizard-index">
+        {% block zen_wizard_index_back %}
+        <template #smart-bar-back>
+            <mt-button
+                class="smart-bar__back-btn"
+                variant="secondary"
+                size="default"
+                square
+                :aria-label="$t('global.sw-page.backButton')"
+                :title="$t('global.sw-page.backButton')"
+                @click="smartBarBack"
+            >
+                <mt-icon
+                    name="solid-long-arrow-left"
+                    size="12px"
+                />
+            </mt-button>
+        </template>
+        {% endblock %}
+
+        {% block zen_wizard_index_toolbar %}
+        <template #smart-bar-header>
+            <h2>
+                <img
+                    v-if="!!plugin.icon"
+                    class="sw-plugin-box__icon"
+                    :src="`data:image/png;base64, ${plugin.icon}`"
+                    alt=""
+                />
+                {{ $tc('zen-theme-horizon-wizard.general.menuItem') }}
+            </h2>
+        </template>
+        {% endblock %}
+
+        {% block zen_wizard_index_content %}
+        <template #content>
+            <div class="sw-card-view">
+                <div class="sw-card-view__content">
+                    <sw-loader v-if="themesLoading || configLoading" />
+
+                    {% block zen_wizard_index_saving %}
+                    <zen-status-card
+                        v-if="view === 'saving'"
+                        variant="progress"
+                        role="status"
+                        aria-live="polite"
+                        :image="themeImage"
+                        :image-alt="selectedTheme ? selectedTheme.name : ''"
+                        :label="selectedTheme ? selectedTheme.name : ''"
+                        :title="$tc('zen-theme-horizon-wizard.saving.title')"
+                        :text="$tc('zen-theme-horizon-wizard.saving.text')"
+                    >
+                        <zen-progress-bar
+                            :percent="progress"
+                            :status="progressStatus"
+                        ></zen-progress-bar>
+
+                        <zen-chip-list :chips="savingChips"></zen-chip-list>
+                    </zen-status-card>
+                    {% endblock %}
+
+                    {% block zen_wizard_index_done %}
+                    <zen-status-card
+                        v-else-if="view === 'done'"
+                        variant="done"
+                        :image="themeImage"
+                        :image-alt="selectedTheme ? selectedTheme.name : ''"
+                        :label="selectedTheme ? selectedTheme.name : ''"
+                        :title="$tc('zen-theme-horizon-wizard.done.title')"
+                        :text="savedCount ? $tc('zen-theme-horizon-wizard.done.text') : $tc('zen-theme-horizon-wizard.done.textUnchanged')"
+                    >
+                        <div class="zen-wizard-next">
+                            <div class="zen-wizard-next__info">
+                                <span class="zen-wizard-next__title">{{ $tc('zen-theme-horizon-wizard.done.configTitle') }}</span>
+                                <span class="zen-wizard-next__text">{{ $tc('zen-theme-horizon-wizard.done.configText') }}</span>
+                            </div>
+                            <mt-button
+                                variant="primary"
+                                size="default"
+                                @click="openConfig"
+                            >
+                                <span class="zen-wizard__button-label">
+                                    {{ $tc('zen-theme-horizon-wizard.done.configButton') }}
+                                    <mt-icon name="regular-long-arrow-right" size="16" aria-hidden="true" />
+                                </span>
+                            </mt-button>
+                        </div>
+
+                        <zen-demo-showcase
+                            :title="$tc('zen-theme-horizon-wizard.done.demoTitle')"
+                            :text="$tc('zen-theme-horizon-wizard.done.demoText')"
+                            :button-label="$tc('zen-theme-horizon-wizard.done.demoButton')"
+                            button-variant="secondary"
+                            @click="openDemodata"
+                        ></zen-demo-showcase>
+
+                        <div class="zen-wizard__center">
+                            <zen-text-link @click="restart">
+                                {{ $tc('zen-theme-horizon-wizard.done.again') }}
+                            </zen-text-link>
+                        </div>
+                    </zen-status-card>
+                    {% endblock %}
+
+                    <section
+                        v-else
+                        class="zen-wizard"
+                        :class="{ 'zen-wizard--steps': view === 'wizard', 'zen-wizard--page': view === 'theme' }"
+                    >
+                        {% block zen_wizard_index_intro %}
+                        <div
+                            v-if="view === 'theme'"
+                            class="zen-wizard-intro"
+                        >
+                            <h3 class="zen-wizard-intro__title">
+                                {{ $tc('zen-theme-horizon-wizard.intro.title') }}
+                            </h3>
+                            <p class="zen-wizard-intro__text">
+                                {{ $tc('zen-theme-horizon-wizard.intro.text') }}
+                            </p>
+                        </div>
+                        {% endblock %}
+
+                        <p
+                            v-if="!themesLoading && !themes.length"
+                            class="zen-wizard-intro__text zen-wizard__empty"
+                        >
+                            {{ $tc('zen-theme-horizon-wizard.empty') }}
+                        </p>
+
+                        {% block zen_wizard_index_theme %}
+                        <template v-else-if="themes.length && view === 'theme'">
+                            <div
+                                class="zen-theme-grid zen-wizard__themes"
+                                role="radiogroup"
+                                aria-labelledby="zen-wizard-theme-label"
+                            >
+                                <span
+                                    id="zen-wizard-theme-label"
+                                    class="zen-theme-grid__label"
+                                >{{ $tc('zen-theme-horizon-wizard.theme.title') }}</span>
+
+                                <sw-container
+                                    columns="repeat(3, minmax(0, 1fr))"
+                                    gap="16px"
+                                >
+                                    <div
+                                        v-for="theme in themes"
+                                        :key="theme.id"
+                                        class="zen-theme-grid__item"
+                                        :class="{ 'is--selected': theme.id === selectedThemeId }"
+                                    >
+                                        <mt-checkbox
+                                            :checked="theme.id === selectedThemeId"
+                                            :disabled="isBusy"
+                                            @update:checked="selectedThemeId = theme.id"
+                                        />
+                                        <sw-theme-list-item
+                                            :theme="theme"
+                                            :disabled="isBusy"
+                                            @item-click="selectedThemeId = theme.id"
+                                        />
+                                    </div>
+                                </sw-container>
+                            </div>
+
+                            <div class="zen-wizard__nav zen-wizard__nav--end">
+                                <mt-button
+                                    variant="primary"
+                                    size="default"
+                                    :disabled="isBusy || !selectedThemeId"
+                                    @click="startPresetChoice"
+                                >
+                                    <span class="zen-wizard__button-label">
+                                        {{ $tc('zen-theme-horizon-wizard.buttons.next') }}
+                                        <mt-icon name="regular-long-arrow-right" size="16" aria-hidden="true" />
+                                    </span>
+                                </mt-button>
+                            </div>
+
+                            <div
+                                v-if="canCreateChildTheme"
+                                class="zen-wizard__or"
+                                role="separator"
+                            >
+                                <span class="zen-wizard__or-label">{{ $tc('zen-theme-horizon-wizard.theme.or') }}</span>
+                            </div>
+
+                            <div
+                                v-if="canCreateChildTheme"
+                                class="zen-wizard-next"
+                            >
+                                <div class="zen-wizard-next__info">
+                                    <span class="zen-wizard-next__title">{{ $tc('zen-theme-horizon-wizard.theme.childTitle') }}</span>
+                                    <span class="zen-wizard-next__text">{{ $tc('zen-theme-horizon-wizard.theme.childText') }}</span>
+                                </div>
+                                <mt-button
+                                    variant="secondary"
+                                    size="default"
+                                    :disabled="isBusy"
+                                    @click="openChildTheme"
+                                >
+                                    <span class="zen-wizard__button-label">
+                                        {{ $tc('zen-theme-horizon-wizard.theme.childButton') }}
+                                        <mt-icon name="regular-long-arrow-right" size="16" aria-hidden="true" />
+                                    </span>
+                                </mt-button>
+                            </div>
+                        </template>
+                        {% endblock %}
+
+                        {% block zen_wizard_index_preset %}
+                        <template v-else-if="themes.length && view === 'preset'">
+                            <section class="zen-wizard-preset">
+                                <div class="zen-wizard-head">
+                                    <div class="zen-wizard-intro">
+                                        <h3 class="zen-wizard-intro__title">{{ $tc('zen-theme-horizon-wizard.preset.heading') }}</h3>
+                                        <p class="zen-wizard-intro__text">{{ $tc('zen-theme-horizon-wizard.preset.text') }}</p>
+                                    </div>
+
+                                    <div class="zen-wizard-toolbar">
+                                        <zen-view-toggle
+                                            :value="viewMode"
+                                            :options="viewOptions"
+                                            :label="$tc('zen-theme-horizon-wizard.preset.view')"
+                                            @change="setViewMode"
+                                        ></zen-view-toggle>
+                                    </div>
+                                </div>
+
+                                <p
+                                    v-if="presetsFailed"
+                                    class="zen-wizard__text zen-wizard__empty"
+                                >
+                                    {{ $tc('zen-theme-horizon-wizard.preset.failed') }}
+                                </p>
+
+                                <template v-else>
+                                    <zen-tile-grid
+                                        v-if="viewMode === 'grid'"
+                                        :items="presetItems"
+                                        :active-index="activePresetIndex"
+                                        :label="$tc('zen-theme-horizon-wizard.preset.title')"
+                                        @select="onPresetSelect"
+                                        @confirm="applyPresetAndContinue"
+                                    >
+                                        <template #tile="{ item, active }">
+                                            <zen-preview-tile
+                                                :src="item.previewUrl"
+                                                :alt="item.label"
+                                                :selected="active"
+                                            ></zen-preview-tile>
+                                        </template>
+
+                                        <template #caption="{ item }">
+                                            <zen-badge>{{ item.label }}</zen-badge>
+                                        </template>
+                                    </zen-tile-grid>
+
+                                    <zen-carousel
+                                        v-else
+                                        :items="presetItems"
+                                        :active-index="activePresetIndex < 0 ? 0 : activePresetIndex"
+                                        :label="$tc('zen-theme-horizon-wizard.preset.title')"
+                                        @select="onPresetSelect"
+                                        @confirm="applyPresetAndContinue"
+                                    >
+                                        <template #item="{ item, active }">
+                                            <zen-preview-tile
+                                                :src="item.previewUrl"
+                                                :alt="item.label"
+                                                :scrollable="active"
+                                                manual
+                                                bare
+                                            ></zen-preview-tile>
+                                        </template>
+
+                                        <template #caption="{ item }">
+                                            <zen-badge>{{ item.label }}</zen-badge>
+                                        </template>
+                                    </zen-carousel>
+                                </template>
+
+                                <div class="zen-wizard-preset__footer">
+                                    <zen-text-link
+                                        :disabled="isBusy"
+                                        @click="continueWithCurrent"
+                                    >
+                                        {{ $tc('zen-theme-horizon-wizard.preset.keep') }}
+                                    </zen-text-link>
+                                    <mt-button
+                                        variant="primary"
+                                        size="default"
+                                        :is-loading="isApplyingPreset"
+                                        :disabled="isBusy || presetsFailed || !selectedPresetKey || !canEdit"
+                                        @click="applyPresetAndContinue"
+                                    >
+                                        <span class="zen-wizard__button-label">
+                                            {{ $tc('zen-theme-horizon-wizard.preset.apply') }}
+                                            <mt-icon name="regular-long-arrow-right" size="16" aria-hidden="true" />
+                                        </span>
+                                    </mt-button>
+                                </div>
+                            </section>
+                        </template>
+                        {% endblock %}
+
+                        <template v-else-if="themes.length">
+                            {% block zen_wizard_index_stepper %}
+                            <sw-step-display
+                                class="zen-wizard__stepper"
+                                :item-index="stepIndex"
+                                item-variant="info"
+                                :initial-item-variants="stepVariants"
+                            >
+                                <sw-step-item
+                                    v-for="(step, index) in stepperSteps"
+                                    :key="step.key"
+                                    role="button"
+                                    tabindex="0"
+                                    :aria-current="index === stepIndex ? 'step' : undefined"
+                                    @click="goToStep(index)"
+                                    @keydown.enter="goToStep(index)"
+                                >{{ step.label }}</sw-step-item>
+                            </sw-step-display>
+                            {% endblock %}
+
+                            <section class="zen-wizard__card" :class="{ 'zen-wizard__card--split': hasPreview }">
+                                {% block zen_wizard_index_step_logos %}
+                                <template v-if="stepKey === 'logos'">
+                                    <div class="zen-wizard__split">
+                                        <div class="zen-wizard__main">
+                                    <div class="zen-wizard__head">
+                                        <h3 class="zen-wizard__title">{{ $tc('zen-theme-horizon-wizard.steps.logos') }}</h3>
+                                        <p class="zen-wizard__text">{{ $tc('zen-theme-horizon-wizard.logos.text') }}</p>
+                                    </div>
+
+                                        <div class="zen-wizard__fields">
+                                            <div
+                                                v-for="fieldName in filterFields(logoFields)"
+                                                :key="fieldName"
+                                            >
+                                                <sw-upload-listener
+                                                    :upload-tag="uploadTag(fieldName)"
+                                                    auto-upload
+                                                    @media-upload-finish="onMediaUploadFinish(fieldName, $event)"
+                                                />
+                                                <sw-media-upload-v2
+                                                    variant="regular"
+                                                    default-folder="theme"
+                                                    :upload-tag="uploadTag(fieldName)"
+                                                    :source="mediaEntity(fieldName)"
+                                                    :label="fieldLabel(fieldName)"
+                                                    :allow-multi-select="false"
+                                                    :disabled="!canEdit"
+                                                    @media-upload-sidebar-open="openMediaModal(fieldName)"
+                                                    @media-upload-remove-image="setFieldValue(fieldName, null)"
+                                                />
+                                            </div>
+
+                                            <sw-media-modal-v2
+                                                v-if="mediaModalField"
+                                                variant="full"
+                                                entity-context="theme"
+                                                :allow-multi-select="false"
+                                                @media-modal-selection-change="onMediaModalSelectionChange"
+                                                @modal-close="closeMediaModal"
+                                            />
+                                        </div>
+
+                                        </div>
+
+                                        <div class="zen-wizard__preview">
+                                            <div class="zen-wizard-logo">
+                                                <div class="zen-wizard-logo__bar">
+                                                    <span class="zen-wizard-logo__dot"></span>
+                                                    <span class="zen-wizard-logo__dot"></span>
+                                                    <span class="zen-wizard-logo__dot"></span>
+                                                    <span class="zen-wizard-logo__tab">
+                                                        <img
+                                                            v-if="mediaEntity('sw-logo-favicon')"
+                                                            class="zen-wizard-logo__tab-icon"
+                                                            :src="mediaEntity('sw-logo-favicon').url"
+                                                            alt=""
+                                                        />
+                                                        <span v-else class="zen-wizard-logo__tab-icon zen-wizard-logo__tab-icon--empty"></span>
+                                                        <span class="zen-wizard-logo__tab-title"></span>
+                                                    </span>
+                                                </div>
+                                                <div class="zen-wizard-logo__header">
+                                                    <img
+                                                        v-if="mediaEntity('sw-logo-desktop')"
+                                                        class="zen-wizard-logo__logo"
+                                                        :src="mediaEntity('sw-logo-desktop').url"
+                                                        alt=""
+                                                    />
+                                                    <span v-else class="zen-wizard-logo__logo-empty"></span>
+                                                    <span class="zen-wizard-logo__nav">
+                                                        <span
+                                                            v-for="width in [46, 34, 58, 30]"
+                                                            :key="width"
+                                                            class="zen-wizard-logo__nav-item"
+                                                            :style="{ width: width + 'px' }"
+                                                        ></span>
+                                                    </span>
+                                                </div>
+                                                <div class="zen-wizard-logo__body">
+                                                    <span class="zen-wizard-logo__line" style="width: 45%"></span>
+                                                    <span class="zen-wizard-logo__line" style="width: 30%"></span>
+                                                </div>
+                                            </div>
+                                            <p class="zen-wizard__disclaimer">{{ $tc('zen-theme-horizon-wizard.previewDisclaimer') }}</p>
+                                        </div>
+                                    </div>
+                                </template>
+                                {% endblock %}
+
+                                {% block zen_wizard_index_step_global %}
+                                <template v-else-if="stepKey === 'global'">
+                                    <div class="zen-wizard__split">
+                                        <div class="zen-wizard__main">
+                                    <div class="zen-wizard__head">
+                                        <h3 class="zen-wizard__title">{{ $tc('zen-theme-horizon-wizard.steps.global') }}</h3>
+                                        <p class="zen-wizard__text">{{ $tc('zen-theme-horizon-wizard.global.text') }}</p>
+                                    </div>
+
+                                        <div class="zen-wizard__fields">
+                                            <mt-select
+                                                v-for="fieldName in filterFields(['zen-layout-style', 'zen-icon-set'])"
+                                                :key="fieldName"
+                                                :label="fieldLabel(fieldName)"
+                                                :help-text="fieldHelp(fieldName)"
+                                                :options="fieldOptions(fieldName)"
+                                                :model-value="fieldValue(fieldName)"
+                                                @update:model-value="setFieldValue(fieldName, $event)"
+                                            />
+
+                                            <div class="zen-wizard__row">
+                                                <mt-select
+                                                    v-for="fieldName in filterFields(['zen-layout-button-radius', 'zen-layout-input-radius', 'zen-layout-element-radius'])"
+                                                    :key="fieldName"
+                                                    :label="fieldLabel(fieldName)"
+                                                    :help-text="fieldHelp(fieldName)"
+                                                    :options="fieldOptions(fieldName)"
+                                                    :model-value="fieldValue(fieldName)"
+                                                    @update:model-value="setFieldValue(fieldName, $event)"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        </div>
+
+                                        <div class="zen-wizard__preview">
+                                            <zen-theme-wizard-shop-mock
+                                                :background-color="fieldValue('sw-background-color')"
+                                                :container-color="fieldValue('zen-container-bg')"
+                                                :primary-color="fieldValue('sw-color-brand-primary')"
+                                                :secondary-color="fieldValue('sw-color-brand-secondary')"
+                                                :buy-button-color="fieldValue('sw-color-buy-button')"
+                                                :layout-style="fieldValue('zen-layout-style')"
+                                                :header-style="fieldValue('zen-header-style')"
+                                                :search-style="fieldValue('zen-search-style')"
+                                                :top-bar-style="fieldValue('zen-top-bar-style')"
+                                                :logo-position="fieldValue('zen-logo-position')"
+                                                :subnavigation-style="fieldValue('zen-main-navigation-subnavigation-style')"
+                                                :icon-set="iconSetFolder"
+                                                :button-radius="fieldValue('zen-layout-button-radius')"
+                                                :element-radius="fieldValue('zen-layout-element-radius')"
+                                                :input-radius="fieldValue('zen-layout-input-radius')"
+                                                :logo-url="logoUrl"
+                                            />
+                                        </div>
+                                    </div>
+                                </template>
+                                {% endblock %}
+
+                                {% block zen_wizard_index_step_header %}
+                                <template v-else-if="stepKey === 'header'">
+                                    <div class="zen-wizard__split">
+                                        <div class="zen-wizard__main">
+                                    <div class="zen-wizard__head">
+                                        <h3 class="zen-wizard__title">{{ $tc('zen-theme-horizon-wizard.steps.header') }}</h3>
+                                        <p class="zen-wizard__text">{{ $tc('zen-theme-horizon-wizard.header.text') }}</p>
+                                    </div>
+
+                                        <div class="zen-wizard__fields">
+                                            <mt-select
+                                                v-for="fieldName in filterFields(['zen-header-style', 'zen-top-bar-style', 'zen-search-style', 'zen-logo-position', 'zen-main-navigation-subnavigation-style'])"
+                                                :key="fieldName"
+                                                :label="fieldLabel(fieldName)"
+                                                :help-text="fieldHelp(fieldName)"
+                                                :options="fieldOptions(fieldName)"
+                                                :model-value="fieldValue(fieldName)"
+                                                @update:model-value="setFieldValue(fieldName, $event)"
+                                            />
+                                        </div>
+
+                                        </div>
+
+                                        <div class="zen-wizard__preview">
+                                            <zen-theme-wizard-shop-mock
+                                                :background-color="fieldValue('sw-background-color')"
+                                                :container-color="fieldValue('zen-container-bg')"
+                                                :primary-color="fieldValue('sw-color-brand-primary')"
+                                                :secondary-color="fieldValue('sw-color-brand-secondary')"
+                                                :buy-button-color="fieldValue('sw-color-buy-button')"
+                                                :layout-style="fieldValue('zen-layout-style')"
+                                                :header-style="fieldValue('zen-header-style')"
+                                                :search-style="fieldValue('zen-search-style')"
+                                                :top-bar-style="fieldValue('zen-top-bar-style')"
+                                                :logo-position="fieldValue('zen-logo-position')"
+                                                :subnavigation-style="fieldValue('zen-main-navigation-subnavigation-style')"
+                                                show-submenu
+                                                truncated
+                                                :icon-set="iconSetFolder"
+                                                :button-radius="fieldValue('zen-layout-button-radius')"
+                                                :element-radius="fieldValue('zen-layout-element-radius')"
+                                                :input-radius="fieldValue('zen-layout-input-radius')"
+                                                :logo-url="logoUrl"
+                                            />
+                                        </div>
+                                    </div>
+                                </template>
+                                {% endblock %}
+
+                                {% block zen_wizard_index_step_colors %}
+                                <template v-else-if="stepKey === 'colors'">
+                                    <div class="zen-wizard__split">
+                                        <div class="zen-wizard__main">
+                                    <div class="zen-wizard__head">
+                                        <h3 class="zen-wizard__title">{{ $tc('zen-theme-horizon-wizard.steps.colors') }}</h3>
+                                        <p class="zen-wizard__text">{{ $tc('zen-theme-horizon-wizard.colors.text') }}</p>
+                                    </div>
+
+                                        <div class="zen-wizard__fields">
+                                            <div class="zen-wizard__row zen-wizard__row--two">
+                                                <mt-colorpicker
+                                                    v-for="fieldName in filterFields(['sw-color-brand-primary', 'sw-color-brand-secondary', 'zen-container-bg', 'sw-background-color'])"
+                                                    :key="fieldName"
+                                                    :label="fieldLabel(fieldName)"
+                                                    :model-value="fieldValue(fieldName)"
+                                                    :alpha="false"
+                                                    @update:model-value="setFieldValue(fieldName, $event)"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        </div>
+
+                                        <div class="zen-wizard__preview">
+                                            <zen-theme-wizard-shop-mock
+                                                :background-color="fieldValue('sw-background-color')"
+                                                :container-color="fieldValue('zen-container-bg')"
+                                                :primary-color="fieldValue('sw-color-brand-primary')"
+                                                :secondary-color="fieldValue('sw-color-brand-secondary')"
+                                                :buy-button-color="fieldValue('sw-color-buy-button')"
+                                                :layout-style="fieldValue('zen-layout-style')"
+                                                :header-style="fieldValue('zen-header-style')"
+                                                :search-style="fieldValue('zen-search-style')"
+                                                :top-bar-style="fieldValue('zen-top-bar-style')"
+                                                :logo-position="fieldValue('zen-logo-position')"
+                                                :subnavigation-style="fieldValue('zen-main-navigation-subnavigation-style')"
+                                                :icon-set="iconSetFolder"
+                                                :button-radius="fieldValue('zen-layout-button-radius')"
+                                                :element-radius="fieldValue('zen-layout-element-radius')"
+                                                :input-radius="fieldValue('zen-layout-input-radius')"
+                                                :logo-url="logoUrl"
+                                            />
+                                        </div>
+                                    </div>
+                                </template>
+                                {% endblock %}
+
+                                {% block zen_wizard_index_step_typography %}
+                                <template v-else-if="stepKey === 'typography'">
+                                    <div class="zen-wizard__split">
+                                        <div class="zen-wizard__main">
+                                    <div class="zen-wizard__head">
+                                        <h3 class="zen-wizard__title">{{ $tc('zen-theme-horizon-wizard.steps.typography') }}</h3>
+                                        <p class="zen-wizard__text">{{ $tc('zen-theme-horizon-wizard.typography.text') }}</p>
+                                    </div>
+
+                                        <div class="zen-wizard__fields zen-wizard__fields--stack">
+                                            <zen-theme-horizon-font-select
+                                                v-for="fieldName in filterFields(['zen-font-family-headline-default', 'zen-font-family-base-default'])"
+                                                :key="fieldName"
+                                                :label="fieldLabel(fieldName)"
+                                                :help-text="fieldHelp(fieldName)"
+                                                :options="themeConfig[fieldName].custom?.options ?? []"
+                                                :custom-font-family="fieldValue(fieldName.replace('zen-font-family-', 'sw-font-family-').replace('-default', '')) || null"
+                                                :value="fieldValue(fieldName)"
+                                                @update:value="setFieldValue(fieldName, $event)"
+                                            />
+
+                                            <p class="zen-wizard__text">{{ $tc('zen-theme-horizon-wizard.typography.customFontsHint') }}</p>
+                                        </div>
+
+                                        </div>
+
+                                        <div class="zen-wizard__preview">
+                                            <div class="zen-wizard-type">
+                                                <div class="zen-wizard-type__media">
+                                                    <img
+                                                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/wizard/products/wizard-heavy-hoodie-02.webp')"
+                                                        alt=""
+                                                        loading="lazy"
+                                                    />
+                                                </div>
+                                                <div class="zen-wizard-type__text">
+                                                    <span
+                                                        class="zen-wizard-type__eyebrow"
+                                                        :style="{ fontFamily: previewFontFamily('base') }"
+                                                    >{{ $tc('zen-theme-horizon-wizard.typography.previewEyebrow') }}</span>
+                                                    <h4
+                                                        class="zen-wizard-type__heading"
+                                                        :style="{ fontFamily: previewFontFamily('headline') }"
+                                                    >{{ $tc('zen-theme-horizon-wizard.typography.previewHeading') }}</h4>
+                                                    <p
+                                                        class="zen-wizard-type__body"
+                                                        :style="{ fontFamily: previewFontFamily('base') }"
+                                                    >{{ $tc('zen-theme-horizon-wizard.typography.previewBody') }}</p>
+                                                    <span
+                                                        class="zen-wizard-type__button"
+                                                        :style="{
+                                                            fontFamily: previewFontFamily('base'),
+                                                            background: resolveColorValue('sw-color-brand-primary'),
+                                                        }"
+                                                    >{{ $tc('zen-theme-horizon-wizard.typography.previewButton') }}</span>
+                                                </div>
+                                            </div>
+                                            <p class="zen-wizard__disclaimer">{{ $tc('zen-theme-horizon-wizard.previewDisclaimer') }}</p>
+                                        </div>
+                                    </div>
+                                </template>
+                                {% endblock %}
+
+                                {% block zen_wizard_index_step_productImages %}
+                                <template v-else-if="stepKey === 'productImages'">
+                                    <div class="zen-wizard__split">
+                                        <div class="zen-wizard__main">
+                                    <div class="zen-wizard__head">
+                                        <h3 class="zen-wizard__title">{{ $tc('zen-theme-horizon-wizard.steps.productImages') }}</h3>
+                                        <p class="zen-wizard__text">{{ $tc('zen-theme-horizon-wizard.productImages.text') }}</p>
+                                    </div>
+
+                                        <div class="zen-wizard__fields zen-wizard__fields--stack">
+                                            <mt-select
+                                                v-if="hasField('zen-product-media-ratio')"
+                                                :label="fieldLabel('zen-product-media-ratio')"
+                                                :help-text="fieldHelp('zen-product-media-ratio')"
+                                                :options="fieldOptions('zen-product-media-ratio')"
+                                                :model-value="fieldValue('zen-product-media-ratio')"
+                                                @update:model-value="setFieldValue('zen-product-media-ratio', $event)"
+                                            />
+
+                                            <div class="zen-wizard-collapse">
+                                                <button
+                                                    type="button"
+                                                    class="zen-wizard-collapse__toggle"
+                                                    :aria-expanded="aspectRatioExpanded ? 'true' : 'false'"
+                                                    @click="aspectRatioExpanded = !aspectRatioExpanded"
+                                                >
+                                                    <mt-icon
+                                                        name="regular-chevron-right-xs"
+                                                        size="12"
+                                                        class="zen-wizard-collapse__icon"
+                                                        :class="{ 'is-expanded': aspectRatioExpanded }"
+                                                        aria-hidden="true"
+                                                    />
+                                                    {{ $tc('zen-theme-horizon-wizard.productImages.ratioTitle') }}
+                                                </button>
+
+                                                <div
+                                                    v-if="aspectRatioExpanded"
+                                                    class="zen-wizard-collapse__content"
+                                                >
+                                                    <p class="zen-wizard__text">{{ $tc('zen-theme-horizon-wizard.productImages.ratioHint') }}</p>
+                                                    <p class="zen-wizard__text">{{ $tc('zen-theme-horizon-wizard.productImages.ratioDetected') }}</p>
+
+                                                    <div class="zen-wizard__row zen-wizard__row--two">
+                                                        <mt-number-field
+                                                            v-for="fieldName in filterFields(['zen-product-media-width', 'zen-product-media-height'])"
+                                                            :key="fieldName"
+                                                            :label="fieldLabel(fieldName)"
+                                                            :help-text="fieldHelp(fieldName)"
+                                                            :model-value="fieldValue(fieldName) || null"
+                                                            :min="0"
+                                                            @update:model-value="setFieldValue(fieldName, $event)"
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <h4 class="zen-wizard__subtitle">{{ $tc('zen-theme-horizon-wizard.productImages.backgroundTitle') }}</h4>
+                                            <p class="zen-wizard__text">{{ $tc('zen-theme-horizon-wizard.productImages.backgroundHint') }}</p>
+
+                                            <mt-colorpicker
+                                                v-if="hasField('zen-product-media-bg')"
+                                                :label="fieldLabel('zen-product-media-bg')"
+                                                :model-value="fieldValue('zen-product-media-bg')"
+                                                :alpha="false"
+                                                @update:model-value="setFieldValue('zen-product-media-bg', $event)"
+                                            />
+                                            <mt-switch
+                                                v-if="hasField('zen-product-media-color-overlay')"
+                                                :label="fieldLabel('zen-product-media-color-overlay')"
+                                                :model-value="fieldValue('zen-product-media-color-overlay')"
+                                                @update:model-value="setFieldValue('zen-product-media-color-overlay', $event)"
+                                            />
+                                            <mt-number-field
+                                                v-if="hasField('zen-product-media-color-overlay-strength') && fieldValue('zen-product-media-color-overlay')"
+                                                :label="fieldLabel('zen-product-media-color-overlay-strength')"
+                                                :help-text="fieldHelp('zen-product-media-color-overlay-strength')"
+                                                :model-value="fieldValue('zen-product-media-color-overlay-strength')"
+                                                :min="0"
+                                                :max="100"
+                                                @update:model-value="setFieldValue('zen-product-media-color-overlay-strength', $event)"
+                                            />
+                                        </div>
+
+                                        </div>
+
+                                        <div class="zen-wizard__preview">
+                                            <div class="zen-wizard-product">
+                                                <div
+                                                    class="zen-wizard-product__media"
+                                                    :style="{ aspectRatio: productImageAspectRatio, background: productMediaBackground }"
+                                                >
+                                                    <img
+                                                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/wizard/products/wizard-round-smartwatch-01-cover.webp')"
+                                                        alt=""
+                                                        loading="lazy"
+                                                    />
+                                                    <span
+                                                        v-if="fieldValue('zen-product-media-color-overlay')"
+                                                        class="zen-wizard-product__overlay"
+                                                        :style="{
+                                                            background: fieldValue('zen-product-media-bg') || undefined,
+                                                            opacity: (fieldValue('zen-product-media-color-overlay-strength') || 0) / 100,
+                                                        }"
+                                                    ></span>
+                                                </div>
+                                                <span class="zen-wizard-product__line zen-wizard-product__line--title"></span>
+                                                <span class="zen-wizard-product__line zen-wizard-product__line--price"></span>
+                                                <span
+                                                    class="zen-wizard-product__line zen-wizard-product__line--button"
+                                                    :style="{
+                                                        background: resolveColorValue('sw-color-buy-button'),
+                                                        borderRadius: `${fieldValue('zen-layout-button-radius') || 0}px`,
+                                                    }"
+                                                ></span>
+                                            </div>
+                                            <p class="zen-wizard__disclaimer">{{ $tc('zen-theme-horizon-wizard.previewDisclaimer') }}</p>
+                                        </div>
+                                    </div>
+                                </template>
+                                {% endblock %}
+
+                                {% block zen_wizard_index_step_gallery %}
+                                <template v-else-if="stepKey === 'gallery'">
+                                    <div class="zen-wizard__head">
+                                        <h3 class="zen-wizard__title">{{ $tc('zen-theme-horizon-wizard.steps.gallery') }}</h3>
+                                        <p class="zen-wizard__text">{{ $tc('zen-theme-horizon-wizard.gallery.text') }}</p>
+                                    </div>
+
+                                    <div
+                                        class="zen-wizard-fan"
+                                        role="radiogroup"
+                                        :aria-label="$tc('zen-theme-horizon-wizard.steps.gallery')"
+                                    >
+                                        <button
+                                            v-for="(item, index) in galleryItems"
+                                            :key="item.mode"
+                                            type="button"
+                                            class="zen-wizard-fan__card"
+                                            :class="{ 'is-selected': fieldValue('zen-product-gallery-mode') === item.mode }"
+                                            :style="fanStyle(index)"
+                                            role="radio"
+                                            :aria-checked="fieldValue('zen-product-gallery-mode') === item.mode"
+                                            @click="selectGalleryMode(item.mode)"
+                                        >
+                                            <span class="zen-wizard-gallery">
+                                                <span class="zen-wizard-gallery__media" :class="`is-${item.mode}`">
+                                                    <template v-if="item.mode === 'slider'">
+                                                        <span class="zen-wizard-gallery__thumbs">
+                                                            <img v-for="n in 4" :key="n" :src="galleryImagePath(item.mode, n - 1)" alt="" loading="lazy" />
+                                                        </span>
+                                                        <span class="zen-wizard-gallery__stage">
+                                                            <img class="zen-wizard-gallery__main" :src="galleryImagePath(item.mode, 0)" alt="" loading="lazy" />
+                                                            <span class="zen-wizard-gallery__chevron is-prev" aria-hidden="true">
+                                                                <mt-icon name="regular-chevron-left-xs" size="12" />
+                                                            </span>
+                                                            <span class="zen-wizard-gallery__chevron is-next" aria-hidden="true">
+                                                                <mt-icon name="regular-chevron-right-xs" size="12" />
+                                                            </span>
+                                                        </span>
+                                                    </template>
+
+                                                    <template v-else-if="item.mode === 'scroller'">
+                                                        <span class="zen-wizard-gallery__thumbs">
+                                                            <img v-for="n in 4" :key="n" :src="galleryImagePath(item.mode, n - 1)" alt="" loading="lazy" />
+                                                        </span>
+                                                        <span class="zen-wizard-gallery__stack">
+                                                            <img v-for="n in 3" :key="n" :src="galleryImagePath(item.mode, n - 1)" alt="" loading="lazy" />
+                                                        </span>
+                                                    </template>
+
+                                                    <template v-else>
+                                                        <img v-for="n in 4" :key="n" :src="galleryImagePath(item.mode, n - 1)" alt="" loading="lazy" />
+                                                    </template>
+                                                </span>
+
+                                                <span class="zen-wizard-gallery__buybox">
+                                                    <span class="zen-wizard-gallery__line is-title" style="width: 92%"></span>
+                                                    <span class="zen-wizard-gallery__line is-title" style="width: 58%"></span>
+                                                    <span class="zen-wizard-gallery__line" style="width: 88%"></span>
+                                                    <span class="zen-wizard-gallery__line" style="width: 64%"></span>
+                                                    <span class="zen-wizard-gallery__price"></span>
+                                                    <span v-if="item.mode === 'scroller'" class="zen-wizard-gallery__variants">
+                                                        <span v-for="(color, colorIndex) in ['#c9b79c', '#3f3f3d', '#8c9a78', '#d39a73']" :key="color" :class="{ 'is-active': colorIndex === 0 }" :style="{ background: color }"></span>
+                                                    </span>
+                                                    <span v-else-if="item.mode === 'grid'" class="zen-wizard-gallery__variants zen-wizard-gallery__variants--size">
+                                                        <span v-for="label in ['S', 'M', 'L', 'XL']" :key="label" :class="{ 'is-active': label === 'M' }">{{ label }}</span>
+                                                    </span>
+                                                    <span class="zen-wizard-gallery__cart">
+                                                        <span class="zen-wizard-gallery__qty"></span>
+                                                        <span class="zen-wizard-gallery__cta"></span>
+                                                    </span>
+                                                </span>
+
+                                                <span v-if="item.mode === 'grid'" class="zen-wizard-gallery__details">
+                                                    <span class="zen-wizard-gallery__tabs"><i></i><i></i><i></i></span>
+                                                    <span class="zen-wizard-gallery__line" style="width: 92%"></span>
+                                                    <span class="zen-wizard-gallery__line" style="width: 84%"></span>
+                                                    <span class="zen-wizard-gallery__line" style="width: 90%"></span>
+                                                    <span class="zen-wizard-gallery__line" style="width: 46%"></span>
+                                                </span>
+                                            </span>
+                                            <zen-badge class="zen-wizard-fan__badge">{{ item.label }}</zen-badge>
+                                        </button>
+                                    </div>
+                                </template>
+                                {% endblock %}
+
+                            </section>
+
+                            {% block zen_wizard_index_nav %}
+                            <div class="zen-wizard__nav">
+                                <span class="zen-wizard__step-count">
+                                    {{ $tc('zen-theme-horizon-wizard.stepCount', 0, { current: stepIndex + 1, total: stepperSteps.length }) }}
+                                </span>
+
+                                <span class="zen-wizard__nav-actions">
+                                <zen-text-link
+                                    :disabled="isBusy"
+                                    @click="back"
+                                >
+                                    {{ $tc('zen-theme-horizon-wizard.buttons.back') }}
+                                </zen-text-link>
+
+                                <mt-button
+                                    variant="primary"
+                                    size="default"
+                                    :is-loading="isApplyingPreset"
+                                    :disabled="isBusy || !canEdit"
+                                    @click="next"
+                                >
+                                    <span class="zen-wizard__button-label">
+                                        <template v-if="isLastStep">{{ $tc('zen-theme-horizon-wizard.buttons.finish') }}</template>
+                                        <template v-else>{{ $tc('zen-theme-horizon-wizard.buttons.next') }}</template>
+                                        <mt-icon
+                                            v-if="!isLastStep"
+                                            name="regular-long-arrow-right"
+                                            size="16"
+                                            aria-hidden="true"
+                                        />
+                                    </span>
+                                </mt-button>
+                                </span>
+                            </div>
+                            {% endblock %}
+                        </template>
+                    </section>
+                </div>
+            </div>
+        </template>
+        {% endblock %}
+    </sw-page>
+{% endblock %}

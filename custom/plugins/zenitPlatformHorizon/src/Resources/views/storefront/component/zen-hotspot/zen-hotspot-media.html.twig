@@ -1,0 +1,111 @@
+{% block zen_hotspot_media %}
+    {% set displayMode = displayMode|default('standard') %}
+    {% set hotspotIcon = hotspotIcon|default('plus') %}
+    {% set idPrefix = idPrefix|default('zen-hotspot') %}
+    {% set popoverVariant = popoverVariant|default('card') %}
+
+    {% set hotspotOptions = {
+        displayMode: displayMode,
+        horizontalAlign: horizontalAlign|default('center'),
+        verticalAlign: verticalAlign|default('center')
+    } %}
+
+    {% set mediaClasses = [
+        'zen-hotspot-media',
+        'is-' ~ displayMode,
+        'is-icon-' ~ hotspotIcon,
+        'is-popover-' ~ popoverVariant,
+        hotspotPulse ? 'has-pulse' : null
+    ]|filter(item => item is not null) %}
+
+    <div class="{{ mediaClasses|join(' ') }}"
+         data-zen-hotspot="true"
+         data-zen-hotspot-options="{{ hotspotOptions|json_encode }}"
+         {% if media.metaData.width|default(0) and media.metaData.height|default(0) %}
+             data-zen-hotspot-ratio="{{ media.metaData.width }}/{{ media.metaData.height }}"
+         {% endif %}>
+
+        {% block zen_hotspot_media_image %}
+            <div class="zen-hotspot-media-image">
+                {% set attributes = {
+                    class: 'zen-hotspot-image',
+                    draggable: 'false'
+                }|merge(imageAttributes|default({})) %}
+
+                {% sw_thumbnails 'zen-hotspot-image-thumbnails' with {
+                    media: media,
+                    sizes: sizes|default({ default: '100vw' }),
+                    attributes: attributes
+                } %}
+            </div>
+        {% endblock %}
+
+        {% block zen_hotspot_media_layer %}
+            {# ... @zenit - the layer covers the rendered image, in cover mode the plugin sets its size, so the spots follow the visible part of the image #}
+            <div class="zen-hotspot-layer">
+                {% for hotspot in hotspots %}
+                    {% set number = loop.index %}
+                    {% set popoverId = idPrefix ~ '-hotspot-' ~ number %}
+
+                    {% if hotspot.type == 'product' %}
+                        {% set hotspotLabel = hotspot.product.translated.name %}
+                    {% else %}
+                        {% set hotspotLabel = hotspot.title %}
+                    {% endif %}
+
+                    {% set triggerLabel = 'zentheme.element.cmsHotspot.trigger'|trans({ '%number%': number })|striptags %}
+                    {% if hotspotLabel %}
+                        {% set triggerLabel = triggerLabel ~ ': ' ~ hotspotLabel|striptags %}
+                    {% endif %}
+
+                    {# ... @zenit - a link without title and text needs no popover, the spot itself is the link #}
+                    {% set isDirectLink = hotspot.type == 'link' and hotspot.url and not hotspot.title and not hotspot.content %}
+
+                    {% block zen_hotspot_media_hotspot %}
+                        <div class="zen-hotspot is-{{ hotspot.type }}"
+                             style="top: {{ hotspot.top }}%; left: {{ hotspot.left }}%;"
+                             data-zen-hotspot-item="{{ hotspot.id }}"
+                             {% if hotspot.productId %}data-zen-hotspot-product-id="{{ hotspot.productId }}"{% endif %}>
+
+                            {% set triggerIcon %}
+                                <span class="zen-hotspot-icon" aria-hidden="true">
+                                    {%- if hotspotIcon == 'number' -%}{{ number }}{%- endif -%}
+                                </span>
+                            {% endset %}
+
+                            {% if isDirectLink %}
+                                {% block zen_hotspot_media_hotspot_link %}
+                                    <a href="{{ hotspot.url }}"
+                                       class="zen-hotspot-trigger"
+                                       aria-label="{{ triggerLabel }}"
+                                       {% if hotspot.newTab %}target="_blank" rel="noopener"{% endif %}>
+                                        {{ triggerIcon }}
+                                    </a>
+                                {% endblock %}
+                            {% else %}
+                                {% block zen_hotspot_media_hotspot_trigger %}
+                                    <button type="button"
+                                            class="zen-hotspot-trigger"
+                                            aria-label="{{ triggerLabel }}"
+                                            aria-expanded="false"
+                                            aria-controls="{{ popoverId }}">
+                                        {{ triggerIcon }}
+                                    </button>
+                                {% endblock %}
+
+                                {% block zen_hotspot_media_hotspot_popover %}
+                                    <div class="zen-hotspot-popover" id="{{ popoverId }}">
+                                        {% sw_include '@zenitPlatformHorizon/storefront/component/zen-hotspot/zen-hotspot-popover.html.twig' with {
+                                            hotspot: hotspot,
+                                            variant: popoverVariant
+                                        } %}
+                                    </div>
+                                {% endblock %}
+                            {% endif %}
+                        </div>
+                    {% endblock %}
+                {% endfor %}
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

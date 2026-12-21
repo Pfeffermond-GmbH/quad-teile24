@@ -1,0 +1,13 @@
+id: cc7de6600732478ea78b396b4fd7d2e3
+version_upgrade: minor
+title:
+  de: Neuer Dokumenttyp „Handelsrechnung“
+  en: New document type "Commercial invoice"
+message:
+  de: Der neue Dokumenttyp „Handelsrechnung“ lässt sich mit der Flow-Builder-Aktion „Datei als Dokument an Bestellung anhängen“ an Bestellungen anhängen und mit dem Versandetikett an den Versanddienstleister übertragen.
+  en: The new document type "Commercial invoice" can be attached to orders with the Flow Builder action "Attach file to order as document" and transmitted to the carrier with the shipping label.
+modules:
+  - shipping-labels
+  - customs
+  - documents
+  - flow-builder

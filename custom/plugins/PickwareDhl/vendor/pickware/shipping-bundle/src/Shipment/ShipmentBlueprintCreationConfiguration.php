@@ -18,6 +18,9 @@ class ShipmentBlueprintCreationConfiguration implements JsonSerializable
     private ?bool $skipParcelRepacking;
     private ?string $shippingMethodId;
 
+    /**
+     * @return array{skipParcelRepacking: bool|null, shippingMethodId: string|null}
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -26,6 +29,9 @@ class ShipmentBlueprintCreationConfiguration implements JsonSerializable
         ];
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
         $self = new self();

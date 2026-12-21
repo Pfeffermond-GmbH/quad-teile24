@@ -2,9 +2,9 @@
     <div class="sw-cms-el-config-zen-category-listing">
         {% block sw_cms_element_zen_category_listing_config_tabs %}
             <mt-tabs
-                position-identifier="sw-cms-element-config-category-listing"
+                position-identifier="sw-cms-element-config-zen-category-listing"
                 class="sw-cms-el-config-zen-category-listing__tabs"
-                :items="element?.config?.layout?.value === 'text' ? tabItems.filter(t => t.name !== 'imageSettings') : tabItems"
+                :items="element?.config?.layout?.value === 'text' ? tabItems.filter(t => t.name !== 'image') : tabItems"
                 :default-item="defaultTabItem"
                 @new-item-active="setActiveTabItem"
             />
@@ -24,545 +24,992 @@
                         </mt-banner>
                     {% endblock %}
 
-                    {% block sw_cms_element_zen_category_listing_config_basic_settings_custom_entry_point %}
+                    {% block sw_cms_element_zen_category_listing_config_settings_custom_entry_point %}
                         <div class="sw-cms-el-config-zen-category-listing__element-border sw-cms-zen-settings-group">
-                            <mt-switch
-                                v-model="element.config.customEntryPoint.value"
-                                bordered
-                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customEntryPoint')"
-                                @input="onToggleCustomEntryPoint"
-                            />
+                            <sw-cms-zen-inherit-wrapper
+                                field="customEntryPoint"
+                                :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.customEntryPoint.value"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customEntryPoint')"
+                                        :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customEntryPointHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        @input="onToggleCustomEntryPoint"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
 
                             <template v-if="element.config.customEntryPoint.value">
-                                <sw-category-tree-field
-                                    v-model="element.config.category.value"
+                                <sw-cms-zen-inherit-wrapper
+                                    field="category"
+                                    :element="element"
                                     :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customEntryPoint')"
-                                    :placeholder="$t('sw-text-editor-toolbar.link.placeholderCategory')"
-                                    :categories-collection="categoryCollection"
-                                    @selection-add="addCategoryToSelection"
-                                    @selection-remove="removeCategoryFromSelection"
-                                />
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <sw-category-tree-field
+                                            v-model="element.config.category.value"
+                                            :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenCategoryListing.config.settings.label.customEntryPoint')"
+                                            :placeholder="$t('sw-text-editor-toolbar.link.placeholderCategory')"
+                                            :categories-collection="categoryCollection"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            @selection-add="addCategoryToSelection"
+                                            @selection-remove="removeCategoryFromSelection"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
                             </template>
                         </div>
                     {% endblock %}
 
-                    {% block sw_cms_element_zen_category_listing_config_basic_settings_custom_category_list %}
+                    {% block sw_cms_element_zen_category_listing_config_settings_custom_category_list %}
                         <div class="sw-cms-el-config-zen-category-listing__element-border sw-cms-zen-settings-group">
-                            <mt-switch
-                                v-model="element.config.customCategoryList.value"
-                                bordered
-                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customCategoryList')"
-                                @input="onToggleCustomCategoryList"
-                            />
+                            <sw-cms-zen-inherit-wrapper
+                                field="customCategoryList"
+                                :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.customCategoryList.value"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customCategoryList')"
+                                        :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customCategoryListHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        @input="onToggleCustomCategoryList"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
 
                             <template v-if="element.config.customCategoryList.value">
-                                <sw-category-tree-field
-                                    v-model="element.config.categoryList.value"
+                                <sw-cms-zen-inherit-wrapper
+                                    field="categoryList"
+                                    :element="element"
                                     :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.customCategoryList')"
-                                    :placeholder="$t('sw-text-editor-toolbar.link.placeholderCategory')"
-                                    :categories-collection="customCategoryCollection"
-                                    @selection-add="addCategoryToCustomSelection"
-                                    @selection-remove="removeCategoryFromCustomSelection"
-                                />
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <sw-category-tree-field
+                                            v-model="element.config.categoryList.value"
+                                            :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenCategoryListing.config.settings.label.customCategoryList')"
+                                            :placeholder="$t('sw-text-editor-toolbar.link.placeholderCategory')"
+                                            :categories-collection="customCategoryCollection"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            @selection-add="addCategoryToCustomSelection"
+                                            @selection-remove="removeCategoryFromCustomSelection"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
                             </template>
                         </div>
                     {% endblock %}
 
                     {% block sw_cms_element_zen_category_listing_config_settings_css_classes %}
                         <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.content.headline.customClasses') }}</h3>
-                        <mt-text-field
-                            v-model="element.config.customClasses.value"
+
+                        <sw-cms-zen-inherit-wrapper
+                            field="customClasses"
+                            :element="element"
                             :label="$t('sw-cms.elements.zenCategoryListing.config.content.label.customClasses')"
-                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.content.placeholder.customClasses')"
-                            :help-text="$t('sw-cms.elements.zenCategoryListing.config.content.label.customClassesHelpText')"
-                        />
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                    v-model="element.config.customClasses.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenCategoryListing.config.content.label.customClasses')"
+                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.content.placeholder.customClasses')"
+                                    :help-text="$t('sw-cms.elements.zenCategoryListing.config.content.label.customClassesHelpText')"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
                     {% endblock %}
                 </sw-container>
             {% endblock %}
 
-            {% block sw_cms_element_zen_category_listing_config_basic_settings %}
+            {% block sw_cms_element_zen_category_listing_config_settings %}
                 <sw-container
-                    v-if="activeTabItem === 'basicSettings'"
-                    class="sw-cms-el-config-zen-category-listing__tab-basic-settings zen-tabs-content"
+                    v-if="activeTabItem === 'settings'"
+                    class="sw-cms-el-config-zen-category-listing__tab-settings zen-tabs-content"
                 >
 
                     <div class="sw-cms-zen-settings-group-grid">
-                        {% block sw_cms_element_zen_category_listing_config_basic_settings_layout %}
-                            <mt-select
-                                v-model="element.config.layout.value"
-                                class="sw-cms-el-config-zen-category-listing__layout"
+                        {% block sw_cms_element_zen_category_listing_config_settings_layout %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="layout"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.layout')"
-                                :options="layoutOptions"
-                                hideClearableButton
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.layout.value"
+                                        class="sw-cms-el-config-zen-category-listing__layout"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.layout')"
+                                        :options="layoutOptions"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_category_listing_config_basic_settings_gutter %}
-                            <mt-text-field
-                                v-model="element.config.gutter.value"
+                        {% block sw_cms_element_zen_category_listing_config_settings_gutter %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="gutter"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gutter')"
-                                :helpText="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gutterHelpText')"
-                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gutter')"
-                                @blur="onChangeGutter"
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-text-field
+                                        v-model="element.config.gutter.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.gutter')"
+                                        :helpText="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gutterHelpText')"
+                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gutter')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        @blur="onChangeGutter"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
                     </div>
 
-                    {% block sw_cms_element_zen_category_listing_config_basic_settings_items %}
-                        <div class="sw-cms-el-config-zen-category-listing__slider sw-cms-zen-settings-group">
-                            <p>{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.items') }}</p>
-                            <div class="sw-cms-el-config-zen-category-listing__items sw-cms-zen-settings-group-grid--small">
-                                <mt-number-field
-                                    v-model="element.config.itemsXS.value"
-                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXS')"
-                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXS')"
-                                    :min="1"
-                                    :max="12"
-                                />
-                                <mt-number-field
-                                    v-model="element.config.itemsSM.value"
-                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsSM')"
-                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsSM')"
-                                    :min="1"
-                                    :max="12"
-                                />
-                                <mt-number-field
-                                    v-model="element.config.itemsMD.value"
-                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsMD')"
-                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsMD')"
-                                    :min="1"
-                                    :max="12"
-                                />
-                                <mt-number-field
-                                    v-model="element.config.itemsLG.value"
-                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsLG')"
-                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsLG')"
-                                    :min="1"
-                                    :max="12"
-                                />
-                                <mt-number-field
-                                    v-model="element.config.itemsXL.value"
-                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXL')"
-                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXL')"
-                                    :min="1"
-                                    :max="12"
-                                />
-                                <mt-number-field
-                                    v-model="element.config.itemsXXL.value"
-                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXXL')"
-                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.itemsXXL')"
-                                    :min="1"
-                                    :max="12"
-                                />
-                            </div>
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.items') }}</h3>
+
+                    {% block sw_cms_element_zen_category_listing_config_settings_items %}
+                        <p class="sw-cms-el-config-zen-category-listing__hint">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.label.viewportsHelpText') }}</p>
+
+                        <sw-cms-zen-viewport-settings
+                            :element="element"
+                            @element-update="emitUpdateEl"
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_category_listing_config_settings_slider %}
+                        <div class="sw-cms-zen-settings-group-grid">
+                            {% block sw_cms_element_zen_category_listing_config_settings_slider_navigation_arrows %}
+                                <sw-cms-zen-inherit-wrapper
+                                    field="navigationArrows"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.navigationArrows')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                            v-model="element.config.navigationArrows.value"
+                                            :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenCategoryListing.config.settings.label.navigationArrows')"
+                                            @update:model-value="emitUpdateEl"
+                                            :options="navigationArrowsOptions"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            hideClearableButton
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
                         </div>
                     {% endblock %}
 
-                    {% block sw_cms_element_zen_category_listing_config_basic_settings_slider %}
-                        <div class="sw-cms-el-config-zen-category-listing__slider sw-cms-zen-settings-group">
-                            <mt-switch
-                                v-model="element.config.slider.value"
-                                bordered
-                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.slider')"
-                                @update:model-value="onChangeSlider"
-                            />
-
-                            <template v-if="element.config.slider.value">
-                                <div class="sw-cms-el-config-zen-category-listing__slider-inner">
-                                    <div class="sw-cms-zen-settings-group-grid--small">
-                                        <mt-switch
-                                            v-model="element.config.sliderXS.value"
-                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderXS')"
-                                        />
-                                        <mt-switch
-                                            v-model="element.config.sliderSM.value"
-                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderSM')"
-                                        />
-                                        <mt-switch
-                                            v-model="element.config.sliderMD.value"
-                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderMD')"
-                                        />
-                                        <mt-switch
-                                            v-model="element.config.sliderLG.value"
-                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderLG')"
-                                        />
-                                        <mt-switch
-                                            v-model="element.config.sliderXL.value"
-                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderXL')"
-                                        />
-                                        <mt-switch
-                                            v-model="element.config.sliderXXL.value"
-                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.sliderXXL')"
-                                        />
-                                    </div>
-
-                                    <div class="sw-cms-zen-settings-group-grid">
-                                        {% block sw_cms_element_zen_category_listing_config_basic_settings_slider_navigation_arrows %}
-                                            <mt-select
-                                                v-model="element.config.navigationArrows.value"
-                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.navigationArrows')"
-                                                @update:model-value="emitUpdateEl"
-                                                :options="navigationArrowsOptions"
-                                                hideClearableButton
-                                            />
-                                        {% endblock %}
-                                    </div>
-                                </div>
-                            </template>
-                        </div>
-                    {% endblock %}
-
-                    {% block sw_cms_element_zen_category_listing_config_basic_settings_show_hidden_categories %}
+                    {% block sw_cms_element_zen_category_listing_config_settings_show_hidden_categories %}
                         <div class="sw-cms-el-config-zen-category-listing__element-border sw-cms-zen-settings-group">
-                            <mt-switch
-                                v-model="element.config.showHiddenCategories.value"
-                                bordered
-                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.showHiddenCategories')"
-                                :helpText="$t('sw-cms.elements.zenCategoryListing.config.settings.label.showHiddenCategoriesHelpText')"
-                            />
+                            <sw-cms-zen-inherit-wrapper
+                                field="showHiddenCategories"
+                                :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.showHiddenCategories.value"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.showHiddenCategories')"
+                                        :helpText="$t('sw-cms.elements.zenCategoryListing.config.settings.label.showHiddenCategoriesHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         </div>
                     {% endblock %}
 
                     <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.styling') }}</h3>
 
-                    {% block sw_cms_element_zen_category_listing_config_basic_settings_background_color %}
-                        <mt-colorpicker
-                            v-model="element.config.elementBackgroundColor.value"
+                    {% block sw_cms_element_zen_category_listing_config_settings_background_color %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="elementBackgroundColor"
+                            :element="element"
                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBackgroundColor')"
-                            :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBackgroundColorHelpText')"
-                            :z-index="1001"
-                            :alpha="true"
-                        />
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-colorpicker
+                                    v-model="element.config.elementBackgroundColor.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBackgroundColor')"
+                                    :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBackgroundColorHelpText')"
+                                    :z-index="1001"
+                                    :alpha="true"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
                     {% endblock %}
 
-                    {% block sw_cms_element_zen_category_listing_config_basic_settings_element_border %}
+                    {% block sw_cms_element_zen_category_listing_config_settings_element_border %}
                         <div class="sw-cms-el-config-zen-category-listing__element-border sw-cms-zen-settings-group">
-                            <mt-switch
-                                v-model="element.config.elementBorder.value"
-                                bordered
-                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorder')"
-                            />
+                            <sw-cms-zen-inherit-wrapper
+                                field="elementBorder"
+                                :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.elementBorder.value"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorder')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
 
                             <template v-if="element.config.elementBorder.value">
                                 <div class="sw-cms-zen-settings-group-grid--3">
-                                    <mt-text-field
-                                        v-model="element.config.elementBorderWidth.value"
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="elementBorderWidth"
+                                        :element="element"
                                         :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderWidth')"
-                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderWidth')"
-                                    />
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.elementBorderWidth.value"
+                                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderWidth')"
+                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderWidth')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
 
-                                    <mt-select
-                                        v-model="element.config.elementBorderStyle.value"
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="elementBorderStyle"
+                                        :element="element"
                                         :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderStyle')"
-                                        :options="elementBorderStyleOptions"
-                                        hideClearableButton
-                                    />
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-select
+                                                v-model="element.config.elementBorderStyle.value"
+                                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderStyle')"
+                                                :options="elementBorderStyleOptions"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                hideClearableButton
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
 
-                                    <mt-colorpicker
-                                        v-model="element.config.elementBorderColor.value"
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="elementBorderColor"
+                                        :element="element"
                                         :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderColor')"
-                                        :z-index="1001"
-                                        :alpha="true"
-                                    />
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-colorpicker
+                                                v-model="element.config.elementBorderColor.value"
+                                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderColor')"
+                                                :z-index="1001"
+                                                :alpha="true"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
                                 </div>
                             </template>
                         </div>
                     {% endblock %}
 
                     <div class="sw-cms-zen-settings-group-grid">
-                        {% block sw_cms_element_zen_category_listing_config_basic_settings_element_paddings %}
+                        {% block sw_cms_element_zen_category_listing_config_settings_element_paddings %}
                             <div class="sw-cms-el-config-zen-category-listing__element-paddings sw-cms-zen-settings-group">
-                                <mt-switch
-                                    v-model="element.config.elementPaddings.value"
-                                    bordered
-                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddings')"
-                                />
+                                <sw-cms-zen-inherit-wrapper
+                                    field="elementPaddings"
+                                    :element="element"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-switch
+                                            v-model="element.config.elementPaddings.value"
+                                            bordered
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddings')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
 
                                 <template v-if="element.config.elementPaddings.value">
                                     <div class="sw-cms-zen-settings-group-grid--4">
-                                        <mt-text-field
-                                            v-model="element.config.elementPaddingTop.value"
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="elementPaddingTop"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingTop')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingTop')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.elementPaddingRight.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.elementPaddingTop.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingTop')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingTop')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="elementPaddingRight"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingRight')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingRight')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.elementPaddingBottom.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.elementPaddingRight.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingRight')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingRight')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="elementPaddingBottom"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingBottom')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingBottom')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.elementPaddingLeft.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.elementPaddingBottom.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingBottom')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingBottom')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="elementPaddingLeft"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingLeft')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingLeft')"
-                                        />
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.elementPaddingLeft.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingLeft')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementPaddingLeft')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
                                     </div>
                                 </template>
                             </div>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_category_listing_config_basic_settings_element_border_radius %}
+                        {% block sw_cms_element_zen_category_listing_config_settings_element_border_radius %}
                             <div class="sw-cms-el-config-zen-category-listing__element-border-radius sw-cms-zen-settings-group">
-                                <mt-switch
-                                    v-model="element.config.elementBorderRadius.value"
-                                    bordered
-                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadius')"
-                                />
+                                <sw-cms-zen-inherit-wrapper
+                                    field="elementBorderRadius"
+                                    :element="element"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-switch
+                                            v-model="element.config.elementBorderRadius.value"
+                                            bordered
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadius')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
 
                                 <template v-if="element.config.elementBorderRadius.value">
                                     <div class="sw-cms-zen-settings-group-grid--2">
-                                        <mt-text-field
-                                            v-model="element.config.elementBorderRadiusTopLeft.value"
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="elementBorderRadiusTopLeft"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopLeft')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopLeft')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.elementBorderRadiusTopRight.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.elementBorderRadiusTopLeft.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopLeft')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopLeft')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="elementBorderRadiusTopRight"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopRight')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopRight')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.elementBorderRadiusBottomLeft.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.elementBorderRadiusTopRight.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopRight')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusTopRight')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="elementBorderRadiusBottomLeft"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomLeft')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomLeft')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.elementBorderRadiusBottomRight.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.elementBorderRadiusBottomLeft.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomLeft')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomLeft')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="elementBorderRadiusBottomRight"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomRight')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomRight')"
-                                        />
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.elementBorderRadiusBottomRight.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomRight')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.elementBorderRadiusBottomRight')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
                                     </div>
                                 </template>
                             </div>
                         {% endblock %}
                     </div>
 
-                    {% block sw_cms_element_zen_category_listing_config_basic_settings_hover %}
+                    {% block sw_cms_element_zen_category_listing_config_settings_shadow %}
+                        <sw-cms-zen-shadow-settings
+                            :element="element"
+                            @element-update="$emit('element-update', element)"
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_category_listing_config_settings_hover %}
                         <template v-if="element.config.layout.value === 'imageText'">
                             <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.animation') }}</h3>
                             <div class="sw-cms-el-config-zen-category-listing__animation sw-cms-zen-settings-group-grid">
-                                <mt-select
-                                    v-model="element.config.animationIn.value"
+                                <sw-cms-zen-inherit-wrapper
+                                    field="animationIn"
+                                    :element="element"
                                     :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.animationIn')"
-                                    @update:model-value="onChangeAnimationInMode"
-                                    :options="animationInOptions"
-                                    hideClearableButton
-                                />
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                            v-model="element.config.animationIn.value"
+                                            :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenCategoryListing.config.settings.label.animationIn')"
+                                            @update:model-value="onChangeAnimationInMode"
+                                            :options="animationInOptions"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            hideClearableButton
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
 
-                                <mt-select
-                                    v-model="element.config.animationOut.value"
+                                <sw-cms-zen-inherit-wrapper
+                                    field="animationOut"
+                                    :element="element"
                                     :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.animationOut')"
-                                    :disabled="element.config.animationIn.value === 'none'"
-                                    :options="animationOutOptions"
-                                    hideClearableButton
-                                />
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                            v-model="element.config.animationOut.value"
+                                            :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenCategoryListing.config.settings.label.animationOut')"
+                                            :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.animationIn.value === 'none'"
+                                            :options="animationOutOptions"
+                                            hideClearableButton
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
                             </div>
                         </template>
                     {% endblock %}
                 </sw-container>
             {% endblock %}
 
-            {% block sw_cms_element_zen_category_listing_config_text_settings %}
+            {% block sw_cms_element_zen_category_listing_config_text %}
                 <sw-container
-                    v-if="activeTabItem === 'textSettings' && (element.config.layout.value === 'text' || element.config.layout.value === 'imageText')"
-                    class="sw-cms-el-config-zen-category-listing__tab-text-settings zen-tabs-content"
+                    v-if="activeTabItem === 'text' && (element.config.layout.value === 'text' || element.config.layout.value === 'imageText')"
+                    class="sw-cms-el-config-zen-category-listing__tab-text zen-tabs-content"
                 >
                     <h3>{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.typography') }}</h3>
                     <div class="sw-cms-zen-settings-group-grid">
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_font_family %}
-                            <mt-select
-                                v-model="element.config.fontFamily.value"
+                        {% block sw_cms_element_zen_category_listing_config_text_font_family %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="fontFamily"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.fontFamily')"
-                                :options="fontFamilyOptions"
-                                hideClearableButton
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.fontFamily.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.fontFamily')"
+                                        :options="fontFamilyOptions"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_align %}
-                            <mt-select
-                                v-model="element.config.textAlign.value"
+                        {% block sw_cms_element_zen_category_listing_config_text_text_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="textAlign"
+                                :element="element"
                                 :label="$t('sw-cms.elements.general.config.label.textAlign')"
-                                :options="textAlignOptions"
-                                hideClearableButton
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.textAlign.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.general.config.label.textAlign')"
+                                        :options="textAlignOptions"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
                     </div>
+
                     <div class="sw-cms-zen-settings-group-grid">
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_font_size %}
-                            <mt-text-field
-                                v-model="element.config.fontSize.value"
+                        {% block sw_cms_element_zen_category_listing_config_text_font_size %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="fontSize"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.fontSize')"
-                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.fontSize')"
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-text-field
+                                        v-model="element.config.fontSize.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.fontSize')"
+                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.fontSize')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_font_weight %}
-                            <mt-select
-                                v-model="element.config.fontWeight.value"
+                        {% block sw_cms_element_zen_category_listing_config_text_font_weight %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="fontWeight"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.fontWeight')"
-                                :options="fontWeightOptions"
-                                hideClearableButton
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.fontWeight.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.fontWeight')"
+                                        :options="fontWeightOptions"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
                     </div>
 
                     <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.textElement') }}</h3>
                     <div class="sw-cms-zen-settings-group-grid">
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_color %}
-                            <mt-colorpicker
-                                v-model="element.config.textColor.value"
+                        {% block sw_cms_element_zen_category_listing_config_text_text_color %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="textColor"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textColor')"
-                                :z-index="1001"
-                                :alpha="false"
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-colorpicker
+                                        v-model="element.config.textColor.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textColor')"
+                                        :z-index="1001"
+                                        :alpha="false"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_background_color %}
-                            <mt-colorpicker
-                                v-model="element.config.textBackgroundColor.value"
+                        {% block sw_cms_element_zen_category_listing_config_text_text_background_color %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="textBackgroundColor"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundColor')"
-                                :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundColorHelpText')"
-                                :z-index="1001"
-                                :alpha="true"
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-colorpicker
+                                        v-model="element.config.textBackgroundColor.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundColor')"
+                                        :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundColorHelpText')"
+                                        :z-index="1001"
+                                        :alpha="true"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_background_blur %}
-                            <mt-text-field
-                                v-if="element.config.layout.value !== 'text'"
-                                v-model="element.config.textBackgroundBlur.value"
+                        {% block sw_cms_element_zen_category_listing_config_text_text_background_blur %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="textBackgroundBlur"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundBlur')"
-                                :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundBlurHelpText')"
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-text-field
+                                        v-if="element.config.layout.value !== 'text'"
+                                        v-model="element.config.textBackgroundBlur.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundBlur')"
+                                        :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBackgroundBlurHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
                     </div>
 
-                    {% block sw_cms_element_zen_category_listing_config_text_settings_text_position %}
-                        <mt-select
-                            v-if="element.config.layout.value === 'imageText'"
-                            v-model="element.config.textPosition.value"
+                    {% block sw_cms_element_zen_category_listing_config_text_text_position %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="textPosition"
+                            :element="element"
                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPosition')"
-                            @update:model-value="onChangeTextPosition"
-                            :options="textPositionOptions"
-                            hideClearableButton
-                        />
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-if="element.config.layout.value === 'imageText'"
+                                    v-model="element.config.textPosition.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textPosition')"
+                                    @update:model-value="onChangeTextPosition"
+                                    :options="textPositionOptions"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    hideClearableButton
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
                     {% endblock %}
 
                     <div class="sw-cms-zen-settings-group-grid">
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_horizontal_align %}
-                            <mt-select
-                                v-model="element.config.textHorizontalAlign.value"
+                        {% block sw_cms_element_zen_category_listing_config_text_text_horizontal_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="textHorizontalAlign"
+                                :element="element"
                                 :label="$t('sw-cms.elements.general.config.label.horizontalAlign')"
-                                @update:model-value="onChangeHorizontalTextAlign"
-                                :options="textHorizontalAlignOptions"
-                                hideClearableButton
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.textHorizontalAlign.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                        @update:model-value="onChangeHorizontalTextAlign"
+                                        :options="textHorizontalAlignOptions"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_vertical_align %}
-                            <mt-select
-                                v-if="element.config.layout.value !== 'text'"
-                                v-model="element.config.textVerticalAlign.value"
+                        {% block sw_cms_element_zen_category_listing_config_text_text_vertical_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="textVerticalAlign"
+                                :element="element"
                                 :label="$t('sw-cms.elements.general.config.label.verticalAlign')"
-                                @update:model-value="onChangeVerticalTextAlign"
-                                :options="textVerticalAlignOptions"
-                                hideClearableButton
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-if="element.config.layout.value !== 'text'"
+                                        v-model="element.config.textVerticalAlign.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.general.config.label.verticalAlign')"
+                                        @update:model-value="onChangeVerticalTextAlign"
+                                        :options="textVerticalAlignOptions"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
                     </div>
 
                     <div class="sw-cms-zen-settings-group-grid">
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_min_width %}
-                            <mt-text-field
-                                v-model="element.config.textMinWidth.value"
+                        {% block sw_cms_element_zen_category_listing_config_text_text_min_width %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="textMinWidth"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMinWidth')"
-                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMinWidth')"
-                                :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMinWidthHelpText')"
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-text-field
+                                        v-model="element.config.textMinWidth.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textMinWidth')"
+                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMinWidth')"
+                                        :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMinWidthHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_max_width %}
-                            <mt-text-field
-                                v-model="element.config.textMaxWidth.value"
+                        {% block sw_cms_element_zen_category_listing_config_text_text_max_width %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="textMaxWidth"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMaxWidth')"
-                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMaxWidth')"
-                                :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMaxWidthHelpText')"
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-text-field
+                                        v-model="element.config.textMaxWidth.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textMaxWidth')"
+                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMaxWidth')"
+                                        :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMaxWidthHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
                     </div>
 
                     <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.textAdvanced') }}</h3>
                     <div class="sw-cms-zen-settings-group-grid">
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_paddings %}
+                        {% block sw_cms_element_zen_category_listing_config_text_text_paddings %}
                             <div class="sw-cms-el-config-zen-category-listing__text-paddings sw-cms-zen-settings-group">
-                                <mt-switch
-                                    v-model="element.config.textPaddings.value"
-                                    bordered
-                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddings')"
-                                />
+                                <sw-cms-zen-inherit-wrapper
+                                    field="textPaddings"
+                                    :element="element"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-switch
+                                            v-model="element.config.textPaddings.value"
+                                            bordered
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddings')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
 
                                 <template v-if="element.config.textPaddings.value">
                                     <div class="sw-cms-zen-settings-group-grid--4">
-                                        <mt-text-field
-                                            v-model="element.config.textPaddingTop.value"
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="textPaddingTop"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingTop')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingTop')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.textPaddingRight.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.textPaddingTop.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingTop')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingTop')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="textPaddingRight"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingRight')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingRight')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.textPaddingBottom.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.textPaddingRight.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingRight')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingRight')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="textPaddingBottom"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingBottom')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingBottom')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.textPaddingLeft.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.textPaddingBottom.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingBottom')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingBottom')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="textPaddingLeft"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingLeft')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingLeft')"
-                                        />
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.textPaddingLeft.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingLeft')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textPaddingLeft')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
                                     </div>
                                 </template>
                             </div>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_category_listing_config_text_settings_text_margins %}
+                        {% block sw_cms_element_zen_category_listing_config_text_text_margins %}
                             <template v-if="element.config.layout.value !== 'text'">
                                 <div class="sw-cms-el-config-zen-category-listing__text-margins sw-cms-zen-settings-group">
-                                    <mt-switch
-                                        v-model="element.config.textMargins.value"
-                                        bordered
-                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMargins')"
-                                    />
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="textMargins"
+                                        :element="element"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-switch
+                                                v-model="element.config.textMargins.value"
+                                                bordered
+                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMargins')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
 
                                     <template v-if="element.config.textMargins.value">
                                         <div class="sw-cms-zen-settings-group-grid--4">
-                                            <mt-text-field
-                                                v-model="element.config.textMarginTop.value"
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="textMarginTop"
+                                                :element="element"
                                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginTop')"
-                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginTop')"
-                                            />
-                                            <mt-text-field
-                                                v-model="element.config.textMarginRight.value"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                        v-model="element.config.textMarginTop.value"
+                                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginTop')"
+                                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginTop')"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="textMarginRight"
+                                                :element="element"
                                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginRight')"
-                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginRight')"
-                                            />
-                                            <mt-text-field
-                                                v-model="element.config.textMarginBottom.value"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                        v-model="element.config.textMarginRight.value"
+                                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginRight')"
+                                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginRight')"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="textMarginBottom"
+                                                :element="element"
                                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginBottom')"
-                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginBottom')"
-                                            />
-                                            <mt-text-field
-                                                v-model="element.config.textMarginLeft.value"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                        v-model="element.config.textMarginBottom.value"
+                                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginBottom')"
+                                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginBottom')"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="textMarginLeft"
+                                                :element="element"
                                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginLeft')"
-                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginLeft')"
-                                            />
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                        v-model="element.config.textMarginLeft.value"
+                                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginLeft')"
+                                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textMarginLeft')"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
                                         </div>
                                     </template>
                                 </div>
@@ -570,193 +1017,417 @@
                         {% endblock %}
                     </div>
 
-                    {% block sw_cms_element_zen_category_listing_config_text_settings_text_border_radius %}
+                    {% block sw_cms_element_zen_category_listing_config_text_text_border_radius %}
                         <div class="sw-cms-el-config-zen-category-listing__text-border-radius sw-cms-zen-settings-group">
-                            <mt-switch
-                                v-model="element.config.textBorderRadius.value"
-                                bordered
-                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadius')"
-                            />
+                            <sw-cms-zen-inherit-wrapper
+                                field="textBorderRadius"
+                                :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.textBorderRadius.value"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadius')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
 
                             <template v-if="element.config.textBorderRadius.value">
                                 <div class="sw-cms-zen-settings-group-grid--2">
-                                    <mt-text-field
-                                        v-model="element.config.textBorderRadiusTopLeft.value"
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="textBorderRadiusTopLeft"
+                                        :element="element"
                                         :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopLeft')"
-                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopLeft')"
-                                    />
-                                    <mt-text-field
-                                        v-model="element.config.textBorderRadiusTopRight.value"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.textBorderRadiusTopLeft.value"
+                                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopLeft')"
+                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopLeft')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="textBorderRadiusTopRight"
+                                        :element="element"
                                         :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopRight')"
-                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopRight')"
-                                    />
-                                    <mt-text-field
-                                        v-model="element.config.textBorderRadiusBottomLeft.value"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.textBorderRadiusTopRight.value"
+                                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopRight')"
+                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusTopRight')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="textBorderRadiusBottomLeft"
+                                        :element="element"
                                         :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomLeft')"
-                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomLeft')"
-                                    />
-                                    <mt-text-field
-                                        v-model="element.config.textBorderRadiusBottomRight.value"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.textBorderRadiusBottomLeft.value"
+                                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomLeft')"
+                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomLeft')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="textBorderRadiusBottomRight"
+                                        :element="element"
                                         :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomRight')"
-                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomRight')"
-                                    />
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.textBorderRadiusBottomRight.value"
+                                                :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomRight')"
+                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textBorderRadiusBottomRight')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
                                 </div>
                             </template>
                         </div>
                     {% endblock %}
 
-                    {% block sw_cms_element_zen_category_listing_config_text_settings_text_animation %}
-                        <mt-select
-                            v-model="element.config.textHover.value"
+                    {% block sw_cms_element_zen_category_listing_config_text_text_animation %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="textHover"
+                            :element="element"
                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.textHover')"
-                            :options="textHoverOptions"
-                            hideClearableButton
-                        />
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-model="element.config.textHover.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.textHover')"
+                                    :options="textHoverOptions"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    hideClearableButton
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
                     {% endblock %}
-
                 </sw-container>
             {% endblock %}
 
-            {% block sw_cms_element_zen_category_listing_config_image_settings %}
+            {% block sw_cms_element_zen_category_listing_config_image %}
                 <sw-container
-                    v-if="activeTabItem === 'imageSettings' && (element.config.layout.value === 'image' || element.config.layout.value === 'imageText')"
-                    class="sw-cms-el-config-zen-category-listing__tab-image-settings zen-tabs-content"
+                    v-if="activeTabItem === 'image' && (element.config.layout.value === 'image' || element.config.layout.value === 'imageText')"
+                    class="sw-cms-el-config-zen-category-listing__tab-image zen-tabs-content"
                 >
-                    {% block sw_cms_element_zen_category_listing_config_image_settings_display_mode %}
-                        <mt-select
-                            v-model="element.config.displayMode.value"
-                            class="sw-cms-el-config-zen-category-listing__display-mode"
+                    {% block sw_cms_element_zen_category_listing_config_image_display_mode %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="displayMode"
+                            :element="element"
                             :label="$t('sw-cms.elements.general.config.label.displayMode')"
-                            :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.displayModeHelpText')"
-                            :options="displayModeOptions"
-                            hideClearableButton
-                        />
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-model="element.config.displayMode.value"
+                                    class="sw-cms-el-config-zen-category-listing__display-mode"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.general.config.label.displayMode')"
+                                    :help-text="$t('sw-cms.elements.zenCategoryListing.config.settings.label.displayModeHelpText')"
+                                    :options="displayModeOptions"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    hideClearableButton
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
                     {% endblock %}
 
-                    {% block sw_cms_element_zen_category_listing_config_image_settings_min_height %}
-                        <mt-text-field
-                            v-model="element.config.minHeight.value"
+                    {% block sw_cms_element_zen_category_listing_config_image_min_height %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="minHeight"
+                            :element="element"
                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.minHeight')"
-                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.placeholder.enterMinHeight')"
-                            @update:model-value="onChangeMinHeight"
-                        />
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                    v-model="element.config.minHeight.value"
+                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.minHeight')"
+                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.placeholder.enterMinHeight')"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    @update:model-value="onChangeMinHeight"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
                     {% endblock %}
 
                     <h3>{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.imageAlignment') }}</h3>
                     <div class="sw-cms-zen-settings-group-grid">
-                        {% block sw_cms_element_zen_search_banner_config_image_settings_image_horizontal_align %}
-                            <mt-select
-                                v-model="element.config.imageHorizontalAlign.value"
+                        {% block sw_cms_element_zen_search_banner_config_image_image_horizontal_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="imageHorizontalAlign"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageHorizontalAlign')"
-                                :placeholder="$t('sw-cms.elements.general.config.label.horizontalAlign')"
-                                :disabled="element.config.displayMode.value === 'standard' || element.config.displayMode.value === 'stretch'"
-                                :options="imageHorizontalAlignOptions"
-                                hideClearableButton
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.imageHorizontalAlign.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.imageHorizontalAlign')"
+                                        :placeholder="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                        :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.displayMode.value === 'standard' || element.config.displayMode.value === 'stretch'"
+                                        :options="imageHorizontalAlignOptions"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_search_banner_config_image_settings_image_vertical_align %}
-                            <mt-select
-                                v-model="element.config.imageVerticalAlign.value"
+                        {% block sw_cms_element_zen_search_banner_config_image_image_vertical_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="imageVerticalAlign"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageVerticalAlign')"
-                                :placeholder="$t('sw-cms.elements.general.config.label.verticalAlign')"
-                                :disabled="element.config.displayMode.value === 'standard' || element.config.displayMode.value === 'stretch'"
-                                :options="imageVerticalAlignOptions"
-                                hideClearableButton
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.imageVerticalAlign.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.imageVerticalAlign')"
+                                        :placeholder="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                        :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.displayMode.value === 'standard' || element.config.displayMode.value === 'stretch'"
+                                        :options="imageVerticalAlignOptions"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
                     </div>
 
                     <h3 class="has-border-top">{{ $t('sw-cms.elements.zenCategoryListing.config.settings.headline.imageAdvanced') }}</h3>
                     <div class="sw-cms-el-config-zen-category-listing__advanced">
-                        {% block sw_cms_element_zen_category_listing_config_image_settings_overlay %}
+                        {% block sw_cms_element_zen_category_listing_config_image_overlay %}
                             <div class="sw-cms-el-config-zen-category-listing__overlay sw-cms-zen-settings-group">
-                                <mt-switch
-                                    v-model="element.config.overlay.value"
-                                    bordered
-                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.overlay')"
-                                />
+                                <sw-cms-zen-inherit-wrapper
+                                    field="overlay"
+                                    :element="element"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-switch
+                                            v-model="element.config.overlay.value"
+                                            bordered
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.overlay')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
 
                                 <template v-if="element.config.overlay.value">
                                     <div class="sw-cms-el-config-zen-category-listing__overlay-inner sw-cms-zen-settings-group-grid--2">
-                                        {% block sw_cms_element_zen_category_listing_config_image_settings_overlay_color %}
-                                            <mt-colorpicker
-                                                v-model="element.config.overlayColor.value"
+                                        {% block sw_cms_element_zen_category_listing_config_image_overlay_color %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="overlayColor"
+                                                :element="element"
                                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.overlayColor')"
-                                                :z-index="1001"
-                                                :alpha="false"
-                                            />
-
-                                            <mt-text-field
-                                                v-model="element.config.overlayOpacity.value"
-                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.overlayOpacity')"
-                                                :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.overlayOpacity')"
-                                            />
-
-                                            <mt-switch
-                                                v-model="element.config.gradientOverlay.value"
-                                                bordered
-                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gradientOverlay')"
-                                            />
-
-                                            <template v-if="element.config.gradientOverlay.value">
-                                                <div class="sw-cms-el-config-zen-category-listing__gradient-overlay-inner">
-                                                    <mt-select
-                                                        v-model="element.config.gradientAngle.value"
-                                                        :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gradientAngle')"
-                                                        :options="gradientAngleOptions"
-                                                        hideClearableButton
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                        v-model="element.config.overlayColor.value"
+                                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.overlayColor')"
+                                                        :z-index="1001"
+                                                        :alpha="false"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
                                                     />
-                                                </div>
-                                            </template>
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="overlayOpacity"
+                                                :element="element"
+                                                :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.overlayOpacity')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                        v-model="element.config.overlayOpacity.value"
+                                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.overlayOpacity')"
+                                                        :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.overlayOpacity')"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+
+                                            <div class="sw-cms-zen-settings-group">
+                                                <sw-cms-zen-inherit-wrapper
+                                                    field="gradientOverlay"
+                                                    :element="element"
+                                                >
+                                                    <template #default="inheritSlotProps">
+                                                        <mt-switch
+                                                            v-model="element.config.gradientOverlay.value"
+                                                            bordered
+                                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gradientOverlay')"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                        />
+                                                    </template>
+                                                </sw-cms-zen-inherit-wrapper>
+
+                                                <template v-if="element.config.gradientOverlay.value">
+                                                    <div class="sw-cms-el-config-zen-category-listing__gradient-overlay-inner">
+                                                        <sw-cms-zen-inherit-wrapper
+                                                            field="gradientAngle"
+                                                            :element="element"
+                                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.gradientAngle')"
+                                                        >
+                                                            <template #default="inheritSlotProps">
+                                                                <mt-select
+                                                                    v-model="element.config.gradientAngle.value"
+                                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                                        ? null
+                                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.gradientAngle')"
+                                                                    :options="gradientAngleOptions"
+                                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                                    hideClearableButton
+                                                                />
+                                                            </template>
+                                                        </sw-cms-zen-inherit-wrapper>
+                                                    </div>
+                                                </template>
+                                            </div>
                                         {% endblock %}
                                     </div>
                                 </template>
                             </div>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_category_listing_config_image_settings_image_border_radius %}
+                        {% block sw_cms_element_zen_category_listing_config_image_image_border_radius %}
                             <div class="sw-cms-el-config-zen-category-listing__image-border-radius sw-cms-zen-settings-group">
-                                <mt-switch
-                                    v-model="element.config.imageBorderRadius.value"
-                                    bordered
-                                    :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadius')"
-                                />
+                                <sw-cms-zen-inherit-wrapper
+                                    field="imageBorderRadius"
+                                    :element="element"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-switch
+                                            v-model="element.config.imageBorderRadius.value"
+                                            bordered
+                                            :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadius')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
 
                                 <template v-if="element.config.imageBorderRadius.value">
                                     <div class="sw-cms-zen-settings-group-grid--2">
-                                        <mt-text-field
-                                            v-model="element.config.imageBorderRadiusTopLeft.value"
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="imageBorderRadiusTopLeft"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopLeft')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopLeft')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.imageBorderRadiusTopRight.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.imageBorderRadiusTopLeft.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopLeft')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopLeft')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="imageBorderRadiusTopRight"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopRight')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopRight')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.imageBorderRadiusBottomLeft.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.imageBorderRadiusTopRight.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopRight')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusTopRight')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="imageBorderRadiusBottomLeft"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomLeft')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomLeft')"
-                                        />
-                                        <mt-text-field
-                                            v-model="element.config.imageBorderRadiusBottomRight.value"
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.imageBorderRadiusBottomLeft.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomLeft')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomLeft')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
+
+                                        <sw-cms-zen-inherit-wrapper
+                                            field="imageBorderRadiusBottomRight"
+                                            :element="element"
                                             :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomRight')"
-                                            :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomRight')"
-                                        />
+                                        >
+                                            <template #default="inheritSlotProps">
+                                                <mt-text-field
+                                                    v-model="element.config.imageBorderRadiusBottomRight.value"
+                                                    :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                                        ? null
+                                                        : $t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomRight')"
+                                                    :placeholder="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageBorderRadiusBottomRight')"
+                                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                />
+                                            </template>
+                                        </sw-cms-zen-inherit-wrapper>
                                     </div>
                                 </template>
                             </div>
                         {% endblock %}
 
-                        {% block sw_cms_element_zen_category_listing_config_image_settings_image_animation %}
-                            <mt-select
-                                v-model="element.config.imageHover.value"
+                        {% block sw_cms_element_zen_category_listing_config_image_image_animation %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="imageHover"
+                                :element="element"
                                 :label="$t('sw-cms.elements.zenCategoryListing.config.settings.label.imageHover')"
-                                :options="imageHoverOptions"
-                                hideClearableButton
-                            />
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.imageHover.value"
+                                        :label="inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenCategoryListing.config.settings.label.imageHover')"
+                                        :options="imageHoverOptions"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
                         {% endblock %}
                     </div>
                 </sw-container>

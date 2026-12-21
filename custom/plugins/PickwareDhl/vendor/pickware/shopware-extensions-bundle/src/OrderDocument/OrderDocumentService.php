@@ -13,12 +13,16 @@ namespace Pickware\ShopwareExtensionsBundle\OrderDocument;
 
 use DateTimeInterface;
 use Pickware\DalBundle\EntityManager;
+use Pickware\HttpUtils\JsonApi\JsonApiErrorsSerializable;
 use Psr\Clock\ClockInterface;
 use Shopware\Core\Checkout\Document\Aggregate\DocumentType\DocumentTypeDefinition;
 use Shopware\Core\Checkout\Document\Aggregate\DocumentType\DocumentTypeEntity;
 use Shopware\Core\Checkout\Document\DocumentDefinition;
-use Shopware\Core\Checkout\Document\DocumentEntity;
 use Shopware\Core\Checkout\Document\FileGenerator\FileTypes;
+use Shopware\Core\Checkout\Document\Renderer\CreditNoteRenderer;
+use Shopware\Core\Checkout\Document\Renderer\InvoiceRenderer;
+use Shopware\Core\Checkout\Document\Renderer\StornoRenderer;
+use Shopware\Core\Checkout\Document\Service\DocumentConfigLoader;
 use Shopware\Core\Checkout\Document\Service\DocumentGenerator;
 use Shopware\Core\Checkout\Document\Struct\DocumentGenerateOperation;
 use Shopware\Core\Checkout\Order\OrderDefinition;
@@ -31,16 +35,29 @@ use Shopware\Core\System\NumberRange\ValueGenerator\NumberRangeValueGeneratorInt
 
 class OrderDocumentService
 {
+    /**
+     * Shopware renders its ZUGFeRD documents with the settings of the document type they are the e-invoice of.
+     */
+    private const SETTINGS_DOCUMENT_TYPE_OF_ZUGFERD_DOCUMENT_TYPE = [
+        'zugferd_invoice' => InvoiceRenderer::TYPE,
+        'zugferd_embedded_invoice' => InvoiceRenderer::TYPE,
+        'zugferd_cancellation_invoice' => StornoRenderer::TYPE,
+        'zugferd_embedded_cancellation_invoice' => StornoRenderer::TYPE,
+        'zugferd_credit_note' => CreditNoteRenderer::TYPE,
+        'zugferd_embedded_credit_note' => CreditNoteRenderer::TYPE,
+    ];
+
     public function __construct(
         private readonly EntityManager $entityManager,
         private readonly DocumentGenerator $documentGenerator,
         private readonly NumberRangeValueGeneratorInterface $numberRangeValueGenerator,
         private readonly MediaService $mediaService,
         private readonly ClockInterface $timeProvider,
+        private readonly DocumentConfigLoader $documentConfigLoader,
     ) {}
 
     /**
-     * @param array $options
+     * @param array{documentNumber?: ?string, documentConfig?: array<string, mixed>} $options
      *          $options = [
      *              'documentNumber' => (string) Use this number instead of reserving a new one. Optional.
      *              'documentConfig' => (array) An array of document config keys to add to the document entity. Optional.
@@ -64,7 +81,7 @@ class OrderDocumentService
         );
 
         $documentNumber = $options['documentNumber'] ?? null;
-        if ($documentNumber === null) {
+        if ($documentNumber === null || $documentNumber === '') {
             $documentNumber = $this->numberRangeValueGenerator->getValue(
                 'document_' . $documentTypeTechnicalName,
                 $context,
@@ -76,7 +93,13 @@ class OrderDocumentService
         $documentGenerateOperation = new DocumentGenerateOperation(
             $orderId,
             FileTypes::PDF,
-            $this->createDocumentConfigurationArray($documentNumber, $documentConfig),
+            $this->createDocumentConfigurationArray(
+                $documentTypeTechnicalName,
+                $order->getSalesChannelId(),
+                $documentNumber,
+                $documentConfig,
+                $context,
+            ),
         );
         if ($documentId !== null) {
             $documentGenerateOperation->setDocumentId($documentId);
@@ -89,6 +112,9 @@ class OrderDocumentService
         $documentIdStruct = $generationResult->getSuccess()->first();
         if ($documentIdStruct === null) {
             $error = $generationResult->getErrors()[$orderId] ?? null;
+            if ($error instanceof JsonApiErrorsSerializable) {
+                throw $error;
+            }
 
             throw OrderDocumentServiceException::noDocumentGeneratedForOrder(
                 $orderId,
@@ -100,7 +126,7 @@ class OrderDocumentService
     }
 
     /**
-     * @param array $options
+     * @param array{documentNumber?: ?string, documentConfig?: array<string, mixed>} $options
      *          $options = [
      *              'documentNumber' => (string) Use this number instead of reserving a new one. Optional.
      *              'documentConfig' => (array) An array of document config keys to add to the document entity. Optional.
@@ -126,7 +152,7 @@ class OrderDocumentService
     }
 
     /**
-     * @param array $options
+     * @param array<string, mixed> $options
      *          $options = [
      *              'documentNumber' => (string) Use this number instead of reserving a new one. Optional.
      *              'documentConfig' => (array) An array of document config keys to add to the document entity. Optional.
@@ -149,12 +175,15 @@ class OrderDocumentService
         /** @var DocumentTypeEntity $documentType */
         $documentType = $this->entityManager->getByPrimaryKey(DocumentTypeDefinition::class, $documentTypeId, $context);
 
-        $documentNumber = $options['documentNumber'] ?? '';
         $documentConfig = $options['documentConfig'] ?? [];
+        $documentNumber = $options['documentNumber'] ?? null;
+        // Must not be empty: Shopware requires document_number to be unique per document type.
+        if ($documentNumber === null || $documentNumber === '') {
+            $documentNumber = $documentConfig['documentIdentifier'] ?? Uuid::randomHex();
+        }
 
         $documentId ??= Uuid::randomHex();
 
-        /** @var DocumentEntity $document */
         $this->entityManager->create(
             DocumentDefinition::class,
             [
@@ -164,7 +193,13 @@ class OrderDocumentService
                     'fileType' => FileTypes::PDF,
                     'orderId' => $orderId,
                     'orderVersionId' => $order->getVersionId(),
-                    'config' => $this->createDocumentConfigurationArray($documentNumber, $documentConfig),
+                    'config' => $this->createDocumentConfigurationArray(
+                        $documentType->getTechnicalName(),
+                        $order->getSalesChannelId(),
+                        $documentNumber,
+                        $documentConfig,
+                        $context,
+                    ),
                     'static' => false,
                     'deepLinkCode' => Random::getAlphanumericString(32),
                 ],
@@ -184,6 +219,9 @@ class OrderDocumentService
         return $documentId;
     }
 
+    /**
+     * @param array{mimeType: string, extension: string, content: string} $documentFile
+     */
     private function addDocumentFileToDocument(
         string $documentId,
         array $documentFile,
@@ -218,12 +256,29 @@ class OrderDocumentService
         );
     }
 
-    private function createDocumentConfigurationArray(?string $documentNumber, array $documentConfig): array
-    {
-        return [
+    /**
+     * @param array<string, mixed> $documentConfig
+     *
+     * @return array<string, mixed>
+     */
+    private function createDocumentConfigurationArray(
+        string $documentTypeTechnicalName,
+        string $salesChannelId,
+        ?string $documentNumber,
+        array $documentConfig,
+        Context $context,
+    ): array {
+        // The loader caches its configurations, so merging into the loaded instance would leak into other documents
+        $documentConfiguration = clone $this->documentConfigLoader->load(
+            self::SETTINGS_DOCUMENT_TYPE_OF_ZUGFERD_DOCUMENT_TYPE[$documentTypeTechnicalName] ?? $documentTypeTechnicalName,
+            $salesChannelId,
+            $context,
+        );
+
+        return $documentConfiguration->merge([
             'documentNumber' => $documentNumber,
             'documentDate' => $this->timeProvider->now()->format(DateTimeInterface::ATOM),
             'custom' => array_replace_recursive(['invoiceNumber' => $documentNumber], $documentConfig),
-        ];
+        ])->jsonSerialize();
     }
 }

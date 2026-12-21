@@ -16,13 +16,18 @@ export default class ZenGalleryImageBorderRadiusPlugin extends window.PluginBase
         radius: null,
 
         /**
-         * Array of allowed viewports
-         * @type {Array<String>}
+         * string of allowed viewports
+         * array would be merged, but default value should be overwritten
          */
-        viewports: ['XS', 'SM'],
+        viewports: '["XS", "SM"]',
     };
 
     init() {
+        const opts = this.options;
+
+        // convert the string to array
+        this._allowedViewports = Array.isArray(opts.viewports) ? opts.viewports : JSON.parse(opts.viewports || "[]");
+
         this._onViewportHasChanged();
         this._registerEvents();
     }
@@ -43,9 +48,7 @@ export default class ZenGalleryImageBorderRadiusPlugin extends window.PluginBase
      * @private
      */
     _onViewportHasChanged() {
-        const opts = this.options;
-
-        if (this._isInAllowedViewports(opts.viewports)) {
+        if (this._isInAllowedViewports(this._allowedViewports)) {
             this.applyBorderRadius();
         }
     }

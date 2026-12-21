@@ -21,6 +21,9 @@ class ErrorStashingService
 {
     private const ERROR_LIMIT = 20;
 
+    /**
+     * @param array<string, list<Throwable>> $errors
+     */
     public function __construct(private array $errors = []) {}
 
     /**

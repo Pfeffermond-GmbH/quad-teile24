@@ -22,11 +22,13 @@ class Migration1689337188RenameCMSType extends MigrationStep
 
     private function renameColumnType(Connection $connection, string $table, string $oldType, string $newType): void
     {
-        $connection->executeStatement("
-            UPDATE `$table`
-            SET `type` = REPLACE(`type`, '$oldType', '$newType')
-            WHERE `type` = '$oldType'
-        ");
+        $connection->executeStatement(
+            \sprintf(
+                'UPDATE %s SET `type` = REPLACE(`type`, :oldType, :newType) WHERE `type` = :oldType',
+                $connection->quoteIdentifier($table)
+            ),
+            ['oldType' => $oldType, 'newType' => $newType]
+        );
     }
 
     public function updateDestructive(Connection $connection): void

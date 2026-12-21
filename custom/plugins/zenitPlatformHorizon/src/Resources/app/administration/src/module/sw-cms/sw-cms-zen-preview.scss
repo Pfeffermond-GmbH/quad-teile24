@@ -5,7 +5,12 @@ $zen-prefix: zen-;
     --#{$zen-prefix}font-size-scale: 8vw;
     --#{$zen-prefix}font-size-min: .5rem;
     --#{$zen-prefix}font-size-max: 16px;
-    --#{$zen-prefix}border-color: #ededed;
+    --#{$zen-prefix}border-color: var(--color-border-primary-default, #ededed);
+    --#{$zen-prefix}branding-bg: #E0F5F4;
+}
+
+[data-theme="dark"] {
+    --#{$zen-prefix}branding-bg: rgba(112, 191, 189, 0.18);
 }
 
 .sw-cms-sidebar__block-preview,
@@ -16,7 +21,7 @@ $zen-prefix: zen-;
         position: relative;
     }
 
-    .sw-cms-preview-zen-badge {
+    .sw-cms-preview-zen-branding {
         display: flex;
         position: absolute;
         bottom: 0;
@@ -34,7 +39,7 @@ $zen-prefix: zen-;
             transform: rotate(45deg);
             border-right: solid 30px transparent;
             border-left: solid 30px transparent;
-            border-top: solid 30px $color-gray-300;
+            border-top: solid 30px var(--#{$zen-prefix}branding-bg, #E0F5F4);
             z-index: -1;
             border-radius: 100%;
         }
@@ -51,9 +56,9 @@ $zen-prefix: zen-;
     display: flex;
     width: 100%;
     height: 100%;
-    color: $color-gray-700;
-    background: $color-gray-100;
-    border: 2px dashed $color-gray-600;
+    color: var(--color-text-secondary-default, $color-gray-700);
+    background: var(--color-background-tertiary-default, $color-gray-100);
+    border: 2px dashed var(--color-border-primary-default, $color-gray-600);
     font-size: $font-size-xxs;
     text-align: center;
     cursor: pointer;

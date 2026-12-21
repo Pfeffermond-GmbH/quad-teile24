@@ -1,0 +1,29 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.163.0
+released-at: '2026-10-19'
+entries:
+  - id: 8d6b421ae5084d02b8ee86e05ee45661
+    version_upgrade: minor
+    title:
+      de: Pickware AI liest Bestelldokumente
+      en: Pickware AI reads order documents
+    message:
+      de: Pickware AI kann den Inhalt von Bestelldokumenten wie Rechnungen oder Lieferscheinen lesen und auswerten.
+      en: Pickware AI can read and evaluate the contents of order documents such as invoices or delivery notes.
+    modules:
+      - pickware-ai
+  - id: a6215d9b26de4b9fac250f0c34dbc823
+    version_upgrade: patch
+    message:
+      de: Der Pickware AI Chat verwendet in Chats, die an einem späteren Tag fortgesetzt werden, das aktuelle Datum.
+      en: The Pickware AI chat now uses the current date when a chat is continued on a later day.
+    modules:
+      - pickware-ai
+  - id: ee79c71a425c41189081a59019607252
+    version_upgrade: patch
+    message:
+      de: Pickware AI findet alle Dokumente einer Bestellung, etwa ihre Rechnung.
+      en: Pickware AI finds all documents of an order, such as its invoice.
+    modules:
+      - pickware-ai

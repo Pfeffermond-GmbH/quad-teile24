@@ -18,15 +18,18 @@
                             class="sw-cms-el-zen-features__text"
                             :style="textStyles"
                         >
-                            <span v-html="feature"></span>
+                            <span v-html="$sanitize(feature)"></span>
                         </div>
                     </div>
                 </template>
             </template>
 
             <template v-else>
-                {% for i in 0..3 %}
-                <div class="sw-cms-el-zen-features__element">
+                <div
+                    v-for="placeholder in featureCount"
+                    :key="placeholder"
+                    class="sw-cms-el-zen-features__element"
+                >
                     <div
                         v-html="getIconSVG('checkmark')"
                         class="sw-cms-el-zen-features__icon"
@@ -34,7 +37,6 @@
                     </div>
                     <div class="sw-cms-el-zen-features__text"></div>
                 </div>
-                {% endfor %}
             </template>
         </div>
     </div>

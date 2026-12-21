@@ -1,0 +1,35 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "title": "Pickware OAuth create-client payload",
+    "description": "POST request payload for api route _action/pickware-oauth/clients. ClientMetadataValidator::validateAndNormalizeAdminPayload() checks the redirect URIs and scopes in detail.",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+        "name": {
+            "type": ["string", "null"],
+            "maxLength": 255
+        },
+        "redirectUris": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+                "type": "string",
+                "maxLength": 2048
+            }
+        },
+        "allowedScopes": {
+            "type": ["array", "null"],
+            "maxItems": 100,
+            "items": {
+                "type": "string",
+                "maxLength": 255
+            }
+        },
+        "tokenEndpointAuthMethod": {
+            "enum": ["client_secret_post", "none", null]
+        },
+        "isActive": {
+            "type": ["boolean", "null"]
+        }
+    }
+}

@@ -84,7 +84,13 @@
         border-radius: 2px;
     }
 
-    .sw-text-editor {
+    .mt-text-editor {
+        .mt-text-editor__footer {
+            display: none;
+        }
+    }
+
+    :is(.sw-text-editor, .mt-text-editor) {
         &.is--heading-lg {
             --zen-font-headline-scale: 2.5;
 
@@ -131,19 +137,10 @@
             display: none;
         }
 
-        .sw-text-editor__content-editor {
-            h1,
-            h2,
-            h3,
-            h4,
-            h5,
-            h6,
-            p,
-            div,
-            ul li,
-            ol li,
-            blockquote,
-            blockquote::before {
+        :is(.sw-text-editor__content-editor, .mt-text-editor__content-editor) {
+            h1, h2, h3, h4, h5, h6,
+            p, div, ul li, ol li,
+            blockquote, blockquote::before {
                 color: inherit;
             }
         }
@@ -163,10 +160,10 @@
             font-size: 0.875rem;
             font-weight: 400;
             line-height: 1.5;
-            color: #010a10;
-            background-color: #F0F1F2;
+            color: var(--color-text-primary-default, #010a10);
+            background-color: var(--color-background-tertiary-default, #F0F1F2);
             background-clip: padding-box;
-            border: 1px solid #F0F1F2;
+            border: 1px solid var(--color-background-tertiary-default, #F0F1F2);
             appearance: none;
             border-radius: 100px;
             outline-offset: -2px;
@@ -197,8 +194,8 @@
             border-radius: 100px;
             border-top-left-radius: 0;
             border-bottom-left-radius: 0;
-            background: #F0F1F2;
-            border: 1px solid #F0F1F2;
+            background: var(--color-background-tertiary-default, #F0F1F2);
+            border: 1px solid var(--color-background-tertiary-default, #F0F1F2);
             border-left: 0;
             font-weight: 600;
             overflow: hidden;
@@ -207,7 +204,7 @@
             display: inline-block;
             padding: 2px 0.75rem;
             line-height: 34px;
-            color: #333333;
+            color: var(--color-text-primary-default, #333333);
             text-align: center;
             vertical-align: middle;
             cursor: pointer;
@@ -222,7 +219,7 @@
             align-self: center;
             font-size: inherit;
             overflow: visible;
-            color: #4a545b;
+            color: var(--color-icon-secondary-default, #4a545b);
 
             > svg {
                 top: 6px;

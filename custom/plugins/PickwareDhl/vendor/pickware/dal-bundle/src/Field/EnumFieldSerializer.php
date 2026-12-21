@@ -78,11 +78,14 @@ class EnumFieldSerializer implements FieldSerializerInterface
         yield $field->getStorageName() => $data->getValue() !== null ? (string) $data->getValue() : null;
     }
 
-    public function decode(Field $field, $value): ?string
+    public function decode(Field $field, mixed $value): ?string
     {
         return $value;
     }
 
+    /**
+     * @param Constraint[] $constraints
+     */
     protected function validate(
         array $constraints,
         KeyValuePair $data,
@@ -130,7 +133,7 @@ class EnumFieldSerializer implements FieldSerializerInterface
     protected function requiresValidation(
         Field $field,
         EntityExistence $existence,
-        $value,
+        mixed $value,
         WriteParameterBag $parameters,
     ): bool {
         if ($value !== null) {

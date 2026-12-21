@@ -1,0 +1,12 @@
+id: 38f846f1a338460ea95286abf1a1afdd
+version_upgrade: minor
+title:
+  de: Versand- und Retourenetiketten ohne Bestellung
+  en: Shipping and return labels without an order
+message:
+  de: Versand- und Retourenetiketten lassen sich ohne Bestellung erstellen. Die neue Übersicht „Versandetiketten“ unter „Bestellungen“ listet sie auf.
+  en: Shipping and return labels can be created without an order. The new "Shipping labels" overview under "Orders" lists them.
+modules:
+  - shipping-labels
+  - returns
+origin: shipping-bundle 3.216.0

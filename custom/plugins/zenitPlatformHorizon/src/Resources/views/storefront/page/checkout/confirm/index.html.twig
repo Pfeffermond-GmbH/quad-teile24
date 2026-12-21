@@ -2,6 +2,17 @@
 
 {% block base_breadcrumb %}{% endblock %}
 
+{# shopware-block: c33dc581898729dee77813679e2c92c67699737848b7ab197f261d4419b820ea@v6.7.16.0 #}
+{% block page_checkout_confirm_header %}
+    {# ... @zenit - item counter as pill next to the headline #}
+    <div class="confirm-main-header-wrapper">
+        <h1 class="confirm-main-header">
+            {{ 'checkout.confirmHeader'|trans|sw_sanitize }}
+        </h1>
+        {% sw_include '@zenitPlatformHorizon/storefront/component/checkout/zen-item-count-badge.html.twig' %}
+    </div>
+{% endblock %}
+
 {% block base_flashbags_checkout %}
     {% if theme_config('zen-checkout-steps') %}
         {% sw_include '@zenitPlatformHorizon/storefront/page/checkout/zen-checkout-breadcrumb.html.twig' with {
@@ -12,13 +23,15 @@
     {{ parent() }}
 {% endblock %}
 
-{# shopware-block: 61a16a890d3a0d92333f861f37a3d226649369b1947780543bc6cc3f6f95f3fa@v6.7.1.0 #}
+{# shopware-block: e27e122b985da5d8378d18cdfdd967d53323515589882859a3d6dea6dc37d33f@v6.7.15.1 #}
 {% block page_checkout_confirm %}
+    {# ... @zenit - @deprecated tag:v6.8.0 - zen-checkout-confirm-tos-position will be removed, because of new tos #}
     {% if theme_config('zen-checkout-confirm-tos-position') == 'close-to-confirm-order-button' %}
         {{ sw_block('page_checkout_confirm_header') }}
 
         {{ sw_block('page_checkout_confirm_alerts') }}
 
+        {# @deprecated tag:v6.8.0 - Will be removed - Will be moved to the bottom of the page #}
         {# ... @zenit - remove tos here an move to aside
         {{ sw_block('page_checkout_confirm_tos') }} #}
 
@@ -34,14 +47,15 @@
     {% endif %}
 {% endblock %}
 
-{# shopware-block: f8b637570771c8cb46d2ee8d4b138f060d515b2706857b77a957c036b4a3e9ee@v6.6.6.1 #}
+{# shopware-block: a3e40f409a7b33af5dd14d67e63a05a7e50d15ae3a2b568888a402d6c265648b@v6.7.15.1 #}
 {% block page_checkout_aside_actions %}
+    {# ... @zenit - @deprecated tag:v6.8.0 - zen-checkout-confirm-tos-position will be removed, because of new tos #}
     {% if theme_config('zen-checkout-confirm-tos-position') == 'close-to-confirm-order-button' %}
         <div class="checkout-aside-summary">
+            {# @deprecated tag:v6.8.0 - Will be removed - Will be moved to the bottom of the page #}
             {{ sw_block('page_checkout_confirm_tos') }}
         </div>
     {% endif %}
 
     {{ parent() }}
 {% endblock %}
-

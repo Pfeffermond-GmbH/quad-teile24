@@ -5,8 +5,9 @@
 
     {% set elemClasses = [
         'hover-text-' ~ config.textHover.value,
-        'hover-image-' ~ config.imageHover.value
-    ] %}
+        'hover-image-' ~ config.imageHover.value,
+        config.shadow.value|default('none') != 'none' ? 'cms-element-shadow-' ~ config.shadow.value : null
+    ] | filter(item => item is not null) %}
 
     {% set textClasses = [
         'zen-font-family-' ~ config.fontFamily.value
@@ -49,7 +50,8 @@
     } %}
 
     {% set textStyles = {
-        '--zen-font-size-max': config.fontSize.value,
+        '--zen-cms-teaser-font-size-max': config.fontSize.value,
+        '--zen-cms-teaser-icon-color': config.color.value,
         'border-radius': config.textBorderRadius.value ? (config.textBorderRadiusTopLeft.value ?: '0px') ~ ' ' ~ (config.textBorderRadiusTopRight.value ?: '0px') ~ ' ' ~ (config.textBorderRadiusBottomRight.value ?: '0px') ~ ' ' ~ (config.textBorderRadiusBottomLeft.value ?: '0px') : null,
         padding: config.textPaddings.value ? (config.textPaddingTop.value ?: '0px') ~ ' ' ~ (config.textPaddingRight.value ?: '0px') ~ ' ' ~ (config.textPaddingBottom.value ?: '0px') ~ ' ' ~ (config.textPaddingLeft.value ?: '0px') : null,
         margin: config.textMargins.value ? (config.textMarginTop.value ?: '0px') ~ ' ' ~ (config.textMarginRight.value ?: '0px') ~ ' ' ~ (config.textMarginBottom.value ?: '0px') ~ ' ' ~ (config.textMarginLeft.value ?: '0px') : null,
@@ -122,12 +124,6 @@
                         }
                     {% endif %}
 
-                    .cms-element-{{ element.type }}-{{ element.id }} .icon-cms-teaser {
-                        width: {{ config.fontSize.value }};
-                        height: {{ config.fontSize.value }};
-                        color: {{ config.color.value }};
-                    }
-
                     .cms-element-{{ element.type }}-{{ element.id }}.hover-text-distance-arrow .cms-teaser-text {
                         padding-right: {{ config.fontSize.value }};
                     }
@@ -171,7 +167,7 @@
                                                 loading: loading
                                             } %}
 
-                                            {% if element.config.useFetchPriority and element.data.media.getMediaType().getName() != 'VIDEO' %}
+                                            {% if element.config.useFetchPriority.value and element.data.media.getMediaType().getName() != 'VIDEO' %}
                                                 {% set attributes = attributes|merge({'fetchpriority': 'high'}) %}
                                             {% endif %}
 
@@ -220,16 +216,19 @@
                             </a>
                         {% endif %}
 
+                        {% block zen_element_teaser_overlay %}
+                            {# ... @zenit - own animation container outside .cms-teaser-content-container, mirrors the container's animationClasses to stay in sync, so backdrop-filter on .cms-teaser-content no longer has to sample the overlay a second time #}
+                            {% if config.overlay.value %}
+                                <div class="cms-teaser-overlay-container {{ animationClasses|sort|join(' ') }}">
+                                    <div class="cms-teaser-overlay"></div>
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+
                         {% block zen_element_teaser_content_container %}
                             <div class="cms-teaser-content-container {{ animationClasses|sort|join(' ') }} is-{{ config.displayMode.value }}" {% if config.minHeight.value and config.displayMode.value == "cover" %} style="min-height: {{ config.minHeight.value }};"{% endif %}
                                  {% if config.animationIn.value != 'none' or config.animationOut.value != 'none' %}data-zen-animation="true"{% endif %}
                             >
-                                {% block zen_element_teaser_overlay %}
-                                    {% if config.overlay.value %}
-                                        <div class="cms-teaser-overlay"></div>
-                                    {% endif %}
-                                {% endblock %}
-
                                 {% if config.text.value %}
                                     {% set content = config.text.value|raw %}
 

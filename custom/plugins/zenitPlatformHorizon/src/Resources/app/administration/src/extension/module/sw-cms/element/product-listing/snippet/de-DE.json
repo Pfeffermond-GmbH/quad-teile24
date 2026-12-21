@@ -1,0 +1,17 @@
+{
+    "zen-theme-horizon": {
+        "sw-cms": {
+            "elements": {
+                "productListing": {
+                    "config": {
+                        "boxLayout": {
+                            "options": {
+                                "list": "Liste"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -30,11 +30,18 @@ class HttpLogger
         $this->logger->debug('HTTP request successful', $this->getContext($request, $response));
     }
 
-    public function logError(Throwable $reason, RequestInterface $request, ?ResponseInterface $response): void
+    /**
+     * Failing HTTP requests that are not critical errors (that we immediately want to look into). They can be logged as
+     * warnings.
+     */
+    public function logWarning(Throwable $reason, RequestInterface $request, ?ResponseInterface $response): void
     {
-        $this->logger->error('HTTP request failed: ' . $reason->getMessage(), $this->getContext($request, $response));
+        $this->logger->warning('HTTP request failed: ' . $reason->getMessage(), $this->getContext($request, $response));
     }
 
+    /**
+     * @return array{request: string, response: string|null}
+     */
     private function getContext(RequestInterface $request, ?ResponseInterface $response): array
     {
         return [

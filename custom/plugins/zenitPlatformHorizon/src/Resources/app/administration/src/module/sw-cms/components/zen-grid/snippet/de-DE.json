@@ -1,0 +1,29 @@
+{
+    "sw-cms": {
+        "zenGrid": {
+            "confirm": {
+                "title": "Elemente entfernen?",
+                "message": "Dabei wird kein Element entfernt. | Dabei wird 1 Element mit seinen Einstellungen entfernt. | Dabei werden {count} Elemente mit ihren Einstellungen entfernt."
+            },
+            "editGrid": "Raster bearbeiten",
+            "choosePreset": "Vorlage wählen",
+            "customPreset": "Individuell",
+            "done": "Fertig",
+            "addRowAbove": "Zeile darüber einfügen",
+            "addRowBelow": "Zeile darunter einfügen",
+            "removeRow": "Zeile löschen",
+            "addColumnStart": "Spalte links hinzufügen",
+            "addColumnEnd": "Spalte rechts hinzufügen",
+            "removeColumn": "Spalte löschen",
+            "splitColumn": "Spalte in Zeilen teilen",
+            "resize": "Spaltenbreite ({device})",
+            "offset": "Abstand links ({device})",
+            "columnsPerLine": "Spalten pro Reihe ({device})",
+            "devices": {
+                "mobile": "Mobil",
+                "tablet": "Tablet",
+                "desktop": "Desktop"
+            }
+        }
+    }
+}

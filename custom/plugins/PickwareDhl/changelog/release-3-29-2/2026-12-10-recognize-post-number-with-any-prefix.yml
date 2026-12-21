@@ -1,0 +1,10 @@
+id: be51d347f5304111932324a0ce9a09ad
+version_upgrade: patch
+message:
+  de: Beim Versand an eine Postfiliale erkennt Pickware DHL die Postnummer jetzt auch, wenn im Adresszusatz ein anderer Text davor steht, etwa „DHL-Nr.:“ oder „Kundennummer:“. Lässt sie sich nicht eindeutig erkennen, weist eine Warnung darauf hin, dass das Versandetikett ohne Postnummer erstellt wurde.
+  en: When shipping to a post office, Pickware DHL now also recognises the post number if other text precedes it in the address addition, such as "DHL-Nr.:" or "Kundennummer:". If it cannot be recognised unambiguously, a warning points out that the shipping label was created without a post number.
+modules:
+  - shipping-labels
+  - dhl
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/20724

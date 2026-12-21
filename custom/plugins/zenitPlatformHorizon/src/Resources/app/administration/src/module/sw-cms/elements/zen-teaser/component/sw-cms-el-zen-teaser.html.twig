@@ -1,15 +1,15 @@
-{% block sw_cms_el_zen_teaser %}
+{% block sw_cms_element_zen_teaser %}
     <div
         class="sw-cms-el-zen-teaser"
         :style="horizontalAlign"
     >
         <div
             class="sw-cms-el-zen-teaser__container"
-            :class="displayModeClass"
+            :class="[displayModeClass, shadowClass]"
             :style="elemStyles"
         >
-            {% block sw_cms_el_zen_teaser_content %}
-                {% block sw_cms_el_zen_teaser_content_img %}
+            {% block sw_cms_element_zen_teaser_content %}
+                {% block sw_cms_element_zen_teaser_content_img %}
                     <div
                         class="sw-cms-el-zen-teaser__image-container"
                         :class="displayModeClass"
@@ -33,7 +33,7 @@
                     </div>
                 {% endblock %}
 
-                {% block sw_cms_el_zen_teaser_content_overlay %}
+                {% block sw_cms_element_zen_teaser_content_overlay %}
                     <div
                         class="sw-cms-el-zen-teaser__overlay"
                         v-if="element.config.overlay.value"
@@ -42,7 +42,7 @@
                     </div>
                 {% endblock %}
 
-                {% block sw_cms_el_zen_teaser_content_text %}
+                {% block sw_cms_element_zen_teaser_content_text %}
                     <div
                         class="sw-cms-el-zen-teaser__content-container"
                         :class="displayModeClass"

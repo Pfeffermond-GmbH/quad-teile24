@@ -20,13 +20,20 @@ use Pickware\ShippingBundle\Parcel\Parcel;
 use Pickware\ShippingBundle\Parcel\ParcelCustomsInformation;
 use Pickware\ShippingBundle\Parcel\ParcelItem;
 use Shopware\Core\Framework\Context;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
+#[Exclude]
 class ShipmentBlueprint implements JsonSerializable
 {
     private Address $senderAddress;
     private Address $receiverAddress;
     private ?string $carrierTechnicalName;
+
+    /**
+     * @var array<string, mixed>
+     */
     private array $shipmentConfig;
+
     private ?string $customerReference;
 
     /**
@@ -118,6 +125,11 @@ class ShipmentBlueprint implements JsonSerializable
 
     /**
      * @param Parcel[] $parcels
+     * @param array<string, mixed> $shipmentConfig
+     * @param string[] $permitNumbers
+     * @param string[] $certificateNumbers
+     * @param Fee[] $fees
+     * @param list<string> $orderDocumentIds
      */
     public function __construct(
         array $parcels = [],
@@ -137,6 +149,7 @@ class ShipmentBlueprint implements JsonSerializable
         array $fees = [],
         private ?Address $importerOfRecordsAddress = null,
         private ?string $movementReferenceNumber = null,
+        private array $orderDocumentIds = [],
     ) {
         $this->parcels = $parcels;
         foreach ($parcels as $parcel) {
@@ -158,6 +171,9 @@ class ShipmentBlueprint implements JsonSerializable
         $this->fees = $fees;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -178,15 +194,22 @@ class ShipmentBlueprint implements JsonSerializable
             'comment' => $this->comment,
             'importerOfRecordsAddress' => $this->importerOfRecordsAddress,
             'movementReferenceNumber' => $this->movementReferenceNumber,
+            'orderDocumentIds' => $this->orderDocumentIds,
         ];
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
-        if (isset($array['parcels'][0]['customsInformation'])) {
+        // Every blueprint attaches a ParcelCustomsInformation to each of its parcels for BC, so our own serialized
+        // form always carries the parcel-level block and must not be mistaken for a legacy payload. Only a payload
+        // written before the customs information moved to the shipment lacks the shipment-level keys.
+        if (isset($array['parcels'][0]['customsInformation']) && !array_key_exists('typeOfShipment', $array)) {
             $array = array_merge($array, $array['parcels'][0]['customsInformation']);
             $fees = [];
-            foreach ($array['fees'] as $feeType => $fee) {
+            foreach ($array['fees'] ?? [] as $feeType => $fee) {
                 $fees[] = [
                     'type' => $feeType,
                     'amount' => $fee,
@@ -224,6 +247,7 @@ class ShipmentBlueprint implements JsonSerializable
             fees: array_map(fn(array $feeArray) => Fee::fromArray($feeArray), $array['fees'] ?? []),
             importerOfRecordsAddress: is_array($array['importerOfRecordsAddress'] ?? null) ? Address::fromArray($array['importerOfRecordsAddress']) : null,
             movementReferenceNumber: $array['movementReferenceNumber'] ?? null,
+            orderDocumentIds: $array['orderDocumentIds'] ?? [],
         );
     }
 
@@ -268,6 +292,22 @@ class ShipmentBlueprint implements JsonSerializable
     }
 
     /**
+     * @return list<string>
+     */
+    public function getOrderDocumentIds(): array
+    {
+        return $this->orderDocumentIds;
+    }
+
+    /**
+     * @param list<string> $orderDocumentIds
+     */
+    public function setOrderDocumentIds(array $orderDocumentIds): void
+    {
+        $this->orderDocumentIds = $orderDocumentIds;
+    }
+
+    /**
      * @return Parcel[]
      */
     public function getParcels(): array
@@ -301,11 +341,17 @@ class ShipmentBlueprint implements JsonSerializable
         $this->carrierTechnicalName = $carrierTechnicalName;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getShipmentConfig(): array
     {
         return $this->shipmentConfig;
     }
 
+    /**
+     * @param array<string, mixed> $shipmentConfig
+     */
     public function setShipmentConfig(array $shipmentConfig): void
     {
         $this->shipmentConfig = $shipmentConfig;
@@ -390,6 +436,9 @@ class ShipmentBlueprint implements JsonSerializable
         return $this->certificateNumbers;
     }
 
+    /**
+     * @param string[] $certificateNumbers
+     */
     public function setCertificateNumbers(array $certificateNumbers): void
     {
         $this->certificateNumbers = $certificateNumbers;
@@ -466,14 +515,9 @@ class ShipmentBlueprint implements JsonSerializable
      */
     public function getTotalValue(): ?MoneyValue
     {
-        $customsValues = array_merge(
-            ...array_map(
-                fn(Parcel $parcel) => array_map(fn(ParcelItem $item) => $item->getUnitPrice(), $parcel->getItems()),
-                $this->parcels,
-            ),
-        );
+        $customsValues = array_map(fn(Parcel $parcel) => $parcel->getTotalValue(), $this->parcels);
 
-        if (in_array(null, $customsValues)) {
+        if (in_array(null, $customsValues, true)) {
             return null;
         }
 
@@ -538,6 +582,6 @@ class ShipmentBlueprint implements JsonSerializable
             $groupedItems[] = clone $item;
         }
 
-        return array_values($groupedItems);
+        return $groupedItems;
     }
 }

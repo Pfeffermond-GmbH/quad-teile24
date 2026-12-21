@@ -1,0 +1,46 @@
+@import "../zen-variables";
+
+.zen-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: $zen-bg-subtle;
+        color: $zen-text-secondary;
+        font-size: 12.5px;
+        transition: background 0.3s ease, color 0.3s ease;
+
+        &.is-active {
+            background: $zen-brand-bg;
+            color: $zen-brand-text;
+            animation: zen-chip-pulse 1.4s ease-in-out infinite;
+        }
+
+        &.is-done {
+            background: #e3f7e6;
+            color: #1d8a2c;
+
+            &::before {
+                content: '\2713\00a0';
+            }
+        }
+    }
+}
+
+@keyframes zen-chip-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.55;
+    }
+}

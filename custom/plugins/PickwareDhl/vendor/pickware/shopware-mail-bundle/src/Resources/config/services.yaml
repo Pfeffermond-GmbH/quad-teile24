@@ -1,0 +1,17 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Pickware\ShopwareMailBundle\:
+    resource: '../../'
+    exclude:
+      - '../../Acl/'
+      - '../../Administration/'
+      - '../../Installation/'
+      - '../../MailTemplate/Exception/'
+      - '../../MailTemplate/Model/MailTemplate.php'
+      - '../../MailTemplate/Model/MailTemplateCollection.php'
+      - '../../MailTemplate/Model/MailTemplateTranslation.php'
+      - '../../MailTemplate/Model/MailTemplateTranslationCollection.php'
+      - '../../Migration/'

@@ -1,6 +1,6 @@
 {% sw_extends '@Storefront/storefront/utilities/icon.html.twig' %}
 
-{# shopware-block: 2429fda9238be19573bfc7f3b787f78140f4f6cf1d3ffd0549e6224dc649dc78@v6.7.0.0-rc2 #}
+{# shopware-block: d36a54187b8a6f62e781736530bdf2e121b8b8ba4f68a4ea1e90304f7fea3f69@v6.7.10.0 #}
 {% block utilities_icon %}
     {# ... @zenit - change icons without extending every block #}
     {% set icons = [
@@ -9,11 +9,13 @@
         'avatar',
         'bag',
         'help',
+        'home',
         'stack',
         'search',
         'x',
         'eye-open',
-        'envelope'
+        'envelope',
+        'package-open'
     ] %}
     {% set themepacks = [
         'entypo',
@@ -33,7 +35,8 @@
         'simple',
         'social',
         'theme',
-        'tonicons'
+        'tonicons',
+        'zenit'
     ] %}
     {% set styles = [ size, color, rotation, flip, class ] %}
 
@@ -47,7 +50,7 @@
     {% endif %}
 
     {# .. if context is cloud app #}
-    {% if context.context.extensions['zenitPlatformHorizon'].system is not defined and pack in themepacks %}
+    {% if not zenIsPlatform|default(false) and pack in themepacks %}
         {% block zen_utilities_icon_cloud_packs %}
             {%- if ariaHidden is not defined -%}
                 {% set ariaHidden = true %}

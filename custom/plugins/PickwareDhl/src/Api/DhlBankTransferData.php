@@ -27,6 +27,9 @@ class DhlBankTransferData
     private string $bic;
     private string $accountReference;
 
+    /**
+     * @param array<string, mixed> $config
+     */
     public function __construct(array $config)
     {
         $this->iban = (string) ($config['iban'] ?? '');
@@ -40,7 +43,6 @@ class DhlBankTransferData
         $requiredFields = [
             'iban',
             'accountOwnerName',
-            'bankName',
         ];
         foreach ($requiredFields as $requiredField) {
             if ($this->$requiredField === '') {
@@ -53,19 +55,25 @@ class DhlBankTransferData
         }
     }
 
+    /**
+     * @return array{bankAccount?: array{accountHolder?: string, bankName?: string, iban?: string, bic?: string}, transferNote1?: string, transferNote2?: string, accountReference?: string}
+     */
     public function getAsArrayForShipmentDetails(string $customerReference): array
     {
-        return [
-            'bankAccount' => [
+        // DHL rejects empty optional values, e.g. an empty BIC, but accepts them missing.
+        $isFilled = fn(string $value) => $value !== '';
+
+        return array_filter([
+            'bankAccount' => array_filter([
                 'accountHolder' => $this->accountOwnerName,
                 'bankName' => $this->bankName,
                 'iban' => $this->iban,
                 'bic' => $this->bic,
-            ],
+            ], $isFilled),
             'transferNote1' => self::insertCustomerReference($this->note1, $customerReference),
             'transferNote2' => self::insertCustomerReference($this->note2, $customerReference),
             'accountReference' => self::insertCustomerReference($this->accountReference, $customerReference),
-        ];
+        ], fn(array|string $value) => $value !== '' && $value !== []);
     }
 
     private static function insertCustomerReference(string $string, string $customerReference): string

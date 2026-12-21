@@ -14,7 +14,7 @@
                 id="Pickware\DebugBundle\ResponseExceptionListener\ResponseExceptionListenerDecorator.inner"
             />
             <argument type="service" id="monolog.logger.pickware_debug_error" />
-            <argument type="service" id="Pickware\DebugBundle\ResponseExceptionListener\JwtValidator" />
+            <argument type="service" id="Pickware\DebugBundle\ResponseExceptionListener\DebugHeaderValidator" />
             <argument type="service" id="pickware_debug.http_sanitizing" />
         </service>
     </services>

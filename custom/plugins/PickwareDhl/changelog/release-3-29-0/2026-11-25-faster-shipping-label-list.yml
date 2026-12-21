@@ -1,0 +1,8 @@
+id: 69a4f53032f6488b80fd1113887d228e
+version_upgrade: patch
+message:
+  de: Die Liste der Versandetiketten ohne Bestellung lädt in Shops mit vielen Versandetiketten schneller.
+  en: The list of shipping labels without an order loads faster in shops with many shipping labels.
+modules:
+  - shipping-labels
+origin: shipping-bundle 3.240.0

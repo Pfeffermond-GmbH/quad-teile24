@@ -19,6 +19,9 @@ class PreferredDayServiceOption extends AbstractShipmentOrderOption
 
     public function __construct(private readonly DateTimeInterface $preferredDay) {}
 
+    /**
+     * @param array<string, mixed> $shipmentOrderArray
+     */
     public function applyToShipmentArray(array &$shipmentOrderArray): void
     {
         if (!isset($shipmentOrderArray['services'])) {

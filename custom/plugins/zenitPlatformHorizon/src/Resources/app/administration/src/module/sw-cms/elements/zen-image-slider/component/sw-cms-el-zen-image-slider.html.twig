@@ -1,14 +1,14 @@
 {% block sw_cms_element_zen_image_slider %}
     <div
         class="sw-cms-el-zen-image-slider"
-        :class="[outsideNavArrows, outsideNavDots]"
+        :class="[outsideNavArrows, outsideNavDots, shadowClass]"
         :style="[imageSliderStyles]"
     >
         <div
             v-for="(i, index) in slidesToShow"
             :key="index"
             class="sw-cms-el-zen-image-slider__container"
-            :style="elemStyles"
+            :style="[elemStyles, itemBorderRadiusStyles[sliderPos + index]]"
         >
             {% block sw_cms_element_zen_image_slider_img %}
                 <div
@@ -17,7 +17,7 @@
                     :style="[imageWidthStyles, imageMinHeightStyles]"
                 >
                     <!-- eslint-disable-next-line vuejs-accessibility/media-has-caption -->
-                    <template v-if="sliderItems?.length > 0 && sliderItems[sliderPos + index]">
+                    <template v-if="sliderItems?.length > 0 && sliderItems[sliderPos + index]?.media">
                         <video
                             v-if="mediaType === 'VIDEO'"
                             class="sw-cms-el-zen-image-slider__video"
@@ -75,6 +75,7 @@
                         :style="textStyles[sliderPos + index]"
                     >
                         <sw-text-editor
+                            v-if="!feature.isActive('METEOR_TEXT_EDITOR')"
                             v-model:value="textValue[sliderPos + index]"
                             :class="editorClasses[sliderPos + index]"
                             :disabled="disabled"
@@ -85,6 +86,16 @@
                             :custom-buttons="customTextEditorButtons"
                             @blur="onTextBlur($event, sliderPos + index)"
                             @update:value="onTextInput($event, sliderPos + index)"
+                        />
+                        <mt-text-editor
+                            v-else
+                            :model-value="textValue[sliderPos + index]"
+                            :class="editorClasses[sliderPos + index]"
+                            :disabled="disabled"
+                            :custom-buttons="customTextEditorButtons"
+                            is-inline-edit
+                            :style="editorStyles[sliderPos + index]"
+                            @update:model-value="onTextInput($event, sliderPos + index)"
                         />
                     </div>
                     <div
@@ -117,10 +128,13 @@
                                     <div
                                         v-for="(sliderItem, index) in sliderItems"
                                         :key="index"
-                                        :class="activeButtonClass(sliderItem.media.url)"
+                                        :class="activeButtonClass(sliderItem.media?.url)"
                                         class="sw-cms-el-zen-image-slider__navigation-button"
+                                        role="button"
+                                        tabindex="0"
                                         @click="setSliderItem(sliderItem.media, index)"
                                         @keydown.enter="setSliderItem(sliderItem.media, index)"
+                                        @keydown.space.prevent="setSliderItem(sliderItem.media, index)"
                                     ></div>
                                 </template>
 

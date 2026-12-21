@@ -8,13 +8,13 @@
     &__inner {
         display: flex;
         width: 100%;
-        color: $color-gray-700;
-        background: $color-gray-100;
+        color: var(--color-text-secondary-default, $color-gray-700);
+        background: var(--color-background-tertiary-default, $color-gray-100);
         border-radius: 8px;
-        border: 2px dashed $color-gray-600;
+        border: 2px dashed var(--color-border-primary-default, $color-gray-600);
 
         [class*='sw-cms-block-']:hover & {
-            color: $color-shopware-brand-500;
+            color: var(--color-text-brand-default, $color-shopware-brand-500);
         }
     }
 
@@ -42,12 +42,12 @@
     }
 
     ~ .sw-cms-slot__overlay {
-        border: 2px solid $color-shopware-brand-500;
+        border: 2px solid var(--color-border-brand-default, $color-shopware-brand-500);
         border-radius: 8px;
 
         &:hover {
-            color: $color-shopware-brand-500;
-            background: $color-module-blue-50;
+            color: var(--color-text-brand-default, $color-shopware-brand-500);
+            background: var(--color-background-brand-default, $color-module-blue-50);
         }
 
         .sw-cms-slot__actions {

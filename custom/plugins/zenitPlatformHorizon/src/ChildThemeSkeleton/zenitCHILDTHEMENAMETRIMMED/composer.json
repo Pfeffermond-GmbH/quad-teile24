@@ -1,0 +1,33 @@
+{
+    "name": "zenit/THEMENAMELOWER-CHILDTHEMENAMELOWER",
+    "description": "CHILDTHEMENAME",
+    "version": "1.0.0",
+    "type": "shopware-platform-plugin",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "CHILDTHEMEAUTHOR"
+        }
+    ],
+    "require": {
+        "shopware/core": "*",
+        "shopware/storefront": "*",
+        "zenit/THEMENAMELOWER": "*"
+    },
+    "extra": {
+        "shopware-plugin-class": "zenit\\CHILDTHEMENAMETRIMMED\\zenitCHILDTHEMENAMETRIMMED",
+        "label": {
+            "de-DE": "CHILDTHEMENAME | THEMENAME Child-Theme",
+            "en-GB": "CHILDTHEMENAME | THEMENAME child theme"
+        },
+        "description": {
+            "de-DE": "CHILDTHEMENAME | Child-Theme von THEMENAME",
+            "en-GB": "CHILDTHEMENAME | Child theme of THEMENAME"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "zenit\\CHILDTHEMENAMETRIMMED\\": "src/"
+        }
+    }
+}

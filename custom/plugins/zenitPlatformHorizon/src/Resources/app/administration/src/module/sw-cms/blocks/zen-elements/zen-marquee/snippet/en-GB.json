@@ -1,0 +1,9 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenMarquee": {
+                "label": "Marquee"
+            }
+        }
+    }
+}

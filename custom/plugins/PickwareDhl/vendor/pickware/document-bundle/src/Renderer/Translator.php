@@ -21,21 +21,19 @@ use Shopware\Core\System\Snippet\Aggregate\SnippetSet\SnippetSetCollection;
 use Shopware\Core\System\Snippet\Aggregate\SnippetSet\SnippetSetDefinition;
 use Shopware\Core\System\Snippet\Aggregate\SnippetSet\SnippetSetEntity;
 use Shopware\Core\System\Snippet\SnippetService;
+use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\DependencyInjection\Attribute\AutowireDecorated;
 use Symfony\Component\Translation\Formatter\MessageFormatterInterface;
 use Symfony\Component\Translation\MessageCatalogueInterface;
 use Symfony\Contracts\Translation\TranslatorTrait;
 
+#[AsDecorator('translator')]
 class Translator extends AbstractTranslator
 {
     use TranslatorTrait;
 
     private const FALLBACK_LOCALE = 'en-GB';
-
-    private AbstractTranslator $baseTranslator;
-    private EntityManager $entityManager;
-    private CacheItemPoolInterface $cache;
-    private MessageFormatterInterface $formatter;
-    private SnippetService $snippetService;
 
     /**
      * When set is the base message catalogue (of the base translator and any other decorator) with all base snippets as
@@ -44,19 +42,19 @@ class Translator extends AbstractTranslator
     private ?MessageCatalogueInterface $customMessageCatalogue = null;
 
     public function __construct(
-        AbstractTranslator $baseTranslator,
-        EntityManager $entityManager,
-        CacheItemPoolInterface $cache,
-        MessageFormatterInterface $formatter,
-        SnippetService $snippetService,
-    ) {
-        $this->baseTranslator = $baseTranslator;
-        $this->entityManager = $entityManager;
-        $this->cache = $cache;
-        $this->formatter = $formatter;
-        $this->snippetService = $snippetService;
-    }
+        #[AutowireDecorated]
+        private readonly AbstractTranslator $baseTranslator,
+        private readonly EntityManager $entityManager,
+        #[Autowire(service: 'cache.object')]
+        private readonly CacheItemPoolInterface $cache,
+        #[Autowire(service: 'translator.formatter')]
+        private readonly MessageFormatterInterface $formatter,
+        private readonly SnippetService $snippetService,
+    ) {}
 
+    /**
+     * @param array<string, string> $parameters
+     */
     public function trans(string $id, array $parameters = [], ?string $domain = null, ?string $locale = null): string
     {
         if ($this->customMessageCatalogue) {
@@ -118,6 +116,9 @@ class Translator extends AbstractTranslator
         return $catalog;
     }
 
+    /**
+     * @return array<string, string>
+     */
     private function loadSnippetsWithCache(MessageCatalogueInterface $catalog, string $snippetSetId): array
     {
         $cacheItem = $this->cache->getItem('translation.catalog.' . $snippetSetId);

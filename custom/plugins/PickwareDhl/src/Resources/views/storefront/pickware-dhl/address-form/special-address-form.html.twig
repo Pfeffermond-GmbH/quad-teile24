@@ -119,6 +119,36 @@
     </select>
 {% endset %}
 
+{% set pickwareDhlVisibleCountryFieldId = random() %}
+{% set pickwareDhlVisibleCountryField %}
+    <label
+        class="form-label"
+        for="{{ pickwareDhlVisibleCountryFieldId }}"
+    >
+        {{ "address.countryLabel"|trans|sw_sanitize(null, true) }}
+    </label>
+
+    <span
+        class="pickware-dhl-special-address-form__country-field-tooltip-trigger"
+        data-bs-toggle="tooltip"
+        title="{{ 'pickware-dhl.special-addresses.storefront.country-restriction-note'|trans|sw_sanitize(null, true) }}"
+    >
+        <select
+            id="{{ pickwareDhlVisibleCountryFieldId }}"
+            class="form-select"
+            disabled="disabled"
+        >
+            {% for country in page.countries %}
+                {% if country.iso == 'DE' %}
+                    <option selected="selected" value="{{ country.id }}">
+                        {{ country.translated.name }}
+                    </option>
+                {% endif %}
+            {% endfor %}
+        </select>
+    </span>
+{% endset %}
+
 
 {% set pickwareDhlStreetField %}
     <input
@@ -152,6 +182,12 @@
 <div class="row g-2">
     {{ block('component_address_form_phone_number', 'storefront/component/address/address-form.html.twig') | raw }}
     {{ block('component_address_form_additional_field2', 'storefront/component/address/address-form.html.twig') | raw }}
+</div>
+
+<div class="row g-2">
+    <div class="form-group col-12">
+        {{ pickwareDhlVisibleCountryField }}
+    </div>
 </div>
 
 <!-- Hidden form fields -->

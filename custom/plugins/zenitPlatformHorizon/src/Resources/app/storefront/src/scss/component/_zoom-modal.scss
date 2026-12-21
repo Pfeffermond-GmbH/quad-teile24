@@ -11,10 +11,10 @@
     .gallery-slider {
         @if $zen-product-gallery-slider-gallery-image-ratio == 1 {
             @include media-breakpoint-up(lg) {
-                @if $zen-product-listing-card-img-width == 0 or $zen-product-listing-card-img-height == 0 {
-                    bottom: ($zen-product-listing-card-img-padding / 100) * 75px + 8px;
+                @if $zen-product-media-width == 0 or $zen-product-media-height == 0 {
+                    bottom: ($zen-product-media-ratio / 100) * 75px + 8px;
                 } @else {
-                    bottom: (strip-unit($zen-product-listing-card-img-height) / strip-unit($zen-product-listing-card-img-width)) * 75px + 8px;
+                    bottom: (strip-unit($zen-product-media-height) / strip-unit($zen-product-media-width)) * 75px + 8px;
                 }
             }
         }

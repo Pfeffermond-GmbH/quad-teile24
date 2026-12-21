@@ -157,6 +157,19 @@
             "ref": "7c4b09065438b4fbe2baaf7838347090efffafac"
         }
     },
+    "symfony/mcp-bundle": {
+        "version": "0.15",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "0.13",
+            "ref": "6fbd19b68290f2d5decdb926636484950d185e4b"
+        },
+        "files": [
+            "config/packages/mcp.yaml",
+            "config/routes/mcp.yaml"
+        ]
+    },
     "symfony/messenger": {
         "version": "7.3",
         "recipe": {
@@ -224,6 +237,24 @@
             "branch": "main",
             "version": "5.4",
             "ref": "99277800a8f532fc369df7148804ed3d257c69c0"
+        }
+    },
+    "symfony/uid": {
+        "version": "7.4",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "main",
+            "version": "7.0",
+            "ref": "0df5844274d871b37fc3816c57a768ffc60a43a5"
+        }
+    },
+    "symfony/ux-twig-component": {
+        "version": "2.35",
+        "recipe": {
+            "repo": "github.com/shopware/recipes",
+            "branch": "main",
+            "version": "2.13",
+            "ref": "52a1848fd64f44ea41b1cdf80cb5a573cc1632b3"
         }
     },
     "symfony/validator": {

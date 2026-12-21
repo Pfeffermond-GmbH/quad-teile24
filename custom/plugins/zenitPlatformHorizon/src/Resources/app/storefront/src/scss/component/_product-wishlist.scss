@@ -3,7 +3,7 @@
     // By giving it the image height, only the image itself is linked and the remaining content is still selectable.
     &.box-wishlist .stretched-link::after {
         height: auto;
-        aspect-ratio: if($zen-product-listing-card-img-width == 0 or $zen-product-listing-card-img-height == 0, 1 / ($zen-product-listing-card-img-padding / 100), strip-unit($zen-product-listing-card-img-width) / strip-unit($zen-product-listing-card-img-height));
+        aspect-ratio: if($zen-product-media-width == 0 or $zen-product-media-height == 0, 1 / ($zen-product-media-ratio / 100), strip-unit($zen-product-media-width) / strip-unit($zen-product-media-height));
     }
 }
 

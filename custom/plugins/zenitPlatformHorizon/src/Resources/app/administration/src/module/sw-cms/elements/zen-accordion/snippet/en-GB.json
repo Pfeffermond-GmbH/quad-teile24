@@ -1,0 +1,115 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenAccordion": {
+                "label": "Accordion",
+                "config": {
+                    "tab": {
+                        "content": "Content",
+                        "settings": "Settings"
+                    },
+                    "content": {
+                        "label": {
+                            "headline": "Headline",
+                            "headlineHelpText": "Optional headline above the accordion. If left empty, no headline is rendered.",
+                            "headlineTag": "HTML tag",
+                            "icon": "Icon",
+                            "title": "Title",
+                            "titleHelpText": "The clickable headline of the entry. With FAQ structured data enabled, this is the question.",
+                            "content": "Content",
+                            "anchor": "Anchor (deep link)",
+                            "anchorHelpText": "Optional. A link to #anchor opens the entry and scrolls to it, also from other pages. Lowercase letters, digits, - and _ are allowed. The anchor must be unique on the page.",
+                            "expanded": "Open by default",
+                            "expandedHelpText": "In the mode \"Only one entry open\" only one entry can be open by default.",
+                            "moveUp": "Move up",
+                            "moveDown": "Move down",
+                            "addItem": "Add entry",
+                            "removeItem": "Remove entry",
+                            "expandAll": "Expand all",
+                            "collapseAll": "Collapse all"
+                        },
+                        "placeholder": {
+                            "title": "Entry title",
+                            "anchor": "e.g. shipping-costs",
+                            "untitled": "Untitled"
+                        },
+                        "options": {
+                            "none": "-- No icon --"
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "behaviour": "Behaviour",
+                            "appearance": "Appearance",
+                            "elementAlignment": "Element alignment",
+                            "customClasses": "Custom Classes"
+                        },
+                        "label": {
+                            "displayMode": "Display mode",
+                            "displayModeHelpText": "<b>Only one entry open</b><br>Opening an entry closes the previously opened one.<br><br><b>Multiple entries open</b><br>Entries can be opened and closed independently.",
+                            "titleTag": "HTML tag of the titles",
+                            "titleTagHelpText": "For a clean heading hierarchy, the titles should be one level below the accordion headline.",
+                            "faqSchema": "Output FAQ structured data",
+                            "faqSchemaHelpText": "Outputs the entries as JSON-LD of type FAQPage (title = question, content = answer). Only use this for real questions and answers and only once per page.",
+                            "style": "Style",
+                            "styleHelpText": "<b>Lines</b><br>Entries are separated by lines.<br><br><b>Cards</b><br>Each entry has its own border with spacing.<br><br><b>Filled</b><br>The titles have a background color, without border.",
+                            "borderRadius": "Border radius",
+                            "itemSpacing": "Spacing between entries",
+                            "itemSpacingHelpText": "Only for the styles cards and filled.",
+                            "titleColor": "Title",
+                            "titleBackgroundColor": "Title background",
+                            "titleActiveColor": "Title open",
+                            "titleActiveBackgroundColor": "Title open background",
+                            "contentColor": "Content",
+                            "contentBackgroundColor": "Content background",
+                            "borderColor": "Borders and lines",
+                            "iconColor": "Icons",
+                            "fontFamily": "Font family",
+                            "fontSize": "Font size",
+                            "fontWeight": "Font weight",
+                            "textTransform": "Text transform",
+                            "iconSize": "Icon size",
+                            "iconSizeHelpText": "Size of the icons in front of the titles, e.g. 20px.",
+                            "verticalAlignHelpText": "If the accordion is placed next to a higher element, it can be aligned vertically.",
+                            "customClasses": "CSS classes",
+                            "customClassesHelpText": "Multiple classes can be added separated by a space. No dots in front of the class names.",
+                            "customColors": "Individual colors",
+                            "customColorsHelpText": "If active, you can style the colors of the accordion differently from the theme settings. If inactive, the accordion is styled as defined in the theme.",
+                            "customSpacing": "Individual spacing and corners",
+                            "customSpacingHelpText": "If active, you can style corners and spacing differently from the defaults. If inactive, the defaults are used.",
+                            "customTypography": "Individual typography",
+                            "customTypographyHelpText": "If active, you can style the font of the titles differently from the theme settings. If inactive, the font of the theme is used.",
+                            "borderRadiusHelpText": "CSS value, e.g. 6px. Applies to the styles cards and filled.",
+                            "fontSizeHelpText": "Maximum font size of the titles, e.g. 16px. On small screens it is scaled as in the theme."
+                        },
+                        "options": {
+                            "displayModeSingle": "Only one entry open",
+                            "displayModeMultiple": "Multiple entries open",
+                            "styleLines": "Lines",
+                            "styleCards": "Cards",
+                            "styleFilled": "Filled",
+                            "verticalAlignTop": "Top",
+                            "verticalAlignCenter": "Center",
+                            "verticalAlignBottom": "Bottom",
+                            "fontFamilyBase": "Font family text",
+                            "fontFamilyHeadline": "Font family headlines",
+                            "textTransformNone": "None",
+                            "textTransformUppercase": "Uppercase",
+                            "textTransformLowercase": "Lowercase",
+                            "textTransformCapitalize": "Capitalize",
+                            "fw100": "Thin - 100",
+                            "fw200": "Extra Light - 200",
+                            "fw300": "Light - 300",
+                            "fw400": "Regular - 400",
+                            "fw500": "Medium - 500",
+                            "fw600": "Semi-bold - 600",
+                            "fw700": "Bold - 700",
+                            "fw800": "Extra Bold - 800",
+                            "fw900": "Black - 900"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

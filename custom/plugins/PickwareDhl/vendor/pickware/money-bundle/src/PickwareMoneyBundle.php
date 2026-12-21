@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Pickware\MoneyBundle;
 
 use Pickware\BundleInstaller\BundleInstaller;
+use Pickware\BundleInstaller\BundleRegistration;
 use Pickware\DalBundle\PickwareDalBundle;
 use Shopware\Core\Framework\Bundle;
 use Shopware\Core\Framework\Migration\MigrationSource;
@@ -27,24 +28,27 @@ class PickwareMoneyBundle extends Bundle
     /**
      * @var class-string<Bundle>[]
      */
-    private const ADDITIONAL_BUNDLES = [PickwareDalBundle::class];
+    public const ADDITIONAL_BUNDLES = [PickwareDalBundle::class];
 
     private static ?self $instance = null;
     private static bool $registered = false;
     private static bool $migrationsRegistered = false;
 
+    /**
+     * @param Collection<Bundle> $bundleCollection
+     */
     public static function register(Collection $bundleCollection): void
     {
-        if (self::$registered) {
+        if (self::$registered && BundleRegistration::shouldSkipRepeatedRegistration(self::getInstance(), $bundleCollection)) {
             return;
         }
 
         $bundleCollection->add(self::getInstance());
+        self::$registered = true;
+
         foreach (self::ADDITIONAL_BUNDLES as $bundle) {
             $bundle::register($bundleCollection);
         }
-
-        self::$registered = true;
     }
 
     public static function registerMigrations(MigrationSource $migrationSource): void
@@ -58,6 +62,10 @@ class PickwareMoneyBundle extends Bundle
         $migrationSource->addDirectory($migrationsPath, $migrationNamespace);
 
         self::$migrationsRegistered = true;
+
+        foreach (self::ADDITIONAL_BUNDLES as $bundle) {
+            $bundle::registerMigrations($migrationSource);
+        }
     }
 
     public static function getInstance(): self

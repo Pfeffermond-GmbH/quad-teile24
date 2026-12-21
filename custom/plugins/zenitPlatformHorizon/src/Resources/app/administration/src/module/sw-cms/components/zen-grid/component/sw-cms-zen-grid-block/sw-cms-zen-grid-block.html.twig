@@ -1,0 +1,55 @@
+{% block sw_cms_zen_grid_block %}
+    <div
+        class="sw-cms-zen-grid-block"
+        :style="toolbarSpaceStyle"
+    >
+        {% block sw_cms_zen_grid_block_toolbar %}
+            <sw-cms-zen-grid-toolbar
+                v-if="canUseToolbar && !isPresetsOpen"
+                :editing="zenEditMode"
+                @edit="onStartEdit"
+                @done="onEndEdit"
+                @presets="onOpenPresets"
+            />
+        {% endblock %}
+
+        {% block sw_cms_zen_grid_block_presets %}
+            <sw-cms-zen-grid-presets
+                v-if="isPresetsOpen"
+                :presets="presets"
+                @select="onSelectPreset"
+                @custom="onCustomPreset"
+                @cancel="onCancelPresets"
+            />
+        {% endblock %}
+
+        {% block sw_cms_zen_grid_block_grid %}
+            <sw-cms-zen-grid
+                v-if="hasRows && !isPresetsOpen"
+                :key="rowsKey"
+                :rows="rows"
+                :editable="isEditable"
+                :gap="gap"
+                :schematic="isEditable"
+                :slot-info="slotInfo"
+                @change="onChangeRows"
+            >
+                <template #column="{ slotName }">
+                    <slot :name="slotName"></slot>
+                </template>
+            </sw-cms-zen-grid>
+        {% endblock %}
+
+        {% block sw_cms_zen_grid_block_confirm %}
+            <sw-confirm-modal
+                v-if="zenPendingRemoval"
+                type="delete"
+                :title="$t('sw-cms.zenGrid.confirm.title')"
+                :text="zenPendingRemoval.message"
+                @confirm="onConfirmSlotRemoval"
+                @cancel="onCancelSlotRemoval"
+                @close="onCancelSlotRemoval"
+            />
+        {% endblock %}
+    </div>
+{% endblock %}

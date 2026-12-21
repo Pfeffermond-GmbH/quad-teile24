@@ -1,0 +1,758 @@
+{% block sw_cms_element_zen_before_after_config %}
+    <div class="sw-cms-el-config-zen-before-after">
+        {% block sw_cms_element_zen_before_after_config_tabs %}
+            <mt-tabs
+                position-identifier="sw-cms-element-config-zen-before-after"
+                class="sw-cms-el-config-zen-before-after__tabs"
+                :items="tabItems"
+                :default-item="defaultTabItem"
+                @new-item-active="setActiveTabItem"
+            />
+
+            {% block sw_cms_element_zen_before_after_config_content %}
+                <sw-container
+                    v-if="activeTabItem === 'content'"
+                    class="sw-cms-el-config-zen-before-after__tab-content zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_before_after_config_content_media_upload %}
+                        <mt-banner
+                            variant="info"
+                            class="sw-cms-el-config-zen-before-after__media-hint"
+                        >
+                            {{ $t('sw-cms.elements.zenBeforeAfter.config.content.hint.media') }}
+                        </mt-banner>
+
+                        <div class="sw-cms-zen-settings-group-grid--2">
+                            <sw-cms-zen-inherit-wrapper
+                                v-for="mediaField in mediaFields"
+                                :key="mediaField.name"
+                                :field="mediaField.name"
+                                :element="element"
+                                :label="mediaField.label"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <div class="sw-cms-el-config-zen-before-after__media">
+                                        <p
+                                            v-if="!(inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper)"
+                                            class="sw-cms-el-config-zen-before-after__media-label"
+                                        >
+                                            {{ mediaField.label }}
+                                        </p>
+
+                                        <sw-media-upload-v2
+                                            variant="regular"
+                                            :upload-tag="uploadTag(mediaField.name)"
+                                            :source="previewSource(mediaField.name)"
+                                            :allow-multi-select="false"
+                                            :default-folder="cmsPageState.pageEntityName"
+                                            :caption="$t('sw-cms.elements.general.config.caption.mediaUpload')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            @media-upload-sidebar-open="onOpenMediaModal(mediaField.name)"
+                                            @media-upload-remove-image="onImageRemove(mediaField.name)"
+                                        />
+
+                                        <sw-upload-listener
+                                            :upload-tag="uploadTag(mediaField.name)"
+                                            auto-upload
+                                            @media-upload-finish="onImageUpload(mediaField.name, $event)"
+                                        />
+                                    </div>
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_before_after_config_content_media_loading %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="lazyLoading"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenBeforeAfter.config.content.label.lazyLoading')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-model="element.config.lazyLoading.value"
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenBeforeAfter.config.content.label.lazyLoading')"
+                                    :help-text="$t('sw-cms.elements.zenBeforeAfter.config.content.label.lazyLoadingHelpText')"
+                                    :options="lazyLoadingOptions"
+                                    hideClearableButton
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    <div class="sw-cms-el-config-zen-before-after__media-options sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_before_after_config_content_media_decorative %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="isDecorative"
+                                :element="element"
+                                :label="$t('sw-cms.elements.image.config.label.isDecorative')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.isDecorative.value"
+                                        bordered
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.image.config.label.isDecorative')"
+                                        :help-text="$t('sw-cms.elements.image.config.label.isDecorativeHelpText')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_before_after_config_content_media_use_fetch_priority %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="useFetchPriority"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenBeforeAfter.config.content.label.useFetchPriority')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.useFetchPriority.value"
+                                        bordered
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                           ? null
+                                           : $t('sw-cms.elements.zenBeforeAfter.config.content.label.useFetchPriority')"
+                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.content.label.useFetchPriorityHelpText')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_before_after_config_content_media_modal %}
+                        <sw-media-modal-v2
+                            v-if="mediaModalIsOpen"
+                            variant="full"
+                            :caption="$t('sw-cms.elements.general.config.caption.mediaUpload')"
+                            :entity-context="cmsPageState.entityName"
+                            :allow-multi-select="false"
+                            :initial-folder-id="cmsPageState.defaultMediaFolderId"
+                            @media-modal-selection-change="onSelectionChanges"
+                            @modal-close="onCloseModal"
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_before_after_config_content_labels %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenBeforeAfter.config.content.headline.labels') }}</h3>
+
+                        <div class="sw-cms-el-config-zen-before-after__labels sw-cms-zen-settings-group">
+                            <sw-cms-zen-inherit-wrapper
+                                field="showLabels"
+                                :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.showLabels.value"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenBeforeAfter.config.content.label.showLabels')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+
+                            <template v-if="element.config.showLabels.value">
+                                <div>
+                                    {% block sw_cms_element_zen_before_after_config_content_labels_text %}
+                                        <div class="sw-cms-el-config-zen-before-after__labels-text sw-cms-zen-settings-group-grid">
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="labelBefore"
+                                                :element="element"
+                                                :label="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelBefore')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                        v-model="element.config.labelBefore.value"
+                                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenBeforeAfter.config.content.label.labelBefore')"
+                                                        :placeholder="$t('sw-cms.elements.zenBeforeAfter.config.content.placeholder.labelBefore')"
+                                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelHelpText')"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="labelAfter"
+                                                :element="element"
+                                                :label="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelAfter')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                        v-model="element.config.labelAfter.value"
+                                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenBeforeAfter.config.content.label.labelAfter')"
+                                                        :placeholder="$t('sw-cms.elements.zenBeforeAfter.config.content.placeholder.labelAfter')"
+                                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelHelpText')"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        </div>
+                                    {% endblock %}
+
+                                    {% block sw_cms_element_zen_before_after_config_content_labels_behaviour %}
+                                        <div class="sw-cms-el-config-zen-before-after__labels-behaviour sw-cms-zen-settings-group-grid">
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="labelPosition"
+                                                :element="element"
+                                                :label="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelPosition')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-select
+                                                        v-model="element.config.labelPosition.value"
+                                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenBeforeAfter.config.content.label.labelPosition')"
+                                                        :options="labelPositionOptions"
+                                                        hideClearableButton
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="labelVisibility"
+                                                :element="element"
+                                                :label="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelVisibility')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-select
+                                                        v-model="element.config.labelVisibility.value"
+                                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenBeforeAfter.config.content.label.labelVisibility')"
+                                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelVisibilityHelpText')"
+                                                        :options="labelVisibilityOptions"
+                                                        hideClearableButton
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        </div>
+                                    {% endblock %}
+
+                                    {% block sw_cms_element_zen_before_after_config_content_labels_colors %}
+                                        <div class="sw-cms-el-config-zen-before-after__labels-colors sw-cms-zen-settings-group-grid">
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="labelColor"
+                                                :element="element"
+                                                :label="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                        v-model="element.config.labelColor.value"
+                                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenBeforeAfter.config.content.label.labelColor')"
+                                                        :z-index="1001"
+                                                        :alpha="false"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="labelBackgroundColor"
+                                                :element="element"
+                                                :label="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelBackgroundColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                        v-model="element.config.labelBackgroundColor.value"
+                                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenBeforeAfter.config.content.label.labelBackgroundColor')"
+                                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelBackgroundColorHelpText')"
+                                                        :z-index="1001"
+                                                        :alpha="true"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+
+                                            <sw-cms-zen-inherit-wrapper
+                                                field="labelBackgroundBlur"
+                                                :element="element"
+                                                :label="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelBackgroundBlur')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                        v-model="element.config.labelBackgroundBlur.value"
+                                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                            ? null
+                                                            : $t('sw-cms.elements.zenBeforeAfter.config.content.label.labelBackgroundBlur')"
+                                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.content.label.labelBackgroundBlurHelpText')"
+                                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        </div>
+                                    {% endblock %}
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_before_after_config_content_css_classes %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenBeforeAfter.config.content.headline.customClasses') }}</h3>
+
+                        <sw-cms-zen-inherit-wrapper
+                            field="customClasses"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenBeforeAfter.config.content.label.customClasses')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                    v-model="element.config.customClasses.value"
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenBeforeAfter.config.content.label.customClasses')"
+                                    :help-text="$t('sw-cms.elements.zenBeforeAfter.config.content.label.customClassesHelpText')"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_before_after_config_control %}
+                <sw-container
+                    v-if="activeTabItem === 'control'"
+                    class="sw-cms-el-config-zen-before-after__tab-control zen-tabs-content"
+                >
+                    <h3>{{ $t('sw-cms.elements.zenBeforeAfter.config.control.headline.behaviour') }}</h3>
+                    <div class="sw-cms-el-config-zen-before-after__behaviour sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_before_after_config_control_starting_point %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="startingPoint"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenBeforeAfter.config.control.label.startingPoint')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-number-field
+                                        v-model="element.config.startingPoint.value"
+                                        number-type="int"
+                                        :min="0"
+                                        :max="100"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenBeforeAfter.config.control.label.startingPoint')"
+                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.control.label.startingPointHelpText')"
+                                        @update:model-value="onChangeStartingPoint"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+
+                    <div class="sw-cms-el-config-zen-before-after__hover sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_before_after_config_control_hover_start %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="hoverStart"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenBeforeAfter.config.control.label.hoverStart')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.hoverStart.value"
+                                        bordered
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenBeforeAfter.config.control.label.hoverStart')"
+                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.control.label.hoverStartHelpText')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_before_after_config_control_smoothing %}
+                        <div class="sw-cms-el-config-zen-before-after__smoothing sw-cms-zen-settings-group">
+                            <sw-cms-zen-inherit-wrapper
+                                field="smoothing"
+                                :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.smoothing.value"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenBeforeAfter.config.control.label.smoothing')"
+                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.control.label.smoothingHelpText')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+
+                            <template v-if="element.config.smoothing.value">
+                                <sw-cms-zen-inherit-wrapper
+                                    field="smoothingAmount"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.zenBeforeAfter.config.control.label.smoothingAmount')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-number-field
+                                            v-model="element.config.smoothingAmount.value"
+                                            number-type="int"
+                                            :min="0"
+                                            :max="1000"
+                                            :step="10"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenBeforeAfter.config.control.label.smoothingAmount')"
+                                            :help-text="$t('sw-cms.elements.zenBeforeAfter.config.control.label.smoothingAmountHelpText')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenBeforeAfter.config.control.headline.appearance') }}</h3>
+                    {% block sw_cms_element_zen_before_after_config_control_color %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="controlColor"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenBeforeAfter.config.control.label.controlColor')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-colorpicker
+                                    v-model="element.config.controlColor.value"
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenBeforeAfter.config.control.label.controlColor')"
+                                    :z-index="1001"
+                                    :alpha="false"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    <div class="sw-cms-el-config-zen-before-after__appearance sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_before_after_config_control_shadow %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="controlShadow"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenBeforeAfter.config.control.label.controlShadow')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.controlShadow.value"
+                                        bordered
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenBeforeAfter.config.control.label.controlShadow')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_before_after_config_control_circle %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="addCircle"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenBeforeAfter.config.control.label.addCircle')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.addCircle.value"
+                                        bordered
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenBeforeAfter.config.control.label.addCircle')"
+                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.control.label.addCircleHelpText')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_before_after_config_control_circle_blur %}
+                            <sw-cms-zen-inherit-wrapper
+                                v-if="element.config.addCircle.value"
+                                field="addCircleBlur"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenBeforeAfter.config.control.label.addCircleBlur')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.addCircleBlur.value"
+                                        bordered
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenBeforeAfter.config.control.label.addCircleBlur')"
+                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.control.label.addCircleBlurHelpText')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_before_after_config_settings %}
+                <sw-container
+                    v-if="activeTabItem === 'settings'"
+                    class="sw-cms-el-config-zen-before-after__tab-settings zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_before_after_config_settings_display_mode %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="displayMode"
+                            :element="element"
+                            :label="$t('sw-cms.elements.general.config.label.displayMode')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-model="element.config.displayMode.value"
+                                    class="sw-cms-el-config-zen-before-after__display-mode"
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.general.config.label.displayMode')"
+                                    :help-text="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.displayModeHelpText')"
+                                    @update:model-value="onChangeDisplayMode"
+                                    :options="displayModeOptions"
+                                    hideClearableButton
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    <template v-if="element.config.displayMode.value === 'cover'">
+                        {% block sw_cms_element_zen_before_after_config_settings_min_height %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="minHeight"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.minHeight')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-text-field
+                                        v-model="element.config.minHeight.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenBeforeAfter.config.settings.label.minHeight')"
+                                        :placeholder="$t('sw-cms.elements.zenBeforeAfter.config.settings.placeholder.minHeight')"
+                                        @update:model-value="onChangeMinHeight"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </template>
+
+                    <h3>{{ $t('sw-cms.elements.zenBeforeAfter.config.settings.headline.imageAlignment') }}</h3>
+                    <div class="sw-cms-el-config-zen-before-after__image-alignment sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_before_after_config_settings_horizontal_image_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="horizontalImageAlign"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.horizontalImageAlign')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.horizontalImageAlign.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenBeforeAfter.config.settings.label.horizontalImageAlign')"
+                                        :placeholder="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                        :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.displayMode.value !== 'cover'"
+                                        :options="horizontalImageAlignOptions"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_before_after_config_settings_vertical_image_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="verticalImageAlign"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.verticalImageAlign')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.verticalImageAlign.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenBeforeAfter.config.settings.label.verticalImageAlign')"
+                                        :placeholder="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                        :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.displayMode.value !== 'cover'"
+                                        :options="verticalImageAlignOptions"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+
+                    <h3>{{ $t('sw-cms.elements.zenBeforeAfter.config.settings.headline.elementAlignment') }}</h3>
+                    <div class="sw-cms-el-config-zen-before-after__element-alignment sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_before_after_config_settings_horizontal_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="horizontalAlign"
+                                :element="element"
+                                :label="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.horizontalAlign.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                        :placeholder="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                        :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.displayMode.value === 'cover'"
+                                        :options="horizontalAlignOptions"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_before_after_config_settings_vertical_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="verticalAlign"
+                                :element="element"
+                                :label="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.verticalAlign.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.general.config.label.verticalAlign')"
+                                        :placeholder="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                        :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.displayMode.value === 'cover'"
+                                        :options="verticalAlignOptions"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenBeforeAfter.config.settings.headline.imageAdvanced') }}</h3>
+                    {% block sw_cms_element_zen_before_after_config_settings_image_border_radius %}
+                        <div class="sw-cms-el-config-zen-before-after__image-border-radius sw-cms-zen-settings-group">
+                            <sw-cms-zen-inherit-wrapper
+                                field="imageBorderRadius"
+                                :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.imageBorderRadius.value"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadius')"
+                                        :help-text="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusHelpText')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+
+                            <template v-if="element.config.imageBorderRadius.value">
+                                <div class="sw-cms-el-config-zen-before-after__image-border-radius-inner sw-cms-zen-settings-group-grid--2">
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="imageBorderRadiusTopLeft"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusTopLeft')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.imageBorderRadiusTopLeft.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusTopLeft')"
+                                                :placeholder="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusTopLeft')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="imageBorderRadiusTopRight"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusTopRight')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.imageBorderRadiusTopRight.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusTopRight')"
+                                                :placeholder="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusTopRight')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="imageBorderRadiusBottomLeft"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusBottomLeft')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.imageBorderRadiusBottomLeft.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusBottomLeft')"
+                                                :placeholder="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusBottomLeft')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="imageBorderRadiusBottomRight"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusBottomRight')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.imageBorderRadiusBottomRight.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusBottomRight')"
+                                                :placeholder="$t('sw-cms.elements.zenBeforeAfter.config.settings.label.imageBorderRadiusBottomRight')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_before_after_config_settings_shadow %}
+                        <sw-cms-zen-shadow-settings
+                            :element="element"
+                            @element-update="$emit('element-update', element)"
+                        />
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

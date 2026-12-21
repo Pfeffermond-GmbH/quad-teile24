@@ -25,6 +25,9 @@ class JsonApiErrors implements JsonSerializable, Countable
      */
     private array $errors;
 
+    /**
+     * @param JsonApiError[] $errors
+     */
     public function __construct(array $errors = [])
     {
         $this->errors = $errors;
@@ -53,7 +56,7 @@ class JsonApiErrors implements JsonSerializable, Countable
         if ($exception instanceof ShopwareHttpException) {
             $errors = iterator_to_array($exception->getErrors(false));
 
-            return new JsonApiErrors(array_map(fn(array $error) => new JsonApiError($error), $errors));
+            return new JsonApiErrors(array_map(fn(array $error) => JsonApiError::fromArray($error), $errors));
         }
 
         $error = new JsonApiError([
@@ -78,6 +81,9 @@ class JsonApiErrors implements JsonSerializable, Countable
         return new JsonApiErrors([$error]);
     }
 
+    /**
+     * @return JsonApiError[]
+     */
     public function jsonSerialize(): array
     {
         return $this->errors;
@@ -88,11 +94,17 @@ class JsonApiErrors implements JsonSerializable, Countable
         return count($this->errors);
     }
 
+    /**
+     * @return JsonApiError[]
+     */
     public function getErrors(): array
     {
         return $this->errors;
     }
 
+    /**
+     * @param JsonApiError[] $errors
+     */
     public function setErrors(array $errors): void
     {
         $this->errors = $errors;
@@ -108,6 +120,17 @@ class JsonApiErrors implements JsonSerializable, Countable
         foreach ($errors as $error) {
             $this->errors[] = $error;
         }
+    }
+
+    /**
+     * @param string[] $locales ordered by preference, English is the fallback
+     */
+    public function localize(array $locales): self
+    {
+        return new self(array_map(
+            fn(JsonApiError $error) => LocalizableJsonApiError::createFromJsonApiError($error)->localize($locales),
+            $this->errors,
+        ));
     }
 
     public function getCondensedStatus(): ?string

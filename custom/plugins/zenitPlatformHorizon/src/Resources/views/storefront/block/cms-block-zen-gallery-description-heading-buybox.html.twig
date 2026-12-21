@@ -1,26 +1,44 @@
+{% set product = product ?? page.product %}
+{% set productCustomFields = zenCustomFields.product ?? product.translated.customFields %}{# ... @zenit - zenCustomFields might be null if a buybox is placed outside a product detail page #}
+{% set galleryWidthConfig = theme_config('zen-product-gallery-slider-width')|default(7) %}
+{% set buyboxWidthConfig = theme_config('zen-product-gallery-slider-width') ? 12 - theme_config('zen-product-gallery-slider-width') : 5 %}
+{% set productDetailManufacturerPosition = theme_config('zen-product-details-manufacturer-position')|default('default') %}
+{% set productDetailRatingPosition = theme_config('zen-product-details-rating-position')|default('default') %}
+{% set productDetailRatingMode = theme_config('zen-product-details-rating-mode')|default('default') %}
+
+{% set stickyGallery = theme_config('zen-product-gallery-sticky') %}
+{% set stickyGalleryForced = theme_config('zen-product-gallery-sticky-forced') %}
+{% set stickyBuybox = theme_config('zen-product-details-buybox-sticky') %}
+{% set stickyBuyboxForced = theme_config('zen-product-details-buybox-sticky-forced') %}
+
+{% set element = block.slots.getSlot('left') %}
+{% set elementAfter = block.slots.getSlot('left-after') %}
+{% set config = element.fieldConfig.elements %}
+
+{% set buyboxElementBefore = block.slots.getSlot('right-center-before') %}
+{% set buyboxElement = block.slots.getSlot('right-center') %}
+{% set buyboxElementAfter = block.slots.getSlot('right-center-after') %}
+{% set productNameElement = block.slots.getSlot('right-top-left') %}
+{% set manufacturerLogoElement = block.slots.getSlot('right-top-right') %}
+{% set totalReviews = buyboxElement.data.totalReviews %}
+{% set mobileDefaultTabMode = (theme_config('zen-product-detail-tabs-mode-mobile') == 'standard') ? true : false %}
+
+{% if galleryWidthConfig > 6 %}
+    {% set columns = 1 %}
+{% else %}
+    {% set columns = 2 %}
+{% endif %}
+
+{# ... @zenit - sticky js options #}
+{% set stickyOptions = {
+    forced: stickyBuyboxForced,
+    checkHeight: (stickyGallery and stickyBuybox) ? false : true
+} %}
+
+{% set descriptionReviewsElement = block.slots.getSlot('left-bottom') %}
+
 {% block block_zen_gallery_description_heading_buybox %}
-    {% set product = product ?? page.product %}
-    {% set galleryWidthConfig = theme_config('zen-product-gallery-slider-width')|default(7) %}
-    {% set buyboxWidthConfig = theme_config('zen-product-gallery-slider-width') ? 12 - theme_config('zen-product-gallery-slider-width') : 5 %}
-    {% set productDetailManufacturerPosition = theme_config('zen-product-details-manufacturer-position')|default('default') %}
-    {% set productDetailRatingPosition = theme_config('zen-product-details-rating-position')|default('default') %}
-    {% set productDetailRatingMode = theme_config('zen-product-details-rating-mode')|default('default') %}
-
-    {% set stickyGallery = theme_config('zen-product-gallery-sticky') %}
-    {% set stickyGalleryForced = theme_config('zen-product-gallery-sticky-forced') %}
-    {% set stickyBuybox = theme_config('zen-product-details-buybox-sticky') %}
-    {% set stickyBuyboxForced = theme_config('zen-product-details-buybox-sticky-forced') %}
-
-    {% if galleryWidthConfig > 6 %}
-        {% set columns = 1 %}
-    {% else %}
-        {% set columns = 2 %}
-    {% endif %}
-
     {% block block_zen_gallery_description_heading_buybox_column_left %}
-        {% set element = block.slots.getSlot('left') %}
-        {% set config = element.fieldConfig.elements %}
-
         <div class="product-detail-media"
              data-cms-element-id="{{ element.id }}">
             {% block block_zen_gallery_description_heading_buybox_column_left_inner %}
@@ -31,23 +49,14 @@
                     startIndexSlider: 1,
                     fallbackImageTitle: product.translated.name
                 } %}
+                {% sw_include '@Storefront/storefront/element/cms-element-' ~ elementAfter.type ~ '.html.twig' ignore missing with {
+                    element: elementAfter
+                }%}
             {% endblock %}
         </div>
     {% endblock %}
 
     {% block block_zen_gallery_description_heading_buybox_column_right %}
-        {% set buyboxElement = block.slots.getSlot('right-center') %}
-        {% set productNameElement = block.slots.getSlot('right-top-left') %}
-        {% set manufacturerLogoElement = block.slots.getSlot('right-top-right') %}
-        {% set totalReviews = buyboxElement.data.totalReviews %}
-        {% set mobileDefaultTabMode = (theme_config('zen-product-detail-tabs-mode-mobile') == 'standard') ? true : false %}
-
-        {# ... @zenit - sticky js options #}
-        {% set stickyOptions = {
-            forced: stickyBuyboxForced,
-            checkHeight: (stickyGallery and stickyBuybox) ? false : true
-        } %}
-
         <div class="product-detail-buy"
              data-cms-element-id="{{ buyboxElement.id }}"
             {% if stickyBuybox %}
@@ -57,11 +66,11 @@
         >
             {% block block_zen_gallery_description_heading_buybox_column_right_top %}
                 {% block block_zen_gallery_description_heading_buybox_product_heading %}
-                    <div class="row product-detail-headline">
+                    <div class="row g-2 product-detail-headline">
                         {% if productDetailRatingPosition == 'headline' %}
                             {% set remoteClickOptions = {
                                 selector: '#review-tab-' ~ product.id,
-                                scrollToElement: true
+                                scrollToElement: false
                             } %}
 
                             {% set reviewTabHref = "#review-tab-" ~ product.id ~ "-pane" %}
@@ -128,9 +137,17 @@
                     </div>
 
                     {% block block_zen_gallery_description_heading_buybox_product_short_description %}
-                        {% if product.translated.metaDescription and theme_config('zen-product-details-short-description') %}
+                        {% set shortDescription = productCustomFields.zenit_horizon_short_description ?: product.translated.metaDescription %}
+
+                        {% if theme_config('zen-product-details-short-description') and shortDescription %}
                             <div class="product-detail-short-description">
-                                {{ product.translated.metaDescription|raw }}
+                                {% if config('zenitPlatformHorizon.config.twigStringLoaderExtension') %}
+                                    {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                                        content: shortDescription
+                                    } %}
+                                {% else %}
+                                    {{ shortDescription|raw }}
+                                {% endif %}
                             </div>
                         {% endif %}
                     {% endblock %}
@@ -139,8 +156,14 @@
     
             {% block block_zen_gallery_description_heading_buybox_buybox_element %}
                 {% block block_zen_gallery_description_heading_buybox_buybox_inner %}
+                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ buyboxElementBefore.type ~ '.html.twig' ignore missing with {
+                        element: buyboxElementBefore
+                    }%}
                     {% sw_include '@Storefront/storefront/element/cms-element-' ~ buyboxElement.type ~ '.html.twig' ignore missing with {
                         element: buyboxElement
+                    }%}
+                    {% sw_include '@Storefront/storefront/element/cms-element-' ~ buyboxElementAfter.type ~ '.html.twig' ignore missing with {
+                        element: buyboxElementAfter
                     }%}
                 {% endblock %}
             {% endblock %}
@@ -148,8 +171,6 @@
     {% endblock %}
 
     {% block block_zen_gallery_description_heading_buybox_column_left_bottom %}
-        {% set descriptionReviewsElement = block.slots.getSlot('left-bottom') %}
-
         <div class="product-detail-description-reviews">
             {% block block_zen_gallery_description_heading_buybox_product_description_review_element %}
                 {% block block_zen_gallery_description_heading_buybox_product_description_review_inner %}

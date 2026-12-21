@@ -14,6 +14,7 @@ use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\Promise\Promise;
 use GuzzleHttp\Promise\Utils;
 use GuzzleHttp\RequestOptions;
+use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
 use Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionStates;
 use Shopware\Core\Framework\Context;
@@ -21,6 +22,8 @@ use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\Log\Package;
 use Shopware\Core\Framework\MessageQueue\ScheduledTask\ScheduledTaskHandler;
+use Swag\PayPal\Util\Log\Log;
+use Swag\PayPal\Util\Log\LogCode;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 /**
@@ -41,6 +44,7 @@ class TurnoverReportingTaskHandler extends ScheduledTaskHandler
         private readonly EntityRepository $transactionReportRepository,
         private readonly string $shopwareVersion,
         private readonly ?string $instanceId,
+        private readonly ClockInterface $clock,
     ) {
         $this->client = new Client(['base_uri' => 'https://api.shopware.com']);
         parent::__construct($scheduledTaskRepository, $logger);
@@ -77,7 +81,7 @@ class TurnoverReportingTaskHandler extends ScheduledTaskHandler
         foreach ($reports as $currency => $turnover) {
             $body = [
                 'identifier' => self::API_IDENTIFIER,
-                'reportDate' => (new \DateTime())->format(\DateTimeInterface::ATOM),
+                'reportDate' => $this->clock->now()->format(\DateTimeInterface::ATOM),
                 'instanceId' => $this->instanceId,
                 'shopwareVersion' => $this->shopwareVersion,
                 'reportDataKeys' => ['turnover' => \round((float) $turnover, 2)],
@@ -97,10 +101,10 @@ class TurnoverReportingTaskHandler extends ScheduledTaskHandler
                 continue;
             }
 
-            $this->logger->warning(\sprintf(
-                'Failed to report turnover for "%s": %s',
-                $currency,
-                $response['reason']->getMessage()
+            $this->logger->warning('Could not report the PayPal turnover in {currency}', Log::context(
+                code: LogCode::REPORTING_TURNOVER_FAILED,
+                currency: (string) $currency,
+                exception: $response['reason'],
             ));
 
             $rejectedCurrencies[] = $currency;

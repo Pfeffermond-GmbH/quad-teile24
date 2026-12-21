@@ -27,6 +27,7 @@ class ApiLayerAnnotationCachingCompilerPass implements CompilerPassInterface
         );
 
         // The bundle's extension name is generated as: bundle name without its `Bundle` suffix, converted to snake_case
+        /** @var PickwareApiVersioningExtension $extension */
         $extension = $containerBuilder->getExtension('pickware_api_versioning');
         $extension->addAnnotatedClassesToCompile($transformationClassNames);
     }

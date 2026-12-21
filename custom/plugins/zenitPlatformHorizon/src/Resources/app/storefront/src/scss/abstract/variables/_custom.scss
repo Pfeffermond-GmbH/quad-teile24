@@ -10,16 +10,6 @@ $zen-plugin-name:                           zenitplatformhorizon !default;
 // Prefix for :root CSS variables
 $zen-prefix:                                zen- !default;
 
-// changes the value of the variable $zen-css-relative-bundles-path if we are using hot reload / watchers
-// to check if we are using storefront-watcher, we check the $app-css-relative-asset-path which
-// will be changed by webpack.config.js
-$zen-css-relative-bundles-path: null; // global scope
-@if $app-css-relative-asset-path == '/bundles/storefront/assets' {
-    $zen-css-relative-bundles-path:             $sw-asset-theme-url !default;
-} @else {
-    $zen-css-relative-bundles-path:             '../../..' !default;
-}
-
 $zen-top-bar-height:                        42 !default;
 $zen-breadcrumbs-height:                    45 !default;
 
@@ -28,6 +18,13 @@ $zen-layout-scroll-up-btn-size:             42 !default;
 $zen-slider-controls-size:                  42 !default;
 $zen-slider-controls-tap-target-size:       48 !default;
 $zen-slider-controls-spacer:                16 !default;
+
+$zen-cover-switch-duration:                 .3s !default;
+$zen-cover-switch-zoom:                     1.1 !default;
+$zen-cover-switch-offset:                   50px !default;
+$zen-cover-switch-flip-angle:               80deg !default;
+$zen-cover-switch-spacer:                   .5rem !default;
+$zen-cover-switch-indicator-height:         2px !default;
 
 // Typography
 //
@@ -38,6 +35,7 @@ $zen-font-style-base:                       null !default; // global scope
 $zen-font-name-base:                        null !default; // global scope
 $zen-font-family-base:                      null !default; // global scope
 $zen-font-path-base:                        null !default; // global scope
+$zen-font-ascent-override-base:             null !default; // global scope
 
 // Example Input: 'Rubik', sans-serif[300,400,500]
 @if global-variable-exists(zen-font-family-base-default) and $zen-font-family-base-default != "custom" and index($zen-font-family-base-default, "Inter") == null {
@@ -45,12 +43,15 @@ $zen-font-path-base:                        null !default; // global scope
     $zen-font-name-base:                    get-fontname($zen-font-family-base-default, ',',) !default; // Rubik
     $zen-font-family-base:                  to-lower-case(str-replace($zen-font-name-base, " ", "-")) !default; // rubik
 
-    // build path
-    @if str-index($zen-plugin-name, 'app') {
-        $zen-font-path-base:                "#{$app-css-relative-asset-path}/font/#{$zen-font-family-base}";
-    } @else {
-        // @important: fonts must be delivered in the bundles folder so that child themes can access them.
-        $zen-font-path-base:                "#{$zen-css-relative-bundles-path}/bundles/#{$zen-plugin-name}/storefront/assets/font/#{$zen-font-family-base}";
+    $zen-font-path-base:                "#{$app-css-relative-asset-path}/font/#{$zen-font-family-base}";
+
+    // override font ascent for specific fonts
+    @if $zen-font-family-base == "comfortaa" {
+        $zen-font-ascent-override-base: 110% !default;
+    }
+
+    @if $zen-font-family-base == "josefin-sans" {
+        $zen-font-ascent-override-base: 100% !default;
     }
 }
 
@@ -59,6 +60,7 @@ $zen-font-style-headline:                   null !default; // global scope
 $zen-font-name-headline:                    null !default; // global scope
 $zen-font-family-headline:                  null !default; // global scope
 $zen-font-path-headline:                    null !default; // global scope
+$zen-font-ascent-override-headline:         null !default; // global scope
 
 // Example Input: 'Rubik', sans-serif[300,400,500]
 @if global-variable-exists(zen-font-family-headline-default) and $zen-font-family-headline-default != "custom" and index($zen-font-family-headline-default, "Inter") == null {
@@ -66,12 +68,15 @@ $zen-font-path-headline:                    null !default; // global scope
     $zen-font-name-headline:                get-fontname($zen-font-family-headline-default, ',',) !default; // Rubik
     $zen-font-family-headline:              to-lower-case(str-replace($zen-font-name-headline, " ", "-")) !default; // rubik
 
-    // build path
-    @if str-index($zen-plugin-name, 'app') {
-        $zen-font-path-headline:            "#{$app-css-relative-asset-path}/font/#{$zen-font-family-headline}" !default;
-    } @else {
-        // @important: fonts must be delivered in the bundles folder so that child themes can access them.
-        $zen-font-path-headline:            "#{$zen-css-relative-bundles-path}/bundles/#{$zen-plugin-name}/storefront/assets/font/#{$zen-font-family-headline}" !default;
+    $zen-font-path-headline:            "#{$app-css-relative-asset-path}/font/#{$zen-font-family-headline}" !default;
+
+    // override font ascent for specific fonts
+    @if $zen-font-family-headline == "comfortaa" {
+        $zen-font-ascent-override-headline: 110% !default;
+    }
+
+    @if $zen-font-family-headline == "josefin-sans" {
+        $zen-font-ascent-override-headline: 100% !default;
     }
 }
 
@@ -88,7 +93,7 @@ $zen-product-badge-padding-horizontal:      10 !default;
 $zen-product-badge-margin-left:             0 !default;
 
 // buttons
-$zen-disabled-btn-color:                    $gray-400 !default;
+$zen-disabled-btn-color:                    $gray-400 !default; // @deprecated tag:v6.8.0 - remove variable, because it will not be used anymore
 $zen-btn-min-width:                         260px !default;
 $zen-btn-max-width:                         360px !default;
 
@@ -129,15 +134,15 @@ $zen-cms-offsets: map-merge(
 
 // make footer grid based on layout-container spacings.
 $zen-footer-grid-gutter-width:              px($zen-layout-container-spacing-right + $zen-layout-container-spacing-left) !default;
-$zen-footer-newsletter-input-max-width:     380px;
+$zen-footer-newsletter-input-max-width:     440px;
 
 $zen-transition-opacity:                    opacity .8s ease !default;
 $zen-transition-transform:                  transform 1.1s cubic-bezier(.15,.75,.5,1) !default;
 
 $z-index-dropdown:                          1010 !default;
 
-$zen-manufacturer-logo-height-mobile:       140 !default;
-$zen-manufacturer-logo-height:              200 !default;
+$zen-manufacturer-logo-width-mobile:       140 !default;
+$zen-manufacturer-logo-width:              200 !default;
 
 // cms-utility-classes variables
 $zen-box-shadow-color:                      rgba(98,98,98,1);
@@ -176,6 +181,24 @@ $zen-filter-panel-line-height:              1.5 !default;
 // sidebar
 $zen-category-navigation-line-height:       1.5 !default;
 
+// account aside navigation
+$zen-account-aside-item-radius:             if($zen-layout-button-radius == 100, 25px, $zen-layout-button-radius * 1px) !default;
+$zen-account-aside-item-padding-x:          1rem !default;
+$zen-account-aside-item-hover-tint:         5% !default;   // color-mix share of currentColor for the hover background
+$zen-account-aside-item-active-tint:        9% !default;   // color-mix share of currentColor for the active background
+$zen-account-aside-accent-color:            $sw-color-brand-primary !default;
+
+// button loading indicator (rotating dashed outline, see component/_btn-loading.scss)
+$zen-btn-loading-outline-width:             2px !default;
+$zen-btn-loading-outline-offset:            4px !default;
+$zen-btn-loading-outline-dash:              4px !default;
+$zen-btn-loading-outline-gap:               4px !default;
+$zen-btn-loading-outline-radius:            calc(#{$zen-layout-button-radius * 1px} + #{$zen-btn-loading-outline-offset}) !default;
+
+// category listing
+$zen-category-listing-active-border-color:  $sw-color-brand-primary !default;
+$zen-category-listing-active-border-width:  2px !default;
+
 // UI helpers
 $zen-grid-gutter-single-width:              $grid-gutter-width / 2;
 $zen-element-backdrop-bg-dark:              rgba(#000, 0.5) !default;
@@ -185,3 +208,5 @@ $zen-light-close-bg:                        url("data:image/svg+xml,<svg xmlns='
 
 $zen-accordion-light-color:                 $zen-light-text-color;
 $zen-accordion-light-button-icon:           url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#{$zen-accordion-light-color}'><path fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/></svg>") !default;
+
+$zen-flyout-close-bg:                       url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='#{$zen-flyout-navigation-color}'><path d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/></svg>") !default;

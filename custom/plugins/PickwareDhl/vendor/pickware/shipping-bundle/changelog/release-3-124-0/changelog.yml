@@ -1,0 +1,15 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.124.0
+released-at: '2026-04-16'
+entries:
+  - id: 08c1322977a944a99fafccf2e0466a02
+    version_upgrade: minor
+    title:
+      de: Klickbare Bestellnummern im Fehlerdialog
+      en: Clickable order numbers in the error modal
+    message:
+      de: Bestellnummern im Fehlerdialog der Mehrfach-Versandetikettenerstellung können jetzt angeklickt werden, um die betroffene Bestellung direkt in einem neuen Tab zu öffnen.
+      en: Order numbers in the bulk shipping label creation error modal can now be clicked to open the affected order directly in a new tab.
+    modules:
+      - shipping-labels

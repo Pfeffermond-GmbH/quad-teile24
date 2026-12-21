@@ -1,0 +1,24 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.210.0
+released-at: '2026-10-07'
+entries:
+  - id: 4d65ba998f56474b8e014bf63dd16fbd
+    version_upgrade: minor
+    title:
+      de: Kontext des Pickware AI Chats abschalten
+      en: Switch off the Pickware AI chat context
+    message:
+      de: Der aktuelle Kontext des Pickware AI Chats lässt sich jetzt ab- und wieder anschalten.
+      en: It is now possible to switch the current context of the Pickware AI chat off and on again.
+    modules:
+      - pickware-ai
+  - id: 67cb2513876a49c0a5cbb6c51397a85c
+    version_upgrade: patch
+    message:
+      de: Mails mit Rücksendeetiketten verwenden den Namen des Verkaufskanals als Absendernamen, wie die Mails von Shopware. Ein in der Administration angepasster Absendername bleibt unverändert.
+      en: Return label mails use the sales channel name as the sender name, like the Shopware mails. A sender name customised in the administration remains unchanged.
+    modules:
+      - shipping-labels
+      - returns
+      - email

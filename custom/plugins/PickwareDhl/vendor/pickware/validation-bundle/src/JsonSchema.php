@@ -11,9 +11,11 @@ declare(strict_types=1);
 
 namespace Pickware\ValidationBundle;
 
+use Closure;
 use InvalidArgumentException;
 use JsonException;
-use Opis\JsonSchema\Schema;
+use Opis\JsonSchema\Uri;
+use Opis\JsonSchema\Validator;
 use Pickware\PhpStandardLibrary\Json\Json;
 use RuntimeException;
 use stdClass;
@@ -23,7 +25,7 @@ use stdClass;
  */
 class JsonSchema
 {
-    public function __construct(private readonly Schema $schema) {}
+    public function __construct(private readonly stdClass $schema) {}
 
     /**
      * @param array<string, mixed> $schemaArray
@@ -31,14 +33,17 @@ class JsonSchema
     public static function createFromSchemaArray(array $schemaArray): self
     {
         $jsonSchema = Json::stringify($schemaArray);
-        $schema = Schema::fromJsonString($jsonSchema);
+        $schema = Json::decodeToObject($jsonSchema);
 
         return new self($schema);
     }
 
     public static function createFromJsonString(string $jsonString): self
     {
-        $schema = Schema::fromJsonString($jsonString);
+        $schema = Json::decodeToObject($jsonString);
+        if (!($schema instanceof stdClass)) {
+            throw new InvalidArgumentException('JSON schema does not contain a valid JSON object.');
+        }
 
         return new self($schema);
     }
@@ -67,8 +72,25 @@ class JsonSchema
                 $exception,
             );
         }
+        $schema->{'$id'} ??= self::createFileUri($jsonSchemaFilePath);
 
-        return new self(new Schema($schema));
+        return new self($schema);
+    }
+
+    /**
+     * Creates an opis validator that loads the schema files that a schema references through its `file://` id.
+     *
+     * @param Closure(stdClass): stdClass $prepareDocument applied to every schema file the validator loads
+     */
+    public static function createOpisValidator(Closure $prepareDocument): Validator
+    {
+        $validator = new Validator();
+        $validator->resolver()->registerProtocol(
+            'file',
+            fn(Uri $uri) => $prepareDocument(self::createFromFile(rawurldecode($uri->path()))->getSchemaObject()),
+        );
+
+        return $validator;
     }
 
     /**
@@ -76,10 +98,7 @@ class JsonSchema
      */
     public function getRequiredProperties(): array
     {
-        /** @var ResolvedSchema $schema */
-        $schema = $this->schema->resolve();
-
-        return $schema->required ?? [];
+        return $this->schema->required ?? [];
     }
 
     /**
@@ -87,22 +106,26 @@ class JsonSchema
      */
     public function getProperties(): array
     {
-        /** @var ResolvedSchema $schema */
-        $schema = $this->schema->resolve();
-
-        return array_keys((array) ($schema->properties ?? []));
+        return array_keys((array) ($this->schema->properties ?? []));
     }
 
     public function allowsAdditionalProperties(): bool
     {
-        /** @var ResolvedSchema $schema */
-        $schema = $this->schema->resolve();
-
-        return $schema->additionalProperties ?? true;
+        return $this->schema->additionalProperties ?? true;
     }
 
-    public function getOpisSchema(): Schema
+    public function getSchemaObject(): stdClass
     {
         return $this->schema;
+    }
+
+    private static function createFileUri(string $filePath): string
+    {
+        $absoluteFilePath = realpath($filePath);
+        if ($absoluteFilePath === false) {
+            throw new RuntimeException(sprintf('Could not resolve the path of the JSON schema file \'%s\'', $filePath));
+        }
+
+        return 'file://' . implode('/', array_map(rawurlencode(...), explode('/', $absoluteFilePath)));
     }
 }

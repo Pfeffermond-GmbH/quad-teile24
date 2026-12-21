@@ -14,33 +14,27 @@ namespace Pickware\DocumentBundle\Renderer;
 use Pickware\DalBundle\ContextFactory;
 use Pickware\DalBundle\EntityManager;
 use Shopware\Core\Framework\Adapter\Twig\TemplateFinder;
+use Shopware\Core\Framework\Adapter\Twig\TemplateFinderInterface;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\System\Language\LanguageDefinition;
 use Shopware\Core\System\Language\LanguageEntity;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Twig\Environment as TwigEnvironment;
 
 class DocumentTemplateRenderer
 {
-    private TwigEnvironment $twig;
-    private TemplateFinder $templateFinder;
-    private Translator $translator;
-    private ContextFactory $contextFactory;
-    private EntityManager $entityManager;
-
     public function __construct(
-        TwigEnvironment $twig,
-        TemplateFinder $templateFinder,
-        Translator $translator,
-        ContextFactory $contextFactory,
-        EntityManager $entityManager,
-    ) {
-        $this->twig = $twig;
-        $this->templateFinder = $templateFinder;
-        $this->translator = $translator;
-        $this->contextFactory = $contextFactory;
-        $this->entityManager = $entityManager;
-    }
+        private readonly TwigEnvironment $twig,
+        #[Autowire(service: TemplateFinder::class)]
+        private readonly TemplateFinderInterface $templateFinder,
+        private readonly Translator $translator,
+        private readonly ContextFactory $contextFactory,
+        private readonly EntityManager $entityManager,
+    ) {}
 
+    /**
+     * @param array<string, mixed> $parameters
+     */
     public function render(string $templateName, array $parameters, string $languageId, Context $context): string
     {
         /** @var LanguageEntity $language */

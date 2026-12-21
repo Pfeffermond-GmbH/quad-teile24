@@ -1,0 +1,127 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenMarquee": {
+                "label": "Laufband",
+                "preview": {
+                    "element": "Laufband",
+                    "placeholder": "Noch kein Text hinterlegt"
+                },
+                "config": {
+                    "tab": {
+                        "content": "Inhalt",
+                        "settings": "Einstellungen"
+                    },
+                    "content": {
+                        "htmlHint": "In den Texten ist HTML erlaubt. Für Feinheiten innerhalb eines Textes können Utility-Klassen genutzt werden, z. B. <em>kursiv</em> oder <span class=\"fw-light\">dünn</span>.",
+                        "headline": {
+                            "item": "Text",
+                            "separator": "Trennzeichen"
+                        },
+                        "label": {
+                            "icon": "Icon",
+                            "text": "Text",
+                            "textHelpText": "HTML ist erlaubt. Für Hervorhebungen innerhalb des Textes können Bootstrap-Utility-Klassen wie fst-italic, fw-light oder text-uppercase verwendet werden.",
+                            "newTab": "In neuem Tab öffnen",
+                            "addItem": "Text hinzufügen",
+                            "removeItem": "Text entfernen",
+                            "moveUp": "Nach oben verschieben",
+                            "moveDown": "Nach unten verschieben",
+                            "separator": "Trennzeichen",
+                            "separatorHelpText": "Wird zwischen den Texten ausgegeben. Leer lassen, wenn kein Trennzeichen gewünscht ist."
+                        },
+                        "placeholder": {
+                            "text": "Text im Laufband",
+                            "separator": "z. B. — oder •"
+                        },
+                        "options": {
+                            "none": "Keins"
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "band": "Band",
+                            "colors": "Farben",
+                            "typography": "Typografie",
+                            "border": "Rahmen",
+                            "fade": "Weiche Kanten",
+                            "backBand": "Rückseite",
+                            "customClasses": "Benutzerdefinierte Klassen"
+                        },
+                        "label": {
+                            "direction": "Laufrichtung",
+                            "speed": "Tempo",
+                            "speedHelpText": "Pixel pro Sekunde. Das Tempo bleibt unabhängig von der Anzahl und Länge der Texte gleich.",
+                            "angle": "Winkel",
+                            "angleHelpText": "Neigung des Bandes in Grad, z. B. -4 für eine leichte Neigung nach oben.",
+                            "itemSpacing": "Abstand zwischen den Texten",
+                            "bandPadding": "Innenabstand",
+                            "bandPaddingHelpText": "Innenabstand oben und unten und damit die Höhe des Bandes.",
+                            "verticalAlign": "Vertikale Ausrichtung",
+                            "verticalAlignHelpText": "Wirkt nur, wenn das Element neben einem höheren Element steht, etwa in einem Grid-Layout.",
+                            "pauseOnHover": "Pause bei Hover",
+                            "backgroundColor": "Hintergrundfarbe",
+                            "textColor": "Textfarbe",
+                            "iconColor": "Icon-Farbe",
+                            "fontFamily": "Schriftart",
+                            "fontWeight": "Schriftgewicht",
+                            "fontSize": "Schriftgröße",
+                            "fontSizeHelpText": "Maximale Schriftgröße. Auf schmalen Viewports wird automatisch herunterskaliert.",
+                            "letterSpacing": "Laufweite",
+                            "textTransform": "Groß-/Kleinschreibung",
+                            "textStyle": "Textdarstellung",
+                            "outlineWidth": "Konturstärke",
+                            "border": "Rahmen oben und unten",
+                            "borderHelpText": "Zeichnet eine Linie über und unter dem Band.",
+                            "borderWidth": "Rahmenstärke",
+                            "borderColor": "Rahmenfarbe",
+                            "fadeEdges": "Weiche Kanten",
+                            "fadeEdgesHelpText": "Lässt den Text links und rechts weich auslaufen, statt ihn hart abzuschneiden.",
+                            "fadeWidth": "Breite der weichen Kante",
+                            "backBand": "Rückseite anzeigen",
+                            "backBandHelpText": "Zeigt dasselbe Laufband ein zweites Mal hinter dem vorderen Band, so als würde sich das Band um ein Objekt legen.",
+                            "backDirection": "Laufrichtung Rückseite",
+                            "backSpeed": "Tempo Rückseite",
+                            "backAngle": "Winkel Rückseite",
+                            "backAngleHelpText": "Für den Kreuzungseffekt einen Winkel mit umgekehrtem Vorzeichen zum vorderen Band wählen.",
+                            "backOffset": "Versatz Rückseite",
+                            "backOffsetHelpText": "Vertikale Verschiebung gegenüber dem vorderen Band, negative Werte lassen die Bänder überlappen.",
+                            "backBackgroundColor": "Hintergrundfarbe Rückseite",
+                            "backTextColor": "Textfarbe Rückseite",
+                            "backOpacity": "Deckkraft Rückseite",
+                            "customClasses": "CSS-Klassen",
+                            "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen."
+                        },
+                        "placeholder": {
+                            "customClasses": ""
+                        },
+                        "options": {
+                            "directionLeft": "Nach links",
+                            "directionRight": "Nach rechts",
+                            "verticalAlignTop": "Oben",
+                            "verticalAlignCenter": "Mitte",
+                            "verticalAlignBottom": "Unten",
+                            "fontFamilyBase": "Schriftart Text",
+                            "fontFamilyHeadline": "Schriftart Überschriften",
+                            "fw100": "Thin - 100",
+                            "fw200": "Extra Light - 200",
+                            "fw300": "Light - 300",
+                            "fw400": "Regular - 400",
+                            "fw500": "Medium - 500",
+                            "fw600": "Semi-bold - 600",
+                            "fw700": "Bold - 700",
+                            "fw800": "Extra Bold - 800",
+                            "fw900": "Black - 900",
+                            "textTransformNone": "Unverändert",
+                            "textTransformUppercase": "Großbuchstaben",
+                            "textTransformLowercase": "Kleinbuchstaben",
+                            "textTransformCapitalize": "Wortanfänge groß",
+                            "textStyleFill": "Gefüllt",
+                            "textStyleOutline": "Kontur"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

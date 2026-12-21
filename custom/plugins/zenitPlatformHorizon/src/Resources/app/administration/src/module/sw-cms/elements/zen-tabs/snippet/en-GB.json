@@ -1,0 +1,51 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenTabs": {
+                "label": "Tab bar",
+                "placeholder": {
+                    "untitled": "Tab without title"
+                },
+                "config": {
+                    "tab": {
+                        "content": "Tabs",
+                        "basicSettings": "Basic settings"
+                    },
+                    "content": {
+                        "hint": "Edit and fill the rows and columns of a tab in the preview, where you also switch between the tabs.",
+                        "languageHint": "Tabs, rows and columns apply to all languages and can only be changed in the default language. Here you maintain the titles for this language.",
+                        "layoutHint": "Tabs, rows and columns are changed in the layout under Content > Shopping Experiences. Here you maintain the titles for this page.",
+                        "rowCount": "No rows | 1 row | {count} rows",
+                        "label": {
+                            "title": "Title",
+                            "addTab": "Add tab",
+                            "removeTab": "Remove tab",
+                            "moveUp": "Move up",
+                            "moveDown": "Move down"
+                        },
+                        "placeholder": {
+                            "title": "Enter title ..."
+                        }
+                    },
+                    "settings": {
+                        "languageHint": "Style, alignment and classes apply to all languages and can only be changed in the default language.",
+                        "layoutHint": "Style, alignment and classes are changed in the layout under Content > Shopping Experiences.",
+                        "headline": {
+                            "customClasses": "Custom classes"
+                        },
+                        "label": {
+                            "tabStyle": "Tab style",
+                            "tabAlign": "Tab alignment",
+                            "customClasses": "CSS classes",
+                            "customClassesHelpText": "Multiple classes can be added separated by a space. No dots before the class names."
+                        }
+                    },
+                    "options": {
+                        "styleUnderline": "Underline",
+                        "stylePills": "Pills"
+                    }
+                }
+            }
+        }
+    }
+}

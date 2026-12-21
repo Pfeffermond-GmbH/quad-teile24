@@ -24,6 +24,7 @@ class ParcelPackingConfiguration implements JsonSerializable
     private ?Weight $fallbackParcelWeight;
     private ?Weight $maxParcelWeight;
     private ?BoxDimensions $defaultBoxDimensions;
+    private bool $alwaysUseFallbackParcelWeight;
 
     public function __construct(
         ?Weight $fillerWeightAbsoluteSurchargePerParcel = null,
@@ -34,6 +35,7 @@ class ParcelPackingConfiguration implements JsonSerializable
         // Should not be used as a parameter, but as a fallback for $fillerWeightAbsoluteSurchargePerParcel for backwards compatibility.
         // Can be removed in the next major version.
         ?Weight $fillerWeightPerParcel = null,
+        bool $alwaysUseFallbackParcelWeight = false,
     ) {
         if (isset($fillerWeightPerParcel)) {
             trigger_error(
@@ -56,8 +58,19 @@ class ParcelPackingConfiguration implements JsonSerializable
         $this->maxParcelWeight = $maxParcelWeight;
         $this->defaultBoxDimensions = $defaultBoxDimensions;
         $this->fillerWeightRelativeSurchargePerParcel = $fillerWeightRelativeSurchargePerParcel ?? 0.0;
+        $this->alwaysUseFallbackParcelWeight = $alwaysUseFallbackParcelWeight;
     }
 
+    /**
+     * @return array{
+     *     fillerWeightAbsoluteSurchargePerParcel: Weight,
+     *     fillerWeightRelativeSurchargePerParcel: float,
+     *     fallbackParcelWeight: ?Weight,
+     *     maxParcelWeight: ?Weight,
+     *     defaultBoxDimensions: ?BoxDimensions,
+     *     alwaysUseFallbackParcelWeight: bool,
+     * }
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -66,9 +79,13 @@ class ParcelPackingConfiguration implements JsonSerializable
             'fallbackParcelWeight' => $this->fallbackParcelWeight,
             'maxParcelWeight' => $this->maxParcelWeight,
             'defaultBoxDimensions' => $this->defaultBoxDimensions,
+            'alwaysUseFallbackParcelWeight' => $this->alwaysUseFallbackParcelWeight,
         ];
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
         return new self(
@@ -77,6 +94,7 @@ class ParcelPackingConfiguration implements JsonSerializable
             doIf($array['maxParcelWeight'], Weight::fromArray(...)),
             doIf($array['defaultBoxDimensions'], BoxDimensions::fromArray(...)),
             doIf($array['fillerWeightRelativeSurchargePerParcel'], fn($value) => (float) $value),
+            alwaysUseFallbackParcelWeight: (bool) ($array['alwaysUseFallbackParcelWeight'] ?? false),
         );
     }
 
@@ -96,6 +114,7 @@ class ParcelPackingConfiguration implements JsonSerializable
         $self->fallbackParcelWeight = $this->fallbackParcelWeight;
         $self->maxParcelWeight = $this->maxParcelWeight;
         $self->defaultBoxDimensions = $this->defaultBoxDimensions;
+        $self->alwaysUseFallbackParcelWeight = $this->alwaysUseFallbackParcelWeight;
 
         return $self;
     }
@@ -123,6 +142,11 @@ class ParcelPackingConfiguration implements JsonSerializable
     public function getDefaultBoxDimensions(): ?BoxDimensions
     {
         return $this->defaultBoxDimensions;
+    }
+
+    public function isAlwaysUsingFallbackParcelWeight(): bool
+    {
+        return $this->alwaysUseFallbackParcelWeight;
     }
 
     public function setMaxParcelWeight(?Weight $maxParcelWeight): void

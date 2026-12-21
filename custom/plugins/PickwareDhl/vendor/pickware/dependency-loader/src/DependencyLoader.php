@@ -35,7 +35,11 @@ $GLOBALS['PICKWARE_DEPENDENCY_LOADER'] = new class () {
      */
     private array $filesToInclude = [];
 
+    /**
+     * @var array<string, array<string, mixed>>
+     */
     private array $packages = [];
+
     private bool $dependenciesLoaded = false;
 
     public function __construct()
@@ -44,7 +48,7 @@ $GLOBALS['PICKWARE_DEPENDENCY_LOADER'] = new class () {
     }
 
     /**
-     * @param array $plugins An array with assoc arrays with the keys: baseClass, path, managedByComposer
+     * @param array<array{baseClass: string, path: string, managedByComposer: bool}> $plugins
      * @param string $projectDir Dir to Shopware installation (Kernel parameter: kernel.project_dir)
      */
     public function ensureLatestDependenciesOfPluginsLoaded(array $plugins, string $projectDir): void
@@ -63,7 +67,7 @@ $GLOBALS['PICKWARE_DEPENDENCY_LOADER'] = new class () {
     /**
      * Adds all packages provided by the passed plugins to the dependency loader.
      *
-     * @param array $plugins An array with assoc arrays with the keys: baseClass, path, managedByComposer
+     * @param array<array{baseClass: string, path: string, managedByComposer: bool}> $plugins
      */
     private function addPackagesOfPlugins(array $plugins, string $projectDir): void
     {
@@ -77,6 +81,9 @@ $GLOBALS['PICKWARE_DEPENDENCY_LOADER'] = new class () {
         }
     }
 
+    /**
+     * @return array<array<string, mixed>>
+     */
     private function getDistPackagesOfPlugin(string $pluginClass): array
     {
         if (!method_exists($pluginClass, 'getDistPackages')) {
@@ -88,6 +95,8 @@ $GLOBALS['PICKWARE_DEPENDENCY_LOADER'] = new class () {
 
     /**
      * Adds a package to the known packages
+     *
+     * @param array<array<string, mixed>> $packages
      */
     private function addPackagesAtBasePath(array $packages, string $basePath): void
     {
@@ -119,6 +128,9 @@ $GLOBALS['PICKWARE_DEPENDENCY_LOADER'] = new class () {
         }
     }
 
+    /**
+     * @param array<string, mixed> $autoload
+     */
     private function registerPackageNamespace(string $packagePath, array $autoload): void
     {
         $psr4 = $autoload['psr-4'] ?? [];

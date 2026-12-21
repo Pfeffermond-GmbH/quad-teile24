@@ -1,0 +1,14 @@
+id: f3b295d6079c489a95bd7faabc20cee6
+version_upgrade: minor
+title:
+  de: Flow-Builder-Aktion „Retourenetikett erstellen“
+  en: Flow Builder action "Create return label"
+message:
+  de: Im Flow Builder steht jetzt die neue Aktion „Retourenetikett erstellen“ zur Verfügung.
+  en: The new action "Create return label" is now available in the Flow Builder.
+modules:
+  - shipping-labels
+  - returns
+  - flow-builder
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/13165

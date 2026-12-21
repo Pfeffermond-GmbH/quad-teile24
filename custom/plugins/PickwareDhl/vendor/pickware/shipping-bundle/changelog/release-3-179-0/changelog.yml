@@ -1,0 +1,25 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.179.0
+released-at: '2026-08-03'
+entries:
+  - id: 01bd01b9d7a4405d915d533e454f52ff
+    version_upgrade: minor
+    title:
+      de: Code-Blöcke kopieren und herunterladen
+      en: Copy and download code blocks
+    message:
+      de: Code-Blöcke im Pickware AI Chat können jetzt kopiert und als Datei heruntergeladen werden. Lange Blöcke werden auf 10 Zeilen begrenzt und lassen sich vollständig aufklappen.
+      en: Code blocks in the Pickware AI chat can now be copied and downloaded as a file. Long blocks are limited to 10 lines and can be expanded to their full length.
+    modules:
+      - pickware-ai
+  - id: 1ccf0a3f2d2b460c9eac90161c5dd32a
+    version_upgrade: minor
+    title:
+      de: Breite der Pickware AI Sidebar zurücksetzen
+      en: Reset the Pickware AI sidebar width
+    message:
+      de: Ein Doppelklick auf die linke Kante der Pickware AI Sidebar setzt die Breite wieder auf den Standardwert zurück.
+      en: Double-clicking the left edge of the Pickware AI sidebar resets the width back to its default value.
+    modules:
+      - pickware-ai

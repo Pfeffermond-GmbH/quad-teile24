@@ -1,0 +1,8 @@
+{% block sw_cms_zen_grid_block_presets %}
+    {# ... @zenit - tab navigation above the rows of the active tab #}
+    <div class="sw-cms-block-zen-tabs__nav">
+        <slot name="tabs"></slot>
+    </div>
+
+    {% parent %}
+{% endblock %}

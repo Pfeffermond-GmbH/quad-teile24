@@ -56,8 +56,8 @@
                                 </div>
                                 <div class="col-auto d-flex flex-column justify-content-center text-center">
                                     {% block zen_component_product_documents_cards_item_btn %}
-                                        {# ... @zenit - use existing shopware snippet here to reduce the amount of own not translated snippets #}
-                                        {% set documentLabel = 'account.documentFileButton'|trans|sw_sanitize %}
+                                        {# ... @zenit – using existing Shopware snippets to avoid maintaining additional custom, untranslated snippets. #}
+                                        {% set documentLabel = 'account.downloadFileButton'|trans|sw_sanitize %}
 
                                         <a href="{{ documentMedia.url }}"
                                            class="btn btn-sm btn-link stretched-link"

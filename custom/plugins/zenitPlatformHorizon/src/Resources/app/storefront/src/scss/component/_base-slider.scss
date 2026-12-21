@@ -7,19 +7,82 @@ based on: https://github.com/ganlanyuan/tiny-slider
 */
 
 .base-slider {
-    // dots nav inside
+    // styling works both for auto generated markup by the tiny-slider and normal template markup
+    .tns-nav,
     .base-slider-dots {
+        text-align: center;
+        margin-block: $spacer;
         display: flex;
         justify-content: center;
+        align-items: center;
 
-        @if $zen-image-slider-controls-style == "alternate" {
-            flex-direction: column;
+        @include media-breakpoint-down(md) {
+            button.tns-nav-active:first-child + button + button,
+            &:has(button.tns-nav-active + button) button.tns-nav-active + button,
+            button:has(+ button.tns-nav-active) {
+                opacity: 1;
+                border-width: 2px;
+                border-style: solid;
+                margin: 5px;
+                transition-delay: 0.2s;
+
+                @if $zen-image-slider-controls-dots-style == "default" {
+                    padding: 5.5px;
+
+                    &::after {
+                        height: 24px;
+                        width: 24px;
+                    }
+                }
+
+                @if $zen-image-slider-controls-dots-style == "bars" {
+                    height: 8px;
+                    width: 32px;
+
+                    @if $zen-image-slider-controls-style == "alternate" {
+                        &::after {
+                            height: 16px;
+                            width: 32px;
+                        }
+                    } @else {
+                        &::after {
+                            height: 24px;
+                            width: 32px;
+                        }
+                    }
+                }
+
+                @if $zen-image-slider-controls-dots-style == "expanding" {
+                    @if $zen-image-slider-controls-style == "alternate" {
+                        height: 16px;
+                        width: 4px;
+
+                        &::after {
+                            height: 16px;
+                            width: 24px;
+                        }
+                    } @else {
+                        height: 4px;
+                        width: 16px;
+
+                        &::after {
+                            height: 24px;
+                            width: 16px;
+                        }
+                    }
+                }
+            }
         }
 
-        .base-slider-dot {
+        .base-slider-dot,
+        button {
+            position: relative;
+            @include transition($transition-base);
+            padding: 0;
+            border-width: 2px;
+            border-style: solid;
+            margin: 5px;
             border-color: $zen-base-slider-controls-dots-inside-color;
-            margin: 0 $spacer-sm;
-            @include transition($btn-transition);
 
             @if $zen-image-slider-controls-dots-style == "expanding" {
                 background: $zen-base-slider-controls-dots-inside-color;
@@ -27,52 +90,147 @@ based on: https://github.com/ganlanyuan/tiny-slider
                 background: transparent;
             }
 
+            @include media-breakpoint-down(md) {
+                opacity: 0;
+                transition: all .2s ease;
+                transition-delay: .2s;
+                margin: 0;
+                padding: 0;
+                height: 0;
+                width: 0;
+                border-width: 0;
+            }
+
+            @if $zen-image-slider-controls-dots-style == "default" {
+                padding: 5.5px;
+
+                @include media-breakpoint-up(md) {
+                    &::after {
+                        height: 24px;
+                        width: 24px;
+                    }
+                }
+            }
+
+            @if $zen-image-slider-controls-dots-style == "bars" {
+                @include border-radius($zen-layout-element-radius * 1px);
+
+                @include media-breakpoint-up(md) {
+                    width: 32px;
+
+                    @if $zen-image-slider-controls-style == "alternate" {
+                        &::after {
+                            height: 16px;
+                            width: 32px;
+                        }
+                    } @else {
+                        &::after {
+                            height: 24px;
+                            width: 32px;
+                        }
+                    }
+                }
+            }
+
+            @if $zen-image-slider-controls-dots-style == "expanding" {
+                border-radius: 15px;
+                background: $zen-base-slider-controls-dots-inside-color;
+
+                @include media-breakpoint-up(md) {
+                    @if $zen-image-slider-controls-style == "alternate" {
+                        height: 16px;
+                        width: 4px;
+
+                        &::after {
+                            height: 16px;
+                            width: 24px;
+                        }
+                    } @else {
+                        height: 4px;
+                        width: 16px;
+
+                        &::after {
+                            height: 24px;
+                            width: 16px;
+                        }
+                    }
+                }
+            }
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            &.tns-nav-active {
+                box-shadow: none;
+                margin: 5px;
+
+                @include media-breakpoint-down(md) {
+                    opacity: 1;
+                }
+
+                @if $zen-image-slider-controls-dots-style == "default" {
+                    padding: 5.5px;
+                    border-width: 2px;
+
+                    &::after {
+                        height: 24px;
+                        width: 24px;
+                    }
+                }
+
+                @if $zen-image-slider-controls-dots-style == "bars" {
+                    height: 8px;
+                    width: 32px;
+
+                    @if $zen-image-slider-controls-style == "alternate" {
+                        &::after {
+                            height: 16px;
+                            width: 32px;
+                        }
+                    } @else {
+                        &::after {
+                            height: 24px;
+                            width: 32px;
+                        }
+                    }
+                }
+
+                @if $zen-image-slider-controls-dots-style == "expanding" {
+                    @if $zen-image-slider-controls-style == "alternate" {
+                        height: 40px;
+                        width: 4px;
+
+                        &::after {
+                            height: 40px;
+                            width: 24px;
+                        }
+                    } @else {
+                        height: 4px;
+                        width: 40px;
+
+                        &::after {
+                            height: 24px;
+                            width: 40px;
+                        }
+                    }
+                }
+            }
+
             &:hover {
-                box-shadow: 0 0 0 .2rem $zen-base-slider-controls-dots-inside-hover-color;
+                @if $zen-image-slider-controls-dots-style != "expanding" {
+                    @include zen-grow-shadow($zen-base-slider-controls-dots-inside-hover-color);
+                }
             }
 
             &:hover,
             &.tns-nav-active {
                 background: $zen-base-slider-controls-dots-inside-hover-color;
                 border-color: $zen-base-slider-controls-dots-inside-hover-color;
-            }
-        }
-    }
-
-    // styling works both for auto generated markup by the tiny-slider and normal template markup
-    .tns-nav,
-    .base-slider-dots {
-        text-align: center;
-        margin-block: $spacer;
-
-        .base-slider-dot,
-        button {
-            @include transition($transition-base);
-            padding: 5.5px;
-            border-width: 2px;
-            border-style: solid;
-
-            @if $zen-image-slider-controls-dots-style == "bars" {
-                @include border-radius($zen-layout-element-radius * 1px);
-                padding: 0;
-                width: 32px;
-            }
-
-            &.tns-nav-active {
-                box-shadow: none;
-            }
-
-            @if $zen-image-slider-controls-dots-style == "expanding" {
-                &.tns-nav-active {
-                    border-radius: 15px;
-                    padding: 5.5px;
-
-                    @if $zen-image-slider-controls-style == "alternate" {
-                        height: 36px;
-                    } @else {
-                        width: 36px;
-                    }
-                }
             }
         }
     }
@@ -106,6 +264,12 @@ based on: https://github.com/ganlanyuan/tiny-slider
                 background: $zen-base-slider-controls-dots-outside-hover-color;
                 border-color: $zen-base-slider-controls-dots-outside-hover-color;
             }
+
+            &:hover {
+                @if $zen-image-slider-controls-dots-style != "expanding" {
+                    @include zen-grow-shadow($zen-base-slider-controls-dots-outside-hover-color);
+                }
+            }
         }
     }
 }
@@ -124,7 +288,7 @@ based on: https://github.com/ganlanyuan/tiny-slider
     line-height: px($zen-slider-controls-size);
     @include border-radius($zen-layout-button-radius * 1px);
     @include transition();
-    box-shadow: 0 0 0 0 var(--#{$zen-prefix}slider-controls-shadow-color);
+    @include zen-grow-shadow-base(var(--#{$zen-prefix}slider-controls-shadow-color));
     z-index: 1;
 
     // ... increase tap target size
@@ -169,7 +333,7 @@ based on: https://github.com/ganlanyuan/tiny-slider
 
     &:hover {
         background: $zen-base-slider-controls-inside-hover-bg;
-        box-shadow: 0 0 0 .2rem var(--#{$zen-prefix}slider-controls-shadow-hover-color);
+        @include zen-grow-shadow(var(--#{$zen-prefix}slider-controls-shadow-hover-color));
 
         .icon {
             color: $zen-base-slider-controls-inside-hover-color;
@@ -252,25 +416,20 @@ based on: https://github.com/ganlanyuan/tiny-slider
         }
 
         // dots navigation
-        .base-slider-dots,
-        .tns-nav {
+        .tns-nav,
+        .base-slider-dots {
+            flex-direction: column;
             transform: translateY(-50%);
             top: 50%;
             right: 20px;
             bottom: auto;
             left: auto;
             width: auto;
-
-            .base-slider-dot,
-            button {
-                display: block;
-                margin: 5px;
-            }
         }
 
         &.has-dots-outside {
-            .base-slider-dots,
-            .tns-nav {
+            .tns-nav,
+            .base-slider-dots {
                 right: 0;
             }
         }

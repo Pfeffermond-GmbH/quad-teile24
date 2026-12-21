@@ -14,6 +14,7 @@ namespace Pickware\PickwareDhl\Migration;
 use Doctrine\DBAL\Connection;
 use Pickware\PhpStandardLibrary\Json\Json;
 use Shopware\Core\Framework\Migration\MigrationStep;
+use Shopware\Core\Framework\Uuid\Uuid;
 
 /**
  * DHL has updated their incoterms used for european and international shipments, which makes the old distinction
@@ -73,7 +74,7 @@ class Migration1632302999UpdateIncotermRelatedConfigElementsInShippingMethodConf
                 WHERE id = :shippingMethodConfigId',
                 [
                     'config' => Json::stringify($config),
-                    'shippingMethodConfigId' => hex2bin($shippingMethodConfig['id']),
+                    'shippingMethodConfigId' => Uuid::fromHexToBytes($shippingMethodConfig['id']),
                 ],
             );
         }
@@ -89,7 +90,8 @@ class Migration1632302999UpdateIncotermRelatedConfigElementsInShippingMethodConf
      * element to its new name and ensuring that its value is still valid. If the value is now longer valid it is
      * cleared by setting it to null.
      *
-     * @retrun void
+     * @param array<string, mixed> $config
+     * @param list<string> $validElementValues
      */
     private function migrateIncotermRelatedConfigElement(
         array &$config,

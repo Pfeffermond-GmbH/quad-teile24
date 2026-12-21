@@ -1,6 +1,6 @@
 // tabs accordion
 .product-detail-tabs-content {
-    $contrastBackground: if(is-not-transparent($zen-container-bg), $zen-container-bg, $body-bg);
+    $contrastBackground: $body-bg;
     $contrastBackground: if(is-not-transparent($zen-product-details-bg), $zen-product-details-bg, $contrastBackground);
     $accordion-color: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
 

@@ -11,13 +11,17 @@ use Psr\Log\LoggerInterface;
 use Shopware\Core\Checkout\Order\Aggregate\OrderTransaction\OrderTransactionStateHandler;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\Log\Package;
+use Shopware\Core\System\StateMachine\Exception\IllegalTransitionException;
 use Shopware\PayPalSDK\Struct\ConstantsV2;
 use Shopware\PayPalSDK\Struct\V2\Order as PayPalOrder;
 use Shopware\PayPalSDK\Struct\V2\Order\PurchaseUnit\Payments;
 use Swag\PayPal\Checkout\Exception\OrderFailedException;
+use Swag\PayPal\Checkout\Payment\Exception\PayerActionRequiredException;
 use Swag\PayPal\OrdersApi\Patch\OrderNumberPatchBuilder;
 use Swag\PayPal\RestApi\Exception\PayPalApiException;
 use Swag\PayPal\RestApi\V2\Resource\OrderResource;
+use Swag\PayPal\Util\Log\Log;
+use Swag\PayPal\Util\Log\LogCode;
 use Symfony\Component\HttpFoundation\Response;
 
 #[Package('checkout')]
@@ -48,6 +52,7 @@ class OrderExecuteService
 
     /**
      * @throws PayPalApiException
+     * @throws PayerActionRequiredException
      */
     public function captureOrAuthorizeOrder(
         string $transactionId,
@@ -56,38 +61,112 @@ class OrderExecuteService
         Context $context,
         string $partnerAttributionId,
     ): PayPalOrder {
-        $this->logger->debug('Started');
-
         try {
-            return $this->doPayPalRequest($paypalOrder, $salesChannelId, $partnerAttributionId, $transactionId, $context);
+            try {
+                return $this->doPayPalRequest($paypalOrder, $salesChannelId, $partnerAttributionId, $transactionId, $context);
+            } catch (PayPalApiException $e) {
+                if ($e->getStatusCode() !== Response::HTTP_UNPROCESSABLE_ENTITY
+                    || !$e->is(PayPalApiException::ISSUE_DUPLICATE_INVOICE_ID)) {
+                    throw $e;
+                }
+
+                $this->logger->warning('PayPal already has a payment with the same invoice ID, retried without it', Log::context(
+                    code: LogCode::CHECKOUT_INVOICE_ID_DUPLICATE,
+                    exception: $e,
+                    paypalOrder: $paypalOrder,
+                    salesChannelId: $salesChannelId,
+                    orderTransactionId: $transactionId,
+                ));
+
+                $this->orderResource->update(
+                    [$this->orderNumberPatchBuilder->createRemoveOrderNumberPatch()],
+                    $paypalOrder->getId(),
+                    $salesChannelId,
+                    $partnerAttributionId
+                );
+
+                return $this->doPayPalRequest($paypalOrder, $salesChannelId, $partnerAttributionId, $transactionId, $context);
+            }
         } catch (PayPalApiException $e) {
-            if ($e->getStatusCode() !== Response::HTTP_UNPROCESSABLE_ENTITY
-                || !$e->is(PayPalApiException::ISSUE_DUPLICATE_INVOICE_ID)) {
+            // is a PayPalApiException itself, so it must not be wrapped twice
+            if ($e instanceof PayerActionRequiredException
+                || $e->getStatusCode() !== Response::HTTP_UNPROCESSABLE_ENTITY
+                || !$e->is(PayerActionRequiredException::ISSUE_PAYER_ACTION_REQUIRED)) {
                 throw $e;
             }
 
-            $this->logger->warning('Duplicate order number detected. Retrying payment without order number.');
-
-            $this->orderResource->update(
-                [$this->orderNumberPatchBuilder->createRemoveOrderNumberPatch()],
-                $paypalOrder->getId(),
-                $salesChannelId,
-                $partnerAttributionId
-            );
-
-            return $this->doPayPalRequest($paypalOrder, $salesChannelId, $partnerAttributionId, $transactionId, $context);
+            throw $this->createPayerActionRequiredException($paypalOrder, $e);
         }
+    }
+
+    public function isCancellationAllowed(string $paypalOrderId, string $salesChannelId): bool
+    {
+        try {
+            $order = $this->orderResource->get($paypalOrderId, $salesChannelId);
+        } catch (\Throwable $e) {
+            $this->logger->warning('Could not check PayPal order {paypalOrderId} before cancelling the payment, the payment status stays unchanged', Log::context(
+                code: LogCode::CHECKOUT_CANCELLATION_UNVERIFIED,
+                exception: $e,
+                salesChannelId: $salesChannelId,
+                paypalOrderId: $paypalOrderId,
+            ));
+
+            return false;
+        }
+
+        if (!$order->isset('id') || $order->getId() !== $paypalOrderId || !$order->isset('status')) {
+            return false;
+        }
+
+        // An approved order may already be executing before payment resources become visible.
+        if (!\in_array($order->getStatus(), [ConstantsV2::ORDER_CREATED, ConstantsV2::ORDER_PAYER_ACTION_REQUIRED], true)) {
+            return false;
+        }
+
+        if ($order->getPurchaseUnits()->first() === null) {
+            return false;
+        }
+
+        foreach ($order->getPurchaseUnits() as $purchaseUnit) {
+            $payments = $purchaseUnit->getPayments();
+            if ($payments?->getCaptures()?->first() !== null
+                || $payments?->getAuthorizations()?->first() !== null
+                || $payments?->getRefunds()?->first() !== null) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public function checkFinalizedStatus(PayPalOrder $order, string $salesChannelId, string $transactionId, Context $context, bool $refetch = true): bool
     {
+        $logContext = [
+            Log::SALES_CHANNEL_ID => $salesChannelId,
+            Log::ORDER_TRANSACTION_ID => $transactionId,
+            Log::PAYPAL_ORDER_ID => $order->getId(),
+        ];
+
         if ($order->getIntent() === ConstantsV2::INTENT_CAPTURE) {
             $capture = $this->getPayments($order, $salesChannelId, $refetch)?->getCaptures()?->first();
             if ($capture === null) {
                 return false;
             }
 
+            if ($capture->getStatus() === ConstantsV2::ORDER_CAPTURE_PENDING) {
+                $this->logger->info('PayPal hasn\'t completed the payment for PayPal order {paypalOrderId} yet', Log::context(...$logContext, payment: $capture, code: LogCode::CHECKOUT_PAYMENT_PENDING));
+
+                try {
+                    $this->orderTransactionStateHandler->process($transactionId, $context);
+                } catch (IllegalTransitionException) {
+                }
+
+                return true;
+            }
+
             if ($capture->getStatus() === ConstantsV2::ORDER_CAPTURE_COMPLETED) {
+                $this->logger->info('Captured the payment for PayPal order {paypalOrderId}', Log::context(...$logContext, payment: $capture, code: LogCode::CHECKOUT_PAYMENT_CAPTURED));
+
                 $this->orderTransactionStateHandler->paid($transactionId, $context);
 
                 return true;
@@ -95,7 +174,7 @@ class OrderExecuteService
 
             if ($capture->getStatus() === ConstantsV2::ORDER_CAPTURE_DECLINED
                 || $capture->getStatus() === ConstantsV2::ORDER_CAPTURE_FAILED) {
-                throw new OrderFailedException($order->getId());
+                throw new OrderFailedException($order->getId(), $capture->getStatus());
             }
 
             return false;
@@ -106,7 +185,20 @@ class OrderExecuteService
             return false;
         }
 
+        if ($authorization->getStatus() === ConstantsV2::ORDER_AUTHORIZATION_PENDING) {
+            $this->logger->info('PayPal hasn\'t completed the payment for PayPal order {paypalOrderId} yet', Log::context(...$logContext, payment: $authorization, code: LogCode::CHECKOUT_PAYMENT_PENDING));
+
+            try {
+                $this->orderTransactionStateHandler->process($transactionId, $context);
+            } catch (IllegalTransitionException) {
+            }
+
+            return true;
+        }
+
         if ($authorization->getStatus() === ConstantsV2::ORDER_AUTHORIZATION_CREATED) {
+            $this->logger->info('Authorized the payment for PayPal order {paypalOrderId}', Log::context(...$logContext, payment: $authorization, code: LogCode::CHECKOUT_PAYMENT_AUTHORIZED));
+
             $this->orderTransactionStateHandler->authorize($transactionId, $context);
 
             return true;
@@ -114,7 +206,7 @@ class OrderExecuteService
 
         if ($authorization->getStatus() === ConstantsV2::ORDER_AUTHORIZATION_DENIED
             || $authorization->getStatus() === ConstantsV2::ORDER_AUTHORIZATION_VOIDED) {
-            throw new OrderFailedException($order->getId());
+            throw new OrderFailedException($order->getId(), $authorization->getStatus());
         }
 
         return false;
@@ -126,15 +218,25 @@ class OrderExecuteService
             return $paypalOrder;
         }
 
-        if ($paypalOrder->getIntent() === ConstantsV2::INTENT_CAPTURE) {
-            $response = $this->orderResource->capture($paypalOrder->getId(), $salesChannelId, $partnerAttributionId);
-        } else {
-            $response = $this->orderResource->authorize($paypalOrder->getId(), $salesChannelId, $partnerAttributionId);
+        // capturing an order PayPal already flagged is guaranteed to fail
+        if ($paypalOrder->isset('status') && $paypalOrder->getStatus() === ConstantsV2::ORDER_PAYER_ACTION_REQUIRED) {
+            throw $this->createPayerActionRequiredException($paypalOrder);
         }
+
+        $response = $paypalOrder->getIntent() === ConstantsV2::INTENT_CAPTURE
+            ? $this->orderResource->capture($paypalOrder->getId(), $salesChannelId, $partnerAttributionId)
+            : $this->orderResource->authorize($paypalOrder->getId(), $salesChannelId, $partnerAttributionId);
 
         $this->checkFinalizedStatus($response, $salesChannelId, $transactionId, $context);
 
         return $response;
+    }
+
+    private function createPayerActionRequiredException(
+        PayPalOrder $paypalOrder,
+        ?PayPalApiException $previous = null,
+    ): PayerActionRequiredException {
+        return PayerActionRequiredException::payerActionRequired($paypalOrder->getId(), $previous);
     }
 
     private function getPayments(PayPalOrder $order, string $salesChannelId, bool $refetch): ?Payments

@@ -1,0 +1,21 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.13.3
+released-at: '2026-05-19'
+entries:
+  - id: 7ad01bc0a0874294b8c48e3202747492
+    version_upgrade: patch
+    message:
+      de: DHL Wunschzustellung und Paketshop-Suche funktionieren jetzt zuverlässiger in mehrsprachigen Shops.
+      en: DHL preferred delivery and location finder now work more reliably in multilingual shops.
+    modules:
+      - shipping-labels
+      - dhl
+  - id: cf89213ae62445b1b0b3486166950bdc
+    version_upgrade: patch
+    message:
+      de: Die Eingabegruppen Wunschtag, Wunschort, Wunschnachbar und Keine Nachbarschaftszustellung im DHL-Wunschpaket-Formular folgen jetzt der Shopware-Formularstruktur. Bestehende Theme-Anpassungen oder Styles für dieses Formular können dadurch anders greifen.
+      en: The preferred day, preferred location, preferred neighbour, and no neighbour delivery input groups in the DHL preferred delivery form now follow the Shopware form structure. Existing theme customizations or styles for this form may therefore apply differently.
+    modules:
+      - shipping-labels
+      - dhl

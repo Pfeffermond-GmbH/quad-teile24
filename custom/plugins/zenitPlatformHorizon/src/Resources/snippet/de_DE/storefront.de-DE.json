@@ -7,6 +7,8 @@
                 "marketingButtonLink": "%placeholder%",
                 "customTabTitle": "%placeholder%",
                 "customTabText": "%placeholder%",
+                "custom2TabTitle": "%placeholder%",
+                "custom2TabText": "%placeholder%",
                 "customColumnTitle": "%placeholder%",
                 "customColumnText": "%placeholder%",
                 "custom2ColumnTitle": "%placeholder%",
@@ -29,12 +31,6 @@
                 "socialRSSUrl": "%placeholder%"
             }
         },
-        "cookie": {
-            "googleFonts": {
-                "name": "Google Fonts",
-                "description": "Lädt die benötigten Webfonts von Google Servern."
-            }
-        },
         "layout": {
             "breadcrumbs": {
                 "pretext": "Du bist hier:"
@@ -47,16 +43,6 @@
                 "passwordHide": "Passwort verstecken"
             }
         },
-        "checkout": {
-            "breadcrumbs": {
-                "cart": "Warenkorb",
-                "register": "Anmelden",
-                "confirm": "Bestellung abschließen"
-            },
-            "account": {
-                "loginRegisterSeparator": "oder"
-            }
-        },
         "general": {
             "copyright": "© %year% %shopname% - with %love% by <a href=\"%href%\" title=\"%title%\" rel=\"dofollow noopener\" target=\"_blank\">%name%</a>",
             "showTopBar": "Top Bar einblenden",
@@ -64,12 +50,10 @@
         },
         "header": {
             "serviceNavigationAriaLabel": "Service-Navigation",
-            "serviceNavigationTriggerAriaLabel": "Die Service-Navigation einblenden / ausblenden"
+            "serviceNavigationTriggerAriaLabel": "Service/Hilfe einblenden oder ausblenden"
         },
         "footer": {
             "socialMediaHeadline": "Folge uns",
-            "newsletterHeadline": "Newsletter",
-            "newsletterContent": "Abonnieren Sie den kostenlosen Newsletter und verpassen Sie keine Neuigkeit oder Aktion.",
             "paymentLogosHeadline": "Zahlungsarten",
             "shippingLogosHeadline": "Versandarten"
         },
@@ -77,13 +61,7 @@
             "reviewLinkText": "Bewerten",
             "stockLabel": "Lagerbestand:",
             "isCloseoutLabel": "Abverkauf",
-            "eanLabel": "EAN:",
             "manufacturerNameLabel": "Hersteller:",
-            "manufacturerNumberLabel": "Hersteller-Nr.:",
-            "lengthLabel": "Länge:",
-            "widthLabel": "Weite:",
-            "heightLabel": "Höhe:",
-            "weightLabel": "Gewicht:",
             "tabsDocuments": "Dokumente",
             "tabsManufacturer": "Hersteller",
             "tabsProperties": "Eigenschaften",
@@ -96,27 +74,49 @@
             "selectOptions": "Optionen wählen",
             "quickview": "Vorschau öffnen",
             "productNumberLabel": "Prod.-Nr.:",
-            "listingCount": "{1} 1 Produkt|[0,Inf[ %count% Produkte"
+            "listingCount": "{1} 1 Produkt|[0,Inf[ %count% Produkte",
+            "filterShowMore": "Weitere Filter",
+            "filterShowLess": "Weniger Filter"
         },
         "component": {
+            "quickview": {
+                "detailPageLinkText": "Mehr Details anzeigen"
+            },
             "search": {
                 "allCategories": "Alle Kategorien",
                 "categoryFilterActive": "Kategoriefilter aktiv"
             },
             "cms": {
-                "imageGallery": {
-                    "skipImageGallery": "Bildergalerie überspringen"
-                },
                 "categorySlider": {
                     "skipCategoryGallery": "Kategoriegalerie überspringen"
                 }
             }
         },
         "element": {
+            "cmsBeforeAfter": {
+                "labelBefore": "Vorher",
+                "labelAfter": "Nachher",
+                "control": "Vorher-Nachher-Vergleich verschieben"
+            },
+            "cmsBrand": {
+                "ariaLabel": "Marken",
+                "skipSlider": "Marken-Slider überspringen"
+            },
+            "cmsCategoryListing": {
+                "ariaLabel": "Kategorien"
+            },
+            "cmsHotspot": {
+                "trigger": "Hotspot %number%",
+                "linkText": "Mehr erfahren"
+            },
             "cmsSearchBanner": {
                 "input": {
                     "ariaLabelPrefix": "Suche-Banner"
                 }
+            },
+            "cmsTestimonial": {
+                "ariaLabel": "Kundenstimmen",
+                "skipSlider": "Kundenstimmen-Slider überspringen"
             }
         },
         "captcha": {

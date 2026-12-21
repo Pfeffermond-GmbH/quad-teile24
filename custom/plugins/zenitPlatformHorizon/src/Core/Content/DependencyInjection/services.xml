@@ -6,33 +6,134 @@
 
     <services>
         <service id="zenit\PlatformHorizon\Core\Content\Product\Cms\ProductSliderCmsElementResolverDecorator" decorates="Shopware\Core\Content\Product\Cms\ProductSliderCmsElementResolver">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
             <argument type="service" id="zenit\PlatformHorizon\Core\Content\Product\Cms\ProductSliderCmsElementResolverDecorator.inner"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\ZenProductCardEnrichmentService"/>
             <tag name="shopware.cms.data_resolver"/>
         </service>
 
         <service id="zenit\PlatformHorizon\Core\Content\Product\Cms\ProductBoxCmsElementResolverDecorator" decorates="Shopware\Core\Content\Product\Cms\ProductBoxCmsElementResolver">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
             <argument type="service" id="zenit\PlatformHorizon\Core\Content\Product\Cms\ProductBoxCmsElementResolverDecorator.inner"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\ZenProductCardEnrichmentService"/>
             <tag name="shopware.cms.data_resolver"/>
         </service>
 
         <service id="zenit\PlatformHorizon\Core\Content\Media\Cms\Type\ZenTeaserTypeDataResolver">
-            <tag name="shopware.cms.data_resolver"/>
             <argument type="service" id="Shopware\Core\Content\Media\Cms\DefaultMediaResolver"/>
+            <tag name="shopware.cms.data_resolver"/>
         </service>
 
         <service id="zenit\PlatformHorizon\Core\Content\Media\Cms\Type\ZenSearchBannerTypeDataResolver">
-            <tag name="shopware.cms.data_resolver"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
             <argument type="service" id="Shopware\Core\Content\Media\Cms\DefaultMediaResolver"/>
+            <tag name="shopware.cms.data_resolver"/>
         </service>
 
         <service id="zenit\PlatformHorizon\Core\Content\Media\Cms\Type\ZenTextBannerTypeDataResolver">
-            <tag name="shopware.cms.data_resolver"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
             <argument type="service" id="Shopware\Core\Content\Media\Cms\DefaultMediaResolver"/>
+            <tag name="shopware.cms.data_resolver"/>
         </service>
 
         <service id="zenit\PlatformHorizon\Core\Content\Media\Cms\Type\ZenImageSliderTypeDataResolver">
-            <tag name="shopware.cms.data_resolver"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
             <argument type="service" id="Shopware\Core\Content\Media\Cms\DefaultMediaResolver"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Core\Content\Media\Cms\Type\ZenBeforeAfterTypeDataResolver">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
+            <argument type="service" id="Shopware\Core\Content\Media\Cms\DefaultMediaResolver"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Core\Content\Media\Cms\Type\ZenHotspotImageTypeDataResolver">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
+            <argument type="service" id="Shopware\Core\Content\Media\Cms\DefaultMediaResolver"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Core\Content\Media\Cms\Type\ZenShopTheLookTypeDataResolver">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
+            <argument type="service" id="Shopware\Core\Content\Media\Cms\DefaultMediaResolver"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\ZenProductCardEnrichmentService"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Core\Content\Media\Cms\Type\ZenBrandTypeDataResolver">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Core\Content\Media\Cms\Type\ZenTestimonialTypeDataResolver">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
+            <tag name="shopware.cms.data_resolver"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\Font\ZenFontFaceService">
+            <argument type="service" id="media_folder.repository"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\Font\ZenFontFolderService">
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="media_folder.repository"/>
+            <argument type="service" id="media.repository"/>
+            <argument type="service" id="Shopware\Core\Content\Media\MediaService"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\Font\ZenThemeFontCatalog"/>
+
+        <service id="zenit\PlatformHorizon\Service\Font\ZenGoogleFontsClient">
+            <argument type="service" id="http_client"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\Font\ZenGoogleFontImporter">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Font\ZenGoogleFontsClient"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Font\ZenFontFolderService"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Service\Font\ZenThemeFontService">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Font\ZenFontFolderService"/>
+            <argument type="service" id="Shopware\Storefront\Theme\ConfigLoader\AbstractConfigLoader"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="Shopware\Core\System\SystemConfig\SystemConfigService"/>
+            <argument type="service" id="Shopware\Core\Framework\Plugin\KernelPluginCollection"/>
+            <argument type="service" id="theme.repository"/>
+            <argument type="service" id="event_dispatcher"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Subscriber\ZenThemeFontSubscriber">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Font\ZenThemeFontService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Font\ZenFontFaceService"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Font\ZenGoogleFontImporter"/>
+            <argument type="service" id="zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService"/>
+            <argument type="service" id="notification.repository"/>
+            <argument type="service" id="logger"/>
+            <argument type="service" id="event_dispatcher"/>
+            <tag name="kernel.event_subscriber"/>
+            <tag name="kernel.reset" method="reset"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Subscriber\ZenFontCacheInvalidationSubscriber">
+            <argument type="service" id="Shopware\Core\Framework\Adapter\Cache\CacheInvalidator"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Subscriber\ZenFontThemeCompileSubscriber">
+            <argument type="service" id="zenit\PlatformHorizon\Service\Font\ZenThemeFontService"/>
+            <argument type="service" id="Shopware\Storefront\Theme\ThemeService"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+            <argument type="service" id="request_stack"/>
+            <argument type="service" id="logger"/>
+            <tag name="kernel.event_subscriber"/>
+        </service>
+
+        <service id="zenit\PlatformHorizon\Subscriber\ZenMediaFileExtensionSubscriber">
+            <tag name="kernel.event_subscriber"/>
         </service>
     </services>
 </container>

@@ -17,12 +17,6 @@
         */
     }
 
-    .js-main-navigation-scroller {
-        .container {
-            position: relative;
-        }
-    }
-
     .main-navigation-menu {
         overflow-x: auto;
         overflow-y: hidden;
@@ -51,6 +45,10 @@
     .main-navigation-scroller-controls-next,
     .main-navigation-scroller-controls-prev {
         display: none;
+
+        &.js-visible {
+            display: block;
+        }
     }
 
     .js-main-navigation-scroller-controls {
@@ -74,6 +72,8 @@
         --#{$prefix}btn-hover-border-color: #{$bg};
         --#{$prefix}btn-active-border-color: #{$bg};
         --#{$prefix}btn-disabled-border-color: #{$bg};
+        --#{$zen-prefix}btn-box-shadow-opacity: 1;
+        --#{$zen-prefix}btn-box-shadow-rgb: rgba(#{to-rgb($color)}, var(--#{$zen-prefix}btn-box-shadow-opacity, 1));
 
         position: absolute;
         top: 50%;
@@ -82,16 +82,16 @@
         max-width: rem(24px);
         height: rem($zen-main-navigation-height - 8);
         max-height: rem(42px);
-        z-index: 1;
+        z-index: 2;
         @include font-size(12px);
         text-align: center;
         cursor: pointer;
         @include border-radius($zen-layout-button-radius * 1px);
-        box-shadow: 0 0 0 0 var(--#{$prefix}btn-hover-bg);
+        @include zen-grow-shadow-base(var(--#{$prefix}btn-hover-bg));
 
         &:hover,
         &:active {
-            box-shadow: 0 0 0 .2rem var(--#{$prefix}btn-hover-bg);
+            @include zen-grow-shadow(var(--#{$prefix}btn-hover-bg));
         }
 
         &:focus-visible {
@@ -109,17 +109,31 @@
             }
         }
 
+        $layout-container-width: if($zen-layout-style == "boxed" or $zen-layout-style == "full-width-boxed", px($zen-layout-container-width), 100%);
+        $layout-container-spacings: $zen-layout-container-spacing-right + $zen-layout-container-spacing-left;
+        $layout-paddings: $zen-layout-padding-left + $zen-layout-padding-right;
+
         &.left-control {
+            box-shadow: min(rem($zen-main-navigation-height * .5), rem(24px * .5)) 0 .5rem -2px var(--#{$zen-prefix}btn-box-shadow-rgb);
+
             @if $zen-header-style != "single-line" {
-                left: px($zen-layout-container-spacing-left);
+                left: max(
+                    #{px($zen-layout-container-spacing-left)},
+                    calc((100vw - var(--#{$zen-prefix}scrollbar-width, 15px) - #{$layout-container-width} + #{px($layout-container-spacings)} - #{px($layout-paddings)}) * .5)
+                );
             } @else {
                 left: 0;
             }
         }
 
         &.right-control {
+            box-shadow: max(rem($zen-main-navigation-height * -.5), rem(24px * -.5)) 0 .5rem -2px var(--#{$zen-prefix}btn-box-shadow-rgb);
+
             @if $zen-header-style != "single-line" {
-                right: px($zen-layout-container-spacing-right);
+                right: max(
+                    #{px($zen-layout-container-spacing-right)},
+                    calc((100vw - var(--#{$zen-prefix}scrollbar-width, 15px) - #{$layout-container-width} + #{px($layout-container-spacings)} - #{px($layout-paddings)}) * .5)
+                );
             } @else {
                 right: 0;
             }

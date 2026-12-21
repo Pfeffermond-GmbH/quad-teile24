@@ -14,7 +14,7 @@ Loading Animation on Site load
     left: 0;
 
     // ... force hides the preloader if there is any javascript error
-    animation: fade-out 0.5s ease-out calc(#{$zen-layout-preloader-timeout}ms + 2000ms) both;
+    animation: $zen-layout-preloader-exit 0.5s ease-out calc(#{$zen-layout-preloader-timeout}ms + 2000ms) both;
 
     // ... prevents the display of the preloader when moving reduced
     @media (prefers-reduced-motion: reduce) {
@@ -28,11 +28,11 @@ Loading Animation on Site load
 
     // ... fade out effects for page load
     &.js-fade-out {
-        @extend .zen-fadeout;
+        @extend .zen-fade-out;
     }
 
     &.js-fade-out-top {
-        @extend .zen-fadeout-top;
+        @extend .zen-fade-out-top;
     }
 
     &.js-puff-out-center {

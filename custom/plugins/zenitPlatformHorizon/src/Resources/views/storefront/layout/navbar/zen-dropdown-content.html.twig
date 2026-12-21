@@ -6,14 +6,44 @@
         {% block zen_layout_navbar_dropdown_content_parent_item %}
             {% if category.type == 'page' %}
                 <li class="navigation-dropdown-item navigation-dropdown-bar is-current-category zen-visually-hidden-focusable">
-                    {% block zen_layout_navbar_dropdown_content_parent_item_link %}
+                    {% block zen_layout_navbar_dropdown_content_parent_item_page %}
                         <a class="dropdown-item navigation-dropdown-link"
                            href="{{ seoUrl('frontend.navigation.page', { navigationId: category.id }) }}"
-                           itemprop="url"
+                           {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                                itemprop="url"
+                           {% endif %}
                            title="{{ name }}">
-                                <span itemprop="name">
-                                    {{ 'general.showCategory'|trans({'%category%': name})|sw_sanitize }}
-                                </span>
+                            <span itemprop="name">
+                                {{ 'general.showCategory'|trans({'%category%': name})|sw_sanitize }}
+                            </span>
+
+                            {# ... @zenit - add badge #}
+                            {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {
+                                category: category,
+                            } only %}
+                        </a>
+                    {% endblock %}
+
+                    <div class="dropdown-divider" role="separator" aria-hidden="true"></div>
+                </li>
+            {% elseif category.type == 'link' %}
+                {# ... @zenit - added category.type == 'link' into dropdown parent item link #}
+                {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
+                {% set link = category.seoUrl is defined and category.seoUrl ? category.seoUrl : category_url(category) %}
+                {% set openInNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
+
+                <li class="navigation-dropdown-item navigation-dropdown-bar zen-visually-hidden-focusable">
+                    {% block zen_layout_navbar_dropdown_content_parent_item_link %}
+                        <a class="dropdown-item navigation-dropdown-link"
+                           href="{{ link }}"
+                           {% if openInNewTab %}target="_blank"{% endif %}
+                           {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                               itemprop="url"
+                           {% endif %}
+                           title="{{ name }}">
+                            <span itemprop="name">
+                                {{ 'general.showCategory'|trans({'%category%': name})|sw_sanitize }}
+                            </span>
 
                             {# ... @zenit - add badge #}
                             {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {

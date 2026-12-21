@@ -1,0 +1,22 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.14.0
+released-at: '2026-06-08'
+entries:
+  - id: 30593866f73a49f78299ec6f9739b3b3
+    version_upgrade: patch
+    message:
+      de: Verbessert die Kompatibilität zu Shopware 6.7 Versionen unter Version 6.7.5.0.
+      en: Improves the compatibility with Shopware 6.7 versions below version 6.7.5.0.
+    modules:
+      - general
+  - id: c7a3b718c95d4aa4a13e908a61792c22
+    version_upgrade: minor
+    title:
+      de: Fallback-Paketgewicht pro Versandart
+      en: Fallback parcel weight per shipping method
+    message:
+      de: Pro Versandart kann jetzt eingestellt werden, dass immer das Fallback-Paketgewicht anstatt des berechneten Paketgewichts verwendet wird.
+      en: It is now possible to configure per shipping method that the fallback parcel weight is always used instead of the calculated parcel weight.
+    modules:
+      - shipping-labels

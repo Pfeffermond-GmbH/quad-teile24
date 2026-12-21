@@ -1,3 +1,17 @@
+import { getSlotNames } from '../../../../../module/sw-cms/components/zen-grid/zen-grid.helper';
+import { getGridRows } from '../../../../../module/sw-cms/blocks/zen-grids/zen-grid-dynamic/zen-grid-dynamic.helper';
+import {
+    NAV_SLOT,
+    getRequiredSlotNames,
+    getStructureTabs,
+} from '../../../../../module/sw-cms/elements/zen-tabs/zen-tabs.helper';
+
+// slot order of the blocks with rows, as in the storefront
+const ZEN_SLOT_ORDER = {
+    'zen-grid-dynamic': block => getSlotNames(getGridRows(block)),
+    'zen-tabs': block => [NAV_SLOT, ...getRequiredSlotNames(getStructureTabs(block))],
+};
+
 Shopware.Component.override('sw-cms-page-form',  {
     computed: {
         slotPositions() {
@@ -35,6 +49,43 @@ Shopware.Component.override('sw-cms-page-form',  {
                 ...zenSlotPositions,
                 ...this.$super('slotPositions'),
             };
+        },
+    },
+
+    methods: {
+        // @deprecated tag:v6.8.0 - remove, added because of backwards compatibility - older Shopware 6.7
+        // versions sort the slots inline here, without calling sortSlots()
+        createdComponent() {
+            this.$super('createdComponent');
+
+            this.page.sections?.forEach((section) => {
+                section.blocks?.forEach((block) => {
+                    if (ZEN_SLOT_ORDER[block.type]) {
+                        this.zenSortSlots(block);
+                    }
+                });
+            });
+        },
+
+        sortSlots(block) {
+            if (!ZEN_SLOT_ORDER[block.type]) {
+                this.$super('sortSlots', block);
+
+                return;
+            }
+
+            this.zenSortSlots(block);
+        },
+
+        zenSortSlots(block) {
+            const order = ZEN_SLOT_ORDER[block.type](block);
+            const getIndex = (slot) => {
+                const index = order.indexOf(slot.slot);
+
+                return index < 0 ? order.length : index;
+            };
+
+            block.slots?.sort((a, b) => getIndex(a) - getIndex(b));
         },
     },
 });

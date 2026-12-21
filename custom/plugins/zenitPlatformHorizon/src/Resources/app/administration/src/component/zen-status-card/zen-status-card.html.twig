@@ -1,0 +1,76 @@
+{% block zen_status_card %}
+<section
+    class="zen-status-card"
+    :class="[`zen-status-card--${variant}`, { 'is-wide': wide }]"
+>
+    {% block zen_status_card_visual %}
+    <div
+        v-if="variant === 'stack'"
+        class="zen-status-card__frame"
+    >
+        <span class="zen-status-card__sheet zen-status-card__sheet--back" aria-hidden="true"></span>
+        <span class="zen-status-card__sheet zen-status-card__sheet--middle" aria-hidden="true"></span>
+        <div class="zen-status-card__visual">
+            <zen-preview-tile
+                :src="image"
+                :alt="imageAlt"
+                manual
+                bare
+            ></zen-preview-tile>
+        </div>
+    </div>
+
+    <div
+        v-else-if="variant === 'done'"
+        class="zen-status-card__frame"
+    >
+        <div class="zen-status-card__visual">
+            <img
+                class="zen-status-card__image"
+                :src="image"
+                :alt="imageAlt"
+                draggable="false"
+            />
+        </div>
+        <span class="zen-status-card__check" aria-hidden="true">
+            <mt-icon name="regular-checkmark" size="34" />
+        </span>
+    </div>
+
+    <div
+        v-else
+        class="zen-status-card__visual"
+    >
+        <img
+            class="zen-status-card__image"
+            :src="image"
+            :alt="imageAlt"
+            draggable="false"
+        />
+        <span class="zen-status-card__shine"></span>
+    </div>
+    {% endblock %}
+
+    {% block zen_status_card_label %}
+    <zen-badge v-if="label">{{ label }}</zen-badge>
+    {% endblock %}
+
+    {% block zen_status_card_title %}
+    <h3
+        v-if="title"
+        class="zen-status-card__title"
+    >{{ title }}</h3>
+    {% endblock %}
+
+    {% block zen_status_card_text %}
+    <p
+        v-if="text"
+        class="zen-status-card__text"
+    >{{ text }}</p>
+    {% endblock %}
+
+    {% block zen_status_card_content %}
+    <slot></slot>
+    {% endblock %}
+</section>
+{% endblock %}

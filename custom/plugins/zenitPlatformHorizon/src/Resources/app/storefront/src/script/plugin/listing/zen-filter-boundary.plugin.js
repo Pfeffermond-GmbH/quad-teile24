@@ -34,7 +34,7 @@ export default class ZenFilterBoundaryPlugin extends window.PluginBaseClass {
 
         this._customBoundary = document.querySelector(opts.boundarySelector);
 
-        if (!this._filterDropdownElements || !this._customBoundary) {
+        if (this._filterDropdownElements.length === 0 || !this._customBoundary) {
             return;
         }
 

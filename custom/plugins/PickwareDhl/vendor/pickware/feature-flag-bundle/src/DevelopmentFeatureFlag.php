@@ -11,7 +11,6 @@ declare(strict_types=1);
 
 namespace Pickware\FeatureFlagBundle;
 
-use InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
 /**
@@ -37,21 +36,33 @@ class DevelopmentFeatureFlag extends FeatureFlag
 {
     /**
      * @param bool $requiresUpdate Whether the feature requires a reinstall of the plugin to be fully activated.
+     * @param list<string> $tags Tags can be used to dynamically group feature flags (e.g. by domain or team).
      */
-    public function __construct(string $name, bool $isFeatureReleased, private readonly bool $requiresUpdate = false)
-    {
-        if (!str_contains($name, '.dev.')) {
-            throw new InvalidArgumentException('The name of a development feature flag must contain ".dev.".');
-        }
-        if (str_contains($name, '.prod.') || str_contains($name, '.feature.')) {
-            throw new InvalidArgumentException(
-                'The name of a development feature flag must not contain ".prod." or ".feature.".',
-            );
-        }
+    public function __construct(
+        string $name,
+        bool $isFeatureReleased,
+        private readonly bool $requiresUpdate = false,
+        array $tags = [],
+    ) {
+        FeatureFlagNameValidator::validate($name, FeatureFlagType::Development);
 
-        parent::__construct(name: $name, isActive: $isFeatureReleased, type: FeatureFlagType::Development);
+        parent::__construct(
+            name: $name,
+            isActive: $isFeatureReleased,
+            type: FeatureFlagType::Development,
+            tags: $tags,
+        );
     }
 
+    /**
+     * @return array{
+     *     requiresUpdate: bool,
+     *     name: string,
+     *     isActive: bool,
+     *     type: FeatureFlagType,
+     *     tags: list<string>,
+     * }
+     */
     public function jsonSerialize(): array
     {
         return [

@@ -40,6 +40,9 @@ class JsonApiErrorLinks implements JsonSerializable
         $this->type = $type;
     }
 
+    /**
+     * @return array<string, string|JsonApiLinkObject>
+     */
     public function jsonSerialize(): array
     {
         return array_filter([
@@ -48,6 +51,9 @@ class JsonApiErrorLinks implements JsonSerializable
         ], fn($value) => $value !== null);
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public static function fromArray(array $data): self
     {
         $about = $data['about'] ?? null;

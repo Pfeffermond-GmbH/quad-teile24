@@ -1,0 +1,114 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenTestimonial": {
+                "label": "Testimonials",
+                "preview": {
+                    "placeholder": "No testimonial added yet"
+                },
+                "config": {
+                    "tab": {
+                        "content": "Content",
+                        "settings": "Settings"
+                    },
+                    "content": {
+                        "label": {
+                            "title": "Title",
+                            "titleHelpText": "Optional title above the testimonials, like in the product slider. If left empty, no title is shown.",
+                            "titleTag": "HTML tag",
+                            "showAvatar": "Show avatar",
+                            "showAvatarHelpText": "If active, each testimonial can have an image. Without an image, a placeholder with the initials of the name is displayed.",
+                            "avatar": "Image",
+                            "rating": "Rating",
+                            "quote": "Quote",
+                            "name": "Name",
+                            "subline": "Additional text",
+                            "sublineHelpText": "Displayed next to the name, e.g. a product name or a company. With a link the additional text becomes a link.",
+                            "newTab": "Open in new tab",
+                            "addItem": "Add testimonial",
+                            "removeItem": "Remove testimonial",
+                            "moveUp": "Move up",
+                            "moveDown": "Move down",
+                            "expandAll": "Expand all",
+                            "collapseAll": "Collapse all"
+                        },
+                        "placeholder": {
+                            "name": "John Doe",
+                            "subline": "e.g. product name",
+                            "untitled": "New Testimonial"
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "avatar": "Image",
+                            "typography": "Typography",
+                            "card": "Tile",
+                            "viewports": "Testimonials per viewport",
+                            "navigation": "Navigation",
+                            "autoplay": "Autoplay",
+                            "elementAlignment": "Element alignment",
+                            "customClasses": "Custom classes"
+                        },
+                        "label": {
+                            "avatarPosition": "Image position",
+                            "avatarBorderRadius": "Image border radius",
+                            "avatarBorderRadiusHelpText": "Radius of the image, e.g. 50% for round, 0 for square or 12px for slightly rounded corners.",
+                            "avatarSize": "Image size",
+                            "textAlign": "Text alignment",
+                            "textAlignHelpText": "Only applies if the image is placed above the text.",
+                            "showQuotationMarks": "Show quotation mark",
+                            "customColors": "Individual colors",
+                            "customColorsHelpText": "If active, you can style the background color of the tiles differently from the theme settings. If inactive, the tiles are styled as defined in the theme.",
+                            "cardBackground": "Background",
+                            "textColor": "Text color",
+                            "fontFamily": "Font family",
+                            "fontSize": "Font size",
+                            "fontWeight": "Font weight",
+                            "customSpacing": "Individual spacing and corners",
+                            "customSpacingHelpText": "If active, you can style padding and corners of the tiles differently from the defaults. If inactive, the defaults are used.",
+                            "cardPadding": "Padding",
+                            "cardBorderRadius": "Rounded corners",
+                            "cardBorderRadiusHelpText": "CSS value, e.g. 6px. Leave empty to use the border radius of the theme configuration.",
+                            "autoplay": "Automatic transition",
+                            "autoplayTimeout": "Interval (in ms)",
+                            "autoplayTimeoutHelpText": "Time between two steps in milliseconds.",
+                            "speed": "Speed (in ms)",
+                            "navigationDots": "Dot navigation",
+                            "navigationDotsHelpText": "Shows dots below the slider to jump directly to a position. Look and style come from the slider settings of the theme.",
+                            "viewportsHelpText": "Define for each screen size how many testimonials are visible at the same time (1 to 12). Without slider the testimonials are shown as a grid there.",
+                            "gutter": "Spacing (in px)",
+                            "gutterHelpText": "Spacing between the slides (in px).",
+                            "verticalAlign": "Vertical alignment",
+                            "verticalAlignHelpText": "If the element is placed next to a higher element, it can be aligned vertically.",
+                            "customClasses": "CSS classes",
+                            "customClassesHelpText": "Multiple classes can be added separated by a space. No dots in front of the class names.",
+                            "autoplayHelpText": "The slider continues automatically. It pauses on mouseover.",
+                            "speedHelpText": "Duration of the movement in milliseconds."
+                        },
+                        "placeholder": {
+                            "customClasses": ""
+                        },
+                        "options": {
+                            "fontFamilyBase": "Text font",
+                            "fontFamilyHeadline": "Headline font",
+                            "fw100": "Thin - 100",
+                            "fw200": "Extra Light - 200",
+                            "fw300": "Light - 300",
+                            "fw400": "Regular - 400",
+                            "fw500": "Medium - 500",
+                            "fw600": "Semi-bold - 600",
+                            "fw700": "Bold - 700",
+                            "fw800": "Extra Bold - 800",
+                            "fw900": "Black - 900",
+                            "avatarLeft": "Left of the text",
+                            "avatarTop": "Above the text",
+                            "alignLeft": "Left",
+                            "alignCenter": "Centered",
+                            "alignRight": "Right"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

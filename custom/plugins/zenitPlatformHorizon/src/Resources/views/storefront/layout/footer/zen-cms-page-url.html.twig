@@ -1,0 +1,25 @@
+{%- block zen_cms_page_url -%}
+    {%- set url = cmsPageId ? path('frontend.cms.page.full', { id: cmsPageId }) : '#' -%}
+
+    {%- for serviceMenuItem in footer.serviceMenu -%}
+        {%- if serviceMenuItem.cmsPageId == cmsPageId and serviceMenuItem.seoUrl -%}
+            {%- set url = serviceMenuItem.seoUrl -%}
+        {%- endif -%}
+    {%- endfor -%}
+
+    {%- if footer.navigation and footer.navigation.tree -%}
+        {%- for root in footer.navigation.tree -%}
+            {%- if root.category.cmsPageId == cmsPageId and root.category.seoUrl -%}
+                {%- set url = root.category.seoUrl -%}
+            {%- endif -%}
+
+            {%- for footerItem in root.children -%}
+                {%- if footerItem.category.cmsPageId == cmsPageId and footerItem.category.seoUrl -%}
+                    {%- set url = footerItem.category.seoUrl -%}
+                {%- endif -%}
+            {%- endfor -%}
+        {%- endfor -%}
+    {%- endif -%}
+
+    {{- url -}}
+{%- endblock -%}

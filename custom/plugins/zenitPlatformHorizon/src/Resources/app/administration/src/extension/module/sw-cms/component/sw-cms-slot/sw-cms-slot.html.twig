@@ -1,0 +1,67 @@
+{% block sw_cms_slot_content_overlay_action_settings %}
+    <div class="zen-cms-clipboard-slot-panel"
+         :class="{ 'zen-cms-clipboard-slot-panel--has-paste': zenCanPasteSlot }">
+        <span class="zen-cms-clipboard-slot-branding"
+              v-tooltip.bottom="{
+                 message: $t('zen-theme-horizon.extension.general.brandingHelptext')
+             }">
+            <img :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                 :alt="$tc('zen-theme-horizon.extension.general.brandingText')" />
+        </span>
+        <div class="zen-cms-clipboard-slot-action"
+             role="button"
+             tabindex="0"
+             :aria-label="$t('zen-theme-horizon.cms.clipboard.slot.copyTooltip')"
+             v-tooltip.bottom="{
+                 message: $t('zen-theme-horizon.cms.clipboard.slot.copyTooltip')
+             }"
+             @click="onZenCopySlot"
+             @keydown.enter.space.prevent="onZenCopySlot">
+            <mt-icon name="regular-copy" size="16" />
+        </div>
+        <div class="zen-cms-clipboard-slot-action"
+             :class="{ 'zen-cms-clipboard-slot-action--disabled': !zenCanPasteSlot }"
+             role="button"
+             tabindex="0"
+             :aria-disabled="!zenCanPasteSlot"
+             :aria-label="$t('zen-theme-horizon.cms.clipboard.slot.pasteTooltip')"
+             v-tooltip.bottom="{
+                 message: $t('zen-theme-horizon.cms.clipboard.slot.pasteTooltip'),
+                 showOnDisabledElements: true
+             }"
+             @click="onZenPasteSlot"
+             @keydown.enter.space.prevent="onZenPasteSlot">
+            <mt-icon name="regular-duplicate" size="16" />
+        </div>
+    </div>
+
+    {% parent() %}
+{% endblock %}
+
+{% block sw_cms_slot_content_element_modal_selection_groups %}
+    <sw-sidebar-collapse v-if="zenCanPasteSlot && zenClipboardElementConfig"
+                         expand-on-loading
+                         expand-chevron-direction="up">
+        <template #header>
+            {{ $tc('zen-theme-horizon.cms.clipboard.slot.pasteFromClipboardHeading') }}
+            <span class="sw-cms-sidebar-zen-branding">
+                <img :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                     alt="Zenit" />
+            </span>
+        </template>
+        <template #content>
+            <div class="zen-cms-clipboard-modal-widget"
+                 role="button"
+                 tabindex="0"
+                 @click="onZenPasteSlot"
+                 @keydown.enter.space.prevent="onZenPasteSlot">
+                <mt-icon name="regular-duplicate" size="16" />
+                <span class="zen-cms-clipboard-modal-widget-label">
+                    {{ $tc('zen-theme-horizon.cms.clipboard.slot.pasteFromClipboard') }}
+                </span>
+                <span class="zen-cms-clipboard-modal-widget-type">{{ $t(zenClipboardElementConfig.label) }}</span>
+            </div>
+        </template>
+    </sw-sidebar-collapse>
+    {% parent() %}
+{% endblock %}

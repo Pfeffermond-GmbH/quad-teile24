@@ -47,7 +47,7 @@ class JsonApiResponseModifier
      * If the content type is not 'application/vnd.api+json' or cannot be decoded, it does nothing.
      *
      * @param mixed $content The content to be modified
-     * @param array $typeModifiers An associative array of types and the respective callbacks to modify the content. I.e. `['type1' => function (array &$jsonContent): void, 'type2' => function (array &$jsonContent): void]`
+     * @param array<string, callable(array<string, mixed> &): void> $typeModifiers An associative array of types and the respective callbacks to modify the content. I.e. `['type1' => function (array &$jsonContent): void, 'type2' => function (array &$jsonContent): void]`
      */
     public static function modifyJsonApiContentForTypes(mixed &$content, array $typeModifiers): void
     {

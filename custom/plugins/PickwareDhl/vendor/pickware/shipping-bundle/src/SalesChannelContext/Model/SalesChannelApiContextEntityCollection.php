@@ -14,13 +14,7 @@ namespace Pickware\ShippingBundle\SalesChannelContext\Model;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 
 /**
- * @method void add(SalesChannelApiContextEntity $entity)
- * @method void set(string $key, SalesChannelApiContextEntity $entity)
- * @method SalesChannelApiContextEntity[] getIterator()
- * @method SalesChannelApiContextEntity[] getElements()
- * @method SalesChannelApiContextEntity|null get(string $key)
- * @method SalesChannelApiContextEntity|null first()
- * @method SalesChannelApiContextEntity|null last()
+ * @extends EntityCollection<SalesChannelApiContextEntity>
  */
 class SalesChannelApiContextEntityCollection extends EntityCollection
 {

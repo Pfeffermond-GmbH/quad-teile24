@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Pickware\DalBundle;
 
 use BackedEnum;
+use Closure;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Query\ForUpdate\ConflictResolutionMode;
 use InvalidArgumentException;
@@ -20,7 +21,7 @@ use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\Dbal\CriteriaQueryBuilder;
 use Shopware\Core\Framework\DataAbstractionLayer\Dbal\EntityDefinitionQueryHelper;
 use Shopware\Core\Framework\DataAbstractionLayer\Dbal\QueryBuilder;
-use Shopware\Core\Framework\DataAbstractionLayer\Doctrine\RetryableTransaction;
+use Shopware\Core\Framework\DataAbstractionLayer\DefinitionInstanceRegistry;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
@@ -29,10 +30,14 @@ use Shopware\Core\Framework\DataAbstractionLayer\Event\EntityWrittenContainerEve
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Field;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\VersionField;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Aggregation\Metric\CountAggregation;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\AggregationResult\Metric\CountResult;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsAnyFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\Filter;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\MultiFilter;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\NotFilter;
+use Shopware\Core\Framework\DataAbstractionLayer\Search\Grouping\FieldGrouping;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Sorting\FieldSorting;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -51,42 +56,125 @@ class EntityManager
     private DefaultTranslationProvider $defaultTranslationProvider;
     private EntityDefinitionQueryHelper $entityDefinitionQueryHelper;
     private ?CriteriaQueryBuilder $criteriaQueryBuilder;
+    private ?DefinitionInstanceRegistry $definitionRegistry;
+    private RetryableTransaction $retryableTransaction;
 
+    /**
+     * @param DefinitionInstanceRegistry|CriteriaQueryBuilder|null $definitionRegistry will be non-optional
+     * DefinitionInstanceRegistry next major: v6.0.0. The CriteriaQueryBuilder and null types are only kept for
+     * backwards compatibility.
+     * @param CriteriaQueryBuilder|null $criteriaQueryBuilder Will stay optional because the Entitymanager is used (manually instantiated) in
+     * Installer classes. The CriteriaQueryBuilder is private and not available outside DIC injection.
+     * @param RetryableTransaction|null $retryableTransaction Will stay optional because the EntityManager is used (manually instantiated) in
+     * Installer classes. When omitted, a default-configured instance is used.
+     */
     public function __construct(
         #[Autowire(service: 'service_container')]
         ContainerInterface $container,
         Connection $db,
         DefaultTranslationProvider $defaultTranslationProvider,
         EntityDefinitionQueryHelper $entityDefinitionQueryHelper,
+        #[Autowire(service: DefinitionInstanceRegistry::class)]
+        DefinitionInstanceRegistry|CriteriaQueryBuilder|null $definitionRegistry = null,
+        #[Autowire(service: CriteriaQueryBuilder::class)]
         ?CriteriaQueryBuilder $criteriaQueryBuilder = null,
+        ?RetryableTransaction $retryableTransaction = null,
     ) {
         $this->container = $container;
         $this->db = $db;
         $this->defaultTranslationProvider = $defaultTranslationProvider;
         $this->entityDefinitionQueryHelper = $entityDefinitionQueryHelper;
-        $this->criteriaQueryBuilder = $criteriaQueryBuilder;
+        $this->retryableTransaction = $retryableTransaction ?? new RetryableTransaction();
+
+        if ($definitionRegistry instanceof DefinitionInstanceRegistry) {
+            $this->definitionRegistry = $definitionRegistry;
+        } elseif (!$definitionRegistry) {
+            $this->definitionRegistry = null;
+            trigger_error(
+                'Not passing a DefinitionInstanceRegistry as argument is deprecated. Will be removed in 6.0.0.',
+                E_USER_DEPRECATED,
+            );
+        }
+
+        if ($criteriaQueryBuilder instanceof CriteriaQueryBuilder) {
+            $this->criteriaQueryBuilder = $criteriaQueryBuilder;
+        } elseif ($definitionRegistry instanceof CriteriaQueryBuilder) {
+            $this->criteriaQueryBuilder = $definitionRegistry;
+            trigger_error(
+                'Not passing a DefinitionInstanceRegistry as argument is deprecated. Will be removed in 6.0.0.',
+                E_USER_DEPRECATED,
+            );
+        } else {
+            $this->criteriaQueryBuilder = null;
+        }
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClassName
      * @param CriteriaEquivalent $criteria
+     * @return list<string>|list<array<string, string>>
      */
     public function findIdsBy(string $entityDefinitionClassName, Criteria|array $criteria, Context $context): array
     {
-        $criteria = is_array($criteria) ? self::createCriteriaFromArray($criteria) : $criteria;
-
+        $criteria = is_array($criteria) ? self::createCriteriaFromArray($criteria) : clone $criteria;
         $repository = $this->getRepository($entityDefinitionClassName);
+
+        $this->groupNegatedCriteria($criteria, $repository);
 
         return $repository->searchIds($criteria, $context)->getIds();
     }
 
+    /** @param EntityRepository<covariant EntityCollection<covariant Entity>> $repository */
+    private function groupNegatedCriteria(Criteria $criteria, EntityRepository $repository): void
+    {
+        // Preserve score-ranked sorting; use the state string because its Criteria constant is absent in Shopware 6.6.
+        if (
+            $criteria->getGroupFields() === []
+            && $criteria->getSorting() === []
+            && $criteria->getLimit() !== 1
+            && !$criteria->hasState('scoreRankedGrouping')
+            && !$criteria->hasState(Criteria::STATE_ELASTICSEARCH_AWARE)
+            && $this->containsNotFilter([...$criteria->getFilters(), ...$criteria->getPostFilters()])
+        ) {
+            // Group before pagination to remove duplicate EXISTS/NOT EXISTS results (MySQL bug #121026; shopware-plugins#16578).
+            foreach ($repository->getDefinition()->getPrimaryKeys() as $field) {
+                $criteria->addGroupField(new FieldGrouping($field->getPropertyName()));
+            }
+        }
+    }
+
+    /** @param list<Filter> $filters */
+    private function containsNotFilter(array $filters): bool
+    {
+        foreach ($filters as $filter) {
+            if ($filter instanceof NotFilter) {
+                return true;
+            }
+            if ($filter instanceof MultiFilter && $this->containsNotFilter($filter->getQueries())) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClassName
+     * @return list<string>|list<array<string, string>>
+     */
     public function findAllIds(string $entityDefinitionClassName, Context $context): array
     {
         return $this->findIdsBy($entityDefinitionClassName, [], $context);
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template QueriedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<QueriedEntity>> $entityDefinitionClassName
+     * @param array<string, string>|string|int $primaryKey
+     * @param array<string> $associations
+     *
+     * @return QueriedEntity|null
      */
     public function findByPrimaryKey(
         string $entityDefinitionClassName,
@@ -110,8 +198,13 @@ class EntityManager
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template QueriedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<QueriedEntity>> $entityDefinitionClassName
+     * @param array<string, string>|string|int $primaryKey
+     * @param array<string> $associations
      * @throws EntityManagerException when the entity was not found
+     * @return QueriedEntity
      */
     public function getByPrimaryKey(
         string $entityDefinitionClassName,
@@ -128,8 +221,31 @@ class EntityManager
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template QueriedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<QueriedEntity>> $entityDefinitionClassName
+     * @param array<string, string>|string|int $primaryKey
+     * @throws EntityManagerException when the entity was not found
+     */
+    public function assertExistsByPrimaryKey(
+        string $entityDefinitionClassName,
+        array|string|int $primaryKey,
+        Context $context,
+    ): void {
+        $entity = $this->findByPrimaryKey($entityDefinitionClassName, $primaryKey, $context);
+        if (!$entity) {
+            throw EntityManagerException::entityWithPrimaryKeyNotFound($entityDefinitionClassName, $primaryKey);
+        }
+    }
+
+    /**
+     * @template QueriedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<QueriedEntity>> $entityDefinitionClassName
      * @param CriteriaEquivalent $criteria
+     * @param array<string> $associations
+     *
+     * @return EntityCollection<QueriedEntity>
      */
     public function findBy(
         string $entityDefinitionClassName,
@@ -137,13 +253,14 @@ class EntityManager
         Context $context,
         array $associations = [],
     ): EntityCollection {
-        $criteria = is_array($criteria) ? self::createCriteriaFromArray($criteria) : $criteria;
+        $criteria = is_array($criteria) ? self::createCriteriaFromArray($criteria) : clone $criteria;
 
         if (count($associations) !== 0) {
             $criteria->addAssociations($associations);
         }
 
         $repository = $this->getRepository($entityDefinitionClassName);
+        $this->groupNegatedCriteria($criteria, $repository);
         $searchResult = $repository->search($criteria, $context);
 
         if (count($criteria->getFields()) !== 0) {
@@ -156,8 +273,13 @@ class EntityManager
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template QueriedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<QueriedEntity>> $entityDefinitionClassName
      * @param CriteriaEquivalent $criteria
+     * @param array<string> $associations
+     *
+     * @return QueriedEntity|null
      */
     public function findOneBy(
         string $entityDefinitionClassName,
@@ -176,9 +298,15 @@ class EntityManager
 
     /**
      * Same as findOneBy but throws an exception when no entity was returned.
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     *
+     * @template QueriedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<QueriedEntity>> $entityDefinitionClassName
      * @param CriteriaEquivalent $criteria
+     * @param array<string> $associations
      * @throws EntityManagerException when the entity was not found
+     *
+     * @return QueriedEntity
      */
     public function getOneBy(
         string $entityDefinitionClassName,
@@ -198,9 +326,14 @@ class EntityManager
      * Returns the first entity of the result. Throws an exception if no entity was found at all. Be sure to use a
      * sorting in the criteria to get deterministic results.
      *
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template QueriedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<QueriedEntity>> $entityDefinitionClassName
      * @param CriteriaEquivalent $criteria
      * @param FieldSorting[] $sorting
+     * @param array<string> $associations
+     *
+     * @return QueriedEntity
      */
     public function getFirstBy(
         string $entityDefinitionClassName,
@@ -228,8 +361,14 @@ class EntityManager
     /**
      * Returns the first entity of the result.
      *
+     * @template QueriedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<QueriedEntity>> $entityDefinitionClassName
      * @param FieldSorting[]|FieldSorting $sorting
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @param CriteriaEquivalent|null $criteria
+     * @param array<string> $associations
+     *
+     * @return QueriedEntity|null
      */
     public function findFirstBy(
         string $entityDefinitionClassName,
@@ -263,7 +402,12 @@ class EntityManager
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template QueriedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<QueriedEntity>> $entityDefinitionClassName
+     * @param array<string> $associations
+     *
+     * @return EntityCollection<QueriedEntity>
      */
     public function findAll(
         string $entityDefinitionClassName,
@@ -274,7 +418,9 @@ class EntityManager
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template RelatedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<RelatedEntity>> $entityDefinitionClassName
      * @param array<array<string,mixed>> $payload
      */
     public function create(
@@ -299,7 +445,10 @@ class EntityManager
      * If the entities exist already, they stay untouched. The primary key is used to decide whether the entities already
      * exist.
      *
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template RelatedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<RelatedEntity>> $entityDefinitionClassName
+     * @param array<array<string,mixed>> $payload
      */
     public function createIfNotExists(
         string $entityDefinitionClassName,
@@ -327,7 +476,10 @@ class EntityManager
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template RelatedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<RelatedEntity>> $entityDefinitionClassName
+     * @param array<array<string,mixed>> $payload
      */
     public function upsert(
         string $entityDefinitionClassName,
@@ -346,7 +498,9 @@ class EntityManager
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template RelatedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<RelatedEntity>> $entityDefinitionClassName
      * @param array<array<string,mixed>> $payload
      */
     public function update(
@@ -366,7 +520,10 @@ class EntityManager
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template RelatedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<RelatedEntity>> $entityDefinitionClassName
+     * @param array<string>|array<array<string, string>> $ids
      */
     public function delete(string $entityDefinitionClassName, array $ids, Context $context): EntityWrittenContainerEvent
     {
@@ -390,7 +547,7 @@ class EntityManager
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClassName
      * @param CriteriaEquivalent $criteria
      */
     public function deleteByCriteria(
@@ -414,7 +571,9 @@ class EntityManager
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template RelatedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<RelatedEntity>> $entityDefinitionClassName
      * @return string the UUID of the newly created version
      */
     public function createVersion(string $entityDefinitionClassName, string $primaryKey, Context $context, ?string $name = null): string
@@ -423,46 +582,120 @@ class EntityManager
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @template RelatedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<RelatedEntity>> $entityDefinitionClassName
+     */
+    public function merge(string $entityDefinitionClassName, string $versionId, Context $context): void
+    {
+        $this->getRepository($entityDefinitionClassName)->merge($versionId, $context);
+    }
+
+    /**
+     * @template RelatedEntity of Entity
+     *
+     * @param class-string<EntityDefinition<RelatedEntity>> $entityDefinitionClassName
+     * @return EntityRepository<covariant EntityCollection<covariant Entity>>
      */
     public function getRepository(string $entityDefinitionClassName): EntityRepository
     {
         $entityName = $this->getEntityDefinition($entityDefinitionClassName)->getEntityName();
 
-        return $this->container->get(sprintf('%s.repository', $entityName));
+        if (!$this->definitionRegistry) {
+            // Using the entitymanager without a DefinitionInstanceRegistry is deprecated. This will NOT work for
+            // VirtualEntityAssociations. See https://github.com/pickware/shopware-plugins/issues/12399
+            // Creating an Entitymanager instance without a DefinitionInstanceRegistry is only support for backwards
+            // compatibility that is necessary in Installer classes. We KNOW that no installer uses a
+            // VirtualEntityAssociation. That is why we can keep this old implementation for now.
+            return $this->container->get(sprintf('%s.repository', $entityName));
+        }
+
+        return $this->definitionRegistry->getRepository($entityName);
     }
 
     /**
-     * @template T of EntityDefinition
-     * @param class-string<T> $entityDefinitionClassName
-     * @return T
+     * @template QueriedEntityDefinition of EntityDefinition<Entity>
+     * @param class-string<QueriedEntityDefinition> $entityDefinitionClassName
+     * @return QueriedEntityDefinition
      */
     public function getEntityDefinition(string $entityDefinitionClassName): EntityDefinition
     {
-        /** @var EntityDefinition $entityDefinition */
+        /** @var EntityDefinition<Entity> $entityDefinition */
         $entityDefinition = $this->container->get($entityDefinitionClassName);
 
         return $entityDefinition;
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClassName
      * @param CriteriaEquivalent $criteria
-     * @throws DataAbstractionLayerException when not in transaction
+     * @return list<string> The locked entity IDs
      */
-    public function lockPessimistically(string $entityDefinitionClassName, Criteria|array $criteria, Context $context): array
-    {
+    public function lockPessimistically(
+        string $entityDefinitionClassName,
+        Criteria|array $criteria,
+        Context $context,
+    ): array {
+        $queryBuilder = $this->createQueryBuilderWithOptions(
+            $entityDefinitionClassName,
+            $criteria,
+            $context,
+            groupByEntityIdUnlessSingleRow: true,
+        );
+
+        return $this->lockPessimisticallyWithQueryBuilder($queryBuilder);
+    }
+
+    /**
+     * @throws DataAbstractionLayerException when not in transaction
+     * @return list<string> The locked entity IDs
+     */
+    public function lockPessimisticallyWithQueryBuilder(
+        QueryBuilder $queryBuilder,
+    ): array {
+        if (!$this->db->isTransactionActive()) {
+            // Pessimistic locking can happen in transactions exclusively
+            throw DataAbstractionLayerException::transactionNecessaryForPessimisticLocking();
+        }
+
+        $queryBuilder->forUpdate(ConflictResolutionMode::ORDINARY);
+
+        // Execute locking SQL
+        return $this->db->fetchFirstColumn(
+            $queryBuilder->getSQL(),
+            $queryBuilder->getParameters(),
+            $queryBuilder->getParameterTypes(),
+        );
+    }
+
+    /**
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClassName
+     * @param CriteriaEquivalent $criteria
+     */
+    public function createQueryBuilder(
+        string $entityDefinitionClassName,
+        Criteria|array $criteria,
+        Context $context,
+    ): QueryBuilder {
+        return $this->createQueryBuilderWithOptions($entityDefinitionClassName, $criteria, $context);
+    }
+
+    /**
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClassName
+     * @param CriteriaEquivalent $criteria
+     */
+    private function createQueryBuilderWithOptions(
+        string $entityDefinitionClassName,
+        Criteria|array $criteria,
+        Context $context,
+        bool $groupByEntityIdUnlessSingleRow = false,
+    ): QueryBuilder {
         if (!$this->criteriaQueryBuilder) {
             throw new LogicException(sprintf(
                 'This instance of %s was created without an %s therefore this method is unavailable.',
                 self::class,
                 CriteriaQueryBuilder::class,
             ));
-        }
-
-        if (!$this->db->isTransactionActive()) {
-            // Pessimistic locking can happen in transactions exclusively
-            throw DataAbstractionLayerException::transactionNecessaryForPessimisticLocking();
         }
 
         // Convert criteria array to Criteria object
@@ -483,7 +716,12 @@ class EntityManager
         // Shopware does when searching for entities over the repository. As we use a lower level API here, we need to
         // do this ourselves.
         // See https://github.com/shopware/shopware/blob/2bf9456550ea99b4ecb4a9a19969dec635b20da7/src/Core/Framework/DataAbstractionLayer/Dbal/EntitySearcher.php#L210-L214.
-        if ($queryBuilder->hasState(EntityDefinitionQueryHelper::HAS_TO_MANY_JOIN)) {
+        // The DAL resolves negated or repeated to-many filters as EXISTS subqueries, for which MySQL may return a root
+        // row once per matching subquery row (MySQL bug #121026). Grouping before LIMIT/OFFSET removes the duplicates.
+        // A query with LIMIT 1 cannot return duplicates, and Shopware drops the to-many join state for it so its
+        // sortings stay ungrouped, which a GROUP BY would break under ONLY_FULL_GROUP_BY.
+        $groupByEntityId = $groupByEntityIdUnlessSingleRow && $criteria->getLimit() !== 1;
+        if ($queryBuilder->hasState(EntityDefinitionQueryHelper::HAS_TO_MANY_JOIN) || $groupByEntityId) {
             $queryBuilder->addGroupBy(
                 EntityDefinitionQueryHelper::escape($entityDefinition->getEntityName()) . '.' . EntityDefinitionQueryHelper::escape('id'),
             );
@@ -503,18 +741,11 @@ class EntityManager
             'LOWER(HEX(' . $this->db->quoteIdentifier(sprintf('%s.id', $entityDefinition->getEntityName())) . '))',
         );
 
-        $queryBuilder->forUpdate(ConflictResolutionMode::ORDINARY);
-
-        // Execute locking SQL
-        return $this->db->fetchFirstColumn(
-            $queryBuilder->getSQL(),
-            $queryBuilder->getParameters(),
-            $queryBuilder->getParameterTypes(),
-        );
+        return $queryBuilder;
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClassName
      * @param CriteriaEquivalent $criteria
      */
     public function count(
@@ -529,12 +760,15 @@ class EntityManager
             new CountAggregation('count', $aggregatedFieldName),
         );
 
-        return $this->getRepository(
+        /** @var CountResult $countResult */
+        $countResult = $this->getRepository(
             $entityDefinitionClassName,
         )->aggregate(
             $countAggregationCriteria,
             $context,
-        )->get('count')->getCount();
+        )->get('count');
+
+        return $countResult->getCount();
     }
 
     /**
@@ -544,7 +778,7 @@ class EntityManager
      */
     public function runInTransactionWithRetry(callable $callback): mixed
     {
-        return RetryableTransaction::retryable($this->db, $callback);
+        return $this->retryableTransaction->run($this->db, Closure::fromCallable($callback));
     }
 
     /**

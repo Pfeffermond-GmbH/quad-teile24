@@ -232,7 +232,7 @@
 
                     {# offcanvas style #}
                     {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
-                        {% set logoClasses =                        "col-12 col-md-auto" %}
+                        {% set logoClasses =                        "col-12 col-md-auto col-lg-3" %}
                         {% set searchClasses =                      "col-12 col-sm-auto col-lg-6 ms-auto me-0 mx-lg-auto order-last order-sm-0" %}
                         {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
                         {% set mainNavigationToggleClasses =        "col-auto d-md-none" %}
@@ -240,7 +240,7 @@
                         {% set actionSearchToggleClasses =          "d-sm-none" %}
 
                     {% elseif theme_config('zen-main-navigation-style') == 'offcanvas-lg' %}
-                        {% set logoClasses =                        "col-12 col-md-auto" %}
+                        {% set logoClasses =                        "col-12 col-md-auto col-xl-3" %}
                         {% set searchClasses =                      "col-12 col-sm-auto col-xl-6 ms-auto me-0 mx-xl-auto order-last order-sm-0" %}
                         {% set actionClasses =                      "col-auto ms-auto ms-sm-0" %}
                         {% set mainNavigationToggleClasses =        "col-auto d-md-none" %}
@@ -605,19 +605,19 @@
         {% if theme_config('zen-header-style-mobile') == 'single-line' %}
             {# logo left, search default #}
             {% if theme_config('zen-logo-position') == 'left' and theme_config('zen-search-style') == 'default' %}
-                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto'}) %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col'}) %}
                 {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'d-md-none': 'd-none'}) %}
                 {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-none': 'd-flex'}) %}
 
                 {# logo left, search not default #}
             {% elseif theme_config('zen-logo-position') == 'left' and theme_config('zen-search-style') != 'default' %}
-                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto'}) %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col'}) %}
                 {% set actionClasses =                      actionClasses|replace({'ms-auto': ''}) %}
                 {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'ms-sm-auto': 'ms-auto'}) %}
 
                 {# logo center, search default #}
             {% elseif theme_config('zen-logo-position') == 'center' and theme_config('zen-search-style') == 'default' %}
-                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto', 'pos-xl-center': 'pos-center', 'pos-lg-center': 'pos-center'}) %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col', 'pos-xl-center': 'pos-center', 'pos-lg-center': 'pos-center'}) %}
                 {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'col-auto': 'd-none'}) %}
                 {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-none': 'd-flex'}) %}
                 {% set actionClasses =                      actionClasses|replace({'col-auto': 'col col-lg-auto'}) %}
@@ -655,7 +655,7 @@
 
                 {# logo center, search not default #}
             {% elseif theme_config('zen-logo-position') == 'center' and theme_config('zen-search-style') != 'default' %}
-                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto pos-center', 'col-lg-12': ''}) %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col pos-center', 'col-lg-12': ''}) %}
                 {% set actionClasses =                      actionClasses|replace({'col-auto': 'col col-lg-auto'}) %}
                 {% set actionSearchToggleClasses =          "me-auto" %}
 
@@ -668,7 +668,7 @@
 
                 {# logo right, search default #}
             {% elseif theme_config('zen-logo-position') == 'right' and theme_config('zen-search-style') == 'default' %}
-                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto', 'order-first order-md-0': ''}) %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col', 'order-first order-md-0': ''}) %}
                 {% set actionClasses =                      actionClasses ~ ' me-auto me-sm-0' %}
                 {% set mainNavigationToggleClasses =        mainNavigationToggleClasses|replace({'d-md-none': 'd-none'}) %}
                 {% set actionMainNavigationToggleClasses =  actionMainNavigationToggleClasses|replace({'d-none': 'd-flex'}) %}
@@ -681,7 +681,7 @@
 
                 {# logo right, search not default #}
             {% elseif theme_config('zen-logo-position') == 'right' and theme_config('zen-search-style') != 'default' %}
-                {% set logoClasses =                        logoClasses|replace({'col-12': 'col-auto', 'order-first order-sm-0': ''}) %}
+                {% set logoClasses =                        logoClasses|replace({'col-12': 'col', 'order-first order-sm-0': ''}) %}
 
                 {# offcanvas style #}
                 {% if theme_config('zen-main-navigation-style') == 'offcanvas-md' %}
@@ -731,7 +731,7 @@
 
         {# ... @zenit - if header is initially sticky it should not be animated #}
         {% if stickyHeaderOffset == 0 %}
-            {% set headerClasses = ['header-sticky-offset']|merge(headerClasses) %}
+            {% set headerClasses = ['sticky-header-no-offset']|merge(headerClasses) %}
         {% endif %}
 
         {# ... @zenit - theme script options #}
@@ -741,20 +741,10 @@
 
         {% sw_include '@Storefront/storefront/utilities/staging-info.html.twig' %}
 
-        {# ... @zenit - data-zen-header-hover #}
-        {% if controllerName|lower in ['navigation','landingpage','blog'] %}
-            {% set headerBgOpacity = headerParameters.zenitPlatformHorizon.headerBgOpacity %}
-            {% set isLightHeader = headerParameters.zenitPlatformHorizon.headerContrast.lightHeader.active %}
-            {% set isDarkHeader = headerParameters.zenitPlatformHorizon.headerContrast.darkHeader.active %}
-            {% set isInvertedHeader = headerParameters.zenitPlatformHorizon.headerContrast.invertedHeader.active %}
-        {% endif %}
-
         <header class="header-main {{ headerClasses|join(' ') }}"
                 data-zen-sticky-header="{{ stickyHeader }}"
                 data-zen-sticky-header-options="{{ stickyHeaderOptions|json_encode }}"
-                {% if headerBgOpacity or isLightHeader or isDarkHeader or isInvertedHeader %}
-                    data-zen-header-hover="true"
-                {% endif %}
+                data-zen-header-hover="true"
                 {% if theme_config('zen-shop-navigation-tooltips') %}
                     data-zen-header-tooltips="true"
                     data-zen-header-tooltips-options="{{ headerTooltipOptions|json_encode }}"

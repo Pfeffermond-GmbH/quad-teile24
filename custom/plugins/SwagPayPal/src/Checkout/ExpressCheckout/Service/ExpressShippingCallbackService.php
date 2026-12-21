@@ -8,10 +8,8 @@
 namespace Swag\PayPal\Checkout\ExpressCheckout\Service;
 
 use Psr\Log\LoggerInterface;
-use Shopware\Core\Checkout\Cart\Cart;
 use Shopware\Core\Checkout\Cart\SalesChannel\CartService;
 use Shopware\Core\Checkout\Shipping\Cart\Error\ShippingMethodBlockedError;
-use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\OrFilter;
@@ -20,13 +18,16 @@ use Shopware\Core\Framework\Validation\DataBag\RequestDataBag;
 use Shopware\Core\System\Country\CountryCollection;
 use Shopware\Core\System\SalesChannel\Context\AbstractSalesChannelContextFactory;
 use Shopware\Core\System\SalesChannel\Context\SalesChannelContextService;
+use Shopware\Core\System\SalesChannel\Entity\SalesChannelRepository;
 use Shopware\Core\System\SalesChannel\SalesChannel\AbstractContextSwitchRoute;
 use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\PayPalSDK\Struct\V2\Order;
 use Shopware\PayPalSDK\Struct\V2\OrderShippingCallback;
+use Shopware\Storefront\Checkout\Shipping\BlockedShippingMethodSwitcher;
 use Swag\PayPal\Checkout\ExpressCheckout\ExpressShippingCallbackException;
 use Swag\PayPal\OrdersApi\Builder\AbstractOrderBuilder;
 use Swag\PayPal\OrdersApi\Builder\Util\ShippingOptionsProvider;
+use Swag\PayPal\Util\Log\Log;
 
 #[Package('checkout')]
 class ExpressShippingCallbackService
@@ -34,15 +35,16 @@ class ExpressShippingCallbackService
     /**
      * @internal
      *
-     * @param EntityRepository<CountryCollection> $countryRepository
+     * @param SalesChannelRepository<CountryCollection> $countryRepository
      */
     public function __construct(
         private readonly CartService $cartService,
-        private readonly EntityRepository $countryRepository,
+        private readonly SalesChannelRepository $countryRepository,
         private readonly AbstractOrderBuilder $orderBuilder,
         private readonly ShippingOptionsProvider $shippingOptionsProvider,
         private readonly AbstractContextSwitchRoute $contextSwitchRoute,
         private readonly AbstractSalesChannelContextFactory $salesChannelContextFactory,
+        private readonly BlockedShippingMethodSwitcher $blockedShippingMethodSwitcher,
         private readonly LoggerInterface $logger,
     ) {
     }
@@ -51,22 +53,32 @@ class ExpressShippingCallbackService
         OrderShippingCallback $callback,
         SalesChannelContext $salesChannelContext,
     ): Order {
-        if ($this->hasContextChanges($callback, $salesChannelContext)) {
+        $contextSwitched = $this->hasContextChanges($callback, $salesChannelContext);
+        if ($contextSwitched) {
             $salesChannelContext = $this->switchSalesChannelContext($callback, $salesChannelContext);
-
-            $this->logger->debug('Shipping callback: recalculating cart with new context');
-            $cart = $this->cartService->getCart($salesChannelContext->getToken(), $salesChannelContext, false);
-        } else {
-            $this->logger->debug('Shipping callback: use existing cart');
-            $cart = $this->cartService->getCart($salesChannelContext->getToken(), $salesChannelContext);
         }
 
-        $order = $this->orderBuilder->getOrderFromCart($cart, $salesChannelContext, new RequestDataBag());
-        $order->setId($callback->getId());
-        $order->getPurchaseUnits()->first()?->setReferenceId((string) $callback->getPurchaseUnits()->first()?->getReferenceId());
-        $order->getPurchaseUnits()->first()?->setShippingOptions($this->shippingOptionsProvider->getShippingOptions($cart, $salesChannelContext));
+        $cart = $this->cartService->getCart($salesChannelContext->getToken(), $salesChannelContext, false, true);
 
-        if ((int) $order->getPurchaseUnits()->first()?->getShippingOptions()?->count() === 0) {
+        $replacement = $this->blockedShippingMethodSwitcher->switch($cart->getErrors(), $salesChannelContext);
+        if ($replacement->getId() !== $salesChannelContext->getShippingMethod()->getId()) {
+            $salesChannelContext = clone $salesChannelContext;
+            $salesChannelContext->assign(['shippingMethod' => $replacement]);
+            $cart = $this->cartService->getCart($salesChannelContext->getToken(), $salesChannelContext, false, true);
+        }
+
+        $shippingOptions = $this->shippingOptionsProvider->getShippingOptions($cart, $salesChannelContext);
+
+        $fullOrder = $this->orderBuilder->getOrderFromCart($cart, $salesChannelContext, new RequestDataBag());
+        $order = new Order();
+        $order->unset('intent');
+        $order->setId($callback->getId());
+        $order->setPurchaseUnits($fullOrder->getPurchaseUnits());
+        DigitalGoodsCategoryRemover::remove($order);
+        $order->getPurchaseUnits()->first()?->setReferenceId((string) $callback->getPurchaseUnits()->first()?->getReferenceId());
+        $order->getPurchaseUnits()->first()?->setShippingOptions($shippingOptions);
+
+        if ($shippingOptions->count() === 0) {
             throw ExpressShippingCallbackException::addressError($callback);
         }
 
@@ -75,7 +87,14 @@ class ExpressShippingCallbackService
             throw ExpressShippingCallbackException::methodUnavailable($callback, $error);
         }
 
-        $this->logger->debug('Shipping callback: update order', ['order' => $order]);
+        $this->logger->debug('Answered the shipping callback with {shippingOptionCount} shipping options', Log::context(
+            salesChannelId: $salesChannelContext->getSalesChannelId(),
+            paypalOrderId: $callback->getId(),
+            countryCode: $callback->getShippingAddress()->getCountryCode(),
+            shippingOptionCount: $shippingOptions->count(),
+            selectedShippingMethodId: $salesChannelContext->getShippingMethod()->getId(),
+            contextSwitched: $contextSwitched,
+        ));
 
         return $order;
     }
@@ -109,7 +128,7 @@ class ExpressShippingCallbackService
             ]))
             ->setLimit(1);
 
-        $country = $this->countryRepository->search($criteria, $salesChannelContext->getContext())->getEntities()->first();
+        $country = $this->countryRepository->search($criteria, $salesChannelContext)->getEntities()->first();
         if (!$country) {
             throw ExpressShippingCallbackException::countryError($callback);
         }
@@ -123,7 +142,6 @@ class ExpressShippingCallbackService
             SalesChannelContextService::SHIPPING_METHOD_ID => $callback->getShippingOption()?->getId(),
         ]);
 
-        $this->logger->debug('Shipping callback: switching context to new country', ['context_parameters' => $params]);
         $token = $this->contextSwitchRoute->switchContext(new RequestDataBag($params), $salesChannelContext)->getToken();
 
         return $this->salesChannelContextFactory->create($token, $salesChannelContext->getSalesChannelId(), $params);

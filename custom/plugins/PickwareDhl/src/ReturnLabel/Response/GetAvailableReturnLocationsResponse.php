@@ -56,11 +56,17 @@ class GetAvailableReturnLocationsResponse implements JsonSerializable
         return $isoCodeReceiverIdMap;
     }
 
+    /**
+     * @return ReturnLocation[]
+     */
     public function getReturnLocations(): array
     {
         return $this->returnLocations;
     }
 
+    /**
+     * @return ReturnLocation[]
+     */
     public function jsonSerialize(): array
     {
         return $this->returnLocations;

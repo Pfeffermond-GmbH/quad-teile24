@@ -1,0 +1,90 @@
+{% block zen_element_hotspot_image %}
+    {% set config = element.fieldConfig.elements %}
+    {% set media = element.data.media %}
+
+    {% if media.url %}
+        {% set customClasses = config.customClasses.value %}
+        {% set displayMode = config.displayMode.value|default('standard') %}
+
+        {% set loading = 'eager' %}
+        {% if (config.lazyLoading.value == 'inherit' and config('zenitPlatformHorizon.config.lazyloading')) or config.lazyLoading.value == 'lazy' %}
+            {% set loading = 'lazy' %}
+        {% endif %}
+
+        {% set commonBorderRadius = config.imageBorderRadius.value ? config.imageBorderRadiusTopLeft.value ~ ' ' ~ config.imageBorderRadiusTopRight.value ~ ' ' ~ config.imageBorderRadiusBottomRight.value ~ ' ' ~ config.imageBorderRadiusBottomLeft.value : null %}
+
+        {% set elemStyles = {
+            '--zen-cms-hotspot-size': config.hotspotSize.value,
+            '--zen-cms-hotspot-color': config.hotspotColor.value,
+            '--zen-cms-hotspot-icon-color': config.hotspotIconColor.value,
+            '--zen-cms-element-border-radius': commonBorderRadius,
+            'min-height': displayMode == 'cover' ? config.minHeight.value : null
+        }|filter(item => item is not null and item is not same as('')) %}
+
+        {% set imgStyles = {
+            'object-position': displayMode == 'cover' ? config.horizontalImageAlign.value|default('center') ~ ' ' ~ config.verticalImageAlign.value|default('center') : null
+        }|filter(item => item is not null) %}
+
+        {% set imageAttributes = {
+            alt: config.isDecorative.value ? '' : media.translated.alt|default(''),
+            title: config.isDecorative.value ? '' : media.translated.title|default(''),
+            loading: loading
+        } %}
+
+        {% if config.useFetchPriority.value %}
+            {% set imageAttributes = imageAttributes|merge({ fetchpriority: 'high' }) %}
+        {% endif %}
+
+        {% block zen_element_hotspot_image_element %}
+            <div id="cms-element-{{ element.type }}-{{ element.id }}"
+                 class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }}{% if config.verticalAlign.value %} has-vertical-alignment{% endif %}{% if config.horizontalAlign.value %} has-horizontal-alignment{% endif %}{% if config.horizontalAlign.value == "center" %} justify-content-center{% elseif config.horizontalAlign.value == "flex-end" %} justify-content-end{% else %} justify-content-start{% endif %}{% if config.shadow.value|default('none') != 'none' %} cms-element-shadow-{{ config.shadow.value }}{% endif %} {{ customClasses }}">
+
+                {% block zen_element_hotspot_image_style %}
+                    <style>
+                        {% if elemStyles %}
+                            .cms-element-{{ element.type }}-{{ element.id }} .cms-hotspot-image-inner {
+                                {% for property, value in elemStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        {% endif %}
+
+                        {% if imgStyles %}
+                            .cms-element-{{ element.type }}-{{ element.id }} .zen-hotspot-image {
+                                {% for property, value in imgStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        {% endif %}
+                    </style>
+                {% endblock %}
+
+                {% block zen_element_hotspot_image_alignment %}
+                    {% if config.verticalAlign.value %}
+                        <div class="cms-element-alignment is-{{ displayMode }}{% if config.verticalAlign.value == "center" %} align-self-center{% elseif config.verticalAlign.value == "flex-end" %} align-self-end{% else %} align-self-start{% endif %}">
+                    {% endif %}
+
+                    {% block zen_element_hotspot_image_inner %}
+                        <div class="cms-hotspot-image-inner cms-element-inner is-{{ displayMode }}">
+                            {% sw_include '@zenitPlatformHorizon/storefront/component/zen-hotspot/zen-hotspot-media.html.twig' with {
+                                media: media,
+                                hotspots: element.data.hotspots,
+                                idPrefix: 'cms-element-' ~ element.id,
+                                displayMode: displayMode,
+                                horizontalAlign: config.horizontalImageAlign.value,
+                                verticalAlign: config.verticalImageAlign.value,
+                                hotspotIcon: config.hotspotIcon.value,
+                                hotspotPulse: config.hotspotPulse.value,
+                                imageAttributes: imageAttributes
+                            } %}
+                        </div>
+                    {% endblock %}
+
+                    {% if config.verticalAlign.value %}
+                        </div>
+                    {% endif %}
+                {% endblock %}
+            </div>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

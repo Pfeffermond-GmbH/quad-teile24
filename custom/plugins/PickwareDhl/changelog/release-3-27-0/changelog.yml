@@ -1,0 +1,53 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.27.0
+released-at: '2026-11-04'
+entries:
+  - id: 13a8431de94c47dc943c6495ba4e8753
+    version_upgrade: minor
+    title:
+      de: DHL unter Versanddienstleister
+      en: DHL under Carriers
+    message:
+      de: DHL wird jetzt unter „Einstellungen > Erweiterungen > Versanddienstleister“ eingerichtet.
+      en: DHL is now set up in "Settings > Extensions > Carriers".
+    modules:
+      - shipping-labels
+      - dhl
+  - id: 97c0af852446474b8c5a1c103564cdf4
+    version_upgrade: minor
+    title:
+      de: Genehmigungen und Bescheinigungen bei DHL
+      en: Permits and certificates in the DHL settings
+    message:
+      de: Die Nummern der Genehmigungen und Bescheinigungen befinden sich nicht mehr unter „Versandetiketten allgemein“, sondern in den DHL-Einstellungen.
+      en: The numbers of permits and certificates are no longer part of "Shipping labels common", but of the DHL settings.
+    modules:
+      - shipping-labels
+      - dhl
+  - id: 1bb4fe146d414d9991e1904c00a9de8f
+    version_upgrade: minor
+    title:
+      de: DHL-Etikettenformat pro Versandart
+      en: DHL label format per shipping method
+    message:
+      de: Das Etikettenformat von DHL lässt sich je Versandart und beim Erstellen von Versandetiketten abweichend von den Einstellungen des Versanddienstleisters wählen.
+      en: The DHL label format can be chosen per shipping method and when creating shipping labels, overriding the carrier settings.
+    modules:
+      - shipping-labels
+      - dhl
+  - id: 3a9a3950c51e4fada2595bcd37638488
+    version_upgrade: patch
+    message:
+      de: Fehlen beim Erstellen eines DHL-Tagesabschlusses die Zugangsdaten, weist eine verständliche Fehlermeldung auf die Einstellungen des Versanddienstleisters hin.
+      en: When the credentials are missing while creating a DHL end-of-day report, a clear error message points to the carrier settings.
+    modules:
+      - shipping-labels
+      - dhl
+  - id: 794cb9f86424480f975c39cb452f6dcc
+    version_upgrade: patch
+    message:
+      de: Tagesabschlüsse lassen sich nur noch für Versanddienstleister erstellen, die vollständig eingerichtet sind.
+      en: End-of-day reports can only be created for carriers that are completely configured.
+    modules:
+      - shipping-labels

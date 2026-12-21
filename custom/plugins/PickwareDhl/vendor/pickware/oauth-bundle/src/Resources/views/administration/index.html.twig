@@ -1,0 +1,112 @@
+{% sw_extends '@Administration/administration/index.html.twig' %}
+
+{#
+    The Pickware OAuth bundle exposes a consent screen at `/admin#/pickware/oauth/authorize`.
+    When an unauthenticated user opens that URL, Shopware's router intercepts the request and
+    redirects to the login page (saving the OAuth URL under the `sw-admin-previous-route`
+    sessionStorage key). However, two things go wrong by default:
+
+    1. Plugin code is not loaded during the unauthenticated boot phase, so the regular
+       `sw-login-login` override that displays the OAuth banner never executes.
+    2. After a successful login, `forwardLogin` uses Vue Router's `push()` to return to the
+       previous route. The OAuth route is not yet registered (plugins still aren't loaded at
+       that point in the same tick), the navigation is silently reverted to the login page,
+       and the subsequent hard reload happens at `/login/` — sending the user to the
+       dashboard instead of back to the consent screen.
+
+    This block runs early in the unauthenticated boot, before the Vue app mounts, so it can
+    register `sw-login-login` overrides that take effect immediately. It does two things:
+
+    - Render an OAuth-specific banner on the login form whenever the saved previous route is
+      a Pickware OAuth authorize URL.
+    - On successful login, redirect to the saved authorize URL via `window.location.replace`
+      so the page reloads at the correct hash and the consent screen renders normally after
+      plugins finish loading.
+#}
+{% block administration_login_scripts %}
+    {{ parent() }}
+    <script nonce="{{ cspNonce }}">
+        (function() {
+            var OAUTH_AUTHORIZE_PATH_PREFIX = '/pickware/oauth/authorize';
+
+            function getOAuthPreviousRoute() {
+                try {
+                    var raw = window.sessionStorage.getItem('sw-admin-previous-route');
+                    if (!raw) {
+                        return null;
+                    }
+                    var parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed.fullPath === 'string'
+                        && parsed.fullPath.indexOf(OAUTH_AUTHORIZE_PATH_PREFIX) === 0) {
+                        return parsed;
+                    }
+                } catch (e) {
+                    // sessionStorage unavailable or invalid JSON — banner just stays hidden.
+                }
+
+                return null;
+            }
+
+            function registerOverrides() {
+                var Component = window.Shopware.Component;
+
+                // Render an OAuth banner on the login form so the user understands why they
+                // are being asked to sign in. Templates are rendered through Twig.JS, so we
+                // wrap the existing template with a banner that is shown only when the
+                // previous route is a Pickware OAuth authorize URL.
+                Component.override('sw-login-login', {
+                    methods: {
+                        // Override only the navigation step of the upstream login success
+                        // path. The default `forwardLogin` uses Vue Router `push()` to
+                        // return to the previous route, but plugin routes are not registered
+                        // during the unauthenticated boot, so a push to the OAuth authorize
+                        // URL is silently reverted. By forcing a full reload at the OAuth
+                        // hash here, the page goes through the full authenticated boot and
+                        // the consent screen renders normally.
+                        //
+                        // For all other login flows we fall through to the upstream
+                        // forwardLogin (which writes `sw-login-should-reload`, then triggers
+                        // its own reload) so behaviour for non-OAuth users is unchanged.
+                        forwardLogin: function() {
+                            var oauthRoute = getOAuthPreviousRoute();
+                            if (!oauthRoute) {
+                                // Defer to upstream behaviour for non-OAuth logins.
+                                return this.$super('forwardLogin');
+                            }
+
+                            // Consume the marker keys so a subsequent unrelated login does
+                            // not also redirect to the same OAuth URL.
+                            window.sessionStorage.removeItem('sw-admin-previous-route');
+                            window.sessionStorage.removeItem('sw-login-should-reload');
+
+                            // Update the hash to the OAuth authorize URL and then force a
+                            // full reload. A plain `location.replace` to the same path with
+                            // a different hash would not trigger a reload (browsers treat
+                            // it as in-page navigation) and the SPA would stay on the login
+                            // shell. `replaceState` keeps the login URL out of the back
+                            // history so Back does not bounce the user between login and
+                            // consent.
+                            var basePath = window.location.pathname.replace(/\/$/, '');
+                            window.history.replaceState(null, '', basePath + '#' + oauthRoute.fullPath);
+                            window.location.reload();
+
+                            return Promise.resolve();
+                        },
+                    },
+                });
+            }
+
+            if (window.Shopware) {
+                registerOverrides();
+            } else {
+                // The Shopware bootstrapper has not run yet — queue the override so it is
+                // registered as soon as the global is available. This mirrors the pattern
+                // used by other Pickware admin scripts.
+                if (!window._swLoginOverrides) {
+                    window._swLoginOverrides = [];
+                }
+                window._swLoginOverrides.push(registerOverrides);
+            }
+        })();
+    </script>
+{% endblock %}

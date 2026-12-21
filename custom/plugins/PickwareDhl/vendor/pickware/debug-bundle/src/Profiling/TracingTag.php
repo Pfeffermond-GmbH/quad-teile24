@@ -19,6 +19,9 @@ enum TracingTag: string
     // https://opentelemetry.io/docs/specs/semconv/general/trace/
     case Stacktrace = 'code.stacktrace';
 
+    /**
+     * @param array<string, string> $tags
+     */
     public static function validateTagsArray(array $tags): void
     {
         foreach ($tags as $tag => $value) {

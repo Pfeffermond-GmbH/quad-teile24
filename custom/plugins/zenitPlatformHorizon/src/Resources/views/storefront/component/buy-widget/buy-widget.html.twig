@@ -5,10 +5,10 @@
 {# ... @zenit - custom fields
 ... required here again because of the placement of the CMS buy-box element on landings, listings and shop page layouts. #}
 {% set zenCustomFields = {
-    product: product.translated.customFields|default(product.translated.customFields)
+    product: product.translated.customFields|default(page.product.translated.customFields)
 } %}
 
-{# shopware-block: 4b392ea2309c4fb2d2bfab0869046783804c083b0d8b9e141bb9f8c35186c564@v6.7.1.0 #}
+{# shopware-block: 665a06a71d5e9e6883167373562b67d9b4876df84c27852773349ac23e1a1dc9@v6.7.16.0 #}
 {% block buy_widget %}
     {# ... @zenit - fallbacks for older child-themes without these configs #}
     {% set productDetailRatingPosition = theme_config('zen-product-details-rating-position')|default('default') %}
@@ -33,7 +33,7 @@
         {% set productDocumentsCustomFields = config('zenitPlatformHorizon.config.productDatasheetsCustomFields') %}
 
         {% if productDocumentsCustomFields %}
-            {% set customFieldsNames = searchCustomFieldNames(productDocumentsCustomFields, context.context) %}
+            {% set customFieldsNames = zenSearchCustomFieldNames(productDocumentsCustomFields, context.context) %}
         {% endif %}
 
         {% set documents = [] %}
@@ -72,7 +72,7 @@
                 {% if remoteClickOptions is not defined %}
                     {% set remoteClickOptions = {
                         selector: '#review-tab-' ~ product.id,
-                        scrollToElement: true
+                        scrollToElement: false
                     } %}
                 {% endif %}
 
@@ -117,236 +117,313 @@
     {% endif %}
 {% endblock %}
 
-{# shopware-block: 7907adf5867920a24b45c23eb50f85445b31a450431c7a1cb1901a0595f7a132@v6.6.6.1 #}
+{# shopware-block: 39ac8f07364f3f308cea501bec2a8c40d73511bf2192d0fcdd0f92448db13fb5@v6.7.9.0 #}
 {% block buy_widget_ordernumber_container %}
-    {# stock #}
-    {% block zen_buy_widget_stock_container %}
-        {% if theme_config('zen-product-details-stock') and product.stock %}
-            <div class="product-detail-container product-detail-stock-container">
-                {% block zen_buy_widget_stock_label %}
-                    <span class="product-detail-label product-detail-stock-label">
-                        {{ 'zentheme.detail.stockLabel'|trans|sw_sanitize }}
+    <div class="product-details-container">
+        {# ordernumber #}
+        {% if theme_config('zen-product-details-ordernumber') and product.productNumber %}
+            <div class="product-detail-container product-detail-ordernumber-container">
+                {# shopware-block: cac2f0a39215ebd060abd53e45381b03357964fbfa8ec013ca2afb8a8fb12e52@v6.6.6.1 #}
+                {% block buy_widget_ordernumber_label %}
+                    {# ... @zenit - added class product-detail-label #}
+                    <span class="product-detail-label product-detail-ordernumber-label">
+                        {{ 'detail.ordernumberLabel'|trans|sw_sanitize }}
                     </span>
                 {% endblock %}
 
-                {% block zen_buy_widget_stock %}
-                    <span class="product-detail-stock">
-                        {% if product.stock <= 0 %}
-                            0
-                        {% else %}
-                            {{ product.stock }}
-                        {% endif %}
-                    </span>
-                {% endblock %}
+                {{ sw_block('buy_widget_ordernumber') }}
             </div>
         {% endif %}
-    {% endblock %}
 
-    {# isCloseout #}
-    {% block zen_buy_widget_closeout_container %}
-        {% if theme_config('zen-product-details-closeout') and product.isCloseout %}
-            <div class="product-detail-container product-detail-closeout-container">
-                {% block zen_buy_widget_closeout_label %}
-                    <span class="product-detail-label product-detail-closeout-label">
-                        {{ 'zentheme.detail.isCloseoutLabel'|trans|sw_sanitize }}
-                    </span>
-                {% endblock %}
-            </div>
-        {% endif %}
-    {% endblock %}
-
-    {# ordernumber #}
-    {% if theme_config('zen-product-details-ordernumber') and product.productNumber %}
-        <div class="product-detail-container product-detail-ordernumber-container">
-            {# shopware-block: cac2f0a39215ebd060abd53e45381b03357964fbfa8ec013ca2afb8a8fb12e52@v6.6.6.1 #}
-            {% block buy_widget_ordernumber_label %}
-                <span class="product-detail-label product-detail-ordernumber-label">
-                    {{ 'detail.ordernumberLabel'|trans|sw_sanitize }}
-                </span>
-            {% endblock %}
-
-            {# shopware-block: 006dec0d973f7e20c282491be131ec46251737fc7a42704a8a13920754ddcd43@v6.6.6.1 #}
-            {% block buy_widget_ordernumber %}
-                <meta itemprop="productID"
-                      content="{{ product.id }}">
-                <span class="product-detail-ordernumber"
-                      itemprop="sku">
-                        {{ product.productNumber }}
-                </span>
-            {% endblock %}
-        </div>
-    {% endif %}
-
-    {# ean #}
-    {% block zen_buy_widget_ean_container %}
-        {% if theme_config('zen-product-details-ean') and product.ean %}
-            <div class="product-detail-container product-detail-ean-container">
-                {% block zen_buy_widget_ean_label %}
-                    <span class="product-detail-label product-detail-ean-label">
-                        {{ 'zentheme.detail.eanLabel'|trans|sw_sanitize }}
-                    </span>
-                {% endblock %}
-
-                {% block zen_buy_widget_ean %}
-                    <span class="product-detail-ean">
-                        {{ product.ean }}
-                    </span>
-                {% endblock %}
-            </div>
-        {% endif %}
-    {% endblock %}
-
-    {# manufacturer name #}
-    {% block zen_buy_widget_manufacturer_name_container %}
-        {% if theme_config('zen-product-details-manufacturer-name') and product.manufacturer.translated.name %}
-            <div class="product-detail-container product-detail-manufacturer-name-container">
-                {% block zen_buy_widget_manufacturer_name_label %}
-                    <span class="product-detail-label product-detail-manufacturer-name-label">
-                        {{ 'zentheme.detail.manufacturerNameLabel'|trans|sw_sanitize }}
-                    </span>
-                {% endblock %}
-
-                {% block zen_buy_widget_manufacturer_name %}
-                    <span class="product-detail-manufacturer-name">
-                        {% if theme_config('zen-product-details-manufacturer-link') and product.manufacturer.link %}
-                            <a href="{{ product.manufacturer.link }}" title="{{ product.manufacturer.translated.name }}"
-                               {% if '://' in product.manufacturer.link %}target="_blank" rel="noreferrer noopener"{% endif %}
-                               rel="noopener">
-                                {{ product.manufacturer.translated.name }}
-                            </a>
-                        {% else %}
-                            {{ product.manufacturer.translated.name }}
-                        {% endif %}
-                    </span>
-                {% endblock %}
-            </div>
-        {% endif %}
-    {% endblock %}
-
-    {# manufacturer number #}
-    {% block zen_buy_widget_manufacturer_number_container %}
-        {% if theme_config('zen-product-details-manufacturer-number') and product.manufacturerNumber %}
-            <div class="product-detail-container product-detail-manufacturer-number-container">
-                {% block zen_buy_widget_manufacturer_number_label %}
-                    <span class="product-detail-label product-detail-manufacturer-number-label">
-                        {{ 'zentheme.detail.manufacturerNumberLabel'|trans|sw_sanitize }}
-                    </span>
-                {% endblock %}
-
-                {% block zen_buy_widget_manufacturer_number %}
-                    <span class="product-detail-manufacturer-number">
-                        {{ product.manufacturerNumber }}
-                    </span>
-                {% endblock %}
-            </div>
-        {% endif %}
-    {% endblock %}
-
-    {# length #}
-    {% block zen_buy_widget_length_container %}
-        {% if theme_config('zen-product-details-length') and product.length %}
-            <div class="product-detail-container product-detail-length-container">
-                {% block zen_buy_widget_length_label %}
-                    <span class="product-detail-label product-detail-length-label">
-                        {{ 'zentheme.detail.lengthLabel'|trans|sw_sanitize }}
-                    </span>
-                {% endblock %}
-
-                {% block zen_buy_widget_length %}
-                    <span class="product-detail-length">
-                        {{ product.length }} mm
-                    </span>
-                {% endblock %}
-            </div>
-        {% endif %}
-    {% endblock %}
-
-    {# width #}
-    {% block zen_buy_widget_width_container %}
-        {% if theme_config('zen-product-details-width') and product.width %}
-            <div class="product-detail-container product-detail-width-container">
-                {% block zen_buy_widget_width_label %}
-                    <span class="product-detail-label product-detail-width-label">
-                        {{ 'zentheme.detail.widthLabel'|trans|sw_sanitize }}
-                    </span>
-                {% endblock %}
-
-                {% block zen_buy_widget_width %}
-                    <span class="product-detail-width">
-                        {{ product.width }} mm
-                    </span>
-                {% endblock %}
-            </div>
-        {% endif %}
-    {% endblock %}
-
-    {# height #}
-    {% block zen_buy_widget_height_container %}
-        {% if theme_config('zen-product-details-height') and product.height %}
-            <div class="product-detail-container product-detail-height-container">
-                {% block zen_buy_widget_height_label %}
-                    <span class="product-detail-label product-detail-height-label">
-                        {{ 'zentheme.detail.heightLabel'|trans|sw_sanitize }}
-                    </span>
-                {% endblock %}
-
-                {% block zen_buy_widget_height %}
-                    <span class="product-detail-height">
-                        {{ product.height }} mm
-                    </span>
-                {% endblock %}
-            </div>
-        {% endif %}
-    {% endblock %}
-
-    {# weight #}
-    {% block zen_buy_widget_weight_container %}
-        {% if theme_config('zen-product-details-weight') and product.weight %}
-            <div class="product-detail-container product-detail-weight-container">
-                {% block zen_buy_widget_weight_label %}
-                    <span class="product-detail-label product-detail-weight-label">
-                        {{ 'zentheme.detail.weightLabel'|trans|sw_sanitize }}
-                    </span>
-                {% endblock %}
-
-                {% block zen_buy_widget_weight %}
-                    <span class="product-detail-weight">
-                        {{ product.weight }} kg
-                    </span>
-                {% endblock %}
-            </div>
-        {% endif %}
-    {% endblock %}
-
-    {# custom details #}
-    {% block zen_buy_widget_custom_details %}
-        {% set productCustomFields = zenCustomFields.product ?? product.translated.customFields %} {# ... @zenit - zenCustomFields might be null if a buybox is placed outside a product detail page #}
-        {% set productDetailsCustomFields = config('zenitPlatformHorizon.config.productDetailsCustomFields') %}
-
-        {% if productDetailsCustomFields %}
-            {% set customFieldsNames = searchCustomFieldNames(productDetailsCustomFields, context.context) %}
-        {% endif %}
-
-        {% for key, value in productCustomFields %}
-            {% set hasPlatformCustomFieldName = customFieldsNames[key] is defined %}
-            {% set hasAppCustomFieldName = key in customFieldsNames  %}
-
-            {% if (hasPlatformCustomFieldName or hasAppCustomFieldName) and value %}
-                <div class="product-detail-container product-detail-custom-detail-container">
-                    {% block zen_buy_widget_custom_detail_label %}
-                        <span class="product-detail-label product-detail-custom-detail-label">
-                            {% set label = 'customFields.' ~ key %}
-                            {{ label|trans|sw_sanitize }}
+        {# stock #}
+        {% block zen_buy_widget_stock_container %}
+            {% if theme_config('zen-product-details-stock') and product.stock is not null %}
+                <div class="product-detail-container product-detail-stock-container">
+                    {% block zen_buy_widget_stock_label %}
+                        <span class="product-detail-label product-detail-stock-label">
+                            {{ 'zentheme.detail.stockLabel'|trans|sw_sanitize }}
                         </span>
                     {% endblock %}
 
-                    {% block zen_buy_widget_custom_detail %}
-                        <span class="product-detail-custom-detail">
-                            {{ value|raw }}
+                    {% block zen_buy_widget_stock %}
+                        <span class="product-detail-stock">
+                            {% if product.stock <= 0 %}
+                                0
+                            {% else %}
+                                {{ product.stock }}
+                            {% endif %}
                         </span>
                     {% endblock %}
                 </div>
             {% endif %}
-        {% endfor %}
-    {% endblock %}
+        {% endblock %}
+
+        {# ean #}
+        {% block zen_buy_widget_ean_container %}
+            {% if theme_config('zen-product-details-ean') and product.ean %}
+                <div class="product-detail-container product-detail-ean-container">
+                    {% block zen_buy_widget_ean_label %}
+                        <span class="product-detail-label product-detail-ean-label">
+                            {# ... @zenit – using existing Shopware snippets to avoid maintaining additional custom, untranslated snippets. #}
+                            {{ 'component.product.feature.label.ean'|trans|sw_sanitize }}
+                        </span>
+                    {% endblock %}
+
+                    {% block zen_buy_widget_ean %}
+                        <span class="product-detail-ean">
+                            {{ product.ean }}
+                        </span>
+                    {% endblock %}
+                </div>
+            {% endif %}
+        {% endblock %}
+
+        {# manufacturer name #}
+        {% block zen_buy_widget_manufacturer_name_container %}
+            {% if theme_config('zen-product-details-manufacturer-name') and product.manufacturer.translated.name %}
+                <div class="product-detail-container product-detail-manufacturer-name-container">
+                    {% block zen_buy_widget_manufacturer_name_label %}
+                        <span class="product-detail-label product-detail-manufacturer-name-label">
+                            {{ 'zentheme.detail.manufacturerNameLabel'|trans|sw_sanitize }}
+                        </span>
+                    {% endblock %}
+
+                    {% block zen_buy_widget_manufacturer_name %}
+                        {# @deprecated tag:v6.8.0 - change to product.manufacturer.translated.link #}
+                        {% set manufacturerLink = product.manufacturer.translated.link ?? product.manufacturer.link %}
+
+                        {# ... @zenit - add missing protocol to manufacturer link like shopware default #}
+                        {% set manufacturerLinkHasScheme = manufacturerLink matches '/^[a-zA-Z][a-zA-Z0-9+.-]*:/' or manufacturerLink starts with '/' %}
+                        {% set manufacturerLinkHref = manufacturerLink ? (manufacturerLinkHasScheme ? manufacturerLink : 'https://' ~ manufacturerLink) : '' %}
+
+                        <span class="product-detail-manufacturer-name">
+                            {% if theme_config('zen-product-details-manufacturer-link') and manufacturerLink %}
+                                <a href="{{ manufacturerLinkHref }}" title="{{ product.manufacturer.translated.name }}"
+                                   {% if '://' in manufacturerLink %}target="_blank" rel="noreferrer noopener"{% endif %}
+                                   rel="noopener">
+                                    {{ product.manufacturer.translated.name }}
+                                </a>
+                            {% else %}
+                                {{ product.manufacturer.translated.name }}
+                            {% endif %}
+                        </span>
+                    {% endblock %}
+                </div>
+            {% endif %}
+        {% endblock %}
+
+        {# manufacturer number #}
+        {% block zen_buy_widget_manufacturer_number_container %}
+            {% if theme_config('zen-product-details-manufacturer-number') and product.manufacturerNumber %}
+                <div class="product-detail-container product-detail-manufacturer-number-container">
+                    {% block zen_buy_widget_manufacturer_number_label %}
+                        <span class="product-detail-label product-detail-manufacturer-number-label">
+                            {# ... @zenit – using existing Shopware snippets to avoid maintaining additional custom, untranslated snippets. #}
+                            {{ 'component.product.feature.label.manufacturerNumber'|trans|sw_sanitize }}
+                        </span>
+                    {% endblock %}
+
+                    {% block zen_buy_widget_manufacturer_number %}
+                        <span class="product-detail-manufacturer-number">
+                            {{ product.manufacturerNumber }}
+                        </span>
+                    {% endblock %}
+                </div>
+            {% endif %}
+        {% endblock %}
+
+        {# length #}
+        {% block zen_buy_widget_length_container %}
+            {% if theme_config('zen-product-details-length') and product.length %}
+                <div class="product-detail-container product-detail-length-container">
+                    {% block zen_buy_widget_length_label %}
+                        <span class="product-detail-label product-detail-length-label">
+                            {# ... @zenit – using existing Shopware snippets to avoid maintaining additional custom, untranslated snippets. #}
+                            {{ 'component.product.feature.label.length'|trans|sw_sanitize }}
+                        </span>
+                    {% endblock %}
+
+                    {% block zen_buy_widget_length %}
+                        {% if product.measurements.type('length') %}
+                            {% set lengthUnit = product.measurements.type('length').unit %}
+                            {% set lengthValue = product.measurements.type('length').value %}
+                        {% else %}
+                            {% set lengthUnit = 'mm' %}
+                            {% set lengthValue = product.length %}
+                        {% endif %}
+
+                        <span class="product-detail-length">
+                            {{ lengthValue }} {{ lengthUnit }}
+                        </span>
+                    {% endblock %}
+                </div>
+            {% endif %}
+        {% endblock %}
+
+        {# width #}
+        {% block zen_buy_widget_width_container %}
+            {% if theme_config('zen-product-details-width') and product.width %}
+                <div class="product-detail-container product-detail-width-container">
+                    {% block zen_buy_widget_width_label %}
+                        <span class="product-detail-label product-detail-width-label">
+                            {# ... @zenit – using existing Shopware snippets to avoid maintaining additional custom, untranslated snippets. #}
+                            {{ 'component.product.feature.label.width'|trans|sw_sanitize }}
+                        </span>
+                    {% endblock %}
+
+                    {% block zen_buy_widget_width %}
+                        {% if product.measurements.type('width') %}
+                            {% set widthUnit = product.measurements.type('width').unit %}
+                            {% set widthValue = product.measurements.type('width').value %}
+                        {% else %}
+                            {% set widthUnit = 'mm' %}
+                            {% set widthValue = product.width %}
+                        {% endif %}
+
+
+                        <span class="product-detail-width">
+                            {{ widthValue }} {{ widthUnit }}
+                        </span>
+                    {% endblock %}
+                </div>
+            {% endif %}
+        {% endblock %}
+
+        {# height #}
+        {% block zen_buy_widget_height_container %}
+            {% if theme_config('zen-product-details-height') and product.height %}
+                <div class="product-detail-container product-detail-height-container">
+                    {% block zen_buy_widget_height_label %}
+                        <span class="product-detail-label product-detail-height-label">
+                            {# ... @zenit – using existing Shopware snippets to avoid maintaining additional custom, untranslated snippets. #}
+                            {{ 'component.product.feature.label.height'|trans|sw_sanitize }}
+                        </span>
+                    {% endblock %}
+
+                    {% block zen_buy_widget_height %}
+                        {% if product.measurements.type('height') %}
+                            {% set heightUnit = product.measurements.type('height').unit %}
+                            {% set heightValue = product.measurements.type('height').value %}
+                        {% else %}
+                            {% set heightUnit = 'mm' %}
+                            {% set heightValue = product.height %}
+                        {% endif %}
+
+                        <span class="product-detail-height">
+                            {{ heightValue }} {{ heightUnit }}
+                        </span>
+                    {% endblock %}
+                </div>
+            {% endif %}
+        {% endblock %}
+
+        {# weight #}
+        {% block zen_buy_widget_weight_container %}
+            {% if theme_config('zen-product-details-weight') and product.weight %}
+                <div class="product-detail-container product-detail-weight-container">
+                    {% block zen_buy_widget_weight_label %}
+                        <span class="product-detail-label product-detail-weight-label">
+                            {# ... @zenit – using existing Shopware snippets to avoid maintaining additional custom, untranslated snippets. #}
+                            {{ 'component.product.feature.label.weight'|trans|sw_sanitize }}
+                        </span>
+                    {% endblock %}
+
+                    {% block zen_buy_widget_weight %}
+                        {% if product.measurements.type('weight') %}
+                            {% set weightUnit = product.measurements.type('weight').unit %}
+                            {% set weightValue = product.measurements.type('weight').value %}
+                        {% else %}
+                            {% set weightUnit = 'kg' %}
+                            {% set weightValue = product.weight %}
+                        {% endif %}
+
+                        <span class="product-detail-weight">
+                            {{ weightValue }} {{ weightUnit }}
+                        </span>
+                    {% endblock %}
+                </div>
+            {% endif %}
+        {% endblock %}
+
+        {# custom details #}
+        {% block zen_buy_widget_custom_details %}
+            {% set productCustomFields = zenCustomFields.product ?? product.translated.customFields %} {# ... @zenit - zenCustomFields might be null if a buybox is placed outside a product detail page #}
+            {% set productDetailsCustomFields = config('zenitPlatformHorizon.config.productDetailsCustomFields') %}
+
+            {% if productDetailsCustomFields %}
+                {% set customFieldsNames = zenSearchCustomFieldNames(productDetailsCustomFields, context.context) %}
+            {% endif %}
+
+            {% for key, value in productCustomFields %}
+                {% set hasPlatformCustomFieldName = customFieldsNames[key] is defined %}
+                {% set hasAppCustomFieldName = key in customFieldsNames  %}
+
+                {% if (hasPlatformCustomFieldName or hasAppCustomFieldName) and value %}
+                    <div class="product-detail-container product-detail-custom-detail-container">
+                        {% block zen_buy_widget_custom_detail_label %}
+                            <span class="product-detail-label product-detail-custom-detail-label">
+                                {% set label = 'customFields.' ~ key %}
+                                {{ label|trans|sw_sanitize }}
+                            </span>
+                        {% endblock %}
+
+                        {% block zen_buy_widget_custom_detail %}
+                            <span class="product-detail-custom-detail">
+                                {{ value|raw }}
+                            </span>
+                        {% endblock %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endblock %}
+
+        {# isCloseout #}
+        {% block zen_buy_widget_closeout_container %}
+            {% if theme_config('zen-product-details-closeout') and product.isCloseout %}
+                <div class="product-detail-container product-detail-closeout-container d-flex align-items-end">
+                    {% block zen_buy_widget_closeout %}
+                        <span class="product-detail-custom-closeout">
+                            {{ 'zentheme.detail.isCloseoutLabel'|trans|sw_sanitize }}
+                        </span>
+                    {% endblock %}
+                </div>
+            {% endif %}
+        {% endblock %}
+    </div>
+{% endblock %}
+
+{# shopware-block: a3c2d8071e82c8e3ab8460374859548c46b4e8f0417195178293d9fee67a5c9b@v6.7.16.0 #}
+{% block buy_widget_garan_label_wrapper %}
+    {# ... @zenit - accordion-like GARAN label, toggle button placed before the full label #}
+    <div class="product-detail-garan-label-wrapper" data-garan-label-toggle="true">
+        {# shopware-block: 752c8ffdc6bd7184a518661b733c532dbdd81b826f1e038e19e1a58dae1852b9@v6.7.16.0 #}
+        {% block buy_widget_garan_label_preview %}
+            {{ parent() }}
+        {% endblock %}
+
+        {# shopware-block: d4d6120e4cbc2c90e9c21a825cd3a365ff1d120179259bc5c474fbff20dab1dc@v6.7.16.0 #}
+        {% block buy_widget_garan_label_show_link %}
+            <button type="button"
+                    class="product-detail-garan-label-show-link"
+                    data-garan-label-toggle-trigger="true"
+                    data-garan-label-show-text="{{ 'detail.garanLabelShowLink'|trans|striptags }}"
+                    data-garan-label-hide-text="{{ 'detail.garanLabelHideLink'|trans|striptags }}">
+                <span class="product-detail-garan-label-show-link-text">
+                    {{ 'detail.garanLabelShowLink'|trans|sw_sanitize }}
+                </span>
+                {# ... @zenit - chevron icons instead of expand/collapse #}
+                <span class="product-detail-garan-label-show-link-icon-show">
+                    {% sw_icon 'arrow-medium-down' style { pack: 'solid', size: 'xs' } %}
+                </span>
+                <span class="product-detail-garan-label-show-link-icon-hide d-none">
+                    {% sw_icon 'arrow-medium-up' style { pack: 'solid', size: 'xs' } %}
+                </span>
+            </button>
+        {% endblock %}
+
+        {# shopware-block: 012519df4ac69c77d265efa2d26555d4356512f4771aeb17bdeff9a024342ce6@v6.7.16.0 #}
+        {% block buy_widget_garan_label_full %}
+            {{ parent() }}
+        {% endblock %}
+    </div>
 {% endblock %}

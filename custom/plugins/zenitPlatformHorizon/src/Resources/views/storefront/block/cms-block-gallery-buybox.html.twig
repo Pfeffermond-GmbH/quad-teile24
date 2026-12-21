@@ -1,6 +1,6 @@
 {% sw_extends '@Storefront/storefront/block/cms-block-gallery-buybox.html.twig' %}
 
-{# shopware-block: 56306a53bf932b793958fdb3bfd8ce560e8e1be8f7e34ae0e01c95d4c408b990@v6.6.6.1 #}
+{# shopware-block: fb9d07b3a040857e6e7266bae60b9b84e81d83e65e191bb327c3419719eaef1b@v6.7.13.0 #}
 {% block block_gallery_buybox %}
     {% set galleryWidthConfig = theme_config('zen-product-gallery-slider-width')|default(7) %}
     {% set buyboxWidthConfig = theme_config('zen-product-gallery-slider-width') ? 12 - theme_config('zen-product-gallery-slider-width') : 5 %}
@@ -16,7 +16,7 @@
         {% set columns = 2 %}
     {% endif %}
 
-    {# shopware-block: bce1133930155fde27551a15af40011dfdb8dc0ae519ff601e449b519e4c49a1@v6.6.6.1 #}
+    {# shopware-block: 77ecf8ca922645c314090226d5a26d452b36c0a947e1f6634b2a2b9e06ea6854@v6.7.13.0 #}
     {% block block_gallery_buybox_column_left %}
         {% set element = block.slots.getSlot('left') %}
         {% set config = element.fieldConfig.elements %}
@@ -34,13 +34,12 @@
             {% endif %}
              data-cms-element-id="{{ element.id }}">
             {# ... @zenit - add fallbackImageTitle #}
-            {# shopware-block: bfc384b611f481cce4c325b4620eab1b7f9b54b40b88d4c158048b344fd8a53d@v6.6.6.1 #}
+            {# shopware-block: f19baaeb3df320ddc3bff85a6d5a8a183b8536323bde26305b88ad7c2f3ae0ae@v6.7.13.0 #}
             {% block block_gallery_buybox_column_left_inner %}
                 {% set product = product ?? page.product %}
 
                 {% sw_include '@Storefront/storefront/element/cms-element-' ~ element.type ~ '.html.twig' ignore missing
                     with {
-                    isProduct: config.sliderItems.value == 'product.media' and config.sliderItems.source == 'mapped',
                     startIndexThumbnails: 1,
                     startIndexSlider: 1,
                     fallbackImageTitle: product.translated.name

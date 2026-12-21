@@ -1,0 +1,127 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenMarquee": {
+                "label": "Marquee",
+                "preview": {
+                    "element": "Marquee",
+                    "placeholder": "No text added yet"
+                },
+                "config": {
+                    "tab": {
+                        "content": "Content",
+                        "settings": "Settings"
+                    },
+                    "content": {
+                        "htmlHint": "HTML is allowed inside the texts. Use utility classes for details within a single text, e.g. <em>italic</em> or <span class=\"fw-light\">light</span>.",
+                        "headline": {
+                            "item": "Text",
+                            "separator": "Separator"
+                        },
+                        "label": {
+                            "icon": "Icon",
+                            "text": "Text",
+                            "textHelpText": "HTML is allowed. Use Bootstrap utility classes such as fst-italic, fw-light or text-uppercase to highlight parts of the text.",
+                            "newTab": "Open in new tab",
+                            "addItem": "Add text",
+                            "removeItem": "Remove text",
+                            "moveUp": "Move up",
+                            "moveDown": "Move down",
+                            "separator": "Separator",
+                            "separatorHelpText": "Rendered between the texts. Leave empty if no separator is wanted."
+                        },
+                        "placeholder": {
+                            "text": "Text inside the marquee",
+                            "separator": "e.g. — or •"
+                        },
+                        "options": {
+                            "none": "None"
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "band": "Band",
+                            "colors": "Colours",
+                            "typography": "Typography",
+                            "border": "Border",
+                            "fade": "Soft edges",
+                            "backBand": "Back band",
+                            "customClasses": "Custom classes"
+                        },
+                        "label": {
+                            "direction": "Direction",
+                            "speed": "Speed",
+                            "speedHelpText": "Pixels per second. The speed stays the same regardless of the number and length of the texts.",
+                            "angle": "Angle",
+                            "angleHelpText": "Tilt of the band in degrees, e.g. -4 for a slight upward tilt.",
+                            "itemSpacing": "Spacing between texts",
+                            "bandPadding": "Padding",
+                            "bandPaddingHelpText": "Top and bottom padding and therefore the height of the band.",
+                            "verticalAlign": "Vertical alignment",
+                            "verticalAlignHelpText": "Only takes effect when the element sits next to a taller element, for example in a grid layout.",
+                            "pauseOnHover": "Pause on hover",
+                            "backgroundColor": "Background colour",
+                            "textColor": "Text colour",
+                            "iconColor": "Icon colour",
+                            "fontFamily": "Font family",
+                            "fontWeight": "Font weight",
+                            "fontSize": "Font size",
+                            "fontSizeHelpText": "Maximum font size. It scales down automatically on narrow viewports.",
+                            "letterSpacing": "Letter spacing",
+                            "textTransform": "Text transform",
+                            "textStyle": "Text style",
+                            "outlineWidth": "Outline width",
+                            "border": "Border top and bottom",
+                            "borderHelpText": "Draws a line above and below the band.",
+                            "borderWidth": "Border width",
+                            "borderColor": "Border colour",
+                            "fadeEdges": "Soft edges",
+                            "fadeEdgesHelpText": "Fades the text out on the left and right instead of cutting it off hard.",
+                            "fadeWidth": "Width of the soft edge",
+                            "backBand": "Show back band",
+                            "backBandHelpText": "Renders the same marquee a second time behind the front band, as if the band was wrapped around an object.",
+                            "backDirection": "Direction of back band",
+                            "backSpeed": "Speed of back band",
+                            "backAngle": "Angle of back band",
+                            "backAngleHelpText": "For the crossing effect choose an angle with the opposite sign of the front band.",
+                            "backOffset": "Offset of back band",
+                            "backOffsetHelpText": "Vertical offset against the front band, negative values make the bands overlap.",
+                            "backBackgroundColor": "Background colour of back band",
+                            "backTextColor": "Text colour of back band",
+                            "backOpacity": "Opacity of back band",
+                            "customClasses": "CSS classes",
+                            "customClassesHelpText": "Multiple classes can be added separated by a space. No dots in front of the class names."
+                        },
+                        "placeholder": {
+                            "customClasses": ""
+                        },
+                        "options": {
+                            "directionLeft": "To the left",
+                            "directionRight": "To the right",
+                            "verticalAlignTop": "Top",
+                            "verticalAlignCenter": "Center",
+                            "verticalAlignBottom": "Bottom",
+                            "fontFamilyBase": "Body font",
+                            "fontFamilyHeadline": "Headline font",
+                            "fw100": "Thin - 100",
+                            "fw200": "Extra Light - 200",
+                            "fw300": "Light - 300",
+                            "fw400": "Regular - 400",
+                            "fw500": "Medium - 500",
+                            "fw600": "Semi-bold - 600",
+                            "fw700": "Bold - 700",
+                            "fw800": "Extra Bold - 800",
+                            "fw900": "Black - 900",
+                            "textTransformNone": "Unchanged",
+                            "textTransformUppercase": "Uppercase",
+                            "textTransformLowercase": "Lowercase",
+                            "textTransformCapitalize": "Capitalize",
+                            "textStyleFill": "Filled",
+                            "textStyleOutline": "Outline"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

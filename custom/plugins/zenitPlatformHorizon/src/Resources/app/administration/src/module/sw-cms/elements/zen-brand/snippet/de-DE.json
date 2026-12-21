@@ -1,0 +1,95 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenBrand": {
+                "label": "Marken",
+                "config": {
+                    "tab": {
+                        "content": "Inhalt",
+                        "settings": "Einstellungen"
+                    },
+                    "content": {
+                        "headline": {
+                            "manufacturers": "Hersteller"
+                        },
+                        "label": {
+                            "title": "Titel",
+                            "titleHelpText": "Optionaler Titel über dem Slider, wie beim Produkt-Slider. Bleibt das Feld leer, wird kein Titel angezeigt.",
+                            "selectionMode": "Auswahl",
+                            "selectionModeHelpText": "<b>Manuell auswählen</b><br>Nur die gewählten Hersteller in der festgelegten Reihenfolge.<br><br><b>Alle Hersteller</b><br>Alle Hersteller alphabetisch sortiert, begrenzt auf die Höchstanzahl.",
+                            "manufacturers": "Hersteller wählen",
+                            "manufacturersHelpText": "Neu gewählte Hersteller werden am Ende angehängt. Die Reihenfolge lässt sich in der Liste darunter ändern.",
+                            "moveUp": "Nach oben verschieben",
+                            "moveDown": "Nach unten verschieben",
+                            "removeItem": "Hersteller entfernen",
+                            "limit": "Höchstanzahl",
+                            "limitHelpText": "Maximale Anzahl an Herstellern im Slider (1 bis 100).",
+                            "onlyWithLogo": "Nur Hersteller mit Logo",
+                            "onlyWithLogoHelpText": "Hersteller ohne zugewiesenes Logo werden nicht angezeigt.",
+                            "titleTag": "HTML-Tag"
+                        },
+                        "options": {
+                            "selectionManual": "Manuell auswählen",
+                            "selectionAll": "Alle Hersteller"
+                        },
+                        "placeholder": {
+                            "manufacturers": "Hersteller suchen ..."
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "navigation": "Navigation",
+                            "autoplay": "Automatisch weiterlaufen",
+                            "viewports": "Hersteller pro Viewport",
+                            "logo": "Logo",
+                            "link": "Verlinkung",
+                            "tile": "Kachel",
+                            "elementAlignment": "Element-Ausrichtung",
+                            "customClasses": "Benutzerdefinierte Klassen"
+                        },
+                        "label": {
+                            "navigationArrows": "Navigationspfeile",
+                            "gutter": "Abstand (in px)",
+                            "gutterHelpText": "Abstand zwischen den Herstellern (in px).",
+                            "rotate": "Automatisch weiterlaufen",
+                            "rotateHelpText": "Der Slider läuft automatisch und endlos weiter. Bei Mouse-Over pausiert er.",
+                            "autoplayTimeout": "Intervall (ms)",
+                            "autoplayTimeoutHelpText": "Zeit zwischen zwei Schritten in Millisekunden.",
+                            "speed": "Geschwindigkeit (ms)",
+                            "speedHelpText": "Dauer der Bewegung in Millisekunden.",
+                            "viewportsHelpText": "Lege je Bildschirmgröße fest, wie viele Hersteller gleichzeitig sichtbar sind (1 bis 12). Ohne Slider werden die Hersteller dort als Raster dargestellt.",
+                            "navigationDots": "Punkte-Navigation",
+                            "navigationDotsHelpText": "Zeigt Punkte unter dem Slider, über die sich die Positionen direkt ansteuern lassen. Aussehen und Stil kommen aus den Theme-Einstellungen der Slider.",
+                            "logoHeight": "Logo-Höhe",
+                            "logoHeightHelpText": "Alle Logos werden in eine Fläche dieser Höhe proportional eingepasst und zentriert, z. B. 60px.",
+                            "showName": "Name unter dem Logo",
+                            "showNameHelpText": "Zeigt den Herstellernamen unter dem Logo an.",
+                            "linkType": "Verlinkung",
+                            "linkTypeHelpText": "<b>Hersteller-URL</b><br>Verlinkt auf die Website, die in den Herstellerstammdaten unter \"Link\" hinterlegt ist. Hersteller ohne URL werden nicht verlinkt.",
+                            "newTab": "In neuem Tab öffnen",
+                            "customTile": "Kachel um die Logos",
+                            "customTileHelpText": "Wenn aktiv, wird jedes Logo in einer Kachel mit Hintergrund, Rahmen und Innenabstand dargestellt. Wenn inaktiv, werden die Logos frei dargestellt.",
+                            "tileBackgroundColor": "Hintergrund",
+                            "tileBorderColor": "Rahmenfarbe",
+                            "tileBorderWidth": "Rahmenbreite",
+                            "tileBorderRadius": "Abgerundete Ecken",
+                            "tilePadding": "Innenabstand",
+                            "tilePaddingHelpText": "CSS-Wert, z. B. 16px oder 12px 20px.",
+                            "verticalAlign": "Vertikale Ausrichtung",
+                            "verticalAlignHelpText": "Steht der Slider neben einem höheren Element, kann er vertikal ausgerichtet werden.",
+                            "customClasses": "CSS-Klassen",
+                            "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen."
+                        },
+                        "options": {
+                            "navigationNone": "Keine",
+                            "navigationInside": "Innen",
+                            "navigationOutside": "Außen",
+                            "linkNone": "Keine Verlinkung",
+                            "linkUrl": "Hersteller-URL"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

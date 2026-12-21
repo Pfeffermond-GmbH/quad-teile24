@@ -58,12 +58,15 @@ class ParcelManagementApiClientFactory
             'headers' => [
                 'X-EKP' => $customerNumber,
             ],
-            'allow_redirects' => true,
+            'allow_redirects' => false,
         ]);
 
         return new RestApiClient($restClient);
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     protected function createRestClient(array $config): Client
     {
         return new Client($config);

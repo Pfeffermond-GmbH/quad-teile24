@@ -1,0 +1,51 @@
+{% block zen_preview_tile %}
+<span
+    class="zen-preview-tile"
+    :class="{ 'is-selected': selected, 'is-scrollable': scrollable, 'is-bare': bare, 'is-manual': manual, 'is-hinting': isHinting }"
+    @mouseenter="onMouseEnter"
+    @mousemove="moveIndicator"
+    @mouseleave="onMouseLeave"
+>
+    {% block zen_preview_tile_image %}
+    <span
+        ref="scroller"
+        class="zen-preview-tile__scroller"
+        @scroll.passive="onScroll"
+    >
+        <img
+            class="zen-preview-tile__image"
+            :src="src"
+            :alt="alt"
+            draggable="false"
+        />
+    </span>
+    {% endblock %}
+
+    {% block zen_preview_tile_check %}
+    <span
+        class="zen-preview-tile__check"
+        aria-hidden="true"
+    >
+        <mt-icon name="regular-checkmark-xs" size="12" />
+    </span>
+    {% endblock %}
+
+    {% block zen_preview_tile_indicator %}
+    <span
+        v-if="manual"
+        ref="indicator"
+        class="zen-preview-tile__indicator"
+        aria-hidden="true"
+    >
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="2.5" width="10" height="19" rx="5"/>
+            <path class="zen-preview-tile__wheel" d="M12 7v3"/>
+        </svg>
+    </span>
+    {% endblock %}
+
+    {% block zen_preview_tile_overlay %}
+    <slot></slot>
+    {% endblock %}
+</span>
+{% endblock %}

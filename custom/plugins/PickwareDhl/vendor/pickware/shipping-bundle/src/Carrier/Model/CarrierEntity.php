@@ -16,6 +16,9 @@ use Pickware\ShippingBundle\ParcelPacking\ParcelPackingConfiguration;
 use Shopware\Core\Content\MailTemplate\Aggregate\MailTemplateType\MailTemplateTypeEntity;
 use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 
+/**
+ * @phpstan-type ConfigOptions array{elements?: list<array<string, mixed>>}
+ */
 class CarrierEntity extends Entity
 {
     protected string $technicalName;
@@ -23,20 +26,47 @@ class CarrierEntity extends Entity
     protected string $abbreviation;
     protected string $configDomain;
     protected int $batchSize;
+
+    /** @var list<string>|null */
     protected ?array $capabilities;
+
+    protected ?int $maxCustomerReferenceLength;
+
+    /** @var list<string>|null */
+    protected ?array $transmittableOrderDocumentTypeTechnicalNames;
+
     protected bool $active;
+
+    /** @var array<string, mixed> */
     protected array $shipmentConfigDefaultValues;
+
+    /** @var ConfigOptions */
     protected array $shipmentConfigOptions;
+
+    /** @var array<string, mixed> */
     protected array $storefrontConfigDefaultValues;
+
+    /** @var ConfigOptions */
     protected array $storefrontConfigOptions;
+
+    /** @var array<string, mixed> */
     protected array $returnShipmentConfigDefaultValues;
+
+    /** @var ConfigOptions */
     protected array $returnShipmentConfigOptions;
+
     protected ParcelPackingConfiguration $defaultParcelPackingConfiguration;
     protected ?MailTemplateTypeEntity $returnLabelMailTemplateType = null;
     protected ?string $returnLabelMailTemplateTypeTechnicalName;
     protected bool $supportsSenderAddressForShipments;
+    protected bool $supportsReceiverAddressForShipments;
     protected bool $supportsReceiverAddressForReturnShipments;
     protected bool $supportsImporterOfRecordsAddress;
+
+    /**
+     * @var array<string, mixed>|null
+     */
+    protected ?array $configurationDescription = null;
 
     public function getTechnicalName(): string
     {
@@ -89,61 +119,97 @@ class CarrierEntity extends Entity
         $this->batchSize = $batchSize;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getShipmentConfigDefaultValues(): array
     {
         return $this->shipmentConfigDefaultValues;
     }
 
+    /**
+     * @param array<string, mixed> $configDefaultValues
+     */
     public function setShipmentConfigDefaultValues(array $configDefaultValues): void
     {
         $this->shipmentConfigDefaultValues = $configDefaultValues;
     }
 
+    /**
+     * @return ConfigOptions
+     */
     public function getShipmentConfigOptions(): array
     {
         return $this->shipmentConfigOptions;
     }
 
+    /**
+     * @param ConfigOptions $configOptions
+     */
     public function setShipmentConfigOptions(array $configOptions): void
     {
         $this->shipmentConfigOptions = $configOptions;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getStorefrontConfigDefaultValues(): array
     {
         return $this->storefrontConfigDefaultValues;
     }
 
+    /**
+     * @param array<string, mixed> $configDefaultValues
+     */
     public function setStorefrontConfigDefaultValues(array $configDefaultValues): void
     {
         $this->storefrontConfigDefaultValues = $configDefaultValues;
     }
 
+    /**
+     * @return ConfigOptions
+     */
     public function getStorefrontConfigOptions(): array
     {
         return $this->storefrontConfigOptions;
     }
 
+    /**
+     * @param ConfigOptions $configOptions
+     */
     public function setStorefrontConfigOptions(array $configOptions): void
     {
         $this->storefrontConfigOptions = $configOptions;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getReturnShipmentConfigDefaultValues(): array
     {
         return $this->returnShipmentConfigDefaultValues;
     }
 
+    /**
+     * @param array<string, mixed> $configDefaultValues
+     */
     public function setReturnShipmentConfigDefaultValues(array $configDefaultValues): void
     {
         $this->returnShipmentConfigDefaultValues = $configDefaultValues;
     }
 
+    /**
+     * @return ConfigOptions
+     */
     public function getReturnShipmentConfigOptions(): array
     {
         return $this->returnShipmentConfigOptions;
     }
 
+    /**
+     * @param ConfigOptions $configOptions
+     */
     public function setReturnShipmentConfigOptions(array $configOptions): void
     {
         $this->returnShipmentConfigOptions = $configOptions;
@@ -160,14 +226,47 @@ class CarrierEntity extends Entity
         $this->defaultParcelPackingConfiguration = $defaultParcelPackingConfiguration;
     }
 
+    /**
+     * @return list<string>|null
+     */
     public function getCapabilities(): ?array
     {
         return $this->capabilities;
     }
 
+    /**
+     * @param list<string>|null $capabilities
+     */
     public function setCapabilities(?array $capabilities): void
     {
         $this->capabilities = $capabilities;
+    }
+
+    /**
+     * @return list<string>|null
+     */
+    public function getTransmittableOrderDocumentTypeTechnicalNames(): ?array
+    {
+        return $this->transmittableOrderDocumentTypeTechnicalNames;
+    }
+
+    /**
+     * @param list<string>|null $transmittableOrderDocumentTypeTechnicalNames
+     */
+    public function setTransmittableOrderDocumentTypeTechnicalNames(
+        ?array $transmittableOrderDocumentTypeTechnicalNames,
+    ): void {
+        $this->transmittableOrderDocumentTypeTechnicalNames = $transmittableOrderDocumentTypeTechnicalNames;
+    }
+
+    public function getMaxCustomerReferenceLength(): ?int
+    {
+        return $this->maxCustomerReferenceLength;
+    }
+
+    public function setMaxCustomerReferenceLength(?int $maxCustomerReferenceLength): void
+    {
+        $this->maxCustomerReferenceLength = $maxCustomerReferenceLength;
     }
 
     public function isActive(): bool
@@ -223,6 +322,16 @@ class CarrierEntity extends Entity
         $this->supportsSenderAddressForShipments = $supportsSenderAddressForShipments;
     }
 
+    public function getSupportsReceiverAddressForShipments(): bool
+    {
+        return $this->supportsReceiverAddressForShipments;
+    }
+
+    public function setSupportsReceiverAddressForShipments(bool $supportsReceiverAddressForShipments): void
+    {
+        $this->supportsReceiverAddressForShipments = $supportsReceiverAddressForShipments;
+    }
+
     public function getSupportsReceiverAddressForReturnShipments(): bool
     {
         return $this->supportsReceiverAddressForReturnShipments;
@@ -241,5 +350,21 @@ class CarrierEntity extends Entity
     public function setSupportsImporterOfRecordsAddress(bool $supportsImporterOfRecordsAddress): void
     {
         $this->supportsImporterOfRecordsAddress = $supportsImporterOfRecordsAddress;
+    }
+
+    /**
+     * @return array<string, mixed>|null
+     */
+    public function getConfigurationDescription(): ?array
+    {
+        return $this->configurationDescription;
+    }
+
+    /**
+     * @param array<string, mixed>|null $configurationDescription
+     */
+    public function setConfigurationDescription(?array $configurationDescription): void
+    {
+        $this->configurationDescription = $configurationDescription;
     }
 }

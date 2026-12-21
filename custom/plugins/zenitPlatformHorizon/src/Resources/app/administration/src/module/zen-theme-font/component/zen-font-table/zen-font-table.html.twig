@@ -1,0 +1,70 @@
+{% block zen_font_table %}
+<div class="zen-font-table">
+    {% block zen_font_table_grid %}
+    <sw-data-grid
+        class="zen-font-table__grid"
+        :data-source="rows"
+        :columns="fontColumns"
+        sort-by="name"
+        :sort-direction="sortDirection"
+        :allow-column-edit="false"
+        :allow-inline-edit="false"
+        :show-selection="false"
+        :show-settings="false"
+        :is-loading="isLoading"
+        :full-page="false"
+        @column-sort="onSortColumn"
+    >
+        <template #column-name="{ item }">
+            <router-link
+                v-if="item.folder"
+                :to="{ name: 'zen.theme.horizon.font.detail', params: { id: item.id } }"
+            >
+                {{ item.name }}
+            </router-link>
+            <template v-else>
+                {{ item.name }}
+            </template>
+        </template>
+
+        <template #column-preview="{ item }">
+            <span
+                class="zen-font-table__preview"
+                :style="getPreviewStyle(item)"
+            >
+                {{ $t('zen-theme-horizon-font.general.previewShort') }}
+            </span>
+        </template>
+
+        <template #column-files="{ item }">
+            <template v-if="!item.folder">
+                {{ $t('zen-theme-horizon-font.list.textThemeFont') }}
+            </template>
+            <template v-else-if="isSystemFont(item)">
+                {{ $t('zen-theme-horizon-font.list.textSystem') }}
+            </template>
+            <template v-else>
+                {{ item.folder.media ? item.folder.media.length : 0 }}
+            </template>
+        </template>
+
+        <template #actions="{ item }">
+            <sw-context-menu-item
+                :disabled="!item.folder || undefined"
+                :router-link="item.folder ? { name: 'zen.theme.horizon.font.detail', params: { id: item.id } } : undefined"
+            >
+                {{ $t('global.default.edit') }}
+            </sw-context-menu-item>
+
+            <sw-context-menu-item
+                variant="danger"
+                :disabled="!item.folder || !acl.can('media.deleter') || undefined"
+                @click="item.folder && $emit('delete', item.folder)"
+            >
+                {{ $t('global.default.delete') }}
+            </sw-context-menu-item>
+        </template>
+    </sw-data-grid>
+    {% endblock %}
+</div>
+{% endblock %}

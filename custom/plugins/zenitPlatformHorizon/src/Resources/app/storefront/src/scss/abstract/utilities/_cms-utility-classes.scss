@@ -34,6 +34,17 @@
 // cms blocks
 
 // cms elements
+$zen-cms-element-shadows: (
+    sm: ($zen-box-shadow-sm, $zen-box-shadow-hover-sm),
+    md: ($zen-box-shadow-md, $zen-box-shadow-hover-md),
+    lg: ($zen-box-shadow-lg, $zen-box-shadow-hover-lg),
+    smooth-sm: ($zen-box-shadow-smooth-sm, $zen-box-shadow-hover-sm),
+    smooth-md: ($zen-box-shadow-smooth-md, $zen-box-shadow-hover-md),
+    smooth-lg: ($zen-box-shadow-smooth-lg, $zen-box-shadow-hover-lg),
+    long: ($zen-box-shadow-long, $zen-box-shadow-hover-lg),
+);
+
+// the shadows only grow on hovering the link of a linked element
 [class*="cms-element-"]:not(.cms-element-zen-image-slider) {
     &[class*="cms-element-shadow"] {
         .cms-element-inner {
@@ -41,87 +52,16 @@
         }
     }
 
-    &.cms-element-shadow {
-        &-sm {
+    @each $key, $shadows in $zen-cms-element-shadows {
+        &.cms-element-shadow-#{$key} {
             .cms-element-inner {
-                box-shadow: $zen-box-shadow-sm;
+                box-shadow: nth($shadows, 1);
             }
 
-            &:hover {
+            &:has(.cms-teaser-media-link:hover),
+            &:has(.cms-text-banner-media-link:hover) {
                 .cms-element-inner {
-                    box-shadow: $zen-box-shadow-hover-sm;
-                }
-            }
-        }
-
-        &-md {
-            .cms-element-inner {
-                box-shadow: $zen-box-shadow-md;
-            }
-
-            &:hover {
-                .cms-element-inner {
-                    box-shadow: $zen-box-shadow-hover-md;
-                }
-            }
-        }
-
-        &-lg {
-            .cms-element-inner {
-                box-shadow: $zen-box-shadow-lg;
-            }
-
-            &:hover {
-                .cms-element-inner {
-                    box-shadow: $zen-box-shadow-hover-lg;
-                }
-            }
-        }
-
-        &-smooth-sm {
-            .cms-element-inner {
-                box-shadow: $zen-box-shadow-smooth-sm;
-            }
-
-            &:hover {
-                .cms-element-inner {
-                    box-shadow: $zen-box-shadow-hover-sm;
-                }
-            }
-        }
-
-        &-smooth-md {
-            .cms-element-inner {
-                box-shadow: $zen-box-shadow-smooth-md;
-            }
-
-            &:hover {
-                .cms-element-inner {
-                    box-shadow: $zen-box-shadow-hover-md;
-                }
-            }
-        }
-
-        &-smooth-lg {
-            .cms-element-inner {
-                box-shadow: $zen-box-shadow-smooth-lg;
-            }
-
-            &:hover {
-                .cms-element-inner {
-                    box-shadow: $zen-box-shadow-hover-lg;
-                }
-            }
-        }
-
-        &-long {
-            .cms-element-inner {
-                box-shadow: $zen-box-shadow-long;
-            }
-
-            &:hover {
-                .cms-element-inner {
-                    box-shadow: $zen-box-shadow-hover-lg;
+                    box-shadow: nth($shadows, 2);
                 }
             }
         }
@@ -141,60 +81,12 @@
         transition: all .2s ease-in;
     }
 
-    &.cms-element-shadow {
-        &-sm {
-            box-shadow: $zen-box-shadow-sm;
+    @each $key, $shadows in $zen-cms-element-shadows {
+        &.cms-element-shadow-#{$key} {
+            box-shadow: nth($shadows, 1);
 
-            &:hover {
-                box-shadow: $zen-box-shadow-hover-sm;
-            }
-        }
-
-        &-md {
-            box-shadow: $zen-box-shadow-md;
-
-            &:hover {
-                box-shadow: $zen-box-shadow-hover-md;
-            }
-        }
-
-        &-lg {
-            box-shadow: $zen-box-shadow-lg;
-
-            &:hover {
-                box-shadow: $zen-box-shadow-hover-lg;
-            }
-        }
-
-        &-smooth-sm {
-            box-shadow: $zen-box-shadow-smooth-sm;
-
-            &:hover {
-                box-shadow: $zen-box-shadow-hover-sm;
-            }
-        }
-
-        &-smooth-md {
-            box-shadow: $zen-box-shadow-smooth-md;
-
-            &:hover {
-                box-shadow: $zen-box-shadow-hover-md;
-            }
-        }
-
-        &-smooth-lg {
-            box-shadow: $zen-box-shadow-smooth-lg;
-
-            &:hover {
-                box-shadow: $zen-box-shadow-hover-lg;
-            }
-        }
-
-        &-long {
-            box-shadow: $zen-box-shadow-long;
-
-            &:hover {
-                box-shadow: $zen-box-shadow-hover-lg;
+            &:has(.image-slider-link:hover) {
+                box-shadow: nth($shadows, 2);
             }
         }
     }
@@ -204,6 +96,28 @@
 
         &:hover {
             transform: scale(0.98);
+        }
+    }
+}
+
+// combined with the grow shadow of the category listing box
+.cms-element-zen-category-listing {
+    // the slider only has to cut off its slides on the left and right, the shadow
+    // stays visible below, which only works with overflow: clip
+    &[class*="cms-element-shadow-"] .category-listing-slider {
+        @supports (overflow: clip) {
+            overflow-x: clip;
+            overflow-y: visible;
+        }
+    }
+
+    @each $key, $shadows in $zen-cms-element-shadows {
+        &.cms-element-shadow-#{$key} .category-listing-box {
+            box-shadow: 0 0 0 0 var(--#{$zen-prefix}cms-box-box-shadow-color, transparent), nth($shadows, 1);
+
+            &:has(.category-listing-link:hover) {
+                box-shadow: 0 0 0 var(--#{$zen-prefix}grow-shadow-spread) var(--#{$zen-prefix}cms-box-box-shadow-color, transparent), nth($shadows, 2);
+            }
         }
     }
 }

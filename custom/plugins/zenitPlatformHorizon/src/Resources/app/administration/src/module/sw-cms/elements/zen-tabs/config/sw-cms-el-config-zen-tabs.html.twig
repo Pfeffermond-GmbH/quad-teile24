@@ -1,0 +1,218 @@
+{% block sw_cms_element_zen_tabs_config %}
+    <div class="sw-cms-el-config-zen-tabs">
+        {% block sw_cms_element_zen_tabs_config_tabs %}
+            <mt-tabs
+                position-identifier="sw-cms-element-config-zen-tabs"
+                class="sw-cms-el-config-zen-tabs__tabs"
+                :items="tabItems"
+                :default-item="defaultTabItem"
+                @new-item-active="setActiveTabItem"
+            />
+
+            {% block sw_cms_element_zen_tabs_config_content %}
+                <sw-container
+                    v-if="activeTabItem === 'content'"
+                    class="sw-cms-el-config-zen-tabs__tab-content zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_tabs_config_content_hint %}
+                        <p class="sw-cms-el-config-zen-tabs__hint">
+                            <mt-icon
+                                name="regular-info-circle"
+                                size="12px"
+                            />
+                            {{ $t('sw-cms.elements.zenTabs.config.content.hint') }}
+                        </p>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_tabs_config_content_language_hint %}
+                        <mt-banner
+                            v-if="!isLayoutEditor"
+                            variant="info"
+                            class="sw-cms-el-config-zen-tabs__language-hint"
+                        >
+                            {{ $t('sw-cms.elements.zenTabs.config.content.layoutHint') }}
+                        </mt-banner>
+
+                        <mt-banner
+                            v-else-if="!canEditStructure"
+                            variant="info"
+                            class="sw-cms-el-config-zen-tabs__language-hint"
+                        >
+                            {{ $t('sw-cms.elements.zenTabs.config.content.languageHint') }}
+                        </mt-banner>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_tabs_config_content_items %}
+                        <div
+                            v-for="(tab, index) in tabs"
+                            :key="tab.id"
+                            class="sw-cms-el-config-zen-tabs__item"
+                            :class="{ 'is--open': isTabOpen(tab) }"
+                        >
+                            {% block sw_cms_element_zen_tabs_config_content_item_header %}
+                                <div class="sw-cms-el-config-zen-tabs__item-header">
+                                    <button
+                                        type="button"
+                                        class="sw-cms-el-config-zen-tabs__item-toggle"
+                                        :aria-expanded="isTabOpen(tab) ? 'true' : 'false'"
+                                        @click="onToggleTab(tab)"
+                                    >
+                                        <mt-icon
+                                            class="sw-cms-el-config-zen-tabs__item-toggle-icon"
+                                            name="regular-chevron-right-xs"
+                                            size="12px"
+                                        />
+                                        <span class="sw-cms-el-config-zen-tabs__item-number">{{ index + 1 }}</span>
+                                        <span
+                                            class="sw-cms-el-config-zen-tabs__item-summary"
+                                            :class="{ 'is--empty': !getTitle(tab) }"
+                                        >
+                                            {{ getTitle(tab) || $t('sw-cms.elements.zenTabs.placeholder.untitled') }}
+                                        </span>
+                                        <span class="sw-cms-el-config-zen-tabs__item-count">
+                                            {{ $tc('sw-cms.elements.zenTabs.config.content.rowCount', tab.rows.length, { count: tab.rows.length }) }}
+                                        </span>
+                                    </button>
+
+                                    <div class="sw-cms-el-config-zen-tabs__item-actions">
+                                        <mt-button
+                                            variant="secondary"
+                                            size="small"
+                                            square
+                                            :disabled="!canEditStructure || index === 0"
+                                            :aria-label="$t('sw-cms.elements.zenTabs.config.content.label.moveUp')"
+                                            v-tooltip="{ message: $t('sw-cms.elements.zenTabs.config.content.label.moveUp') }"
+                                            @click="onMoveTab(index, -1)"
+                                        >
+                                            <mt-icon name="regular-chevron-up" size="12px"/>
+                                        </mt-button>
+
+                                        <mt-button
+                                            variant="secondary"
+                                            size="small"
+                                            square
+                                            :disabled="!canEditStructure || index === tabs.length - 1"
+                                            :aria-label="$t('sw-cms.elements.zenTabs.config.content.label.moveDown')"
+                                            v-tooltip="{ message: $t('sw-cms.elements.zenTabs.config.content.label.moveDown') }"
+                                            @click="onMoveTab(index, 1)"
+                                        >
+                                            <mt-icon name="regular-chevron-down" size="12px"/>
+                                        </mt-button>
+
+                                        <mt-button
+                                            variant="critical"
+                                            size="small"
+                                            square
+                                            :disabled="!canEditStructure || tabs.length <= 1"
+                                            :aria-label="$t('sw-cms.elements.zenTabs.config.content.label.removeTab')"
+                                            v-tooltip="{ message: $t('sw-cms.elements.zenTabs.config.content.label.removeTab') }"
+                                            @click="onRemoveTab(index)"
+                                        >
+                                            <mt-icon name="regular-trash" size="12px"/>
+                                        </mt-button>
+                                    </div>
+                                </div>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_tabs_config_content_item_body %}
+                                <div
+                                    v-if="isTabOpen(tab)"
+                                    class="sw-cms-el-config-zen-tabs__item-body"
+                                >
+                                    <mt-text-field
+                                        :model-value="getTitle(tab)"
+                                        :label="$t('sw-cms.elements.zenTabs.config.content.label.title')"
+                                        :placeholder="$t('sw-cms.elements.zenTabs.config.content.placeholder.title')"
+                                        @update:model-value="onChangeTitle(tab, $event)"
+                                    />
+                                </div>
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_tabs_config_content_add %}
+                        <mt-button
+                            variant="secondary"
+                            size="small"
+                            class="sw-cms-el-config-zen-tabs__add"
+                            :disabled="!canEditStructure || tabs.length >= maxTabs"
+                            @click="onAddTab"
+                        >
+                            <template #iconFront>
+                                <mt-icon name="regular-plus" size="12px"/>
+                            </template>
+
+                            {{ $t('sw-cms.elements.zenTabs.config.content.label.addTab') }}
+                        </mt-button>
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_tabs_config_basic_settings %}
+                <sw-container
+                    v-if="activeTabItem === 'basicSettings'"
+                    class="sw-cms-el-config-zen-tabs__tab-basic-settings zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_tabs_config_settings_hint %}
+                        <mt-banner
+                            v-if="!canEditStructure"
+                            variant="info"
+                            class="sw-cms-el-config-zen-tabs__language-hint"
+                        >
+                            {{ $t(isLayoutEditor
+                                ? 'sw-cms.elements.zenTabs.config.settings.languageHint'
+                                : 'sw-cms.elements.zenTabs.config.settings.layoutHint') }}
+                        </mt-banner>
+                    {% endblock %}
+                    <div class="sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_tabs_config_settings_style %}
+                            <mt-select
+                                :model-value="settings.tabStyle"
+                                :label="$t('sw-cms.elements.zenTabs.config.settings.label.tabStyle')"
+                                :options="tabStyleOptions"
+                                :disabled="!canEditStructure"
+                                hideClearableButton
+                                @update:model-value="onChangeSetting('tabStyle', $event)"
+                            />
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_tabs_config_settings_align %}
+                            <mt-select
+                                :model-value="settings.tabAlign"
+                                :label="$t('sw-cms.elements.zenTabs.config.settings.label.tabAlign')"
+                                :options="tabAlignOptions"
+                                :disabled="!canEditStructure"
+                                hideClearableButton
+                                @update:model-value="onChangeSetting('tabAlign', $event)"
+                            />
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_tabs_config_settings_css_classes %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenTabs.config.settings.headline.customClasses') }}</h3>
+
+                        <mt-text-field
+                            :model-value="settings.customClasses"
+                            :label="$t('sw-cms.elements.zenTabs.config.settings.label.customClasses')"
+                            :help-text="$t('sw-cms.elements.zenTabs.config.settings.label.customClassesHelpText')"
+                            :disabled="!canEditStructure"
+                            @update:model-value="onChangeSetting('customClasses', $event)"
+                        />
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+        {% endblock %}
+
+        {% block sw_cms_element_zen_tabs_config_confirm %}
+            <sw-confirm-modal
+                v-if="zenPendingRemoval"
+                type="delete"
+                :title="$t('sw-cms.zenGrid.confirm.title')"
+                :text="zenPendingRemoval.message"
+                @confirm="onConfirmSlotRemoval"
+                @cancel="onCancelSlotRemoval"
+                @close="onCancelSlotRemoval"
+            />
+        {% endblock %}
+    </div>
+{% endblock %}

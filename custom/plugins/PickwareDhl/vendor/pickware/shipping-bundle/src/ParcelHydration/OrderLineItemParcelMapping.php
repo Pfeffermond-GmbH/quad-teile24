@@ -13,7 +13,9 @@ namespace Pickware\ShippingBundle\ParcelHydration;
 
 use Pickware\ShippingBundle\Parcel\ParcelItem;
 use Shopware\Core\Checkout\Order\Aggregate\OrderLineItem\OrderLineItemEntity;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
+#[Exclude]
 class OrderLineItemParcelMapping
 {
     public function __construct(

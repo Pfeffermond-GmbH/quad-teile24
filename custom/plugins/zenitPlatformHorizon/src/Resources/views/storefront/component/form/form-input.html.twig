@@ -1,0 +1,9 @@
+{% sw_extends "@Storefront/storefront/component/form/form-input.html.twig" %}
+
+{# shopware-block: 641e0a8d1a890c2f95a4b4f4007af52d14fe359e538b25836880ec461e76e6dc@v6.7.10.0 #}
+{% block component_form_input_input %}
+    {# ... @zenit - we need a placeholder to control the floating label via css #}
+    {% set placeholder = placeholder|default(' ') %}
+
+    {{ parent() }}
+{% endblock %}

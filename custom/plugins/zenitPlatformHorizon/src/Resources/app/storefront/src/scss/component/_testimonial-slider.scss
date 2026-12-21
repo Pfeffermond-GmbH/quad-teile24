@@ -1,0 +1,153 @@
+/*
+Testimonial slider
+==============================================
+Styles for the testimonial cms element slider,
+based on "base-slider" component and "tiny-slider" (https://github.com/ganlanyuan/tiny-slider)
+*/
+
+.testimonial-slider {
+    // the gutter around the slider keeps the cards from being cut off
+    margin: calc(var(--#{$prefix}gutter-x) * -1);
+    padding: var(--#{$prefix}gutter-x);
+
+    .tns-slider {
+        display: flex;
+    }
+
+    // items per viewport, as slider or as grid
+    $viewports: xs, sm, md, lg, xl, xxl;
+    @each $viewport in $viewports {
+        @include media-breakpoint-only($viewport) {
+            .testimonial-slider-item {
+                width: calc((100% - (var(--#{$zen-prefix}slider-items-#{$viewport}) - 1) * var(--#{$zen-prefix}cms-testimonial-gutter, 0px)) / var(--#{$zen-prefix}slider-items-#{$viewport}));
+            }
+
+            &.has-slider-#{$viewport} .testimonial-slider-container {
+                flex-wrap: nowrap; // improves loading
+            }
+        }
+    }
+
+    &.js-slider-initialized {
+        // the slider handles the gutter on its own
+        .testimonial-slider-container {
+            gap: 0;
+        }
+
+        .testimonial-slider-controls-container {
+            display: block;
+        }
+    }
+
+    .testimonial-slider-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--#{$zen-prefix}cms-testimonial-gutter, 0px);
+    }
+
+    .testimonial-slider-item {
+        display: flex;
+    }
+
+    // the dots are always placed below the slider, the arrows stay centered to the cards
+    &.has-dots-outside {
+        --#{$zen-prefix}cms-testimonial-dots-space: 2.5rem;
+
+        padding: var(--#{$prefix}gutter-x) var(--#{$prefix}gutter-x) var(--#{$zen-prefix}cms-testimonial-dots-space);
+        margin-bottom: 0;
+
+        .tns-nav {
+            position: absolute;
+            top: auto;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            flex-direction: row;
+            align-items: center;
+            width: auto;
+            height: var(--#{$zen-prefix}cms-testimonial-dots-space);
+            margin: 0;
+            transform: none;
+        }
+
+        .testimonial-slider-controls-prev,
+        .testimonial-slider-controls-next {
+            top: calc(50% + (var(--#{$prefix}gutter-x) - var(--#{$zen-prefix}cms-testimonial-dots-space)) / 2);
+        }
+    }
+}
+
+// arrow navigation, positioned like the category listing
+.testimonial-slider-controls-prev {
+    left: max(.25rem, .25rem + calc(var(--#{$prefix}gutter-x) - (var(--#{$zen-prefix}block-container-padding-left, #{$zen-grid-gutter-single-width}) * .5)));
+
+    &.is-nav-prev-inside {
+        left: max(.25rem, .25rem + var(--#{$prefix}gutter-x));
+    }
+}
+
+.testimonial-slider-controls-next {
+    right: max(.25rem, .25rem + calc(var(--#{$prefix}gutter-x) - (var(--#{$zen-prefix}block-container-padding-right, #{$zen-grid-gutter-single-width}) * .5)));
+
+    &.is-nav-next-inside {
+        right: max(.25rem, .25rem + var(--#{$prefix}gutter-x));
+    }
+}
+
+.testimonial-slider-controls-container {
+    display: none;
+
+    .testimonial-slider-controls-prev,
+    .testimonial-slider-controls-next {
+        --#{$zen-prefix}slider-controls-shadow-color: #{$zen-testimonial-slider-controls-bg};
+        --#{$zen-prefix}slider-controls-shadow-hover-color: #{$zen-testimonial-slider-controls-hover-bg};
+
+        background: $zen-testimonial-slider-controls-bg;
+
+        @if is-transparent($zen-testimonial-slider-controls-bg) {
+            &::after {
+                display: none;
+            }
+        }
+
+        .icon {
+            color: $zen-testimonial-slider-controls-color;
+        }
+
+        &:hover {
+            background: $zen-testimonial-slider-controls-hover-bg;
+
+            .icon {
+                color: $zen-testimonial-slider-controls-hover-color;
+            }
+        }
+    }
+}
+
+@if $zen-testimonial-slider-controls-show-hover == 1 {
+    @include media-breakpoint-up(xl) {
+        .testimonial-slider {
+            .testimonial-slider-controls-prev {
+                opacity: 0;
+                visibility: hidden;
+                transform: translate3d(-100%,-50%,0);
+            }
+
+            .testimonial-slider-controls-next {
+                opacity: 0;
+                visibility: hidden;
+                transform: translate3d(100%,-50%,0);
+            }
+
+            &:hover,
+            &:focus-within {
+                .testimonial-slider-controls-prev,
+                .testimonial-slider-controls-next {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translate3d(0,-50%,0);
+                }
+            }
+        }
+    }
+}

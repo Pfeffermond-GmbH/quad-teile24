@@ -11,6 +11,9 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Carrier\Model;
 
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
+
+#[Exclude]
 class CarrierEvents
 {
     /**

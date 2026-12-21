@@ -25,6 +25,8 @@ class TrackingCodeEntity extends Entity
 
     /**
      * carrier specific meta information for this tracking code
+     *
+     * @var array<string, mixed>
      */
     protected array $metaInformation;
 
@@ -96,11 +98,17 @@ class TrackingCodeEntity extends Entity
         $this->shipmentId = $shipmentId;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getMetaInformation(): array
     {
         return $this->metaInformation;
     }
 
+    /**
+     * @param array<string, mixed> $metaInformation
+     */
     public function setMetaInformation(array $metaInformation): void
     {
         $this->metaInformation = $metaInformation;

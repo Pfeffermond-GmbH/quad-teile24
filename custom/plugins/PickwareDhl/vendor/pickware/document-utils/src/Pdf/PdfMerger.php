@@ -13,9 +13,15 @@ namespace Pickware\DocumentUtils\Pdf;
 
 use InvalidArgumentException;
 use setasign\Fpdi\Fpdi;
+use setasign\Fpdi\FpdiException;
+use setasign\Fpdi\PdfParser\CrossReference\CrossReferenceException;
+use setasign\Fpdi\PdfParser\StreamReader;
 
 class PdfMerger
 {
+    /**
+     * @var list<resource>
+     */
     private array $fileContents = [];
 
     /**
@@ -33,23 +39,45 @@ class PdfMerger
     {
         $fpdi = new Fpdi();
 
-        foreach ($this->fileContents as $fileContent) {
-            $pageCount = $fpdi->setSourceFile($fileContent);
-
-            for ($pageNr = 1; $pageNr <= $pageCount; $pageNr++) {
-                $template = $fpdi->importPage($pageNr);
-                $size = $fpdi->getTemplateSize($template);
-                $fpdi->AddPage(
-                    $size['orientation'],
-                    [
-                        $size[0], // with
-                        $size[1], // height
-                    ],
-                );
-                $fpdi->useTemplate($template);
+        foreach ($this->fileContents as $pdfIndex => $fileContent) {
+            try {
+                $pageCount = $this->setSourceFile($fpdi, $fileContent);
+                for ($pageNr = 1; $pageNr <= $pageCount; $pageNr++) {
+                    $template = $fpdi->importPage($pageNr);
+                    $size = $fpdi->getTemplateSize($template);
+                    $fpdi->AddPage(
+                        $size['orientation'],
+                        [
+                            $size[0], // with
+                            $size[1], // height
+                        ],
+                    );
+                    $fpdi->useTemplate($template);
+                }
+            } catch (FpdiException | PdfCrossReferenceStreamExpanderException $exception) {
+                throw PdfMergerException::unreadablePdf($pdfIndex, $exception);
             }
         }
 
         return $fpdi->Output('', 'S');
+    }
+
+    /**
+     * @param resource $fileContent
+     */
+    private function setSourceFile(Fpdi $fpdi, mixed $fileContent): int
+    {
+        try {
+            return $fpdi->setSourceFile($fileContent);
+        } catch (CrossReferenceException $exception) {
+            if ($exception->getCode() !== CrossReferenceException::COMPRESSED_XREF) {
+                throw $exception;
+            }
+        }
+
+        rewind($fileContent);
+        $expandedPdf = (new PdfCrossReferenceStreamExpander())->expand(stream_get_contents($fileContent));
+
+        return $fpdi->setSourceFile(StreamReader::createByString($expandedPdf));
     }
 }

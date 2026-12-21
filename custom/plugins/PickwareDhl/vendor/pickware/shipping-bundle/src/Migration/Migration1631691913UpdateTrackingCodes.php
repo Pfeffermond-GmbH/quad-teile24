@@ -15,6 +15,7 @@ use Doctrine\DBAL\Connection;
 use Pickware\PhpStandardLibrary\Json\Json;
 use Shopware\Core\Defaults;
 use Shopware\Core\Framework\Migration\MigrationStep;
+use Shopware\Core\Framework\Uuid\Uuid;
 
 /**
  * This migration ensures that cancelled tracking codes are removed from the tracking codes list of related order
@@ -47,7 +48,7 @@ class Migration1631691913UpdateTrackingCodes extends MigrationStep
                 AND delivery.version_id = :liveVersionId
             GROUP BY delivery.id',
             [
-                'liveVersionId' => hex2bin(Defaults::LIVE_VERSION),
+                'liveVersionId' => Uuid::fromHexToBytes(Defaults::LIVE_VERSION),
             ],
         );
 
@@ -65,8 +66,8 @@ class Migration1631691913UpdateTrackingCodes extends MigrationStep
                     WHERE id = :orderDeliveryId and version_id = :orderDeliveryVersionId',
                     [
                         'trackingCodes' => Json::stringify($uncancelledTrackingCodes),
-                        'orderDeliveryId' => hex2bin($orderDeliveryWithCancelledTrackingCodes['orderDeliveryId']),
-                        'orderDeliveryVersionId' => hex2bin($orderDeliveryWithCancelledTrackingCodes['orderDeliveryVersionId']),
+                        'orderDeliveryId' => Uuid::fromHexToBytes($orderDeliveryWithCancelledTrackingCodes['orderDeliveryId']),
+                        'orderDeliveryVersionId' => Uuid::fromHexToBytes($orderDeliveryWithCancelledTrackingCodes['orderDeliveryVersionId']),
                     ],
                 );
             }

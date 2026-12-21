@@ -11,6 +11,9 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\SalesChannelContext\Model;
 
+use Pickware\AiBundle\Mcp\McpHidden;
+use Pickware\BusinessDomainBundle\BusinessDomain;
+use Pickware\BusinessDomainBundle\Domain;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\ApiAware;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\PrimaryKey;
@@ -20,6 +23,7 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 
 /**
+ * @extends EntityDefinition<SalesChannelApiContextEntity>
  * This table references the same API token as the `sales_channel_api_context` table, but does not have
  * a foreign key on purpose. Shopware uses the `REPLACE` statement to update the sales channel API context
  * (see {@link Shopware\Core\System\SalesChannel\Context\SalesChannelContextPersister}), which gets handled
@@ -27,6 +31,8 @@ use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
  * to our entry being deleted every time. Instead, we have a scheduled task that deletes all entries from
  * this table that do not have a corresponding entry in the shopware table.
  */
+#[BusinessDomain(Domain::Shipping)]
+#[McpHidden]
 class SalesChannelApiContextDefinition extends EntityDefinition
 {
     public const ENTITY_NAME = 'pickware_shipping_sales_channel_api_context';

@@ -12,7 +12,9 @@ declare(strict_types=1);
 namespace Pickware\ShippingBundle\Shipment;
 
 use JsonSerializable;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
+#[Exclude]
 class ShipmentsOperationResultSet implements JsonSerializable
 {
     public const RESULT_SUCCESSFUL = 1;
@@ -25,8 +27,14 @@ class ShipmentsOperationResultSet implements JsonSerializable
      */
     private array $shipmentsOperationResults = [];
 
+    /**
+     * @var array<string, ShipmentsOperationResult[]>
+     */
     private array $shipmentsOperationResultsByShipmentId = [];
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -82,6 +90,18 @@ class ShipmentsOperationResultSet implements JsonSerializable
         }
 
         return self::RESULT_PARTLY_SUCCESSFUL;
+    }
+
+    public function createResultSetForShipment(string $shipmentId): self
+    {
+        $resultSet = new self();
+        foreach ($this->shipmentsOperationResultsByShipmentId[$shipmentId] ?? [] as $operationResult) {
+            $resultSet->addShipmentOperationResult(
+                $operationResult->createCopyForProcessedShipmentIds([$shipmentId]),
+            );
+        }
+
+        return $resultSet;
     }
 
     /**

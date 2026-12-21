@@ -1,0 +1,66 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.224.0
+released-at: '2026-10-28'
+entries:
+  - id: b8e142a85e9e4036a3c562e0fede1a6a
+    version_upgrade: patch
+    message:
+      de: Auf Exportdokumenten werden die Zollwerte der Bestandteile einer Stückliste jetzt aus dem Preis der Stückliste berechnet, auch wenn die Stückliste mehrfach bestellt wurde.
+      en: On export documents, the customs values of a product set's components are now calculated from the price of the product set, also when the product set is ordered more than once.
+    modules:
+      - shipping-labels
+      - customs
+      - product-set
+  - id: 57685432476d40788925a1ff55a6f6e9
+    version_upgrade: minor
+    title:
+      de: 'Flow-Builder-Aktion: Datei an Bestellung anhängen'
+      en: 'Flow Builder action: attach file to order'
+    message:
+      de: Mit der Flow-Builder-Aktion „Datei als Dokument an Bestellung anhängen“ lässt sich eine Datei aus der Medienverwaltung, zum Beispiel eine Zollerklärung, automatisch als Dokument an Bestellungen anhängen.
+      en: The Flow Builder action "Attach file to order as document" automatically attaches a file from the media library, for example a customs declaration, to orders as a document.
+    modules:
+      - orders
+      - documents
+      - flow-builder
+  - id: c0a5bcea0f3e4f97a3bf503cd27229a0
+    version_upgrade: minor
+    title:
+      de: Bestelldokumente an Versanddienstleister übertragen
+      en: Transmit order documents to carriers
+    message:
+      de: In der Versandart lassen sich Dokumenttypen hinterlegen, deren Bestelldokumente mit dem Versandetikett an den Versanddienstleister übertragen werden. Im Reiter „Dokumente“ beim Erstellen eines Versandetiketts lässt sich die Auswahl anpassen.
+      en: Shipping methods can specify document types whose order documents are transmitted to the carrier with the shipping label. The selection can be adjusted in the "Documents" tab when creating a shipping label.
+    modules:
+      - shipping-labels
+      - documents
+  - id: cc7de6600732478ea78b396b4fd7d2e3
+    version_upgrade: minor
+    title:
+      de: Neuer Dokumenttyp „Handelsrechnung“
+      en: New document type "Commercial invoice"
+    message:
+      de: Der neue Dokumenttyp „Handelsrechnung“ lässt sich mit der Flow-Builder-Aktion „Datei als Dokument an Bestellung anhängen“ an Bestellungen anhängen und mit dem Versandetikett an den Versanddienstleister übertragen.
+      en: The new document type "Commercial invoice" can be attached to orders with the Flow Builder action "Attach file to order as document" and transmitted to the carrier with the shipping label.
+    modules:
+      - shipping-labels
+      - customs
+      - documents
+      - flow-builder
+  - id: b6fd665de513413c8d08f554e1e259b2
+    version_upgrade: patch
+    message:
+      de: Bei aktivierter Einstellung „Konfigurierter Zollwert statt Preis der Bestellposition priorisieren“ werden hinterlegte Zollwerte von Stücklistenbestandteilen auf Exportdokumenten nicht mehr durch anteilige Stücklistenpreise ersetzt.
+      en: With "Use customs value instead of item price" enabled, configured customs values of product set components are no longer replaced by allocated set prices on export documents.
+    modules:
+      - shipping-labels
+      - customs
+      - product-set
+  - id: 04bf6be5caab4a349a9ad9005ba11b37
+    version_upgrade: patch
+    message:
+      de: Tabellen im Pickware AI Chat werden wieder mit getrennten Zeilen und Spalten dargestellt.
+      en: Tables in Pickware AI Chat are displayed with separate rows and columns again.
+    modules:
+      - pickware-ai

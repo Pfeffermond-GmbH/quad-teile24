@@ -1,0 +1,12 @@
+id: 53505f03a3624239bc92d533b0fd94bc
+version_upgrade: minor
+title:
+  de: DHL-Retourenetiketten als QR-Code
+  en: DHL return labels as QR code
+message:
+  de: DHL-Retourenetiketten lassen sich zusätzlich als QR-Code erstellen, den Kunden ohne Drucker in einer Filiale oder an einer Packstation vorzeigen. Die Retouren-E-Mail zeigt den QR-Code mit der Retouren-ID.
+  en: DHL return labels can additionally be created as a QR code that customers without a printer show at a retail outlet or Packstation. The return label email shows the QR code with the return ID.
+modules:
+  - shipping-labels
+  - dhl
+  - returns

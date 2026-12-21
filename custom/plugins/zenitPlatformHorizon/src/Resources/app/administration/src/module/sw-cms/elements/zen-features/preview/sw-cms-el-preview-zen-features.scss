@@ -5,14 +5,14 @@
 
     .sw-cms-el-preview-zen-features__headline {
         margin-bottom: 10px;
-        border-bottom: 1px solid #d1d9e0;
+        border-bottom: 1px solid var(--color-border-primary-default, #d1d9e0);
         padding-bottom: 5px;
     }
 
     .sw-cms-el-preview-zen-features__wrapper {
         display: grid;
         grid-template-columns: 1fr;
-        color: #b3bfcc;
+        color: var(--color-text-tertiary-default, #b3bfcc);
 
         .sw-cms-el-preview-zen-features__element {
             display: grid;
@@ -26,13 +26,13 @@
             align-items: center;
             justify-content: center;
             margin-right: 10px;
-            color: #b3bfcc;
+            color: var(--color-text-tertiary-default, #b3bfcc);
         }
 
         .sw-cms-el-preview-zen-features__text {
             height: 0.6em;
             border-radius: 4px;
-            background-color: $color-gray-200;
+            background-color: var(--color-background-tertiary-default, $color-gray-200);
         }
     }
 }

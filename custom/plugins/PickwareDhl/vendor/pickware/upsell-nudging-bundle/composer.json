@@ -1,0 +1,70 @@
+{
+    "name": "pickware/upsell-nudging-bundle",
+    "description": "A bundle for upselling and nudging in the Shopware 6 administration",
+    "license": "proprietary",
+    "type": "library",
+    "version": "1.184.0",
+    "authors": [
+        {
+            "name": "Pickware GmbH",
+            "email": "info@pickware.de"
+        }
+    ],
+    "require": {
+        "php": ">= 8.2",
+        "pickware/bundle-installer": "^3.29.0",
+        "pickware/feature-flag-bundle": "^3.216.1",
+        "pickware/php-standard-library": "^2.51.0",
+        "pickware/validation-bundle": "^3.215.0",
+        "psr/clock": "^1.0.0",
+        "shopware/core": ">=6.6.10.15 <6.7.0.0 || >=6.7.2.0 <6.8",
+        "symfony/dependency-injection": "^7.0.0",
+        "symfony/http-foundation": "^7.0.0"
+    },
+    "require-dev": {
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan": "2.3.6",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpunit/phpunit": "^9.5.0",
+        "pickware/phpstan-extensions": "*@dev",
+        "pickware/unit-testing-tools": "*@dev"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../bundles/*"
+        },
+        {
+            "type": "path",
+            "url": "../../libraries/composer-packages/*"
+        },
+        {
+            "type": "path",
+            "url": "../../libraries-dev/composer-packages/*"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Pickware\\UpsellNudgingBundle\\": "src"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "phpstan/extension-installer": true,
+            "pickware/dependency-loader": true,
+            "symfony/runtime": true
+        },
+        "lock": false,
+        "process-timeout": 900
+    },
+    "extra": {
+        "ci-min-supported-shopware-version": "6.6.10.15"
+    },
+    "scripts": {
+        "phpstan": "./vendor/bin/phpstan analyse --memory-limit=4G --no-interaction --ansi -c phpstan.neon.dist",
+        "test:integration": "APP_ENV=test ${SHOPWARE_DIR}/vendor/bin/phpunit --config phpunit.integration.xml --testdox",
+        "test:integration:quiet": "APP_ENV=test ${SHOPWARE_DIR}/vendor/bin/phpunit --config phpunit.integration.xml --printer 'Pickware\\UnitTestingTools\\PHPUnit\\QuietResultPrinter'",
+        "test:unit": "COMPOSER_POLICY_ADVISORIES_BLOCK=0 composer install && ./vendor/bin/phpunit --config phpunit.unit.xml --testdox",
+        "test:unit:quiet": "COMPOSER_POLICY_ADVISORIES_BLOCK=0 composer install --quiet && ./vendor/bin/phpunit --config phpunit.unit.xml --printer 'Pickware\\UnitTestingTools\\PHPUnit\\QuietResultPrinter'"
+    }
+}

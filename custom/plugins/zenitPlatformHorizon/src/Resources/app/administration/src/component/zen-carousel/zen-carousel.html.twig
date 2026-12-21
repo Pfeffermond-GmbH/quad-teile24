@@ -1,0 +1,84 @@
+{% block zen_carousel %}
+<div class="zen-carousel">
+    {% block zen_carousel_stage %}
+    <div
+        ref="stage"
+        class="zen-carousel__stage"
+        :class="{ 'is-dragging': isDragging }"
+        tabindex="0"
+        role="listbox"
+        :aria-label="label"
+        @keydown.left.prevent="previous"
+        @keydown.right.prevent="next"
+        @keydown.enter.prevent="$emit('confirm')"
+        @pointerdown="onDragStart"
+        @pointermove="onDragMove"
+        @pointerup="onDragEnd"
+        @pointercancel="onDragEnd"
+    >
+        {% block zen_carousel_card %}
+        <button
+            v-for="(item, index) in items"
+            :key="item[itemKey]"
+            type="button"
+            class="zen-carousel__card"
+            :class="{ 'is-active': index === activeIndex }"
+            :style="cardStyle(index)"
+            :tabindex="index === activeIndex ? -1 : 0"
+            :aria-selected="index === activeIndex"
+            :aria-label="item[itemLabel]"
+            @click="onCardClick(index)"
+        >
+            <slot
+                name="item"
+                :item="item"
+                :index="index"
+                :active="index === activeIndex"
+            ></slot>
+        </button>
+        {% endblock %}
+
+        {% block zen_carousel_overlay %}
+        <slot
+            v-if="activeItem"
+            name="overlay"
+            :item="activeItem"
+        ></slot>
+        {% endblock %}
+    </div>
+    {% endblock %}
+
+    {% block zen_carousel_caption %}
+    <div
+        v-if="activeItem && $slots.caption"
+        class="zen-carousel__caption"
+    >
+        <slot
+            name="caption"
+            :item="activeItem"
+        ></slot>
+    </div>
+    {% endblock %}
+
+    {% block zen_carousel_dots %}
+    <div
+        v-if="showDots"
+        class="zen-carousel__dots"
+        role="tablist"
+    >
+        <button
+            v-for="dot in dots"
+            :key="dot.item[itemKey]"
+            type="button"
+            class="zen-carousel__dot"
+            :class="{ 'is-active': dot.index === activeIndex }"
+            :title="dot.item[itemLabel]"
+            :aria-label="dot.item[itemLabel]"
+            :aria-selected="dot.index === activeIndex"
+            role="tab"
+            @click="select(dot.index)"
+        ></button>
+    </div>
+    {% endblock %}
+</div>
+{% endblock %}

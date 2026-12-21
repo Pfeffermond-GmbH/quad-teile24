@@ -1,0 +1,39 @@
+@import "../zen-variables";
+
+.zen-tile-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    max-width: $zen-page-width;
+    margin: 0 auto 32px;
+
+    @media (max-width: 900px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 560px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    &__tile {
+        display: block;
+        position: relative;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+
+        &:focus-visible {
+            @include zen-focus-ring(6px);
+            border-radius: 16px;
+        }
+    }
+}

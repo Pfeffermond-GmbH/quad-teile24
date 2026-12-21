@@ -1,0 +1,13 @@
+id: bda8ca0604ca49ff88b4bd2cddb7bd93
+version_upgrade: minor
+title:
+  de: Mehrere Zoll-Identifikationsnummern
+  en: Multiple customs identification numbers
+message:
+  de: Für Zollzwecke können mehrere Zoll-Identifikationsnummern mit Typ (z. B. EORI, USt-IdNr.) und Ausstellerland hinterlegt werden, anstatt einer einzelnen Zollreferenz. Sie werden in den allgemeinen Versandeinstellungen je Verkaufskanal konfiguriert. Die Zoll-Identifikationsnummern von Absender, Empfänger und Importeur werden bei internationalen Sendungen an den Versanddienstleister übermittelt.
+  en: Multiple customs identification numbers with a type (e.g. EORI, VAT ID) and issuing country can be stored for customs purposes instead of a single customs reference. They are configured per sales channel in the common shipping settings. The customs identification numbers of the sender, receiver and importer are transmitted to the shipping carrier for international shipments.
+modules:
+  - shipping-labels
+  - customs
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/15384

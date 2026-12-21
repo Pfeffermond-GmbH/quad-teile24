@@ -1,0 +1,30 @@
+@import "../zen-variables";
+
+.zen-skeleton {
+    display: block;
+    flex: none;
+    max-width: 100%;
+    background: linear-gradient(90deg, $zen-bg-subtle 25%, $zen-bg-soft 50%, $zen-bg-subtle 75%);
+    background-size: 200% 100%;
+    animation: zen-skeleton-shimmer 1.4s ease-in-out infinite;
+
+    // flat, without gradient and shimmer
+    &.is-still {
+        background: $zen-bg-subtle;
+        animation: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes zen-skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}

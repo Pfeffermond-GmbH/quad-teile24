@@ -1,0 +1,112 @@
+{% block zen_hotspot_popover %}
+    {% if hotspot.type == 'product' and hotspot.product and variant|default('card') == 'label' %}
+        {% set product = hotspot.product %}
+
+        {% block zen_hotspot_popover_label %}
+            {# ... @zenit - compact label with name and price #}
+            <div class="zen-hotspot-label">
+                <a href="{{ seoUrl('frontend.detail.page', { productId: product.id }) }}"
+                   class="zen-hotspot-label-name stretched-link">
+                    {{ product.translated.name }}
+                </a>
+
+                {% block zen_hotspot_popover_label_price %}
+                    {% sw_include '@Storefront/storefront/component/product/card/price-unit.html.twig' with {
+                        product: product
+                    } %}
+                {% endblock %}
+            </div>
+        {% endblock %}
+    {% elseif hotspot.type == 'product' and hotspot.product %}
+        {% set product = hotspot.product %}
+        {% set name = product.translated.name %}
+        {% set cover = product.cover.media %}
+
+        {% block zen_hotspot_popover_product %}
+            {# ... @zenit - the name link covers the card, the arrow is the same as in the quickview #}
+            <div class="zen-hotspot-product">
+                {% block zen_hotspot_popover_product_image %}
+                    <div class="zen-hotspot-product-image">
+                        {% if cover.url %}
+                            {% sw_thumbnails 'zen-hotspot-product-thumbnails' with {
+                                media: cover,
+                                sizes: { default: '240px' },
+                                attributes: {
+                                    class: 'zen-hotspot-product-img',
+                                    alt: '',
+                                    loading: 'lazy'
+                                }
+                            } %}
+                        {% else %}
+                            {% sw_icon 'placeholder' style { size: 'fluid' } %}
+                        {% endif %}
+                    </div>
+                {% endblock %}
+
+                {% block zen_hotspot_popover_product_name %}
+                    <a href="{{ seoUrl('frontend.detail.page', { productId: product.id }) }}"
+                       class="zen-hotspot-product-name stretched-link">
+                        {{ name }}
+                    </a>
+                {% endblock %}
+
+                {% block zen_hotspot_popover_product_variation %}
+                    {% if product.variation %}
+                        <div class="zen-hotspot-product-variation">
+                            {%- for variation in product.variation -%}
+                                {{ variation.group }}: {{ variation.option }}{% if not loop.last %} | {% endif %}
+                            {%- endfor -%}
+                        </div>
+                    {% endif %}
+                {% endblock %}
+
+                {% block zen_hotspot_popover_product_footer %}
+                    <div class="zen-hotspot-product-footer">
+                        {% block zen_hotspot_popover_product_price %}
+                            {% sw_include '@Storefront/storefront/component/product/card/price-unit.html.twig' with {
+                                product: product
+                            } %}
+                        {% endblock %}
+
+                        {% block zen_hotspot_popover_product_arrow %}
+                            <span class="zen-hotspot-arrow" aria-hidden="true">
+                                {% sw_icon 'arrow-right' %}
+                            </span>
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+            </div>
+        {% endblock %}
+    {% else %}
+        {% block zen_hotspot_popover_text %}
+            <div class="zen-hotspot-text">
+                {% if hotspot.title %}
+                    <div class="zen-hotspot-text-title">{{ hotspot.title }}</div>
+                {% endif %}
+
+                {% if hotspot.content %}
+                    <div class="zen-hotspot-text-content">
+                        {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                            content: hotspot.content
+                        } %}
+                    </div>
+                {% endif %}
+
+                {% if hotspot.type == 'link' and hotspot.url %}
+                    {% block zen_hotspot_popover_text_link %}
+                        <div class="zen-hotspot-text-footer">
+                            <a href="{{ hotspot.url }}"
+                               class="zen-hotspot-arrow"
+                               {% if hotspot.newTab %}target="_blank" rel="noopener"{% endif %}>
+                                <span class="visually-hidden">
+                                    {{ hotspot.title ? hotspot.title : 'zentheme.element.cmsHotspot.linkText'|trans|striptags }}
+                                </span>
+                                {% sw_icon 'arrow-right' %}
+                            </a>
+                        </div>
+                    {% endblock %}
+                {% endif %}
+            </div>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

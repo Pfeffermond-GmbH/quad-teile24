@@ -5,7 +5,7 @@
 
     .product-detail-tabs-content {
         @include media-breakpoint-down(md) {
-            padding-top: px($zen-product-listing-card-padding * .5);
+            padding-top: px($zen-product-listing-card-padding-mobile);
         }
 
         padding-top: px($zen-product-listing-card-padding);
@@ -17,7 +17,7 @@
 // so we have should only affect non cms pages
 .product-detail { // make sure it's not a cms page
     .product-detail-cross-selling {
-        @if $zen-product-slider-style != "expanded" {
+        &:not(:has(.product-slider.is-style-expanded)) {
             overflow: hidden;
         }
     }

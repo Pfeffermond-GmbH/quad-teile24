@@ -1,0 +1,9 @@
+id: a3609cd8ea1c4305b217e98a92e38529
+version_upgrade: patch
+message:
+  de: Versandetiketten für Lieferadressen auf den Kanarischen Inseln (Ländercode IC) können jetzt erstellt werden.
+  en: Shipping labels can now be created for delivery addresses on the Canary Islands (country code IC).
+modules:
+  - shipping-labels
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/19286

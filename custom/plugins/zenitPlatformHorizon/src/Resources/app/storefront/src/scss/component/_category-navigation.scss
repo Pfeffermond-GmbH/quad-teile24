@@ -25,25 +25,12 @@ Styling for category navigation component.
         border: 1px solid $zen-sidebar-navigation-border-color;
     }
 
-    .icon-category-navigation-link {
-        margin-left: auto;
-
-        svg {
-            top: auto;
-            color: $zen-sidebar-navigation-color;
-        }
-    }
-
     &:hover {
         background: $zen-sidebar-navigation-hover-bg;
         color: $zen-sidebar-navigation-hover-color;
 
         @if $zen-sidebar-navigation-border == 1 {
             border: 1px solid $zen-sidebar-navigation-border-hover-color;
-        }
-
-        .icon-category-navigation-link svg {
-            color: $zen-sidebar-navigation-hover-color;
         }
     }
 
@@ -64,28 +51,6 @@ Styling for category navigation component.
 
         @if $zen-sidebar-navigation-border == 1 {
             border: 1px solid $zen-sidebar-navigation-border-hover-color;
-        }
-
-        @if $zen-sidebar-category-navigation-toggle-icon == "arrow" {
-            .icon-category-navigation-link svg {
-                transform: rotate(180deg);
-            }
-        }
-
-        @if $zen-sidebar-category-navigation-toggle-icon == "plus" {
-            .icon-category-navigation-link svg {
-                transform: rotate(45deg);
-            }
-        }
-
-        @if $zen-sidebar-category-navigation-toggle-icon == "plusminus" {
-            .icon-minus {
-                display: inline-flex;
-            }
-
-            .icon-plus {
-                display: none;
-            }
         }
     }
 
@@ -422,8 +387,12 @@ Styling for category navigation component.
 
         &:hover {
             + .category-navigation-toggle {
-                .icon-category-navigation-link svg {
-                    color: $zen-sidebar-navigation-hover-color;
+                span.icon {
+                    &.icon-category-navigation-link {
+                        &.icon-category-navigation-link svg {
+                            color: $zen-sidebar-navigation-hover-color;
+                        }
+                    }
                 }
             }
         }

@@ -1,9 +1,9 @@
-# The following packages are shipped with v6.6.10.5 of shopware/core, which means our plugins don't have to ship them.
+# The following packages are shipped with v6.6.10.15 of shopware/core, which means our plugins don't have to ship them.
 # Removing these dependencies from the plugin zips reduces the file size and may prevent several errors in the static
 # code analysis of the Shopware Community Store.
 # The list should correspond to the current min compatible Shopware version. To update this list:
 #     clone shopware/core (e.g. `git clone git@github.com:shopware/core.git`)
-#     checkout the desired version (e.g. `git checkout tags/v6.6.10.5`)
+#     checkout the desired version (e.g. `git checkout tags/v6.6.10.15`)
 #     install all (non-dev!) dependencies with `composer update --no-dev`
 #     Run `composer show -N` to list all installed package names
 - shopware/core
@@ -25,6 +25,8 @@
 - doctrine/instantiator
 - doctrine/lexer
 - dompdf/dompdf
+- dompdf/php-font-lib
+- dompdf/php-svg-lib
 - dragonmantank/cron-expression
 - egulias/email-validator
 - ezyang/htmlpurifier
@@ -54,8 +56,8 @@
 - masterminds/html5
 - monolog/monolog
 - nyholm/psr7
-- phenx/php-font-lib
-- phenx/php-svg-lib
+- paragonie/constant_time_encoding
+- phpseclib/phpseclib
 - phpstan/phpdoc-parser
 - psr/cache
 - psr/clock
@@ -135,10 +137,10 @@
 - symfony/var-exporter
 - symfony/yaml
 - tecnickcom/tcpdf
+- thecodingmachine/safe
 - twig/intl-extra
 - twig/string-extra
 - twig/twig
-- webmozart/assert
 - zircote/swagger-php
 # Exclude horstoeko dependencies from packaged plugins because they are big.
 # https://github.com/pickware/shopware-plugins/commit/59ebbd71298f28307ea819d3bad8409e50aa2554
@@ -148,3 +150,12 @@
 # sentry/sentry is required by the ShopifyIntegration but is already installed by the cloud. We need to exclude it
 # otherwise there will be an error when installing the plugin in cloud: Compile Error: Cannot redeclare Sentry\init()
 - sentry/sentry
+# thecodingmachine/safe is used by the PickwareCloudAdminOidc in pickware-cloud and must therefore be excluded,
+# as it was added to Shopware after 6.6.10.5. This entry will be included normally in this list with the update
+# to make Shopware 6.6.10.15 the minimum compatbile version of shopware-plugins.
+- thecodingmachine/safe
+# shopware/administration and shopware/storefront are not dependencies of shopware/core, but every shop installs them
+# alongside it. A plugin that requires them must use the shop's copy: shipping a second one adds ~30 MB to the zip and
+# lets the plugin's autoloader load Administration or Storefront code of a different Shopware version into the shop.
+- shopware/administration
+- shopware/storefront

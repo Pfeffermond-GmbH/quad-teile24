@@ -18,169 +18,182 @@
             pointer-events: none;
         }
     }
+}
 
-    // hero section
-    &.cms-section-hero {
-        position: relative;
+// hero section
+.cms-section-hero {
+    position: relative;
 
-        .cms-section-bg-image-container {
-            clip-path: inset(0); // needed for attachment fixed recreation with position fixed
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+    .cms-section-bg-image-container {
+        clip-path: inset(0); // needed for attachment fixed recreation with position fixed
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+    }
+
+    .cms-section-bg-image {
+        pointer-events: none;
+
+        &[data-object-fit="cover"],
+        &[data-object-fit="contain"] {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    .cms-block {
+        &[class*="cms-block-text"]:not(.cms-block-text-on-image) {
+            max-width: px($zen-category-image-content-max-width);
+
+            @if $zen-category-image-content-align == "flex-end" {
+                margin-left: auto;
+            } @else if $zen-category-image-content-align == "center" {
+                margin: auto;
+            }
+        }
+    }
+
+    // breadcrumbs overlaying an image must not have any background
+    .cms-breadcrumb,
+    .breadcrumb {
+        background: transparent;
+    }
+
+    &.light-text {
+        color: $zen-light-text-color;
+
+        hr {
+            border-color: $zen-light-text-color;
         }
 
-        .cms-section-bg-image {
-            pointer-events: none;
-
-            &[data-object-fit="cover"],
-            &[data-object-fit="contain"] {
-                width: 100%;
-                height: 100%;
+        .cms-element-text {
+            h1, h2, h3, h4, h5, h6,
+            .h1, .h2, .h3, .h4, .h5, .h6 {
+                color: $zen-light-headline-color;
             }
 
-        }
+            a:not(.btn) {
+                color: $zen-light-headline-color;
+                text-decoration: underline;
 
-        .cms-block {
-            &[class*="cms-block-text"]:not(.cms-block-text-on-image) {
-                max-width: px($zen-category-image-content-max-width);
-
-                @if $zen-category-image-content-align == "flex-end" {
-                    margin-left: auto;
-                } @else if $zen-category-image-content-align == "center" {
-                    margin: auto;
+                &:hover {
+                    color: $zen-light-headline-color;
+                    text-decoration: none;
                 }
             }
         }
 
-        // sibling breadcrumbs must not be pushed under the cms section
-        + .breadcrumb-container {
-            margin-top: 0;
+        .cms-block-zen-breadcrumb:not([style*="background-color"]) { // only if breadcrumbs have no background
+            .breadcrumb .icon,
+            .breadcrumb .breadcrumb-pretext,
+            .breadcrumb .breadcrumb-item,
+            .breadcrumb .breadcrumb-link,
+            .breadcrumb .breadcrumb-link.is-active {
+                color: $zen-light-text-color;
+                border-bottom-color: $zen-light-text-color;
+            }
+
+            .breadcrumb .breadcrumb-link:hover,
+            .breadcrumb .breadcrumb-link.is-active {
+                color: $zen-light-text-color;
+                border-bottom-color: $zen-light-text-color;
+            }
+
+            a:not(.breadcrumb-steps-text) {
+                color: $zen-light-text-color;
+
+                &::after {
+                    background: $zen-light-text-color;
+                }
+
+                // ... reset to default styling
+                &.is-active {
+                    color: $zen-light-text-color;
+                }
+
+                &:hover {
+                    color: $zen-light-text-color;
+                }
+            }
         }
 
-        // breadcrumbs overlaying an image must not have any background
-        .breadcrumb-wrap,
-        .breadcrumb {
-            background: transparent;
-        }
-
-        &.light-text {
-            color: $zen-light-text-color;
-
-            hr {
+        // forms
+        .cms-element-form {
+            .card-title {
+                color: $zen-light-headline-color;
                 border-color: $zen-light-text-color;
             }
 
-            .cms-element-text {
-                h1, h2, h3, h4, h5, h6,
-                .h1, .h2, .h3, .h4, .h5, .h6 {
-                    color: $zen-light-headline-color;
-                }
-
-                a:not(.btn) {
-                    color: $zen-light-headline-color;
-                    text-decoration: underline;
-
-                    &:hover {
-                        color: $zen-light-headline-color;
-                        text-decoration: none;
-                    }
-                }
-            }
-
-            .breadcrumb .icon,
-            .breadcrumb .breadcrumb-pretext,
-            .breadcrumb .breadcrumb-item,
-            .breadcrumb .breadcrumb-link,
-            .breadcrumb .breadcrumb-link.is-active {
+            .card-body,
+            .form-text {
                 color: $zen-light-text-color;
-                border-bottom-color: $zen-light-text-color;
             }
 
-            .breadcrumb .breadcrumb-link:hover,
-            .breadcrumb .breadcrumb-link.is-active {
+            label {
                 color: $zen-light-text-color;
-                border-bottom-color: $zen-light-text-color;
             }
 
-            // forms
-            .cms-element-form {
-                .card-title {
-                    color: $zen-light-headline-color;
-                    border-color: $zen-light-text-color;
-                }
-
-                .card-body,
-                .form-text {
+            @if $zen-layout-forms-style == "underlined" {
+                .form-control {
                     color: $zen-light-text-color;
                 }
 
-                label {
+                select.form-select {
+                    /* ... if underlined selects have no background,
+                    therefore the background icons then becomes relevant */
+                    background-image: escape-svg($zen-form-select-light-indicator);
                     color: $zen-light-text-color;
+
+                    &:focus { // needed because firefox
+                        color: $form-select-color;
+                    }
                 }
 
-                @if $zen-layout-forms-style == "underlined" {
-                    .form-control {
-                        color: $zen-light-text-color;
+                .form-control {
+                    color: $zen-light-text-color;
+
+                    // Placeholder
+                    &::placeholder {
+                        color: rgba($zen-light-text-color, .75);
                     }
 
-                    select.form-select {
-                        /* ... if underlined selects have no background,
-                        therefore the background icons then becomes relevant */
-                        background-image: escape-svg($zen-form-select-light-indicator);
-                        color: $zen-light-text-color;
-
-                        &:focus { // needed because firefox
-                            color: $form-select-color;
-                        }
-                    }
-
-                    .form-group:not(.js-label-floating) {
-                        .form-control {
-                            color: $zen-light-text-color;
-
-                            // Placeholder
-                            &::placeholder {
-                                color: rgba($zen-light-text-color, .75);
-                            }
-
-                            /* Workaround for missing placeholder color in chrome */
-                            /* stylelint-disable-next-line selector-no-vendor-prefix */
-                            &::-webkit-input-placeholder {
-                                color: rgba($zen-light-text-color, .75);
-                            }
-                        }
+                    /* Workaround for missing placeholder color in chrome */
+                    /* stylelint-disable-next-line selector-no-vendor-prefix */
+                    &::-webkit-input-placeholder {
+                        color: rgba($zen-light-text-color, .75);
                     }
                 }
             }
         }
+    }
 
-        &.dark-text {
-            color: $sw-text-color;
+    &.dark-text {
+        color: $sw-text-color;
 
-            hr {
-                border-color: $sw-text-color;
+        hr {
+            border-color: $sw-text-color;
+        }
+
+        .cms-element-text {
+            h1, h2, h3, h4, h5, h6,
+            .h1, .h2, .h3, .h4, .h5, .h6 {
+                color: $headings-color;
             }
 
-            .cms-element-text {
-                h1, h2, h3, h4, h5, h6,
-                .h1, .h2, .h3, .h4, .h5, .h6 {
-                    color: $headings-color;
-                }
+            a:not(.btn) {
+                color: $sw-text-color;
+                text-decoration: underline;
 
-                a:not(.btn) {
+                &:hover {
                     color: $sw-text-color;
-                    text-decoration: underline;
-
-                    &:hover {
-                        color: $sw-text-color;
-                        text-decoration: none;
-                    }
+                    text-decoration: none;
                 }
             }
+        }
 
+        .cms-block-zen-breadcrumb:not([style*="background-color"]) { // only if breadcrumbs have no background
             .breadcrumb .icon,
             .breadcrumb .breadcrumb-pretext,
             .breadcrumb .breadcrumb-item,
@@ -196,160 +209,68 @@
                 border-bottom-color: $sw-text-color;
             }
 
-            // forms
-            .cms-element-form {
-                .card-title {
-                    color: $headings-color;
-                    border-color: $headings-color;
+            a:not(.breadcrumb-steps-text) {
+                color: $sw-text-color;
+
+                &::after {
+                    background: $sw-text-color;
                 }
 
-                .card-body,
-                .form-text {
+                // ... reset to default styling
+                &.is-active {
                     color: $sw-text-color;
                 }
 
-                label {
+                &:hover {
+                    color: $sw-text-color;
+                }
+            }
+        }
+
+        // forms
+        .cms-element-form {
+            .card-title {
+                color: $headings-color;
+                border-color: $headings-color;
+            }
+
+            .card-body,
+            .form-text {
+                color: $sw-text-color;
+            }
+
+            label {
+                color: $sw-text-color;
+            }
+
+            @if $zen-layout-forms-style == "underlined" {
+                .form-control {
                     color: $sw-text-color;
                 }
 
-                @if $zen-layout-forms-style == "underlined" {
-                    .form-control {
-                        color: $sw-text-color;
-                    }
+                select.form-select {
+                    /* if underlined selects have no background,
+                    therefore the background icons then becomes relevant */
+                    background-image: escape-svg($form-select-indicator);
+                    color: $sw-text-color;
 
-                    select.form-select {
-                        /* if underlined selects have no background,
-                        therefore the background icons then becomes relevant */
-                        background-image: escape-svg($form-select-indicator);
-                        color: $sw-text-color;
-
-                        &:focus { // needed because firefox
-                            color: $form-select-color;
-                        }
-                    }
-
-                    .form-group:not(.js-label-floating) {
-                        .form-control {
-                            color: $sw-text-color;
-
-                            // Placeholder
-                            &::placeholder {
-                                color: rgba($sw-text-color, .75);
-                            }
-
-                            /* Workaround for missing placeholder color in chrome */
-                            /* stylelint-disable-next-line selector-no-vendor-prefix */
-                            &::-webkit-input-placeholder {
-                                color: rgba($sw-text-color, .75);
-                            }
-                        }
+                    &:focus { // needed because firefox
+                        color: $form-select-color;
                     }
                 }
-            }
-        }
-    }
-}
 
-/*
-absolute positioned header
-==================================================
-... controls overlaying cms-elements with absolute positioned header
-*/
-.header-pos-absolute {
-    @include media-breakpoint-up(lg) {
-        .content-main {
-            .container-main {
-                padding-top: 0;
-                padding-bottom: 0;
+                .form-control {
+                    color: $sw-text-color;
 
-                > .breadcrumb-container:first-child {
-                    position: absolute;
-                    left: 0;
-                    right: 0;
-                    z-index: 1;
-                    transition: top .35s ease;
-
-                    @if $zen-header-style == "single-line" {
-                        top: px($zen-header-height + $zen-header-padding-top + $zen-header-padding-bottom);
-                    } @else {
-                        top: px($zen-header-height + $zen-main-navigation-height + $zen-header-padding-top + $zen-header-padding-bottom);
+                    // Placeholder
+                    &::placeholder {
+                        color: rgba($sw-text-color, .75);
                     }
 
-                    .js-top-bar-open &,
-                    .is-tb-default & {
-                        @if $zen-header-style == "single-line" {
-                            top: px($zen-header-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height);
-                        } @else {
-                            top: px($zen-header-height + $zen-main-navigation-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height);
-                        }
-                    }
-                }
-            }
-
-            .cms-page {
-                margin-top: 0;
-                margin-bottom: 0;
-            }
-        }
-    }
-
-    .content-main {
-        .cms-section-overlay:not(.cms-section-hero) {
-            .pos-0 {
-                &.cms-block-zen-breadcrumb,
-                &[class*="cms-block-text"],
-                &[class*="cms-block-image-text"],
-                &[class*="cms-block-center-text"],
-                &[class*="cms-block-form"],
-                &[class*="cms-block-sidebar"] {
-                    transition: padding .35s ease;
-
-                    @include media-breakpoint-up(lg) {
-                        @if $zen-header-style == 'single-line' {
-                            padding-top: px($zen-header-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-breadcrumbs-height);
-                        } @else {
-                            padding-top: px($zen-header-height + $zen-main-navigation-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-breadcrumbs-height);
-                        }
-
-                        .js-top-bar-open &,
-                        .is-tb-default & {
-                            @if $zen-header-style == 'single-line' {
-                                padding-top: px($zen-header-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height + $zen-breadcrumbs-height);
-                            } @else {
-                                padding-top: px($zen-header-height + $zen-main-navigation-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height + $zen-breadcrumbs-height);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // cms section hero do not need paddings for $zen-breadcrumbs-height
-        .cms-section-hero {
-            .pos-0 {
-                &.cms-block-zen-breadcrumb,
-                &[class*="cms-block-text"],
-                &[class*="cms-block-image-text"],
-                &[class*="cms-block-center-text"],
-                &[class*="cms-block-form"],
-                &[class*="cms-block-sidebar"] {
-                    transition: padding .35s ease;
-
-                    @include media-breakpoint-up(lg) {
-                        @if $zen-header-style == 'single-line' {
-                            padding-top: px($zen-header-height + $zen-header-padding-top + $zen-header-padding-bottom);
-                        } @else {
-                            padding-top: px($zen-header-height + $zen-main-navigation-height + $zen-header-padding-top + $zen-header-padding-bottom);
-                        }
-
-                        .js-top-bar-open &,
-                        .is-tb-default & {
-                            @if $zen-header-style == 'single-line' {
-                                padding-top: px($zen-header-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height);
-                            } @else {
-                                padding-top: px($zen-header-height + $zen-main-navigation-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height);
-                            }
-                        }
+                    /* Workaround for missing placeholder color in chrome */
+                    /* stylelint-disable-next-line selector-no-vendor-prefix */
+                    &::-webkit-input-placeholder {
+                        color: rgba($sw-text-color, .75);
                     }
                 }
             }

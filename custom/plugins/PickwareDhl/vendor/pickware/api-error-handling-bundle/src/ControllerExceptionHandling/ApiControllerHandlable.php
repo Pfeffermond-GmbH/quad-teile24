@@ -11,14 +11,9 @@ declare(strict_types=1);
 
 namespace Pickware\ApiErrorHandlingBundle\ControllerExceptionHandling;
 
-use Symfony\Component\HttpFoundation\JsonResponse;
-use Throwable;
+use Pickware\HttpUtils\JsonApi\ApiControllerHandlable as HttpUtilsApiControllerHandlable;
 
 /**
- * Indicates that this exception can be handled in the Shopware API controller for Entities. For example, to convert
- * SQL constraint violations into a proper 400 response with a JSON:API error object.
+ * @deprecated will be removed in 4.0.0. Use Pickware\HttpUtils\JsonApi\ApiControllerHandlable instead
  */
-interface ApiControllerHandlable extends Throwable
-{
-    public function handleForApiController(): JsonResponse;
-}
+interface ApiControllerHandlable extends HttpUtilsApiControllerHandlable {}

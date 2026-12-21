@@ -13,7 +13,7 @@ namespace Pickware\ApiErrorHandlingBundle\ControllerExceptionHandling;
 
 use Exception;
 use Pickware\ApiErrorHandlingBundle\ErrorStashingService;
-use Pickware\DebugBundle\ResponseExceptionListener\JwtValidator;
+use Pickware\DebugBundle\ResponseExceptionListener\DebugHeaderValidator;
 use Pickware\PhpStandardLibrary\Json\Json;
 use function Pickware\PhpStandardLibrary\Language\convertExceptionToArray;
 use Psr\Log\LoggerInterface;
@@ -26,7 +26,7 @@ class JsonApiStashedErrorHandler implements EventSubscriberInterface
 {
     public function __construct(
         private readonly LoggerInterface $logger,
-        private readonly JwtValidator $jwtValidator,
+        private readonly DebugHeaderValidator $debugHeaderValidator,
         private readonly ErrorStashingService $errorStashingService,
     ) {}
 
@@ -81,7 +81,7 @@ class JsonApiStashedErrorHandler implements EventSubscriberInterface
 
     private function shouldAddErrorDebugInformationToResponse(Request $request, Response $response): bool
     {
-        if (!$this->containsValidDebugHeader($request)) {
+        if (!$this->debugHeaderValidator->isDebugRequestedByAdmin($request)) {
             return false;
         }
 
@@ -94,12 +94,5 @@ class JsonApiStashedErrorHandler implements EventSubscriberInterface
         }
 
         return true;
-    }
-
-    private function containsValidDebugHeader(Request $request): bool
-    {
-        $debugHeader = $request->headers->get('X-Pickware-Show-Trace');
-
-        return $debugHeader && $this->jwtValidator->isJwtTokenValid($debugHeader);
     }
 }

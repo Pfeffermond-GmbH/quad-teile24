@@ -38,6 +38,7 @@ $zen-layout-bg-img-size:                                    contain !default;
 // General preloader
 $zen-layout-preloader-bg:                                   $sw-color-brand-primary !default;
 $zen-layout-preloader-color:                                #ffffff !default;
+$zen-layout-preloader-exit:                                 'fade-out' !default;
 $zen-layout-preloader-timeout:                              300 !default;
 
 // General accent line
@@ -75,7 +76,7 @@ $zen-layout-reveal-animation-duration:                        .3 !default;
 $zen-layout-reveal-animation-delay:                           .15 !default;
 
 // Colors
-$sw-color-brand-primary:                                    $sw-color-brand-primary !default;
+$sw-color-brand-primary:                                    #0042a0 !default;
 $sw-color-brand-secondary:                                  #222222 !default;
 $sw-border-color:                                           #e8e7e8 !default;
 $sw-background-color:                                       #ffffff !default;
@@ -114,6 +115,10 @@ $zen-header-border-bottom-right-radius:                     0 !default;
 $zen-header-border-bottom:                                  0 !default;
 $zen-header-border-bottom-color:                            $sw-border-color !default;
 $zen-header-border-bottom-width:                            1 !default;
+
+$zen-header-sticky-border-bottom:                           0 !default;
+$zen-header-sticky-border-bottom-color:                     $sw-border-color !default;
+$zen-header-sticky-border-bottom-width:                     1 !default;
 
 $zen-header-shadow:                                         0 !default;
 $zen-header-shadow-color:                                   rgba(0,0,0,0.1) !default;
@@ -164,6 +169,8 @@ $zen-shop-navigation-border-hover-color:                    $sw-border-color !de
 $zen-shop-navigation-font-size:                             16 !default;
 $zen-shop-navigation-font-weight:                           400 !default;
 $zen-shop-navigation-badges-minimized:                      0 !default;
+$zen-shop-navigation-wishlist-account-mobile:               1 !default;
+$zen-shop-navigation-wishlist-account:                      0 !default;
 
 // Header shop navigation cart
 $zen-shop-navigation-cart-bg:                               #333333 !default;
@@ -182,6 +189,7 @@ $zen-search-suggest-zindex:                                 1031 !default;
 $zen-search-width:                                          20 !default;
 $zen-search-width-mobile:                                   30 !default;
 $zen-search-category-filter:                                0 !default;
+$zen-search-suggest-separator:                              1 !default;
 $zen-search-bg:                                             #222222 !default;
 $zen-search-focus-bg:                                       #222222 !default;
 $zen-search-color:                                          #ffffff !default;
@@ -301,11 +309,24 @@ $zen-footer-col-font-size:                                  14 !default;
 $zen-footer-col-font-family:                                base !default;
 $zen-footer-col-font-weight:                                400 !default;
 $zen-footer-col-font-align:                                 center !default;
+$zen-footer-col-justify-content:                            space-between !default;
+
+// Footer navigation column
+// ... default to the general footer colors so existing installations keep their look
+$zen-footer-navigation-column-bg:                           $zen-footer-bg !default;
+$zen-footer-navigation-column-color:                        $zen-footer-color !default;
+$zen-footer-navigation-column-hover-color:                  $zen-footer-hover-color !default;
+// ... headline defaults to the column text color so existing installations keep their look
+$zen-footer-navigation-column-headline-color:               $zen-footer-navigation-column-color !default;
+$zen-footer-navigation-column-headline-hover-color:         $zen-footer-navigation-column-hover-color !default;
 
 // Footer logo column
 $zen-footer-logo-position:                                  hidden !default;
 $zen-footer-logo-column-bg:                                 #222222 !default;
 $zen-footer-logo-column-valign:                             center !default;
+$zen-footer-logo-height-mode:                               auto !default;
+$zen-footer-logo-height-mobile:                             42 !default;
+$zen-footer-logo-height:                                    40 !default;
 
 // Footer hotline column
 $zen-footer-hotline-font-size:                              20 !default;
@@ -313,16 +334,24 @@ $zen-footer-hotline-font-weight:                            700 !default;
 $zen-footer-hotline-column-bg:                              transparent !default;
 $zen-footer-hotline-column-color:                           $sw-text-color !default;
 $zen-footer-hotline-column-hover-color:                     $sw-color-brand-primary !default;
+$zen-footer-hotline-column-headline-color:                  $zen-footer-hotline-column-color !default;
+$zen-footer-hotline-column-headline-hover-color:            $zen-footer-hotline-column-hover-color !default;
 
 // Footer social column
 $zen-footer-social-column-bg:                               transparent !default;
 $zen-footer-social-column-color:                            $sw-text-color !default;
 $zen-footer-social-column-hover-color:                      $sw-color-brand-primary !default;
+$zen-footer-social-column-headline-color:                   $zen-footer-social-column-color !default;
+$zen-footer-social-column-headline-hover-color:             $zen-footer-social-column-hover-color !default;
+$zen-footer-social-column-icon-bg:                          $sw-color-brand-primary !default;
+$zen-footer-social-column-icon-hover-bg:                    $sw-text-color !default;
 
 // Footer newsletter column
 $zen-footer-newsletter-column-bg:                           #F3F4F5 !default;
 $zen-footer-newsletter-column-color:                        $sw-text-color !default;
-$zen-footer-newsletter-hover-color:                         $sw-color-brand-primary !default;
+$zen-footer-newsletter-column-hover-color:                         $sw-color-brand-primary !default;
+$zen-footer-newsletter-column-headline-color:               $zen-footer-newsletter-column-color !default;
+$zen-footer-newsletter-column-headline-hover-color:         $zen-footer-newsletter-column-hover-color !default;
 $zen-footer-newsletter-field-bg:                            #ffffff !default;
 $zen-footer-newsletter-field-focus-bg:                      #ffffff !default;
 $zen-footer-newsletter-field-color:                         #222222 !default;
@@ -334,20 +363,30 @@ $zen-footer-newsletter-field-focus-border:                  #222222 !default;
 $zen-footer-custom-column-bg:                               transparent !default;
 $zen-footer-custom-column-color:                            $sw-text-color !default;
 $zen-footer-custom-column-hover-color:                      $sw-color-brand-primary !default;
+$zen-footer-custom-column-headline-color:                   $zen-footer-custom-column-color !default;
+$zen-footer-custom-column-headline-hover-color:             $zen-footer-custom-column-hover-color !default;
 $zen-footer-custom-2-column-bg:                             transparent !default;
 $zen-footer-custom-2-column-color:                          $sw-text-color !default;
 $zen-footer-custom-2-column-hover-color:                    $sw-color-brand-primary !default;
+$zen-footer-custom-2-column-headline-color:                 $zen-footer-custom-2-column-color !default;
+$zen-footer-custom-2-column-headline-hover-color:           $zen-footer-custom-2-column-hover-color !default;
 $zen-footer-custom-3-column-bg:                             transparent !default;
 $zen-footer-custom-3-column-color:                          $sw-text-color !default;
 $zen-footer-custom-3-column-hover-color:                    $sw-color-brand-primary !default;
+$zen-footer-custom-3-column-headline-color:                 $zen-footer-custom-3-column-color !default;
+$zen-footer-custom-3-column-headline-hover-color:           $zen-footer-custom-3-column-hover-color !default;
 
 // Footer shipping payment column
 $zen-footer-payment-logos-column-bg:                        transparent !default;
 $zen-footer-payment-logos-column-color:                     $sw-text-color !default;
 $zen-footer-payment-logos-column-hover-color:               $sw-color-brand-primary !default;
+$zen-footer-payment-logos-column-headline-color:            $zen-footer-payment-logos-column-color !default;
+$zen-footer-payment-logos-column-headline-hover-color:      $zen-footer-payment-logos-column-hover-color !default;
 $zen-footer-shipping-logos-column-bg:                       transparent !default;
 $zen-footer-shipping-logos-column-color:                    $sw-text-color !default;
 $zen-footer-shipping-logos-column-hover-color:              $sw-color-brand-primary !default;
+$zen-footer-shipping-logos-column-headline-color:           $zen-footer-shipping-logos-column-color !default;
+$zen-footer-shipping-logos-column-headline-hover-color:     $zen-footer-shipping-logos-column-hover-color !default;
 
 // Footer bottom
 $zen-footer-bottom-bg:                                      #ffffff !default;
@@ -427,6 +466,20 @@ $zen-category-listing-slider-controls-hover-bg:             $zen-base-slider-con
 $zen-category-listing-slider-controls-color:                $zen-base-slider-controls-inside-color !default;
 $zen-category-listing-slider-controls-hover-color:          $zen-base-slider-controls-inside-hover-color !default;
 $zen-category-listing-slider-controls-show-hover:           0 !default;
+
+// Components brand slider
+$zen-brand-slider-controls-bg:                              $zen-base-slider-controls-inside-bg !default;
+$zen-brand-slider-controls-hover-bg:                        $zen-base-slider-controls-inside-hover-bg !default;
+$zen-brand-slider-controls-color:                           $zen-base-slider-controls-inside-color !default;
+$zen-brand-slider-controls-hover-color:                     $zen-base-slider-controls-inside-hover-color !default;
+$zen-brand-slider-controls-show-hover:                      0 !default;
+
+// Components testimonial slider
+$zen-testimonial-slider-controls-bg:                        $zen-base-slider-controls-inside-bg !default;
+$zen-testimonial-slider-controls-hover-bg:                  $zen-base-slider-controls-inside-hover-bg !default;
+$zen-testimonial-slider-controls-color:                     $zen-base-slider-controls-inside-color !default;
+$zen-testimonial-slider-controls-hover-color:               $zen-base-slider-controls-inside-hover-color !default;
+$zen-testimonial-slider-controls-show-hover:                0 !default;
 
 $zen-image-slider-controls-style:                           alternate !default;
 $zen-image-slider-controls-dots-style:                      default !default;
@@ -508,6 +561,10 @@ $zen-category-filter-border-active-color:                   transparent !default
 $zen-category-filter-font-size:                             14 !default;
 $zen-category-filter-font-weight:                           400 !default;
 $zen-category-filter-font-weight-active:                    400 !default;
+$zen-category-filter-horizontal-collapse:                   0 !default;
+$zen-category-filter-horizontal-limit:                      5 !default;
+$zen-category-filter-sidebar-collapse:                      0 !default;
+$zen-category-filter-sidebar-limit:                         5 !default;
 
 // Listing actions
 $zen-product-listing-actions-border-top-color:              $sw-border-color !default;
@@ -525,19 +582,20 @@ $zen-product-listing-card-shadow:                           0 !default;
 $zen-product-listing-card-shadow-color:                     $sw-border-color !default;
 $zen-product-listing-card-hover-shadow:                     0 !default;
 $zen-product-listing-card-hover-shadow-color:               $sw-border-color !default;
-// $zen-product-listing-card-padding is used in overrides/theme.scss
+// $zen-product-listing-card-padding and $zen-product-listing-card-padding-mobile are used in overrides/theme.scss
 $zen-product-listing-card-attention-animation:              1 !default;
 
 // Card image
 $zen-product-listing-card-img-switch:                       switch-flip !default;
 $zen-product-listing-card-img-display-bg:                   1 !default;
-$zen-product-listing-card-img-padding:                      100 !default;
-$zen-product-listing-card-img-width:                        0 !default;
-$zen-product-listing-card-img-height:                       0 !default;
+$zen-product-media-ratio:                                   100 !default;
+$zen-product-media-width:                                   0 !default;
+$zen-product-media-height:                                  0 !default;
 $zen-product-listing-card-img-border:                       0 !default;
 $zen-product-listing-card-img-border-color:                 $sw-border-color !default;
-$zen-product-listing-card-img-bg:                           transparent !default;
-$zen-product-listing-card-img-color-overlay:                0 !default;
+$zen-product-media-bg:                                      transparent !default;
+$zen-product-media-color-overlay:                           0 !default;
+$zen-product-media-color-overlay-strength:                  3 !default;
 
 // Card name
 $zen-product-listing-card-name-color:                       $sw-text-color !default;
@@ -560,6 +618,19 @@ $zen-product-listing-card-variant-characteristics-color:        $sw-text-color !
 $zen-product-listing-card-variant-characteristics-font-size:    12 !default;
 $zen-product-listing-card-variant-characteristics-font-weight:  400 !default;
 $zen-product-listing-card-variant-characteristics-font-align:   left !default;
+
+// Card variant switcher
+$zen-product-listing-card-variant-switcher-position:                                 'hidden' !default;
+$zen-product-listing-card-variant-switcher-position-mobile:                          'hidden' !default;
+$zen-product-listing-card-variant-switcher-alignment:                                'left' !default;
+$zen-product-listing-card-variant-switcher-bg:                                       #ffffff !default;
+$zen-product-listing-card-variant-switcher-hover-bg:                                 $sw-color-brand-primary !default;
+$zen-product-listing-card-variant-switcher-color:                                    $sw-text-color !default;
+$zen-product-listing-card-variant-switcher-hover-color:                              #ffffff !default;
+$zen-product-listing-card-variant-switcher-border-color:                             #ffffff !default;
+$zen-product-listing-card-variant-switcher-border-hover-color:                       $sw-color-brand-primary !default;
+$zen-product-listing-card-variant-switcher-group-title:                              0 !default;
+$zen-product-listing-card-variant-switcher-options-not-combinable-cross-out:         0 !default;
 
 // Card cheapest price
 $zen-product-listing-card-cheapest-price-color:             $sw-text-color !default;
@@ -592,8 +663,11 @@ $zen-product-listing-card-delivery-time-style:              default !default;
 $zen-product-listing-card-delivery-time-font-align:         left !default;
 
 // Card actions
+$zen-product-listing-card-actions-bg:                       $zen-product-listing-card-bg !default;
 $zen-product-listing-card-actions:                          overlay !default;
 $zen-product-listing-card-actions-mobile:                   hidden !default;
+$zen-product-listing-card-actions-secondary:                hover !default;
+$zen-product-listing-card-actions-secondary-mobile:         hidden !default;
 
 // Card rating
 $zen-product-listing-card-rating-position:                  overlay-bottom-center !default;
@@ -624,9 +698,13 @@ $zen-product-configurator-color:                            $sw-text-color !defa
 $zen-product-configurator-hover-color:                      #ffffff !default;
 $zen-product-configurator-border-color:                     $sw-border-color !default;
 $zen-product-configurator-border-hover-color:               $sw-color-brand-primary !default;
+$zen-product-configurator-media-width:                      35 !default;
+$zen-product-configurator-media-height:                     35 !default;
 $zen-product-configurator-not-combinable-cross-out:         0 !default;
 $zen-product-configurator-not-combinable-dashed-border:     0 !default;
 $zen-product-configurator-not-combinable-opacity:           50 !default;
+
+$zen-product-details-style:                                 small !default;
 
 // Detail tabs
 $zen-product-detail-tabs-bg:                                transparent !default;
@@ -653,6 +731,7 @@ $zen-product-tabs-content-bg:                               transparent !default
 $zen-product-gallery-mode:                                  slider !default;
 $zen-product-gallery-img-bg:                                transparent !default;
 $zen-product-gallery-img-color-overlay:                     0 !default;
+$zen-product-gallery-img-color-overlay-strength:            3 !default;
 $zen-product-gallery-sticky:                                0 !default;
 $zen-product-gallery-slider-width:                          7 !default;
 

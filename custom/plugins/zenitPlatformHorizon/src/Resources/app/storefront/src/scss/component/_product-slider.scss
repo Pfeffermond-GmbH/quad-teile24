@@ -4,11 +4,11 @@
     }
 
     &:not(.has-border) {
-        @include media-breakpoint-down(md) {
-            margin: px($zen-product-listing-card-padding * -.5);
-        }
-
         margin: px($zen-product-listing-card-padding * -1);
+
+        @include media-breakpoint-down(md) {
+            margin: px($zen-product-listing-card-padding-mobile * -1);
+        }
     }
 
     &,
@@ -16,11 +16,11 @@
     &.has-nav-outside,
     &.has-border.has-nav {
         // prevents the shadow of the product box from being cut off
-        @include media-breakpoint-down(md) {
-            padding: px($zen-product-listing-card-padding * .5);
-        }
-
         padding: px($zen-product-listing-card-padding);
+
+        @include media-breakpoint-down(md) {
+            padding: px($zen-product-listing-card-padding-mobile);
+        }
     }
 
     .product-slider-container {
@@ -135,56 +135,70 @@
     }
 }
 
-// prevents box shadow and borders from being visible on inactive slides.
-@if $zen-product-slider-style != "expanded" {
-    .product-slider-item {
-        &:not(.tns-slide-active) {
-            .product-box {
-                padding-inline: 1px;
-                box-shadow: none;
-            }
+// prevents box shadow and borders from being visible on inactive slides - default style.
+// sliders without a style modifier (outside of cms product slider elements) always behave like default.
+.product-slider-item {
+    &:not(.tns-slide-active) {
+        .product-box {
+            padding-inline: 1px;
+            box-shadow: none;
         }
     }
 }
 
 // product slider expanded style
-@if $zen-product-slider-style == "expanded" {
-    .cms-block-product-slider,
-    .cms-block-cross-selling {
+.product-slider.is-style-expanded {
+    overflow: visible;
+
+    &:focus-visible {
+        overflow: hidden;
+    }
+
+    .tns-ovh {
         overflow: visible;
     }
 
-    .cms-element-product-slider {
-        .product-slider {
-            overflow: visible;
+    .tns-item {
+        opacity: .25;
+        pointer-events: none;
 
-            &:focus-visible {
-                overflow: hidden;
-            }
+        &.tns-slide-active {
+            opacity: 1;
+            pointer-events: all;
+        }
+    }
 
-            .tns-ovh {
-                overflow: visible;
-            }
+    // restore the default product box shadow on inactive slides - they stay visible (25% opacity)
+    // in the expanded style, so the global default-style reset above must not apply here
+    .product-slider-item {
+        &:not(.tns-slide-active) {
+            .product-box {
+                padding-inline: 0;
 
-            .tns-item {
-                opacity: .25;
-                pointer-events: none;
+                @if $zen-product-listing-card-shadow == 1 {
+                    box-shadow: 0 0 px($zen-product-listing-card-padding * .5) $zen-product-listing-card-shadow-color;
 
-                &.tns-slide-active {
-                    opacity: 1;
-                    pointer-events: all;
+                    @include media-breakpoint-down(md) {
+                        box-shadow: 0 0 px($zen-product-listing-card-padding-mobile * .5) $zen-product-listing-card-shadow-color;
+                    }
                 }
             }
         }
     }
+}
 
-    .cms-block-container-row {
-        &:has(>:nth-child(2)) {
-            .cms-element-product-slider {
-                .product-slider {
-                    overflow: hidden;
-                }
-            }
+.cms-block-product-slider,
+.cms-block-cross-selling {
+    &:has(.product-slider.is-style-expanded) {
+        overflow: visible;
+    }
+}
+
+// multi column rows still need the clipping, even if the slider style is expanded
+.cms-block-container-row {
+    &:has(>:nth-child(2)) {
+        .product-slider.is-style-expanded {
+            overflow: hidden;
         }
     }
 }

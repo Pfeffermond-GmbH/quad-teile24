@@ -1,0 +1,15 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.1.0
+released-at: '2026-05-11'
+entries:
+  - id: 08c0dd45f2da4d36ad803d77e729ff7b
+    version_upgrade: minor
+    title:
+      de: E-Mail-Vorlagen zurücksetzen
+      en: Restore email templates
+    message:
+      de: Pickware E-Mail-Vorlagen können jetzt in der Shopware-Administration auf ihren Standardinhalt zurückgesetzt werden.
+      en: Pickware email templates can now be restored to their default content in the Shopware administration.
+    modules:
+      - email

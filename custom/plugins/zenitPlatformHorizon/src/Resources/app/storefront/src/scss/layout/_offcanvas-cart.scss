@@ -5,10 +5,17 @@ Custom skin styling for the cart offcanvas.
 */
 
 // .offcanvas-cart-scroll exists only if there is no SwagAmazonPayButton
-@include media-breakpoint-up(lg) {
-    .offcanvas-cart-scroll {
-        display: flex;
-        flex-direction: column;
+.offcanvas-body:has(.offcanvas-cart-scroll) {
+    // container-type should not be applied on .offcanvas-cart-scroll, because overflow-y: auto could then not supplied on .offcanvas-cart-items
+    container-name: offcanvas-cart-scroll;
+    container-type: size;
+}
+
+.offcanvas-cart-scroll {
+    display: flex;
+    flex-direction: column;
+
+    @container offcanvas-cart-scroll (height > 1000px) {
         height: 100%;
 
         .offcanvas-cart-items {
@@ -16,7 +23,7 @@ Custom skin styling for the cart offcanvas.
             overflow-y: auto;
             margin-left: $grid-gutter-width / -2;
             margin-right: $grid-gutter-width / -2;
-            padding: 0 $grid-gutter-width / 2 150px $grid-gutter-width / 2;
+            padding: 0 $grid-gutter-width / 2 $spacer $grid-gutter-width / 2;
         }
 
         .offcanvas-summary {
@@ -33,7 +40,7 @@ Custom skin styling for the cart offcanvas.
                 content: '';
                 display: block;
                 position: absolute;
-                height: 150px;
+                height: $spacer;
                 left: 0;
                 bottom: calc(100% + #{remToPx($spacer) + remToPx($spacer) + 1px});
                 right: 0;
@@ -46,36 +53,13 @@ Custom skin styling for the cart offcanvas.
     }
 }
 
-.offcanvas-cart-actions {
-    .input-group {
-        > .form-control {
-            // bugfix because of wrong placed label
-            &:not(:first-child) {
-                @if $zen-layout-forms-style != "underlined" {
-                    @include border-start-radius($zen-layout-input-radius * 1px);
-                } @else {
-                    &::-webkit-input-placeholder {
-                        @include text-color-contrast;
-                    }
+// the offcanvas header and the item list already provide the space around the alerts
+.offcanvas-cart .flashbags .alert {
+    margin-top: 0;
+    margin-bottom: 0;
 
-                    &::-moz-placeholder {
-                        @include text-color-contrast;
-                    }
-
-                    &:-ms-input-placeholder {
-                        @include text-color-contrast;
-                    }
-
-                    &::-ms-input-placeholder {
-                        @include text-color-contrast;
-                    }
-
-                    &::placeholder {
-                        @include text-color-contrast;
-                    }
-                }
-            }
-        }
+    &:not(:last-child) {
+        margin-bottom: $spacer-sm;
     }
 }
 
@@ -96,4 +80,57 @@ Custom skin styling for the cart offcanvas.
     .btn-link {
         --#{$prefix}btn-color: var(--#{$prefix}body-color);
     }
+}
+
+.zen-offcanvas-cart-actions-checkout.sticky-bottom {
+    padding: var(--#{$prefix}offcanvas-padding-x);
+    margin: calc(var(--#{$prefix}offcanvas-padding-x) * -1) calc(var(--#{$prefix}offcanvas-padding-x) * -1) 0;
+    bottom: calc(var(--#{$prefix}offcanvas-padding-x) * -1);
+
+    @if is-transparent($zen-container-bg) {
+        background: $body-bg;
+    } @else {
+        background: $zen-container-bg;
+    }
+
+    + .zen-offcanvas-cart-actions-cart {
+        position: relative;
+        margin-top: calc(var(--#{$prefix}offcanvas-padding-x) * -1);
+        z-index: $zindex-sticky;
+    }
+}
+
+// Friendly empty-state for the offcanvas cart (replaces the generic info alert)
+.offcanvas-cart:has(.zen-offcanvas-cart-empty) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.zen-offcanvas-cart-empty {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: $spacer * 2 0;
+}
+
+.zen-offcanvas-cart-empty-icon {
+    display: block;
+    margin-bottom: $spacer * 1.5;
+}
+
+.zen-offcanvas-cart-empty-title {
+    max-width: 22rem;
+    margin-bottom: $spacer-xs;
+    font-size: $h4-font-size;
+    font-weight: $font-weight-bold;
+}
+
+.zen-offcanvas-cart-empty-subline {
+    max-width: 22rem;
+    margin-bottom: $spacer-xl;
+    color: $text-muted;
 }

@@ -8,8 +8,8 @@ Contains the sticky header styles added by StickyHeader Plugin
 
 .header-main {
     &.fixed-top:not(.js-header-sticky) {
-        z-index: initial;
         transition: min-height 0.3s;
+        transition-delay: .2s; // Prevents the page from wiggling when scrolling up with a sticky header that has a lower sticky height.
     }
 
     &.js-header-sticky {
@@ -72,7 +72,7 @@ Contains the sticky header styles added by StickyHeader Plugin
             }
         }
 
-        &:not(.js-header-sticky-hide):not(.header-sticky-offset) {
+        &:not(.js-header-sticky-hide):not(.sticky-header-no-offset) {
             .header-inner {
                 @extend .zen-slide-in-top-by-margin; // do not use transform translateY, because of nested position fixed stacking context problem
             }
@@ -131,7 +131,7 @@ Contains the sticky header styles added by StickyHeader Plugin
             }
         }
 
-        &:not(.header-sticky-offset) {
+        &:not(.sticky-header-no-offset) {
             .header-inner {
                 @if $zen-main-navigation-style != "offcanvas-xl" {
                     @include media-breakpoint-up($breakpoint) {

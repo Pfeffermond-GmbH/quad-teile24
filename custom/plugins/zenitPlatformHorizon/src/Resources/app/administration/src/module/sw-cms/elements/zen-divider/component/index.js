@@ -34,7 +34,7 @@ Component.register('sw-cms-el-zen-divider', {
             let styles = {};
 
             styles['border-top-style'] = this.element.config.dividerStyle.value ? this.element.config.dividerStyle.value : 'solid';
-            styles['border-top-color'] = this.element.config.dividerColor.value ? this.element.config.dividerColor.value : '#333333';
+            styles['border-top-color'] = this.element.config.dividerColor.value ? this.element.config.dividerColor.value : 'var(--color-text-primary-default, #333333)';
             styles['border-top-width'] = this.element.config.dividerHeight.value ? this.element.config.dividerHeight.value : '1px';
 
             return styles;

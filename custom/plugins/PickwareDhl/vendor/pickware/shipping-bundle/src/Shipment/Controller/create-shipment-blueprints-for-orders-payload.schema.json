@@ -10,6 +10,9 @@
             "items": {
                 "$ref": "#/definitions/uuid"
             }
+        },
+        "shipmentBlueprintOverride": {
+            "$ref": "#/definitions/shipmentBlueprintOverride"
         }
     },
     "definitions": {
@@ -19,6 +22,21 @@
             "minLength": 32,
             "maxLength": 32,
             "pattern": "^[0-9a-f]{32}$"
+        },
+        "shipmentBlueprintOverride": {
+            "description": "Creates the blueprints for this carrier and shipment config instead of the ones of the order's shipping method",
+            "type": "object",
+            "required": ["carrierTechnicalName", "shipmentConfig"],
+            "properties": {
+                "carrierTechnicalName": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "shipmentConfig": {
+                    "type": "object"
+                }
+            },
+            "additionalProperties": false
         }
     }
 }

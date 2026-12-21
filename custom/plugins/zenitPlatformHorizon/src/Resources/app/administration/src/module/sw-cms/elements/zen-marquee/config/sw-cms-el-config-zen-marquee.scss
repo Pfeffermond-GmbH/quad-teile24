@@ -1,0 +1,73 @@
+@import "~scss/variables";
+
+.sw-cms-el-config-zen-marquee {
+    &__info {
+        width: 100%;
+    }
+
+    .has-border-top {
+        padding-top: 20px;
+        border-top: 1px solid var(--color-border-primary-default, $color-gray-300);
+    }
+
+    &__item {
+        padding: 16px;
+        margin-bottom: 16px;
+        border: 1px solid var(--color-border-primary-default, $color-gray-300);
+        border-radius: 4px;
+    }
+
+    &__item-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+
+        h3 {
+            margin: 0;
+        }
+    }
+
+    &__item-actions {
+        display: flex;
+        gap: 4px;
+    }
+
+    &__item-row {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 0 16px;
+    }
+
+    &__item-link {
+        .mt-switch {
+            margin-top: 8px;
+        }
+    }
+
+    &__icon-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__icon {
+        display: inline-flex;
+        flex: 0 0 auto;
+
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    &__add-item {
+        margin-bottom: 16px;
+    }
+
+    &__setting-option {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+        gap: 0 32px;
+    }
+}

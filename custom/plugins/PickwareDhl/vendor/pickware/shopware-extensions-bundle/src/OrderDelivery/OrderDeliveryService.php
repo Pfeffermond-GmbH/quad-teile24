@@ -27,6 +27,10 @@ class OrderDeliveryService
         $this->entityManager = $entityManager;
     }
 
+    /**
+     * @param list<string> $orderIds
+     * @return list<array{orderId: string, deliveryStateTechnicalName: string}>
+     */
     public function getPrimaryOrderDeliveryStates(array $orderIds, Context $context): array
     {
         if (count($orderIds) === 0) {

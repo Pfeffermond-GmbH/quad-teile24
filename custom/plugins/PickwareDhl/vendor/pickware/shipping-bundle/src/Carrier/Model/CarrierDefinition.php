@@ -11,21 +11,29 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Carrier\Model;
 
+use Pickware\BusinessDomainBundle\BusinessDomain;
+use Pickware\BusinessDomainBundle\Domain;
 use Pickware\DalBundle\Field\JsonSerializableObjectField;
 use Pickware\DalBundle\Field\NonUuidFkField;
 use Pickware\ShippingBundle\ParcelPacking\ParcelPackingConfiguration;
 use Shopware\Core\Content\MailTemplate\Aggregate\MailTemplateType\MailTemplateTypeDefinition;
+use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\BoolField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\PrimaryKey;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\Required;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\Runtime;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\WriteProtected;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\IntField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\JsonField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\ManyToOneAssociationField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 
+/**
+ * @extends EntityDefinition<CarrierEntity>
+ */
+#[BusinessDomain(Domain::Shipping)]
 class CarrierDefinition extends EntityDefinition
 {
     public const ENTITY_NAME = 'pickware_shipping_carrier';
@@ -64,12 +72,17 @@ class CarrierDefinition extends EntityDefinition
                 ParcelPackingConfiguration::class,
             ))->addFlags(new Required()),
             (new JsonField('capabilities', 'capabilities'))->addFlags(new Runtime(dependsOn: ['technicalName'])),
+            (new IntField('max_customer_reference_length', 'maxCustomerReferenceLength'))
+                ->addFlags(new Runtime(dependsOn: ['technicalName'])),
+            (new JsonField('transmittable_order_document_type_technical_names', 'transmittableOrderDocumentTypeTechnicalNames'))
+                ->addFlags(new Runtime(dependsOn: ['technicalName'])),
             (new BoolField('active', 'active'))->addFlags(new Runtime(dependsOn: ['technicalName'])),
 
             new NonUuidFkField(
                 'return_label_mail_template_type_technical_name',
                 'returnLabelMailTemplateTypeTechnicalName',
                 MailTemplateTypeDefinition::class,
+                'technicalName',
             ),
             new ManyToOneAssociationField(
                 'returnLabelMailTemplateType',
@@ -79,8 +92,11 @@ class CarrierDefinition extends EntityDefinition
             ),
             (new IntField('batch_size', 'batchSize'))->addFlags(new Required()),
             (new BoolField('supports_sender_address_for_shipments', 'supportsSenderAddressForShipments'))->addFlags(new Required()),
+            (new BoolField('supports_receiver_address_for_shipments', 'supportsReceiverAddressForShipments'))->addFlags(new Required()),
             (new BoolField('supports_receiver_address_for_return_shipments', 'supportsReceiverAddressForReturnShipments'))->addFlags(new Required()),
             (new BoolField('supports_importer_of_records_address', 'supportsImporterOfRecordsAddress'))->addFlags(new Required()),
+            // Only the carrier installer writes it: every carrier's configuration is read through it.
+            (new JsonField('configuration_description', 'configurationDescription'))->addFlags(new WriteProtected(Context::SYSTEM_SCOPE)),
         ]);
     }
 }

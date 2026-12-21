@@ -1,0 +1,95 @@
+@import "~scss/variables";
+
+.sw-cms-el-config-zen-brand {
+    .has-border-top {
+        padding-top: 20px;
+        border-top: 1px solid var(--color-border-primary-default, $color-gray-300);
+    }
+
+    &__title-row {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 0 16px;
+    }
+
+    &__hint {
+        margin-bottom: 12px;
+        font-size: $font-size-xs;
+        color: var(--color-text-secondary-default, $color-gray-600);
+    }
+
+    &__manufacturer-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 22px;
+    }
+
+    &__manufacturer {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 12px;
+        border: 1px solid var(--color-border-primary-default, $color-gray-300);
+        border-radius: 4px;
+    }
+
+    &__manufacturer-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 6px;
+        border-radius: 11px;
+        background: var(--color-background-tertiary-default, $color-gray-100);
+        color: var(--color-text-secondary-default, $color-gray-600);
+        font-size: $font-size-xxs;
+        font-weight: $font-weight-semi-bold;
+    }
+
+    &__manufacturer-logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 56px;
+        height: 32px;
+        color: var(--color-text-secondary-default, $color-gray-600);
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    &__manufacturer-name {
+        flex: 1 1 auto;
+        overflow: hidden;
+        min-width: 0;
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semi-bold;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__manufacturer-actions {
+        display: flex;
+        flex-shrink: 0;
+        gap: 4px;
+    }
+
+    &__autoplay-hint {
+        margin-bottom: 22px;
+
+        .sw-cms-zen-settings-group {
+            margin-top: 12px;
+        }
+    }
+
+    &__autoplay-hint-text {
+        margin-bottom: 0;
+    }
+}

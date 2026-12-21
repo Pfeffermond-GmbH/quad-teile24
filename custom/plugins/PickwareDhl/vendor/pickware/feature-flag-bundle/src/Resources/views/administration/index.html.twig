@@ -1,8 +1,9 @@
 {% sw_extends '@Administration/administration/index.html.twig' %}
 
-{% block administration_templates %}
+{% block administration_login_scripts %}
     <script nonce="{{ cspNonce }}">
         window.PICKWARE_INITIAL_FEATURE_FLAGS_SERIALIZED = '{{ pickwareFeatureGetFeatureFlags()|json_encode|raw }}'
+        window.PICKWARE_INITIAL_FEATURES_SERIALIZED = '{{ pickwareFeatureGetFeatures()|json_encode(constant('JSON_FORCE_OBJECT'))|raw }}'
     </script>
     {{ parent() }}
 {% endblock %}

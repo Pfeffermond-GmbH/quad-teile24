@@ -21,10 +21,10 @@
 
     .footer-logo-main {
         margin-bottom: $spacer-lg;
-        height: px($zen-header-height-mobile * $zen-logo-size-mobile / 100);
+        height: if($zen-footer-logo-height-mode == "custom", px($zen-footer-logo-height-mobile), px($zen-header-height-mobile * $zen-logo-size-mobile / 100));
 
         @include media-breakpoint-up(lg) {
-            height: px($zen-header-height * $zen-logo-size / 100);
+            height: if($zen-footer-logo-height-mode == "custom", px($zen-footer-logo-height), px($zen-header-height * $zen-logo-size / 100));
         }
     }
 }
@@ -47,7 +47,9 @@
 .footer-columns {
     border: none;
     padding-bottom: 0;
+    margin-bottom: 0;
     @include make-footer-row();
+    justify-content: $zen-footer-col-justify-content;
 
     > * {
         @include make-footer-col-ready();
@@ -57,6 +59,8 @@
 .footer-column {
     --#{$zen-prefix}footer-column-bg: #{$zen-footer-bg};
     --#{$zen-prefix}footer-column-color: #{$zen-footer-color};
+    --#{$zen-prefix}footer-column-headline-color: #{$zen-footer-color};
+    --#{$zen-prefix}footer-column-headline-hover-color: #{$zen-footer-hover-color};
     --#{$zen-prefix}link-color: #{$zen-footer-color};
     --#{$zen-prefix}link-hover-color: #{$zen-footer-hover-color};
     --#{$zen-prefix}before-color: #{$zen-footer-color};
@@ -86,7 +90,7 @@
                 position: absolute;
                 bottom: 0;
                 left: 0;
-                background: $zen-footer-hover-color;
+                background: var(--#{$zen-prefix}footer-column-headline-hover-color);
                 height: 1px;
 
                 @if $zen-footer-col-headline-font-align == "left" {
@@ -119,9 +123,12 @@
 
 .footer-column-headline {
     position: relative;
-    color: var(--#{$zen-prefix}footer-column-color);
+    color: var(--#{$zen-prefix}footer-column-headline-color);
+    font-family: inherit;
     @include font-size(px($zen-footer-col-headline-font-size));
     font-weight: $zen-footer-col-headline-font-weight;
+    line-height: inherit;
+    margin-bottom: 0;
     padding: $spacer 0;
     text-transform: $zen-footer-col-headline-text-transform;
 
@@ -147,6 +154,18 @@
     a {
         //needed because of stretched link
         z-index: 2;
+    }
+
+    // ... headline links (e.g. navigation columns) follow the headline colors instead of the column text colors
+    a:not(.btn) {
+        --#{$zen-prefix}link-color: var(--#{$zen-prefix}footer-column-headline-color);
+        --#{$zen-prefix}link-hover-color: var(--#{$zen-prefix}footer-column-headline-hover-color);
+    }
+
+    // ... collapse icon is part of the headline and follows its colors
+    .footer-column-toggle {
+        --#{$zen-prefix}toggle-btn-color: var(--#{$zen-prefix}footer-column-headline-color);
+        --#{$zen-prefix}toggle-btn-hover-color: var(--#{$zen-prefix}footer-column-headline-hover-color);
     }
 
     @if $zen-footer-col-headline-font-family == "headline" {
@@ -176,7 +195,7 @@
                     position: absolute;
                     bottom: 0;
                     margin: auto;
-                    background: $zen-footer-hover-color;
+                    background: var(--#{$zen-prefix}footer-column-headline-hover-color);
 
                     @if $zen-footer-col-headline-font-align == "left" {
                         left: 0;
@@ -191,19 +210,20 @@
             }
 
             @if $zen-footer-col-headline-style == "foreline" {
-                padding-left: $spacer-lg;
+                > span,
+                > a {
+                    position: relative;
 
-                &::before {
-                    content: '';
-                    width: $spacer;
-                    height: 2px;
-                    position: absolute;
-                    top: calc(#{remToPx($spacer-lg)} + #{px($zen-footer-col-headline-font-size)} * var(--#{$prefix}body-line-height) * .5);
-                    right: auto;
-                    bottom: auto;
-                    left: 0;
-                    background: $zen-footer-hover-color;
-                    transform: translateY(-50%);
+                    &::before {
+                        content: '';
+                        width: $spacer;
+                        height: 2px;
+                        position: absolute;
+                        top: calc(50% + 2px);
+                        left: ($spacer + $spacer / 2) * -1;
+                        background: var(--#{$zen-prefix}footer-column-headline-hover-color);
+                        transform: translateY(-50%);
+                    }
                 }
             }
         }
@@ -256,7 +276,8 @@
         color: var(--#{$zen-prefix}footer-column-color);
     }
 
-    a:not(.btn):not(.social-icon, .footer-contact-hotline > a) {
+    a:not(.btn):not(.social-icon, .footer-contact-hotline > a),
+    .btn-link-inline {
         position: relative;
         display: inline-block;
         text-decoration: none;
@@ -296,7 +317,8 @@
         }
     }
 
-    a:not(.btn):not(.social-icon, .footer-link, .footer-contact-hotline > a) {
+    a:not(.btn):not(.social-icon, .footer-link, .footer-contact-hotline > a),
+    .btn-link-inline {
         position: relative;
         display: inline-block;
         text-decoration: none;
@@ -370,14 +392,6 @@
         align-items: center;
     }
 
-    .footer-logo-main {
-        height: percent($zen-logo-size-mobile);
-
-        @include media-breakpoint-up(lg) {
-            height: percent($zen-logo-size);
-        }
-    }
-
     .footer-logo-picture {
         height: 100%;
     }
@@ -387,6 +401,8 @@
 .footer-hotline-column {
     --#{$zen-prefix}footer-column-bg: #{$zen-footer-hotline-column-bg};
     --#{$zen-prefix}footer-column-color: #{$zen-footer-hotline-column-color};
+    --#{$zen-prefix}footer-column-headline-color: #{$zen-footer-hotline-column-headline-color};
+    --#{$zen-prefix}footer-column-headline-hover-color: #{$zen-footer-hotline-column-headline-hover-color};
     --#{$zen-prefix}link-color: #{$zen-footer-hotline-column-color};
     --#{$zen-prefix}link-hover-color: #{$zen-footer-hotline-column-hover-color};
     --#{$zen-prefix}before-color: #{$zen-footer-hotline-column-color};
@@ -413,17 +429,31 @@
     .footer-contact-form {
         margin-top: $spacer;
     }
+
+    .footer-revocation-button {
+        display: flex;
+
+        @if $zen-footer-col-font-align == "left" {
+            justify-content: flex-start;
+        } @else if $zen-footer-col-font-align == "center" {
+            justify-content: center;
+        } @else if $zen-footer-col-font-align == "right" {
+            justify-content: flex-end;
+        }
+    }
 }
 
 .footer-newsletter {
     --#{$zen-prefix}footer-column-bg: #{$zen-footer-newsletter-column-bg};
     --#{$zen-prefix}footer-column-color: #{$zen-footer-newsletter-column-color};
+    --#{$zen-prefix}footer-column-headline-color: #{$zen-footer-newsletter-column-headline-color};
+    --#{$zen-prefix}footer-column-headline-hover-color: #{$zen-footer-newsletter-column-headline-hover-color};
     --#{$zen-prefix}link-color: #{$zen-footer-newsletter-column-color};
-    --#{$zen-prefix}link-hover-color: #{$zen-footer-newsletter-hover-color};
+    --#{$zen-prefix}link-hover-color: #{$zen-footer-newsletter-column-hover-color};
     --#{$zen-prefix}before-color: #{$zen-footer-newsletter-column-color};
-    --#{$zen-prefix}after-color: #{$zen-footer-newsletter-hover-color};
+    --#{$zen-prefix}after-color: #{$zen-footer-newsletter-column-hover-color};
     --#{$zen-prefix}toggle-btn-color: #{$zen-footer-newsletter-column-color};
-    --#{$zen-prefix}toggle-btn-hover-color: #{$zen-footer-newsletter-hover-color};
+    --#{$zen-prefix}toggle-btn-hover-color: #{$zen-footer-newsletter-column-hover-color};
 
     background-color: var(--#{$zen-prefix}footer-column-bg);
     color: var(--#{$zen-prefix}footer-column-color);
@@ -489,16 +519,9 @@
         .form-group {
             margin-bottom: 0;
         }
-
-        .form-control {
-            @if $zen-layout-forms-style != "underlined" and $zen-layout-button-radius == $zen-layout-input-radius {
-                @include border-end-radius(0);
-            }
-        }
     }
 
     .form-control {
-        @include transition($btn-transition);
         @if $zen-layout-forms-style == "underlined" {
             background-color: transparent;
         } @else {
@@ -531,85 +554,50 @@
             &::placeholder {
                 color: $zen-footer-newsletter-field-focus-color;
             }
+
+            /* Workaround for missing placeholder color in chrome */
+            /* stylelint-disable-next-line selector-no-vendor-prefix */
+            &::-webkit-input-placeholder {
+                color: $zen-footer-newsletter-field-focus-color;
+            }
         }
     }
 
-    .zen-footer-form-newsletter-email {
-        border-right: none;
-        padding-left: 2.5rem;
+    .footer-newsletter-input-group {
+        --#{$zen-prefix}input-color: #{$zen-footer-newsletter-field-color};
+        --#{$zen-prefix}input-bg: #{$zen-footer-newsletter-field-bg};
+        --#{$zen-prefix}input-border-color: #{$zen-footer-newsletter-field-border};
+        --#{$zen-prefix}input-focus-color: #{$zen-footer-newsletter-field-focus-color};
+        --#{$zen-prefix}input-focus-bg: #{$zen-footer-newsletter-field-focus-bg};
+        --#{$zen-prefix}input-focus-border-color: #{$zen-footer-newsletter-field-focus-border};
 
-        ~ .input-group-append .btn,
-        ~ .btn {
-            background: $zen-footer-newsletter-field-bg;
-            color: $zen-footer-newsletter-field-color;
-            border-color: $zen-footer-newsletter-field-border;
-            border-left: none;
+        @if $zen-layout-forms-style != "underlined" {
+            background: var(--#{$zen-prefix}input-bg);
+        }
 
-            .icon {
-                color: inherit;
-                width: 14px;
-                height: 14px;
+        &:focus-within {
 
-                > svg {
-                    top: 2px;
+            @if $zen-layout-forms-style != "underlined" {
+                background: var(--#{$zen-prefix}input-focus-bg);
+            }
+
+            .btn-footer-newsletter {
+                @include button-variant($zen-footer-newsletter-field-focus-color, $zen-footer-newsletter-field-focus-color);
+                @include zen-grow-shadow-base(var(--#{$prefix}btn-bg));
+
+                &:hover {
+                    @include zen-grow-shadow(var(--#{$prefix}btn-hover-bg));
                 }
             }
+        }
 
-            @if $zen-layout-forms-style == "underlined" {
-                border-radius: 0;
-                border-top: none;
-                border-right: none;
-                border-left: none;
-                border-bottom-width: 1px;
-                background-color: transparent;
-            }
+        .btn-footer-newsletter {
+            @include button-variant($zen-footer-newsletter-field-color, $zen-footer-newsletter-field-color);
+            @include zen-grow-shadow-base(var(--#{$prefix}btn-bg));
 
             &:hover {
-                box-shadow: none;
+                @include zen-grow-shadow(var(--#{$prefix}btn-hover-bg));
             }
-        }
-
-        &:focus {
-            ~ .icon-newsletter-input {
-                color: $zen-footer-newsletter-field-focus-color;
-            }
-
-            ~ .input-group-append .btn,
-            ~ .btn {
-                color: $zen-footer-newsletter-field-focus-color;
-                border-color: $zen-footer-newsletter-field-focus-border;
-
-                @if $zen-layout-forms-style == "underlined" {
-                    border-radius: 0;
-                    border-top: none;
-                    border-right: none;
-                    border-left: none;
-                    border-bottom-width: 1px;
-                    background-color: transparent;
-                } @else {
-                    background-color: $zen-footer-newsletter-field-focus-bg;
-                }
-
-                .icon {
-                    color: inherit;
-                }
-            }
-        }
-    }
-
-    .icon-newsletter-input {
-        position: absolute;
-        top: 0;
-        z-index: 9;
-        pointer-events: none;
-        color: rgba($zen-footer-newsletter-field-color, .75);
-        align-items: center;
-        display: inline-flex;
-        height: 100%;
-        left: $input-padding-x;
-
-        > svg {
-            top: 0;
         }
     }
 
@@ -637,7 +625,7 @@
         .privacy-notice {
             .btn-link-inline {
                 --#{$zen-prefix}toggle-btn-color: #{$zen-footer-newsletter-column-color};
-                --#{$zen-prefix}toggle-btn-hover-color: #{$zen-footer-newsletter-hover-color};
+                --#{$zen-prefix}toggle-btn-hover-color: #{$zen-footer-newsletter-column-hover-color};
             }
         }
 
@@ -740,11 +728,23 @@
 // newsletter column
 .footer-newsletter-column {
     --#{$zen-prefix}footer-column-color: #{$zen-footer-newsletter-column-color};
+    --#{$zen-prefix}footer-column-headline-color: #{$zen-footer-newsletter-column-headline-color};
+    --#{$zen-prefix}footer-column-headline-hover-color: #{$zen-footer-newsletter-column-headline-hover-color};
+    --#{$zen-prefix}link-color: #{$zen-footer-newsletter-column-color};
+    --#{$zen-prefix}link-hover-color: #{$zen-footer-newsletter-column-hover-color};
 
     .footer-logo {
         @include make-col(12);
         padding-right: calc(var(--#{$prefix}gutter-x) * .5);
         padding-left: calc(var(--#{$prefix}gutter-x) * .5);
+    }
+
+    .btn-link-inline {
+        color: var(--#{$zen-prefix}link-color);
+
+        &:hover {
+            color: var(--#{$zen-prefix}link-hover-color);
+        }
     }
 }
 
@@ -754,10 +754,26 @@
     object-fit: contain;
 }
 
+// navigation columns (assigned footer navigation)
+.footer-navigation-column {
+    --#{$zen-prefix}footer-column-bg: #{$zen-footer-navigation-column-bg};
+    --#{$zen-prefix}footer-column-color: #{$zen-footer-navigation-column-color};
+    --#{$zen-prefix}footer-column-headline-color: #{$zen-footer-navigation-column-headline-color};
+    --#{$zen-prefix}footer-column-headline-hover-color: #{$zen-footer-navigation-column-headline-hover-color};
+    --#{$zen-prefix}link-color: #{$zen-footer-navigation-column-color};
+    --#{$zen-prefix}link-hover-color: #{$zen-footer-navigation-column-hover-color};
+    --#{$zen-prefix}before-color: #{$zen-footer-navigation-column-color};
+    --#{$zen-prefix}after-color: #{$zen-footer-navigation-column-hover-color};
+    --#{$zen-prefix}toggle-btn-color: #{$zen-footer-navigation-column-color};
+    --#{$zen-prefix}toggle-btn-hover-color: #{$zen-footer-navigation-column-hover-color};
+}
+
 // custom columns
 .footer-custom-column {
     --#{$zen-prefix}footer-column-bg: #{$zen-footer-custom-column-bg};
     --#{$zen-prefix}footer-column-color: #{$zen-footer-custom-column-color};
+    --#{$zen-prefix}footer-column-headline-color: #{$zen-footer-custom-column-headline-color};
+    --#{$zen-prefix}footer-column-headline-hover-color: #{$zen-footer-custom-column-headline-hover-color};
     --#{$zen-prefix}link-color: #{$zen-footer-custom-column-color};
     --#{$zen-prefix}link-hover-color: #{$zen-footer-custom-column-hover-color};
     --#{$zen-prefix}before-color: #{$zen-footer-custom-column-color};
@@ -769,6 +785,8 @@
 .footer-custom-2-column {
     --#{$zen-prefix}footer-column-bg: #{$zen-footer-custom-2-column-bg};
     --#{$zen-prefix}footer-column-color: #{$zen-footer-custom-2-column-color};
+    --#{$zen-prefix}footer-column-headline-color: #{$zen-footer-custom-2-column-headline-color};
+    --#{$zen-prefix}footer-column-headline-hover-color: #{$zen-footer-custom-2-column-headline-hover-color};
     --#{$zen-prefix}link-color: #{$zen-footer-custom-2-column-color};
     --#{$zen-prefix}link-hover-color: #{$zen-footer-custom-2-column-hover-color};
     --#{$zen-prefix}before-color: #{$zen-footer-custom-2-column-color};
@@ -780,6 +798,8 @@
 .footer-custom-3-column {
     --#{$zen-prefix}footer-column-bg: #{$zen-footer-custom-3-column-bg};
     --#{$zen-prefix}footer-column-color: #{$zen-footer-custom-3-column-color};
+    --#{$zen-prefix}footer-column-headline-color: #{$zen-footer-custom-3-column-headline-color};
+    --#{$zen-prefix}footer-column-headline-hover-color: #{$zen-footer-custom-3-column-headline-hover-color};
     --#{$zen-prefix}link-color: #{$zen-footer-custom-3-column-color};
     --#{$zen-prefix}link-hover-color: #{$zen-footer-custom-3-column-hover-color};
     --#{$zen-prefix}before-color: #{$zen-footer-custom-3-column-color};
@@ -791,6 +811,8 @@
 .footer-payment-logos-column {
     --#{$zen-prefix}footer-column-bg: #{$zen-footer-payment-logos-column-bg};
     --#{$zen-prefix}footer-column-color: #{$zen-footer-payment-logos-column-color};
+    --#{$zen-prefix}footer-column-headline-color: #{$zen-footer-payment-logos-column-headline-color};
+    --#{$zen-prefix}footer-column-headline-hover-color: #{$zen-footer-payment-logos-column-headline-hover-color};
     --#{$zen-prefix}link-color: #{$zen-footer-payment-logos-column-color};
     --#{$zen-prefix}link-hover-color: #{$zen-footer-payment-logos-column-hover-color};
     --#{$zen-prefix}before-color: #{$zen-footer-payment-logos-column-color};
@@ -810,6 +832,8 @@
 .footer-shipping-logos-column {
     --#{$zen-prefix}footer-column-bg: #{$zen-footer-shipping-logos-column-bg};
     --#{$zen-prefix}footer-column-color: #{$zen-footer-shipping-logos-column-color};
+    --#{$zen-prefix}footer-column-headline-color: #{$zen-footer-shipping-logos-column-headline-color};
+    --#{$zen-prefix}footer-column-headline-hover-color: #{$zen-footer-shipping-logos-column-headline-hover-color};
     --#{$zen-prefix}link-color: #{$zen-footer-shipping-logos-column-color};
     --#{$zen-prefix}link-hover-color: #{$zen-footer-shipping-logos-column-hover-color};
     --#{$zen-prefix}before-color: #{$zen-footer-shipping-logos-column-color};
@@ -830,41 +854,54 @@
 .footer-social-column {
     --#{$zen-prefix}footer-column-bg: #{$zen-footer-social-column-bg};
     --#{$zen-prefix}footer-column-color: #{$zen-footer-social-column-color};
+    --#{$zen-prefix}footer-column-headline-color: #{$zen-footer-social-column-headline-color};
+    --#{$zen-prefix}footer-column-headline-hover-color: #{$zen-footer-social-column-headline-hover-color};
     --#{$zen-prefix}link-color: #{$zen-footer-social-column-color};
     --#{$zen-prefix}link-hover-color: #{$zen-footer-social-column-hover-color};
     --#{$zen-prefix}before-color: #{$zen-footer-social-column-color};
     --#{$zen-prefix}after-color: #{$zen-footer-social-column-hover-color};
     --#{$zen-prefix}toggle-btn-color: #{$zen-footer-social-column-color};
     --#{$zen-prefix}toggle-btn-hover-color: #{$zen-footer-social-column-hover-color};
+    --#{$zen-prefix}social-icon-bg: #{$zen-footer-social-column-icon-bg};
+    --#{$zen-prefix}social-icon-hover-bg: #{$zen-footer-social-column-icon-hover-bg};
 
     .social-icons {
         display: inline-block;
     }
 
     .social-icon {
+        transition: background-color .3s, scale .3s;
+
         .icon {
-            color: var(--#{$zen-prefix}link-color);
             transition: color .3s;
+            color: var(--#{$zen-prefix}link-color);
         }
 
-        &:hover .icon {
-            color: var(--#{$zen-prefix}link-hover-color);
+        &:hover {
+            scale: 1.075;
+
+            .icon {
+                // specify because of default link-hover-color on <a>
+                --#{$zen-prefix}link-hover-color: #{$zen-footer-social-column-hover-color};
+
+                color: var(--#{$zen-prefix}link-hover-color);
+            }
         }
     }
 
     .icon-style-square,
     [class*="icon-style-round"] {
-        background: var(--#{$zen-prefix}link-color);
+        background: var(--#{$zen-prefix}social-icon-bg);
 
         .icon {
-            color: var(--#{$zen-prefix}link-hover-color);
+            color: var(--#{$zen-prefix}link-color);
         }
 
         &:hover {
-            background: var(--#{$zen-prefix}link-hover-color);
+            background: var(--#{$zen-prefix}social-icon-hover-bg);
 
             .icon {
-                color: var(--#{$zen-prefix}link-color);
+                color: var(--#{$zen-prefix}link-hover-color);
             }
         }
     }
@@ -973,15 +1010,19 @@
         text-align: center;
 
         .social-icon {
-            transition: background .3s;
+            transition: background .3s, scale .3s;
 
             .icon {
                 transition: color .3s;
                 color: $zen-footer-bottom-color;
             }
 
-            &:hover .icon {
-                color: $zen-footer-bottom-hover-color;
+            &:hover {
+                scale: 1.075;
+
+                .icon {
+                    color: $zen-footer-bottom-hover-color;
+                }
             }
         }
 
@@ -1002,6 +1043,63 @@
             }
         }
     }
+
+    .footer-revocation-button {
+        display: flex;
+        justify-content: center;
+        margin-block: $spacer-xs;
+    }
+
+    &:has(.footer-service-menu-list, .footer-vat) {
+        .footer-revocation-button {
+            @include media-breakpoint-up(lg) {
+                justify-content: flex-end;
+            }
+        }
+    }
+
+    // when integrated into the service menu list, the button sits inline with the
+    // links, so strip the standalone spacing (incl. the core .mt-4 utility on the wrapper)
+    .footer-service-menu-item-revocation {
+        display: flex;
+        align-items: center;
+
+        .footer-revocation-button {
+            margin: 0;
+        }
+    }
+}
+
+// color keyed to the actual footer container (hotline column or footer bottom) -
+// both independently configurable, hardcoding one made the button unreadable in the other
+// context (#3800). Falls back to zen-footer-bottom-color outside .footer-column.
+$zen-footer-revocation-hotline-surface: if($zen-footer-hotline-column-bg == transparent, $zen-footer-bg, $zen-footer-hotline-column-bg);
+$zen-footer-revocation-bottom-surface: if($zen-footer-bottom-bg == transparent, $zen-footer-bg, $zen-footer-bottom-bg);
+
+.footer-revocation-button .btn {
+    @include button-size($btn-padding-y-sm, $btn-padding-x-sm, $btn-font-size-sm, $btn-border-radius-sm);
+
+    --#{$prefix}btn-bg: transparent;
+    --#{$prefix}btn-color: var(--#{$zen-prefix}footer-column-color, #{$zen-footer-bottom-color});
+    --#{$prefix}btn-border-color: var(--#{$zen-prefix}footer-column-color, #{$zen-footer-bottom-color});
+
+    --#{$prefix}btn-hover-bg: var(--#{$zen-prefix}footer-column-color, #{$zen-footer-bottom-color});
+    --#{$prefix}btn-hover-border-color: var(--#{$zen-prefix}footer-column-color, #{$zen-footer-bottom-color});
+    --#{$prefix}btn-hover-color: #{$zen-footer-bg}; // opaque surface, refined per context below
+
+    --#{$prefix}btn-active-bg: var(--#{$zen-prefix}footer-column-color, #{$zen-footer-bottom-color});
+    --#{$prefix}btn-active-border-color: var(--#{$zen-prefix}footer-column-color, #{$zen-footer-bottom-color});
+    --#{$prefix}btn-active-color: #{$zen-footer-bg};
+}
+
+.footer-hotline-column .footer-revocation-button .btn {
+    --#{$prefix}btn-hover-color: #{$zen-footer-revocation-hotline-surface};
+    --#{$prefix}btn-active-color: #{$zen-footer-revocation-hotline-surface};
+}
+
+.footer-bottom .footer-revocation-button .btn {
+    --#{$prefix}btn-hover-color: #{$zen-footer-revocation-bottom-surface};
+    --#{$prefix}btn-active-color: #{$zen-footer-revocation-bottom-surface};
 }
 
 .footer-logos {
@@ -1047,6 +1145,7 @@
 .footer-service-menu-list {
     column-gap: $spacer;
     justify-content: center;
+    align-items: center;
 
     @include media-breakpoint-up(md) {
         justify-content: flex-end;

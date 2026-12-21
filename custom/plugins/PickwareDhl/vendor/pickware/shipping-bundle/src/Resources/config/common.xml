@@ -107,8 +107,9 @@
             <label lang="de-DE">Konfigurierter Zollwert statt Preis der Bestellposition priorisieren</label>
             <defaultValue>false</defaultValue>
             <helpText>
-                When creating export documents, the customs value of the product is used instead of the price of the
-                order item.
+                The customs value of an order item is taken from the customs value configured at the product first. The
+                price of the order item is only used if no customs value is configured. If this option is disabled, the
+                price of the order item takes priority. In both cases, the product price is used as the last option.
             </helpText>
             <helpText lang="de-DE">
                 Für den Zollwert einer Bestellposition wird zuerst der am Produkt hinterlegte Zollwert verwendet. Nur
@@ -173,66 +174,12 @@
                 declaration CN 23. Must be provided in English or French.
             </helpText>
         </input-field>
-        <input-field>
-            <name>senderAddressCustomsReference</name>
-            <label>Customs Reference</label>
-            <label lang="de-DE">Kennnummer für Zollzwecke</label>
-            <helpText>
-                Whether the field must be filled in depends on the regulations of the country of origin and destination.
-                Possible values are for example your importer code (customs/EORI number), tax code or VAT no.
-            </helpText>
-            <helpText lang="de-DE">
-                Ob das Feld ausgefüllt werden muss, hängt von den Bestimmungen des Herkunfts- und Ziellandes ab.
-                Mögliche Werte sind beispiele deine Zollnummer (EORI-Nummer), Steuernummer oder Umsatzsteuer-ID-Nr.
-            </helpText>
-        </input-field>
         <input-field type="text">
             <name>customsInformationOfficeOfOrigin</name>
             <label>Office of origin</label>
             <label lang="de-DE">Einlieferungsstelle</label>
             <helpText lang="de-DE">Name der Postfiliale, in die die Pakete eingeliefert werden.</helpText>
             <helpText>Name of the post office where the parcels are committed.</helpText>
-        </input-field>
-        <input-field type="text">
-            <name>customsInformationComment</name>
-            <label>Comment</label>
-            <label lang="de-DE">Bemerkung</label>
-            <helpText lang="de-DE">
-                Gib hier an, wenn deine Waren bestimmten Bedingungen unterliegen, z.B. Quarantänebestimmungen,
-                Gesundheitskontrollen, Bestimmungen für Pflanzenschutzmittel usw. Entspricht dem Feld (11) auf der
-                Zollinhaltserklärung CN 23. Muss in englischer oder französischer Sprache angegeben werden.
-            </helpText>
-            <helpText>
-                Specify here if your goods are subject to certain restrictions, e.g. quarantine regulations,
-                health checks, provisions for plant protection products, etc. Corresponds to the field (11) on
-                customs declaration CN 23. Must be provided in English or French.
-            </helpText>
-        </input-field>
-        <input-field type="textarea">
-            <name>customsInformationPermitNumbers</name>
-            <label>Numbers of Permits or Licences</label>
-            <label lang="de-DE">Nummern der Genehmigungen oder Lizenzen</label>
-            <helpText lang="de-DE">
-                Diese Angabe ist nur in Ausnahmefällen nötig und kann im Allgemeinen ignoriert werden.
-                Entspricht dem Feld (12) auf der Zollinhaltserklärung CN 23.
-            </helpText>
-            <helpText>
-                This specification is only necessary in exceptional cases and can usually be ignored. Corresponds to the
-                field (12) on customs declaration CN 23.
-            </helpText>
-        </input-field>
-        <input-field type="textarea">
-            <name>customsInformationCertificateNumbers</name>
-            <label>Numbers of certificates</label>
-            <label lang="de-DE">Nummern der Bescheinigungen</label>
-            <helpText lang="de-DE">
-                Diese Angabe ist nur in Ausnahmefällen nötig und kann im Allgemeinen ignoriert werden.
-                Entspricht dem Feld (13) auf der Zollinhaltserklärung CN 23.
-            </helpText>
-            <helpText>
-                This specification is only necessary in exceptional cases and can usually be ignored. Corresponds to the
-                field (13) on customs declaration CN 23.
-            </helpText>
         </input-field>
     </card>
 </config>

@@ -1,0 +1,102 @@
+{% block sw_cms_element_zen_testimonial %}
+    <div
+            class="sw-cms-el-zen-testimonial"
+            :class="elemClasses"
+            :style="elemStyles"
+    >
+        {% block sw_cms_element_zen_testimonial_title %}
+            <div
+                    v-if="config.title.value"
+                    class="sw-cms-el-zen-testimonial__title"
+            >
+                {{ config.title.value }}
+            </div>
+        {% endblock %}
+
+        {% block sw_cms_element_zen_testimonial_placeholder %}
+            <div
+                    v-if="items.length === 0"
+                    class="sw-cms-el-zen-testimonial__placeholder"
+            >
+                {{ $t('sw-cms.elements.zenTestimonial.preview.placeholder') }}
+            </div>
+        {% endblock %}
+
+        <div
+                v-else
+                class="sw-cms-el-zen-testimonial__grid"
+        >
+            {% block sw_cms_element_zen_testimonial_item %}
+                <figure
+                        v-for="(item, index) in visibleItems"
+                        :key="index"
+                        class="sw-cms-el-zen-testimonial__card"
+                >
+                    <div
+                            v-if="showAvatar"
+                            class="sw-cms-el-zen-testimonial__avatar"
+                            :class="{ 'is--placeholder': !item.mediaUrl }"
+                    >
+                        <img
+                                v-if="item.mediaUrl"
+                                :src="item.mediaUrl"
+                                alt=""
+                        >
+                        <template v-else>
+                            <span v-if="initials(item)">{{ initials(item) }}</span>
+                            <mt-icon
+                                    v-else
+                                    name="regular-user"
+                                    size="40%"
+                            />
+                        </template>
+                    </div>
+
+                    <div class="sw-cms-el-zen-testimonial__content">
+                        <div
+                                v-if="item.rating > 0"
+                                class="sw-cms-el-zen-testimonial__rating"
+                        >
+                            <span
+                                    v-for="position in 5"
+                                    :key="position"
+                                    class="sw-cms-el-zen-testimonial__star"
+                            >
+                                <mt-icon
+                                        name="solid-star"
+                                        size="14px"
+                                />
+                                <mt-icon
+                                        class="sw-cms-el-zen-testimonial__star-fill"
+                                        name="solid-star"
+                                        size="14px"
+                                        :style="starFillStyle(item.rating, position)"
+                                />
+                            </span>
+                        </div>
+
+                        <blockquote
+                                class="sw-cms-el-zen-testimonial__quote"
+                                :class="{ 'has--quotation-marks': config.showQuotationMarks.value }"
+                                v-html="$sanitize(item.quote)"
+                        ></blockquote>
+
+                        <figcaption
+                                v-if="item.name || item.subline"
+                                class="sw-cms-el-zen-testimonial__author"
+                        >
+                            <span
+                                    v-if="item.name"
+                                    class="sw-cms-el-zen-testimonial__name"
+                            >{{ item.name }}</span>
+                            <span
+                                    v-if="item.subline"
+                                    class="sw-cms-el-zen-testimonial__subline"
+                            >{{ item.subline }}</span>
+                        </figcaption>
+                    </div>
+                </figure>
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

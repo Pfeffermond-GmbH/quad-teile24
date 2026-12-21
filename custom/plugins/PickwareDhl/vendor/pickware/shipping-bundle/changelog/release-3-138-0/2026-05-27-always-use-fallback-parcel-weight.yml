@@ -1,0 +1,12 @@
+id: c7a3b718c95d4aa4a13e908a61792c22
+version_upgrade: minor
+title:
+  de: Fallback-Paketgewicht pro Versandart
+  en: Fallback parcel weight per shipping method
+message:
+  de: Pro Versandart kann jetzt eingestellt werden, dass immer das Fallback-Paketgewicht anstatt des berechneten Paketgewichts verwendet wird.
+  en: It is now possible to configure per shipping method that the fallback parcel weight is always used instead of the calculated parcel weight.
+modules:
+  - shipping-labels
+issues:
+  - pickware/shopware-plugins#13729

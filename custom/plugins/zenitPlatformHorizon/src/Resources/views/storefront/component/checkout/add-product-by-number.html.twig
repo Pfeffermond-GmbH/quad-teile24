@@ -1,0 +1,62 @@
+{# shopware-block: ed447d205f8d4eadb00bf6149055afc5b9ce59d963939e4ded663e41700d9a13@v6.7.11.0 #}
+{% block page_checkout_cart_add_product %}
+    {# ... @zenit - changed class to col-md-6 #}
+    {# ... @zenit - @deprecated tag:v6.8.0 - inherit inner blocks with sw_block #}
+    {# ... @zenit - added class form-group to enable floating labels #}
+    <div class="col-md-5 cart-add-product-container">
+        <form action="{{ path('frontend.checkout.product.add-by-number') }}"
+              class="cart-add-product form-group"
+              method="post">
+            {# shopware-block: 7b000764febe7ff61c81c48e3f7f70c502f0a5d216d4246de6e0be7521ba0789@v6.7.8.0 #}
+            {% block page_checkout_cart_add_product_redirect %}
+                <input type="hidden"
+                       name="redirectTo"
+                       value="frontend.checkout.cart.page">
+            {% endblock %}
+
+            {# shopware-block: 89a7ebb92b42ead2351e5d203f287413a074bb1cdb621f01c44c6d1854b56b9a@v6.7.11.0 #}
+            {# ... @zenit - @deprecated tag:v6.8.0 - inherit inner blocks with sw_block #}
+            {% if not theme_config('zen-layout-forms-floating-labels') %}
+                {% block page_checkout_cart_add_product_label %}
+                    <label class="mb-1" for="addProductInput">
+                        {{ 'checkout.addProductLabel'|trans|sw_sanitize }}
+                    </label>
+                {% endblock %}
+            {% endif %}
+
+            {# shopware-block: 7149f1c5d690309d4727a4b32e83b87bf8e993f93164185e0095e5419df71683@v6.7.11.0 #}
+            {% block page_checkout_cart_add_product_input_group %}
+                {# ... @zenit - replaced .input-group with .add-by-number-input-group.zen-input-group #}
+                <div class="add-by-number-input-group zen-input-group">
+                    {% if not theme_config('zen-layout-forms-floating-labels') %}
+                        {# shopware-block: 38ec2eab6f586b22147106c1feecfeb40de3488e410565ef5977dee0fe0018f1@v6.7.11.0 #}
+                        {# ... @zenit - @deprecated tag:v6.8.0 - inherit inner blocks with sw_block #}
+                        {% block page_checkout_cart_add_product_input %}
+                            <input type="text"
+                                   name="number"
+                                   class="form-control"
+                                   id="addProductInput"
+                                   placeholder="{{ 'checkout.addProductPlaceholder'|trans|striptags }}">
+                        {% endblock %}
+                    {% else %}
+                        <div class="label-floating">
+                            {{ sw_block('page_checkout_cart_add_product_label') }}
+                            {{ sw_block('page_checkout_cart_add_product_input') }}
+                        </div>
+                    {% endif %}
+
+                    {# shopware-block: 7a3b3b787f529d65acac226fa8951d10549099426a60c5877822d531891745fe@v6.7.8.0 #}
+                    {% block page_checkout_cart_add_product_submit %}
+                        {# ... @zenit - added .btn-icon-only #}
+                        <button class="btn btn-secondary add-product-button btn-icon-only"
+                                type="submit"
+                                aria-labelledby="addProductInput"
+                                id="addProductButton">
+                            {% sw_icon 'checkmark' %}
+                        </button>
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        </form>
+    </div>
+{% endblock %}

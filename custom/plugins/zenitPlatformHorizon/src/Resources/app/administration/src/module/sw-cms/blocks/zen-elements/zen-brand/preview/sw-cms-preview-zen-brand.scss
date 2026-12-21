@@ -1,0 +1,55 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    padding: 15px;
+
+    // the arrows sit next to the logos, like the outside navigation in the storefront
+    &__stage {
+        display: grid;
+        grid-template-columns: 10px minmax(0, 1fr) 10px;
+        align-items: center;
+        gap: 5px;
+        width: 100%;
+    }
+
+    &__track {
+        display: grid;
+        flex: 1 1 auto;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    &__card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 36px;
+        border-radius: 5px;
+        background: var(--color-background-tertiary-default, $color-gray-100);
+        color: $color-gray-400;
+    }
+
+    &__progress {
+        display: flex;
+        gap: 3px;
+    }
+
+    &__progress-step {
+        display: block;
+        width: 8px;
+        height: 3px;
+        border-radius: 2px;
+        background: $color-gray-300;
+
+        &.is--active {
+            width: 16px;
+            background: $color-gray-500;
+        }
+    }
+}

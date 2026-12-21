@@ -1,0 +1,29 @@
+{
+    "sw-cms": {
+        "zenGrid": {
+            "confirm": {
+                "title": "Remove elements?",
+                "message": "No element is removed. | 1 element with its settings is removed. | {count} elements with their settings are removed."
+            },
+            "editGrid": "Edit grid",
+            "choosePreset": "Choose template",
+            "customPreset": "Custom",
+            "done": "Done",
+            "addRowAbove": "Insert row above",
+            "addRowBelow": "Insert row below",
+            "removeRow": "Delete row",
+            "addColumnStart": "Add column on the left",
+            "addColumnEnd": "Add column on the right",
+            "removeColumn": "Delete column",
+            "splitColumn": "Split column into rows",
+            "resize": "Column width ({device})",
+            "offset": "Left offset ({device})",
+            "columnsPerLine": "Columns per line ({device})",
+            "devices": {
+                "mobile": "Mobile",
+                "tablet": "Tablet",
+                "desktop": "Desktop"
+            }
+        }
+    }
+}

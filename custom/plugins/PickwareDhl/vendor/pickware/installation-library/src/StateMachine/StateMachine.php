@@ -16,7 +16,12 @@ use Pickware\PhpStandardLibrary\Collection\ImmutableCollection;
 class StateMachine
 {
     private string $technicalName;
+
+    /**
+     * @var array<string, string>
+     */
     private array $nameTranslations;
+
     private StateMachineState $initialState;
 
     /**
@@ -25,7 +30,7 @@ class StateMachine
     private array $states;
 
     /**
-     * @param array $nameTranslations Name (property 'name') translations for the locale codes de-DE and en-GB. E.g. [
+     * @param array<string, string> $nameTranslations Name (property 'name') translations for the locale codes de-DE and en-GB. E.g. [
      *   'de-DE' => 'Meine Status Maschine',
      *   'en-GB' => 'My State Machine',
      * ]
@@ -48,6 +53,9 @@ class StateMachine
         return $this->technicalName;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getNameTranslations(): array
     {
         return $this->nameTranslations;
@@ -92,7 +100,7 @@ class StateMachine
         return false;
     }
 
-    private function getStateByTechnicalName(string $technicalName): ?StateMachineState
+    public function getStateByTechnicalName(string $technicalName): ?StateMachineState
     {
         foreach ($this->states as $state) {
             if ($state->getTechnicalName() === $technicalName) {

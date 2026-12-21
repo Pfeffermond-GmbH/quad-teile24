@@ -7,6 +7,13 @@
                 padding-bottom: $spacer-xl;
             }
 
+            .product-detail-tab-title {
+                // showing the badge here is not necessary due to the visible content
+                .badge.rounded-pill {
+                    display: none;
+                }
+            }
+
             .offcanvas-header,
             .product-detail-tab-preview,
             .product-detail-tab-navigation {
@@ -23,11 +30,6 @@
                     opacity: 1;
                     padding-bottom: 30px;
                 }
-
-                //showing the badge here is not neccessary due to the visible content
-                .badge.rounded-pill {
-                    display: none;
-                }
             }
         }
     }
@@ -36,6 +38,13 @@
 @if $zen-product-detail-tabs-mode == "linear" {
     @include media-breakpoint-up(sm) {
         .product-detail-tabs:not(.product-detail-cross-selling) {
+            .product-detail-tab-title {
+                // showing the badge here is not necessary due to the visible content
+                .badge.rounded-pill {
+                    display: none;
+                }
+            }
+
             .offcanvas-header,
             .product-detail-tab-preview,
             .product-detail-tab-navigation {
@@ -47,11 +56,6 @@
                     display: block;
                     opacity: 1;
                     padding-bottom: 30px;
-                }
-
-                //showing the badge here is not neccessary due to the visible content
-                .badge.rounded-pill {
-                    display: none;
                 }
             }
         }

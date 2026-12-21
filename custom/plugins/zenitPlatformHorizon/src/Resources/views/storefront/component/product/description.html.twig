@@ -23,10 +23,11 @@
     {% endif %}
 {% endblock %}
 
-{# shopware-block: ff1c70af4c70c8bc64f1308c7348dcbceb05e734d91d777610dbdf4fcdb21838@v6.7.3.0 #}
+{# shopware-block: 2c8630b2c2cb3b41c5e778b6a807bb602d847fa14931f186c5554990d7b95bf9@v6.7.9.0 #}
 {% block component_product_description_content_text %}
     {{ parent() }}
 
+    {# ... @zenit - added documents  #}
     {% if documents and theme_config('zen-product-documents-position') == 'description' and documents|length < theme_config('zen-product-documents-tab-threshold') %}
         {% if theme_config('zen-product-documents-mode') == 'cards' %}
             {% sw_include '@zenitPlatformHorizon/storefront/component/product/documents/documents-cards.html.twig' with { documentsIds: documents, position: 'description' } %}
@@ -48,7 +49,7 @@
 {% endblock %}
 
 {% block utilities_offcanvas_close_text %}
-    <h4 data-id="off-canvas-headline" class="offcanvas-title">
+    <span data-id="off-canvas-headline" class="h2 offcanvas-title">
         {{ 'detail.tabsDescription'|trans|sw_sanitize }}
-    </h4>
+    </span>
 {% endblock %}

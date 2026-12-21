@@ -1,0 +1,10 @@
+{% block zen_update_button %}
+<mt-button
+    v-if="!!plugin.upgradeVersion"
+    size="default"
+    variant="primary"
+    @click="openExtensions"
+>
+    {{ $tc('zen-theme-horizon.general.updateAvailable') }} {{ plugin.upgradeVersion }}
+</mt-button>
+{% endblock %}

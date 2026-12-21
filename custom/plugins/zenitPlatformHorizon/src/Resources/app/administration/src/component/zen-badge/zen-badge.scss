@@ -1,0 +1,28 @@
+@import "../zen-variables";
+
+.zen-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+
+    &--soft {
+        gap: 8px;
+        padding: 3px 14px;
+        border: 0;
+        background: $zen-bg-subtle;
+        color: $zen-text;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+
+    &--solid {
+        padding: 0 10px;
+        background: $color-darkgray-200;
+        color: $color-white;
+        font-size: 12px;
+        line-height: 22px;
+        letter-spacing: 0.02em;
+    }
+}

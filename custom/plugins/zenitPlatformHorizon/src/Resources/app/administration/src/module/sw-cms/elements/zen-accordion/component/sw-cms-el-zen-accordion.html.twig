@@ -1,0 +1,64 @@
+{% block sw_cms_element_zen_accordion %}
+    <div
+        class="sw-cms-el-zen-accordion"
+        :class="elemClasses"
+        :style="elemStyles"
+    >
+        <div
+            class="sw-cms-el-zen-accordion__inner"
+            :style="alignStyles"
+        >
+            {% block sw_cms_element_zen_accordion_headline %}
+                <div
+                    v-if="element.config.headline.value"
+                    class="sw-cms-el-zen-accordion__headline"
+                >
+                    {{ element.config.headline.value }}
+                </div>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_accordion_items %}
+                <div class="sw-cms-el-zen-accordion__items">
+                    <div
+                        v-for="(accordionItem, index) in items"
+                        :key="index"
+                        class="sw-cms-el-zen-accordion__item"
+                        :class="{ 'is--expanded': isItemOpen(accordionItem) }"
+                    >
+                        <div
+                            class="sw-cms-el-zen-accordion__title"
+                            role="button"
+                            tabindex="0"
+                            :aria-expanded="isItemOpen(accordionItem) ? 'true' : 'false'"
+                            @click="onToggleItem(accordionItem)"
+                            @keydown.enter.prevent="onToggleItem(accordionItem)"
+                            @keydown.space.prevent="onToggleItem(accordionItem)"
+                        >
+                            <span
+                                v-if="accordionItem.icon && accordionItem.icon !== 'none'"
+                                class="sw-cms-el-zen-accordion__icon"
+                                v-html="getIconSVG(accordionItem.icon)"
+                            ></span>
+
+                            <span class="sw-cms-el-zen-accordion__title-text">
+                                {{ accordionItem.title || $t('sw-cms.elements.zenAccordion.config.content.placeholder.title') }}
+                            </span>
+
+                            <mt-icon
+                                class="sw-cms-el-zen-accordion__toggle"
+                                name="regular-chevron-down-xs"
+                                size="12px"
+                            />
+                        </div>
+
+                        <div
+                            v-if="isItemOpen(accordionItem)"
+                            class="sw-cms-el-zen-accordion__content"
+                            v-html="$sanitize(accordionItem.content)"
+                        ></div>
+                    </div>
+                </div>
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

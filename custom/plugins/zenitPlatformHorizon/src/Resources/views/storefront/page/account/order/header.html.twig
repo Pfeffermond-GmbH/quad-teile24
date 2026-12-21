@@ -1,9 +1,9 @@
 {% sw_extends '@Storefront/storefront/page/account/order/header.html.twig' %}
 
-{# shopware-block: 43064f1bba530c3347d419bc759058211b4f6fd3bec6f5238c4eaf4c5315acc5@v6.6.6.1 #}
+{# shopware-block: 3e6db462669ffa4b2499e1077cc331e945a53d60256c84e48f9d29bf2f3777e8@v6.7.8.0 #}
 {% block layout_header_minimal_button %}
     {#  ... @zenit - added minimalButtonClasses #}
-    <div class="col-md-4 header-minimal-back-to-shop {{ minimalButtonClasses }}">
+    <div class="header-minimal-back-to-shop {{ minimalButtonClasses }}">
         {% if context.customer and context.customer.guest %}
             {#  ... @zenit -  removed `.btn-outline-primary`, add icon, add span, add `minimalButtonTextClasses` #}
             <a href="{{ path('frontend.account.order.single.page', {deepLinkCode: page.order.deepLinkCode}) }}"

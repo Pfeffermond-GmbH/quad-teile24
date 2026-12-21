@@ -1,6 +1,10 @@
 @import "~scss/variables";
 
 .sw-cms-el-config-zen-image-slider {
+    >.mt-tabs {
+        overflow-x: auto;
+    }
+
     .mt-tabs__item {
         &:has(.sw-media-preview-v2__item) {
             position: relative;
@@ -19,7 +23,7 @@
 
     .has-border-top {
         padding-top: 20px;
-        border-top: 1px solid $color-gray-300;
+        border-top: 1px solid var(--color-border-primary-default, $color-gray-300);
     }
 
     .sw-media-list-selection-v2 {
@@ -30,15 +34,6 @@
         margin-bottom: 0;
     }
 
-    .sw-text-editor + &__editor-scale,
-    .sw-cms-mapping-field + &__editor-scale {
-        position: relative;
-        margin-top: -52px;
-        z-index: 1;
-        padding: 0 10px;
-        display: flex;
-    }
-
     &__text {
         &:has(.sw-code-editor__sanitize-info) {
             margin-bottom: 2.5rem;
@@ -47,6 +42,10 @@
 
     &__setting-display-mode {
         grid-column: 1 / -1;
+    }
+
+    &__setting-lazy-loading-info {
+        margin-bottom: 20px;
     }
 
     &__setting-autoplay-switch > .mt-switch,

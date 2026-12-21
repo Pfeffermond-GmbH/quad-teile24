@@ -1,0 +1,537 @@
+{% block sw_cms_element_zen_hotspot_image_config %}
+    <div class="sw-cms-el-config-zen-hotspot-image">
+        {% block sw_cms_element_zen_hotspot_image_config_tabs %}
+            <mt-tabs
+                position-identifier="sw-cms-element-config-zen-hotspot-image"
+                class="sw-cms-el-config-zen-hotspot-image__tabs"
+                :items="tabItems"
+                :default-item="defaultTabItem"
+                @new-item-active="setActiveTabItem"
+            />
+
+            {% block sw_cms_element_zen_hotspot_image_config_content %}
+                <sw-container
+                    v-if="activeTabItem === 'content'"
+                    class="sw-cms-el-config-zen-hotspot-image__tab-content zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_hotspot_image_config_content_upload %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="media"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenHotspotImage.config.media.label.media')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <div class="sw-cms-el-config-zen-hotspot-image__media">
+                                    <p
+                                        v-if="!(inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper)"
+                                        class="sw-cms-el-config-zen-hotspot-image__media-label"
+                                    >
+                                        {{ $t('sw-cms.elements.zenHotspotImage.config.media.label.media') }}
+                                    </p>
+
+                                    <sw-media-upload-v2
+                                        variant="regular"
+                                        :upload-tag="uploadTag"
+                                        :source="previewSource"
+                                        :allow-multi-select="false"
+                                        :default-folder="cmsPageState.pageEntityName"
+                                        :caption="$t('sw-cms.elements.general.config.caption.mediaUpload')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        @media-upload-sidebar-open="onOpenMediaModal"
+                                        @media-upload-remove-image="onImageRemove"
+                                    />
+
+                                    <sw-upload-listener
+                                        :upload-tag="uploadTag"
+                                        auto-upload
+                                        @media-upload-finish="onImageUpload"
+                                    />
+                                </div>
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_hotspot_image_config_content_loading %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="lazyLoading"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenHotspotImage.config.media.label.lazyLoading')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-model="element.config.lazyLoading.value"
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenHotspotImage.config.media.label.lazyLoading')"
+                                    :help-text="$t('sw-cms.elements.zenHotspotImage.config.media.label.lazyLoadingHelpText')"
+                                    :options="lazyLoadingOptions"
+                                    hideClearableButton
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    <div class="sw-cms-el-config-zen-hotspot-image__media-options sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_hotspot_image_config_content_decorative %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="isDecorative"
+                                :element="element"
+                                :label="$t('sw-cms.elements.image.config.label.isDecorative')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.isDecorative.value"
+                                        bordered
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.image.config.label.isDecorative')"
+                                        :help-text="$t('sw-cms.elements.image.config.label.isDecorativeHelpText')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_hotspot_image_config_content_use_fetch_priority %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="useFetchPriority"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenHotspotImage.config.media.label.useFetchPriority')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.useFetchPriority.value"
+                                        bordered
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                           ? null
+                                           : $t('sw-cms.elements.zenHotspotImage.config.media.label.useFetchPriority')"
+                                        :help-text="$t('sw-cms.elements.zenHotspotImage.config.media.label.useFetchPriorityHelpText')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_hotspot_image_config_hotspots %}
+                <sw-container
+                    v-if="activeTabItem === 'hotspots'"
+                    class="sw-cms-el-config-zen-hotspot-image__tab-hotspots zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_hotspot_image_config_hotspots_editor %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="hotspots"
+                            :element="element"
+                        >
+                            <template #default="inheritSlotProps">
+                                <zen-hotspot-editor
+                                    :hotspots="hotspots"
+                                    :media-url="mediaUrl"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    @change="onChangeHotspots"
+                                    @select-media="onOpenMediaModal"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_hotspot_image_config_marker %}
+                <sw-container
+                    v-if="activeTabItem === 'marker'"
+                    class="sw-cms-el-config-zen-hotspot-image__tab-marker zen-tabs-content"
+                >
+                    <div class="sw-cms-el-config-zen-hotspot-image__spot-options sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_hotspot_image_config_marker_icon %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="hotspotIcon"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotIcon')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.hotspotIcon.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotIcon')"
+                                        :help-text="$t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotIconHelpText')"
+                                        :options="hotspotIconOptions"
+                                        hideClearableButton
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_hotspot_image_config_marker_size %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="hotspotSize"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotSize')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-text-field
+                                        v-model="element.config.hotspotSize.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotSize')"
+                                        :help-text="$t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotSizeHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+
+                    <div class="sw-cms-el-config-zen-hotspot-image__spot-colors sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_hotspot_image_config_marker_color %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="hotspotColor"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotColor')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-colorpicker
+                                        v-model="element.config.hotspotColor.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotColor')"
+                                        :z-index="1001"
+                                        :alpha="true"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_hotspot_image_config_marker_icon_color %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="hotspotIconColor"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotIconColor')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-colorpicker
+                                        v-model="element.config.hotspotIconColor.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotIconColor')"
+                                        :z-index="1001"
+                                        :alpha="true"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_hotspot_image_config_marker_pulse %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="hotspotPulse"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotPulse')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-switch
+                                    v-model="element.config.hotspotPulse.value"
+                                    bordered
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotPulse')"
+                                    :help-text="$t('sw-cms.elements.zenHotspotImage.config.appearance.label.hotspotPulseHelpText')"
+                                    @update:model-value="onChangeSwitch"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_hotspot_image_config_settings %}
+                <sw-container
+                    v-if="activeTabItem === 'settings'"
+                    class="sw-cms-el-config-zen-hotspot-image__tab-settings zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_hotspot_image_config_settings_display_mode %}
+                        <sw-cms-zen-inherit-wrapper
+                            field="displayMode"
+                            :element="element"
+                            :label="$t('sw-cms.elements.general.config.label.displayMode')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                    v-model="element.config.displayMode.value"
+                                    class="sw-cms-el-config-zen-hotspot-image__display-mode"
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.general.config.label.displayMode')"
+                                    :help-text="$t('sw-cms.elements.zenHotspotImage.config.settings.label.displayModeHelpText')"
+                                    @update:model-value="onChangeDisplayMode"
+                                    :options="displayModeOptions"
+                                    hideClearableButton
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    <template v-if="element.config.displayMode.value === 'cover'">
+                        {% block sw_cms_element_zen_hotspot_image_config_settings_min_height %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="minHeight"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenHotspotImage.config.settings.label.minHeight')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-text-field
+                                        v-model="element.config.minHeight.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenHotspotImage.config.settings.label.minHeight')"
+                                        :placeholder="$t('sw-cms.elements.zenHotspotImage.config.settings.placeholder.minHeight')"
+                                        @update:model-value="onChangeMinHeight"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </template>
+
+                    <h3>{{ $t('sw-cms.elements.zenHotspotImage.config.settings.headline.imageAlignment') }}</h3>
+                    <div class="sw-cms-el-config-zen-hotspot-image__image-alignment sw-cms-zen-settings-group-grid">
+                        {% block sw_cms_element_zen_hotspot_image_config_settings_horizontal_image_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="horizontalImageAlign"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenHotspotImage.config.settings.label.horizontalImageAlign')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.horizontalImageAlign.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenHotspotImage.config.settings.label.horizontalImageAlign')"
+                                        :placeholder="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                        :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.displayMode.value !== 'cover'"
+                                        :options="horizontalImageAlignOptions"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+
+                        {% block sw_cms_element_zen_hotspot_image_config_settings_vertical_image_align %}
+                            <sw-cms-zen-inherit-wrapper
+                                field="verticalImageAlign"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenHotspotImage.config.settings.label.verticalImageAlign')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                        v-model="element.config.verticalImageAlign.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenHotspotImage.config.settings.label.verticalImageAlign')"
+                                        :placeholder="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                        :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.displayMode.value !== 'cover'"
+                                        :options="verticalImageAlignOptions"
+                                        hideClearableButton
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    </div>
+
+                    {% block sw_cms_element_zen_hotspot_image_config_settings_element_alignment %}
+                        <h3>{{ $t('sw-cms.elements.zenHotspotImage.config.settings.headline.elementAlignment') }}</h3>
+                        <div class="sw-cms-el-config-zen-hotspot-image__element-alignment sw-cms-zen-settings-group-grid">
+                            {% block sw_cms_element_zen_hotspot_image_config_settings_horizontal_align %}
+                                <sw-cms-zen-inherit-wrapper
+                                    field="horizontalAlign"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                            v-model="element.config.horizontalAlign.value"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                            :placeholder="$t('sw-cms.elements.general.config.label.horizontalAlign')"
+                                            :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.displayMode.value === 'cover'"
+                                            :options="horizontalAlignOptions"
+                                            hideClearableButton
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_hotspot_image_config_settings_vertical_align %}
+                                <sw-cms-zen-inherit-wrapper
+                                    field="verticalAlign"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                            v-model="element.config.verticalAlign.value"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.general.config.label.verticalAlign')"
+                                            :placeholder="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                            :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.displayMode.value === 'cover'"
+                                            :options="verticalAlignOptions"
+                                            hideClearableButton
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+
+                    <h3 class="has-border-top">{{ $t('sw-cms.elements.zenHotspotImage.config.settings.headline.imageAdvanced') }}</h3>
+                    {% block sw_cms_element_zen_hotspot_image_config_settings_image_border_radius %}
+                        <div class="sw-cms-el-config-zen-hotspot-image__image-border-radius sw-cms-zen-settings-group">
+                            <sw-cms-zen-inherit-wrapper
+                                field="imageBorderRadius"
+                                :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                        v-model="element.config.imageBorderRadius.value"
+                                        bordered
+                                        :label="$t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadius')"
+                                        :help-text="$t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusHelpText')"
+                                        @update:model-value="onChangeSwitch"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+
+                            <template v-if="element.config.imageBorderRadius.value">
+                                <div class="sw-cms-el-config-zen-hotspot-image__image-border-radius-inner sw-cms-zen-settings-group-grid--2">
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="imageBorderRadiusTopLeft"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusTopLeft')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.imageBorderRadiusTopLeft.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusTopLeft')"
+                                                :placeholder="$t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusTopLeft')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="imageBorderRadiusTopRight"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusTopRight')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.imageBorderRadiusTopRight.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusTopRight')"
+                                                :placeholder="$t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusTopRight')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="imageBorderRadiusBottomLeft"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusBottomLeft')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.imageBorderRadiusBottomLeft.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusBottomLeft')"
+                                                :placeholder="$t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusBottomLeft')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+
+                                    <sw-cms-zen-inherit-wrapper
+                                        field="imageBorderRadiusBottomRight"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusBottomRight')"
+                                    >
+                                        <template #default="inheritSlotProps">
+                                            <mt-text-field
+                                                v-model="element.config.imageBorderRadiusBottomRight.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusBottomRight')"
+                                                :placeholder="$t('sw-cms.elements.zenHotspotImage.config.settings.label.imageBorderRadiusBottomRight')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            />
+                                        </template>
+                                    </sw-cms-zen-inherit-wrapper>
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_hotspot_image_config_settings_shadow %}
+                        <sw-cms-zen-shadow-settings
+                            :element="element"
+                            @element-update="$emit('element-update', element)"
+                        />
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_hotspot_image_config_settings_css_classes %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenHotspotImage.config.settings.headline.customClasses') }}</h3>
+
+                        <sw-cms-zen-inherit-wrapper
+                            field="customClasses"
+                            :element="element"
+                            :label="$t('sw-cms.elements.zenHotspotImage.config.settings.label.customClasses')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                    v-model="element.config.customClasses.value"
+                                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                        ? null
+                                        : $t('sw-cms.elements.zenHotspotImage.config.settings.label.customClasses')"
+                                    :help-text="$t('sw-cms.elements.zenHotspotImage.config.settings.label.customClassesHelpText')"
+                                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+        {% endblock %}
+
+        {% block sw_cms_element_zen_hotspot_image_config_content_modal %}
+            <sw-media-modal-v2
+                v-if="mediaModalIsOpen"
+                variant="full"
+                :caption="$t('sw-cms.elements.general.config.caption.mediaUpload')"
+                :entity-context="cmsPageState.entityName"
+                :allow-multi-select="false"
+                :initial-folder-id="cmsPageState.defaultMediaFolderId"
+                @media-modal-selection-change="onSelectionChanges"
+                @modal-close="onCloseModal"
+            />
+        {% endblock %}
+    </div>
+{% endblock %}

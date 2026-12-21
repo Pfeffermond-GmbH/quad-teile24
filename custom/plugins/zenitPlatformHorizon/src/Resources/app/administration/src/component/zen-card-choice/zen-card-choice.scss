@@ -1,0 +1,84 @@
+@import "../zen-variables";
+
+.zen-card-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    gap: 6px;
+    padding: 28px;
+    @include zen-card(20px);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover,
+    &:focus-visible,
+    &.is-selected {
+        @include zen-card-active;
+    }
+
+    &.is-selected {
+        box-shadow: 0 0 0 1px $zen-brand;
+    }
+
+    &:focus-visible {
+        @include zen-focus-ring;
+    }
+
+    // the sketch beside the text instead of above it, cropped to its middle
+    &.is-horizontal {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        column-gap: 20px;
+        row-gap: 4px;
+        align-content: center;
+        padding: 24px;
+
+        .zen-card-choice__art {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            align-self: center;
+            aspect-ratio: 8 / 3;
+            margin-bottom: 0;
+        }
+
+        .zen-card-choice__title {
+            grid-column: 2;
+            align-self: end;
+        }
+
+        .zen-card-choice__text {
+            grid-column: 2;
+            align-self: start;
+        }
+    }
+
+    &__external {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        color: $zen-text-secondary;
+    }
+
+    &__art {
+        display: block;
+        width: 100%;
+        aspect-ratio: 8 / 3;
+        margin-bottom: 12px;
+    }
+
+    &__title {
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    &__text {
+        color: $zen-text-secondary;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}

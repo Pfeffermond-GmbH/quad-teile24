@@ -44,22 +44,58 @@
     {% set bodyClasses = ['has-product-actions']|merge(bodyClasses) %}
 {% endif %}
 
-{% set headerOpacityCustomField = zenCustomFields.category.zenit_horizon_category_header_bg_opacity|replace({'%': ''}) %}
-{% set headerOpacityThemeConfig = theme_config('zen-category-header-bg-opacity') %}
-{% set navigationOpacityCustomField = zenCustomFields.category.zenit_horizon_category_nav_main_opacity|replace({'%': ''}) %}
-{% set navigationOpacityThemeConfig = theme_config('zen-category-nav-main-opacity') %}
-{% set headerPositionCustomField = zenCustomFields.category.zenit_horizon_category_header_position %}
-{% set headerPositionThemeConfig = theme_config('zen-category-header-position') %}
-{% set headerContrastCustomField = zenCustomFields.category.zenit_horizon_category_header_contrast %}
-{% set headerContrastThemeConfig = theme_config("zen-category-header-contrast") %}
-
 {# ... @zenit - header classes array #}
 {% set bodyHeaderClasses = [] %}
-{% if (controllerName|lower in ['navigation','landingpage','blog'])
-    and (headerPositionCustomField is empty or headerPositionCustomField == 'inherit') %}
-    {% set bodyHeaderClasses = ['header-pos-' ~ headerPositionThemeConfig]|merge(bodyHeaderClasses) %}
-{% elseif (controllerName|lower in ['navigation','landingpage','blog']) %}
-    {% set bodyHeaderClasses = ['header-pos-' ~ headerPositionCustomField]|merge(bodyHeaderClasses) %}
+
+{% if (controllerName|lower in ['navigation','landingpage','blog']) %}
+    {# replace: App manifest previously stored opacity values with '%' suffix (e.g. '0%'); plugin stores plain integers (e.g. '0') — filter handles both formats #}
+    {% set headerOpacityCustomField = zenCustomFields.category.zenit_horizon_category_header_bg_opacity|replace({'%': ''}) %}
+    {% set headerOpacityThemeConfig = theme_config('zen-category-header-bg-opacity') %}
+    {% set navigationOpacityCustomField = zenCustomFields.category.zenit_horizon_category_nav_main_opacity|replace({'%': ''}) %}
+    {% set navigationOpacityThemeConfig = theme_config('zen-category-nav-main-opacity') %}
+    {% set headerPositionCustomField = zenCustomFields.category.zenit_horizon_category_header_position %}
+    {% set headerPositionThemeConfig = theme_config('zen-category-header-position') %}
+    {% set headerBlurCustomField = zenCustomFields.category.zenit_horizon_category_header_blur_radius %}
+    {% set headerBlurThemeConfig = theme_config('zen-category-header-blur-radius') %}
+    {% set headerContrastCustomField = zenCustomFields.category.zenit_horizon_category_header_contrast %}
+    {% set headerContrastThemeConfig = theme_config('zen-category-header-contrast') %}
+
+    {% if (headerPositionCustomField is empty or headerPositionCustomField == 'inherit') %}
+        {% set bodyHeaderClasses = ['header-pos-' ~ headerPositionThemeConfig]|merge(bodyHeaderClasses) %}
+    {% else %}
+        {% set bodyHeaderClasses = ['header-pos-' ~ headerPositionCustomField]|merge(bodyHeaderClasses) %}
+    {% endif %}
+{% endif %}
+
+{% if (controllerName|lower in ['product']) %}
+    {# replace: App manifest previously stored opacity values with '%' suffix (e.g. '0%'); plugin stores plain integers (e.g. '0') — filter handles both formats #}
+    {% set headerOpacityCustomField = zenCustomFields.product.zenit_horizon_product_header_bg_opacity|replace({'%': ''}) %}
+    {% set headerOpacityThemeConfig = theme_config('zen-product-header-bg-opacity') %}
+    {% set navigationOpacityCustomField = zenCustomFields.product.zenit_horizon_product_nav_main_opacity|replace({'%': ''}) %}
+    {% set navigationOpacityThemeConfig = theme_config('zen-product-nav-main-opacity') %}
+    {% set headerPositionCustomField = zenCustomFields.product.zenit_horizon_product_header_position %}
+    {% set headerPositionThemeConfig = theme_config('zen-product-header-position') %}
+    {% set headerBlurCustomField = zenCustomFields.product.zenit_horizon_product_header_blur_radius %}
+    {% set headerBlurThemeConfig = theme_config('zen-product-header-blur-radius') %}
+    {% set headerContrastCustomField = zenCustomFields.product.zenit_horizon_product_header_contrast %}
+    {% set headerContrastThemeConfig = theme_config('zen-product-header-contrast') %}
+
+    {% if (headerPositionCustomField is empty or headerPositionCustomField == 'inherit') %}
+        {% set bodyHeaderClasses = ['header-pos-' ~ headerPositionThemeConfig]|merge(bodyHeaderClasses) %}
+    {% else %}
+        {% set bodyHeaderClasses = ['header-pos-' ~ headerPositionCustomField]|merge(bodyHeaderClasses) %}
+    {% endif %}
+{% endif %}
+
+{% if (headerBlurCustomField)
+    or (headerBlurThemeConfig and (headerBlurCustomField is empty or headerBlurCustomField == 'inherit')) %}
+    {% set bodyHeaderClasses = ['header-backdrop-blur']|merge(bodyHeaderClasses) %}
+{% endif %}
+
+{% if (headerBlurCustomField is empty or headerBlurCustomField == 'inherit') %}
+    {% set headerBlur = headerBlurThemeConfig %}
+{% else %}
+    {% set headerBlur = headerBlurCustomField %}
 {% endif %}
 
 {% if (headerContrastCustomField == 'light-header')
@@ -78,40 +114,57 @@
 {% endif %}
 
 {# ... @zenit - checks if header got any opacity settings #}
-{% if controllerName|lower in ['navigation','landingpage','blog'] %}
-    {% if ( headerOpacityCustomField is not empty and headerOpacityCustomField != 'inherit' and headerOpacityCustomField != '100' )
-        or ( navigationOpacityCustomField is not empty and navigationOpacityCustomField != 'inherit' and navigationOpacityCustomField != '100' ) %}
-        {% set bodyHeaderClasses = ['header-bg-opacity']|merge(bodyHeaderClasses) %}
-    {% elseif headerOpacityThemeConfig != '100'
-        or navigationOpacityThemeConfig != '100' %}
-        {% set bodyHeaderClasses = ['header-bg-opacity']|merge(bodyHeaderClasses) %}
+{% set hasHeaderOpacityCustom =
+    headerOpacityCustomField is not empty
+    and headerOpacityCustomField != 'inherit'
+    and headerOpacityCustomField != '100'
+%}
+
+{% set hasNavOpacityCustom =
+    navigationOpacityCustomField is not empty
+    and navigationOpacityCustomField != 'inherit'
+    and navigationOpacityCustomField != '100'
+%}
+
+{% set hasHeaderOpacityTheme =
+    headerOpacityThemeConfig is not empty
+    and headerOpacityThemeConfig != '100'
+%}
+
+{% set hasNavOpacityTheme =
+    navigationOpacityThemeConfig is not empty
+    and navigationOpacityThemeConfig != '100'
+%}
+
+{% if hasHeaderOpacityCustom or hasNavOpacityCustom or hasHeaderOpacityTheme or hasNavOpacityTheme %}
+    {% set bodyHeaderClasses = bodyHeaderClasses|merge(['header-bg-opacity']) %}
+
+    {% if '0' in [headerOpacityCustomField, navigationOpacityCustomField, headerOpacityThemeConfig, navigationOpacityThemeConfig] %}
+        {% set bodyHeaderClasses = bodyHeaderClasses|merge(['header-bg-transparent']) %}
     {% endif %}
 {% endif %}
 
-{% if (controllerName|lower in ['navigation','landingpage','blog']) %}
-    {% if (headerOpacityCustomField is empty or headerOpacityCustomField == 'inherit') %}
-        {% set bodyHeaderClasses = ['header-bg-opacity-' ~ headerOpacityThemeConfig]|merge(bodyHeaderClasses)  %}
-    {% else %}
-        {% set bodyHeaderClasses = ['header-bg-opacity-' ~ headerOpacityCustomField]|merge(bodyHeaderClasses) %}
-    {% endif %}
+{% if (headerOpacityCustomField is empty or headerOpacityCustomField == 'inherit') %}
+    {% set headerBgOpacity = headerOpacityThemeConfig %}
+{% else %}
+    {% set headerBgOpacity = headerOpacityCustomField %}
 {% endif %}
 
 {# ... @zenit - nav main classes array #}
-{% set bodyMainNavigationClasses = [] %}
-{% if (controllerName|lower in ['navigation','landingpage','blog'])
-    and (navigationOpacityCustomField is empty or navigationOpacityCustomField == 'inherit') %}
-    {% set bodyMainNavigationClasses = ['main-navigation-bg-opacity-' ~ navigationOpacityThemeConfig]|merge(bodyMainNavigationClasses) %}
-{% elseif (controllerName|lower in ['navigation','landingpage','blog']) %}
-    {% set bodyMainNavigationClasses = ['main-navigation-bg-opacity-' ~ navigationOpacityCustomField]|merge(bodyMainNavigationClasses) %}
+{% if (navigationOpacityCustomField is empty or navigationOpacityCustomField == 'inherit') %}
+    {% set mainNavigationBgOpacity = navigationOpacityThemeConfig %}
+{% else %}
+    {% set mainNavigationBgOpacity = navigationOpacityCustomField %}
 {% endif %}
 
+{% set bodyMainNavigationClasses = [] %}
 {% if theme_config('zen-main-navigation-scroll') %}
     {% set bodyMainNavigationClasses = ['main-navigation-scroller']|merge(bodyMainNavigationClasses) %}
 {% endif %}
 
 {# ... @zenit - gallery slider mode #}
 {% if zenCustomFields.product.zenit_horizon_gallery_mode is empty or zenCustomFields.product.zenit_horizon_gallery_mode == 'inherit' %}
-    {% set galleryMode = theme_config("zen-product-gallery-mode") %}
+    {% set galleryMode = theme_config('zen-product-gallery-mode') %}
 {% else %}
     {% set galleryMode = zenCustomFields.product.zenit_horizon_gallery_mode %}
 {% endif %}
@@ -119,9 +172,9 @@
 {# shopware-block: 4a7a2aa078d837402ad7c2ea2e575df8bd912b269260c912db2d448d0dffd791@v6.7.3.0 #}
 {% block base_body_classes %}{{ parent() }} {{ bodyClasses|join(' ') }} {{ bodyHeaderClasses|join(' ') }} {{ bodyMainNavigationClasses|join(' ') }}{% endblock %}
 
-{# shopware-block: e8689552d5b126f9dc6eeb7e9393c895b512a1d576bac7cb1fc473fb4ef66a39@v6.7.1.0 #}
+{# shopware-block: 52911b7a03a411943a12b25cc079eb8f2a2e7033f5193eb2177829305f050e09@v6.7.16.0 #}
 {% block base_body_inner %}
-
+    {# shopware-block: 98ee002332a21d270007a678dcd9e04a88ae3f703bb23b25623ef9e05913d6dd@v6.7.16.0 #}
     {% block base_noscript %}
         {{ parent() }}
 
@@ -141,57 +194,7 @@
 
     {# ... @zenit - add wrapper #}
     <div class="page-wrapper">
-        {# shopware-block: 7eff14f4a211900b7cdc80f0befd211b97ca1af1b32c330889faac73884e9417@v6.7.1.0 #}
-        {% block base_esi_header %}
-            {% set headerBgOpacity = headerBgOpacity|default(false) %}
-            {% set isLightHeader = isLightHeader|default(false) %}
-            {% set isDarkHeader = isDarkHeader|default(false) %}
-            {% set isInvertedHeader = isInvertedHeader|default(false) %}
-
-            {% if (headerContrastCustomField == 'light-header')
-                or (headerContrastThemeConfig == 'light-header' and (headerContrastCustomField is empty or headerContrastCustomField == 'inherit')) %}
-                {% set isLightHeader = true %}
-            {% endif %}
-
-            {% if (headerContrastCustomField == 'dark-header')
-                or (headerContrastThemeConfig == 'dark-header' and (headerContrastCustomField is empty or headerContrastCustomField == 'inherit')) %}
-                {% set isDarkHeader = true %}
-            {% endif %}
-
-            {% if (headerContrastCustomField == 'inverted-header')
-                or (headerContrastThemeConfig == 'inverted-header' and (headerContrastCustomField is empty or headerContrastCustomField == 'inherit')) %}
-                {% set isInvertedHeader = true %}
-            {% endif %}
-
-            {# ... @zenit - checks if header got any opacity settings #}
-            {% if (headerOpacityCustomField is not empty and headerOpacityCustomField != 'inherit' and headerOpacityCustomField != '100')
-                or (navigationOpacityCustomField is not empty and navigationOpacityCustomField != 'inherit' and navigationOpacityCustomField != '100') %}
-                {% set headerBgOpacity = true %}
-            {% elseif headerOpacityThemeConfig != '100'
-                or navigationOpacityThemeConfig != '100' %}
-                {% set headerBgOpacity = true %}
-            {% endif %}
-
-            {% set headerParameters = headerParameters|merge({ 'zenitPlatformHorizon': {
-                'headerBgOpacity': headerBgOpacity,
-                'headerContrast': {
-                    'lightHeader': {
-                        'active': isLightHeader ?: false,
-                        'logoUrl': isLightHeader and theme_config('zen-logo-light-header-desktop') ? theme_config('zen-logo-light-header-desktop')|sw_encode_url : null
-                    },
-                    'darkHeader': {
-                        'active': isDarkHeader ?: false,
-                        'logoUrl': isDarkHeader and theme_config('zen-logo-dark-header-desktop') ? theme_config('zen-logo-dark-header-desktop')|sw_encode_url : null
-                    },
-                    'invertedHeader': {
-                        'active': isInvertedHeader ?: false,
-                        'logoUrl': isInvertedHeader and theme_config('zen-logo-inverted-desktop') ? theme_config('zen-logo-inverted-desktop')|sw_encode_url : null
-                    }
-                }
-            } }) %}
-
-            {{ parent() }}
-        {% endblock %}
+        {{ sw_block('base_esi_header') }}
 
         {# @deprecated tag:v6.8.0 - Block will be removed. The active styling class `.active` is set by navbar.plugin.js. #}
         {{ sw_block('base_navigation_styling') }}
@@ -202,18 +205,24 @@
     </div>
 {% endblock %}
 
-{# ... @zenit - checks if custom zen-breadcrumb is in use #}
-{% set cmsPageSections = page.landingPage ? page.landingPage.cmsPage.sections : page.cmsPage.sections %}
 {% set defaultBreadcrumbs = true %}
-{% for section in cmsPageSections %}
-    {% for block in section.blocks %}
-        {% if block.type == 'zen-breadcrumb' %}
-            {% set defaultBreadcrumbs = false %}
-        {% endif %}
-    {% endfor %}
-{% endfor %}
 
-{# shopware-block: 06549d619d640deb9c8c9204fab8c432f2d7d7537d66ebc1330f7d3fc727bfed@v6.6.10.1 #}
+{% if not theme_config('zen-breadcrumbs') %}
+    {% set defaultBreadcrumbs = false %}
+{% else %}
+    {% set cmsPageSections = page.landingPage ? page.landingPage.cmsPage.sections : page.cmsPage.sections %}
+
+    {# ... @zenit - checks if custom zen-breadcrumb is in use #}
+    {% for section in cmsPageSections %}
+        {% for block in section.blocks %}
+            {% if block.type == 'zen-breadcrumb' %}
+                {% set defaultBreadcrumbs = false %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+{% endif %}
+
+{# shopware-block: 89e7b01058ba2f638cc5e41e7cf0b623cfe297a0e6057be3c3d78fbdd4cbc9d6@v6.7.16.0 #}
 {% block base_breadcrumb %}
     {% if defaultBreadcrumbs %}
         {{ parent() }}
@@ -232,9 +241,15 @@
 
     {% block zen_base_theme_js_custom %}
         {% if config('zenitPlatformHorizon.config.customJsActive') %}
-            <script data-plugin="zenitHorizonCustomJs">
-                {{ config('zenitPlatformHorizon.config.customJs')|replace({'<script>': '','</script>': ''})|raw }}
-            </script>
+            {% set customJs = config('zenitPlatformHorizon.config.customJs') %}
+
+            {% if customJs|trim starts with '<script' %}
+                {{ customJs|raw }}
+            {% else %}
+                <script data-plugin="zenitHorizonCustomJs">
+                    {{ customJs|raw }}
+                </script>
+            {% endif %}
         {% endif %}
     {% endblock %}
 

@@ -1,0 +1,11 @@
+id: c25d00bc7c5c4614a962dae2335dafdd
+version_upgrade: minor
+title:
+  de: Kostenstelle pro DHL-Versandart
+  en: Cost centre per DHL shipping method
+message:
+  de: Pro DHL-Versandart lässt sich eine Kostenstelle hinterlegen, die auf das Versandetikett gedruckt wird.
+  en: A cost centre that is printed on the shipping label can be set per DHL shipping method.
+modules:
+  - shipping-labels
+  - dhl

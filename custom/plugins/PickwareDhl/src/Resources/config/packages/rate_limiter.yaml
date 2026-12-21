@@ -1,0 +1,13 @@
+shopware:
+  api:
+    rate_limiter:
+      pickware_dhl_location_finder:
+        enabled: true
+        policy: 'sliding_window'
+        limit: 60
+        interval: '1 minute'
+      pickware_dhl_preferred_delivery:
+        enabled: true
+        policy: 'sliding_window'
+        limit: 30
+        interval: '1 minute'

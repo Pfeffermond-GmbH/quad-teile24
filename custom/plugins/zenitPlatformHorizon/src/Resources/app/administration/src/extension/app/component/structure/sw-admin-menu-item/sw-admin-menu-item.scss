@@ -1,0 +1,30 @@
+.zen-menu-heading {
+    display: block;
+    width: 100%;
+    padding: 14px 12px 4px 36px;
+    color: var(--color-text-secondary-default);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+// the legacy menu aligns its links to the text baseline, which puts the bottom of the theme logo on it
+.sw-admin-menu img.sw-admin-menu__navigation-link-icon {
+    align-self: center;
+    top: 0;
+}
+
+// the class sw-external-link keeps the global external link style off, which brings its own
+.sw-admin-menu__navigation-item-row > .sw-admin-menu__navigation-link.sw-external-link {
+    display: flex;
+    color: var(--color-text-primary-default);
+    font-size: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        color: var(--color-text-primary-default);
+    }
+}

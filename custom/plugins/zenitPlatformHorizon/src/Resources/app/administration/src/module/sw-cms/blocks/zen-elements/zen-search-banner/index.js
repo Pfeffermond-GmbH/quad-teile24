@@ -26,7 +26,7 @@ Shopware.Service('cmsService').registerCmsBlock({
             default: {
                 data: {
                     media: {
-                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview_three_large.webp',
+                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview-large-3.webp',
                         source: 'default',
                     }
                 }

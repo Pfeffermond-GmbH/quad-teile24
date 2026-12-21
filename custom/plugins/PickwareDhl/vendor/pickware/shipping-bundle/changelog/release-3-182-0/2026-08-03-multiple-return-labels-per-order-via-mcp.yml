@@ -1,0 +1,14 @@
+id: 36915be35d8c4f63bd8f549bcc9db3ba
+version_upgrade: minor
+title:
+  de: Mehrere Retouren-Etiketten per MCP
+  en: Several return labels via MCP
+message:
+  de: Es ist jetzt möglich, per MCP mehrere Retouren-Etiketten für eine Bestellung zu erstellen.
+  en: It is now possible to create several return labels for an order via MCP.
+modules:
+  - pickware-ai
+  - shipping-labels
+  - returns
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/14006

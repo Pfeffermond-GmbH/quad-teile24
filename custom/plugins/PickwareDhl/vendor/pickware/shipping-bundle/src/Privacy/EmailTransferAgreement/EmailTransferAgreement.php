@@ -13,16 +13,21 @@ namespace Pickware\ShippingBundle\Privacy\EmailTransferAgreement;
 
 use JsonSerializable;
 use Pickware\ShippingBundle\Privacy\ConfirmDataTransferInStorefrontSubscriber;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
 /**
  * This class represents the custom field attached to an order or sales channel context.
  */
+#[Exclude]
 class EmailTransferAgreement implements JsonSerializable
 {
     public function __construct(
         public readonly bool $allowEmailTransfer,
     ) {}
 
+    /**
+     * @param array<string, mixed> $payload
+     */
     public static function fromSalesChannelContextPayload(array $payload): self
     {
         $allowEmailTransfer = $payload[ConfirmDataTransferInStorefrontSubscriber::CONTEXT_PAYLOAD_KEY];
@@ -32,6 +37,9 @@ class EmailTransferAgreement implements JsonSerializable
         );
     }
 
+    /**
+     * @param array<string, mixed> $customFields
+     */
     public static function fromCustomFieldSet(array $customFields): self
     {
         $allowEmailTransfer = $customFields[EmailTransferAgreementCustomField::TECHNICAL_NAME];

@@ -1,0 +1,21 @@
+includes:
+	- ../../tools/phpstan/phpstan.neon
+	- phpstan-baseline.neon
+
+parameters:
+    pickwareJsonParameterConstraints:
+        enabled: true
+    tmpDir: ../../tools/phpstan/cache/ai-bundle
+    bootstrapFiles:
+        - src/Mcp/FeatureFlagAwareMcpRegistry.php
+    paths:
+        - src
+    excludePaths:
+        - src/Mcp/FeatureFlagAwareMcpRegistry.php
+        - src/Mcp/McpSdkCompatibility/*
+    ignoreErrors:
+        # Mcp\Schema\Page is generic only from mcp/sdk 0.9 on, and older SDKs reject the type argument.
+        -
+            identifier: missingType.generics
+            path: src/Mcp/AbstractFeatureFlagAwareMcpRegistry.php
+            reportUnmatched: false

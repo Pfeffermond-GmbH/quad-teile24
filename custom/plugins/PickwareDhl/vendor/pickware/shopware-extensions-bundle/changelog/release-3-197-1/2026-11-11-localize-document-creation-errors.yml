@@ -1,0 +1,9 @@
+id: 83163495bffc43e4a8ba24ce0f04d78f
+version_upgrade: patch
+message:
+  de: Fehlermeldungen beim Erstellen eines Dokuments in der Bestellung erscheinen in der Sprache der Administration.
+  en: Error messages when creating a document on an order appear in the language of the Administration.
+modules:
+  - documents
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/18786

@@ -38,6 +38,9 @@ readonly class UniqueIndexExceptionMapping
         return $this->uniqueIndexName;
     }
 
+    /**
+     * @return array<string>
+     */
     public function getFields(): array
     {
         return $this->fields;

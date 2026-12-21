@@ -1,0 +1,760 @@
+{% block sw_cms_element_zen_accordion_config %}
+    <div class="sw-cms-el-config-zen-accordion">
+
+        {% block sw_cms_element_zen_accordion_config_tabs %}
+            <mt-tabs
+                    position-identifier="sw-cms-element-config-zen-accordion"
+                    class="sw-cms-el-config-zen-accordion__tabs"
+                    :items="tabItems"
+                    :default-item="defaultTabItem"
+                    @new-item-active="setActiveTabItem"
+            />
+
+            {% block sw_cms_element_zen_accordion_config_content %}
+                <sw-container
+                        v-if="activeTabItem === 'content'"
+                        class="sw-cms-el-config-zen-accordion__tab-content zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_accordion_config_content_headline_row %}
+                        <div class="sw-cms-el-config-zen-accordion__headline-row">
+                            {% block sw_cms_element_zen_accordion_config_content_headline %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="headline"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenAccordion.config.content.label.headline')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-text-field
+                                                v-model="element.config.headline.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenAccordion.config.content.label.headline')"
+                                                :help-text="$t('sw-cms.elements.zenAccordion.config.content.label.headlineHelpText')"
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_accordion_config_content_headline_tag %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="headlineTag"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenAccordion.config.content.label.headlineTag')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                                v-model="element.config.headlineTag.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenAccordion.config.content.label.headlineTag')"
+                                                :options="headlineTagOptions"
+                                                hideClearableButton
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_accordion_config_content_toggle_all %}
+                        <div
+                                v-if="items.length > 1"
+                                class="sw-cms-el-config-zen-accordion__toggle-all"
+                        >
+                            <mt-button
+                                    variant="secondary"
+                                    size="small"
+                                    @click="onToggleAll(true)"
+                            >
+                                {{ $t('sw-cms.elements.zenAccordion.config.content.label.expandAll') }}
+                            </mt-button>
+
+                            <mt-button
+                                    variant="secondary"
+                                    size="small"
+                                    @click="onToggleAll(false)"
+                            >
+                                {{ $t('sw-cms.elements.zenAccordion.config.content.label.collapseAll') }}
+                            </mt-button>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_accordion_config_content_items %}
+                        <template
+                                v-for="(accordionItem, index) in items"
+                                :key="index"
+                        >
+                            <div
+                                    class="sw-cms-el-config-zen-accordion__item"
+                                    :class="{ 'is--open': isItemOpen(accordionItem) }"
+                            >
+                                {% block sw_cms_element_zen_accordion_config_content_item_header %}
+                                    <div class="sw-cms-el-config-zen-accordion__item-header">
+                                        <button
+                                                type="button"
+                                                class="sw-cms-el-config-zen-accordion__item-toggle"
+                                                :aria-expanded="isItemOpen(accordionItem) ? 'true' : 'false'"
+                                                @click="onToggleItem(accordionItem)"
+                                        >
+                                            <mt-icon
+                                                    class="sw-cms-el-config-zen-accordion__item-toggle-icon"
+                                                    name="regular-chevron-right-xs"
+                                                    size="12px"
+                                            />
+                                            <span class="sw-cms-el-config-zen-accordion__item-number">{{ index + 1 }}</span>
+                                            <span
+                                                    class="sw-cms-el-config-zen-accordion__item-summary"
+                                                    :class="{ 'is--empty': !accordionItem.title }"
+                                            >
+                                                {{ accordionItem.title || $t('sw-cms.elements.zenAccordion.config.content.placeholder.untitled') }}
+                                            </span>
+                                        </button>
+
+                                        <div class="sw-cms-el-config-zen-accordion__item-actions">
+                                            <mt-button
+                                                    variant="secondary"
+                                                    size="small"
+                                                    square
+                                                    :disabled="index === 0"
+                                                    :aria-label="$t('sw-cms.elements.zenAccordion.config.content.label.moveUp')"
+                                                    v-tooltip="{ message: $t('sw-cms.elements.zenAccordion.config.content.label.moveUp') }"
+                                                    @click="onMoveItem(index, -1)"
+                                            >
+                                                <mt-icon name="regular-chevron-up" size="12px"/>
+                                            </mt-button>
+
+                                            <mt-button
+                                                    variant="secondary"
+                                                    size="small"
+                                                    square
+                                                    :disabled="index === items.length - 1"
+                                                    :aria-label="$t('sw-cms.elements.zenAccordion.config.content.label.moveDown')"
+                                                    v-tooltip="{ message: $t('sw-cms.elements.zenAccordion.config.content.label.moveDown') }"
+                                                    @click="onMoveItem(index, 1)"
+                                            >
+                                                <mt-icon name="regular-chevron-down" size="12px"/>
+                                            </mt-button>
+
+                                            <mt-button
+                                                    variant="critical"
+                                                    size="small"
+                                                    square
+                                                    :aria-label="$t('sw-cms.elements.zenAccordion.config.content.label.removeItem')"
+                                                    v-tooltip="{ message: $t('sw-cms.elements.zenAccordion.config.content.label.removeItem') }"
+                                                    @click="onRemoveItem(index)"
+                                            >
+                                                <mt-icon name="regular-trash" size="12px"/>
+                                            </mt-button>
+                                        </div>
+                                    </div>
+                                {% endblock %}
+
+                                <div
+                                        v-if="isItemOpen(accordionItem)"
+                                        class="sw-cms-el-config-zen-accordion__item-body"
+                                >
+                                {% block sw_cms_element_zen_accordion_config_content_item_title %}
+                                    <div class="sw-cms-el-config-zen-accordion__item-row">
+                                        <mt-select
+                                                v-model="accordionItem.icon"
+                                                class="sw-cms-el-config-zen-accordion__item-icon"
+                                                :label="$t('sw-cms.elements.zenAccordion.config.content.label.icon')"
+                                                :options="iconOptions"
+                                                hideClearableButton
+                                        >
+                                            <template #prefix>
+                                                <span
+                                                        class="sw-cms-el-config-zen-accordion__icon"
+                                                        v-html="getIconSVG(accordionItem.icon)"
+                                                ></span>
+                                            </template>
+
+                                            <template #result-label-property="{ item: iconOption }">
+                                                <span class="sw-cms-el-config-zen-accordion__icon-option">
+                                                    <span
+                                                            class="sw-cms-el-config-zen-accordion__icon"
+                                                            v-html="getIconSVG(iconOption.value)"
+                                                    ></span>
+                                                    {{ iconOption.label }}
+                                                </span>
+                                            </template>
+                                        </mt-select>
+
+                                        <mt-text-field
+                                                v-model="accordionItem.title"
+                                                class="sw-cms-el-config-zen-accordion__item-title"
+                                                :label="$t('sw-cms.elements.zenAccordion.config.content.label.title')"
+                                                :placeholder="$t('sw-cms.elements.zenAccordion.config.content.placeholder.title')"
+                                                :help-text="$t('sw-cms.elements.zenAccordion.config.content.label.titleHelpText')"
+                                        />
+                                    </div>
+                                {% endblock %}
+
+                                {% block sw_cms_element_zen_accordion_config_content_item_content %}
+                                    <div class="sw-cms-el-config-zen-accordion__item-content">
+                                        <p class="sw-cms-el-config-zen-accordion__field-label">
+                                            {{ $t('sw-cms.elements.zenAccordion.config.content.label.content') }}
+                                        </p>
+
+                                        <sw-text-editor
+                                                v-if="!feature.isActive('METEOR_TEXT_EDITOR')"
+                                                :value="accordionItem.content"
+                                                :allow-inline-data-mapping="true"
+                                                sanitize-input
+                                                @update:value="onChangeContent(accordionItem, $event)"
+                                        />
+
+                                        <mt-text-editor
+                                                v-else
+                                                :model-value="accordionItem.content"
+                                                @update:model-value="onChangeContent(accordionItem, $event)"
+                                        />
+                                    </div>
+                                {% endblock %}
+
+                                {% block sw_cms_element_zen_accordion_config_content_item_options %}
+                                    <div class="sw-cms-el-config-zen-accordion__item-options">
+                                        <mt-text-field
+                                                :model-value="accordionItem.anchor"
+                                                class="sw-cms-el-config-zen-accordion__item-anchor"
+                                                :label="$t('sw-cms.elements.zenAccordion.config.content.label.anchor')"
+                                                :placeholder="$t('sw-cms.elements.zenAccordion.config.content.placeholder.anchor')"
+                                                :help-text="$t('sw-cms.elements.zenAccordion.config.content.label.anchorHelpText')"
+                                                @update:model-value="onChangeAnchor(accordionItem, $event)"
+                                        />
+
+                                        <mt-switch
+                                                v-model="accordionItem.expanded"
+                                                bordered
+                                                class="sw-cms-el-config-zen-accordion__item-expanded"
+                                                :label="$t('sw-cms.elements.zenAccordion.config.content.label.expanded')"
+                                                :help-text="$t('sw-cms.elements.zenAccordion.config.content.label.expandedHelpText')"
+                                                @update:model-value="onChangeExpanded(index, $event)"
+                                        />
+                                    </div>
+                                {% endblock %}
+                                </div>
+                            </div>
+                        </template>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_accordion_config_content_add_item %}
+                        <mt-button
+                                variant="secondary"
+                                size="small"
+                                class="sw-cms-el-config-zen-accordion__add-item"
+                                @click="onAddItem"
+                        >
+                            <mt-icon name="regular-plus" size="12px"/>
+                            {{ $t('sw-cms.elements.zenAccordion.config.content.label.addItem') }}
+                        </mt-button>
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_accordion_config_settings %}
+                <sw-container
+                        v-if="activeTabItem === 'settings'"
+                        class="sw-cms-el-config-zen-accordion__tab-settings zen-tabs-content"
+                >
+                    {% block sw_cms_element_zen_accordion_config_settings_behaviour %}
+                        <h3>{{ $t('sw-cms.elements.zenAccordion.config.settings.headline.behaviour') }}</h3>
+
+                        <div class="sw-cms-el-config-zen-accordion__setting-option">
+                            {% block sw_cms_element_zen_accordion_config_settings_display_mode %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="displayMode"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenAccordion.config.settings.label.displayMode')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                                v-model="element.config.displayMode.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenAccordion.config.settings.label.displayMode')"
+                                                :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.displayModeHelpText')"
+                                                :options="displayModeOptions"
+                                                hideClearableButton
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                @update:model-value="onChangeDisplayMode"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+
+                            {% block sw_cms_element_zen_accordion_config_settings_title_tag %}
+                                <sw-cms-zen-inherit-wrapper
+                                        field="titleTag"
+                                        :element="element"
+                                        :label="$t('sw-cms.elements.zenAccordion.config.settings.label.titleTag')"
+                                >
+                                    <template #default="inheritSlotProps">
+                                        <mt-select
+                                                v-model="element.config.titleTag.value"
+                                                :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                    ? null
+                                                    : $t('sw-cms.elements.zenAccordion.config.settings.label.titleTag')"
+                                                :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.titleTagHelpText')"
+                                                :options="titleTagOptions"
+                                                hideClearableButton
+                                                :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                        />
+                                    </template>
+                                </sw-cms-zen-inherit-wrapper>
+                            {% endblock %}
+                        </div>
+
+                        {% block sw_cms_element_zen_accordion_config_settings_faq_schema %}
+                            <sw-cms-zen-inherit-wrapper
+                                    field="faqSchema"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.faqSchema')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                            v-model="element.config.faqSchema.value"
+                                            bordered
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.faqSchema')"
+                                            :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.faqSchemaHelpText')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_accordion_config_settings_appearance %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenAccordion.config.settings.headline.appearance') }}</h3>
+
+                        {% block sw_cms_element_zen_accordion_config_settings_style %}
+                            <sw-cms-zen-inherit-wrapper
+                                    field="style"
+                                    :element="element"
+                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.style')"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-select
+                                            v-model="element.config.style.value"
+                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                ? null
+                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.style')"
+                                            :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.styleHelpText')"
+                                            :options="styleOptions"
+                                            hideClearableButton
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+                        {% endblock %}
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_accordion_config_settings_colors %}
+                        <div class="sw-cms-el-config-zen-accordion__colors sw-cms-zen-settings-group">
+                            <sw-cms-zen-inherit-wrapper
+                                    field="customColors"
+                                    :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                            v-model="element.config.customColors.value"
+                                            bordered
+                                            :label="$t('sw-cms.elements.zenAccordion.config.settings.label.customColors')"
+                                            :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.customColorsHelpText')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            @update:model-value="onChangeSwitch"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+
+                            <template v-if="element.config.customColors.value">
+                                <div class="sw-cms-zen-settings-group-grid--2">
+                                        {% block sw_cms_element_zen_accordion_config_settings_title_color %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="titleColor"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.titleColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                            v-model="element.config.titleColor.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.titleColor')"
+                                                            :z-index="1001"
+                                                            :alpha="true"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                        {% block sw_cms_element_zen_accordion_config_settings_title_background_color %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="titleBackgroundColor"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.titleBackgroundColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                            v-model="element.config.titleBackgroundColor.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.titleBackgroundColor')"
+                                                            :z-index="1001"
+                                                            :alpha="true"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                        {% block sw_cms_element_zen_accordion_config_settings_title_active_color %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="titleActiveColor"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.titleActiveColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                            v-model="element.config.titleActiveColor.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.titleActiveColor')"
+                                                            :z-index="1001"
+                                                            :alpha="true"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                        {% block sw_cms_element_zen_accordion_config_settings_title_active_background_color %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="titleActiveBackgroundColor"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.titleActiveBackgroundColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                            v-model="element.config.titleActiveBackgroundColor.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.titleActiveBackgroundColor')"
+                                                            :z-index="1001"
+                                                            :alpha="true"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                        {% block sw_cms_element_zen_accordion_config_settings_content_color %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="contentColor"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.contentColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                            v-model="element.config.contentColor.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.contentColor')"
+                                                            :z-index="1001"
+                                                            :alpha="true"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                        {% block sw_cms_element_zen_accordion_config_settings_content_background_color %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="contentBackgroundColor"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.contentBackgroundColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                            v-model="element.config.contentBackgroundColor.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.contentBackgroundColor')"
+                                                            :z-index="1001"
+                                                            :alpha="true"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                        {% block sw_cms_element_zen_accordion_config_settings_border_color %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="borderColor"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.borderColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                            v-model="element.config.borderColor.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.borderColor')"
+                                                            :z-index="1001"
+                                                            :alpha="true"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                        {% block sw_cms_element_zen_accordion_config_settings_icon_color %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="iconColor"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.iconColor')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-colorpicker
+                                                            v-model="element.config.iconColor.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.iconColor')"
+                                                            :z-index="1001"
+                                                            :alpha="true"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_accordion_config_settings_spacing %}
+                        <div class="sw-cms-el-config-zen-accordion__spacing sw-cms-zen-settings-group">
+                            <sw-cms-zen-inherit-wrapper
+                                    field="customSpacing"
+                                    :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                            v-model="element.config.customSpacing.value"
+                                            bordered
+                                            :label="$t('sw-cms.elements.zenAccordion.config.settings.label.customSpacing')"
+                                            :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.customSpacingHelpText')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            @update:model-value="onChangeSwitch"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+
+                            <template v-if="element.config.customSpacing.value">
+                                <div class="sw-cms-zen-settings-group-grid--2">
+                                        {% block sw_cms_element_zen_accordion_config_settings_border_radius %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="borderRadius"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.borderRadius')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                            v-model="element.config.borderRadius.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.borderRadius')"
+                                                    :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.borderRadiusHelpText')"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                        {% block sw_cms_element_zen_accordion_config_settings_item_spacing %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="itemSpacing"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.itemSpacing')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                            v-model="element.config.itemSpacing.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.itemSpacing')"
+                                                    :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.itemSpacingHelpText')"
+                                                            :disabled="(inheritSlotProps && inheritSlotProps.isInherited) || element.config.style.value === 'lines'"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_accordion_config_settings_typography %}
+                        <div class="sw-cms-el-config-zen-accordion__typography sw-cms-zen-settings-group">
+                            <sw-cms-zen-inherit-wrapper
+                                    field="customTypography"
+                                    :element="element"
+                            >
+                                <template #default="inheritSlotProps">
+                                    <mt-switch
+                                            v-model="element.config.customTypography.value"
+                                            bordered
+                                            :label="$t('sw-cms.elements.zenAccordion.config.settings.label.customTypography')"
+                                            :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.customTypographyHelpText')"
+                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                            @update:model-value="onChangeSwitch"
+                                    />
+                                </template>
+                            </sw-cms-zen-inherit-wrapper>
+
+                            <template v-if="element.config.customTypography.value">
+                                <div class="sw-cms-zen-settings-group-grid--2">
+                                        {% block sw_cms_element_zen_accordion_config_settings_font_family %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="fontFamily"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.fontFamily')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-select
+                                                            v-model="element.config.fontFamily.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.fontFamily')"
+                                                            :options="fontFamilyOptions"
+                                                            hideClearableButton
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                        {% block sw_cms_element_zen_accordion_config_settings_font_weight %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="fontWeight"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.fontWeight')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-select
+                                                            v-model="element.config.fontWeight.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.fontWeight')"
+                                                            :options="fontWeightOptions"
+                                                            hideClearableButton
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                        {% block sw_cms_element_zen_accordion_config_settings_font_size %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="fontSize"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.fontSize')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-text-field
+                                                            v-model="element.config.fontSize.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.fontSize')"
+                                                    :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.fontSizeHelpText')"
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                        {% block sw_cms_element_zen_accordion_config_settings_text_transform %}
+                                            <sw-cms-zen-inherit-wrapper
+                                                    field="textTransform"
+                                                    :element="element"
+                                                    :label="$t('sw-cms.elements.zenAccordion.config.settings.label.textTransform')"
+                                            >
+                                                <template #default="inheritSlotProps">
+                                                    <mt-select
+                                                            v-model="element.config.textTransform.value"
+                                                            :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                                                ? null
+                                                                : $t('sw-cms.elements.zenAccordion.config.settings.label.textTransform')"
+                                                            :options="textTransformOptions"
+                                                            hideClearableButton
+                                                            :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                                    />
+                                                </template>
+                                            </sw-cms-zen-inherit-wrapper>
+                                        {% endblock %}
+                                </div>
+                            </template>
+                        </div>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_accordion_config_settings_icon_size %}
+                        <sw-cms-zen-inherit-wrapper
+                                field="iconSize"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenAccordion.config.settings.label.iconSize')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                        v-model="element.config.iconSize.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenAccordion.config.settings.label.iconSize')"
+                                        :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.iconSizeHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_accordion_config_settings_alignment %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenAccordion.config.settings.headline.elementAlignment') }}</h3>
+
+                        <sw-cms-zen-inherit-wrapper
+                                field="verticalAlign"
+                                :element="element"
+                                :label="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-select
+                                        v-model="element.config.verticalAlign.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.general.config.label.verticalAlign')"
+                                        :placeholder="$t('sw-cms.elements.general.config.label.verticalAlign')"
+                                        :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.verticalAlignHelpText')"
+                                        :options="verticalAlignOptions"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+
+                    {% block sw_cms_element_zen_accordion_config_settings_css_classes %}
+                        <h3 class="has-border-top">{{ $t('sw-cms.elements.zenAccordion.config.settings.headline.customClasses') }}</h3>
+
+                        <sw-cms-zen-inherit-wrapper
+                                field="customClasses"
+                                :element="element"
+                                :label="$t('sw-cms.elements.zenAccordion.config.settings.label.customClasses')"
+                        >
+                            <template #default="inheritSlotProps">
+                                <mt-text-field
+                                        v-model="element.config.customClasses.value"
+                                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                                            ? null
+                                            : $t('sw-cms.elements.zenAccordion.config.settings.label.customClasses')"
+                                        :help-text="$t('sw-cms.elements.zenAccordion.config.settings.label.customClassesHelpText')"
+                                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                                />
+                            </template>
+                        </sw-cms-zen-inherit-wrapper>
+                    {% endblock %}
+                </sw-container>
+            {% endblock %}
+        {% endblock %}
+    </div>
+{% endblock %}

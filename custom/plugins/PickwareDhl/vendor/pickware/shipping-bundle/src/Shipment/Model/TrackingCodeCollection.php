@@ -11,16 +11,21 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Shipment\Model;
 
+use Closure;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 
 /**
- * @method void             add(TrackingCodeEntity $entity)
- * @method void             set(string $key, TrackingCodeEntity $entity)
- * @method TrackingCodeEntity[]    getIterator()
- * @method TrackingCodeEntity[]    getElements()
+ * @extends EntityCollection<TrackingCodeEntity>
+ *
+ * @method void add(TrackingCodeEntity $entity)
+ * @method void set(string $key, TrackingCodeEntity $entity)
+ * @method TrackingCodeEntity[] getIterator()
+ * @method TrackingCodeEntity[] getElements()
  * @method TrackingCodeEntity|null get(string $key)
  * @method TrackingCodeEntity|null first()
  * @method TrackingCodeEntity|null last()
+ * @method TrackingCodeCollection filter(Closure $closure)
+ * @method mixed[] map(Closure $closure)
  */
 class TrackingCodeCollection extends EntityCollection
 {

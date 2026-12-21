@@ -9,7 +9,7 @@
                 "config": {
                     "tab": {
                         "content": "Inhalt",
-                        "textSettings": "Einstellungen"
+                        "settings": "Einstellungen"
                     },
                     "content": {
                         "headline": {
@@ -59,9 +59,9 @@
                             "horizontalAlignCenter": "Mitte",
                             "horizontalAlignEnd": "Rechts",
                             "textAlign": "Text Ausrichtung",
-                            "textAlignStart": "Links",
+                            "textAlignLeft": "Links",
                             "textAlignCenter": "Mitte",
-                            "textAlignEnd": "Rechts",
+                            "textAlignRight": "Rechts",
                             "dividerWidth": "Weite",
                             "dividerHeight": "Höhe"
                         },

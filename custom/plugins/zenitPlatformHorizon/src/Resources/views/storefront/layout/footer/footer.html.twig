@@ -26,35 +26,23 @@
     {% endif %}
 {% endfor %}
 
+{% if theme_config('zen-footer-col-headline-icon') == 'plusminus' %}
+    {% set zenFooterCollapsePlusMinus = true %}
+{% endif %}
+
 {% set showServiceNavigation = theme_config('zen-footer-bottom-service-navigation')|default(false) is not same as (false) and footer.serviceMenu.elements is not empty %}
 
-{% set collapseButtons %}
-    {% if theme_config('zen-footer-col-headline-icon') == 'plusminus' %}
-        {% sw_icon 'plus' style {
-            class: 'footer-plus',
-            size: 'sm',
-        } %}
-    {% else %}
-        {% sw_icon 'arrow-head-down' style {
-            class: 'footer-plus',
-            size: 'sm',
-        } %}
-    {% endif %}
+{# @zenit ... whether the shop renders a revocation button at all (core conditions); reused to gate both the in-list and the standalone placement #}
+{% set hasRevocationButton = config('core.basicInformation.showRevocationButton') and config('core.basicInformation.revocationRequestPage') %}
 
-    {% if theme_config('zen-footer-col-headline-icon') == 'plusminus' %}
-        {% sw_icon 'minus' style {
-            class: 'footer-minus',
-            size: 'sm',
-        } %}
-    {% else %}
-        {% sw_icon 'arrow-head-up' style {
-            class: 'footer-minus',
-            size: 'sm',
-        } %}
-    {% endif %}
-{% endset %}
+{# @zenit ... theme config decides whether the revocation button sits inside the hotline column (Shopware standard) or in the lower footer #}
+{% set revocationPosition = theme_config('zen-footer-revocation-position') %}
 
-{# shopware-block: 1f95a54f31484590a4ab5fda7325594837e6fa074d65cd1dcb2679daf4c0997e@v6.7.4.0 #}
+{# ... @zenit - the compact tax info marker always needs the VAT notice #}
+{% set zenShowVatNotice = theme_config('zen-footer-bottom-vat-notice')|default(false) is not same as (false)
+    or (config('core.listing.allowBuyInListing') and theme_config('zen-product-listing-card-tax-info') == 'compact') %}
+
+{# shopware-block: 282b6422c143631916e040e00cf9b2871f45c5500f05e084a917669f65456a3a@v6.7.16.0 #}
 {% block layout_footer_inner_container %}
     {% if theme_config('zen-footer-logo-position') == 'newsletter' %}
         {% set newsletterTitleHiddenClass = 'd-none' %}
@@ -87,12 +75,18 @@
         {% endif %}
     {% endblock %}
 
-    {# shopware-block: 3f17142c5a6f7261caf039d46b69902027b358e00ec1071983ad430d0dcae8be@v6.7.4.0 #}
+    {# shopware-block: 87fbc3c9ad9e1351c4f1887b5d42109fa2b1bd5dd4a2023df5814f235e8f42c0@v6.7.16.0 #}
     {% block layout_footer_navigation %}
+        {# @deprecated tag:v6.8.0 - @zenit ... footer columns become `<ul>`/`<li>` with `<h2>` headlines, the `<div role="...">` fallback will be removed #}
+        {% set zenFooterSemanticMarkup = feature('v6.8.0.0') %}
+        {% set zenFooterColumnsTag = zenFooterSemanticMarkup ? 'ul' : 'div' %}
+        {% set zenFooterColumnTag = zenFooterSemanticMarkup ? 'li' : 'div' %}
+        {% set zenFooterHeadlineTag = zenFooterSemanticMarkup ? 'h2' : 'div' %}
+
         <div class="container">
-            <div
+            <{{ zenFooterColumnsTag }}
                 id="footerColumns"
-                class="row footer-columns{% if theme_config('zen-footer-col-headline-font-align') == 'center' and theme_config('zen-footer-col-font-align') == 'center' %} justify-content-center{% endif %}"
+                class="row footer-columns{% if zenFooterSemanticMarkup %} list-unstyled{% endif %}"
                 data-collapse-footer-columns="true"
                 role="list"
             >
@@ -100,11 +94,14 @@
                     {% block zen_layout_footer_navigation_logo_block %}
                         {% block zen_layout_footer_navigation_logo %}
                             {% if theme_config('zen-footer-logo-position') == 'column' %}
-                                <div class="{{ theme_config('zen-footer-logo-col') }} {{ theme_config('zen-footer-logo-col-xl') }} footer-column footer-logo-column">
-                                    <div class="footer-logo-column-inner">
-                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-logo.html.twig' %}
+                                <{{ zenFooterColumnTag }} class="{{ theme_config('zen-footer-logo-col') }} {{ theme_config('zen-footer-logo-col-xl') }} footer-column footer-logo-column" role="listitem">
+                                    <div id="footerLogo"
+                                         class="footer-column-content">
+                                        <div class="footer-logo-column-inner">
+                                            {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-logo.html.twig' %}
+                                        </div>
                                     </div>
-                                </div>
+                                </{{ zenFooterColumnTag }}>
                             {% endif %}
                         {% endblock %}
                     {% endblock %}
@@ -116,24 +113,23 @@
                             {% set collapsible = theme_config('zen-footer-newsletter-collapse-state') ? false : true %}
                             
                             {% if theme_config('zen-footer-newsletter-position') == 'column' %}
-                                <div class="{{ theme_config('zen-footer-newsletter-col') }} {{ theme_config('zen-footer-newsletter-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-newsletter-column footer-newsletter">
+                                <{{ zenFooterColumnTag }} class="{{ theme_config('zen-footer-newsletter-col') }} {{ theme_config('zen-footer-newsletter-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-newsletter-column footer-newsletter" role="listitem">
                                     <div class="footer-newsletter-column-inner">
                                         {% if theme_config('zen-footer-logo-position') == 'newsletter' %}<div class="footer-newsletter-row row">{% endif %}
                                             {% block zen_layout_footer_navigation_newsletter_headline_logo %}
                                                 {# footer logo #}
                                                 {% if theme_config('zen-footer-logo-position') == 'newsletter' %}
-                                                    <div class="footer-column-headline footer-headline footer-logo col-auto"
-                                                         role="listitem">
+                                                    <div class="footer-column-headline footer-headline footer-logo col-auto">
                                                         {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-logo.html.twig' %}
                                                     </div>
                                                 {% endif %}
                                             {% endblock %}
 
                                             {% block zen_layout_footer_navigation_newsletter_headline %}
-                                                <div class="{{ newsletterTitleHiddenClass }} footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
-                                                     id="collapseFooterNewsletterTitle"
-                                                     role="listitem">
-                                                    {{ 'zentheme.footer.newsletterHeadline'|trans|sw_sanitize }}
+                                                <{{ zenFooterHeadlineTag }} class="{{ newsletterTitleHiddenClass }} footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                                     id="collapseFooterNewsletterTitle"{% if not zenFooterSemanticMarkup %} role="heading" aria-level="2"{% endif %}>
+                                                    {# ... @zenit – using existing Shopware snippets to avoid maintaining additional custom, untranslated snippets. #}
+                                                    {{ 'footer.newsletterHeadline'|trans|sw_sanitize }}
 
                                                     {% block zen_layout_footer_navigation_newsletter_icons %}
                                                         {% if collapsible %}
@@ -144,18 +140,17 @@
                                                                     aria-labelledby="collapseFooterNewsletterTitle"
                                                                     aria-expanded="true">
     
-                                                                {{ collapseButtons }}
+                                                                {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-collapse.html.twig' with { zenFooterCollapsePlusMinus: zenFooterCollapsePlusMinus } %}
                                                             </button>
                                                         {% endif %}
                                                     {% endblock %}
-                                                </div>
+                                                </{{ zenFooterHeadlineTag }}>
                                             {% endblock %}
 
                                             {% block zen_layout_footer_navigation_newsletter_content %}
                                                 <div id="collapseFooterNewsletter"
                                                      class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %} col"
-                                                     aria-labelledby="collapseFooterNewsletterTitle"
-                                                     role="listitem">
+                                                     aria-labelledby="collapseFooterNewsletterTitle">
                                                     <div class="footer-column-content-inner">
                                                         {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-newsletter.html.twig' with {
                                                             action: 'frontend.form.newsletter.register.handle',
@@ -166,7 +161,7 @@
                                             {% endblock %}
                                         {% if theme_config('zen-footer-logo-position') == 'newsletter' %}</div>{% endif %}
                                     </div>
-                                </div>
+                                </{{ zenFooterColumnTag }}>
                             {% endif %}
                         {% endblock %}
                     {% endblock %}
@@ -178,7 +173,7 @@
                             {% set collapsible = theme_config('zen-footer-social-collapse-state') ? false : true %}
                             
                             {% if theme_config('zen-footer-social-position') == 'column' and hasSocial %}
-                                <div class="{{ theme_config('zen-footer-social-col') }} {{ theme_config('zen-footer-social-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-social-column">
+                                <{{ zenFooterColumnTag }} class="{{ theme_config('zen-footer-social-col') }} {{ theme_config('zen-footer-social-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-social-column" role="listitem">
                                     {# footer logo #}
                                     {% if theme_config('zen-footer-logo-position') == 'social' %}
                                         {% set socialHiddenClass = 'd-md-none' %}
@@ -187,18 +182,16 @@
                                     {% block zen_layout_footer_navigation_social_headline_logo %}
                                         {# footer logo #}
                                         {% if theme_config('zen-footer-logo-position') == 'social' %}
-                                            <div class="footer-column-headline footer-headline footer-logo"
-                                                 role="listitem">
+                                            <div class="footer-column-headline footer-headline footer-logo">
                                                 {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-logo.html.twig' %}
                                             </div>
                                         {% endif %}
                                     {% endblock %}
 
                                     {% block zen_layout_footer_navigation_social_headline %}
-                                        <div class="{{ socialHiddenClass }} footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
-                                             id="collapseFooterSocialTitle"
-                                             role="listitem">
-                                            {{ 'zentheme.footer.socialMediaHeadline'|trans|sw_sanitize }}
+                                        <{{ zenFooterHeadlineTag }} class="{{ socialHiddenClass }} footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                             id="collapseFooterSocialTitle"{% if not zenFooterSemanticMarkup %} role="heading" aria-level="2"{% endif %}>
+                                            <span>{{ 'zentheme.footer.socialMediaHeadline'|trans|sw_sanitize }}</span>
 
                                             {% block zen_layout_footer_navigation_social_icons %}
                                                 {% if collapsible %}
@@ -209,18 +202,17 @@
                                                             aria-labelledby="collapseFooterSocialTitle"
                                                             aria-expanded="true">
 
-                                                        {{ collapseButtons }}
+                                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-collapse.html.twig' with { zenFooterCollapsePlusMinus: zenFooterCollapsePlusMinus } %}
                                                     </button>
                                                 {% endif %}
                                             {% endblock %}
-                                        </div>
+                                        </{{ zenFooterHeadlineTag }}>
                                     {% endblock %}
 
                                     {% block zen_layout_footer_navigation_social_content %}
                                         <div id="collapseFooterSocial"
                                              class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %}"
-                                             aria-labelledby="collapseFooterSocialTitle"
-                                             role="listitem">
+                                             aria-labelledby="collapseFooterSocialTitle">
                                             <div class="footer-column-content-inner">
                                                 {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-social.html.twig' with {
                                                     social: social,
@@ -229,7 +221,7 @@
                                             </div>
                                         </div>
                                     {% endblock %}
-                                </div>
+                                </{{ zenFooterColumnTag }}>
                             {% endif %}
                         {% endblock %}
                     {% endblock %}
@@ -251,13 +243,12 @@
                                 {% set hasHeadline = customColumn.translated.title is not empty and customColumn.translated.title != '%placeholder%' %}
                                 {% set hasContent = customColumn.translated.text is not empty and customColumn.translated.text != '%placeholder%' %}
 
-                                <div class="{{ theme_config('zen-footer-custom-col') }} {{ theme_config('zen-footer-custom-col-xl') }} footer-column{% if hasHeadline and collapsible %} js-footer-column{% endif %} footer-custom-column">
+                                <{{ zenFooterColumnTag }} class="{{ theme_config('zen-footer-custom-col') }} {{ theme_config('zen-footer-custom-col-xl') }} footer-column{% if hasHeadline and collapsible %} js-footer-column{% endif %} footer-custom-column" role="listitem">
                                     {% block zen_layout_footer_navigation_custom_headline %}
                                         {% if hasHeadline %}
-                                            <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
-                                                 id="collapseFooterCustomTitle"
-                                                 role="listitem">
-                                                {{ customColumn.translated.title }}
+                                            <{{ zenFooterHeadlineTag }} class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                                 id="collapseFooterCustomTitle"{% if not zenFooterSemanticMarkup %} role="heading" aria-level="2"{% endif %}>
+                                                <span>{{ customColumn.translated.title }}</span>
 
                                                 {% block zen_layout_footer_navigation_custom_icons %}
                                                     {% if collapsible %}
@@ -268,11 +259,11 @@
                                                                 aria-labelledby="collapseFooterCustomTitle"
                                                                 aria-expanded="true">
 
-                                                            {{ collapseButtons }}
+                                                            {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-collapse.html.twig' with { zenFooterCollapsePlusMinus: zenFooterCollapsePlusMinus } %}
                                                         </button>
                                                     {% endif %}
                                                 {% endblock %}
-                                            </div>
+                                            </{{ zenFooterHeadlineTag }}>
                                         {% endif %}
                                     {% endblock %}
 
@@ -282,8 +273,7 @@
                                                  class="footer-column-content{% if hasHeadline %}{% if collapsible %} collapse js-footer-column-content{% endif %}{% endif %}"
                                                 {% if hasHeadline %}
                                                     aria-labelledby="collapseFooterCustomTitle"
-                                                {% endif %}
-                                                 role="listitem">
+                                                {% endif %}>
                                                 <div class="footer-column-content-inner">
                                                     {% set content = customColumn.translated.text|raw %}
 
@@ -298,7 +288,7 @@
                                             </div>
                                         {% endif %}
                                     {% endblock %}
-                                </div>
+                                </{{ zenFooterColumnTag }}>
                             {% endif %}
                         {% endblock %}
                     {% endblock %}
@@ -320,13 +310,12 @@
                                 {% set hasHeadline = customColumn.translated.title is not empty and customColumn.translated.title != '%placeholder%' %}
                                 {% set hasContent = customColumn.translated.text is not empty and customColumn.translated.text != '%placeholder%' %}
 
-                                <div class="{{ theme_config('zen-footer-custom-2-col') }} {{ theme_config('zen-footer-custom-2-col-xl') }} footer-column{% if hasHeadline and collapsible %} js-footer-column{% endif %} footer-custom-2-column">
+                                <{{ zenFooterColumnTag }} class="{{ theme_config('zen-footer-custom-2-col') }} {{ theme_config('zen-footer-custom-2-col-xl') }} footer-column{% if hasHeadline and collapsible %} js-footer-column{% endif %} footer-custom-2-column" role="listitem">
                                     {% block zen_layout_footer_navigation_custom_2_headline %}
                                         {% if hasHeadline %}
-                                            <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
-                                                 id="collapseFooterCustom2Title"
-                                                 role="listitem">
-                                                {{ customColumn.translated.title }}
+                                            <{{ zenFooterHeadlineTag }} class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                                 id="collapseFooterCustom2Title"{% if not zenFooterSemanticMarkup %} role="heading" aria-level="2"{% endif %}>
+                                                <span>{{ customColumn.translated.title }}</span>
 
                                                 {% block zen_layout_footer_navigation_custom_2_icons %}
                                                     {% if collapsible %}
@@ -337,11 +326,11 @@
                                                                 aria-labelledby="collapseFooterCustom2Title"
                                                                 aria-expanded="true">
 
-                                                            {{ collapseButtons }}
+                                                            {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-collapse.html.twig' with { zenFooterCollapsePlusMinus: zenFooterCollapsePlusMinus } %}
                                                         </button>
                                                     {% endif %}
                                                 {% endblock %}
-                                            </div>
+                                            </{{ zenFooterHeadlineTag }}>
                                         {% endif %}
                                     {% endblock %}
 
@@ -351,8 +340,7 @@
                                                  class="footer-column-content{% if hasHeadline %}{% if collapsible %} collapse js-footer-column-content{% endif %}{% endif %}"
                                                 {% if hasHeadline %}
                                                     aria-labelledby="collapseFooterCustom2Title"
-                                                {% endif %}
-                                                 role="listitem">
+                                                {% endif %}>
                                                 <div class="footer-column-content-inner">
                                                     {% set content = customColumn.translated.text|raw %}
 
@@ -367,7 +355,7 @@
                                             </div>
                                         {% endif %}
                                     {% endblock %}
-                                </div>
+                                </{{ zenFooterColumnTag }}>
                             {% endif %}
                         {% endblock %}
                     {% endblock %}
@@ -388,13 +376,12 @@
                                 {% set hasHeadline = customColumn.translated.title is not empty and customColumn.translated.title != '%placeholder%' %}
                                 {% set hasContent = customColumn.translated.text is not empty and customColumn.translated.text != '%placeholder%' %}
 
-                                <div class="{{ theme_config('zen-footer-custom-3-col') }} {{ theme_config('zen-footer-custom-3-col-xl') }} footer-column{% if hasHeadline and collapsible %} js-footer-column{% endif %} footer-custom-3-column">
+                                <{{ zenFooterColumnTag }} class="{{ theme_config('zen-footer-custom-3-col') }} {{ theme_config('zen-footer-custom-3-col-xl') }} footer-column{% if hasHeadline and collapsible %} js-footer-column{% endif %} footer-custom-3-column" role="listitem">
                                     {% block zen_layout_footer_navigation_custom_3_headline %}
                                         {% if hasHeadline %}
-                                            <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
-                                                 id="collapseFooterCustom3Title"
-                                                 role="listitem">
-                                                {{ customColumn.translated.title }}
+                                            <{{ zenFooterHeadlineTag }} class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                                 id="collapseFooterCustom3Title"{% if not zenFooterSemanticMarkup %} role="heading" aria-level="2"{% endif %}>
+                                                <span>{{ customColumn.translated.title }}</span>
 
                                                 {% block zen_layout_footer_navigation_custom_3_icons %}
                                                     {% if collapsible %}
@@ -405,11 +392,11 @@
                                                                 aria-labelledby="collapseFooterCustom3Title"
                                                                 aria-expanded="true">
 
-                                                            {{ collapseButtons }}
+                                                            {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-collapse.html.twig' with { zenFooterCollapsePlusMinus: zenFooterCollapsePlusMinus } %}
                                                         </button>
                                                     {% endif %}
                                                 {% endblock %}
-                                            </div>
+                                            </{{ zenFooterHeadlineTag }}>
                                         {% endif %}
                                     {% endblock %}
 
@@ -419,8 +406,7 @@
                                                  class="footer-column-content{% if hasHeadline %}{% if collapsible %} collapse js-footer-column-content{% endif %}{% endif %}"
                                                 {% if hasHeadline %}
                                                     aria-labelledby="collapseFooterCustom3Title"
-                                                {% endif %}
-                                                 role="listitem">
+                                                {% endif %}>
                                                 <div class="footer-column-content-inner">
                                                     {% set content = customColumn.translated.text|raw %}
 
@@ -435,7 +421,7 @@
                                             </div>
                                         {% endif %}
                                     {% endblock %}
-                                </div>
+                                </{{ zenFooterColumnTag }}>
                             {% endif %}
                         {% endblock %}
                     {% endblock %}
@@ -447,7 +433,7 @@
                             {% set collapsible = theme_config('zen-footer-hotline-collapse-state') ? false : true %}
                             
                             {% if theme_config('zen-footer-hotline-position') == 'column' %}
-                                <div class="{{ theme_config('zen-footer-hotline-col') }} {{ theme_config('zen-footer-hotline-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-hotline-column">
+                                <{{ zenFooterColumnTag }} class="{{ theme_config('zen-footer-hotline-col') }} {{ theme_config('zen-footer-hotline-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-hotline-column" role="listitem">
                                     {# footer logo #}
                                     {% if theme_config('zen-footer-logo-position') == 'hotline' %}
                                         {% set hotlineHiddenClass = 'd-md-none' %}
@@ -456,18 +442,16 @@
                                     {% block zen_layout_footer_navigation_hotline_headline_logo %}
                                         {# footer logo #}
                                         {% if theme_config('zen-footer-logo-position') == 'hotline' %}
-                                            <div class="footer-column-headline footer-headline footer-logo"
-                                                 role="listitem">
+                                            <div class="footer-column-headline footer-headline footer-logo">
                                                 {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-logo.html.twig' %}
                                             </div>
                                         {% endif %}
                                     {% endblock %}
 
                                     {% block zen_layout_footer_navigation_hotline_headline %}
-                                        <div class="{{ hotlineHiddenClass }} footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
-                                             id="collapseFooterHotlineTitle"
-                                             role="listitem">
-                                            {{ 'footer.serviceHotlineHeadline'|trans|sw_sanitize }}
+                                        <{{ zenFooterHeadlineTag }} class="{{ hotlineHiddenClass }} footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                             id="collapseFooterHotlineTitle"{% if not zenFooterSemanticMarkup %} role="heading" aria-level="2"{% endif %}>
+                                            <span>{{ 'footer.serviceHotlineHeadline'|trans|sw_sanitize }}</span>
 
                                             {% block zen_layout_footer_navigation_hotline_icons %}
                                                 {% if collapsible %}
@@ -478,11 +462,11 @@
                                                             aria-labelledby="collapseFooterHotlineTitle"
                                                             aria-expanded="true">
 
-                                                        {{ collapseButtons }}
+                                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-collapse.html.twig' with { zenFooterCollapsePlusMinus: zenFooterCollapsePlusMinus } %}
                                                     </button>
                                                 {% endif %}
                                             {% endblock %}
-                                        </div>
+                                        </{{ zenFooterHeadlineTag }}>
                                     {% endblock %}
 
                                     {% block zen_layout_footer_navigation_hotline_content %}
@@ -490,8 +474,7 @@
 
                                         <div id="collapseFooterHotline"
                                              class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %}"
-                                             aria-labelledby="collapseFooterHotlineTitle"
-                                             role="listitem">
+                                             aria-labelledby="collapseFooterHotlineTitle">
 
                                             <div class="footer-column-content-inner">
                                                 <p class="footer-contact-hotline">
@@ -502,23 +485,7 @@
                                                 <div class="footer-contact-form">
                                                     {% set contactSnippetKey = 'footer.serviceContactTextPage' %}
                                                     {% set contactCmsPageId = config('core.basicInformation.contactPage') %}
-                                                    {% set contactUrl = contactCmsPageId ? path(cmsPath, { id: contactCmsPageId }) : '#' %}
-
-                                                    {# Check for seoUrl and use it if present #}
-                                                    {% for serviceMenuItem in footer.serviceMenu %}
-                                                        {% if serviceMenuItem.cmsPageId == contactCmsPageId and serviceMenuItem.seoUrl %}
-                                                            {% set contactUrl = serviceMenuItem.seoUrl %}
-                                                        {% endif %}
-                                                    {% endfor %}
-
-                                                    {# Check footer navigation #}
-                                                    {% if footer.navigation and footer.navigation.tree %}
-                                                        {% for footerItem in footer.navigation.tree %}
-                                                            {% if footerItem.category.cmsPageId == contactCmsPageId and footerItem.category.seoUrl %}
-                                                                {% set contactUrl = footerItem.category.seoUrl %}
-                                                            {% endif %}
-                                                        {% endfor %}
-                                                    {% endif %}
+                                                    {% set contactUrl = zenCmsPageUrlById(contactCmsPageId, context) %}
 
                                                     {{ contactSnippetKey|trans({
                                                         '%url%': contactUrl
@@ -527,7 +494,15 @@
                                             </div>
                                         </div>
                                     {% endblock %}
-                                </div>
+
+                                    {# @zenit ... Shopware standard placement: revocation button inside the hotline column, outside the collapsible content #}
+                                    {% block zen_layout_footer_navigation_hotline_revocation %}
+                                        {% if hasRevocationButton and revocationPosition == 'default' and block('layout_footer_navigation_revocation_button') is defined %}
+                                            {% set cmsPath = 'frontend.cms.page.full' %}
+                                            {{ sw_block('layout_footer_navigation_revocation_button') }}
+                                        {% endif %}
+                                    {% endblock %}
+                                </{{ zenFooterColumnTag }}>
                             {% endif %}
                         {% endblock %}
                     {% endblock %}
@@ -535,12 +510,12 @@
 
                 {% set layout_footer_navigation_columns %}
                     {% block zen_layout_footer_navigation_columns_block %}
-                        {# shopware-block: 011c9405f04a477359eefcd919c80a0ce1deed1f5ce8077044d55d22e95f5c09@v6.7.1.0 #}
+                        {# shopware-block: c961019bcca6c8bae25880cbba38aee35ca56fc74a41b0e5a721add88f43d01d@v6.7.16.0 #}
                         {% block layout_footer_navigation_columns %}
                             {% set collapsible = theme_config('zen-footer-navigation-collapse-state') ? false : true %}
 
                             {% for root in footer.navigation.tree %}
-                                {# shopware-block: 2fbb05291b8b9007585861628dfc8c3aea212c6c552aa959b970021ac0062c20@v6.7.1.0 #}
+                                {# shopware-block: 50ddfb59f485d49b267ac75c0201fd0d33ee8f702788384527fba78d18419baf@v6.7.16.0 #}
                                 {% block layout_footer_navigation_column %}
                                     {% set hasTreeItems = root.children is empty ? false : true %}
 
@@ -548,16 +523,15 @@
                                         {% set collapsible = false %}
                                     {% endif %}
 
-                                    <div class="{{ theme_config('zen-footer-navigation-col') }} {{ theme_config('zen-footer-navigation-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %}">
+                                    <{{ zenFooterColumnTag }} class="{{ theme_config('zen-footer-navigation-col') }} {{ theme_config('zen-footer-navigation-col-xl') }} footer-column footer-navigation-column{% if collapsible %} js-footer-column{% endif %}" role="listitem">
 
-                                        {# shopware-block: e288a1f6f53d0d7841eb73e92dd64145dca78e2a611f35a5a7af2a2c52eeb666@v6.7.1.0 #}
+                                    {# shopware-block: 6cdb76c62163b213ca16028f7d0e83dc9958ea08202f8ba99ffdf83790936b76@v6.7.16.0 #}
                                         {% block layout_footer_navigation_information_headline %}
-                                            <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
-                                                 id="collapseFooterTitle{{ loop.index }}"
-                                                 role="listitem">
+                                            <{{ zenFooterHeadlineTag }} class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                                 id="collapseFooterTitle{{ loop.index }}"{% if not zenFooterSemanticMarkup %} role="heading" aria-level="2"{% endif %}>
 
                                                 {% if root.category.type == 'folder' %}
-                                                    {{ root.category.translated.name }}
+                                                    <span>{{ root.category.translated.name }}</span>
                                                 {% else %}
 
                                                     {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'root.category.seoUrl' and 'root.category.shouldOpenInNewTab' #}
@@ -581,19 +555,18 @@
                                                                 aria-labelledby="collapseFooterTitle{{ loop.index }}"
                                                                 aria-expanded="true">
 
-                                                            {{ collapseButtons }}
+                                                            {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-collapse.html.twig' with { zenFooterCollapsePlusMinus: zenFooterCollapsePlusMinus } %}
                                                         </button>
                                                     {% endif %}
                                                 {% endblock %}
-                                            </div>
+                                            </{{ zenFooterHeadlineTag }}>
                                         {% endblock %}
 
-                                        {# shopware-block: 184a5d52c9fa7d0847b41133f5bba1d3b7a3d6a450a91803afb5fbce97b06812@v6.7.1.0 #}
+                                        {# shopware-block: d51c910e13e1b2f987bfda5f6101c9a155287980769fcede37de9b02c14eb4b7@v6.7.12.1 #}
                                         {% block layout_footer_navigation_information_content %}
                                             <div id="collapseFooter{{ loop.index }}"
                                                  class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %}"
-                                                 aria-labelledby="collapseFooterTitle{{ loop.index }}"
-                                                 role="listitem">
+                                                 aria-labelledby="collapseFooterTitle{{ loop.index }}">
 
                                                 <div class="footer-column-content-inner">
                                                     {# shopware-block: 5843b4ff7f0913561830601968704ec03681f7fb3d28608b80c9f6fb1f607a21@v6.7.1.0 #}
@@ -610,7 +583,7 @@
                                                 </div>
                                             </div>
                                         {% endblock %}
-                                    </div>
+                                    </{{ zenFooterColumnTag }}>
                                 {% endblock %}
                             {% endfor %}
                         {% endblock %}
@@ -630,35 +603,33 @@
                             {% endfor %}
 
                             {% if theme_config('zen-footer-payment-logos-position') == 'column' and footerPaymentLogos %}
-                                <div class="{{ theme_config('zen-footer-payment-logos-col') }} {{ theme_config('zen-footer-payment-logos-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-payment-logos-column">
+                                <{{ zenFooterColumnTag }} class="{{ theme_config('zen-footer-payment-logos-col') }} {{ theme_config('zen-footer-payment-logos-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-payment-logos-column" role="listitem">
 
                                     {% block zen_layout_footer_navigation_payment_logos_headline %}
-                                        <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
-                                             id="collapseFooterPaymentLogosTitle"
-                                             role="listitem">
-                                            {{ 'zentheme.footer.paymentLogosHeadline'|trans|sw_sanitize }}
+                                        <{{ zenFooterHeadlineTag }} class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                             id="collapseFooterPaymentLogosTitle"{% if not zenFooterSemanticMarkup %} role="heading" aria-level="2"{% endif %}>
+                                            <span>{{ 'zentheme.footer.paymentLogosHeadline'|trans|sw_sanitize }}</span>
 
                                             {% block zen_layout_footer_navigation_payment_logos_icons %}
                                                 {% if collapsible %}
                                                     <button class="footer-column-toggle btn btn-link btn-link-inline js-collapse-footer-column-trigger stretched-link"
                                                             data-bs-target="#collapseFooterPaymentLogos"
                                                             data-bs-toggle="collapse"
-                                                            aria-controls="ccollapseFooterPaymentLogos"
+                                                            aria-controls="collapseFooterPaymentLogos"
                                                             aria-labelledby="collapseFooterPaymentLogosTitle"
                                                             aria-expanded="true">
 
-                                                        {{ collapseButtons }}
+                                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-collapse.html.twig' with { zenFooterCollapsePlusMinus: zenFooterCollapsePlusMinus } %}
                                                     </button>
                                                 {% endif %}
                                             {% endblock %}
-                                        </div>
+                                        </{{ zenFooterHeadlineTag }}>
                                     {% endblock %}
 
                                     {% block zen_layout_footer_navigation_payment_logos_content %}
                                         <div id="collapseFooterPaymentLogos"
                                              class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %}"
-                                             aria-labelledby="collapseFooterPaymentLogosTitle"
-                                             role="listitem">
+                                             aria-labelledby="collapseFooterPaymentLogosTitle">
                                             <div class="footer-column-content-inner">
                                                 <div class="footer-logos">
                                                     {{ sw_block('layout_footer_payment_logos') }}
@@ -666,7 +637,7 @@
                                             </div>
                                         </div>
                                     {% endblock %}
-                                </div>
+                                </{{ zenFooterColumnTag }}>
                             {% endif %}
                         {% endblock %}
                     {% endblock %}
@@ -685,12 +656,11 @@
                             {% endfor %}
 
                             {% if theme_config('zen-footer-shipping-logos-position') == 'column' and footerShippingLogos %}
-                                <div class="{{ theme_config('zen-footer-shipping-logos-col') }} {{ theme_config('zen-footer-shipping-logos-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-shipping-logos-column">
+                                <{{ zenFooterColumnTag }} class="{{ theme_config('zen-footer-shipping-logos-col') }} {{ theme_config('zen-footer-shipping-logos-col-xl') }} footer-column{% if collapsible %} js-footer-column{% endif %} footer-shipping-logos-column" role="listitem">
                                     {% block zen_layout_footer_navigation_shipping_logos_headline %}
-                                        <div class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
-                                             id="collapseFooterShippingLogosTitle"
-                                             role="listitem">
-                                            {{ 'zentheme.footer.shippingLogosHeadline'|trans|sw_sanitize }}
+                                        <{{ zenFooterHeadlineTag }} class="footer-column-headline footer-headline{% if collapsible %} js-footer-column-headline{% endif %}"
+                                             id="collapseFooterShippingLogosTitle"{% if not zenFooterSemanticMarkup %} role="heading" aria-level="2"{% endif %}>
+                                            <span>{{ 'zentheme.footer.shippingLogosHeadline'|trans|sw_sanitize }}</span>
 
                                             {% block zen_layout_footer_navigation_shipping_logos_icons %}
                                                 {% if collapsible %}
@@ -701,18 +671,17 @@
                                                             aria-labelledby="collapseFooterShippingLogosTitle"
                                                             aria-expanded="true">
 
-                                                        {{ collapseButtons }}
+                                                        {% sw_include '@zenitPlatformHorizon/storefront/layout/footer/zen-footer-collapse.html.twig' with { zenFooterCollapsePlusMinus: zenFooterCollapsePlusMinus } %}
                                                     </button>
                                                 {% endif %}
                                             {% endblock %}
-                                        </div>
+                                        </{{ zenFooterHeadlineTag }}>
                                     {% endblock %}
 
                                     {% block zen_layout_footer_navigation_shipping_logos_content %}
                                         <div id="collapseFooterShippingLogos"
                                              class="footer-column-content{% if collapsible %} collapse js-footer-column-content{% endif %}"
-                                             aria-labelledby="collapseFooterShippingLogosTitle"
-                                             role="listitem">
+                                             aria-labelledby="collapseFooterShippingLogosTitle">
                                             <div class="footer-column-content-inner">
                                                 <div class="footer-logos">
                                                     {{ sw_block('layout_footer_shipping_logos') }}
@@ -720,7 +689,7 @@
                                             </div>
                                         </div>
                                     {% endblock %}
-                                </div>
+                                </{{ zenFooterColumnTag }}>
                             {% endif %}
                         {% endblock %}
                     {% endblock %}
@@ -744,11 +713,11 @@
                 {% for col in footerColsSorted %}
                     {{ col.block }}
                 {% endfor %}
-            </div>
+            </{{ zenFooterColumnsTag }}>
         </div>
     {% endblock %}
 
-    {# shopware-block: b6fd2fc8ae517bf1880df71cfea0d9324ac5f14bddc71a42766d4de031f5d9e7@v6.7.4.0 #}
+    {# shopware-block: 3548daae39acd6679a9531f28d9b7474c1f99505af0fdcf4c8c91429aec7e38c@v6.7.11.1 #}
     {% block layout_footer_bottom %}
         <div class="footer-bottom">
             <div class="container">
@@ -853,15 +822,27 @@
                 {% endblock %}
 
                 {% block zen_layout_footer_bottom_vat %}
-                    {% if showServiceNavigation and theme_config('zen-footer-bottom-vat-notice')|default(false) is not same as (false) %}
+                    {% if showServiceNavigation and zenShowVatNotice %}
                         {{ sw_block('layout_footer_vat') }}
+                    {% endif %}
+                {% endblock %}
+
+                {# @zenit ... fallback placement: when there is no service menu list to host the
+                   revocation button, render it standalone in the footer bottom. It then also
+                   appears in the minimal (checkout) footer, which renders layout_footer_bottom.
+                   Kept in its own block (not zen_layout_footer_bottom_vat) because the minimal
+                   footer overrides that block and would otherwise strip the button. #}
+                {% block zen_layout_footer_bottom_revocation %}
+                    {% if hasRevocationButton and revocationPosition != 'default' and block('layout_footer_navigation_revocation_button') is defined and not showServiceNavigation %}
+                        {% set cmsPath = 'frontend.cms.page.full' %}
+                        {{ sw_block('layout_footer_navigation_revocation_button') }}
                     {% endif %}
                 {% endblock %}
 
                 {% block zen_layout_footer_bottom_row %}
                     <div class="footer-bottom-row row align-items-center justify-content-between">
                         {% block zen_layout_footer_bottom_left %}
-                            <div class="footer-bottom-left order-2 order-md-1 col-md-auto {% if not showServiceNavigation and theme_config('zen-footer-bottom-vat-notice')|default(false) is same as (false) %}mx-auto{% endif %}">
+                            <div class="footer-bottom-left order-2 order-md-1 col-md-auto {% if not showServiceNavigation and not zenShowVatNotice %}mx-auto{% endif %}">
                                 {# shopware-block: 175e49fa7a7433bbf679a090a12b1771a80d35cf8615600302cf44271c120d01@v6.6.7.0 #}
                                 {% block layout_footer_copyright %}
                                     <div class="footer-copyright">
@@ -879,21 +860,29 @@
                         {% endblock %}
 
                         {% block zen_layout_footer_bottom_right %}
-                            {% if showServiceNavigation or theme_config('zen-footer-bottom-vat-notice')|default(false) is not same as (false) %}
+                            {% if showServiceNavigation or zenShowVatNotice %}
                                 <div class="footer-bottom-right order-1 order-md-2 col-md">
-                                    {# shopware-block: 40d39083bc55fe2902257798df1683d655c30d3836620c0ea28038d40ef0512a@v6.7.2.0 #}
+                                    {# shopware-block: a2b648bd86896588bf1560f939a6e453fd103a3073605b4db45baf831ca02db6@v6.7.10.0 #}
                                     {% block layout_footer_service_menu %}
                                         {% if showServiceNavigation %}
-                                            {# shopware-block: 545c81073aac27a93818d939db5dc995bc47bcf6fd6a97ba9a163a7131de6171@v6.7.2.0 #}
+                                            {# shopware-block: 3d9bef15074c4d9e50507b94533c39d7bffb0b8ac96fcb372ee8369cc2aa3f96@v6.7.10.0 #}
                                             {% block layout_footer_service_menu_content %}
                                                 {# ... @zenit - remove  'justify-content-center' classes #}
                                                 <ul class="footer-service-menu-list list-unstyled d-flex flex-wrap">
-                                                    {% for serviceMenuItem in footer.serviceMenu %}
+                                                    {%- for serviceMenuItem in footer.serviceMenu -%}
                                                         {{ sw_block('layout_footer_service_menu_item') }}
-                                                    {% endfor %}
+                                                    {%- endfor -%}
+
+                                                    {# @zenit ... integrate the revocation button into the service menu list when present #}
+                                                    {% if hasRevocationButton and revocationPosition != 'default' and block('layout_footer_navigation_revocation_button') is defined %}
+                                                        <li class="footer-service-menu-item footer-service-menu-item-revocation">
+                                                            {% set cmsPath = 'frontend.cms.page.full' %}
+                                                            {{ sw_block('layout_footer_navigation_revocation_button') }}
+                                                        </li>
+                                                    {% endif %}
                                                 </ul>
                                             {% endblock %}
-                                        {% elseif theme_config('zen-footer-bottom-vat-notice')|default(false) is not same as (false) %}
+                                        {% elseif zenShowVatNotice %}
                                             {{ sw_block('layout_footer_vat') }}
                                         {% endif %}
                                     {% endblock %}
@@ -905,4 +894,27 @@
             </div>
         </div>
     {% endblock %}
+{% endblock %}
+
+{# shopware-block: d8ffe3a86cb59f56eb2520ff7ca3d6f9500032153601dcd600e567a781903941@v6.7.15.1 #}
+{% block layout_footer_vat %}
+    {% if showVatNotice or showVatNotice is not defined %}
+        <div class="footer-vat">
+            {% set shippingSnippetKey = context.taxState == 'gross' ? 'footer.includeVatTextPage' : 'footer.excludeVatTextPage' %}
+
+            {% set shippingCmsPageId = config('core.basicInformation.shippingPaymentInfoPage') %}
+            {% set shippingUrl = zenCmsPageUrlById(shippingCmsPageId, context) %}
+
+            <p>
+                {# ... @zenit - add asterisk matching the compact tax info marker #}
+                {% if config('core.listing.allowBuyInListing') and theme_config('zen-product-listing-card-tax-info') == 'compact' %}
+                    <span class="footer-vat-marker" aria-hidden="true">{{ 'general.star'|trans|sw_sanitize }}</span>
+                {%- endif %}
+                {{- shippingSnippetKey|trans({
+                    '%url%': shippingUrl,
+                    '%star%': ''
+                })|raw }}
+            </p>
+        </div>
+    {% endif %}
 {% endblock %}

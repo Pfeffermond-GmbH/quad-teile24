@@ -21,7 +21,7 @@ export default class ZenNewsletterAdditionalsPlugin extends window.PluginBaseCla
         this._additionals = this.el.querySelectorAll(opts.newsletterAdditionalsSelector);
 
         // early exits
-        if (!this._newsletterfield || !this._additionals) {
+        if (!this._newsletterfield || this._additionals.length === 0) {
             return;
         }
 

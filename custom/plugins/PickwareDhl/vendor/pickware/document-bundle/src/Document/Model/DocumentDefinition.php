@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace Pickware\DocumentBundle\Document\Model;
 
+use Pickware\BusinessDomainBundle\BusinessDomain;
+use Pickware\BusinessDomainBundle\Domain;
 use Pickware\DalBundle\Field\EnumField;
 use Pickware\DalBundle\Field\JsonSerializableObjectField;
 use Pickware\DalBundle\Field\NonUuidFkField;
@@ -25,12 +27,17 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 use Shopware\Core\Framework\Util\Random;
 
+/**
+ * @extends EntityDefinition<DocumentEntity>
+ */
+#[BusinessDomain(Domain::System)]
 class DocumentDefinition extends EntityDefinition
 {
     public const ENTITY_NAME = 'pickware_document';
     public const ENTITY_LOADED_EVENT = self::ENTITY_NAME . '.loaded';
     public const ENTITY_DELETED_EVENT = self::ENTITY_NAME . '.deleted';
-    public const DEEP_LINK_CODE_LENGTH = 32;
+    public const DEEP_LINK_CODE_LENGTH = 50;
+    public const DEEP_LINK_CODE_LENGTH_LEGACY = 32;
 
     public function getEntityName(): string
     {

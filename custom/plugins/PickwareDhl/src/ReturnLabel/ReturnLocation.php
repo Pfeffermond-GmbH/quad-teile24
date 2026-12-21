@@ -33,6 +33,9 @@ class ReturnLocation implements JsonSerializable
         return $this->shipperCountry;
     }
 
+    /**
+     * @return array{id: string, shipperCountry: Country}
+     */
     public function jsonSerialize(): array
     {
         return [

@@ -15,6 +15,7 @@ use Doctrine\DBAL\Connection;
 use Pickware\DalBundle\DefaultTranslationProvider;
 use Pickware\DalBundle\EntityManager;
 use Shopware\Core\Framework\DataAbstractionLayer\Dbal\EntityDefinitionQueryHelper;
+use Shopware\Core\Framework\DataAbstractionLayer\DefinitionInstanceRegistry;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
 use Shopware\Core\Framework\Plugin\Context\UpdateContext;
 use Shopware\Core\Framework\Plugin\PluginDefinition;
@@ -42,10 +43,11 @@ class PluginLifecycleErrorRecovery
 
         return new self(
             new EntityManager(
-                $container,
-                $connection,
-                new DefaultTranslationProvider($container, $connection),
-                new EntityDefinitionQueryHelper(),
+                container: $container,
+                db: $connection,
+                defaultTranslationProvider: new DefaultTranslationProvider($container, $connection),
+                entityDefinitionQueryHelper: new EntityDefinitionQueryHelper(),
+                definitionRegistry: $container->get(DefinitionInstanceRegistry::class),
             ),
         );
     }

@@ -42,8 +42,14 @@ class ShopwareCurrencyConverter implements CurrencyConverter
                 ['isoCode' => $moneyValue->getCurrency()->getIsoCode()],
                 $context,
             );
-            if (!$sourceCurrency || $sourceCurrency->getFactor() === 0.0) {
+            if (!$sourceCurrency) {
                 throw ShopwareCurrencyConverterException::currencyNotConfigured($moneyValue->getCurrency());
+            }
+            if ($sourceCurrency->getFactor() === 0.0) {
+                throw ShopwareCurrencyConverterException::conversionFactorIsZero(
+                    $sourceCurrency->getId(),
+                    $moneyValue->getCurrency(),
+                );
             }
             /** @var CurrencyEntity $targetCurrency */
             $targetCurrency = $this->entityManager->findOneBy(
@@ -51,8 +57,11 @@ class ShopwareCurrencyConverter implements CurrencyConverter
                 ['isoCode' => $currency->getIsoCode()],
                 $context,
             );
-            if (!$targetCurrency || $targetCurrency->getFactor() === 0.0) {
-                throw ShopwareCurrencyConverterException::currencyNotConfigured($moneyValue->getCurrency());
+            if (!$targetCurrency) {
+                throw ShopwareCurrencyConverterException::currencyNotConfigured($currency);
+            }
+            if ($targetCurrency->getFactor() === 0.0) {
+                throw ShopwareCurrencyConverterException::conversionFactorIsZero($targetCurrency->getId(), $currency);
             }
 
             $factor = $targetCurrency->getFactor() / $sourceCurrency->getFactor();

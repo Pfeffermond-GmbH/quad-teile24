@@ -4,18 +4,19 @@
     {% if not premsOnePageCheckout.useOnePageCheckout %}
 
         {% if breadcrumbCategories is null %}
+            {# ... @zenit – using existing Shopware snippets to avoid maintaining additional custom, untranslated snippets. #}
             {% set breadcrumbCategories = [
                 {
-                    label: 'zentheme.checkout.breadcrumbs.cart'|trans,
+                    label: 'checkout.cartHeader'|trans,
                     controllerAction: 'cartPage',
                     link: path('frontend.checkout.cart.page')
                 },
                 {
-                    label: 'zentheme.checkout.breadcrumbs.register'|trans,
+                    label: 'checkout.addressHeader'|trans,
                     controllerAction: 'checkoutRegisterPage',
                 },
                 {
-                    label: 'zentheme.checkout.breadcrumbs.confirm'|trans,
+                    label: 'checkout.confirmHeader'|trans,
                     controllerAction: 'confirmPage'
                 }
             ] %}
@@ -28,27 +29,22 @@
                         {% block zen_checkout_breadcrumb_item %}
                             <li class="breadcrumb-item breadcrumb-steps-item{% if controllerAction == item.controllerAction %} active{% endif %}{% if item.controllerAction in completed %} completed{% endif %}"
                                 {% if controllerAction == item.controllerAction %}aria-current="step"{% endif %}>
-                                    {% if item.link is not empty %}
-                                        {% block zen_checkout_breadcrumb_breadcrumb_link %}
-                                            <span
-                                               class="breadcrumb-title breadcrumb-steps-title{% if controllerAction == item.controllerAction %} active{% endif %}{% if item.controllerAction in completed %} completed{% endif %}"
-                                               itemprop="name">
-                                                <span class="breadcrumb-steps-indicator badge badge-pill"></span>
-                                                <a href="{{ item.link }}" class="breadcrumb-steps-text stretched-link">{{ item.label }}</a>
-                                            </span>
-                                        {% endblock %}
-                                    {% else %}
-                                        {% block zen_checkout_breadcrumb_breadcrumb_text %}
-                                            <span class="breadcrumb-title breadcrumb-steps-title{% if controllerAction == item.controllerAction %} active{% endif %}{% if item.controllerAction in completed %} completed{% endif %}" itemprop="name">
-                                                <span class="breadcrumb-steps-indicator badge badge-pill"></span>
-                                                <span class="breadcrumb-steps-text">{{ item.label }}</span>
-                                            </span>
-                                        {% endblock %}
-                                    {% endif %}
-
-                                    {% block zen_checkout_breadcrumb_breadcrumb_meta %}
-                                        <meta itemprop="position" content="{{ loop.index }}">
+                                {% if item.link is not empty %}
+                                    {% block zen_checkout_breadcrumb_breadcrumb_link %}
+                                        <span
+                                           class="breadcrumb-title breadcrumb-steps-title{% if controllerAction == item.controllerAction %} active{% endif %}{% if item.controllerAction in completed %} completed{% endif %}">
+                                            <span class="breadcrumb-steps-indicator badge badge-pill" aria-hidden="true">{{ loop.index }}</span>
+                                            <a href="{{ item.link }}" class="breadcrumb-steps-text stretched-link">{{ item.label }}</a>
+                                        </span>
                                     {% endblock %}
+                                {% else %}
+                                    {% block zen_checkout_breadcrumb_breadcrumb_text %}
+                                        <span class="breadcrumb-title breadcrumb-steps-title{% if controllerAction == item.controllerAction %} active{% endif %}{% if item.controllerAction in completed %} completed{% endif %}">
+                                            <span class="breadcrumb-steps-indicator badge badge-pill" aria-hidden="true">{{ loop.index }}</span>
+                                            <span class="breadcrumb-steps-text">{{ item.label }}</span>
+                                        </span>
+                                    {% endblock %}
+                                {% endif %}
                             </li>
                         {% endblock %}
                     {% endfor %}

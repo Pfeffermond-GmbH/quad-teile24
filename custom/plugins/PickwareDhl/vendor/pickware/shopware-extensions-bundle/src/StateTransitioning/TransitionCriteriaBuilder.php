@@ -13,6 +13,7 @@ namespace Pickware\ShopwareExtensionsBundle\StateTransitioning;
 
 use InvalidArgumentException;
 use Shopware\Core\Framework\DataAbstractionLayer\DefinitionInstanceRegistry;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\StateMachineStateField;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
@@ -23,6 +24,9 @@ class TransitionCriteriaBuilder
         private readonly DefinitionInstanceRegistry $definitionRegistry,
     ) {}
 
+    /**
+     * @param TransitionDefinition<Entity> $transitionDefinition
+     */
     public function getTransitionCriteria(TransitionDefinition $transitionDefinition): Criteria
     {
         $stateIdField = $this->definitionRegistry

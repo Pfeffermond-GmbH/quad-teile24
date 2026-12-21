@@ -47,6 +47,11 @@ export default class ZenOffCanvasTopBarPlugin extends window.PluginBaseClass {
     _onClickOffCanvasTopBar(event) {
         event.preventDefault();
         const initialContentElement = document.querySelector(this.options.initialContentSelector);
+
+        if (!initialContentElement) {
+            return;
+        }
+
         this._content = initialContentElement.innerHTML;
 
         if (this._content.length > 0) {

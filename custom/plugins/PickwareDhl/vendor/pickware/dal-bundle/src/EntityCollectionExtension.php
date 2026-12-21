@@ -18,6 +18,10 @@ class EntityCollectionExtension
 {
     /**
      * Returns the value of the field $fieldName of each entity in $entityCollection as numeric array.
+     *
+     * @template TEntity of Entity
+     * @param EntityCollection<TEntity> $entityCollection
+     * @return list<mixed>
      */
     public static function getField(EntityCollection $entityCollection, string $fieldName): array
     {

@@ -15,10 +15,16 @@ use Pickware\MoneyBundle\MoneyValue;
 
 interface CashOnDeliveryCapability
 {
+    /**
+     * @param array<string, mixed> $shipmentConfig
+     */
     public function enableCashOnDeliveryInShipmentConfig(
         array &$shipmentConfig,
         MoneyValue $amount,
     ): void;
 
+    /**
+     * @param array<string, mixed> $shipmentConfig
+     */
     public function isCashOnDeliveryEnabledInShipmentConfig(array $shipmentConfig): bool;
 }

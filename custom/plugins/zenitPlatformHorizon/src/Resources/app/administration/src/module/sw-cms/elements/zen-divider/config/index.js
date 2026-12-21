@@ -22,7 +22,7 @@ Component.register('sw-cms-el-config-zen-divider', {
         tabItems() {
             return [
                 { label: this.$t('sw-cms.elements.zenDivider.config.tab.content'), name: 'content' },
-                { label: this.$t('sw-cms.elements.zenDivider.config.tab.textSettings'), name: 'textSettings' },
+                { label: this.$t('sw-cms.elements.zenDivider.config.tab.settings'), name: 'settings' },
             ];
         },
 

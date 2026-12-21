@@ -1,0 +1,7 @@
+id: 516e50eff1a24e81a23d3c9d3b50fe36
+version_upgrade: patch
+message:
+  de: Die Pickware AI funktioniert nun wieder zuverlässig auf allen Server-Konfigurationen.
+  en: Pickware AI works reliably again on all server configurations.
+modules:
+  - pickware-ai

@@ -1,0 +1,7 @@
+{% block sw_cms_sidebar_sidebar_navigator_element_label %}
+    {# @zenit - wrap label to add subtitle #}
+    <div class="zen-cms-clipboard-nav-label">
+        {% parent() %}
+        <span v-if="subtitle" class="navigator-element__label-subtitle">{{ subtitle }}</span>
+    </div>
+{% endblock %}

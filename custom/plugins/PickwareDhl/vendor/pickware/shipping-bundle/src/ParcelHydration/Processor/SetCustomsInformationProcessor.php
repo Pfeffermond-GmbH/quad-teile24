@@ -12,11 +12,19 @@ declare(strict_types=1);
 namespace Pickware\ShippingBundle\ParcelHydration\Processor;
 
 use InvalidArgumentException;
+use Pickware\ShippingBundle\CustomsInformation\Model\CountrySpecificTariffNumberCollection;
+use Pickware\ShippingBundle\CustomsInformation\Model\Extension\CountrySpecificTariffNumberProductExtension;
 use Pickware\ShippingBundle\Notifications\NotificationService;
+use Pickware\ShippingBundle\Parcel\ParcelItem;
 use Pickware\ShippingBundle\ParcelHydration\CustomsInformationCustomFieldSet;
+use Pickware\ShippingBundle\ParcelHydration\CustomsInformationManufacturerCustomFieldSet;
+use Pickware\ShippingBundle\ParcelHydration\Event\ResolveMissingMidCodesEvent;
 use Pickware\ShippingBundle\ParcelHydration\OrderLineItemParcelMapping;
 use Pickware\ShippingBundle\ParcelHydration\ParcelHydrationNotification;
 use Pickware\ShippingBundle\Shipment\Country;
+use Shopware\Core\Content\Product\ProductEntity;
+use Shopware\Core\Framework\Context;
+use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 /**
  * This processor sets customs-related information on each parcel item based on the product's custom fields.
@@ -25,6 +33,7 @@ class SetCustomsInformationProcessor implements ParcelItemsProcessor
 {
     public function __construct(
         private readonly NotificationService $notificationService,
+        private readonly EventDispatcherInterface $eventDispatcher,
     ) {}
 
     /**
@@ -33,6 +42,9 @@ class SetCustomsInformationProcessor implements ParcelItemsProcessor
      */
     public function process(array $items, ProcessorContext $processorContext): array
     {
+        /** @var array<string, ParcelItem[]> $parcelItemsByProductIdWithMissingMidCode */
+        $parcelItemsByProductIdWithMissingMidCode = [];
+
         foreach ($items as $item) {
             $orderLineItem = $item->getOrderLineItem();
             $parcelItem = $item->getParcelItem();
@@ -59,7 +71,7 @@ class SetCustomsInformationProcessor implements ParcelItemsProcessor
 
             $parcelItem->setCustomsDescription($description);
             $parcelItem->setTariffNumber(
-                $customFields[CustomsInformationCustomFieldSet::CUSTOM_FIELD_NAME_CUSTOMS_INFORMATION_TARIFF_NUMBER] ?? null,
+                $this->resolveTariffNumber($product, $processorContext->getDestinationCountryIsoCode()),
             );
 
             try {
@@ -81,8 +93,66 @@ class SetCustomsInformationProcessor implements ParcelItemsProcessor
                     ),
                 );
             }
+
+            $parcelItem->setIntendedUse(
+                $customFields[CustomsInformationCustomFieldSet::CUSTOM_FIELD_NAME_CUSTOMS_INFORMATION_INTENDED_USE] ?? null,
+            );
+            $parcelItem->setMaterialContent(
+                $customFields[CustomsInformationCustomFieldSet::CUSTOM_FIELD_NAME_CUSTOMS_INFORMATION_MATERIAL_CONTENT] ?? null,
+            );
+
+            $manufacturerCustomFields = $product->getManufacturer()?->getTranslation('customFields');
+            $parcelItem->setMidCode(
+                $manufacturerCustomFields[CustomsInformationManufacturerCustomFieldSet::CUSTOM_FIELD_NAME_CUSTOMS_INFORMATION_MID_CODE] ?? null,
+            );
+
+            if (!$parcelItem->getMidCode()) {
+                $parcelItemsByProductIdWithMissingMidCode[$product->getId()][] = $parcelItem;
+            }
         }
 
+        $this->resolveMissingMidCodes($parcelItemsByProductIdWithMissingMidCode, $processorContext->getShopwareContext());
+
         return $items;
+    }
+
+    private function resolveTariffNumber(ProductEntity $product, ?string $destinationCountryIsoCode): ?string
+    {
+        $tariffNumbers = $this->getCountrySpecificTariffNumbers($product);
+        if (($tariffNumbers === null || $tariffNumbers->count() === 0) && $product->getParent() !== null) {
+            $tariffNumbers = $this->getCountrySpecificTariffNumbers($product->getParent());
+        }
+
+        return $tariffNumbers?->getTariffNumberForDestinationCountry($destinationCountryIsoCode);
+    }
+
+    private function getCountrySpecificTariffNumbers(ProductEntity $product): ?CountrySpecificTariffNumberCollection
+    {
+        $tariffNumbers = $product->getExtension(CountrySpecificTariffNumberProductExtension::PROPERTY_NAME);
+
+        return $tariffNumbers instanceof CountrySpecificTariffNumberCollection ? $tariffNumbers : null;
+    }
+
+    /**
+     * @param array<string, ParcelItem[]> $parcelItemsByProductId
+     */
+    private function resolveMissingMidCodes(array $parcelItemsByProductId, Context $context): void
+    {
+        if (count($parcelItemsByProductId) === 0) {
+            return;
+        }
+
+        $event = new ResolveMissingMidCodesEvent(array_keys($parcelItemsByProductId), $context);
+        $this->eventDispatcher->dispatch($event);
+
+        foreach ($parcelItemsByProductId as $productId => $parcelItems) {
+            $midCode = $event->getMidCode($productId);
+            if ($midCode === null) {
+                continue;
+            }
+            foreach ($parcelItems as $parcelItem) {
+                $parcelItem->setMidCode($midCode);
+            }
+        }
     }
 }

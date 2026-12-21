@@ -1,0 +1,57 @@
+{% block sw_cms_zen_viewport_settings %}
+    <div class="sw-cms-zen-viewport-settings">
+        <div
+            v-for="viewport in viewports"
+            :key="viewport.key"
+            class="sw-cms-zen-viewport-settings__viewport"
+            :class="{ 'is--grid': !element.config['slider' + viewport.key].value }"
+        >
+            <div class="sw-cms-zen-viewport-settings__header">
+                <mt-icon
+                    :name="viewport.icon"
+                    size="16px"
+                />
+                <span class="sw-cms-zen-viewport-settings__name">{{ viewport.key }}</span>
+                <span class="sw-cms-zen-viewport-settings__range">({{ viewport.range }})</span>
+            </div>
+
+            <sw-cms-zen-inherit-wrapper
+                :field="'items' + viewport.key"
+                :element="element"
+                :label="$t('zen-cms.component.viewportSettings.items')"
+            >
+                <template #default="inheritSlotProps">
+                    <mt-number-field
+                        v-model="element.config['items' + viewport.key].value"
+                        number-type="int"
+                        :min="1"
+                        :max="12"
+                        :step="1"
+                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                            ? null
+                            : $t('zen-cms.component.viewportSettings.items')"
+                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                        @update:model-value="onChange"
+                    />
+                </template>
+            </sw-cms-zen-inherit-wrapper>
+
+            <sw-cms-zen-inherit-wrapper
+                :field="'slider' + viewport.key"
+                :element="element"
+                :label="$t('zen-cms.component.viewportSettings.slider')"
+            >
+                <template #default="inheritSlotProps">
+                    <mt-switch
+                        v-model="element.config['slider' + viewport.key].value"
+                        :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                            ? null
+                            : $t('zen-cms.component.viewportSettings.slider')"
+                        :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                        @update:model-value="onChange"
+                    />
+                </template>
+            </sw-cms-zen-inherit-wrapper>
+        </div>
+    </div>
+{% endblock %}

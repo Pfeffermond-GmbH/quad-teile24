@@ -1,0 +1,14 @@
+id: bd937159c2d543638fe0a603eb380ac5
+version_upgrade: minor
+title:
+  de: Art der Sendung pro Sendung festlegen
+  en: Type of shipment per shipment
+message:
+  de: Beim Erstellen eines Versandetiketts lässt sich die Art der Sendung für die Exportdokumente pro Sendung festlegen.
+  en: When creating a shipping label, the type of shipment for the export documents can be set per shipment.
+modules:
+  - shipping-labels
+  - customs
+  - dhl
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17364

@@ -1,0 +1,17 @@
+id: 3543f2cda2c44586bf80a71c9448dfe3
+version_upgrade: minor
+title:
+  de: Agentenauswahl in der Flow-Aktion
+  en: Agent selection in the flow action
+message:
+  de: Die Flow-Aktion „Pickware AI auslösen“ startet genau den in ihr ausgewählten Agenten und übergibt ihm die Daten des Flows statt eigener Anweisungen. Bestehende Aktionen starten den bisher einzigen aktiven Agenten weiter. Gab es mehrere, muss in jeder Aktion ein Agent ausgewählt werden.
+  en: The flow action "Trigger Pickware AI" starts exactly the agent selected in it and passes the flow's data to it instead of separate instructions. Existing actions keep starting the agent that was the only active one so far. If there were several, select an agent in each action.
+modules:
+  - flow-builder
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/19899
+  - https://github.com/pickware/shopware-plugins/issues/20957
+prod-feature-flags:
+  - pickware-ai.prod.agents
+origin: ai-bundle 1.198.0

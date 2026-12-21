@@ -1,0 +1,30 @@
+{% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
+
+{% block component_product_box_info %}
+    <div class="product-info">
+        {# ... @zenit - main column of the list layout #}
+        <div class="zen-product-info-main">
+            {# ... @zenit - badges above the product name #}
+            {% block zen_component_product_box_list_badges %}
+                <div class="zen-product-info-badges">
+                    {{ sw_block('component_product_box_badges') }}
+                </div>
+            {% endblock %}
+
+            {{ sw_block('component_product_box_rating') }}
+
+            {{ sw_block('zen_component_product_box_name_wrapper') }}
+
+            {{ sw_block('component_product_box_variant_characteristics') }}
+
+            {{ sw_block('component_product_box_description') }}
+        </div>
+
+        {# ... @zenit - price and actions column of the list layout #}
+        <div class="zen-product-info-aside">
+            {{ sw_block('component_product_box_price') }}
+
+            {{ sw_block('component_product_box_action') }}
+        </div>
+    </div>
+{% endblock %}

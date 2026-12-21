@@ -1,109 +1,86 @@
-.product-detail-configurator-option-input {
-    + .product-detail-configurator-option-label {
-        --#{$prefix}btn-border-radius: #{($zen-layout-button-radius * 1px)};
+.product-detail-configurator-option-label {
+    --#{$prefix}btn-bg: #{$zen-product-configurator-bg};
+    --#{$prefix}btn-color: #{$zen-product-configurator-color};
+    --#{$prefix}btn-border-radius: #{($zen-layout-button-radius * 1px)};
+
+    // ... hover / active / focus color is same as default state
+    @if $zen-product-configurator-border-color == $zen-product-configurator-hover-bg {
+        --#{$prefix}btn-border-color: #{rgba($zen-product-configurator-border-color, .5)};
+    } @else {
         --#{$prefix}btn-border-color: #{$zen-product-configurator-border-color};
-        --#{$prefix}btn-active-bg: #{$zen-product-configurator-bg};
-        --#{$prefix}btn-active-color: #{$zen-product-configurator-color};
-        --#{$prefix}btn-active-border-color: #{$zen-product-configurator-bg};
-        --#{$prefix}btn-disabled-border-color: #{$zen-product-configurator-bg};
-        --#{$prefix}btn-disabled-opacity: #{percent($zen-product-configurator-not-combinable-opacity)};
+    }
+    --#{$prefix}btn-hover-bg: #{$zen-product-configurator-hover-bg};
+    --#{$prefix}btn-hover-color: #{$zen-product-configurator-hover-color};
+    --#{$prefix}btn-hover-border-color: #{$zen-product-configurator-border-hover-color};
+    --#{$prefix}btn-active-bg: #{$zen-product-configurator-hover-bg};
+    --#{$prefix}btn-active-color: #{$zen-product-configurator-hover-color};
+    --#{$prefix}btn-active-border-color: #{$zen-product-configurator-border-hover-color};
+    --#{$prefix}btn-disabled-bg: #{$zen-product-configurator-bg};
+    --#{$prefix}btn-disabled-color: #{$zen-product-configurator-color};
+    --#{$prefix}btn-disabled-border-color: #{$zen-product-configurator-border-color};
+    --#{$prefix}btn-disabled-opacity: #{percent($zen-product-configurator-not-combinable-opacity)};
+    --#{$prefix}btn-box-shadow: 0 0 0 0 #{$zen-product-configurator-bg};
+
+    position: relative;
+    box-shadow: var(--#{$prefix}btn-box-shadow);
+    opacity: var(--#{$prefix}btn-disabled-opacity);
+
+    @if $zen-product-configurator-not-combinable-dashed-border == 1 {
+        border-style: dashed;
+    }
+
+    &.is-display-color,
+    &.is-display-media {
+        --#{$prefix}btn-active-bg: #{$zen-product-listing-card-variant-switcher-bg};
         --#{$prefix}btn-box-shadow: inset 0 0 0 3px #{$zen-product-configurator-bg};
 
-        @include border-radius($zen-layout-button-radius * 1px);
-        position: relative;
-        background-color: $zen-product-configurator-bg;
-        color: $zen-product-configurator-color;
-        border-color: $zen-product-configurator-border-color;
-        box-shadow: var(--#{$prefix}btn-box-shadow);
-        opacity: var(--#{$prefix}btn-disabled-opacity);
-
-        @if $zen-product-configurator-not-combinable-dashed-border == 1 {
-            border-style: dashed;
-        }
-
-        &.is-display-color,
-        &.is-display-media {
-            transition: all .15s ease-in-out;
-            overflow: hidden; // ... needed because of border-radius
-
-            .product-detail-configurator & {
-                height: 50px;
-                min-width: 50px;
-            }
-        }
-
-        &.is-display-text {
-            @include transition($btn-transition);
-            box-shadow: 0 0 0 0 $zen-product-configurator-bg;
-        }
-
-        .product-detail-configurator-option-image {
-            height: 90%;
-        }
+        transition: all .15s ease-in-out;
+        overflow: hidden; // ... needed because of border-radius
+        height: px($zen-product-configurator-media-height);
+        min-width: px($zen-product-configurator-media-width);
     }
 
-    &.is-combinable + .product-detail-configurator-option-label {
+    // fully round color configurator options
+    &.is-display-color {
+        --#{$prefix}btn-active-border-color: #{$zen-product-configurator-color};
+        --#{$prefix}btn-padding-x: .175rem;
+        --#{$prefix}btn-padding-y: .175rem;
+        border-radius: 100px;
+    }
+
+    &.is-display-text {
+        @include transition($btn-transition);
+    }
+
+    &.is-combinable {
         opacity: 1;
 
-        // ... hover / active / focus color is same as default state
-        @if $zen-product-configurator-border-color == $zen-product-configurator-hover-bg {
-            border: 1px solid rgba($zen-product-configurator-border-color, .5); // config
-        } @else {
-            border: 1px solid $zen-product-configurator-border-color;
+        @if $zen-product-configurator-not-combinable-dashed-border == 1 {
+            border-style: solid;
         }
-    }
 
-    &:checked + .product-detail-configurator-option-label {
-        border: 1px solid $zen-product-configurator-border-hover-color;
-
-        &.is-display-text {
-            --#{$prefix}btn-bg-color: #{$zen-product-configurator-hover-bg};
-            --#{$prefix}btn-color: #{$zen-product-configurator-hover-color};
-
-            background-color: $zen-product-configurator-hover-bg;
-            color: $zen-product-configurator-hover-color;
-        }
-    }
-
-    &.is-combinable + .product-detail-configurator-option-label,
-    + .product-detail-configurator-option-label {
         &:hover,
-        &:active,
         &:focus-visible {
-            --#{$prefix}btn-hover-bg: #{$zen-product-configurator-bg};
-
-            border: 1px solid $zen-product-configurator-border-hover-color;
+            --#{$prefix}btn-bg: var(--#{$prefix}btn-hover-bg);
+            --#{$prefix}btn-color: var(--#{$prefix}btn-hover-color);
+            --#{$prefix}btn-border-color: var(--#{$prefix}btn-hover-border-color);
 
             &.is-display-color,
             &.is-display-media {
                 transform: scale(1.05);
             }
 
-            &.is-display-text {
-                background-color: $zen-product-configurator-hover-bg;
-                color: $zen-product-configurator-hover-color;
-                box-shadow: 0 0 0 .2rem rgba($zen-product-configurator-hover-bg, 1); // config
+            &.is-display-color {
+                --#{$prefix}btn-border-color: #{$zen-product-configurator-color};
+                box-shadow: none;
             }
         }
     }
-
-    &:focus-visible {
-        + .product-detail-configurator-option-label {
-            box-shadow: var(--#{$prefix}btn-focus-box-shadow);
-        }
-    }
 }
-
-.product-detail-configurator-option-label {
-    &.disabled {
-        text-decoration: none;
-    }
-}
-
 
 @if $zen-product-configurator-not-combinable-cross-out == 1 {
     .product-detail-configurator-option-label {
-        &.disabled {
+        &.disabled.not-combinable {
             &::before {
                 content: "";
                 display: block;
@@ -119,12 +96,16 @@
     }
 }
 
-.has-tooltips {
-    .product-detail-configurator-option-label {
-        &.is-display-media {
-            .product-detail-configurator-option-image {
-                pointer-events: none; // ... hides img tooltip on hover
-            }
-        }
+.btn-check:checked + .product-detail-configurator-option-label {
+    --#{$prefix}btn-border-width: 2px;
+
+    &.is-display-color {
+        box-shadow: none;
+    }
+}
+
+.product-detail-configurator-option-label {
+    &.disabled {
+        text-decoration: none;
     }
 }

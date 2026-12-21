@@ -1,0 +1,108 @@
+@include media-breakpoint-up(lg) {
+    .header-pos-absolute {
+        .header-inner {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: $zindex-sticky;
+        }
+
+        .content-main .flashbags {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1020;
+            max-width: none;
+
+            @if is-transparent($zen-container-bg) {
+                background: $body-bg;
+            } @else {
+                background: $zen-container-bg;
+            }
+        }
+
+        // first text-based cms blocks must be pushed down to avoid overlapping with header
+        .cms-page:first-child .cms-section-overlay {
+            .zen-header-offset,
+            .zen-header-offset-buybox .product-detail-buy {
+                transition: padding .35s ease;
+
+                @if $zen-header-style == 'single-line' {
+                    padding-top: px($zen-header-height + $zen-header-padding-top + $zen-header-padding-bottom);
+                } @else {
+                    padding-top: px($zen-header-height + $zen-main-navigation-height + $zen-header-padding-top + $zen-header-padding-bottom);
+                }
+            }
+
+            // wishlist over gallery
+            .pos-0 .product-detail-media {
+                .product-wishlist {
+                    .product-wishlist-action {
+                        @if $zen-header-style == 'single-line' {
+                            margin-top: px($zen-header-height + $zen-header-padding-top + $zen-header-padding-bottom);
+                        } @else {
+                            margin-top: px($zen-header-height + $zen-main-navigation-height + $zen-header-padding-top + $zen-header-padding-bottom);
+                        }
+
+                        .js-top-bar-open &,
+                        .is-tb-default & {
+                            @if $zen-header-style == 'single-line' {
+                                margin-top: px($zen-header-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height);
+                            } @else {
+                                margin-top: px($zen-header-height + $zen-main-navigation-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        &:is(
+            .js-top-bar-open,
+            .is-tb-default
+        ) {
+            .content-main .container-main > nav:first-child {
+                @if $zen-header-style == "single-line" {
+                    padding-top: px($zen-header-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height);
+                } @else {
+                    padding-top: px($zen-header-height + $zen-main-navigation-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height);
+                }
+            }
+
+            .cms-page:first-child .cms-section-overlay {
+                .zen-header-offset,
+                .zen-header-offset-buybox .product-detail-buy {
+                    @if $zen-header-style == 'single-line' {
+                        padding-top: px($zen-header-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height);
+                    } @else {
+                        padding-top: px($zen-header-height + $zen-main-navigation-height + $zen-header-padding-top + $zen-header-padding-bottom + $zen-top-bar-height);
+                    }
+                }
+            }
+        }
+
+        // boxed layout
+        &.is-lo-boxed {
+            .cms-page:first-child {
+                .cms-section-overlay {
+                    &.full-width .pos-0 {
+                        &[class*="-buybox"] .product-detail-buy {
+
+                            $i: 1;
+                            @while $i < 12 {
+                                &[class*="col-xl-#{$i}"] {
+                                    max-width: calc(#{px($zen-layout-container-width)} * #{$i} / 12 - (var(--#{$zen-prefix}gutter-x) * .5));
+                                }
+
+                                $i: $i + 1;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

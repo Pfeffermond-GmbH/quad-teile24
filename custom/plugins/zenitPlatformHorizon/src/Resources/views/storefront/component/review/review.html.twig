@@ -1,7 +1,7 @@
 {% sw_extends '@Storefront/storefront/component/review/review.html.twig' %}
 
 {% block utilities_offcanvas_close_text %}
-    <h4 data-id="off-canvas-headline" class="offcanvas-title">
+    <span data-id="off-canvas-headline" class="h2 offcanvas-title">
         {{ 'detail.tabsReview'|trans|sw_sanitize }}
 
         {% if reviews %}
@@ -9,5 +9,5 @@
                 {{ reviews.total }}
             </span>
         {% endif %}
-    </h4>
+    </span>
 {% endblock %}

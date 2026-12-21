@@ -48,9 +48,20 @@ export default class ZenGalleryScrollerPlugin extends window.PluginBaseClass {
         magnifierSelector: '[data-magnifier]',
 
         /**
-         * Magnifier over gallery selector
+         * magnifier trigger image container selector
          */
-        magnifierOverGallerySelector: '.gallery-slider .magnifier-zoom-image',
+        magnifierContainerSelector: '.js-magnifier-container',
+
+        /**
+         * base-slider selector that carries the magnifier zoom container class in slider mode
+         * needed to strip the oversized zoom container in scroller mode
+         */
+        baseSliderSelector: '.gallery-slider.base-slider',
+
+        /**
+         * magnifier zoom container class
+         */
+        zoomImageContainerClass: 'js-magnifier-zoom-image-container',
 
         /**
          * Sticky Header selector
@@ -78,12 +89,17 @@ export default class ZenGalleryScrollerPlugin extends window.PluginBaseClass {
             this._zoomModalPlugin = window.PluginManager.getPluginInstanceFromElement(zoomModal, "ZoomModal");
         }
 
-        this._gallerScroller = this.el.querySelector(opts.galleryScrollerSelector);
-        this._zoomModalTriggers = this._gallerScroller.querySelectorAll([opts.triggerSelector, opts.triggerSelectorCanvas]);
+        this._galleryScroller = this.el.querySelector(opts.galleryScrollerSelector);
+        if (!this._galleryScroller) return;
+        this._zoomModalTriggers = this._galleryScroller.querySelectorAll([opts.triggerSelector, opts.triggerSelectorCanvas]);
         this._gallerySliderItems = Array.from(this.el.querySelectorAll(opts.gallerySliderItemSelector));
         this._gallerySliderPlugin = window.PluginManager.getPluginInstanceFromElement(this.el, 'GallerySlider');
         this._currentSliderIndex = 0;
-        this._currentSliderOffsetTop = 0;
+
+        // is the magnifier configured to render over the gallery?
+        this._magnifierOverGallery = !!(this._magnifierPlugin && this._magnifierPlugin.options.magnifierOverGallery);
+
+        this._prepareMagnifierOverGallery();
 
         this._registerEvents();
     }
@@ -98,10 +114,6 @@ export default class ZenGalleryScrollerPlugin extends window.PluginBaseClass {
         this._onViewportHasChanged();
 
         document.addEventListener("Viewport/hasChanged", this._onViewportHasChanged.bind(this));
-
-        if (this._magnifierPlugin) {
-            this._magnifierPlugin.$emitter.subscribe('createZoomImage', this._onCreateMagnifierImage.bind(this));
-        }
 
         if (this._zoomModalPlugin) {
             this._onZoomModalShowSubscriber();
@@ -123,10 +135,12 @@ export default class ZenGalleryScrollerPlugin extends window.PluginBaseClass {
             this.el.classList.add(opts.activeClass);
             this._registerGalleryScrollerEvents();
             this._registerZoomModalTriggerEvents();
+            this._registerMagnifierMouseEnterEvents();
         } else {
             this.el.classList.remove(opts.activeClass);
             this._unregisterGalleryScrollerEvents();
             this._unregisterZoomModalTriggerEvents();
+            this._unregisterMagnifierMouseEnterEvents();
         }
 
         this.$emitter.publish('onViewportHasChanged');
@@ -231,12 +245,6 @@ export default class ZenGalleryScrollerPlugin extends window.PluginBaseClass {
 
         // set active slide
         this._gallerySliderPlugin._slider.goTo(this._currentSliderIndex);
-
-        this._gallerySliderItems.forEach((item, i) => {
-            if (current === i) {
-                this._currentSliderOffsetTop = item.offsetTop;
-            }
-        })
     }
 
     /**
@@ -261,17 +269,73 @@ export default class ZenGalleryScrollerPlugin extends window.PluginBaseClass {
     }
 
     /**
-     * Ensures the positioning of the zoom image on
-     * magnifiers over gallery functionality
+     * Strips the oversized zoom container off the base-slider so the core
+     * magnifier no longer renders the zoom image across the whole scroller.
+     * The hovered item becomes the zoom container instead (see _onMagnifierMouseMove).
      *
      * @private
      */
-    _onCreateMagnifierImage() {
+    _prepareMagnifierOverGallery() {
+        if (!this._magnifierOverGallery) {
+            return;
+        }
+
         const opts = this.options;
 
-        const image = this.el.querySelector(opts.magnifierOverGallerySelector);
-        if (image) {
-            image.style.top = this._currentSliderOffsetTop + 'px';
+        const baseSlider = this.el.querySelector(opts.baseSliderSelector);
+        if (baseSlider) {
+            baseSlider.classList.remove(opts.zoomImageContainerClass);
+        }
+
+        // the core magnifier resolved the base-slider as its single zoom
+        // container in init(). Re-target it to the first scroller item as a safe default;
+        // the hovered item takes over on mouseenter (see _onMagnifierMouseMove).
+        this._magnifierPlugin._zoomImageContainer = this._gallerScroller.querySelector(opts.magnifierContainerSelector);
+    }
+
+    /**
+     * Registers mouseenter events on each image item to point the magnifier
+     * zoom container to the hovered item.
+     *
+     * @private
+     */
+    _registerMagnifierMouseEnterEvents() {
+        if (!this._magnifierOverGallery) {
+            return;
+        }
+
+        // ... prevent multiple events
+        this._unregisterMagnifierMouseEnterEvents();
+
+        this._imageContainers = this.el.querySelectorAll(this.options.magnifierContainerSelector);
+        this._imageContainers.forEach(imageContainer => {
+            imageContainer.addEventListener('mouseenter', this._onMagnifierMouseMove.bind(this, imageContainer), false);
+        });
+
+        this.$emitter.publish('registerMagnifierMouseEnterEvents');
+    }
+
+    _unregisterMagnifierMouseEnterEvents() {
+        if (!this._imageContainers) {
+            return;
+        }
+
+        this._imageContainers.forEach(imageContainer => {
+            imageContainer.removeEventListener('mouseenter', this._onMagnifierMouseMove.bind(this, imageContainer), false);
+        });
+
+        this.$emitter.publish('unregisterMagnifierMouseEnterEvents');
+    }
+
+    /**
+     * Points the magnifier zoom container to the currently hovered item,
+     * so the generated .magnifier-zoom-image matches the size of that image.
+     *
+     * @private
+     */
+    _onMagnifierMouseMove(imageContainer) {
+        if (this._magnifierOverGallery) {
+            this._magnifierPlugin._zoomImageContainer = imageContainer;
         }
     }
 
@@ -281,7 +345,7 @@ export default class ZenGalleryScrollerPlugin extends window.PluginBaseClass {
      * @private
      */
     _onZoomModalShowSubscriber() {
-        this._zoomModalPlugin.$emitter.subscribe('initSlider', this._onZoomModalShow.bind(this));
+        this._zoomModalPlugin.$emitter.subscribe('initSlider.ZenGalleryScrollerPlugin', this._onZoomModalShow.bind(this));
     }
 
     /**

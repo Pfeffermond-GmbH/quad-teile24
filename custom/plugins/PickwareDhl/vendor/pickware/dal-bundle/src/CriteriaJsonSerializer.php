@@ -13,6 +13,7 @@ namespace Pickware\DalBundle;
 
 use Shopware\Core\Framework\Api\Context\SystemSource;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\RequestCriteriaBuilder;
@@ -26,6 +27,9 @@ class CriteriaJsonSerializer
         private readonly EntityManager $entityManager,
     ) {}
 
+    /**
+     * @return array<string, mixed>
+     */
     public function serializeToArray(Criteria $criteria): array
     {
         return $this->requestCriteriaBuilder->toArray($criteria);
@@ -36,7 +40,8 @@ class CriteriaJsonSerializer
      * different arguments but the same result. Also, the validation call
      * Shopware\Core\Framework\DataAbstractionLayer\Search\ApiCriteriaValidator::validate is missing.
      *
-     * @param class-string<EntityDefinition> $entityDefinitionClassName
+     * @param array<string, mixed> $payload
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClassName
      */
     public function deserializeFromArray(array $payload, string $entityDefinitionClassName): Criteria
     {

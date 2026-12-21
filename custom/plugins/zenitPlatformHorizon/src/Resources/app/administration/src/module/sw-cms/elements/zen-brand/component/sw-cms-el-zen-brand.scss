@@ -1,0 +1,103 @@
+@import "~scss/variables";
+
+.sw-cms-el-zen-brand {
+    width: 100%;
+    padding: 8px 0;
+
+    &__title {
+        margin-bottom: 16px;
+        font-size: 20px;
+        font-weight: $font-weight-semi-bold;
+    }
+
+    &__stage {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__arrow {
+        flex-shrink: 0;
+        color: var(--color-text-secondary-default, $color-gray-600);
+    }
+
+    &__track {
+        display: flex;
+        flex: 1 1 auto;
+        align-items: center;
+        gap: var(--zen-cms-brand-gutter, 16px);
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 calc((100% - (var(--zen-cms-brand-items) - 1) * var(--zen-cms-brand-gutter, 16px)) / var(--zen-cms-brand-items));
+        min-width: 0;
+    }
+
+    &.has--tile &__item {
+        padding: var(--zen-cms-brand-tile-padding, 16px);
+        border: var(--zen-cms-brand-tile-border-width, 1px) solid var(--zen-cms-brand-tile-border-color, #{$color-gray-300});
+        border-radius: var(--zen-cms-brand-tile-radius, 6px);
+        background: var(--zen-cms-brand-tile-bg, #fff);
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: var(--zen-cms-brand-logo-height, 60px);
+        color: var(--color-text-secondary-default, $color-gray-600);
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+    }
+
+    &__fallback {
+        overflow: hidden;
+        max-width: 100%;
+        font-weight: $font-weight-semi-bold;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__name {
+        overflow: hidden;
+        max-width: 100%;
+        font-size: $font-size-xs;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__item.is--placeholder &__logo {
+        border-radius: 4px;
+        background: var(--color-background-tertiary-default, $color-gray-100);
+    }
+
+    &__dots {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    &__dot {
+        width: 10px;
+        height: 10px;
+        border: 2px solid $color-gray-400;
+        border-radius: 50%;
+
+        &.is--active {
+            border-color: var(--color-text-primary-default, #{$color-darkgray-200});
+            background: var(--color-text-primary-default, #{$color-darkgray-200});
+        }
+    }
+}

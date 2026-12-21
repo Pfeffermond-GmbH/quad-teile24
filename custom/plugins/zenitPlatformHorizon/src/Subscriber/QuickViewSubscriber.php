@@ -2,8 +2,10 @@
 
 namespace zenit\PlatformHorizon\Subscriber;
 
+use zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Shopware\Core\Content\Product\Aggregate\ProductMedia\ProductMediaCollection;
 use Shopware\Core\Content\Product\SalesChannel\Detail\AbstractProductDetailRoute;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Sorting\FieldSorting;
@@ -17,15 +19,9 @@ class QuickViewSubscriber implements EventSubscriberInterface
      */
     protected $productDetailRoute;
 
-    /**
-     * @var \Swag\PayPal\Checkout\ExpressCheckout\Service\PayPalExpressCheckoutDataService|null
-     */
     private $payPalExpressCheckoutDataService = null;
 
-    /**
-     * @param \Swag\PayPal\Checkout\ExpressCheckout\Service\PayPalExpressCheckoutDataService|null $payPalExpressCheckoutDataService
-     */
-    public function __construct(AbstractProductDetailRoute $productDetailRoute, $payPalExpressCheckoutDataService = null)
+    public function __construct(private readonly ZenThemeEnvironmentHelperService $zenThemeEnvironmentHelperService, AbstractProductDetailRoute $productDetailRoute, $payPalExpressCheckoutDataService = null)
     {
         $this->productDetailRoute = $productDetailRoute;
         $this->payPalExpressCheckoutDataService = $payPalExpressCheckoutDataService;
@@ -41,9 +37,31 @@ class QuickViewSubscriber implements EventSubscriberInterface
 
     public function onMinimalQuickViewPageLoaded(MinimalQuickViewPageLoadedEvent $event): void
     {
+        if (!$this->zenThemeEnvironmentHelperService->isThemeAssigned()) {
+            return;
+        }
+
         $page = $event->getPage();
         $product = $page->getProduct();
         $productId = $product->getId();
+
+        // mirror the core CMS image-gallery resolver: build a cover-first gallery order as a view-model
+        // (new collection as extension, product.media itself stays sorted by position untouched)
+        $media = $product->getMedia();
+        $cover = $product->getCover();
+
+        if ($media !== null && $media->count() > 0) {
+            $orderedMedia = $media;
+
+            if ($cover !== null && $cover->getId() !== null) {
+                $orderedMedia = new ProductMediaCollection(array_merge(
+                    [$cover->getId() => $cover],
+                    $media->getElements()
+                ));
+            }
+
+            $product->addExtension('zenitQuickviewGalleryMedia', $orderedMedia);
+        }
 
         $criteria = (new Criteria())
             ->addAssociation('manufacturer.media')
@@ -66,8 +84,13 @@ class QuickViewSubscriber implements EventSubscriberInterface
                 //this will only take effect for the quickview
                 $expressCheckoutButtonData->setListingEnabled(true);
 
-                if (class_exists(\Swag\PayPal\Checkout\ExpressCheckout\ExpressCheckoutSubscriber::class)) {
-                    $extensionId = \constant(\Swag\PayPal\Checkout\ExpressCheckout\ExpressCheckoutSubscriber::class . '::PAYPAL_EXPRESS_CHECKOUT_BUTTON_DATA_EXTENSION_ID');
+                $swagPayPalExpressCheckoutSubscriberClass = 'Swag\\PayPal\\Checkout\\ExpressCheckout\\ExpressCheckoutSubscriber';
+
+                if (class_exists($swagPayPalExpressCheckoutSubscriberClass)) {
+                    $constantName = $swagPayPalExpressCheckoutSubscriberClass . '::PAYPAL_EXPRESS_CHECKOUT_BUTTON_DATA_EXTENSION_ID';
+
+                    $extensionId = constant($constantName);
+
                     $page->addExtension($extensionId, $expressCheckoutButtonData);
                 }
             }

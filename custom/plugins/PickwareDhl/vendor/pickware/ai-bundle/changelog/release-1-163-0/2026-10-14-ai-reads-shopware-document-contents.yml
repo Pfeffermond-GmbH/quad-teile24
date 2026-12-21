@@ -1,0 +1,12 @@
+id: 8d6b421ae5084d02b8ee86e05ee45661
+version_upgrade: minor
+title:
+  de: Pickware AI liest Bestelldokumente
+  en: Pickware AI reads order documents
+message:
+  de: Pickware AI kann den Inhalt von Bestelldokumenten wie Rechnungen oder Lieferscheinen lesen und auswerten.
+  en: Pickware AI can read and evaluate the contents of order documents such as invoices or delivery notes.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17663

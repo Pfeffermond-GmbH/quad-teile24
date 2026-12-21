@@ -21,23 +21,34 @@ class WeightBasedParcelPacker implements ParcelPacker
     private WeightBasedBinPacker $binPacker;
     private NotificationService $notificationService;
 
-    public function __construct(WeightBasedBinPacker $binPacker, NotificationService $notificationService)
-    {
+    public function __construct(
+        WeightBasedBinPacker $binPacker,
+        NotificationService $notificationService,
+    ) {
         $this->binPacker = $binPacker;
         $this->notificationService = $notificationService;
     }
 
     /**
-     * @return Parcel[]
+     * @return list<Parcel>
      */
     public function repackParcel(Parcel $parcel, ParcelPackingConfiguration $parcelPackingConfiguration): array
     {
+        if (
+            $parcelPackingConfiguration->isAlwaysUsingFallbackParcelWeight()
+            && $parcelPackingConfiguration->getFallbackParcelWeight() !== null
+        ) {
+            $parcel->setWeightOverwrite($parcelPackingConfiguration->getFallbackParcelWeight());
+
+            return [$parcel];
+        }
+
         $parcel->recalculateFillerWeight(
             $parcelPackingConfiguration->getFillerWeightAbsoluteSurchargePerParcel(),
             $parcelPackingConfiguration->getFillerWeightRelativeSurchargePerParcel(),
         );
 
-        if ($parcel->getTotalWeight() === null) {
+        if ($parcel->getTotalWeight() === null || $parcel->getTotalWeight()->isZero()) {
             if ($parcelPackingConfiguration->getFallbackParcelWeight()) {
                 $parcel->setWeightOverwrite($parcelPackingConfiguration->getFallbackParcelWeight());
             }

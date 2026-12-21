@@ -19,6 +19,6 @@ class ImporterAddressConfigurationFeatureFlag extends ProductionFeatureFlag
 
     public function __construct()
     {
-        parent::__construct(name: self::NAME, isActiveOnPremises: false);
+        parent::__construct(name: self::NAME, isActiveOnPremises: false, isDeactivatableByFeaturePlan: false);
     }
 }

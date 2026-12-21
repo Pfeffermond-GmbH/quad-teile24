@@ -7,11 +7,12 @@
 
 namespace Swag\PayPal\Checkout\ExpressCheckout;
 
-use Psr\Log\LoggerInterface;
 use Shopware\Core\Checkout\Customer\CustomerCollection;
 use Shopware\Core\Checkout\Customer\CustomerEvents;
+use Shopware\Core\Checkout\Payment\PaymentMethodEntity;
 use Shopware\Core\Content\Cms\Events\CmsPageLoadedEvent;
-use Shopware\Core\Content\Product\ProductCollection;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Event\EntityWrittenEvent;
 use Shopware\Core\Framework\Event\DataMappingEvent;
@@ -44,6 +45,8 @@ use Swag\PayPal\Checkout\Payment\PayPalPaymentHandler;
 use Swag\PayPal\Setting\Exception\PayPalSettingsInvalidException;
 use Swag\PayPal\Setting\Service\SettingsValidationServiceInterface;
 use Swag\PayPal\Setting\Settings;
+use Swag\PayPal\Storefront\Data\Struct\AbstractScriptData;
+use Swag\PayPal\Util\Lifecycle\Method\PayPalMethodData;
 use Swag\PayPal\Util\PaymentMethodUtil;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\ControllerEvent;
@@ -67,7 +70,6 @@ class ExpressCheckoutSubscriber implements EventSubscriberInterface
         private readonly PaymentMethodUtil $paymentMethodUtil,
         private readonly ExcludedProductValidator $excludedProductValidator,
         private readonly EntityRepository $customerRepository,
-        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -132,7 +134,6 @@ class ExpressCheckoutSubscriber implements EventSubscriberInterface
             self::PAYPAL_EXPRESS_CHECKOUT_BUTTON_DATA_EXTENSION_ID,
             $expressCheckoutButtonData
         );
-        $this->logger->debug('Added data to page {page}', ['page' => $event::class]);
     }
 
     public function addExpressCheckoutDataToPagelet(PageletLoadedEvent $event): void
@@ -169,7 +170,7 @@ class ExpressCheckoutSubscriber implements EventSubscriberInterface
     }
 
     /**
-     * @param SalesChannelEntitySearchResultLoadedEvent<ProductCollection> $event
+     * @param SalesChannelEntitySearchResultLoadedEvent<EntityCollection<Entity>> $event
      */
     public function addExcludedProductsToSearchResult(SalesChannelEntitySearchResultLoadedEvent $event): void
     {
@@ -180,14 +181,15 @@ class ExpressCheckoutSubscriber implements EventSubscriberInterface
         $productIds = [];
         $products = $event->getResult()->getEntities();
         foreach ($products as $product) {
-            $productIds[] = $product->getId();
-            $productIds[] = $product->getParentId();
+            foreach ($this->getProductIds($product) as $productId) {
+                $productIds[$productId] = $productId;
+            }
         }
 
-        $excluded = $this->excludedProductValidator->findExcludedProducts(\array_filter($productIds), $event->getSalesChannelContext());
+        $excluded = $this->excludedProductValidator->findExcludedProducts(\array_values($productIds), $event->getSalesChannelContext());
 
         foreach ($products as $product) {
-            if (\in_array($product->getId(), $excluded, true) || ($product->getParentId() && \in_array($product->getParentId(), $excluded, true))) {
+            if (\array_intersect($this->getProductIds($product), $excluded) !== []) {
                 $product->addExtension(ExcludedProductValidator::PRODUCT_EXCLUDED_FOR_PAYPAL, new ArrayStruct());
             }
         }
@@ -272,24 +274,18 @@ class ExpressCheckoutSubscriber implements EventSubscriberInterface
         }
 
         $confirmPage = $event->getPage();
-        $payPalPaymentMethodId = $this->paymentMethodUtil->getPayPalPaymentMethodId($event->getContext());
-        if ($payPalPaymentMethodId === null) {
+        $payPalMethod = $confirmPage->getPaymentMethods()->firstWhere(static fn (PaymentMethodEntity $paymentMethod) => $paymentMethod->getHandlerIdentifier() === PayPalPaymentHandler::class);
+        if (!$payPalMethod) {
             return;
         }
 
-        $paymentMethods = $confirmPage->getPaymentMethods();
-        if ($paymentMethods->has($payPalPaymentMethodId) === false) {
-            return;
-        }
-
-        $filtered = $paymentMethods->filterByProperty('id', $payPalPaymentMethodId);
+        $filtered = $confirmPage->getPaymentMethods()->filterByProperty('id', $payPalMethod->getId());
         $confirmPage->setPaymentMethods($filtered);
-        $this->logger->debug('Removed other payment methods from selection for Express Checkout');
     }
 
     public function mapShippingCallbackContextToken(ControllerEvent $event): void
     {
-        if ($event->getRequest()->attributes->get('_route') !== 'store-api.paypal.express.shipping_callback') {
+        if (!\in_array($event->getRequest()->attributes->get('_route'), ['store-api.paypal.express.shipping_callback', 'frontend.paypal.express.shipping_callback'], true)) {
             return;
         }
 
@@ -313,22 +309,26 @@ class ExpressCheckoutSubscriber implements EventSubscriberInterface
             return null;
         }
 
-        return $this->expressCheckoutDataService->buildExpressCheckoutButtonData(
+        $data = $this->expressCheckoutDataService->buildExpressCheckoutButtonData(
             $event->getSalesChannelContext(),
             $addProductToCart,
             $event
         );
+
+        $data?->setPageType($this->getPageType($event));
+
+        return $data;
     }
 
     private function checkSettings(SalesChannelContext $context, string $eventName): bool
     {
-        if ($this->paymentMethodUtil->isPaypalPaymentMethodInSalesChannel($context) === false) {
+        if ($this->paymentMethodUtil->isPaymentMethodActive($context, [PayPalMethodData::class]) === false) {
             return false;
         }
 
         try {
             $this->settingsValidationService->validate($context->getSalesChannelId());
-        } catch (PayPalSettingsInvalidException $e) {
+        } catch (PayPalSettingsInvalidException) {
             return false;
         }
 
@@ -361,5 +361,48 @@ class ExpressCheckoutSubscriber implements EventSubscriberInterface
             default:
                 return false;
         }
+    }
+
+    private function getPageType(ShopwareSalesChannelEvent $event): ?string
+    {
+        return match (true) {
+            $event instanceof ProductPageLoadedEvent,
+            $event instanceof QuickviewPageletLoadedEvent => AbstractScriptData::PAGE_TYPE_PRODUCT_DETAILS,
+            $event instanceof OffcanvasCartPageLoadedEvent => AbstractScriptData::PAGE_TYPE_MINI_CART,
+            $event instanceof CheckoutRegisterPageLoadedEvent => AbstractScriptData::PAGE_TYPE_CHECKOUT,
+            $event instanceof CheckoutCartPageLoadedEvent => AbstractScriptData::PAGE_TYPE_CART,
+            $event instanceof NavigationPageLoadedEvent,
+            $event instanceof CmsPageLoadedEvent,
+            $event instanceof SearchPageLoadedEvent,
+            $event instanceof GuestWishlistPageletLoadedEvent,
+            $event instanceof SwitchBuyBoxVariantEvent,
+            $event instanceof SalesChannelEntitySearchResultLoadedEvent => AbstractScriptData::PAGE_TYPE_PRODUCT_LISTING,
+            default => null,
+        };
+    }
+
+    /**
+     * The entities of a search result are `PartialEntity` instances, if the criteria limited the loaded
+     * fields via `Criteria::addFields()`. Those have no typed getters, therefore the ids are read via
+     * `has()`/`get()`, which works for partial as well as fully hydrated products.
+     *
+     * @return list<string>
+     */
+    private function getProductIds(Entity $product): array
+    {
+        $productIds = [];
+
+        foreach (['id', 'parentId'] as $field) {
+            if (!$product->has($field)) {
+                continue;
+            }
+
+            $productId = $product->get($field);
+            if (\is_string($productId) && $productId !== '') {
+                $productIds[] = $productId;
+            }
+        }
+
+        return $productIds;
     }
 }

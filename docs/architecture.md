@@ -11,16 +11,16 @@ Types are defined in `CLAUDE.md` (decision D7). Versions as on live on 2026-12-1
 | `PfOrderConfirmation` | custom | 1.1.0 | Pfeffermond | MIT | Order confirmation document type |
 | `PfQuoteDocument` | custom | 1.1.0 | Pfeffermond | MIT | Quote document type |
 | `zenitPlatformHorizonSet1` | custom (child theme on vendor base) | 4.3.0 | Zenit / project | proprietary base | Child theme with all shop customizations (D2) |
-| `zenitPlatformHorizon` | third-party | 5.4.2 | Zenit Design | proprietary | Parent theme |
+| `zenitPlatformHorizon` | third-party | 5.4.2 (branch `update/6.7.17.1`: 5.11.2) | Zenit Design | proprietary | Parent theme |
 | `zenitPlatformChildThemeGenerator` | third-party | 3.0.0 | Zenit Design | proprietary | Child theme generator (admin tool) |
 | `IwvPartialDocuments` | third-party | 1.7.1 | IWV Digitalagentur | proprietary | Documents for partial order quantities |
 | `MelomCustomerGroupTax` | third-party | 1.1.3 | Melomate | proprietary | Tax rules per customer group |
 | `OvrMultiTracker` | third-party | 1.10.2 | OVR Engineering | proprietary | Tracking/analytics integrations |
-| `PickwareDhl` | third-party | 3.10.2 | Pickware | proprietary | DHL shipping labels; ships its own `vendor/` (tracked) |
+| `PickwareDhl` | third-party | 3.10.2 (branch `update/6.7.17.1`: 3.29.2) | Pickware | proprietary | DHL shipping labels; ships its own `vendor/` (tracked) |
 | `TmmsCmsElementPeriodRequestForm` | third-party | 1.3.4 | Deutsche Telekom MMS | proprietary | CMS element: request form with period |
 | `WeloPlatformExportDocumentZip` | third-party | 4.0.1 | Webloupe | proprietary | Download order documents as ZIP |
 | `FroshTools` | third-party | 3.2.2 | FriendsOfShopware | MIT | Admin system tools (system check, queues, logs) |
-| `SwagPayPal` | shopware | 10.2.0 | Shopware | MIT | PayPal payments; also required via root `composer.json` (path package) |
+| `SwagPayPal` | shopware | 10.2.0 (branch `update/6.7.17.1`: 10.10.1, known issue #18) | Shopware | MIT | PayPal payments; also required via root `composer.json` (path package) |
 | `SwagPlatformSecurity` | shopware | 4.0.21 | Shopware | MIT | Security fixes for the core |
 | `SwagExtensionStore` | shopware | 7.0.2 | Shopware | MIT | Store integration in the admin |
 | `SwagMigrationAssistant` | shopware | 15.0.3 | Shopware | MIT | Data migration (presumably from the old shop) |
@@ -45,6 +45,14 @@ Defined in `zenitPlatformHorizonSet1/src/Resources/theme.json` (`views`, `style`
 | Styles, Oswald font, brand images | `app/storefront/src/scss/base.scss`, `dist/assets/` |
 | Search tile behaviour, PartStream CMS block visibility (jQuery-based, hand-written) | `app/storefront/dist/storefront/js/zenit-platform-horizon-set1/zenit-platform-horizon-set1.js` |
 | Texts | `snippet/de_DE/storefront.de-DE.json` (`zenChild.*`) |
+
+### Styling maintained in the admin (not in the repo)
+Besides the child theme, part of the storefront styling lives in the database and is edited in the admin:
+- **Custom CSS** of the Horizon plugin (Extensions → Horizon → configuration, `system_config` key `zenitPlatformHorizon.config.customCss`, active): header layout (action icons positioned in the top bar, logo offset, mobile menu button order), ARI PartStream widget styling, promotions (e.g. `.weihnachten-promo`), tables. Reference copy of the state after Update 1: `docs/update-1/horizon-custom-css.after.css`; it can drift because it is edited on live.
+- **Theme configuration** of "Horizon Set 1" (Themes → Horizon Set 1, `theme.config_values`): colours, fonts, header height/padding, logo size, navigation spacing etc.
+- **Sales channel** "Startseite konfigurieren": whether "Home" appears in the main navigation (Horizon ≥ 5.5 no longer has its own switch).
+
+Rule of thumb: fixes for theme/vendor behaviour go into the child theme (versioned); shop-specific look and campaign styling stays in the custom CSS. Before editing either on live, save the current value.
 
 ## LeadPartstream — ARI PartStream integration
 ARI PartStream is an external parts-catalogue widget (`services.arinet.com/PartStream`) loaded in the browser.
@@ -77,7 +85,7 @@ Each: a renderer tagged `document.renderer`, an `*OrdersEvent` dispatched after 
 
 ## Dependencies
 - Shopware core, storefront, administration, elasticsearch pinned to 6.7.4.0 in the root `composer.json` (plugins declare `^6.7`; LeadPartstream `^6.6 || ^6.7`).
-- `swag/paypal` 10.2.0 (PayPal): path package in `custom/plugins/SwagPayPal`, required via the root `composer.json`.
+- `swag/paypal` 10.2.0 (PayPal; 10.10.1 on branch `update/6.7.17.1`): path package in `custom/plugins/SwagPayPal`, required via the root `composer.json`.
 
 ## Background processing
 The admin worker is disabled (`config/packages/shopware.yaml`). Message queue (`messenger:consume async low_priority`) and scheduled tasks (`scheduled-task:run`) run via cron on live and as DDEV daemons locally (`.ddev/config.yaml`). Document generation, mails and indexing depend on them.

@@ -14,11 +14,13 @@ namespace Pickware\ShippingBundle\Mail\Controller;
 use Pickware\HttpUtils\ResponseFactory;
 use Pickware\ShippingBundle\Mail\LabelMailerException;
 use Pickware\ShippingBundle\Mail\LabelMailerService;
+use Pickware\ValidationBundle\Annotation\JsonParameterAsUuid;
 use Shopware\Core\Framework\Context;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpKernel\Attribute\AsController;
 use Symfony\Component\Routing\Annotation\Route;
 
+#[AsController]
 #[Route(defaults: ['_routeScope' => ['api']])]
 class MailController
 {
@@ -34,13 +36,15 @@ class MailController
         name: 'api.action.pickware-shipping.mail.send-return-labels-of-shipment-to-order-customer',
         methods: ['POST'],
     )]
-    public function sendReturnLabelOfShipmentToOrderCustomer(Request $request, Context $context): Response
-    {
-        $shipmentId = $request->request->getAlnum('shipmentId');
+    public function sendReturnLabelOfShipmentToOrderCustomer(
+        Context $context,
+        #[JsonParameterAsUuid] ?string $shipmentId = null,
+        #[JsonParameterAsUuid] ?string $orderId = null,
+    ): Response {
+        // The Uuid constraint lets an empty string pass.
         if (!$shipmentId) {
             return ResponseFactory::createParameterMissingResponse('shipmentId');
         }
-        $orderId = $request->request->getAlnum('orderId');
         if (!$orderId) {
             return ResponseFactory::createParameterMissingResponse('orderId');
         }

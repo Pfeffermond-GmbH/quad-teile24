@@ -8,3 +8,10 @@
     }
 }
 
+.quickview-modal .magnifier-zoom-image {
+    @if is-not-transparent($zen-container-bg) {
+        background-color: $zen-container-bg;
+    } @else {
+        background-color: $sw-background-color;
+    }
+}

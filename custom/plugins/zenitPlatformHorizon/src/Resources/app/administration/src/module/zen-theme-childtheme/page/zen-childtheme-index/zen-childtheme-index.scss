@@ -1,0 +1,199 @@
+@import "../../../../component/zen-variables";
+@import "../../../../component/zen-theme-grid";
+
+.zen-childtheme-index {
+    .smart-bar__header h2 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        img {
+            display: block;
+            flex: none;
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+    }
+
+    // the preview file of a theme is small, a big tile would blow it up
+    .zen-status-card {
+        --zen-tile-width: 380px;
+    }
+
+    .zen-childtheme {
+        max-width: $zen-page-width;
+        margin: 0 auto;
+        padding-top: 24px;
+
+        &__section {
+            margin-top: 40px;
+        }
+
+        &__button-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        &__empty {
+            margin-top: 32px;
+            text-align: center;
+        }
+
+        &__title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 8px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        &__text {
+            margin: 0 0 16px;
+            color: $zen-text-secondary;
+        }
+
+        &__hint,
+        &__error {
+            margin: 0 0 16px;
+            font-size: 12.5px;
+        }
+
+        &__hint {
+            color: $zen-text-secondary;
+        }
+
+        &__error {
+            color: var(--color-text-critical-default, #de294c);
+        }
+    }
+
+    .zen-childtheme-intro {
+        max-width: 640px;
+        margin: 0 auto;
+        text-align: center;
+
+        &__title {
+            margin: 0 0 14px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        &__text {
+            margin: 0;
+            color: $zen-text-secondary;
+        }
+    }
+
+    // what comes after the child theme was made: the demo data for the shop
+    .zen-childtheme-next {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin: 24px 0 0;
+        padding: 16px 20px;
+        @include zen-card(20px);
+        text-align: left;
+
+        @media (max-width: 720px) {
+            flex-direction: column;
+            align-items: stretch;
+            text-align: center;
+        }
+
+        &__info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        &__title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        &__text {
+            color: $zen-text-secondary;
+            font-size: 13.5px;
+            line-height: 1.45;
+        }
+    }
+
+    // the form for a new child theme, a quiet card like the choices of the start page
+    .zen-childtheme-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 28px;
+        @include zen-card(20px);
+
+        .zen-childtheme__text {
+            margin-bottom: 24px;
+        }
+
+        &__actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 16px;
+        }
+
+    }
+
+    .zen-childtheme-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 24px;
+        align-items: start;
+
+        @media (max-width: 720px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .zen-childtheme-upload {
+        margin-bottom: 4px;
+    }
+
+
+    .zen-childtheme-tiles {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+
+        &__arrow {
+            flex: none;
+            align-self: center;
+            color: $zen-text-secondary;
+
+            @media (max-width: 700px) {
+                display: none;
+            }
+        }
+    }
+
+    .zen-childtheme-tile {
+        flex: 0 1 280px;
+        min-width: 0;
+
+        &--new .sw-theme-list-item {
+            border-style: dashed;
+        }
+
+        &__image {
+            background-color: $zen-bg-subtle;
+        }
+
+        &__bar {
+            display: block;
+            width: 55%;
+            height: 10px;
+            border-radius: 5px;
+            background: $zen-bg-subtle;
+        }
+    }
+}

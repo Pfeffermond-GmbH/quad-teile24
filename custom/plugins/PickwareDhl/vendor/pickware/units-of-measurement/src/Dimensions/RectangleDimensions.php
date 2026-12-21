@@ -25,6 +25,9 @@ class RectangleDimensions implements JsonSerializable
         $this->height = $height;
     }
 
+    /**
+     * @return array{width: Length, height: Length}
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -33,6 +36,9 @@ class RectangleDimensions implements JsonSerializable
         ];
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
         return new self(

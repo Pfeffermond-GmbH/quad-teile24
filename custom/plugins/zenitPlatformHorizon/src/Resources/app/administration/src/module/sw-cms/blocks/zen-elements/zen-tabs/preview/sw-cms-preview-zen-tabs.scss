@@ -1,0 +1,55 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-tabs {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 15px;
+
+    &__tabs {
+        display: flex;
+        gap: 10px;
+        border-bottom: 1px solid $color-gray-300;
+    }
+
+    &__tab {
+        width: 40px;
+        height: 6px;
+        margin-bottom: 6px;
+        border-radius: 2px;
+        background: $color-gray-300;
+
+        &.is--active {
+            background: $color-darkgray-200;
+        }
+    }
+
+    &__row {
+        display: grid;
+        gap: 8px;
+
+        &.is--2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        &.is--3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &__column {
+        height: 28px;
+        border: 1px dashed $color-gray-300;
+        border-radius: 3px;
+        background: $color-gray-100;
+    }
+
+    &__hint {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 12px;
+        color: $color-gray-600;
+    }
+}

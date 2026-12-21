@@ -4,7 +4,7 @@
             <div class="sw-cms-preview-zen-text-banner__col">
                 <div class="sw-cms-preview-zen-text-banner__text-banner">
                     <img
-                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/preview_four_small.webp')"
+                        :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/preview-small-4.webp')"
                         alt
                     >
                     <div class="sw-cms-preview-zen-text-banner__content-container">
@@ -14,10 +14,13 @@
                 </div>
             </div>
         </div>
-        <div class="sw-cms-preview-zen-badge">
+        <div class="sw-cms-preview-zen-branding"
+             v-tooltip="{
+                 message: $t('zen-theme-horizon.extension.general.brandingHelptext')
+             }">
             <img
-                :src="assetFilter('/zenitplatformhorizon/administration/static/img/cms/zenit-icon.svg')"
-                alt="by Zenit Design"
+                :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+                :alt="$tc('zen-theme-horizon.extension.general.brandingText')"
             >
         </div>
     </div>

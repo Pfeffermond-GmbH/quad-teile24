@@ -1,0 +1,10 @@
+{% block block_zen_grid_dynamic %}
+    {% set columns = 1 %}
+
+    {% block block_zen_grid_dynamic_rows %}
+        {% sw_include '@zenitPlatformHorizon/storefront/component/zen-grid-rows.html.twig' with {
+            rows: block.customFields.zen_grid.rows ?? [],
+            slots: block.slots
+        } %}
+    {% endblock %}
+{% endblock %}

@@ -1,5 +1,6 @@
 import ViewportDetection from 'src/helper/viewport-detection.helper';
 import OffCanvas from 'src/plugin/offcanvas/offcanvas.plugin';
+import ZenScrollUtil from '../../utility/zen-scroll.util';
 
 export default class ZenContentScrollerPlugin extends window.PluginBaseClass {
 
@@ -35,15 +36,26 @@ export default class ZenContentScrollerPlugin extends window.PluginBaseClass {
          * string of allowed viewports
          * array would be merged, but default value should be overwritten
          */
-        viewports: '["LG", "XL", "XXL"]'
+        viewports: '["LG", "XL", "XXL"]',
+
+        /**
+         * Element type used for the generated headline.
+         * In most cases, the content already contains its own heading,
+         * so a `div` is used by default to avoid invalid or redundant heading markup.
+         * This value can be overridden in Twig, for example to use `h2` or `h3`.
+         */
+        elementType: 'div'
     };
 
     init() {
+        const opts = this.options;
         this._productDetailTabs = this.el.querySelectorAll(this.options.tabSelector);
 
-        if (!this._productDetailTabs) return;
+        if (this._productDetailTabs.length === 0) return;
 
         this.onClick = this._onClick.bind(this);
+
+        this._allowedViewports = Array.isArray(opts.viewports) ? opts.viewports : JSON.parse(opts.viewports || "[]");
 
         this._onViewportHasChanged();
         this._registerEvents();
@@ -95,7 +107,7 @@ export default class ZenContentScrollerPlugin extends window.PluginBaseClass {
     _onViewportHasChanged() {
         const opts = this.options;
 
-        if (this._isInAllowedViewports(opts.viewports)) {
+        if (this._isInAllowedViewports(this._allowedViewports)) {
            this._registerClickEvents();
 
             // initializes the template by adding headlines
@@ -144,37 +156,23 @@ export default class ZenContentScrollerPlugin extends window.PluginBaseClass {
      * @private
      */
     _scrollToElement(target) {
-        const top = this._getOffset(target);
-
-        window.scrollTo({
-            top,
-            behavior: 'smooth',
-        });
+        ZenScrollUtil.scrollToElement(target, this.options.scrollOffset, this.options.stickyHeaderSelector);
     }
 
     /**
-     * Rreturns the calculated offset to scroll to
+     * Returns the calculated offset to scroll to
      *
      * @param  {HTMLElement} target
      * @returns {number}
      * @private
      */
     _getOffset(target) {
-        const rect = target.getBoundingClientRect();
-        const elementScrollOffset = rect.top + window.scrollY;
-        let offset = elementScrollOffset - this.options.scrollOffset;
-
-        const stickyHeader = document.querySelector(this.options.stickyHeaderSelector);
-
-        if (stickyHeader) {
-            const headerRect = stickyHeader.getBoundingClientRect();
-            offset -= headerRect.height;
-        }
-
-        return offset;
+        return ZenScrollUtil.getScrollPosition(target, this.options.scrollOffset, this.options.stickyHeaderSelector);
     }
 
     _setHeadlines(tab) {
+        const opts = this.options;
+
         if (this.options.hasDescriptionTitle === true && tab.id.includes('description-tab')) return;
 
         let content = '';
@@ -192,7 +190,7 @@ export default class ZenContentScrollerPlugin extends window.PluginBaseClass {
 
         const tabTarget = tab.getAttribute('href');
         const target = document.querySelector(tabTarget);
-        const html = `<h2 class="product-detail-${tab.id}-title">${content}</h2>`;
+        const html = `<${opts.elementType} class="product-detail-tab-title product-detail-${tab.id}-title js-content-scroller h2">${content}</${opts.elementType}>`;
 
         // checks if there is already a headline
         const selector = `.product-detail-${tab.id}-title`;
@@ -208,7 +206,7 @@ export default class ZenContentScrollerPlugin extends window.PluginBaseClass {
     _removeHeadlines(tab) {
         if (this.options.hasDescriptionTitle === true && tab.id === 'description-tab') return;
 
-        const selector = `.product-detail-${tab.id}-title`;
+        const selector = `.product-detail-${tab.id}-title.js-content-scroller`;
         const headline = this.el.querySelector(selector)
 
         if (!headline) return;

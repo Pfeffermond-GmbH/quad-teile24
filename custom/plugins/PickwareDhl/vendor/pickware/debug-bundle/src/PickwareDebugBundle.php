@@ -11,8 +11,14 @@ declare(strict_types=1);
 
 namespace Pickware\DebugBundle;
 
+use Pickware\BundleInstaller\BundleInstaller;
+use Pickware\BundleInstaller\BundleRegistration;
+use Pickware\DalBundle\PickwareDalBundle;
+use Pickware\FeatureFlagBundle\PickwareFeatureFlagBundle;
 use Shopware\Core\Framework\Bundle;
 use Shopware\Core\Framework\Migration\MigrationSource;
+use Shopware\Core\Framework\Plugin\Context\InstallContext;
+use Shopware\Core\Framework\Plugin\Context\UninstallContext;
 use Shopware\Core\Framework\Struct\Collection;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -21,16 +27,35 @@ use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
 
 class PickwareDebugBundle extends Bundle
 {
+    public const FEATURE_PACKAGE_NAME = 'PickwareDebugBundle';
+
+    /**
+     * @var class-string<Bundle>[]
+     */
+    public const ADDITIONAL_BUNDLES = [
+        PickwareDalBundle::class,
+        PickwareFeatureFlagBundle::class,
+    ];
+
     private static ?self $instance = null;
     private static bool $registered = false;
     private static bool $migrationsRegistered = false;
 
+    /**
+     * @param Collection<Bundle> $bundleCollection
+     */
     public static function register(Collection $bundleCollection): void
     {
-        if (!self::$registered) {
-            $bundleCollection->add(self::getInstance());
+        if (self::$registered && BundleRegistration::shouldSkipRepeatedRegistration(self::getInstance(), $bundleCollection)) {
+            return;
         }
+
+        $bundleCollection->add(self::getInstance());
         self::$registered = true;
+
+        foreach (self::ADDITIONAL_BUNDLES as $bundle) {
+            $bundle::register($bundleCollection);
+        }
     }
 
     public static function registerMigrations(MigrationSource $migrationSource): void
@@ -44,6 +69,10 @@ class PickwareDebugBundle extends Bundle
         $migrationSource->addDirectory($migrationsPath, $migrationNamespace);
 
         self::$migrationsRegistered = true;
+
+        foreach (self::ADDITIONAL_BUNDLES as $bundle) {
+            $bundle::registerMigrations($migrationSource);
+        }
     }
 
     public static function getInstance(): self
@@ -61,6 +90,7 @@ class PickwareDebugBundle extends Bundle
 
         $configLoader = new YamlFileLoader($containerBuilder, new FileLocator(__DIR__));
         $configLoader->load('Resources/config/packages/monolog.yaml');
+        $configLoader->load('Resources/config/services.yaml');
 
         $loader = new XmlFileLoader($containerBuilder, new FileLocator(__DIR__));
         $loader->load('DependencyInjection/service.xml');
@@ -84,5 +114,22 @@ class PickwareDebugBundle extends Bundle
         // We reset the registration flag when the kernel is shut down. This will cause the bundles to be registered
         // again in the (re)boot process.
         self::$registered = false;
+    }
+
+    public function install(InstallContext $installContext): void
+    {
+        BundleInstaller::createForContainerAndClass($this->container, self::class)
+            ->install(self::ADDITIONAL_BUNDLES, $installContext);
+    }
+
+    public function onAfterActivate(InstallContext $installContext): void
+    {
+        BundleInstaller::createForContainerAndClass($this->container, self::class)
+            ->onAfterActivate(self::ADDITIONAL_BUNDLES, $installContext);
+    }
+
+    public function uninstall(UninstallContext $uninstallContext): void
+    {
+        BundleInstaller::createForContainerAndClass($this->container, self::class)->uninstall($uninstallContext);
     }
 }

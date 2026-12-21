@@ -10,12 +10,18 @@
         display: none;
     }
 
+    // all slides share one grid cell, so the slider takes the size of the largest slide
     .text-slider-items {
+        display: grid;
         height: 100%;
         width: 100%;
     }
 
     .text-slider-item {
+        grid-row: 1;
+        grid-column: 1;
+        display: grid;
+        align-items: center;
         opacity: 0;
         width: 100%;
 
@@ -24,38 +30,22 @@
             $duration: 500ms;
             $delay: 1000ms;
             opacity: 1;
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            transform: translate3d(-50%, -120%, 0);
+            transform: translate3d(0, -120%, 0);
             -webkit-animation: textAnimInCenter $duration $delay forwards;
             animation: textAnimInCenter $duration $delay forwards;
         }
 
         &.js-animate-out {
             $duration: 500ms;
-            transform: translate3d(-50%, 0%, 0);
+            transform: translate3d(0, 0%, 0);
             -webkit-animation: textAnimOutCenter $duration forwards;
             animation: textAnimOutCenter $duration forwards;
-        }
-
-        .item-entry {
-            display: inline-block;
-            position: relative;
-            top: 50%;
-            transform: translateY(-50%);
         }
     }
 
     &.is-static {
         .text-slider-item {
-            position: static;
             opacity: 1;
-
-            .item-entry {
-                transform: none;
-            }
         }
     }
 }
@@ -63,25 +53,24 @@
 // Animations
 @keyframes textAnimInCenter {
     0% {
-        transform: translate3d(-50%, -120%, 0);
+        transform: translate3d(0, -120%, 0);
     }
 
     100% {
-        transform: translate3d(-50%, 0%, 0);
+        transform: translate3d(0, 0%, 0);
     }
 }
 
 @keyframes textAnimOutCenter {
     0% {
-        transform: translate3d(-50%, 0%, 0);
+        transform: translate3d(0, 0%, 0);
     }
 
     50% {
-        transform: translate3d(-50%, -20%, 0);
+        transform: translate3d(0, -20%, 0);
     }
 
     100% {
-        transform: translate3d(-50%, 120%, 0);
+        transform: translate3d(0, 120%, 0);
     }
 }
-

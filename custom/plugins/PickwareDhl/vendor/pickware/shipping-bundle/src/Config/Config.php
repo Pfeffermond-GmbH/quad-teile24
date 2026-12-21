@@ -15,20 +15,40 @@ use ArrayAccess;
 use ArrayIterator;
 use InvalidArgumentException;
 use IteratorAggregate;
+use Pickware\ShippingBundle\CarrierConfiguration\Description\CarrierConfigurationDescription;
+use Pickware\ShippingBundle\ErrorLinks\AdministrationPage;
 use ReturnTypeWillChange;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 use Symfony\Component\Yaml\Yaml;
 
+/**
+ * @implements IteratorAggregate<string, mixed>
+ * @implements ArrayAccess<string, mixed>
+ */
+#[Exclude]
 class Config implements IteratorAggregate, ArrayAccess
 {
     private string $configDomain;
+
+    /** @var array<string, mixed> */
     private array $rawConfig;
 
-    public function __construct(string $configDomain, array $rawConfig = [])
-    {
+    /**
+     * @param array<string, mixed> $rawConfig
+     */
+    public function __construct(
+        string $configDomain,
+        array $rawConfig = [],
+        private readonly ?CarrierConfigurationDescription $carrierConfigurationDescription = null,
+        private readonly ?AdministrationPage $carrierConfigurationPage = null,
+    ) {
         $this->configDomain = $configDomain;
         $this->rawConfig = $rawConfig;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function getRawConfig(): array
     {
         return $this->rawConfig;
@@ -80,15 +100,49 @@ class Config implements IteratorAggregate, ArrayAccess
     public function assertNotEmpty(string $fieldName): void
     {
         if (empty($this->rawConfig[$fieldName])) {
-            throw ConfigException::missingConfigurationField($this->configDomain, $fieldName);
+            throw $this->createMissingFieldException($fieldName);
         }
     }
 
     public function assertMatchRegex(string $fieldName, string $pattern): void
     {
         if (!preg_match($pattern, $this[$fieldName])) {
-            throw ConfigException::invalidFormattedField($this->configDomain, $fieldName);
+            throw $this->createInvalidFormattedFieldException($fieldName);
         }
+    }
+
+    public function createMissingFieldException(string $fieldName): ConfigException
+    {
+        $fieldLabel = $this->carrierConfigurationDescription?->findFieldLabel($fieldName);
+        $groupLabel = $this->carrierConfigurationDescription?->findGroupOfField($fieldName)?->getLabel();
+        if ($fieldLabel === null || $groupLabel === null || $this->carrierConfigurationPage === null) {
+            return ConfigException::missingConfigurationField($this->configDomain, $fieldName);
+        }
+
+        return ConfigException::missingCarrierConfigurationField(
+            $this->configDomain,
+            $fieldName,
+            $groupLabel,
+            $fieldLabel,
+            $this->carrierConfigurationPage->showingField($fieldName),
+        );
+    }
+
+    public function createInvalidFormattedFieldException(string $fieldName): ConfigException
+    {
+        $fieldLabel = $this->carrierConfigurationDescription?->findFieldLabel($fieldName);
+        $groupLabel = $this->carrierConfigurationDescription?->findGroupOfField($fieldName)?->getLabel();
+        if ($fieldLabel === null || $groupLabel === null || $this->carrierConfigurationPage === null) {
+            return ConfigException::invalidFormattedField($this->configDomain, $fieldName);
+        }
+
+        return ConfigException::invalidFormattedCarrierConfigurationField(
+            $this->configDomain,
+            $fieldName,
+            $groupLabel,
+            $fieldLabel,
+            $this->carrierConfigurationPage->showingField($fieldName),
+        );
     }
 
     public function offsetExists($offset): bool
@@ -112,6 +166,9 @@ class Config implements IteratorAggregate, ArrayAccess
         unset($this->rawConfig[$offset]);
     }
 
+    /**
+     * @return ArrayIterator<string, mixed>
+     */
     public function getIterator(): ArrayIterator
     {
         return new ArrayIterator($this->rawConfig);

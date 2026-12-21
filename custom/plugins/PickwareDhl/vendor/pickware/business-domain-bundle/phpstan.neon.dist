@@ -1,0 +1,7 @@
+includes:
+    - ../../tools/phpstan/phpstan.neon
+
+parameters:
+    tmpDir: ../../tools/phpstan/cache/business-domain-bundle
+    paths:
+        - src

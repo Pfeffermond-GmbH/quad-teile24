@@ -8,16 +8,34 @@
     {% block zen_component_product_box_action_buy_widget %}
         {% set buyButton %}
             <button class="btn btn-buy btn-icon-only"
+                    type="submit"
                     title="{{ 'listing.boxAddProduct'|trans|striptags }}"
                     aria-label="{{ 'listing.boxAddProduct'|trans|striptags }}">
                 {% sw_icon 'bag' %}
+                {% sw_include '@zenitPlatformHorizon/storefront/component/zen-btn-loading-ring.html.twig' %}
             </button>
         {% endset %}
 
         <div class="buy-widget-container{% if theme_config('zen-buy-quantity-style') == 'input' or theme_config('zen-buy-quantity-style') == 'default' or (theme_config('zen-buy-quantity-style') == 'select' and selectQuantityThresholdExceeded) %} is-quantity-input{% else %} is-quantity-select{% endif %}">
             {% block zen_component_product_box_action_buy_widget_quantity %}
                 {% if theme_config('zen-buy-quantity-style') == 'select' and not selectQuantityThresholdExceeded %}
-                    <fieldset class="input-group">
+                    <fieldset>
+                        {% set quantitySelectSelectorOptions = {} %}
+
+                        {% if product.translated.packUnit %}
+                            {% set quantitySelectSelectorOptions = quantitySelectSelectorOptions|replace_recursive({
+                                packUnit: product.translated.packUnit,
+                                packUnitPlural: product.translated.packUnitPlural ?: product.translated.packUnit
+                            }) %}
+                        {% endif %}
+
+                        {# @deprecated tag:v6.8.0 - @zenit ... added 'zenSwVersionCompare()' because of backwards compatibility. #}
+                        {% if zenSwVersionCompare('6.7.10.0', '>=') and product.isCloseout %}
+                            {% set quantitySelectSelectorOptions = quantitySelectSelectorOptions|replace_recursive({
+                                purchaseLimitUrl: path('frontend.product.purchase-limit', { productId: product.id }),
+                            }) %}
+                        {% endif %}
+
                         {% block zen_component_product_box_action_buy_widget_quantity_select_legend %}
                             <legend class="form-label visually-hidden">
                                 {{ 'component.product.quantitySelect.legend'|trans|striptags }}
@@ -25,13 +43,15 @@
                         {% endblock %}
 
                         <div id="product-action-quantity-group-{{ product.id }}"
-                             class="input-group product-action-quantity-group quantity-selector-group"
-                             data-zen-quantity-select-selector="true">
+                             class="product-action-quantity-group quantity-selector-group{% if theme_config('zen-layout-input-radius') === '100' %} d-flex align-items-center gap-1{% else %} input-group{% endif %}"
+                             data-zen-quantity-select-selector="true"
+                             data-zen-quantity-select-selector-options="{{ quantitySelectSelectorOptions|json_encode|e('html_attr') }}"
+                        >
                             {% block zen_component_product_box_action_buy_widget_quantity_select %}
                                 <select
                                     name="lineItems[{{ product.id }}][quantity]"
-                                    aria-label="{{ 'component.product.quantitySelect.labelWithProduct'|trans({ '%product%': product.translated.name })|striptags }}"
                                     class="form-select js-quantity-selector product-listing-quantity-select"
+                                    aria-label="{{ 'component.product.quantitySelect.labelWithProduct'|trans({ '%product%': product.translated.name })|striptags }}"
                                     {% if isDigital %}disabled="disabled"{% endif %}
                                 >
                                     {% for quantity in range(product.minPurchase, product.calculatedMaxPurchase, purchaseSteps) %}
@@ -82,11 +102,13 @@
                                 </legend>
                             {% endblock %}
 
+                            {# @deprecated tag:v6.8.0 - @zenit ... added 'zenSwVersionCompare()' because of backwards compatibility. #}
                             <div id="product-action-quantity-group-{{ product.id }}"
                                  class="input-group product-action-quantity-group quantity-selector-group"
                                  data-zen-quantity-input-packunit="true"
                                  data-zen-quantity-input-packunit-options="{{ quantityInputPackunitOptions|json_encode }}"
-                                 data-quantity-selector="true">
+                                 data-quantity-selector="true"
+                                {% if zenSwVersionCompare('6.7.10.0', '>=') and product.isCloseout %} data-quantity-selector-options="{{ { purchaseLimitUrl: path('frontend.product.purchase-limit', { productId: product.id }) }|json_encode|e('html_attr') }}"{% endif %}>
                                 {% block zen_component_product_box_action_buy_widget_quantity_input %}
                                     <button
                                         type="button"
@@ -105,7 +127,7 @@
                                         step="{{ purchaseSteps }}"
                                         value="{{ product.minPurchase }}"
                                         aria-label="{{ 'component.product.quantitySelect.labelWithProduct'|trans({ '%product%': product.translated.name })|striptags }}"
-                                    />
+                                    >
                                     {# ... @zenit - moved packunit #}
                                     {% if product.translated.packUnit %}
                                         <span class="input-group-text">
@@ -142,10 +164,24 @@
                                 </div>
                             {% endblock %}
                         </fieldset>
-                        <div class="{{ btnGridClasses }}">
+                        {# ... @zenit - d-flex, so the buy button stretches to the quantity height #}
+                        <div class="{{ btnGridClasses }} d-flex">
                             {{ buyButton }}
                         </div>
                     </div>
+                {% endif %}
+
+                {% if product.isCloseout %}
+                    {% block buy_widget_buy_quantity_stock_adjusted_template %}
+                        <template class="js-quantity-stock-adjusted-template">
+                            <div class="mt-2">
+                                {% sw_include '@Storefront/storefront/utilities/alert.html.twig' with {
+                                    type: 'warning',
+                                    content: '',
+                                } %}
+                            </div>
+                        </template>
+                    {% endblock %}
                 {% endif %}
             {% endblock %}
         </div>

@@ -1,7 +1,12 @@
 {% sw_extends '@Storefront/storefront/element/cms-element-image.html.twig' %}
 
-{# shopware-block: cbe2ef6ac185bf3657809dafb5422546f9e5a7c3d2c389edd9f4baa92dca786e@v6.7.4.0 #}
+{# shopware-block: aaef910aa68e505be21ddf3d67c0fc7d49d29f74f3080d92d8e2d1ec76f7479e@v6.7.16.0 #}
 {% block element_image_media %}
+    {# @deprecated tag:v6.8.0 - @zenit ... remove, added because of backwards compatibility - set 'displayMode' for older Shopware 6.7 versions #}
+    {% if displayMode is not defined %}
+        {% set displayMode = element.translated.config.displayMode.value %}
+    {% endif %}
+
     {# ... @zenit - enables lazy loading for images #}
     {% set attributes = {
         class: 'cms-image',
@@ -14,12 +19,19 @@
     {% endif %}
 
     {% if element.translated.config.fetchPriorityHigh is defined and element.translated.config.fetchPriorityHigh.value %}
-        {% set attributes = attributes|merge({ 'fetchpriority': 'high' }) %}
+        {% set attributes = attributes|merge({ fetchpriority: 'high' }) %}
     {% else %}
-        {% set attributes = attributes|merge({ 'loading': config('zenitPlatformHorizon.config.lazyloading') ? 'lazy' : 'eager' }) %}
+        {% set attributes = attributes|merge({ loading: config('zenitPlatformHorizon.config.lazyloading') ? 'lazy' : 'eager' }) %}
     {% endif %}
 
-    {% sw_thumbnails 'cms-image-thumbnails' with {
-        media: element.data.media
-    } %}
+    {% if displayMode == 'standard' and element.data.media.metaData.width is defined %}
+        {% sw_thumbnails 'cms-image-thumbnails' with {
+            media: element.data.media,
+            sizes: { default: element.data.media.metaData.width ~ 'px' }
+        } %}
+    {% else %}
+        {% sw_thumbnails 'cms-image-thumbnails' with {
+            media: element.data.media
+        } %}
+    {% endif %}
 {% endblock %}

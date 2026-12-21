@@ -1,0 +1,10 @@
+id: 3a0cb1033467411b9d64a48d4485a74e
+version_upgrade: patch
+message:
+  de: Der Pickware AI Chat funktioniert auch in Shops, die in einem Unterverzeichnis der Domain installiert sind.
+  en: The Pickware AI chat also works in shops installed in a subdirectory of their domain.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/pickware-ai/issues/471
+origin: ai-bundle 1.141.2

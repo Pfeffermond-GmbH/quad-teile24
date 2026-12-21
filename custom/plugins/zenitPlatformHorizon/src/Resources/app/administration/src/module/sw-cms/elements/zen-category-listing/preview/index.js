@@ -9,12 +9,12 @@ Component.register('sw-cms-el-preview-zen-category-listing', {
     data() {
         return {
             previewImages: [
-                '/zenitplatformhorizon/administration/static/img/cms/preview_one_small.webp',
-                '/zenitplatformhorizon/administration/static/img/cms/preview_two_small.webp',
-                '/zenitplatformhorizon/administration/static/img/cms/preview_three_small.webp',
-                '/zenitplatformhorizon/administration/static/img/cms/preview_three_small.webp',
-                '/zenitplatformhorizon/administration/static/img/cms/preview_four_small.webp',
-                '/zenitplatformhorizon/administration/static/img/cms/preview_two_small.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-small-1.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-small-2.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-small-3.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-small-4.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-small-5.webp',
+                '/zenitplatformhorizon/administration/static/img/cms/preview-small-6.webp'
             ]
         }
     },

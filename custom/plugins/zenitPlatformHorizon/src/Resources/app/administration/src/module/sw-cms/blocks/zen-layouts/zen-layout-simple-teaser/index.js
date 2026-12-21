@@ -23,7 +23,7 @@ Shopware.Service('cmsService').registerCmsBlock({
                 },
                 data: {
                     media: {
-                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview_one_large.webp',
+                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview-large-5.webp',
                         source: 'default',
                     },
                 },
@@ -37,7 +37,7 @@ Shopware.Service('cmsService').registerCmsBlock({
                 },
                 data: {
                     media: {
-                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview_two_large.webp',
+                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview-large-2.webp',
                         source: 'default',
                     },
                 },
@@ -51,7 +51,7 @@ Shopware.Service('cmsService').registerCmsBlock({
                 },
                 data: {
                     media: {
-                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview_three_large.webp',
+                        value: 'bundles/zenitplatformhorizon/administration/static/img/cms/preview-large-7.webp',
                         source: 'default',
                     },
                 },

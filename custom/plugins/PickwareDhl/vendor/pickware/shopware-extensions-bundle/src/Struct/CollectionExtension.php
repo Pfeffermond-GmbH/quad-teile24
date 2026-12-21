@@ -17,6 +17,10 @@ use Symfony\Component\DependencyInjection\Attribute\Exclude;
 #[Exclude]
 class CollectionExtension
 {
+    /**
+     * @param Collection<mixed> $collection1
+     * @param Collection<mixed> $collection2
+     */
     public static function haveSameKeys(Collection $collection1, Collection $collection2): bool
     {
         if ($collection1->count() !== $collection2->count()) {

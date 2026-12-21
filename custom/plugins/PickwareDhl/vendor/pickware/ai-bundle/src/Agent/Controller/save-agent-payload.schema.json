@@ -1,0 +1,86 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "title": "Pickware AI save-agent payload",
+    "description": "PUT request payload for api route _action/pickware-ai/save-agent",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["agent"],
+    "properties": {
+        "agent": {
+            "description": "The agent draft to save",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["agentId", "label", "task", "schedule", "events", "taskTemplateId"],
+            "properties": {
+                "agentId": {
+                    "description": "A UUID in HEX format",
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$"
+                },
+                "label": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["de", "en"],
+                    "properties": {
+                        "de": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "en": {
+                            "type": "string",
+                            "minLength": 1
+                        }
+                    }
+                },
+                "task": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "schedule": {
+                    "oneOf": [
+                        {
+                            "type": "null"
+                        },
+                        {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["cron"],
+                            "properties": {
+                                "cron": {
+                                    "description": "A five-field UNIX cron expression",
+                                    "type": "string",
+                                    "pattern": "^[0-9A-Za-z*,/-]+( [0-9A-Za-z*,/-]+){4}$"
+                                }
+                            }
+                        }
+                    ]
+                },
+                "events": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "emailTrigger": {
+                    "description": "Whether the agent is reachable by email. Absent keeps what an existing agent stores and leaves a new agent unreachable by email.",
+                    "type": "boolean"
+                },
+                "emailAttachments": {
+                    "description": "Whether the agent receives the attachments of the emails that start it. Absent keeps what an existing agent stores and gives a new agent the attachments when it is reachable by email.",
+                    "type": "boolean"
+                },
+                "taskTemplateId": {
+                    "type": ["string", "null"],
+                    "minLength": 1
+                },
+                "timezone": {
+                    "description": "An IANA timezone name, or null to keep the timezone of an existing agent and give a new one the timezone of the user creating it",
+                    "type": ["string", "null"],
+                    "minLength": 1
+                }
+            }
+        }
+    }
+}

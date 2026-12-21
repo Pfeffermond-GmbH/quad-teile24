@@ -1,8 +1,10 @@
 import template from './swag-paypal-payment-details-v2.html.twig';
 import {
+    DEDUCTED_REFUND_STATUSES,
     ORDER_AUTHORIZATION_CREATED,
     ORDER_AUTHORIZATION_PARTIALLY_CAPTURED,
     ORDER_AUTHORIZATION_PENDING,
+    REFUNDABLE_CAPTURE_STATUSES,
 } from './swag-paypal-order-consts';
 
 const { Component, Filter } = Shopware;
@@ -133,7 +135,11 @@ Component.register('swag-paypal-payment-details-v2', {
                 rawCaptures.forEach((capture) => {
                     this.pushPayment('capture', capture);
                     const captureAmount = Number(capture.amount.value);
-                    this.refundableAmount += captureAmount;
+
+                    if (REFUNDABLE_CAPTURE_STATUSES.includes(capture.status)) {
+                        this.refundableAmount += captureAmount;
+                    }
+
                     this.captureableAmount -= captureAmount;
                 });
             }
@@ -141,7 +147,10 @@ Component.register('swag-paypal-payment-details-v2', {
             if (rawRefunds) {
                 rawRefunds.forEach((refund) => {
                     this.pushPayment('refund', refund);
-                    this.refundableAmount -= Number(refund.amount.value);
+
+                    if (DEDUCTED_REFUND_STATUSES.includes(refund.status)) {
+                        this.refundableAmount -= Number(refund.amount.value);
+                    }
                 });
             }
 

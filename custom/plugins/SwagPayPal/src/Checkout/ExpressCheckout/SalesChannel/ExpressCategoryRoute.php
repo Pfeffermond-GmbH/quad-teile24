@@ -17,12 +17,11 @@ use Swag\PayPal\Checkout\ExpressCheckout\Service\PayPalExpressCheckoutDataServic
 use Swag\PayPal\Setting\Exception\PayPalSettingsInvalidException;
 use Swag\PayPal\Setting\Service\SettingsValidationServiceInterface;
 use Swag\PayPal\Setting\Settings;
+use Swag\PayPal\Util\Lifecycle\Method\PayPalMethodData;
 use Swag\PayPal\Util\PaymentMethodUtil;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Attribute\Route;
 
 #[Package('checkout')]
-#[Route(defaults: ['_routeScope' => ['store-api']])]
 class ExpressCategoryRoute extends AbstractCategoryRoute
 {
     /**
@@ -42,14 +41,13 @@ class ExpressCategoryRoute extends AbstractCategoryRoute
         return $this->inner;
     }
 
-    #[Route(path: '/store-api/category/{navigationId}', name: 'store-api.category.detail', methods: ['GET', 'POST'])]
     public function load(string $navigationId, Request $request, SalesChannelContext $context): CategoryRouteResponse
     {
         $response = $this->inner->load($navigationId, $request, $context);
 
         $route = $request->attributes->get('_route');
 
-        if (!\is_string($route) || empty($route)) {
+        if (!\is_string($route) || $route === '') {
             return $response;
         }
 
@@ -82,7 +80,7 @@ class ExpressCategoryRoute extends AbstractCategoryRoute
 
     private function checkSettings(SalesChannelContext $context): bool
     {
-        if ($this->paymentMethodUtil->isPaypalPaymentMethodInSalesChannel($context) === false) {
+        if ($this->paymentMethodUtil->isPaymentMethodActive($context, [PayPalMethodData::class]) === false) {
             return false;
         }
 

@@ -1,0 +1,52 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema",
+    "title": "Pickware AI decide-agent-operating-profile-change payload",
+    "description": "POST request payload for api route _action/pickware-ai/decide-agent-operating-profile-change",
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["agentId", "change", "draftRevision", "decision"],
+    "properties": {
+        "agentId": {
+            "description": "A UUID in HEX format",
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+        },
+        "change": {
+            "oneOf": [
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["type", "pickwareAgentRunId"],
+                    "properties": {
+                        "type": { "const": "proposal" },
+                        "pickwareAgentRunId": {
+                            "description": "A lowercase UUID with dashes",
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                        }
+                    }
+                },
+                {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["type", "chatSessionId"],
+                    "properties": {
+                        "type": { "const": "chatDraft" },
+                        "chatSessionId": {
+                            "description": "A lowercase UUID with dashes",
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                        }
+                    }
+                }
+            ]
+        },
+        "draftRevision": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "decision": {
+            "enum": ["apply", "decline", "defer", "discard"]
+        }
+    }
+}

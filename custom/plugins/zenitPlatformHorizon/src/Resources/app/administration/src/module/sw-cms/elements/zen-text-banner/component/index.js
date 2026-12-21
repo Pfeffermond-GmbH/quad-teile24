@@ -9,8 +9,11 @@ Component.register('sw-cms-el-zen-text-banner', {
 
     emits: ['element-update'],
 
+    inject: ['feature'],
+
     mixins: [
-        Mixin.getByName('cms-element')
+        Mixin.getByName('cms-element'),
+        Mixin.getByName('zen-cms-shadow'),
     ],
 
     data() {
@@ -158,7 +161,7 @@ Component.register('sw-cms-el-zen-text-banner', {
         },
 
         mediaUrl() {
-            const staticFallBackImage = this.assetFilter('zenitplatformhorizon/administration/static/img/cms/preview_four_large.webp');
+            const staticFallBackImage = this.assetFilter('zenitplatformhorizon/administration/static/img/cms/preview-large-4.webp');
             const elemData = this.element.data.media;
             const elemConfig = this.element.config.media;
 

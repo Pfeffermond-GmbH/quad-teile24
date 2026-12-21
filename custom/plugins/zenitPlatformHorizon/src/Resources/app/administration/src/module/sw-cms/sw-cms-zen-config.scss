@@ -5,24 +5,29 @@
 }
 
 .sw-cms-zen-settings-group {
-    $sw-field--switch-color-border: $color-gray-300;
+    $sw-field--switch-color-border: var(--color-border-primary-default, $color-gray-300);
 
     p {
         margin-bottom: 10px;
     }
 
-    > .mt-switch {
-        &:has( ~ div) {
+    > .mt-switch,
+    > .sw-cms-inherit-wrapper:has(> .mt-switch) {
+        &:has( ~ div),
+        &:has( ~ div) > .mt-switch {
             margin-bottom: 0;
         }
 
         & ~ div {
+            // the inherit wrapper is positioned, the box has to be stacked above it to cover the switch border
+            position: relative;
+            z-index: 1;
             padding: 32px 16px 0;
             margin-top: -3px;
-            background: #fff linear-gradient(to top, $color-gray-50 50%, #fff 100%);
+            background: var(--color-background-primary-default, #fff) linear-gradient(to top, var(--color-background-secondary-default, $color-gray-50) 50%, var(--color-background-primary-default, #fff) 100%);
             border-radius: 0 0 4px 4px;
             border: 1px solid $sw-field--switch-color-border;
-            border-top-color: #fff;
+            border-top-color: var(--color-background-primary-default, #fff);
             margin-bottom: var(--scale-size-22);
         }
     }
@@ -72,6 +77,14 @@
         }
     }
 
+    .sw-cms-inherit-wrapper {
+        .sw-dynamic-url-field {
+            .sw-dynamic-url-field_link-category {
+                display: initial;
+            }
+        }
+    }
+
     .sw-dynamic-url-field__link-menu-buttons-button-remove {
         margin-bottom: 1rem;
     }
@@ -80,12 +93,14 @@
 // tree view fix
 .sw-cms-el-config-zen-category-listing {
     .sw-block-field__block {
-        background: #ffffff;
+        background: var(--color-background-primary-default, #ffffff);
     }
 }
 
 // fixes
-[class^='sw-cms-block-zen'] {
+.sw-cms-el-zen-image-slider,
+.sw-cms-el-zen-text-banner,
+.sw-cms-el-zen-search-banner {
     .sw-text-editor {
         .sw-text-editor__content {
             background: transparent;

@@ -1,0 +1,39 @@
+@import "~scss/variables";
+
+.sw-cms-el-preview-zen-hotspot-image {
+    height: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+
+    &__image {
+        position: relative;
+        height: 100%;
+
+        img {
+            display: block;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__spot {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+        transform: translate(-50%, -50%);
+
+        &.is--1 {
+            top: 35%;
+            left: 30%;
+        }
+
+        &.is--2 {
+            top: 60%;
+            left: 62%;
+        }
+    }
+}

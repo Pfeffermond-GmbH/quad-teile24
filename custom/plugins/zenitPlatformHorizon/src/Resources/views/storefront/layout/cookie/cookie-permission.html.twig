@@ -1,13 +1,23 @@
 {% sw_extends '@Storefront/storefront/layout/cookie/cookie-permission.html.twig' %}
 
-{# shopware-block: 09c7e22ae67402a35387d24e573eef68dca98fd2dc9e414d514d66e83de62752@v6.7.0.0-rc2 #}
+{# shopware-block: f4e21136400c39e31a10c446b4f33306bcd26916434acc82daab9c29b7b64ea2@v6.7.10.0 #}
 {% block layout_cookie_permission_inner %}
     {% set acceptAllCookies = config('core.basicInformation.acceptAllCookies') %}
+
+    {# @deprecated tag:v6.8.0 - @zenit ... remove cookiePermissionOptions fallback for older versions #}
+    {% if useDefaultCookieConsent %}
+        {% set cookiePermissionOptions = {
+            autoFocus: true,
+        } %}
+    {% endif %}
+
     {# ... @zenit - added class has-accept-all #}
     <div
         class="cookie-permission-container{% if acceptAllCookies %} has-accept-all{% endif %}"
         data-cookie-permission="true"
+        data-cookie-permission-options="{{ cookiePermissionOptions|json_encode }}"
         role="region"
+        tabindex="-1"
         aria-label="{{ 'cookie.headline'|trans|sw_sanitize }}">
         <div class="container">
             <div class="row align-items-center">
@@ -24,24 +34,24 @@
     <div class="col cookie-permission-content">
         <span>
             {% set privacySnippetKey = 'cookie.messageTextPage' %}
-            {% set cmsPath = 'frontend.cms.page.full' %}
 
             {{ privacySnippetKey|trans({
-                '%url%': path(cmsPath, { id: config('core.basicInformation.privacyPage') })
+                '%url%': zenCmsPageUrlById(config('core.basicInformation.privacyPage'), context)
             })|raw }}
         </span>
 
         {% if theme_config('zen-cookie-banner-legal') %}
             <div class="mt-2">
-                <a href="{{ path(cmsPath, { id: config('core.basicInformation.privacyPage') }) }}">{{ 'general.privacyLink'|trans|raw }}</a> |
-                <a href="{{ path(cmsPath, { id: config('core.basicInformation.imprintPage') }) }}">{{ 'general.imprintLink'|trans|raw }}</a>
+                <a href="{{ zenCmsPageUrlById(config('core.basicInformation.privacyPage'), context) }}">{{ 'general.privacyLink'|trans|raw }}</a> |
+                <a href="{{ zenCmsPageUrlById(config('core.basicInformation.imprintPage'), context) }}">{{ 'general.imprintLink'|trans|raw }}</a>
             </div>
         {% endif %}
     </div>
 {% endblock %}
 
-{# shopware-block: da96fd5027e6f2524eea26012361c1463b92dbdd058dca5190dd1c51521f7c7b@v6.6.6.1 #}
+{# shopware-block: 4c7a0730f264d021a614c4054817e6c99163d8098f20c36ff49de6bc1f81f1a4@v6.7.7.0 #}
 {% block layout_cookie_permission_inner_button %}
+    {# ... @zenit - added '{% if not acceptAllCookies %} col-md-auto{% endif%} col-lg-autos' #}
     <div class="col-12{% if not acceptAllCookies %} col-md-auto{% endif%} col-lg-auto d-flex justify-content-center flex-wrap cookie-permission-actions pe-2">
         {{ sw_block('layout_cookie_permission_inner_button_deny') }}
 

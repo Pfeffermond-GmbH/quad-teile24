@@ -13,9 +13,9 @@ namespace Pickware\ValidationBundle;
 
 use Exception;
 use JsonException;
-use Pickware\ApiErrorHandlingBundle\JsonApiErrorTranslating\LocalizableJsonApiError;
 use Pickware\HttpUtils\JsonApi\JsonApiError;
 use Pickware\HttpUtils\JsonApi\JsonApiErrorSerializable;
+use Pickware\HttpUtils\JsonApi\LocalizableJsonApiError;
 use Throwable;
 
 class JsonValidatorException extends Exception implements JsonApiErrorSerializable

@@ -1,0 +1,8 @@
+id: e6aec7398e484822811c431dd2a8b815
+version_upgrade: patch
+message:
+  de: Fehlermeldungen der DHL Parcel API werden jetzt auch angezeigt, wenn DHL die Fehlerbeschreibung verschachtelt in einem `status`-Objekt zurückgibt (z. B. bei ungültigen Druckeinstellungen), statt nur eine allgemeine Fehlermeldung anzuzeigen.
+  en: Error messages from the DHL Parcel API are now shown even when DHL nests the error detail inside a `status` object (e.g. for invalid print settings errors), instead of only showing a generic error message.
+modules:
+  - shipping-labels
+  - dhl

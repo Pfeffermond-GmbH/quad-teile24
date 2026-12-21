@@ -39,7 +39,7 @@ class ShipmentBlueprintApiLayer implements ApiLayer
         // If the content cannot be decoded, we want the client to receive the unmodified content as it might
         // contain an expected error. Throwing an error here would obfuscate the original content.
         try {
-            $content = Json::decodeToArray($response->getContent());
+            $content = Json::decodeToArray((string) $response->getContent());
         } catch (JsonException $exception) {
             return;
         }
@@ -51,6 +51,10 @@ class ShipmentBlueprintApiLayer implements ApiLayer
         $response->setContent(Json::stringify($content));
     }
 
+    /**
+     * @param array<string, mixed> $shipmentBlueprint
+     * @return array<string, mixed>
+     */
     private function transformShipmentBlueprint(array $shipmentBlueprint): array
     {
         $shipmentBlueprint['parcels'] = array_map(

@@ -86,26 +86,35 @@ Component.register('sw-cms-el-zen-features', {
             return styles;
         },
 
-        features() {
-            let text = [
-                this.element.config.feature1.value ? this.element.config.feature1.value : null,
-                this.element.config.feature2.value ? this.element.config.feature2.value : null,
-                this.element.config.feature3.value ? this.element.config.feature3.value : null,
-                this.element.config.feature4.value ? this.element.config.feature4.value : null,
-            ];
+        featureCount() {
+            return parseInt(this.element.config.count.value, 10) || 4;
+        },
 
-            return text.filter(n => n);
+        // text and icon are collected in one pass so both lists stay index aligned
+        filledFeatures() {
+            const features = [];
+
+            for (let index = 1; index <= this.featureCount; index += 1) {
+                const text = this.element.config[`feature${index}`];
+
+                if (!text || !text.value) {
+                    continue;
+                }
+
+                const icon = this.element.config[`feature${index}Icon`];
+
+                features.push({ text: text.value, icon: icon ? icon.value : 'none' });
+            }
+
+            return features;
+        },
+
+        features() {
+            return this.filledFeatures.map(feature => feature.text);
         },
 
         icons() {
-            let icons = [
-                (this.element.config.feature1.value && this.element.config.feature1Icon.value) ? this.element.config.feature1Icon.value : null,
-                (this.element.config.feature2.value && this.element.config.feature2Icon.value) ? this.element.config.feature2Icon.value : null,
-                (this.element.config.feature3.value && this.element.config.feature3Icon.value) ? this.element.config.feature3Icon.value : null,
-                (this.element.config.feature4.value && this.element.config.feature4Icon.value) ? this.element.config.feature4Icon.value : null,
-            ];
-
-            return icons.filter(n => n);
+            return this.filledFeatures.map(feature => feature.icon);
         }
     },
 

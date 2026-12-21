@@ -34,7 +34,7 @@ class StateMachineInstaller
 
     public function ensureStateMachine(StateMachine $stateMachine, Context $context): void
     {
-        /** @var StateMachineEntity|null $existingNumberRange */
+        /** @var StateMachineEntity|null $existingStateMachine */
         $existingStateMachine = $this->entityManager->findOneBy(
             StateMachineDefinition::class,
             ['technicalName' => $stateMachine->getTechnicalName()],
@@ -73,6 +73,7 @@ class StateMachineInstaller
         }
 
         // Install state transitions _after_ all states have been created
+        /** @var array<string, StateMachineStateEntity> $stateMachineStates */
         $stateMachineStates = $this->entityManager->findBy(
             StateMachineStateDefinition::class,
             ['stateMachineId' => $stateMachineId],
@@ -208,6 +209,7 @@ class StateMachineInstaller
         string $stateMachineId,
         Context $context,
     ): string {
+        /** @var StateMachineStateEntity|null $existingStateMachineState */
         $existingStateMachineState = $this->entityManager->findOneBy(
             StateMachineStateDefinition::class,
             [
@@ -240,6 +242,7 @@ class StateMachineInstaller
         string $actionName,
         Context $context,
     ): void {
+        /** @var StateMachineTransitionEntity|null $existingTransition */
         $existingTransition = $this->entityManager->findOneBy(
             StateMachineTransitionDefinition::class,
             [

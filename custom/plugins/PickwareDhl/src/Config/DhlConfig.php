@@ -11,11 +11,14 @@ declare(strict_types=1);
 
 namespace Pickware\PickwareDhl\Config;
 
+use InvalidArgumentException;
 use Pickware\PickwareDhl\Api\DhlApiClientConfig;
 use Pickware\PickwareDhl\Api\DhlBankTransferData;
 use Pickware\PickwareDhl\Api\DhlBillingInformation;
 use Pickware\PickwareDhl\Api\DhlParcelDeSubSystem;
+use Pickware\PickwareDhl\Api\DhlPrintFormat;
 use Pickware\PickwareDhl\Api\DhlProduct;
+use Pickware\ShippingBundle\CarrierConfiguration\Description\TranslatedText;
 use Pickware\ShippingBundle\Config\ConfigDecoratorTrait;
 use Pickware\ShippingBundle\Shipment\Country;
 use Symfony\Component\DependencyInjection\Attribute\Exclude;
@@ -102,8 +105,9 @@ class DhlConfig
         }
 
         $this->config->assertNotEmpty('bankTransferDataIban');
-        $this->config->assertNotEmpty('bankTransferDataBankName');
         $this->config->assertNotEmpty('bankTransferDataAccountOwnerName');
+        // DHL rejects cash on delivery without the first line of the purpose of use.
+        $this->config->assertNotEmpty('bankTransferDataNote1');
 
         return new DhlBankTransferData($bankTransferDataConfig);
     }
@@ -135,15 +139,31 @@ class DhlConfig
         return $this->config['customerNumber'];
     }
 
-    public function getReturnReceiverId(Country $country): string
+    public function getReturnReceiverId(Country $country, TranslatedText $countryName): string
     {
-        if (!in_array($country->getIso3Code(), self::SUPPORTED_RETURN_RECEIVER_COUNTRY_CODES)) {
-            throw DhlConfigException::unsupportedReturnReceiver($country->getIso3Code());
+        try {
+            $iso3Code = $country->getIso3Code();
+        } catch (InvalidArgumentException) {
+            throw DhlConfigException::unknownReturnShipmentSenderCountry();
         }
 
-        $key = 'returnReceiver' . ucfirst($country->getIso2Code());
+        if (!in_array($iso3Code, self::SUPPORTED_RETURN_RECEIVER_COUNTRY_CODES)) {
+            throw DhlConfigException::unsupportedReturnReceiver($countryName);
+        }
+
+        $key = 'returnReceiver' . ucfirst((new Country($iso3Code))->getIso2Code());
         $this->config->assertNotEmpty($key);
 
         return $this->config[$key];
+    }
+
+    public function getLabelPrintFormat(): ?DhlPrintFormat
+    {
+        return DhlPrintFormat::tryFrom($this->config['labelPrintFormat'] ?? '');
+    }
+
+    public function isBetaFeaturesEnabled(): bool
+    {
+        return $this->config['enableBetaFeatures'] ?? false;
     }
 }

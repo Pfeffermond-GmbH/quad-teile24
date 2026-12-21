@@ -1,0 +1,26 @@
+{# ... @zenit - do not use sw_icon in a {% set %} directly because this breaks the icon cache #}
+{% block zen_layout_footer_collapse %}
+    {% if zenFooterCollapsePlusMinus %}
+        {% sw_icon 'plus' style {
+            class: 'footer-plus',
+            size: 'sm',
+        } %}
+    {% else %}
+        {% sw_icon 'arrow-head-down' style {
+            class: 'footer-plus',
+            size: 'sm',
+        } %}
+    {% endif %}
+
+    {% if zenFooterCollapsePlusMinus %}
+        {% sw_icon 'minus' style {
+            class: 'footer-minus',
+            size: 'sm',
+        } %}
+    {% else %}
+        {% sw_icon 'arrow-head-up' style {
+            class: 'footer-minus',
+            size: 'sm',
+        } %}
+    {% endif %}
+{% endblock %}

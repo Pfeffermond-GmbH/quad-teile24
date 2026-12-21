@@ -1,0 +1,24 @@
+{% block sw_cms_zen_shadow_settings %}
+    <div class="sw-cms-zen-shadow-settings">
+        <h3 class="has-border-top">{{ $t('zen-cms.component.shadowSettings.headline') }}</h3>
+
+        <sw-cms-zen-inherit-wrapper
+            field="shadow"
+            :element="element"
+            :label="$t('zen-cms.component.shadowSettings.label')"
+        >
+            <template #default="inheritSlotProps">
+                <mt-select
+                    v-model="element.config.shadow.value"
+                    :label="inheritSlotProps && inheritSlotProps.hasSwCmsInheritWrapper
+                        ? null
+                        : $t('zen-cms.component.shadowSettings.label')"
+                    :options="shadowOptions"
+                    hideClearableButton
+                    :disabled="inheritSlotProps && inheritSlotProps.isInherited"
+                    @update:model-value="onChange"
+                />
+            </template>
+        </sw-cms-zen-inherit-wrapper>
+    </div>
+{% endblock %}

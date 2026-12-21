@@ -1,0 +1,60 @@
+{% block sw_cms_zen_grid_toolbar %}
+    <div
+        class="sw-cms-zen-grid-toolbar"
+        :class="{ 'is--editing': editing }"
+    >
+        <mt-button
+            v-if="!editing"
+            class="sw-cms-zen-grid-toolbar__tool"
+            size="x-small"
+            variant="secondary"
+            @click="$emit('edit')"
+        >
+            <template #iconFront>
+                <mt-icon
+                    name="regular-layout"
+                    size="12px"
+                    aria-hidden="true"
+                />
+            </template>
+
+            {{ $t('sw-cms.zenGrid.editGrid') }}
+        </mt-button>
+
+        <template v-else>
+            <mt-button
+                class="sw-cms-zen-grid-toolbar__tool"
+                size="x-small"
+                variant="primary"
+                @click="$emit('done')"
+            >
+                <template #iconFront>
+                    <mt-icon
+                        name="regular-checkmark-xs"
+                        size="12px"
+                        aria-hidden="true"
+                    />
+                </template>
+
+                {{ $t('sw-cms.zenGrid.done') }}
+            </mt-button>
+
+            <mt-button
+                class="sw-cms-zen-grid-toolbar__tool"
+                size="x-small"
+                variant="secondary"
+                @click="$emit('presets')"
+            >
+                <template #iconFront>
+                    <mt-icon
+                        name="regular-dashboard"
+                        size="12px"
+                        aria-hidden="true"
+                    />
+                </template>
+
+                {{ $t('sw-cms.zenGrid.choosePreset') }}
+            </mt-button>
+        </template>
+    </div>
+{% endblock %}

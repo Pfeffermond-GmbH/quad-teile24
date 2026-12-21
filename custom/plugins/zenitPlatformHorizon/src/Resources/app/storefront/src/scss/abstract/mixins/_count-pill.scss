@@ -1,0 +1,19 @@
+$zen-count-pill-size: 26px;
+
+@mixin zen-count-pill($background: null, $color: null, $size: $zen-count-pill-size) {
+    $surface: if(is-transparent($zen-container-bg), $body-bg, $zen-container-bg);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    --#{$prefix}badge-padding-x: #{$size * .3};
+    --#{$prefix}badge-padding-y: 0;
+    font-size: #{$size * .5};
+    --#{$prefix}badge-font-weight: #{$badge-font-weight};
+    box-sizing: border-box;
+    min-width: $size;
+    height: $size;
+    line-height: 1;
+    color: $color or darken($surface, 5%);
+    background-color: $background or color-contrast($surface, $sw-text-color, $zen-light-text-color);
+}

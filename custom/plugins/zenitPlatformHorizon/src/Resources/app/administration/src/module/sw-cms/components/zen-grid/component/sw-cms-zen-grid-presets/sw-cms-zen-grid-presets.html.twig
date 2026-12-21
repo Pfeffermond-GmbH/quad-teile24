@@ -1,0 +1,107 @@
+{% block sw_cms_zen_grid_presets %}
+    <div
+        class="sw-cms-zen-grid-presets"
+        @keydown.esc.stop="$emit('cancel')"
+    >
+        {% block sw_cms_zen_grid_presets_header %}
+            <div class="sw-cms-zen-grid-presets__header">
+                <span
+                    :id="titleId"
+                    class="sw-cms-zen-grid-presets__title"
+                >
+                    {{ $t('sw-cms.zenGrid.choosePreset') }}
+                </span>
+
+                <mt-button
+                    class="sw-cms-zen-grid-presets__cancel"
+                    size="x-small"
+                    variant="secondary"
+                    @click="$emit('cancel')"
+                >
+                    {{ $t('global.default.cancel') }}
+                </mt-button>
+            </div>
+        {% endblock %}
+
+        {% block sw_cms_zen_grid_presets_list %}
+            <ul
+                class="sw-cms-zen-grid-presets__list"
+                :aria-labelledby="titleId"
+            >
+                {# ... @zenit - keep the current rows and edit them #}
+                <li class="sw-cms-zen-grid-presets__item">
+                    <button
+                        type="button"
+                        class="sw-cms-zen-grid-presets__preset is--custom"
+                        @click="$emit('custom')"
+                    >
+                        <span
+                            class="sw-cms-zen-grid-presets__sketch"
+                            aria-hidden="true"
+                        >
+                            <mt-icon
+                                name="regular-plus-circle"
+                                size="24px"
+                            />
+                        </span>
+
+                        <span class="sw-cms-zen-grid-presets__label">
+                            {{ $t('sw-cms.zenGrid.customPreset') }}
+                        </span>
+                    </button>
+                </li>
+
+                <li
+                    v-for="preset in presets"
+                    :key="preset.name"
+                    class="sw-cms-zen-grid-presets__item"
+                >
+                    <button
+                        type="button"
+                        class="sw-cms-zen-grid-presets__preset"
+                        @click="$emit('select', preset)"
+                    >
+                        {# ... @zenit - sketch of the desktop widths, like the previews of the grid blocks #}
+                        <span
+                            class="sw-cms-zen-grid-presets__sketch"
+                            aria-hidden="true"
+                        >
+                            <span
+                                v-for="(row, rowIndex) in preset.rows"
+                                :key="rowIndex"
+                                class="sw-cms-zen-grid-presets__sketch-row"
+                            >
+                                <span
+                                    v-for="(column, columnIndex) in row.columns"
+                                    :key="columnIndex"
+                                    class="sw-cms-zen-grid-presets__sketch-column"
+                                    :class="{ 'is--nested': isNestedColumn(column) }"
+                                    :style="getColumnStyle(column)"
+                                >
+                                    <template v-if="isNestedColumn(column)">
+                                        <span
+                                            v-for="(nestedRow, nestedRowIndex) in column.rows"
+                                            :key="nestedRowIndex"
+                                            class="sw-cms-zen-grid-presets__sketch-row"
+                                        >
+                                            <span
+                                                v-for="(nestedColumn, nestedColumnIndex) in nestedRow.columns"
+                                                :key="nestedColumnIndex"
+                                                class="sw-cms-zen-grid-presets__sketch-column"
+                                                :style="getColumnStyle(nestedColumn)"
+                                            ></span>
+                                        </span>
+                                    </template>
+                                </span>
+                            </span>
+                        </span>
+
+                        <span class="sw-cms-zen-grid-presets__label">
+                            {{ $t(preset.label) }}
+                        </span>
+                    </button>
+                </li>
+            </ul>
+        {% endblock %}
+    </div>
+{% endblock %}

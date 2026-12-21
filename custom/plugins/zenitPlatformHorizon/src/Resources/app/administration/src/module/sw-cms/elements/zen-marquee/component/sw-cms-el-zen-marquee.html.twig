@@ -1,0 +1,99 @@
+{% block sw_cms_element_zen_marquee %}
+    <div
+            class="sw-cms-el-zen-marquee"
+            :class="elemClasses"
+            :style="elemStyles"
+    >
+        {% block sw_cms_element_zen_marquee_placeholder %}
+            <div
+                    v-if="items.length === 0"
+                    class="sw-cms-el-zen-marquee__placeholder"
+            >
+                {{ $t('sw-cms.elements.zenMarquee.preview.placeholder') }}
+            </div>
+        {% endblock %}
+
+        <template v-else>
+            {% block sw_cms_element_zen_marquee_front %}
+                <div
+                    class="sw-cms-el-zen-marquee__band is-front"
+                    :style="frontBandStyles"
+                >
+                    <div class="sw-cms-el-zen-marquee__mask">
+                        <div class="sw-cms-el-zen-marquee__track">
+                            <div
+                                    v-for="copy in groupCopies"
+                                    :key="'front-' + copy"
+                                    ref="frontGroup"
+                                    class="sw-cms-el-zen-marquee__group"
+                            >
+                                <template
+                                        v-for="(marqueeItem, index) in items"
+                                        :key="index"
+                                >
+                                    <span class="sw-cms-el-zen-marquee__item">
+                                        <span
+                                                v-if="marqueeItem.icon && marqueeItem.icon !== 'none'"
+                                                class="sw-cms-el-zen-marquee__icon"
+                                                v-html="getIconSVG(marqueeItem.icon)"
+                                        ></span>
+                                        <span
+                                                class="sw-cms-el-zen-marquee__text"
+                                                v-html="$sanitize(marqueeItem.text)"
+                                        ></span>
+                                    </span>
+
+                                    <span
+                                            v-if="separator"
+                                            class="sw-cms-el-zen-marquee__separator"
+                                    >{{ separator }}</span>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_marquee_back %}
+                <div
+                        v-if="hasBackBand"
+                        class="sw-cms-el-zen-marquee__band is-back"
+                        :style="backBandStyles"
+                >
+                    <div class="sw-cms-el-zen-marquee__mask">
+                        <div class="sw-cms-el-zen-marquee__track">
+                            <div
+                                    v-for="copy in groupCopies"
+                                    :key="'back-' + copy"
+                                    ref="backGroup"
+                                    class="sw-cms-el-zen-marquee__group"
+                            >
+                                <template
+                                        v-for="(marqueeItem, index) in items"
+                                        :key="index"
+                                >
+                                    <span class="sw-cms-el-zen-marquee__item">
+                                        <span
+                                                v-if="marqueeItem.icon && marqueeItem.icon !== 'none'"
+                                                class="sw-cms-el-zen-marquee__icon"
+                                                v-html="getIconSVG(marqueeItem.icon)"
+                                        ></span>
+                                        <span
+                                                class="sw-cms-el-zen-marquee__text"
+                                                v-html="$sanitize(marqueeItem.text)"
+                                        ></span>
+                                    </span>
+
+                                    <span
+                                            v-if="separator"
+                                            class="sw-cms-el-zen-marquee__separator"
+                                    >{{ separator }}</span>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endblock %}
+        </template>
+    </div>
+{% endblock %}

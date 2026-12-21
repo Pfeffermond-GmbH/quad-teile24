@@ -40,17 +40,24 @@ export default class ZenOffCanvasAddByNumber extends window.PluginBaseClass {
 
             this._callback = () => {
                 fetch(url, {
-                    header: { 'X-Requested-With': 'XMLHttpRequest' },
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
                 })
-                    .then(response => response.text())
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Request failed with status ${response.status}`);
+                        }
+                        return response.text();
+                    })
                     .then(response => {
                         instance._updateOffCanvasContent(response);
-                        instance._registerEvents();
+                        this._updateCart();
+                    })
+                    .catch(() => {
+                        ElementLoadingIndicatorUtil.remove(form.closest(selector));
                     });
             };
 
             instance._fireRequest(form, selector, this._callback);
-            this._updateCart();
         });
     }
 
@@ -61,13 +68,21 @@ export default class ZenOffCanvasAddByNumber extends window.PluginBaseClass {
      */
     _updateCart() {
         fetch(window.router['frontend.checkout.info'], {
-            header: { 'X-Requested-With': 'XMLHttpRequest' },
+            headers: { 'X-Requested-With': 'XMLHttpRequest' },
         })
-            .then(response => response.text())
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Request failed with status ${response.status}`);
+                }
+                return response.text();
+            })
             .then(response => {
                 if (this.headerCartButton) {
                     this.headerCartButton.innerHTML = response;
                 }
+            })
+            .catch(() => {
+                // cart info update failed – keep existing header markup
             });
     }
 

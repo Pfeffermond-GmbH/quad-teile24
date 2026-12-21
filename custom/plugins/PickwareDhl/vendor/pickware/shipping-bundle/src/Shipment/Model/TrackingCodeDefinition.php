@@ -11,6 +11,8 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Shipment\Model;
 
+use Pickware\BusinessDomainBundle\BusinessDomain;
+use Pickware\BusinessDomainBundle\Domain;
 use Pickware\DalBundle\Field\PhpEnumField;
 use Pickware\DocumentBundle\Document\Model\DocumentDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
@@ -25,6 +27,10 @@ use Shopware\Core\Framework\DataAbstractionLayer\Field\ManyToOneAssociationField
 use Shopware\Core\Framework\DataAbstractionLayer\Field\StringField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 
+/**
+ * @extends EntityDefinition<TrackingCodeEntity>
+ */
+#[BusinessDomain(Domain::Shipping)]
 class TrackingCodeDefinition extends EntityDefinition
 {
     public const ENTITY_NAME = 'pickware_shipping_tracking_code';

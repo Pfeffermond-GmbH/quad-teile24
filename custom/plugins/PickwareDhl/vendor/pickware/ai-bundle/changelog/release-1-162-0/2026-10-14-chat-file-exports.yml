@@ -1,0 +1,12 @@
+id: 3b843f2e80474b3b97492010bd4395a9
+version_upgrade: minor
+title:
+  de: CSV-Exporte aus dem Pickware AI Chat
+  en: CSV exports from the Pickware AI chat
+message:
+  de: Exporte, die im Pickware AI Chat angefordert werden, stehen als CSV-Datei zum Herunterladen bereit, auch bei großen Listen.
+  en: Exports requested in the Pickware AI chat are available as a CSV file to download, even for large lists.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/pickware-ai/issues/596

@@ -11,17 +11,25 @@ declare(strict_types=1);
 
 namespace Pickware\ShopwareExtensionsBundle\StateTransitioning;
 
+use Pickware\ShopwareExtensionsBundle\Context\ContextAwareInterface;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\MessageQueue\AsyncMessageInterface;
 
-class StateTransitionEventDispatchingMessage implements AsyncMessageInterface
+class StateTransitionEventDispatchingMessage implements AsyncMessageInterface, ContextAwareInterface
 {
+    /**
+     * @param TransitionDefinition<Entity> $transitionDefinition
+     */
     public function __construct(
         private readonly TransitionDefinition $transitionDefinition,
         private readonly string $entityId,
         private readonly Context $context,
     ) {}
 
+    /**
+     * @return TransitionDefinition<Entity>
+     */
     public function getTransitionDefinition(): TransitionDefinition
     {
         return $this->transitionDefinition;

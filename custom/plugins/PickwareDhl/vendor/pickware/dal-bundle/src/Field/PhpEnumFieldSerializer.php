@@ -14,20 +14,17 @@ namespace Pickware\DalBundle\Field;
 use Generator;
 use Shopware\Core\Framework\DataAbstractionLayer\DataAbstractionLayerException as ShopwareDataAbstractionLayerException;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Field;
-use Shopware\Core\Framework\DataAbstractionLayer\FieldSerializer\FieldSerializerInterface;
+use Shopware\Core\Framework\DataAbstractionLayer\FieldSerializer\AbstractFieldSerializer;
 use Shopware\Core\Framework\DataAbstractionLayer\Write\DataStack\KeyValuePair;
 use Shopware\Core\Framework\DataAbstractionLayer\Write\EntityExistence;
 use Shopware\Core\Framework\DataAbstractionLayer\Write\WriteParameterBag;
 use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
+use Symfony\Component\Validator\Constraints\Choice;
+use Symfony\Component\Validator\Constraints\NotNull;
 
 #[AutoconfigureTag('shopware.field_serializer')]
-class PhpEnumFieldSerializer implements FieldSerializerInterface
+class PhpEnumFieldSerializer extends AbstractFieldSerializer
 {
-    public function normalize(Field $field, array $data, WriteParameterBag $parameters): array
-    {
-        return $data;
-    }
-
     public function encode(
         Field $field,
         EntityExistence $existence,
@@ -39,11 +36,15 @@ class PhpEnumFieldSerializer implements FieldSerializerInterface
         }
 
         $value = $data->getValue();
-        if (!is_a($data->getValue(), $field->getEnumName()) && $data->getValue() !== null) {
-            $value = $this->decode($field, $data->getValue());
+        if (is_a($value, $field->getEnumName())) {
+            yield $field->getStorageName() => $value->value;
+
+            return;
         }
 
-        yield $field->getStorageName() => $value->value;
+        $this->validateIfNeeded($field, $existence, $data, $parameters);
+
+        yield $field->getStorageName() => $value === null ? null : ($field->getEnumName())::from($value)->value;
     }
 
     public function decode(Field $field, mixed $value): mixed
@@ -52,6 +53,26 @@ class PhpEnumFieldSerializer implements FieldSerializerInterface
             throw ShopwareDataAbstractionLayerException::invalidSerializerField(PhpEnumField::class, $field);
         }
 
+        if ($value === null) {
+            return null;
+        }
+
         return ($field->getEnumName())::from($value);
+    }
+
+    protected function getConstraints(Field $field): array
+    {
+        if (!$field instanceof PhpEnumField) {
+            throw ShopwareDataAbstractionLayerException::invalidSerializerField(PhpEnumField::class, $field);
+        }
+
+        return [
+            new NotNull(),
+            new Choice([
+                'multiple' => false,
+                'choices' => array_column(($field->getEnumName())::cases(), 'value'),
+                'message' => 'The value {{ value }} is not a valid choice. Allowed values are {{ choices }}.',
+            ]),
+        ];
     }
 }

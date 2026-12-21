@@ -1,5 +1,5 @@
-import template from './sw-cms-block-preview-zen-category-navigation.html.twig';
-import './sw-cms-block-preview-zen-category-navigation.scss';
+import template from './sw-cms-preview-zen-category-navigation.html.twig';
+import './sw-cms-preview-zen-category-navigation.scss';
 
 const {Component} = Shopware;
 

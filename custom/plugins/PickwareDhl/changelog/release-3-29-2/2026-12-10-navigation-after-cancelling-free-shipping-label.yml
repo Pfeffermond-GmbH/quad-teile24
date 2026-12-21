@@ -1,0 +1,10 @@
+id: 4bbab11b73294f14a0d286b1833ba827
+version_upgrade: patch
+message:
+  de: Nach dem Abbrechen eines freien Versandetiketts in der Versandetiketten-Übersicht funktioniert die Navigation in der Administration wieder.
+  en: After cancelling a free shipping label in the shipping label overview, navigation in the Administration works again.
+modules:
+  - shipping-labels
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/20725
+origin: shipping-bundle 3.248.1

@@ -3,7 +3,8 @@
         "elements": {
             "zenFooterNavigation": {
                 "label": "Footer-Navigation",
-                "title": "Footer-Navigation"
+                "title": "Footer-Navigation",
+                "configInfo": "Die Daten für dieses Element werden automatisch über die Kategoriezuweisungen befüllt. Der Inhalt zeigt nur eine ungefähre Vorschau."
             }
         }
     }

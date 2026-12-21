@@ -1,0 +1,40 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-marquee {
+    position: relative;
+    // keeps the band z-indexes inside the tile, otherwise the front band paints
+    // over the absolutely positioned favourite button of the cms sidebar
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 20px 0;
+    overflow: hidden;
+
+    &__band {
+        display: flex;
+        gap: 12px;
+        padding: 6px 0;
+        white-space: nowrap;
+        font-size: $font-size-xs;
+        font-weight: bold;
+        text-transform: uppercase;
+
+        &.is-front {
+            z-index: 1;
+            background-color: #faff66;
+            color: $color-gray-900;
+            transform: rotate(-4deg);
+        }
+
+        &.is-back {
+            z-index: 0;
+            margin-bottom: -6px;
+            background-color: var(--color-background-tertiary-default, $color-gray-100);
+            color: var(--color-text-tertiary-default, $color-gray-400);
+            transform: rotate(3deg);
+        }
+    }
+}

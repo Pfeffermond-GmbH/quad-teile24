@@ -70,10 +70,6 @@ Shopware.Service('cmsService').registerCmsElement({
             source: 'static',
             value: 4,
         },
-        slider: {
-            source: 'static',
-            value: true,
-        },
         sliderXS: {
             source: 'static',
             value: true,
@@ -349,6 +345,10 @@ Shopware.Service('cmsService').registerCmsElement({
         customClasses: {
             source: 'static',
             value: null,
+        },
+        shadow: {
+            source: 'static',
+            value: 'none',
         },
         imageHover: {
             source: 'static',

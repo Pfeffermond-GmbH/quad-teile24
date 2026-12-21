@@ -22,6 +22,9 @@ class AddressConfiguration implements JsonSerializable
         private readonly Address $importerOfRecordsAddress = new Address(),
     ) {}
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
         return new self(
@@ -52,6 +55,9 @@ class AddressConfiguration implements JsonSerializable
         return $this->useImporterOfRecordsAddress;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         return [

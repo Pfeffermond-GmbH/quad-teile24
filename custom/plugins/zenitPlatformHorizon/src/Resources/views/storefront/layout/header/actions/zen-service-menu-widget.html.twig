@@ -1,8 +1,12 @@
 {% block layout_header_actions_service_menu_widget %}
     {% set serviceNavigation = context.context.extensions['zenitPlatformHorizon'].serviceNavigation ?? context.context.extensions['horizonServiceNavigation'] %}
 
-    {% if serviceNavigation.children is not empty %}
-        {% if position is empty %}
+    {# ... @zenit - in cloud the app scripts provide the categories in serviceNavigation.children #}
+    {% set serviceNavigationItems = serviceNavigation.children is defined ? serviceNavigation.children : serviceNavigation %}
+    {% set hasServiceNav = serviceNavigationItems is not empty and showServiceNavigation %}
+
+    {% if hasServiceNav %}
+        {% if position not in  ['top-bar', 'top-bar-offcanvas', 'header-actions', 'navigation-offcanvas'] %}
             {% set position = 'top-bar' %}
         {% endif %}
 
@@ -14,7 +18,7 @@
                     {% if position in ['top-bar', 'header-actions'] %}
                         <button class="btn dropdown-toggle top-bar-nav-btn"
                                 type="button"
-                                id="serviceMenuDropdown-{{ position }}"
+                                id="service-menu-dropdown-{{ position }}"
                                 data-bs-toggle="dropdown"
                                 aria-haspopup="true"
                                 aria-expanded="false"
@@ -31,10 +35,10 @@
                             {% if position in positions %}
                                 aria-label="{{ 'zentheme.header.serviceNavigationAriaLabel'|trans|sw_sanitize }}"
                             {% else %}
-                                aria-labelledby="serviceMenuDropdown-{{ position }}"
+                                aria-labelledby="service-menu-dropdown-{{ position }}"
                             {% endif %}
                         >
-                            {% for category in serviceNavigation.children %}
+                            {% for category in serviceNavigationItems %}
                                 {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'category.seoUrl' and 'category.shouldOpenInNewTab' #}
                                 {% set categoryUrl = category.seoUrl is defined and category.seoUrl ? category.seoUrl : category_url(category) %}
                                 {% set openInNewTab = category.shouldOpenInNewTab is defined ? category.shouldOpenInNewTab : category_linknewtab(category) %}
@@ -42,9 +46,9 @@
                                 <li class="{{- prefix -}}-list-item">
                                     <a class="{{- prefix -}}-link dropdown-item"
                                        href="{{ categoryUrl }}"
-                                       {% if openInNewTab %}
-                                           target="_blank"
-                                       {% endif %}
+                                            {% if openInNewTab %}
+                                                target="_blank"
+                                            {% endif %}
                                        title="{{ category.translated.name }}">
                                         {{ category.translated.name }}
                                     </a>

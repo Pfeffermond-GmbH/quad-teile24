@@ -1,0 +1,211 @@
+/*
+Brand slider
+==============================================
+Styles for the brand slider cms element,
+based on "base-slider" component and "tiny-slider" (https://github.com/ganlanyuan/tiny-slider)
+*/
+
+.brand-slider {
+    // the gutter around the slider keeps the tiles (border, shadow) from being cut off
+    margin: calc(var(--#{$prefix}gutter-x) * -1);
+    padding: var(--#{$prefix}gutter-x);
+
+    // items per viewport, as slider or as grid
+    $viewports: xs, sm, md, lg, xl, xxl;
+    @each $viewport in $viewports {
+        @include media-breakpoint-only($viewport) {
+            .brand-slider-item {
+                width: calc(100% / var(--#{$zen-prefix}slider-items-#{$viewport}));
+            }
+
+            &.has-slider-#{$viewport} .brand-slider-container {
+                flex-wrap: nowrap; // improves loading
+            }
+        }
+    }
+
+    &.js-slider-initialized {
+        .brand-slider-container {
+            margin-inline: 0;
+        }
+
+        .brand-slider-item {
+            padding-inline: 0;
+        }
+
+        .brand-slider-controls-container {
+            display: block;
+        }
+    }
+
+    .brand-slider-item {
+        display: flex;
+    }
+
+    .brand-slider-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: .5rem;
+        width: 100%;
+        height: 100%;
+        color: inherit;
+        text-decoration: none;
+        transition: opacity .2s ease;
+
+        &.is-link {
+            &:hover {
+                opacity: .75;
+            }
+
+            &:focus-visible {
+                @include focus-visible($sw-text-color, true);
+            }
+        }
+    }
+
+    &.has-tile .brand-slider-box {
+        padding: var(--#{$zen-prefix}cms-brand-tile-padding, 16px);
+        border: var(--#{$zen-prefix}cms-brand-tile-border-width, 1px) solid var(--#{$zen-prefix}cms-brand-tile-border-color, #{$border-color});
+        border-radius: var(--#{$zen-prefix}cms-brand-tile-radius, #{$zen-layout-element-radius * 1px});
+        background: var(--#{$zen-prefix}cms-brand-tile-bg, #{$white});
+    }
+
+    // inactive slides lose their tile, like the product boxes of the product slider
+    &.has-tile .brand-slider-item.tns-item:not(.tns-slide-active) .brand-slider-box {
+        border-color: transparent;
+        background: transparent;
+    }
+
+    // logos of different formats share the same height
+    .brand-slider-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: var(--#{$zen-prefix}cms-brand-logo-height, 60px);
+    }
+
+    .brand-slider-image {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .brand-slider-fallback {
+        overflow-wrap: anywhere;
+        font-weight: $font-weight-semibold;
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    .brand-slider-name {
+        @include font-size($font-size-sm);
+        text-align: center;
+    }
+
+    // the dots are always placed below the slider, the arrows stay centered to the logos
+    &.has-dots-outside {
+        --#{$zen-prefix}cms-brand-dots-space: 2.5rem;
+
+        padding: var(--#{$prefix}gutter-x) var(--#{$prefix}gutter-x) var(--#{$zen-prefix}cms-brand-dots-space);
+        margin-bottom: 0;
+
+        .tns-nav {
+            position: absolute;
+            top: auto;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            flex-direction: row;
+            align-items: center;
+            width: auto;
+            height: var(--#{$zen-prefix}cms-brand-dots-space);
+            margin: 0;
+            transform: none;
+        }
+
+        .brand-slider-controls-prev,
+        .brand-slider-controls-next {
+            top: calc(50% + (var(--#{$prefix}gutter-x) - var(--#{$zen-prefix}cms-brand-dots-space)) / 2);
+        }
+    }
+}
+
+// arrow navigation, positioned like the category listing
+.brand-slider-controls-prev {
+    left: max(.25rem, .25rem + calc(var(--#{$prefix}gutter-x) - (var(--#{$zen-prefix}block-container-padding-left, #{$zen-grid-gutter-single-width}) * .5)));
+
+    &.is-nav-prev-inside {
+        left: max(.25rem, .25rem + var(--#{$prefix}gutter-x));
+    }
+}
+
+.brand-slider-controls-next {
+    right: max(.25rem, .25rem + calc(var(--#{$prefix}gutter-x) - (var(--#{$zen-prefix}block-container-padding-right, #{$zen-grid-gutter-single-width}) * .5)));
+
+    &.is-nav-next-inside {
+        right: max(.25rem, .25rem + var(--#{$prefix}gutter-x));
+    }
+}
+
+.brand-slider-controls-container {
+    display: none;
+
+    .brand-slider-controls-prev,
+    .brand-slider-controls-next {
+        --#{$zen-prefix}slider-controls-shadow-color: #{$zen-brand-slider-controls-bg};
+        --#{$zen-prefix}slider-controls-shadow-hover-color: #{$zen-brand-slider-controls-hover-bg};
+
+        background: $zen-brand-slider-controls-bg;
+
+        @if is-transparent($zen-brand-slider-controls-bg) {
+            &::after {
+                display: none;
+            }
+        }
+
+        .icon {
+            color: $zen-brand-slider-controls-color;
+        }
+
+        &:hover {
+            background: $zen-brand-slider-controls-hover-bg;
+
+            .icon {
+                color: $zen-brand-slider-controls-hover-color;
+            }
+        }
+    }
+}
+
+@if $zen-brand-slider-controls-show-hover == 1 {
+    @include media-breakpoint-up(xl) {
+        .brand-slider {
+            .brand-slider-controls-prev {
+                opacity: 0;
+                visibility: hidden;
+                transform: translate3d(-100%,-50%,0);
+            }
+
+            .brand-slider-controls-next {
+                opacity: 0;
+                visibility: hidden;
+                transform: translate3d(100%,-50%,0);
+            }
+
+            &:hover,
+            &:focus-within {
+                .brand-slider-controls-prev,
+                .brand-slider-controls-next {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translate3d(0,-50%,0);
+                }
+            }
+        }
+    }
+}

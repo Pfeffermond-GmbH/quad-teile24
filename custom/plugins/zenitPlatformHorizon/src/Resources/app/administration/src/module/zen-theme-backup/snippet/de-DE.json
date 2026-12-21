@@ -1,0 +1,61 @@
+{
+    "zen-theme-horizon-backup": {
+        "general": {
+            "menuItem": "Backup",
+            "description": "Backup"
+        },
+        "theme": {
+            "label": "Theme",
+            "empty": "Kein Zenit-Theme gefunden."
+        },
+        "create": {
+            "heading": "Backup erstellen",
+            "text": "Speichert den aktuellen Stand der Theme-Konfiguration. Du kannst ihn jederzeit wiederherstellen.",
+            "name": "Name",
+            "namePlaceholder": "Namen eingeben",
+            "note": "Notiz",
+            "includeMedia": "Bilder und Logos mit sichern",
+            "button": "Backup erstellen",
+            "includeMediaText": "Logos und andere Bilder der Konfiguration werden mitgesichert."
+        },
+        "list": {
+            "heading": "Backups",
+            "auto": "Automatisch",
+            "autoTitle": "Vor Wiederherstellung ({date})",
+            "apply": "Wiederherstellen",
+            "download": "Herunterladen",
+            "delete": "Löschen",
+            "iapHint": "Das Herunterladen von Backups ist ein Add-on. Upgrade jetzt, um Deine Backups als ZIP-Datei herunterzuladen.",
+            "buttonBuyIAP": "Jetzt upgraden"
+        },
+        "upload": {
+            "dropzone": "Backup-ZIP-Datei hierher ziehen oder klicken, um eine Datei hochzuladen"
+        },
+        "apply": {
+            "title": "Backup wiederherstellen",
+            "text": "Die aktuelle Konfiguration wird durch „{name}“ überschrieben. Der aktuelle Stand wird vorher als automatisches Backup gespeichert.",
+            "theme": "Auf Theme wiederherstellen"
+        },
+        "delete": {
+            "title": "Backup löschen",
+            "text": "Möchtest Du das Backup „{name}“ löschen?"
+        },
+        "messages": {
+            "loadError": "Die Theme-Konfiguration konnte nicht geladen werden.",
+            "createSuccess": "Das Backup wurde erstellt.",
+            "createError": "Das Backup konnte nicht erstellt werden.",
+            "uploadSuccess": "Die Backup-Datei wurde hinzugefügt.",
+            "uploadInvalid": "Bitte wähle eine ZIP-Datei.",
+            "uploadError": "Die Backup-Datei konnte nicht hinzugefügt werden.",
+            "downloadError": "Das Backup konnte nicht heruntergeladen werden.",
+            "applySuccess": "Das Backup wurde wiederhergestellt.",
+            "applyError": "Das Backup konnte nicht wiederhergestellt werden. Bitte prüfe die Datei und versuche es erneut.",
+            "deleteError": "Das Backup konnte nicht gelöscht werden.",
+            "listError": "Die Backups konnten nicht geladen werden."
+        },
+        "intro": {
+            "title": "Sichere Deine Theme-Konfiguration",
+            "text": "Speichere den aktuellen Stand eines Themes und stelle ihn jederzeit wieder her. Bevor ein Backup wiederhergestellt wird, sichert das Theme den aktuellen Stand automatisch."
+        }
+    }
+}

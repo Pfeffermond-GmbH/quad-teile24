@@ -55,6 +55,9 @@ class HttpSanitizing
         );
     }
 
+    /**
+     * @return array{string, array<string, string[]>}
+     */
     private function sanitizeMessage(MessageInterface $request): array
     {
         $body = (string) $request->getBody();

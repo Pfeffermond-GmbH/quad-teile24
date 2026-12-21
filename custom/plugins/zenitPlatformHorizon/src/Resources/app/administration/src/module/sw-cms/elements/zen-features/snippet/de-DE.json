@@ -9,13 +9,8 @@
                         "settings": "Einstellungen"
                     },
                     "content": {
-                        "iconsPreview": "In unserer Demo findest Du eine Übersicht aller verfügbaren Icons - ",
-                        "iconsPreviewLinkText": "zur Icons Übersicht",
                         "headline": {
-                            "feature1": "Feature 1",
-                            "feature2": "Feature 2",
-                            "feature3": "Feature 3",
-                            "feature4": "Feature 4"
+                            "feature": "Feature"
                         },
                         "input": {
                             "label": "Text"
@@ -25,6 +20,12 @@
                         },
                         "options": {
                             "none": "-- Kein Icon --"
+                        },
+                        "label": {
+                            "moveUp": "Nach oben verschieben",
+                            "moveDown": "Nach unten verschieben",
+                            "addItem": "Feature hinzufügen",
+                            "removeItem": "Feature entfernen"
                         }
                     },
                     "settings": {

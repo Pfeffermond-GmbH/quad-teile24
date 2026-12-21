@@ -42,6 +42,7 @@ class DependencyLoaderComposerPlugin implements PluginInterface, EventSubscriber
     public static function getSubscribedEvents(): array
     {
         return [
+            ScriptEvents::POST_AUTOLOAD_DUMP => 'removeConfiguredAutoloadFilesFromPluginAutoloadMetadata',
             ScriptEvents::POST_INSTALL_CMD => 'generatePackagesPhp',
             ScriptEvents::POST_UPDATE_CMD => 'generatePackagesPhp',
         ];
@@ -50,7 +51,7 @@ class DependencyLoaderComposerPlugin implements PluginInterface, EventSubscriber
     public function generatePackagesPhp(Event $composerEvent): void
     {
         $rootPackage = $composerEvent->getComposer()->getPackage();
-        if ($this->isRequiredByPackage($rootPackage)) {
+        if (!$this->isDirectlyRequiredByRootPackage($rootPackage)) {
             // Generate the Packages.php only if this composer plugin is required by the root package (direct
             // dependency)
             return;
@@ -59,12 +60,27 @@ class DependencyLoaderComposerPlugin implements PluginInterface, EventSubscriber
         (new PackagesPhpFile(getcwd()))->save();
     }
 
-    private function isRequiredByPackage(PackageInterface $rootPackage): bool
+    public function removeConfiguredAutoloadFilesFromPluginAutoloadMetadata(Event $composerEvent): void
+    {
+        $rootPackage = $composerEvent->getComposer()->getPackage();
+        if (!$this->isDirectlyRequiredByRootPackage($rootPackage)) {
+            return;
+        }
+
+        if ($rootPackage->getType() !== 'shopware-platform-plugin') {
+            return;
+        }
+
+        $vendorDir = $composerEvent->getComposer()->getConfig()->get('vendor-dir');
+        ComposerAutoloadFilesRemover::removeConfiguredFiles(dirname((string) $vendorDir));
+    }
+
+    private function isDirectlyRequiredByRootPackage(PackageInterface $rootPackage): bool
     {
         $rootPackageRequires = $rootPackage->getRequires();
         $rootPackageRequiresPackageNames = array_map(fn(Link $package) => $package->getTarget(), $rootPackageRequires);
 
-        return !in_array($this->getComposerPackageName(), $rootPackageRequiresPackageNames, true);
+        return in_array($this->getComposerPackageName(), $rootPackageRequiresPackageNames, true);
     }
 
     private function getComposerPackageName(): string

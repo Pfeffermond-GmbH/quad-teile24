@@ -11,9 +11,22 @@
 }
 
 // video
+.product-detail-video.tab-pane-container {
+    display: grid;
+    gap: $spacer-lg;
+    // at most two columns, each at least 20rem wide
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(20rem, calc((100% - #{$spacer-lg}) / 2))), 1fr));
+
+    .product-video {
+        margin-bottom: 0;
+    }
+}
+
 .product-video {
     margin-bottom: $spacer-lg;
     max-width: px($zen-layout-container-width);
+    container-name: zen-product-video;
+    container-type: inline-size;
 
     .product-detail-video-placeholder {
         width: 100%;
@@ -83,6 +96,20 @@
 
     p {
         @include media-breakpoint-down(sm) {
+            @include font-size($font-size-sm);
+        }
+    }
+}
+
+@container zen-product-video (width < 600px) {
+    .video-backdrop {
+        padding: $spacer-sm;
+
+        > div {
+            padding: $spacer;
+        }
+
+        p {
             @include font-size($font-size-sm);
         }
     }
@@ -162,7 +189,7 @@
 
 .product-detail-documents-card {
     // set contrastBackground
-    $contrastBackground: if(is-not-transparent($zen-container-bg), $zen-container-bg, $body-bg);
+    $contrastBackground: $body-bg;
     $contrastBackground: if(is-not-transparent($zen-product-detail-tabs-bg), $zen-product-detail-tabs-bg, $contrastBackground);
     $contrastBackground: if(is-not-transparent($zen-product-tabs-content-bg), $zen-product-tabs-content-bg, $contrastBackground);
     $contrastColor: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
@@ -181,7 +208,7 @@
 
     @include transition($btn-transition);
     background: var(--#{$zen-prefix}card-bg);
-    box-shadow: 0 0 0 0 var(--#{$zen-prefix}card-bg);
+    @include zen-grow-shadow-base(var(--#{$zen-prefix}card-bg));
     color: var(--#{$prefix}card-color);
 
     .icon {
@@ -190,7 +217,7 @@
 
     &:hover {
         background: var(--#{$zen-prefix}card-hover-bg);
-        box-shadow: 0 0 0 .2rem var(--#{$zen-prefix}card-hover-bg);
+        @include zen-grow-shadow(var(--#{$zen-prefix}card-hover-bg));
     }
 
     .card-body {
@@ -200,7 +227,7 @@
 
 .product-detail-documents-list {
     // set contrastBackground
-    $contrastBackground: if(is-not-transparent($zen-container-bg), $zen-container-bg, $body-bg);
+    $contrastBackground: $body-bg;
     $contrastBackground: if(is-not-transparent($zen-product-detail-tabs-bg), $zen-product-detail-tabs-bg, $contrastBackground);
     $contrastBackground: if(is-not-transparent($zen-product-tabs-content-bg), $zen-product-tabs-content-bg, $contrastBackground);
     $contrastColor: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
@@ -218,7 +245,7 @@
 
 .product-detail-documents-table {
     // set contrastBackground
-    $contrastBackground: if(is-not-transparent($zen-container-bg), $zen-container-bg, $body-bg);
+    $contrastBackground: $body-bg;
     $contrastBackground: if(is-not-transparent($zen-product-detail-tabs-bg), $zen-product-detail-tabs-bg, $contrastBackground);
     $contrastBackground: if(is-not-transparent($zen-product-tabs-content-bg), $zen-product-tabs-content-bg, $contrastBackground);
     $contrastColor: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);
@@ -257,7 +284,7 @@
 // properties
 .product-detail-properties-table {
     // set contrastBackground
-    $contrastBackground: if(is-not-transparent($zen-container-bg), $zen-container-bg, $body-bg);
+    $contrastBackground: $body-bg;
     $contrastBackground: if(is-not-transparent($zen-product-detail-tabs-bg), $zen-product-detail-tabs-bg, $contrastBackground);
     $contrastBackground: if(is-not-transparent($zen-product-tabs-content-bg), $zen-product-tabs-content-bg, $contrastBackground);
     $contrastColor: color-contrast($contrastBackground, $sw-text-color, $zen-light-text-color);

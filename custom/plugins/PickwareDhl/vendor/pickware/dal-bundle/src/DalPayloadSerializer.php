@@ -20,6 +20,9 @@ class DalPayloadSerializer
 {
     public function __construct() {}
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public function getDalPayload(JsonSerializable $object): array
     {
         $payload = $object->jsonSerialize();
@@ -27,6 +30,10 @@ class DalPayloadSerializer
         return $this->getDalPayloadFromArray($payload);
     }
 
+    /**
+     * @param array<array-key, mixed> $array
+     * @return array<array-key, mixed>
+     */
     public function getDalPayloadFromArray(array $array): array
     {
         foreach ($array as &$value) {

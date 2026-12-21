@@ -7,8 +7,8 @@
 
 namespace Swag\PayPal\Installment\Banner;
 
-use Psr\Log\LoggerInterface;
 use Shopware\Core\Framework\Log\Package;
+use Shopware\Core\System\SalesChannel\SalesChannelContext;
 use Shopware\Storefront\Page\Checkout\Cart\CheckoutCartPage;
 use Shopware\Storefront\Page\Checkout\Cart\CheckoutCartPageLoadedEvent;
 use Shopware\Storefront\Page\Checkout\Confirm\CheckoutConfirmPage;
@@ -33,6 +33,7 @@ use Swag\PayPal\Setting\Service\SettingsValidationServiceInterface;
 use Swag\PayPal\Util\Availability\AvailabilityContext;
 use Swag\PayPal\Util\Availability\AvailabilityContextBuilder;
 use Swag\PayPal\Util\Lifecycle\Method\PayLaterMethodData;
+use Swag\PayPal\Util\Lifecycle\Method\PayPalMethodData;
 use Swag\PayPal\Util\PaymentMethodUtil;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -50,7 +51,6 @@ class InstallmentBannerSubscriber implements EventSubscriberInterface
         private readonly PaymentMethodUtil $paymentMethodUtil,
         private readonly BannerDataServiceInterface $bannerDataService,
         private readonly ExcludedProductValidator $excludedProductValidator,
-        private readonly LoggerInterface $logger,
         private readonly PayLaterMethodData $payLaterMethodData,
     ) {
     }
@@ -72,13 +72,7 @@ class InstallmentBannerSubscriber implements EventSubscriberInterface
     public function addInstallmentBanner(PageLoadedEvent $pageLoadedEvent): void
     {
         $salesChannelContext = $pageLoadedEvent->getSalesChannelContext();
-        if ($this->paymentMethodUtil->isPaypalPaymentMethodInSalesChannel($salesChannelContext) === false) {
-            return;
-        }
-
-        try {
-            $this->settingsValidationService->validate($salesChannelContext->getSalesChannel()->getId());
-        } catch (PayPalSettingsInvalidException $e) {
+        if (!$this->checkSettings($salesChannelContext)) {
             return;
         }
 
@@ -109,6 +103,7 @@ class InstallmentBannerSubscriber implements EventSubscriberInterface
 
         if ($page instanceof CheckoutCartPage) {
             $productTableBannerData = clone $bannerData;
+            /** @deprecated tag:v11.0.0 - All setters will be removed */
             $productTableBannerData->setLayout('flex');
             $productTableBannerData->setColor('grey');
             $productTableBannerData->setRatio('20x1');
@@ -120,20 +115,12 @@ class InstallmentBannerSubscriber implements EventSubscriberInterface
             self::PAYPAL_INSTALLMENT_BANNER_DATA_EXTENSION_ID,
             $bannerData
         );
-
-        $this->logger->debug('Added data to {page}', ['page' => $pageLoadedEvent::class]);
     }
 
     public function addInstallmentBannerPagelet(PageletLoadedEvent $pageletLoadedEvent): void
     {
         $salesChannelContext = $pageletLoadedEvent->getSalesChannelContext();
-        if ($this->paymentMethodUtil->isPaypalPaymentMethodInSalesChannel($salesChannelContext) === false) {
-            return;
-        }
-
-        try {
-            $this->settingsValidationService->validate($salesChannelContext->getSalesChannelId());
-        } catch (PayPalSettingsInvalidException $e) {
+        if (!$this->checkSettings($salesChannelContext)) {
             return;
         }
 
@@ -151,6 +138,21 @@ class InstallmentBannerSubscriber implements EventSubscriberInterface
             self::PAYPAL_INSTALLMENT_BANNER_DATA_EXTENSION_ID,
             $bannerData
         );
+    }
+
+    private function checkSettings(SalesChannelContext $salesChannelContext): bool
+    {
+        if (!$this->paymentMethodUtil->isPaymentMethodActive($salesChannelContext, [PayPalMethodData::class])) {
+            return false;
+        }
+
+        try {
+            $this->settingsValidationService->validate($salesChannelContext->getSalesChannelId());
+        } catch (PayPalSettingsInvalidException) {
+            return false;
+        }
+
+        return true;
     }
 
     private function shouldDisplayPayLaterBanner(Page $page, AvailabilityContext $availabilityContext): bool

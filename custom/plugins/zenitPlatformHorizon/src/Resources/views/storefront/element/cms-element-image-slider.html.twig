@@ -1,25 +1,49 @@
 {% sw_extends '@Storefront/storefront/element/cms-element-image-slider.html.twig' %}
 
-{# shopware-block: 09df7a9d9e5d685da68f7c7590d8917ca3ba6bf6f2ab48fef5a553d716dd4375@v6.7.2.0 #}
+{# shopware-block: f558c31cb2f50f97e39f17396fd5553a78c38d21451e5843a3022d1c982c134d@v6.7.16.0 #}
 {% block element_image_slider %}
     {# TODO: @zenit - Check again as soon as Shopware solves the 'config.verticalAlign.value' bug in the original code itself. #}
     {% if not config %}
         {% set config = element.fieldConfig.elements %}
     {% endif %}
 
+    {# ... @zenit - @deprecated tag:v6.8.0 - Remove variable. Onlay added for backwards compatibility #}
+    {% set displayMode = sliderConfig.displayMode.value %}
+
+    {# ... @zenit - @deprecated tag:v6.8.0 - Remove variables. Onlay added for backwards compatibility #}
+    {% set verticalAlign = sliderConfig.verticalAlign.value %}
+
+    {# ... @zenit - @deprecated tag:v6.8.0 - Remove variables. Onlay added for backwards compatibility #}
+    {% set minHeight = sliderConfig.minHeight.value|trim|replace({' ':''}) %}
+
+    {# ... @zenit - @deprecated tag:v6.8.0 - Remove variables. Onlay added for backwards compatibility #}
+    {% set containerClass = '' %}
+
+    {# ... @zenit - @deprecated tag:v6.8.0 - Remove variables. Onlay added for backwards compatibility #}
+    {% if displayMode == 'contain' and verticalAlign %}
+        {% set containerClass = ' has-vertical-align is-align-' %}
+        {% if verticalAlign == 'center' %}
+            {% set containerClass = containerClass ~ 'center' %}
+        {% elseif verticalAlign == 'flex-end' %}
+            {% set containerClass = containerClass ~ 'bottom' %}
+        {% else %}
+            {% set containerClass = containerClass ~ 'top' %}
+        {% endif %}
+    {% endif %}
+
     {{ parent() }}
 {% endblock %}
 
-{# shopware-block: 6d83cea5a579553ec6771518661e827f244292ce630b9a7582eeb1bc1f0cbaf2@v6.7.2.0 #}
+{# shopware-block: 84a51e529f0793ad2741960d3419021d561a9916b549756239ef1e1f3894349b@v6.7.16.0 #}
 {% block element_image_slider_inner %}
     {{ sw_block('element_image_slider_skip_slider') }}
 
-    <div class="image-slider-container"
+    <div class="image-slider-container{{ containerClass }}"
          data-base-slider-container="true">
         {% for image in element.data.sliderItems %}
 
             {% set imageElement %}
-                <div class="image-slider-item{% if loop.first != true %} is-not-first{% endif %} is-{{ sliderConfig.displayMode.value }}"{% if sliderConfig.minHeight.value and sliderConfig.displayMode.value == "cover" %} style="min-height: {{ sliderConfig.minHeight.value|trim|replace({' ':''}) }}"{% endif %}>
+                <div class="image-slider-item{% if loop.first != true %} is-not-first{% endif %} is-{{ displayMode }}"{% if minHeight and displayMode == 'cover' %} style="min-height: {{ minHeight }}"{% endif %}>
                     {% set attributes = {
                         class: 'img-fluid image-slider-image',
                         alt: element.config.isDecorative.value ? '' : (image.media.translated.alt|default(image.media.fileName)),
@@ -43,8 +67,12 @@
                         {% set attributes = attributes|merge({ fetchpriority: 'high' }) %}
                     {% endif %}
 
+                    {% if loop.index0 == 1 %}
+                        {% set attributes = attributes|merge({ decoding: 'sync' }) %}
+                    {% endif %}
+
                     {% sw_thumbnails 'cms-image-slider-thumbnails' with {
-                        media: image.media
+                        media: image.media,
                     } %}
                 </div>
             {% endset %}
@@ -54,26 +82,4 @@
     </div>
 
     {{ sw_block('element_image_slider_controls') }}
-{% endblock %}
-
-{# shopware-block: 58f2367e539a3a3bacb192e45550a308803e1730a1b5ae4c2c64b7a1194e4e6a@v6.6.6.1 #}
-{% block element_image_slider_controls_items_arrows %}
-    <button
-        class="base-slider-controls-prev image-slider-controls-prev{% if sliderConfig.navigationArrows.value == "outside" %} is-nav-prev-outside{% elseif sliderConfig.navigationArrows.value == "inside" %} is-nav-prev-inside{% endif %}"
-        aria-label="{{ 'general.previous'|trans|striptags }}"
-    >
-        {# shopware-block: 66b35647cf95fe7f803b44e6a7de63fd1c136e5891944f7b34c44e0193d50d52@v6.6.6.1 #}
-        {% block element_image_slider_controls_items_prev_icon %}
-            {% sw_icon 'arrow-head-left' %}
-        {% endblock %}
-    </button>
-    <button
-        class="base-slider-controls-next image-slider-controls-next{% if sliderConfig.navigationArrows.value == "outside" %} is-nav-next-outside{% elseif sliderConfig.navigationArrows.value == "inside" %} is-nav-next-inside{% endif %}"
-        aria-label="{{ 'general.next'|trans|striptags }}"
-    >
-        {# shopware-block: bbb48d706a0b2227ad2cf1f314267922910ddb6d469fd35bf925b9c9c173645b@v6.6.6.1 #}
-        {% block element_image_slider_controls_items_next_icon %}
-            {% sw_icon 'arrow-head-right' %}
-        {% endblock %}
-    </button>
 {% endblock %}

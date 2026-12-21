@@ -20,6 +20,7 @@ class DataTransferAskCustomerPolicyFeatureFlag extends ProductionFeatureFlag
         parent::__construct(
             name: 'pickware-shipping-bundle.feature.data-transfer-ask-customer-policy',
             isActiveOnPremises: true,
+            isDeactivatableByFeaturePlan: false,
         );
     }
 }

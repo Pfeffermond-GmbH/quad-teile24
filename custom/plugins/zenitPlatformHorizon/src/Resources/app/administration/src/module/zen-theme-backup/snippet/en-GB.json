@@ -1,0 +1,61 @@
+{
+    "zen-theme-horizon-backup": {
+        "general": {
+            "menuItem": "Backup",
+            "description": "Backup"
+        },
+        "theme": {
+            "label": "Theme",
+            "empty": "No Zenit theme found."
+        },
+        "create": {
+            "heading": "Create backup",
+            "text": "Saves the current state of the theme configuration. You can restore it at any time.",
+            "name": "Name",
+            "namePlaceholder": "Enter name",
+            "note": "Note",
+            "includeMedia": "Include images and logos",
+            "button": "Create backup",
+            "includeMediaText": "Logos and other images of the configuration are saved with it."
+        },
+        "list": {
+            "heading": "Backups",
+            "auto": "Automatic",
+            "autoTitle": "Before restoring ({date})",
+            "apply": "Restore",
+            "download": "Download",
+            "delete": "Delete",
+            "iapHint": "Downloading backups is an add on. Upgrade now to download your backups as a zip file.",
+            "buttonBuyIAP": "Upgrade now"
+        },
+        "upload": {
+            "dropzone": "Drag a backup zip file here or click to upload a file"
+        },
+        "apply": {
+            "title": "Restore backup",
+            "text": "The current configuration will be overwritten by \"{name}\". The current state is saved as an automatic backup first.",
+            "theme": "Restore to theme"
+        },
+        "delete": {
+            "title": "Delete backup",
+            "text": "Do you want to delete the backup \"{name}\"?"
+        },
+        "messages": {
+            "loadError": "The theme configuration could not be loaded.",
+            "createSuccess": "The backup was created.",
+            "createError": "The backup could not be created.",
+            "uploadSuccess": "The backup file was added.",
+            "uploadInvalid": "Please choose a zip file.",
+            "uploadError": "The backup file could not be added.",
+            "downloadError": "The backup could not be downloaded.",
+            "applySuccess": "The backup was restored.",
+            "applyError": "The backup could not be restored. Please check the file and try again.",
+            "deleteError": "The backup could not be deleted.",
+            "listError": "The backups could not be loaded."
+        },
+        "intro": {
+            "title": "Back up your theme configuration",
+            "text": "Save the current state of a theme and restore it at any time. Before a backup is restored, the current state is saved automatically."
+        }
+    }
+}

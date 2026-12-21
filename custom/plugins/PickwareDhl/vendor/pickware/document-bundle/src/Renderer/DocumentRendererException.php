@@ -12,8 +12,8 @@ declare(strict_types=1);
 namespace Pickware\DocumentBundle\Renderer;
 
 use Exception;
-use Pickware\ApiErrorHandlingBundle\JsonApiErrorTranslating\LocalizableJsonApiError;
 use Pickware\HttpUtils\JsonApi\JsonApiErrorSerializable;
+use Pickware\HttpUtils\JsonApi\LocalizableJsonApiError;
 
 class DocumentRendererException extends Exception implements JsonApiErrorSerializable
 {

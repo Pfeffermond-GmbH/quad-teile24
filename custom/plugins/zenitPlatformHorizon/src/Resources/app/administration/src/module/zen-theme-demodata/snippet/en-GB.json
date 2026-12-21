@@ -1,0 +1,201 @@
+{
+    "zen-theme-horizon-demodata": {
+        "general": {
+            "menuItem": "Demo data",
+            "description": "Demo data"
+        },
+        "select": {
+            "title": "Choose a demo set",
+            "description": "Choose the demo set you like best. You can remove the imported demo data again at any time.",
+            "view": "View",
+            "viewCarousel": "Slider view",
+            "viewGrid": "Grid view"
+        },
+        "data": {
+            "groups": {
+                "set": "Set content",
+                "general": "General"
+            },
+            "description": "Choose the content of the set. Demo data that already exists stays unchanged, only what is missing is added.",
+            "title": "What do you want to import?"
+        },
+        "done": {
+            "title": "Import complete",
+            "description": "The demo data is now available in your shop."
+        },
+        "options": {
+            "categories": "Categories",
+            "products": "Products",
+            "home": "Home page",
+            "categoryPage": "Category page",
+            "productPage": "Product page",
+            "footer": "Footer",
+            "service": "Service",
+            "manufacturer": "Manufacturer"
+        },
+        "types": {
+            "categories": "Categories",
+            "products": "Products",
+            "cmsPages": "Shopping experiences",
+            "manufacturers": "Manufacturers",
+            "propertyGroups": "Properties"
+        },
+        "messages": {
+            "empty": {
+                "title": "No demo data available",
+                "text": "There is no demo data to import at the moment. Please try again later."
+            },
+            "error": {
+                "importError": "Demo data could not be imported.",
+                "deleteError": "Demo data could not be removed. Some of it may be in use.",
+                "unavailable": "The demo data could not be loaded. Please contact support.",
+                "unavailableTitle": "No connection",
+                "configError": "The configuration could not be imported.",
+                "assignError": "The assignment to the sales channel failed.",
+                "deletePartial": "Not all demo data could be removed because some of it is still in use in your shop."
+            },
+            "success": {
+                "deleteSuccess": "Demo data was removed successfully."
+            }
+        },
+        "elements": {
+            "button": {
+                "install": "Import",
+                "next": "Select demo data",
+                "back": "Back",
+                "done": "Done",
+                "retry": "Try again",
+                "configNext": "Select configuration"
+            }
+        },
+        "loading": {
+            "importTitle": "Importing demo data",
+            "description": "Please keep this window open.",
+            "status": {
+                "start": "Preparing the import…",
+                "categories": "Creating categories…",
+                "products": "Importing products…",
+                "pages": "Creating shopping experiences…",
+                "done": "Done",
+                "footer": "Footer is being created…",
+                "service": "Service is being created…",
+                "manufacturer": "Manufacturer is being created…"
+            },
+            "configTitle": "Configuration is being imported"
+        },
+        "manage": {
+            "open": "Imported",
+            "title": "Imported demo data",
+            "description": "Choose which demo data you want to remove.",
+            "close": "Close",
+            "removeSelected": "Remove selected",
+            "confirmTitle": "Remove demo data?",
+            "confirmText": "This demo data is deleted from your shop, even if you edited it. Categories assigned to a sales channel are kept.",
+            "confirmButton": "Remove",
+            "groups": {
+                "sets": "Demo sets",
+                "general": "General"
+            }
+        },
+        "start": {
+            "title": "What would you like to import?",
+            "description": "Use a demo theme configuration or import demo data such as categories, products and shopping experiences into your shop.",
+            "config": {
+                "title": "Design templates",
+                "text": "Apply the colors, typography and header of a demo."
+            },
+            "demodata": {
+                "title": "Demo data",
+                "text": "Import categories, products and shopping experiences.",
+                "description": "Import the categories, products and shopping experiences of a demo into your shop. You can manage and remove demo data that was already imported here."
+            }
+        },
+        "configSelect": {
+            "title": "Choose a configuration",
+            "description": "Choose the configuration that suits your shop. In the next step you decide which theme it is imported into."
+        },
+        "themePicker": {
+            "empty": "No active Zenit theme was found.",
+            "title": "Choose the theme for \"{preset}\"",
+            "confirm": "Import configuration"
+        },
+        "configSteps": {
+            "load": "Load configuration",
+            "prepare": "Media",
+            "save": "Save theme"
+        },
+        "configStatus": {
+            "load": "Loading configuration…",
+            "prepare": "Preparing logos and images…",
+            "save": "Saving and compiling the theme…"
+        },
+        "configDone": {
+            "title": "Configuration imported",
+            "description": "The configuration was saved in the theme \"{theme}\".",
+            "settings": "{count} setting | {count} settings",
+            "nextTitle": "Import demo data",
+            "nextText": "Choose a demo set with categories, products and shopping experiences for your shop.",
+            "nextButton": "Choose demo set",
+            "configLink": "To the configuration"
+        },
+        "assign": {
+            "title": "Use in a sales channel",
+            "text": "To make the categories visible in the shop, assign them to a sales channel.",
+            "salesChannel": "Sales channel",
+            "button": "Assign",
+            "successTitle": "Used in the sales channel",
+            "targets": {
+                "navigation": "Main category",
+                "footer": "Footer",
+                "service": "Service"
+            }
+        },
+        "removeIssues": {
+            "title": "Not everything was removed",
+            "intro": "This data is still in use and was kept:",
+            "more": "… and {count} more",
+            "areas": {
+                "products": "Products",
+                "manufacturers": "Manufacturers",
+                "propertyGroups": "Properties",
+                "categories": "Categories",
+                "cmsPages": "Shopping Experiences",
+                "media": "Media",
+                "footerCategories": "Footer categories",
+                "footerPages": "Footer pages",
+                "serviceCategories": "Service categories",
+                "servicePages": "Service pages"
+            },
+            "reasons": {
+                "salesChannelEntry": "\"{name}\" is the entry point (navigation, footer or service) of: {by}",
+                "salesChannelHome": "\"{name}\" is the home page of: {by}",
+                "landingPage": "\"{name}\" is used by the landing page \"{by}\"",
+                "category": "\"{name}\" is assigned to the category \"{by}\", which is not part of the set",
+                "product": "\"{name}\" is assigned to the product \"{by}\", which is not part of the set",
+                "manufacturerInUse": "\"{name}\" is still used by products",
+                "restricted": "\"{name}\" is still used in: {by}"
+            },
+            "entities": {
+                "order_line_item": "orders",
+                "order": "orders",
+                "customer_wishlist_product": "wishlists",
+                "product_review": "reviews",
+                "product": "products",
+                "category": "categories",
+                "sales_channel": "sales channels",
+                "product_cross_selling_assigned_products": "cross-selling",
+                "promotion_discount": "promotions",
+                "landing_page": "landing pages",
+                "cms_page": "Shopping Experiences",
+                "media": "media",
+                "product_media": "product images",
+                "product_manufacturer": "manufacturers",
+                "property_group_option": "properties",
+                "product_configurator_setting": "variant configurations"
+            }
+        },
+        "badge": {
+            "new": "New"
+        }
+    }
+}

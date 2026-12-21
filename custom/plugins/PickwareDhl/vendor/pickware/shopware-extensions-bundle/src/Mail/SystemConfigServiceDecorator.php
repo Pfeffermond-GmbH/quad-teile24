@@ -28,31 +28,23 @@ class SystemConfigServiceDecorator extends SystemConfigService
      * versions <= 6.4.9.0, there is direct access to $configs: `$property = $reflection->getProperty('configs');`.
      * This is why we have to declare the property, even though we do not use it, as otherwise
      * tests that include src/Core/Framework/Test/TestCaseBase/IntegrationTestBehaviour.php will fail.
+     *
+     * @var array<string, mixed>
      */
-    public $configs = [];
+    public array $configs = [];
 
-    /**
-     * The pickware key is just saved in the current request.
-     */
-    public const PICKWARE_DISABLE_MAIL_DELIVERY = 'PickwareShopwareExtensionsBundle.mailerSettings.disableDelivery';
-
-    /**
-     * When the user asks for the setting of 'core.mailerSettings.disableDelivery' the decorator
-     * checks state against the pickware custom property ($disableMailDelivery) and the original key (from database).
-     */
     private const SHOPWARE_DISABLE_MAIL_DELIVERY = 'core.mailerSettings.disableDelivery';
-
-    private bool $disableMailDelivery = false;
 
     public function __construct(
         private readonly SystemConfigService $decoratedSystemConfigService,
+        private readonly MailSendSuppressionService $mailSendSuppressionService,
     ) {}
 
     public function get(string $key, ?string $salesChannelId = null)
     {
-        // For 'core.mailerSettings.disableDelivery' check pickware custom override property and then shopware setting.
         if ($key === self::SHOPWARE_DISABLE_MAIL_DELIVERY) {
-            return $this->disableMailDelivery || $this->decoratedSystemConfigService->get($key, $salesChannelId);
+            return $this->mailSendSuppressionService->isMailDeliveryDisabled()
+                || $this->decoratedSystemConfigService->get($key, $salesChannelId);
         }
 
         return $this->decoratedSystemConfigService->get($key, $salesChannelId);
@@ -75,9 +67,9 @@ class SystemConfigServiceDecorator extends SystemConfigService
 
     public function getBool(string $key, ?string $salesChannelId = null): bool
     {
-        // For 'core.mailerSettings.disableDelivery' check pickware custom override property and then shopware setting.
         if ($key === self::SHOPWARE_DISABLE_MAIL_DELIVERY) {
-            return $this->disableMailDelivery || $this->decoratedSystemConfigService->getBool($key, $salesChannelId);
+            return $this->mailSendSuppressionService->isMailDeliveryDisabled()
+                || $this->decoratedSystemConfigService->getBool($key, $salesChannelId);
         }
 
         return $this->decoratedSystemConfigService->getBool($key, $salesChannelId);
@@ -95,13 +87,6 @@ class SystemConfigServiceDecorator extends SystemConfigService
 
     public function set(string $key, $value, ?string $salesChannelId = null): void
     {
-        // The pickware key is not saved in the database! The key is scoped to the request.
-        if ($key === self::PICKWARE_DISABLE_MAIL_DELIVERY) {
-            $this->disableMailDelivery = (bool) $value;
-
-            return;
-        }
-
         $this->decoratedSystemConfigService->set($key, $value, $salesChannelId);
     }
 

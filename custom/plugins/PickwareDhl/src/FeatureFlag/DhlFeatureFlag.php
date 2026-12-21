@@ -19,6 +19,6 @@ class DhlFeatureFlag extends ProductionFeatureFlag
 
     public function __construct()
     {
-        parent::__construct(name: self::NAME, isActiveOnPremises: true);
+        parent::__construct(name: self::NAME, isActiveOnPremises: true, isDeactivatableByFeaturePlan: false);
     }
 }

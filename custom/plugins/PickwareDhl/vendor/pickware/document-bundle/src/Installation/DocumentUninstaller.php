@@ -13,10 +13,8 @@ namespace Pickware\DocumentBundle\Installation;
 
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
-use League\Flysystem\FilesystemOperator;
-use ReflectionClass;
-use Shopware\Core\Content\Media\File\FileSaver;
 use Shopware\Core\Framework\Adapter\Filesystem\PrefixFilesystem;
+use Shopware\Core\Framework\Uuid\Uuid;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 class DocumentUninstaller
@@ -28,17 +26,8 @@ class DocumentUninstaller
 
     public static function createForContainer(ContainerInterface $container): self
     {
-        // We use the public service "FileSaver" to get the shopware.filesystem.private service as this service is
-        // private in the DI Container.
-        $fileSaver = $container->get(FileSaver::class);
-        $reflectionClass = new ReflectionClass($fileSaver);
-        $reflectionProperty = $reflectionClass->getProperty('filesystemPrivate');
-        $reflectionProperty->setAccessible(true);
-        /** @var FilesystemOperator $privateFilesystem */
-        $privateFilesystem = $reflectionProperty->getValue($fileSaver);
-
         $documentBundlePrivateFileSystem = new PrefixFilesystem(
-            $privateFilesystem,
+            $container->get('shopware.filesystem.private'),
             'plugins/pickware_document_bundle',
         );
 
@@ -59,8 +48,8 @@ class DocumentUninstaller
                 `path_in_private_file_system` AS fileName
             FROM `pickware_document`
             WHERE `id` IN (:documentIds)',
-            ['documentIds' => array_map('hex2bin', $documentIds)],
-            ['documentIds' => ArrayParameterType::STRING],
+            ['documentIds' => Uuid::fromHexToBytesList($documentIds)],
+            ['documentIds' => ArrayParameterType::BINARY],
         );
         $fileNames = array_column($fileNames, 'fileName');
 
@@ -72,8 +61,8 @@ class DocumentUninstaller
 
         $this->db->executeStatement(
             'DELETE FROM pickware_document WHERE id IN (:documentIds)',
-            ['documentIds' => array_map('hex2bin', $documentIds)],
-            ['documentIds' => ArrayParameterType::STRING],
+            ['documentIds' => Uuid::fromHexToBytesList($documentIds)],
+            ['documentIds' => ArrayParameterType::BINARY],
         );
     }
 
@@ -88,7 +77,7 @@ class DocumentUninstaller
             ['documentTypeTechnicalName' => $documentTypeTechnicalName],
         );
 
-        $this->removeDocuments(array_map('bin2hex', $documentIds));
+        $this->removeDocuments(Uuid::fromBytesToHexList($documentIds));
     }
 
     public function removeDocumentType(string $documentTypeTechnicalName): void

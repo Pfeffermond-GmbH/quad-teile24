@@ -26,7 +26,7 @@ class GetAvailableServicesRequest extends Request
             'GET',
             sprintf(
                 'checkout/%s/availableServices?%s',
-                $recipientZip,
+                rawurlencode($recipientZip),
                 http_build_query(['startDate' => $startDate->format('Y-m-d')]),
             ),
         );

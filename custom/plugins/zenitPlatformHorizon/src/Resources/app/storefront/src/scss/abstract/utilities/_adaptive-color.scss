@@ -1,0 +1,29 @@
+// improve accessibility for light primary or secondary colors with missing contrast to body-/container-bg
+@function adaptive-color(
+    $color,
+    $background,
+    $theme-mode,
+    $min-contrast-ratio: 4.5,
+    $steps: 10,
+    $amount: 10%
+) {
+    $candidate: $color;
+
+    @if contrast-ratio($candidate, $background) >= $min-contrast-ratio {
+        @return $candidate;
+    }
+
+    @for $i from 1 through $steps {
+        @if $theme-mode == 'dark' {
+            $candidate: tint-color($candidate, $amount);
+        } @else {
+            $candidate: shade-color($candidate, $amount);
+        }
+
+        @if contrast-ratio($candidate, $body-bg) >= $min-contrast-ratio {
+            @return $candidate;
+        }
+    }
+
+    @return $candidate;
+}

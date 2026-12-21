@@ -6,3 +6,4 @@ parameters:
     tmpDir: ../../tools/phpstan/cache/document-bundle
     paths:
         - src
+        - test/DummyDocumentType

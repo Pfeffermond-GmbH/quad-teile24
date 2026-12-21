@@ -1,0 +1,8 @@
+id: a097a08330d340c98f7a447067373b85
+version_upgrade: patch
+message:
+  de: Die Vorschau der verfügbaren Variablen in der E-Mail-Template-Konfiguration lädt jetzt zuverlässig.
+  en: The preview of available variables in the email template configuration now loads reliably.
+modules:
+  - email
+origin: shipping-bundle 3.157.1

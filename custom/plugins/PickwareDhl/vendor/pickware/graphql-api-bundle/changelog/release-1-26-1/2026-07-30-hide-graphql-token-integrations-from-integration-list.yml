@@ -1,0 +1,9 @@
+id: ce205f882d1f4ee5b5546556121a29fa
+version_upgrade: patch
+message:
+  de: GraphQL-API-Tokens werden nicht mehr zusätzlich als eigene Integration im Tab „Integrationen" angezeigt.
+  en: GraphQL API tokens are no longer listed as separate integrations in the "Integrations" tab.
+modules:
+  - api
+issues:
+  - pickware/shopware-plugins#15262

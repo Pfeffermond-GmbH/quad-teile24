@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Pickware\DocumentBundle\Document\Model\Subscriber;
 
 use Pickware\DocumentBundle\Document\Model\DocumentTypeDefinition;
+use Pickware\DocumentBundle\Document\Model\DocumentTypeEntity;
 use Shopware\Core\Framework\DataAbstractionLayer\Event\EntityLoadedEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -25,9 +26,16 @@ class DocumentTypeEntitySubscriber implements EventSubscriberInterface
         ];
     }
 
+    /**
+     * @param EntityLoadedEvent<DocumentTypeEntity> $event
+     */
     public function onDocumentTypeLoaded(EntityLoadedEvent $event): void
     {
         foreach ($event->getEntities() as $documentType) {
+            if (!$documentType->has('singularDescription')) {
+                continue;
+            }
+
             $documentType->assign([
                 'description' => $documentType->get('singularDescription')->getGerman(),
             ]);

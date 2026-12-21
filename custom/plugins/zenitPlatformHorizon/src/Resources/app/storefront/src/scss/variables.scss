@@ -14,10 +14,13 @@ Contains the imports to all variables that the theme uses.
 @import 'abstract/mixins/base';
 @import 'abstract/mixins/fixes';
 @import 'abstract/mixins/focus-visible';
-@import 'abstract/mixins/grid-of-five';
+@import 'abstract/mixins/grow-shadow';
+@import 'abstract/mixins/grid-of-n';
 @import 'abstract/mixins/cms-grid';
 @import 'abstract/mixins/cms-utilities';
+@import 'abstract/mixins/count-pill';
 @import 'abstract/mixins/footer-grid';
+@import 'abstract/mixins/product-price-info';
 
 @import 'abstract/variables/theme';
 @import 'abstract/variables/custom';

@@ -14,6 +14,24 @@ elements:
           en-GB: 'Climate-neutral shipping service for environmentally friendly return deliveries.'
           de-DE: 'Klimaneutraler Versandservice für umweltfreundliche Retouren.'
         default: false
+      - name: returnLabelType
+        type: single-select
+        label:
+          en-GB: Return label
+          de-DE: Retourenetikett
+        helpText:
+          en-GB: 'With the QR code, your customers do not need a printer: they show the code at a DHL retail outlet or Packstation, where the label is printed for them.'
+          de-DE: 'Mit dem QR-Code brauchen Deine Kunden keinen Drucker: Den Code zeigen sie in einer DHL-Filiale oder an einer Packstation vor, wo das Etikett für sie gedruckt wird.'
+        options:
+          - value: SHIPMENT_LABEL
+            label:
+              en-GB: Label to print (PDF)
+              de-DE: Etikett zum Ausdrucken (PDF)
+          - value: BOTH
+            label:
+              en-GB: Label to print (PDF) and QR code
+              de-DE: Etikett zum Ausdrucken (PDF) und QR-Code
+        default: SHIPMENT_LABEL
   - name: exportDocuments
     type: group
     label:

@@ -59,10 +59,14 @@ class AntiCompressionSoapRequestHandler implements SoapRequestHandler
         $body = $soapRequest->getBody();
 
         $this->fillWithRandomElements($body);
+        /** @var array<string, mixed> $body */
 
         return $next(new SoapRequest($soapRequest->getMethod(), $body));
     }
 
+    /**
+     * @param array<int|string, mixed>|scalar|object|null $body
+     */
     private function fillWithRandomElements(&$body): void
     {
         static $i = 0;

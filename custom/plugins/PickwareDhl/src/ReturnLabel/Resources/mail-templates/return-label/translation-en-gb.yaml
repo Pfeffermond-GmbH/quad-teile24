@@ -1,7 +1,7 @@
 localeCode: 'en-GB'
 typeName: 'DHL return label'
-subject: 'Return of order {{ order.orderNumber }}'
-sender: '{{ shopName }}'
+subject: '{% if order %}Return of order {{ order.orderNumber }}{% else %}Your return label from {{ shopName }}{% endif %}'
+sender: "{{ salesChannel.translated.name ?? shopName ?? '' }}"
 description: 'Send a DHL return label to customer'
 contentHtml:
   fromFile: 'content-en-gb.html.twig'

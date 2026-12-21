@@ -27,6 +27,9 @@ class Notification implements JsonSerializable
         $this->message = $message;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function jsonSerialize(): array
     {
         return array_filter([

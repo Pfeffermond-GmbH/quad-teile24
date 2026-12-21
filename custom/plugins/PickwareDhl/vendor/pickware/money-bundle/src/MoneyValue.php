@@ -65,6 +65,9 @@ class MoneyValue implements JsonSerializable
         return new self($this->value * $factor, $this->currency);
     }
 
+    /**
+     * @return array{value: float, currency: Currency}
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -73,6 +76,9 @@ class MoneyValue implements JsonSerializable
         ];
     }
 
+    /**
+     * @param array{value: float, currency: array{isoCode: string}} $array
+     */
     public static function fromArray(array $array): self
     {
         return new self(

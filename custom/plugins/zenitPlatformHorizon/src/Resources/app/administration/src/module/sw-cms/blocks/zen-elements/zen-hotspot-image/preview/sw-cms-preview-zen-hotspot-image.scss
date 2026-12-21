@@ -1,0 +1,74 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-hotspot-image {
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+
+    &__image {
+        position: relative;
+        height: 100%;
+        border-radius: 3px;
+        overflow: hidden;
+
+        img {
+            display: block;
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__spot {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
+        transform: translate(-50%, -50%);
+
+        &.is--1 {
+            top: 30%;
+            left: 25%;
+        }
+
+        &.is--2 {
+            top: 55%;
+            left: 55%;
+        }
+
+        &.is--3 {
+            top: 75%;
+            left: 30%;
+        }
+    }
+
+    &__popover {
+        position: absolute;
+        top: 55%;
+        left: calc(55% + 14px);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 46px;
+        padding: 4px;
+        border-radius: 2px;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        transform: translateY(-50%);
+    }
+
+    &__popover-image {
+        height: 30px;
+        border-radius: 2px;
+        background: $color-gray-200;
+    }
+
+    &__popover-text {
+        height: 6px;
+        width: 70%;
+        border-radius: 2px;
+        background: $color-gray-300;
+    }
+}

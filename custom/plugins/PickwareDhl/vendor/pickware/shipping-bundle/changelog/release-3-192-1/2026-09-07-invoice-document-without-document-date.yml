@@ -1,0 +1,10 @@
+id: f487d25ca0b34ddbbc2494fd2b929fd9
+version_upgrade: patch
+message:
+  de: Das Erstellen eines Versandetiketts schlägt nicht mehr fehl, wenn das Rechnungsdokument einer Bestellung kein Dokumentdatum enthält.
+  en: Creating a shipping label no longer fails when an order's invoice document has no document date.
+modules:
+  - shipping-labels
+  - documents
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/16337

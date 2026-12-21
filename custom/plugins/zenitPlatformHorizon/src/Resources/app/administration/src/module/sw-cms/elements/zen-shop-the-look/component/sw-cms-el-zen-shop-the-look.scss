@@ -1,0 +1,46 @@
+@import "~scss/variables";
+
+.sw-cms-el-zen-shop-the-look {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+
+    &.is--ratio-60-40 {
+        grid-template-columns: 3fr 2fr;
+    }
+
+    &.is--ratio-40-60 {
+        grid-template-columns: 2fr 3fr;
+    }
+
+    &.is--image-right &__image {
+        order: 2;
+    }
+
+    &__image {
+        min-width: 0;
+
+        .sw-cms-el-zen-hotspot-image__container {
+            width: 100%;
+        }
+    }
+
+    &__content {
+        min-width: 0;
+    }
+
+    &__headline {
+        margin-bottom: 8px;
+    }
+
+    &__description {
+        margin-bottom: 20px;
+        color: $color-darkgray-200;
+    }
+
+    &__slider {
+        text-align: left;
+    }
+}

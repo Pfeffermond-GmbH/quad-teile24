@@ -1,0 +1,69 @@
+{
+    "sw-cms": {
+        "elements": {
+            "zenHotspotImage": {
+                "label": "Bild mit Hotspots",
+                "config": {
+                    "tab": {
+                        "hotspots": "Hotspots",
+                        "content": "Inhalt",
+                        "marker": "Marker",
+                        "settings": "Einstellungen"
+                    },
+                    "media": {
+                        "label": {
+                            "media": "Bild",
+                            "lazyLoading": "Lazy Loading",
+                            "lazyLoadingHelpText": "<b>Vererbt</b><br>Du findest die Einstellung unter \"Erweiterungen\" > \"Meiner Erweiterungen\" > Tab: \"Themes\" > \"Konfigurieren\" > \"Nicht sichtbare Bilder aufschieben\"<br><br><b>eager</b><br>Lädt das Bild sofort, unabhängig davon, ob es sich derzeit im sichtbaren Viewport befindet oder nicht.<br><br><b>lazy</b><br>Verzögert das Laden des Bildes, bis es einen berechneten Abstand vom Viewport erreicht, der vom Browser definiert wird.",
+                            "useFetchPriority": "Hohe Ladepriorität",
+                            "useFetchPriorityHelpText": "Setze diese Option, wenn das Bild das erste Bild auf der Seite ist. Diesem Bild wird dann das Attribut 'fetchpriority=\"high\"' hinzugefügt, was den Largest Contentful Paint (LCP) verbessern kann."
+                        }
+                    },
+                    "appearance": {
+                        "label": {
+                            "hotspotIcon": "Symbol",
+                            "hotspotIconHelpText": "<b>Plus</b><br>Ein Plus-Zeichen, das sich beim Öffnen zum X dreht.<br><br><b>Punkt</b><br>Eine einfarbige Fläche ohne Symbol.<br><br><b>Nummer</b><br>Die Nummer des Hotspots aus der Liste.",
+                            "hotspotSize": "Größe",
+                            "hotspotSizeHelpText": "Durchmesser der Hotspots, z. B. 32px. Auf kleinen Bildschirmen werden die Hotspots etwas kleiner dargestellt.",
+                            "hotspotColor": "Farbe",
+                            "hotspotIconColor": "Farbe des Symbols",
+                            "hotspotPulse": "Puls-Animation",
+                            "hotspotPulseHelpText": "Ein pulsierender Ring macht auf die Hotspots aufmerksam. Bei aktivierter Einstellung \"Bewegung reduzieren\" im Betriebssystem wird die Animation nicht abgespielt."
+                        }
+                    },
+                    "settings": {
+                        "headline": {
+                            "imageAlignment": "Bild-Ausrichtung",
+                            "elementAlignment": "Element-Ausrichtung",
+                            "imageAdvanced": "Erweiterte Einstellungen",
+                            "customClasses": "Benutzerdefinierte Klassen"
+                        },
+                        "label": {
+                            "displayModeHelpText": "<b>Original</b><br>Die Höhe ergibt sich aus dem Seitenverhältnis des Bildes.<br><br><b>Skaliert</b><br>Das Bild nimmt die volle Breite ein.<br><br><b>Zugeschnitten</b><br>Das Bild füllt die verfügbare Fläche mit der minimalen Höhe aus und wird bei Bedarf beschnitten. Die Hotspots wandern mit dem Bildausschnitt mit, Hotspots im abgeschnittenen Bereich werden ausgeblendet.",
+                            "minHeight": "Minimale Höhe",
+                            "horizontalImageAlign": "Horizontale Bildausrichtung",
+                            "verticalImageAlign": "Vertikale Bildausrichtung",
+                            "imageBorderRadius": "Abgerundete Ecken",
+                            "imageBorderRadiusHelpText": "Wenn aktiv, werden die Standard-Definition der abgerundeten Ecken des Elements überschrieben.",
+                            "imageBorderRadiusTopLeft": "Oben links",
+                            "imageBorderRadiusTopRight": "Oben rechts",
+                            "imageBorderRadiusBottomRight": "Unten rechts",
+                            "imageBorderRadiusBottomLeft": "Unten links",
+                            "customClasses": "CSS-Klassen",
+                            "customClassesHelpText": "Mehrere Klassen können mit einem Leerzeichen getrennt hinzugefügt werden. Keine Punkte vor den Klassennamen."
+                        },
+                        "placeholder": {
+                            "minHeight": "Minimale Höhe eingeben ..."
+                        }
+                    },
+                    "options": {
+                        "inherit": "Vererbt aus Konfiguration",
+                        "iconPlus": "Plus",
+                        "iconDot": "Punkt",
+                        "iconNumber": "Nummer"
+                    }
+                }
+            }
+        }
+    }
+}

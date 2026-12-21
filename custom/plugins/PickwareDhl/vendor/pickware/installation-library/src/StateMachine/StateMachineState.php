@@ -16,6 +16,10 @@ use InvalidArgumentException;
 class StateMachineState
 {
     private string $technicalName;
+
+    /**
+     * @var array<string, string>
+     */
     private array $nameTranslations;
 
     /**
@@ -26,6 +30,9 @@ class StateMachineState
      */
     private array $transitions = [];
 
+    /**
+     * @param array<string, string> $nameTranslations
+     */
     public function __construct(string $technicalName, array $nameTranslations)
     {
         $this->technicalName = $technicalName;
@@ -37,6 +44,9 @@ class StateMachineState
         return $this->technicalName;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getNameTranslations(): array
     {
         return $this->nameTranslations;

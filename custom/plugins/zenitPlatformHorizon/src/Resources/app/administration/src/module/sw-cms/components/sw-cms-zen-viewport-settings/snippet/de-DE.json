@@ -1,0 +1,10 @@
+{
+    "zen-cms": {
+        "component": {
+            "viewportSettings": {
+                "items": "Anzahl",
+                "slider": "Slider"
+            }
+        }
+    }
+}

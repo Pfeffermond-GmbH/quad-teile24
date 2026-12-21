@@ -1,0 +1,10 @@
+id: f6023ea39352434e80516ce9355b1c53
+version_upgrade: patch
+message:
+  de: Die Kundenreferenz auf Versandetiketten zeigt bei der Ausgabe von Produktnummern Mengen größer als eins vor der jeweiligen Produktnummer an.
+  en: When displaying product numbers, the customer reference on shipping labels includes quantities greater than one before each product number.
+modules:
+  - shipping-labels
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/16346
+origin: shipping-bundle 3.192.1

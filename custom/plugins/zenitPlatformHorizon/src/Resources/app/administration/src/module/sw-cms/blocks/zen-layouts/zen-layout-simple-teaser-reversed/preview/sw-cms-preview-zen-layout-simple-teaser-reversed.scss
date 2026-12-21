@@ -3,7 +3,7 @@
 .sw-cms-preview-zen-layout-simple-teaser-reversed {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-gap: 10px;
+    gap: 10px;
     padding: 15px;
 
     &__teaser {
@@ -47,6 +47,6 @@
         height: 100%;
         display: grid;
         grid-template-rows: 96px 96px;
-        grid-gap: 10px;
+        gap: 10px;
     }
 }

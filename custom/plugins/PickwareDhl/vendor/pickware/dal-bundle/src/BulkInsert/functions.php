@@ -13,7 +13,11 @@ namespace Pickware\DalBundle\BulkInsert;
 
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Schema\Identifier;
+use Doctrine\DBAL\Types\Type;
 
+/**
+ * @param list<array<string, mixed>> $dataset
+ */
 function sql(AbstractPlatform $platform, Identifier $table, array $dataset): string
 {
     $columns = quote_columns($platform, extract_columns($dataset));
@@ -28,6 +32,10 @@ function sql(AbstractPlatform $platform, Identifier $table, array $dataset): str
     return $sql;
 }
 
+/**
+ * @param list<array<string, mixed>> $dataset
+ * @return list<string>
+ */
 function extract_columns(array $dataset): array
 {
     if (empty($dataset)) {
@@ -39,6 +47,10 @@ function extract_columns(array $dataset): array
     return array_keys($first);
 }
 
+/**
+ * @param list<string> $columns
+ * @return list<string>
+ */
 function quote_columns(AbstractPlatform $platform, array $columns): array
 {
     $mapper = static fn(string $column) => (new Identifier($column))->getQuotedName($platform);
@@ -46,6 +58,9 @@ function quote_columns(AbstractPlatform $platform, array $columns): array
     return array_map($mapper, $columns);
 }
 
+/**
+ * @param list<string> $columns
+ */
 function stringify_columns(array $columns): string
 {
     return empty($columns) ? '' : sprintf('(%s)', implode(', ', $columns));
@@ -60,6 +75,10 @@ function generate_placeholders(int $columnsLength, int $datasetLength): string
     return implode(', ', array_fill(0, $datasetLength, $placeholders));
 }
 
+/**
+ * @param list<array<string, mixed>> $dataset
+ * @return list<mixed>
+ */
 function parameters(array $dataset): array
 {
     $reducer = static fn(array $flattenedValues, array $dataset) => array_merge($flattenedValues, array_values($dataset));
@@ -67,6 +86,10 @@ function parameters(array $dataset): array
     return array_reduce($dataset, $reducer, []);
 }
 
+/**
+ * @param array<int|string, int|string|Type|null> $types
+ * @return list<int|string|Type|null>
+ */
 function types(array $types, int $datasetLength): array
 {
     if (empty($types)) {

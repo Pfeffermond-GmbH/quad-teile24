@@ -15,13 +15,7 @@ use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\PartialEntity;
 
 /**
- * @method void add(PartialEntity $entity)
- * @method void set(string $key, PartialEntity $entity)
- * @method PartialEntity[] getIterator()
- * @method PartialEntity[] getElements()
- * @method PartialEntity|null get(string $key)
- * @method PartialEntity|null first()
- * @method PartialEntity|null last()
+ * @extends EntityCollection<PartialEntity>
  */
 class PartialEntityCollection extends EntityCollection
 {

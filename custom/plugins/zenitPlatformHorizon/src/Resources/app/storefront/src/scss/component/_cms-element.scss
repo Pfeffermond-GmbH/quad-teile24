@@ -22,6 +22,11 @@ General styling for cms elements
 }
 
 .cms-element-text {
+    // flow-root instead of core's overflow: auto, keeps float containment without
+    // clipping the outward-growing .btn hover box-shadow
+    overflow: visible;
+    display: flow-root;
+
     .cms-element-alignment {
         width: 100%; // is needed so that the content of the editor can be centered horizontally
     }
@@ -34,6 +39,11 @@ General styling for cms elements
 
 .cms-element-product-box {
     height: 100%; // needed for equal height product-box
+
+    // prevents the product card collapsing: the core's flex wrapper + the card's `container-type: inline-size` would otherwise give it 0 width
+    &.has-vertical-alignment .cms-element-alignment {
+        width: 100%;
+    }
 }
 
 .cms-element-text,
@@ -96,10 +106,18 @@ General styling for cms elements
 .cms-element-product-listing-actions {
     margin-bottom: $spacer;
 
-    //move margin-top from shopware default to the outer parent to match elements alignment on mobile devices
     @include media-breakpoint-down(lg) {
-        .sorting {
+        justify-content: space-between; // overwrites shopware skin
+    }
+
+    .sorting {
+        //move margin-top from shopware default to the outer parent to match elements alignment on mobile devices
+        @include media-breakpoint-down(lg) {
             margin-top: 0;
+        }
+
+        &:focus-visible {
+            @include focus-visible($sw-text-color, true, $radius: null);
         }
     }
 
@@ -119,13 +137,15 @@ General styling for cms elements
 }
 
 .cms-element-product-listing {
-    $cms-element-product-listing-gutter-width-mobile: $cms-element-product-listing-gutter-width * .5;
-
     .cms-listing-row {
         @include media-breakpoint-down(md) {
             --#{$prefix}gutter-x: #{$cms-element-product-listing-gutter-width-mobile};
             --#{$prefix}gutter-y: #{$cms-element-product-listing-gutter-width-mobile};
         }
+    }
+
+    .cms-listing-col {
+        transition: none; // remove transition to prevent animated reordering on viewport resize
     }
 
     .cms-listing-col.col-6 {

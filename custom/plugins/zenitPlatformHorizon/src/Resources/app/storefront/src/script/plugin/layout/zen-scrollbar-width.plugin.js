@@ -26,6 +26,8 @@ export default class ZenScrollbarWidthPlugin extends window.PluginBaseClass {
                 this.options.resizeDebounceTime
             )
         );
+
+        this._getSidebarScrollbarWidth();
     }
 
     _getScrollbarWidth() {
@@ -33,7 +35,27 @@ export default class ZenScrollbarWidthPlugin extends window.PluginBaseClass {
 
         document.documentElement.style.setProperty (
             '--zen-scrollbar-width',
-            scrollbarWidth + 'px'
+            `${scrollbarWidth}px`
         );
+    }
+
+    _getSidebarScrollbarWidth() {
+        const div = document.createElement('div');
+        div.style.width = '100px';
+        div.style.height = '100px';
+        div.style.overflow = 'scroll';
+        div.style.position = 'absolute';
+        div.style.scrollbarWidth = 'thin';
+        div.style.top = '-9999px';
+        div.style.visibility = 'hidden';
+        document.body.appendChild(div);
+        const scrollbarWidth = div.offsetWidth - div.clientWidth;
+
+        document.documentElement.style.setProperty(
+            '--zen-scrollbar-thin-width',
+            `${scrollbarWidth}px`
+        );
+
+        document.body.removeChild(div);
     }
 }

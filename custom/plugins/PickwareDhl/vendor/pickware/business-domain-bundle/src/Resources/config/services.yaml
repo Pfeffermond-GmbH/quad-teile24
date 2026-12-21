@@ -1,0 +1,19 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Pickware\BusinessDomainBundle\:
+    resource: '../../'
+    exclude:
+      - '../../**/*Message.php'
+      - '../../**/*Event.php'
+      - '../../**/*Exception.php'
+      - '../../**/*.unit.php'
+      - '../../**/*.integration.php'
+      - '../../Administration/'
+      - '../../BusinessDomain.php'
+      - '../../Domain.php'
+      - '../../PickwareBusinessDomainBundle.php'
+      - '../../TableBusinessDomain.php'
+      - '../../TransientTable.php'

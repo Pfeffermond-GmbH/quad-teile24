@@ -1,0 +1,46 @@
+{% block sw_cms_element_zen_hotspot_image %}
+    <div
+        class="sw-cms-el-zen-hotspot-image"
+        :style="horizontalAlign"
+    >
+        <div
+            ref="container"
+            class="sw-cms-el-zen-hotspot-image__container"
+            :class="[displayModeClass, shadowClass]"
+            :style="elemStyles"
+        >
+            {% block sw_cms_element_zen_hotspot_image_content_image %}
+                <div
+                    class="sw-cms-el-zen-hotspot-image__image-container"
+                    :class="displayModeClass"
+                >
+                    <img
+                        ref="image"
+                        class="sw-cms-el-zen-hotspot-image__image"
+                        :src="mediaUrl"
+                        :style="imgStyles"
+                        alt=""
+                        @load="updateCoverRect"
+                    >
+                </div>
+            {% endblock %}
+
+            {% block sw_cms_element_zen_hotspot_image_content_spots %}
+                <div
+                    class="sw-cms-el-zen-hotspot-image__layer"
+                    :style="layerStyles"
+                >
+                    <span
+                        v-for="(hotspot, index) in hotspots"
+                        :key="hotspot.id || index"
+                        class="sw-cms-el-zen-hotspot-image__spot"
+                        :class="[`is--${hotspotIcon}`, { 'has--pulse': element.config.hotspotPulse.value }]"
+                        :style="{ top: `${hotspot.top}%`, left: `${hotspot.left}%` }"
+                    >
+                        <template v-if="hotspotIcon === 'number'">{{ index + 1 }}</template>
+                    </span>
+                </div>
+            {% endblock %}
+        </div>
+    </div>
+{% endblock %}

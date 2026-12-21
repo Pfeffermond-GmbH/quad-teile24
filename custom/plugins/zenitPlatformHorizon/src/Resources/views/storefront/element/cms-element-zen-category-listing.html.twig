@@ -1,6 +1,6 @@
 {% block zen_element_category_listing %}
     {% set config = element.fieldConfig.elements %}
-    {% set blockId = block.id %}
+    {% set blockId = block.id|default(element.id) %}
     {% set customNavigationTree = [] %}
 
     {% set viewportKeys = ['XS', 'SM', 'MD', 'LG', 'XL', 'XXL'] %}
@@ -57,15 +57,22 @@
         {% endif %}
 
         {% for customEntryPoint in customEntryPoints %}
-            {# ... @zenit - getCategoryById is needed because not every category is present in the navigation tree  #}
-            {% set customNavigationTree = (customNavigationTree ?? [])|merge(getCategoryById(customEntryPoint, context, {
+            {# ... @zenit - zenGetCategoryById is needed because not every category is present in the navigation tree  #}
+            {% set customNavigationTree = (customNavigationTree ?? [])|merge(zenGetCategoryById(customEntryPoint, context, {
                 removeHiddenCategories: removeHiddenCategories,
                 returnAsTree: false,
                 loadFirstLevelOnly: true
             }).children ?? []) %}
         {% endfor%}
 
-
+        {# ... @zenit - fallback if entrypoint got removed #}
+        {% if not customNavigationTree %}
+            {% set customNavigationTree = zenGetCategoryById(shopware.navigation.id, context, {
+                removeHiddenCategories: removeHiddenCategories,
+                returnAsTree: false,
+                loadFirstLevelOnly: true
+            }).children %}
+        {% endif%}
     {% elseif config.customCategoryList.value is same as (true) and config.categoryList.value %}
         {% set customNavigationTree = [] %}
         {% set customCategoryList = config.categoryList.value %}
@@ -75,15 +82,24 @@
         {% endif %}
 
         {% for customCategory in customCategoryList %}
-            {# ... @zenit - getCategoryById is needed because not every category is present in the navigation tree  #}
-            {% set customNavigationTree = (customNavigationTree ?? [])|merge([getCategoryById(customCategory, context, {
+            {# ... @zenit - zenGetCategoryById is needed because not every category is present in the navigation tree  #}
+            {% set customNavigationTree = (customNavigationTree ?? [])|merge([zenGetCategoryById(customCategory, context, {
                 removeHiddenCategories: removeHiddenCategories,
                 returnAsTree: false,
                 loadChildren: false
             })]) %}
         {% endfor%}
+
+        {# ... @zenit - fallback if entrypoint got removed #}
+        {% if not customNavigationTree %}
+            {% set customNavigationTree = zenGetCategoryById(shopware.navigation.id, context, {
+                removeHiddenCategories: removeHiddenCategories,
+                returnAsTree: false,
+                loadFirstLevelOnly: true
+            }).children %}
+        {% endif%}
     {% else %}
-        {% set customNavigationTree = getCategoryById(shopware.navigation.id, context, {
+        {% set customNavigationTree = zenGetCategoryById(shopware.navigation.id, context, {
             removeHiddenCategories: removeHiddenCategories,
             returnAsTree: false,
             loadFirstLevelOnly: true
@@ -93,25 +109,23 @@
     {# ... @zenit - ensure that customNavigationTree is not null|empty #}
     {% if customNavigationTree is not empty %}
         {% set configListingColumns = [
-            'col-' ~ 12 / config.itemsXS.value|round|default(1),
-            'col-sm-' ~ 12 / config.itemsSM.value|round|default(2),
-            'col-md-' ~ 12 / config.itemsMD.value|round|default(3),
-            'col-lg-' ~ 12 / config.itemsLG.value|round|default(3),
-            'col-xl-' ~ 12 / config.itemsXL.value|round|default(4),
-            'col-xxl-' ~ 12 / config.itemsXXL.value|round|default(4)
+            'col-items-' ~ config.itemsXS.value|round|default(1),
+            'col-sm-items-' ~ config.itemsSM.value|round|default(2),
+            'col-md-items-' ~ config.itemsMD.value|round|default(3),
+            'col-lg-items-' ~ config.itemsLG.value|round|default(3),
+            'col-xl-items-' ~ config.itemsXL.value|round|default(4),
+            'col-xxl-items-' ~ config.itemsXXL.value|round|default(4)
         ] %}
 
         {% set sidebar = sectionType == 'sidebar' %}
 
         {% if sidebar %}
             {% set configListingColumns = [
-                'col-' ~ 12 / config.itemsXS.value|round|default(1),
-                'col-sm-' ~ 12 / config.itemsSM.value|round|default(2),
+                'col-items-' ~ config.itemsXS.value|round|default(1),
+                'col-sm-items-' ~ config.itemsSM.value|round|default(2),
             ] %}
         {% endif %}
 
-        {# ... @zenit - replace dot by underscore because of grid of five #}
-        {% set configListingColumns = configListingColumns|join(',')|replace({'.': '_'})|split(',') %}
         {% set listingColumns = configListingColumns|join(' ') %}
 
         {% set isColumnReverse = config.textPosition.value == 'next-to-image' and config.textHorizontalAlign.value == 'center' and config.textVerticalAlign.value == 'flex-start' %}
@@ -229,8 +243,7 @@
             {% sw_include '@zenitPlatformHorizon/storefront/component/listing/zen-category-listing.html.twig' with {
                 navigationTree: customNavigationTree,
                 listingColumns: listingColumns,
-                viewports: viewports,
-                gutter: gutterResult
+                viewports: viewports
             } %}
         {% endblock %}
     {% endif %}

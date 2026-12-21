@@ -1,0 +1,28 @@
+{% block zen_font_select %}
+<div class="zen-font-select">
+    <sw-single-select
+        v-bind="$attrs"
+        :value="value"
+        :options="groupedOptions"
+        :is-loading="isLoading"
+        :popover-classes="['zen-font-select__popover']"
+        @update:value="onUpdateValue"
+        @on-open-change="onOpenChange"
+    >
+        <template #selection-label-property="{ item, labelProperty, getKey }">
+            <span :style="previewStyle(item)">{{ selectionLabel(item, getKey(item, labelProperty)) }}</span>
+        </template>
+
+        <template #result-label-property="{ item, labelProperty, getKey }">
+            <span :style="previewStyle(item)">{{ getKey(item, labelProperty) }}</span>
+        </template>
+    </sw-single-select>
+
+    <router-link
+        class="zen-font-select__manage"
+        :to="{ name: 'zen.theme.horizon.font.index' }"
+    >
+        {{ $t('zen-theme-horizon-font.select.linkManage') }}
+    </router-link>
+</div>
+{% endblock %}

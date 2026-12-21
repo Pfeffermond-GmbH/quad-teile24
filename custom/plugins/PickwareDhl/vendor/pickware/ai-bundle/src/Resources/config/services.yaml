@@ -1,0 +1,111 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    bind:
+      # The browser and the Shopware container can need different addresses for the same local worker.
+      $internalAppUrl: '@=env("default::PICKWARE_AI_APP_INTERNAL_URL") ?? env("string:default:pickware_ai.default_app_url:PICKWARE_AI_APP_URL")'
+
+  Pickware\AiBundle\:
+    resource: '../../'
+    exclude:
+      - '../../**/*Event.php'
+      - '../../**/*Exception.php'
+      - '../../**/*Incompatibility.php'
+      - '../../**/*Message.php'
+      - '../../**/*Error.php'
+      - '../../Administration/'
+      - '../../Installation/'
+      - '../../Test/'
+
+  pickware_ai.agents_platform_http_client:
+    class: GuzzleHttp\Client
+
+  # Make the logger public, so the plugin installer can report a failed agent ACL role build.
+  pickware_ai.logger_public:
+    alias: logger
+    public: true
+
+  # Public, so the plugin installer can let the uninstall remove the agent ACL role.
+  Pickware\AiBundle\Acl\PickwareAiAgentAclRoleWriteRestrictorSubscriber:
+    public: true
+
+  # Pickware's MCP server runs on its own private chain of services so it is not affected by
+  # Shopware Core's MCP integration (Shopware > 6.7.10.1), which also configures the shared
+  # `mcp.*` services from `symfony/mcp-bundle`. Using a separate `Mcp\Server` instance gives us
+  # control over server identity (name/version), tool discovery (scan_dirs), session storage, and
+  # request handlers, with no leakage in either direction.
+  pickware_ai.mcp.session_cache:
+    class: Symfony\Component\Cache\Psr16Cache
+    arguments:
+      - '@cache.app'
+  pickware_ai.mcp.session_store:
+    class: Mcp\Server\Session\Psr16SessionStore
+    arguments:
+      - '@pickware_ai.mcp.session_cache'
+      - 'pickware-ai-mcp-'
+      - 3600
+  pickware_ai.mcp.discovery_cache:
+    class: Symfony\Component\Cache\Psr16Cache
+    arguments:
+      - '@cache.system'
+  # McpBundle registers its own `mcp.*` factories only while it configures a server, which it stopped
+  # doing by default in 0.13, so these are owned here instead.
+  pickware_ai.mcp.psr17_factory:
+    class: Http\Discovery\Psr17Factory
+  pickware_ai.mcp.psr_http_factory:
+    class: Symfony\Bridge\PsrHttpMessage\Factory\PsrHttpFactory
+    arguments:
+      - '@pickware_ai.mcp.psr17_factory'
+      - '@pickware_ai.mcp.psr17_factory'
+      - '@pickware_ai.mcp.psr17_factory'
+      - '@pickware_ai.mcp.psr17_factory'
+  pickware_ai.mcp.http_foundation_factory:
+    class: Symfony\Bridge\PsrHttpMessage\Factory\HttpFoundationFactory
+  Pickware\AiBundle\Mcp\FeatureFlagAwareMcpRegistry:
+    arguments:
+      # A fresh, private Registry is constructed inline (never autowired) so Shopware Core's shared
+      # mcp.registry cannot leak in.
+      $registry: !service
+        class: Mcp\Capability\Registry
+        arguments:
+          - '@event_dispatcher'
+          - '@logger'
+  pickware_ai.mcp.server:
+    class: Mcp\Server
+    factory: ['@Pickware\AiBundle\Mcp\McpServerFactory', 'create']
+  Pickware\AiBundle\Mcp\ToolCallRequestHandler:
+    # Disable autoconfigure so McpBundle does not add the global `mcp.request_handler` tag, which would
+    # also wrap tool calls on Shopware's shared MCP server. The Pickware server picks up this handler
+    # explicitly in McpServerFactory.
+    autoconfigure: false
+    autowire: true
+
+parameters:
+  # Populated by PickwareMcpToolLocatorCompilerPass with the directories of all Pickware MCP capabilities.
+  pickware_ai.mcp.scan_dirs: []
+
+  pickware_ai.default_app_url: 'https://app.pickware.ai'
+  # Browser-facing origin; server-side clients receive the internalAppUrl binding above.
+  pickware_ai.app_url: '%env(string:default:pickware_ai.default_app_url:PICKWARE_AI_APP_URL)%'
+
+  # This shop's public URL as seen by the agent runtime, falling back to Shopware's APP_URL
+  # container parameter (defined by Shopware core, not this bundle).
+  pickware_ai.public_url: '%env(string:default:APP_URL:PICKWARE_AI_PUBLIC_URL)%'
+
+  # MCP Rate Limit
+  pickware_ai.default_mcp_rate_limit_enabled: false
+  pickware_ai.mcp_rate_limit_enabled: '%env(bool:default:pickware_ai.default_mcp_rate_limit_enabled:PICKWARE_AI_MCP_RATE_LIMITING_ENABLED)%'
+  pickware_ai.default_mcp_rate_limit: 180
+  pickware_ai.mcp_rate_limit: '%env(int:default:pickware_ai.default_mcp_rate_limit:PICKWARE_AI_MCP_RATE_LIMIT)%'
+  pickware_ai.default_mcp_rate_limit_interval: '1 minute'
+  pickware_ai.mcp_rate_limit_interval: '%env(string:default:pickware_ai.default_mcp_rate_limit_interval:PICKWARE_AI_MCP_RATE_LIMIT_INTERVAL)%'
+
+shopware:
+  api:
+    rate_limiter:
+      pickware_ai_mcp:
+        enabled: '%pickware_ai.mcp_rate_limit_enabled%'
+        policy: 'sliding_window'
+        limit: '%pickware_ai.mcp_rate_limit%'
+        interval: '%pickware_ai.mcp_rate_limit_interval%'

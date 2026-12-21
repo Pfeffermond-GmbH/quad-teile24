@@ -1,7 +1,7 @@
 .sw-cms-block-zen-layout-simple-8-4 {
     display: grid;
     grid-template-columns: 1fr;
-    grid-gap: 40px;
+    gap: 40px;
 
     .is--tablet-landscape & {
         grid-template-columns: 8fr 4fr;
@@ -18,7 +18,7 @@
     &__side-elements {
         display: grid;
         grid-template-columns: 1fr;
-        grid-gap: 40px;
+        gap: 40px;
         height: 100%;
     }
 }

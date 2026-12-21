@@ -1,0 +1,9 @@
+id: 6fb538e3233a44bda28f40bfdc1c8cfc
+version_upgrade: patch
+message:
+  de: Verbessert die Stabilität beim Verbinden von KI-Assistenten.
+  en: Improves the stability of connecting AI assistants.
+modules:
+  - general
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/15451

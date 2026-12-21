@@ -60,7 +60,7 @@ export default class ZenUtilReInitPlugin extends window.PluginBaseClass {
             return;
         }
 
-        element.$emitter.subscribe(eventName, cb);
+        element.$emitter.subscribe(eventName + '.ZenUtilReInitPlugin', cb);
     }
 
     /**

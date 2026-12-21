@@ -1,16 +1,24 @@
 {% sw_extends '@Storefront/storefront/layout/breadcrumb.html.twig' %}
 
-{# shopware-block: 5f4d9eb72247ff74d90f06becf5f260a786335bdfc1a5e40756bfff3f94a43ef@v6.7.2.0 #}
-{% block layout_breadcrumb_list %}
-    {% if not cmsBreadcrumbs %}
-        <div class="breadcrumb-container">
-            <div class="container">
-                <div class="breadcrumb-wrap{% if not cmsBreadcrumbs %} base-breadcrumb{% endif %} justify-content-{{ theme_config('zen-breadcrumbs-align')|replace({'flex-': ''}) }}">
-    {% endif %}
+{% set alignment = horizontalAlign|default(theme_config('zen-breadcrumbs-align')) %}
+{% set homeLabel = context.salesChannel.translated.homeName|default( 'general.homeLink'|trans) %}
+{% set isHomePage = controllerAction|lower === 'home' or page.navigationId === context.saleschannel.navigationCategoryId %}
 
+{# shopware-block: 851a2500a1559363ea471c53b8a7acfd0f6fe29ce43b7a292d0524d7ad045b66@v6.7.16.0 #}
+{% block layout_breadcrumb_inner %}
+    <div class="container d-flex justify-content-{{ alignment|replace({'flex-': ''}) }}">
+        {{ parent() }}
+    </div>
+{% endblock %}
+
+{# shopware-block: 1d5da2f46f74b5fdf1eead726d2e10fa59f5f2d98d0f429d27e8cf703cb629cb@v6.7.16.0 #}
+{% block layout_breadcrumb_list %}
+    {# @deprecated tag:v6.8.0 - BreadcrumbList microdata replaced by JSON-LD in json-ld-breadcrumb.html.twig. Will be removed. #}
     <ol class="breadcrumb"
+        {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
         itemscope
-        itemtype="https://schema.org/BreadcrumbList">
+        itemtype="https://schema.org/BreadcrumbList"
+        {% endif %}>
 
         {# ... @zenit - add pretext #}
         {% block zen_layout_breadcrumb_list_pretext %}
@@ -24,22 +32,29 @@
         {# ... @zenit - add home link #}
         {% block zen_layout_breadcrumb_list_home %}
             {% if theme_config('zen-breadcrumbs-home') %}
-                {% set homeLabel = context.salesChannel.translated.homeName|default( 'general.homeLink'|trans) %}
-
                 <li class="breadcrumb-item home-link"
-                    itemprop="itemListElement"
-                    itemscope
-                    itemtype="https://schema.org/ListItem">
+                    {# @deprecated tag:v6.8.0 - BreadcrumbList item microdata replaced by JSON-LD in json-ld-breadcrumb.html.twig. Will be removed. #}
+                    {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                        itemprop="itemListElement"
+                        itemscope
+                        itemtype="https://schema.org/ListItem"
+                    {% endif %}>
 
+                    {# @deprecated tag:v6.8.0 - BreadcrumbList url microdata replaced by JSON-LD in json-ld-breadcrumb.html.twig. Will be removed. #}
                     <a href="{{ path('frontend.home.page') }}"
-                       class="breadcrumb-link{% if controllerAction is same as('home') %} is-active{% endif %}"
+                       class="breadcrumb-link{% if isHomePage %} is-active{% endif %}"
                        title="{{ homeLabel|striptags }}"
-                       itemprop="item">
-                        <link itemprop="url"
-                              href="{{ path('frontend.home.page') }}">
-                        <span class="breadcrumb-title" itemprop="name">{{ homeLabel|sw_sanitize }}</span>
+                       {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}itemprop="item"{% endif %}>
+                        {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                            <link itemprop="url"
+                                  href="{{ path('frontend.home.page') }}">
+                        {% endif %}
+                        <span class="breadcrumb-title" {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}itemprop="name"{% endif %}>{{ homeLabel|sw_sanitize }}</span>
                     </a>
-                    <meta itemprop="position" content="0">
+                    {# @deprecated tag:v6.8.0 - BreadcrumbList position microdata replaced by JSON-LD in json-ld-breadcrumb.html.twig. Will be removed. #}
+                    {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                        <meta itemprop="position" content="0">
+                    {% endif %}
                 </li>
 
                 {# @deprecated tag:v6.8.0 - Block will be removed, the separator has been moved to a CSS only solution - Extend the `layout_breadcrumb_list_item` block if needed #}
@@ -47,32 +62,45 @@
             {% endif %}
         {% endblock %}
 
-        {% for breadcrumbCategory in breadcrumbCategories %}
-            {% set key = breadcrumbCategory.id %}
-            {% set name = breadcrumbCategory.translated.name %}
-            {% set categoryUrl = breadcrumbCategory.seoUrl %}
+        {# @deprecated tag:v6.8.0 - Variable `breadcrumbCategory` will be replaced by `breadcrumb` #}
+        {% for breadcrumbCategory in ((getAllFeatures()['BREADCRUMB_REWORK']|default(false) === true and feature('BREADCRUMB_REWORK')) ? breadcrumbCollection : breadcrumbCategories) %}
+            {% if getAllFeatures()['BREADCRUMB_REWORK']|default(false) === true and feature('BREADCRUMB_REWORK') %}
+                {# @deprecated tag:v6.8.0 - Setting variable `breadcrumb` here will be removed #}
+                {% set breadcrumb = breadcrumbCategory %}
+
+                {% set categoryId = breadcrumb.categoryId %}
+                {% set type = breadcrumb.type %}
+                {% set name = breadcrumb.name %}
+                {% set categoryUrl = seoUrl('frontend.navigation.page', { navigationId: categoryId }) %}
+                {% set shouldOpenInNewTab = breadcrumb.shouldOpenInNewTab %}
+                {% set isActive = categoryId is same as(activeId) %}
+            {% else %}
+                {# @deprecated tag:v6.8.0 - Variable `key` will be replaced by `categoryId` #}
+                {% set key = breadcrumbCategory.id %}
+                {% set type = breadcrumbCategory.type %}
+                {% set name = breadcrumbCategory.translated.name %}
+                {% set categoryUrl = breadcrumbCategory.seoUrl %}
+                {% set shouldOpenInNewTab = breadcrumbCategory.shouldOpenInNewTab %}
+                {% set isActive = key is same as(categoryId) %}
+            {% endif %}
 
             {# ... @zenit - @deprecated tag:v6.8.0 - add backwards compatibility for 'breadcrumbCategory.seoUrl' #}
             {% set categoryUrl = categoryUrl is defined and categoryUrl ? categoryUrl : category_url(breadcrumbCategory) %}
 
             {{ sw_block('layout_breadcrumb_list_item') }}
 
-            {# @deprecated tag:v6.8.0 - Block will be removed, the separator has been moved to a CSS only solution - Extend the `layout_breadcrumb_list_item` block if needed #}
-            {# shopware-block: 25a1d3321aa65ef044cdaef6ed7f9b999366604bdb555c5efe4977a9895452d0@v6.7.2.0 #}
-            {% block layout_breadcrumb_placeholder %}
-                {% if key != breadcrumbKeys|last %}
-                    {# ... @zenit - change div to li #}
-                    <li class="breadcrumb-placeholder" aria-hidden="true">
-                        {% sw_icon 'arrow-medium-right' style { size: 'fluid', pack: 'solid' } %}
-                    </li>
-                {% endif %}
-            {% endblock %}
+            {% if not (getAllFeatures()['BREADCRUMB_REWORK']|default(false) === true and feature('BREADCRUMB_REWORK')) %}
+                {# @deprecated tag:v6.8.0 - Block will be removed, the separator has been moved to a CSS only solution - Extend the `layout_breadcrumb_list_item` block if needed #}
+                {# shopware-block: 25a1d3321aa65ef044cdaef6ed7f9b999366604bdb555c5efe4977a9895452d0@v6.7.2.0 #}
+                {% block layout_breadcrumb_placeholder %}
+                    {% if key != breadcrumbKeys|last %}
+                        {# ... @zenit - change div to li #}
+                        <li class="breadcrumb-placeholder" aria-hidden="true">
+                            {% sw_icon 'arrow-medium-right' style { size: 'fluid', pack: 'solid' } %}
+                        </li>
+                    {% endif %}
+                {% endblock %}
+            {% endif %}
         {% endfor %}
     </ol>
-
-    {% if not cmsBreadcrumbs %}
-                </div>
-            </div>
-        </div>
-    {% endif %}
 {% endblock %}

@@ -1,0 +1,221 @@
+{% block zen_element_brand %}
+    {% set config = element.fieldConfig.elements %}
+    {% set manufacturers = element.data.manufacturers|default([]) %}
+
+    {% if manufacturers|length > 0 %}
+        {% set customClasses = config.customClasses.value %}
+        {% set blockId = block.id|default(element.id) %}
+        {% set navigationArrows = config.navigationArrows.value|default('outside') %}
+        {% set hasNavigation = navigationArrows != 'none' %}
+        {% set hasDots = config.navigationDots.value ? true : false %}
+        {% set isLinked = config.linkType.value == 'url' %}
+        {% set gutter = config.gutter.value|default('16px') %}
+        {% set titleTag = config.titleTag.value in ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div'] ? config.titleTag.value : 'h2' %}
+
+        {% set viewportKeys = ['XS', 'SM', 'MD', 'LG', 'XL', 'XXL'] %}
+        {% set itemDefaults = { 'XS': 2, 'SM': 3, 'MD': 4, 'LG': 5, 'XL': 6, 'XXL': 6 } %}
+        {% set viewports = [] %}
+        {% set items = {} %}
+
+        {% for key in viewportKeys %}
+            {% set itemValue = min(12, max(1, config['items' ~ key].value|default(itemDefaults[key])|round)) %}
+
+            {% if config['slider' ~ key].value|default(false) %}
+                {% set viewports = viewports|merge([key]) %}
+            {% endif %}
+
+            {% set items = items|merge({(key|lower): itemValue}) %}
+        {% endfor %}
+
+        {% set elemClasses = [
+            config.verticalAlign.value ? 'has-vertical-alignment' : null
+        ]|filter(item => item is not null) %}
+
+        {% set sliderClasses = [
+            hasNavigation ? 'has-nav' : null,
+            hasDots ? 'has-dots-outside' : null,
+            config.customTile.value ? 'has-tile' : null,
+            config.showName.value ? 'has-name' : null
+        ]|merge(viewports|map(viewport => 'has-slider-' ~ viewport|lower))|filter(item => item is not null) %}
+
+        {% set elemStyles = {
+            '--zen-cms-brand-logo-height': config.logoHeight.value,
+            '--zen-cms-brand-tile-bg': config.customTile.value ? config.tileBackgroundColor.value : null,
+            '--zen-cms-brand-tile-border-color': config.customTile.value ? config.tileBorderColor.value : null,
+            '--zen-cms-brand-tile-border-width': config.customTile.value ? config.tileBorderWidth.value : null,
+            '--zen-cms-brand-tile-radius': config.customTile.value ? config.tileBorderRadius.value : null,
+            '--zen-cms-brand-tile-padding': config.customTile.value ? config.tilePadding.value : null
+        }|filter(item => item is not null and item is not same as('')) %}
+
+        {% set rowStyles = {
+            '--bs-gutter-x': gutter,
+            '--bs-gutter-y': gutter
+        }|filter(item => item is not null) %}
+
+        {% set brandSliderOptions = {
+            viewports: viewports,
+            slider: {
+                gutter: gutter|intval,
+                autoplayButtonOutput: false,
+                nav: hasDots,
+                navPosition: 'bottom',
+                controls: hasNavigation,
+                mouseDrag: true,
+                ariaLive: true,
+                loop: true,
+                autoplay: config.rotate.value ? true : false,
+                autoplayTimeout: config.autoplayTimeout.value|default(3000),
+                autoplayHoverPause: true,
+                speed: config.speed.value|default(300),
+                preventScrollOnTouch: 'auto',
+                swipeAngle: 45,
+                responsive: {
+                    xs: { items: items.xs },
+                    sm: { items: items.sm },
+                    md: { items: items.md },
+                    lg: { items: items.lg },
+                    xl: { items: items.xl },
+                    xxl: { items: items.xxl }
+                }
+            }
+        } %}
+
+        {% block zen_element_brand_element %}
+            <div id="cms-element-{{ element.type }}-{{ element.id }}"
+                 class="cms-element-{{ element.type }}-{{ element.id }} cms-element-{{ element.type }} {{ elemClasses|join(' ') }} {{ customClasses }}">
+
+                {% block zen_element_brand_style %}
+                    <style>
+                        {% if elemStyles %}
+                            .cms-element-{{ element.type }}-{{ element.id }} {
+                                {% for property, value in elemStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        {% endif %}
+
+                        {% if rowStyles %}
+                            .cms-element-{{ element.type }}-{{ element.id }} .brand-slider,
+                            .cms-element-{{ element.type }}-{{ element.id }} .brand-slider-container {
+                                {% for property, value in rowStyles %}
+                                    {{ property }}: {{ value }};
+                                {% endfor %}
+                            }
+                        {% endif %}
+                    </style>
+                {% endblock %}
+
+                {% if config.verticalAlign.value %}
+                    <div class="cms-element-alignment{% if config.verticalAlign.value == "center" %} align-self-center{% elseif config.verticalAlign.value == "flex-end" %} align-self-end{% else %} align-self-start{% endif %}">
+                {% endif %}
+
+                {% block zen_element_brand_title %}
+                    {% if config.title.value %}
+                        <div class="cms-element-title">
+                            <{{ titleTag }} class="cms-element-title-paragraph">{{ config.title.value }}</{{ titleTag }}>
+                        </div>
+                    {% endif %}
+                {% endblock %}
+
+                {% block zen_element_brand_slider %}
+                    <div class="base-slider brand-slider {{ sliderClasses|join(' ') }}"
+                         style="{% for key, value in items %}--zen-slider-items-{{ key }}: {{ value }}; {% endfor %}"
+                         {% if viewports|length > 0 %}
+                             data-zen-brand-slider="true"
+                             data-zen-brand-slider-options="{{ brandSliderOptions|json_encode }}"
+                         {% endif %}
+                         role="region"
+                         aria-label="{{ config.title.value ?: 'zentheme.element.cmsBrand.ariaLabel'|trans|striptags }}"
+                         tabindex="0">
+
+                        {% block zen_element_brand_skip_slider %}
+                            {% sw_include '@Storefront/storefront/component/skip-target.html.twig' with {
+                                targetId: blockId,
+                                snippet: 'zentheme.element.cmsBrand.skipSlider'
+                            } %}
+                        {% endblock %}
+
+                        {% block zen_element_brand_container %}
+                            <div class="row brand-slider-container"
+                                 data-zen-brand-slider-container="true">
+                                {% for manufacturer in manufacturers %}
+                                    {% block zen_element_brand_item %}
+                                        {% set name = manufacturer.translated.name|default(manufacturer.name) %}
+                                        {% set link = isLinked ? manufacturer.link|default('') : '' %}
+
+                                        <div class="brand-slider-item">
+                                            {% if link %}
+                                                <a href="{{ link }}"
+                                                   class="brand-slider-box is-link"
+                                                   {% if config.newTab.value %}target="_blank" rel="noopener"{% endif %}>
+                                            {% else %}
+                                                <div class="brand-slider-box">
+                                            {% endif %}
+
+                                                {% block zen_element_brand_item_logo %}
+                                                    <div class="brand-slider-logo">
+                                                        {% if manufacturer.media %}
+                                                            {% sw_thumbnails 'brand-slider-thumbnails' with {
+                                                                media: manufacturer.media,
+                                                                sizes: { 'default': '300px' },
+                                                                attributes: {
+                                                                    class: 'brand-slider-image',
+                                                                    alt: config.showName.value ? '' : name,
+                                                                    loading: 'lazy'
+                                                                }
+                                                            } %}
+                                                        {% else %}
+                                                            <span class="brand-slider-fallback">{{ name }}</span>
+                                                        {% endif %}
+                                                    </div>
+                                                {% endblock %}
+
+                                                {% block zen_element_brand_item_name %}
+                                                    {% if config.showName.value and manufacturer.media %}
+                                                        <span class="brand-slider-name">{{ name }}</span>
+                                                    {% endif %}
+                                                {% endblock %}
+
+                                            {% if link %}
+                                                </a>
+                                            {% else %}
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    {% endblock %}
+                                {% endfor %}
+                            </div>
+                        {% endblock %}
+
+                        {% block zen_element_brand_controls %}
+                            {% if hasNavigation and viewports|length > 0 %}
+                                <div class="brand-slider-controls-container">
+                                    <div class="base-slider-controls"
+                                         role="navigation"
+                                         data-zen-brand-slider-controls="true">
+                                        <button class="base-slider-controls-prev brand-slider-controls-prev is-nav-prev-{{ navigationArrows }}"
+                                                aria-label="{{ 'general.previous'|trans|striptags }}">
+                                            {% sw_icon 'arrow-head-left' %}
+                                        </button>
+                                        <button class="base-slider-controls-next brand-slider-controls-next is-nav-next-{{ navigationArrows }}"
+                                                aria-label="{{ 'general.next'|trans|striptags }}">
+                                            {% sw_icon 'arrow-head-right' %}
+                                        </button>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        {% endblock %}
+                    </div>
+                {% endblock %}
+
+                {% block zen_element_brand_target_after_slider %}
+                    <div id="content-after-target-{{ blockId }}"></div>
+                {% endblock %}
+
+                {% if config.verticalAlign.value %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endblock %}
+    {% endif %}
+{% endblock %}

@@ -45,6 +45,12 @@ https://getbootstrap.com/docs/4.3/components/forms/#select-menu
 
     &:disabled {
         cursor: not-allowed;
+
+        @if $zen-layout-forms-style == "underlined" {
+            // we need an disabled indicator for underlined form fields without floating labels
+            // with floating labels the background will be set to transparent, because the label indicates disabled state
+            background-color: rgba($gray-400, .25);
+        }
     }
 
     //options have to be addressed directly to fix a firefox issue where options are transparent when <select> is not focused while clicking

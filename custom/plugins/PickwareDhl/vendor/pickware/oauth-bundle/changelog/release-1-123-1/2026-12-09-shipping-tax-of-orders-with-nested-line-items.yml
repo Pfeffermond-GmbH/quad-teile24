@@ -1,0 +1,10 @@
+id: ad50c736b7ca4594b348c6ba187e7304
+version_upgrade: patch
+message:
+  de: Versandkosten einer Bestellung mit Unterpositionen behalten ihre Steuer, wenn die Bestellung bearbeitet wird.
+  en: Shipping costs of an order with sub-items keep their tax when the order is edited.
+modules:
+  - orders
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/19889
+origin: shopware-extensions-bundle 3.210.1

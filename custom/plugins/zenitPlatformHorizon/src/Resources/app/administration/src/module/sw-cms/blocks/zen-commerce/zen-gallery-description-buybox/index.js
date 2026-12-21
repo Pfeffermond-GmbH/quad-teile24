@@ -22,7 +22,10 @@ Shopware.Service('cmsService').registerCmsBlock({
     },
     slots: {
         left: 'image-gallery',
+        'left-after': 'zen-grid-placeholder',
+        'right-top-before': 'zen-grid-placeholder',
         'right-top': 'buy-box',
+        'right-top-after': 'zen-grid-placeholder',
         'right-bottom': 'product-description-reviews',
     },
 });

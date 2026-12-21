@@ -1,0 +1,32 @@
+// the themes as in the theme modal of the sales channel: cards with a check
+.zen-theme-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &__label {
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    &__item {
+        position: relative;
+
+        &.is--selected .sw-theme-list-item {
+            border-color: var(--color-border-brand-default);
+        }
+
+        .sw-theme-list-item__locked {
+            display: none;
+        }
+
+        .mt-field--checkbox {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            width: 16px;
+            margin: 0;
+            grid-template-columns: 16px;
+        }
+    }
+}

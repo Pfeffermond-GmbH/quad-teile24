@@ -18,16 +18,16 @@
     &__gallery {
         display: grid;
         grid-template-columns: 22px 1fr;
-        grid-gap: 4px;
+        gap: 4px;
     }
 
     &__images {
         display: grid;
         grid-auto-rows: 22px;
-        grid-gap: 4px;
+        gap: 4px;
 
         img {
-            border: 1px solid $color-gray-300;
+            border: 1px solid var(--color-border-secondary-default, $color-gray-300);
             border-radius: 2px;
             display: block;
             object-fit: cover;
@@ -74,7 +74,7 @@
 }
 
 .sw-cms-preview-zen-gallery-description-buybox-product-description-reviews {
-    color: $color-darkgray-200;
+    color: var(--color-text-primary-default, $color-darkgray-200);
     padding: 10px;
 
     &__tabs {
@@ -90,20 +90,20 @@
 
     &__tab-description,
     &__tab-reviews {
-        color: $color-gray-500;
-        border-bottom: 1px solid $color-gray-500;
+        color: var(--color-text-secondary-default, $color-gray-500);
+        border-bottom: 1px solid var(--color-border-secondary-default, $color-gray-500);
         margin: auto 10px auto 0;
         padding: 0 0 5px;
     }
 
     &__tab-description {
-        color: $color-darkgray-200;
-        border-bottom: 1px solid $color-darkgray-200;
+        color: var(--color-text-primary-default, $color-darkgray-200);
+        border-bottom: 1px solid var(--color-border-secondary-default, $color-darkgray-200);
     }
 
     &__content {
         font-size: $font-size-xxs;
-        color: $color-darkgray-200;
+        color: var(--color-text-primary-default, $color-darkgray-200);
     }
 
     &__placeholder {
@@ -111,7 +111,7 @@
             margin: 8px 0;
             height: 0.6em;
             border-radius: 4px;
-            background-color: $color-gray-100;
+            background-color: var(--color-background-tertiary-default, $color-gray-100);
             width: 80%;
         }
 

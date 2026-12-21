@@ -1,0 +1,128 @@
+.cms-element-zen-shop-the-look {
+    .cms-shop-the-look {
+        --#{$zen-prefix}cms-shop-the-look-gap: #{$grid-gutter-width * 2};
+
+        // small screens: texts, image and slider below each other
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "intro"
+            "image"
+            "slider";
+        row-gap: $spacer-lg;
+
+        // the image spans all rows, texts and slider are centered next to it
+        @include media-breakpoint-up(md) {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-rows: 1fr auto auto 1fr;
+            grid-template-areas:
+                "image ."
+                "image intro"
+                "image slider"
+                "image .";
+            column-gap: var(--#{$zen-prefix}cms-shop-the-look-gap);
+            row-gap: 0;
+        }
+    }
+
+    // the image follows the slider in the markup
+    &.is-image-right .cms-shop-the-look {
+        grid-template-areas:
+            "intro"
+            "slider"
+            "image";
+
+        @include media-breakpoint-up(md) {
+            grid-template-areas:
+                ". image"
+                "intro image"
+                "slider image"
+                ". image";
+        }
+    }
+
+    @include media-breakpoint-up(md) {
+        &.is-ratio-60-40 .cms-shop-the-look {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        }
+
+        &.is-ratio-40-60 .cms-shop-the-look {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        }
+
+        &.is-image-right.is-ratio-60-40 .cms-shop-the-look {
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        }
+
+        &.is-image-right.is-ratio-40-60 .cms-shop-the-look {
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        }
+    }
+
+    .cms-shop-the-look-intro {
+        grid-area: intro;
+        min-width: 0;
+
+        @include media-breakpoint-up(md) {
+            margin-bottom: $spacer-lg;
+        }
+    }
+
+    &.is-text-center .cms-shop-the-look-intro {
+        text-align: center;
+    }
+
+    &.is-text-right .cms-shop-the-look-intro {
+        text-align: right;
+    }
+
+    .cms-shop-the-look-image {
+        grid-area: image;
+        align-self: center;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: fit-content;
+        max-width: 100%;
+        border-radius: var(--#{$zen-prefix}cms-element-border-radius);
+
+        &.is-stretch,
+        &.is-cover {
+            width: 100%;
+        }
+
+        // a cropped image fills the height of texts and slider next to it
+        &.is-cover {
+            align-self: stretch;
+        }
+
+        // the min-height of the image container is filled by the image in cover mode
+        .zen-hotspot-media.is-cover {
+            flex: 1 1 auto;
+        }
+    }
+
+    .cms-shop-the-look-headline {
+        margin-bottom: .5rem;
+    }
+
+    .cms-shop-the-look-description {
+        > :last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .cms-shop-the-look-slider {
+        grid-area: slider;
+        min-width: 0;
+
+        // the cards of the other products are dimmed, while a hotspot is open
+        .product-slider-item {
+            transition: opacity .2s ease;
+        }
+    }
+
+    .has-active-product .cms-shop-the-look-slider .product-slider-item.tns-slide-active:not(.is-active-product) {
+        opacity: .4;
+    }
+}

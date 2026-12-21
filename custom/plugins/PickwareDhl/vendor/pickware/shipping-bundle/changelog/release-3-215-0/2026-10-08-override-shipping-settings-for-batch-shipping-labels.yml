@@ -1,0 +1,12 @@
+id: 8027eb3f50024cb09b1b67eba81c28b4
+version_upgrade: minor
+title:
+  de: Versandeinstellungen für mehrere Bestellungen
+  en: Shipping settings for multiple orders
+message:
+  de: Beim Erstellen von Versandetiketten für mehrere Bestellungen zeigt das Modal die hinterlegten Versanddienstleister und Versandarten. Mit „Versandeinstellungen für alle Bestellungen überschreiben“ lassen sich Versanddienstleister, Produkt und Versandoptionen einmal für alle ausgewählten Bestellungen festlegen.
+  en: When creating shipping labels for multiple orders, the modal shows the stored carriers and shipping methods. "Override shipping settings for all orders" sets the carrier, product and shipping options once for all selected orders.
+modules:
+  - shipping-labels
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/16989

@@ -4,19 +4,14 @@
         .nav-item {
             > .dropdown-menu {
                 &.show {
-                    .navigation-flyout-content  .navigation-flyout-categories > div,
+                    .navigation-flyout-col,
                     .navigation-dropdown-item {
                         --animation-duration: #{$zen-layout-reveal-animation-duration}s;
                         --animation-delay: #{$zen-layout-reveal-animation-delay}s;
                         @extend .zen-dropdown-fade-in;
 
-
-                        @for $i from 1 through 25 {
-                            &:nth-child(#{$i}) {
-                                // we need less delay on navigation, so we will start initially with -0.15s, but we should not have negative delay
-                                animation-delay: max(0s, calc(-0.15s + var(--animation-delay) + #{$i * .05}s));
-                            }
-                        }
+                        // we need less delay on navigation, so we will start initially with -0.15s, but we should not have negative delay
+                        animation-delay: max(0s, calc(-0.15s + var(--animation-delay) + var(--zen-navigation-item, 0) * .05s));
                     }
                 }
             }
@@ -42,6 +37,25 @@
         }
     }
 
+    .top-bar {
+        .top-bar-list {
+            &.show {
+                .top-bar-list-item {
+                    --animation-duration: #{$zen-layout-reveal-animation-duration}s;
+                    --animation-delay: #{$zen-layout-reveal-animation-delay}s;
+                    --animation-offset: 8px;
+                    @extend .zen-dropdown-fade-in;
+
+                    @for $i from 1 through 25 {
+                        &:nth-child(#{$i}) {
+                            // we need less delay on navigation, so we will start initially with -0.15s, but we should not have negative delay
+                            animation-delay: max(0s, calc(-0.15s + var(--animation-delay) + #{$i * .05}s));
+                        }
+                    }
+                }
+            }
+        }
+    }
 
     .offcanvas {
         // exclude cart offcanvas because ajax reloads
@@ -75,7 +89,51 @@
         }
     }
 
+    @if $zen-category-filter-horizontal-collapse == 1 and $zen-category-filter-horizontal-limit > 0 {
+        .filter-panel:not(.is--sidebar) .is--zen-filter-limited:not(.is--collapsed) {
+            > .filter-panel-item:nth-child(n + #{$zen-category-filter-horizontal-limit + 1}) {
+                --animation-duration: #{$zen-layout-reveal-animation-duration}s;
+                --animation-delay: #{$zen-layout-reveal-animation-delay}s;
+                @extend .zen-dropdown-fade-in;
+            }
+
+            @for $i from 1 through 25 {
+                > .filter-panel-item:nth-child(#{$zen-category-filter-horizontal-limit + $i}) {
+                    animation-delay: max(0s, calc(-0.15s + var(--animation-delay) + #{$i * .05}s));
+                }
+            }
+
+            // the animation creates a stacking context per item, so the item with an open dropdown has to be lifted above its siblings
+            > .filter-panel-item:has(.dropdown-menu.show) {
+                z-index: 1;
+            }
+        }
+    }
+
+    @if $zen-category-filter-sidebar-collapse == 1 and $zen-category-filter-sidebar-limit > 0 {
+        .filter-panel.is--sidebar .is--zen-filter-limited:not(.is--collapsed) {
+            > .filter-panel-item:nth-child(n + #{$zen-category-filter-sidebar-limit + 1}) {
+                --animation-duration: #{$zen-layout-reveal-animation-duration}s;
+                --animation-delay: #{$zen-layout-reveal-animation-delay}s;
+                @extend .zen-dropdown-fade-in;
+            }
+
+            @for $i from 1 through 25 {
+                > .filter-panel-item:nth-child(#{$zen-category-filter-sidebar-limit + $i}) {
+                    animation-delay: max(0s, calc(-0.15s + var(--animation-delay) + #{$i * .05}s));
+                }
+            }
+        }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+        .filter-panel:not(.is--sidebar),
+        .filter-panel.is--sidebar {
+            .is--zen-filter-limited:not(.is--collapsed) > .filter-panel-item:nth-child(n) {
+                animation: none;
+            }
+        }
+
         .main-navigation-menu {
             .nav-item {
                 > .dropdown-menu {
@@ -103,4 +161,3 @@
         }
     }
 }
-

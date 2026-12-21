@@ -35,7 +35,7 @@ export default class ZenOffCanvasCookieConfigurationReinitPlugin extends window.
         }
 
         if (this._offcanvasMenuPlugin) {
-            this._offcanvasMenuPlugin.$emitter.subscribe('openMenu', this._initializeCookieConfiguration.bind(this));
+            this._offcanvasMenuPlugin.$emitter.subscribe('openMenu.ZenOffCanvasCookieConfigurationReinitPlugin', this._initializeCookieConfiguration.bind(this));
         }
     }
 

@@ -95,6 +95,9 @@ class DhlProduct implements JsonSerializable
         return self::PRODUCT_CODE_NAME_MAPPING[$this->code];
     }
 
+    /**
+     * @return array{code: string, name: string, procedure: string}
+     */
     public function jsonSerialize(): array
     {
         return [

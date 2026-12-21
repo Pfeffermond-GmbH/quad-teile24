@@ -1,0 +1,13 @@
+id: be6284f383c84f62b4a9e788bb7785bc
+version_upgrade: minor
+title:
+  de: Bilder und PDF-Dateien im Pickware AI Chat
+  en: Images and PDF files in the Pickware AI chat
+message:
+  de: Im Pickware AI Chat können jetzt Bilder und PDF-Dateien an eine Nachricht angehängt werden.
+  en: Images and PDF files can now be attached to a message in the Pickware AI chat.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/15394
+origin: ai-bundle 1.126.0

@@ -1,0 +1,9 @@
+{
+    "sw-cms": {
+        "blocks": {
+            "zenHotspotImage": {
+                "label": "Bild mit Hotspots"
+            }
+        }
+    }
+}

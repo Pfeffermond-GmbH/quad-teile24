@@ -1,14 +1,39 @@
-// Helper mixin to style :focus-visible states uniform
-@mixin focus-visible($color, $inset: false) {
+/* Helper mixin to style :focus-visible states uniform.
+   The 'force' option prevents the focus ring from being
+   overlayed by inner elements backgrounds by adding a
+   pseudo element.
+ */
+@mixin focus-visible($color, $inset: false, $force: false, $radius: 5px) {
     --#{$zen-prefix}focus-visible-contrast-rgb: #{to-rgb(color-contrast($color))};
     --#{$zen-prefix}focus-visible-rgb: #{to-rgb($color)};
 
-    @if $inset == true {
+    @if $inset == true and $force == false {
         box-shadow: inset 0 0 $focus-ring-blur $focus-ring-outer-width rgba(var(--#{$zen-prefix}focus-visible-contrast-rgb)), inset 0 0 $focus-ring-blur $focus-ring-width rgb(var(--#{$zen-prefix}focus-visible-rgb));
-        border-radius: 5px;
+
+        @if $radius {
+            border-radius: $radius;
+        }
+    } @else if $inset == true and $force == true {
+        position: relative;
+        box-shadow: none;
+
+        @if $radius {
+            border-radius: $radius;
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            box-shadow: inset 0 0 $focus-ring-blur $focus-ring-outer-width rgba(var(--#{$zen-prefix}focus-visible-contrast-rgb)), inset 0 0 $focus-ring-blur $focus-ring-width rgb(var(--#{$zen-prefix}focus-visible-rgb));
+
+            @if $radius {
+                border-radius: $radius;
+            }
+        }
     } @else {
         box-shadow: 0 0 $focus-ring-blur $focus-ring-outer-width rgba(var(--#{$zen-prefix}focus-visible-contrast-rgb)), 0 0 $focus-ring-blur $focus-ring-width rgb(var(--#{$zen-prefix}focus-visible-rgb));
     }
-
-    transition: none;
 }

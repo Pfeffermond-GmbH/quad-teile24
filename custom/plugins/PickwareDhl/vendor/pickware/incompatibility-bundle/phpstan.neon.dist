@@ -6,3 +6,4 @@ parameters:
     tmpDir: ../../tools/phpstan/cache/incompatibility-bundle
     paths:
         - src
+        - test/DummyIncompatibility

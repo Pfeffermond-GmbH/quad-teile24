@@ -1,9 +1,15 @@
 .tooltip {
     pointer-events: none;
+    position: absolute; // keep tooltip out of document flow to prevent scroll jump in sticky header
 
     @if is-transparent($zen-container-bg) {
         --#{$prefix}emphasis-color: #{color-contrast($body-bg, $sw-text-color, $zen-light-text-color)};
     } @else {
         --#{$prefix}emphasis-color: #{color-contrast($zen-container-bg, $sw-text-color, $zen-light-text-color)};
+    }
+
+    // hoverable tooltip of the ZenTooltip plugin (WCAG 1.4.13)
+    &.zen-tooltip {
+        pointer-events: auto;
     }
 }

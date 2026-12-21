@@ -1,0 +1,16 @@
+{
+    "id": "018f65f6b8e770c3a50c5df98447ef02",
+    "trigger": "mail.before.send",
+    "payload": {
+        "data": {
+            "senderName": "Pickware Test Shop",
+            "recipients": {
+                "customer@example.com": "Ada Lovelace"
+            }
+        },
+        "templateData": {
+            "eventName": "contact_form.send",
+            "subject": "Contact request received"
+        }
+    }
+}

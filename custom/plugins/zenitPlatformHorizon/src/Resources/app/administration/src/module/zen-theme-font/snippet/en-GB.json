@@ -1,0 +1,105 @@
+{
+    "zen-theme-horizon-font": {
+        "general": {
+            "menuItem": "Fonts",
+            "description": "Manage fonts in the media folder \"Fonts\"",
+            "previewShort": "Aa Bb Cc 123",
+            "previewText": "Sphinx of black quartz, judge my vow."
+        },
+        "list": {
+            "textIntro": "Upload your own fonts or import Google Fonts. All fonts are stored in the media folder \"Fonts\" and delivered from your shop. Choose them in the theme configuration under \"Typo & Colors\" → \"Custom fonts\".",
+            "textHeadline": "Fonts",
+            "buttonCreate": "Add font",
+            "columnName": "Name",
+            "columnPreview": "Preview",
+            "columnFiles": "Files",
+            "errorLoad": "The fonts could not be loaded.",
+            "buttonGoogleImport": "Import from Google Fonts",
+            "labelName": "Font name",
+            "helpTextName": "Used as folder name in the media folder \"Fonts\" and as font name in the storefront, e.g. Rubik.",
+            "errorFontExists": "A font with this name already exists.",
+            "errorDelete": "The font could not be deleted.",
+            "textDeleteConfirm": "Delete the font \"{name}\" including all its files?",
+            "labelSystem": "System font",
+            "helpTextSystem": "For fonts that are already installed on the devices of your visitors, e.g. Arial or Georgia. No files are uploaded, if the font is missing on a device, the fallback font is shown.",
+            "textSystem": "System font",
+            "textThemeFont": "Theme font",
+            "errorCreate": "The font could not be created."
+        },
+        "detail": {
+            "cardGeneral": "General",
+            "cardFiles": "Font files",
+            "cardPreview": "Preview",
+            "labelName": "Name",
+            "helpTextName": "Folder name in the media folder \"Fonts\" and font name in the storefront.",
+            "labelUpload": "Upload files",
+            "helpTextUpload": "WOFF2 (recommended), WOFF, TTF and OTF are allowed. Weight and style are read from the file name. If you change them below, the file is renamed accordingly on saving.",
+            "labelPreviewText": "Preview text",
+            "columnFile": "File",
+            "columnWeight": "Weight",
+            "columnStyle": "Style",
+            "columnActions": "Actions",
+            "buttonRemoveFile": "Delete {file}",
+            "textNoFiles": "No files uploaded yet.",
+            "errorLoad": "The font could not be loaded.",
+            "errorSave": "The changes could not be saved.",
+            "errorUpload": "The file could not be uploaded.",
+            "weightOptions": {
+                "100": "100 – Thin",
+                "200": "200 – Extra Light",
+                "300": "300 – Light",
+                "400": "400 – Regular",
+                "500": "500 – Medium",
+                "600": "600 – Semi Bold",
+                "700": "700 – Bold",
+                "800": "800 – Extra Bold",
+                "900": "900 – Black"
+            },
+            "styleOptions": {
+                "normal": "Normal",
+                "italic": "Italic"
+            },
+            "textDeleteConfirm": "Delete the file \"{file}\"?",
+            "textVariable": "variable",
+            "labelFallback": "Fallback",
+            "helpTextFallback": "Shown while the font is loading or if it is missing. Choose the kind that is most similar to your font.",
+            "fallbackOptions": {
+                "sans-serif": "Sans serif (e.g. Arial)",
+                "serif": "Serif (e.g. Times)",
+                "monospace": "Fixed width (e.g. Courier)",
+                "cursive": "Handwriting",
+                "fantasy": "Decorative",
+                "system-ui": "System font of the device"
+            },
+            "textSystem": "System font without files of its own: it is only shown if it is installed on the visitor's device, otherwise the fallback font is shown."
+        },
+        "googleImport": {
+            "title": "Import from Google Fonts",
+            "intro": "All styles of the font are downloaded once by your server from Google Fonts, with the character sets for Western and Central European languages (latin, latin-ext), and stored in the media folder \"Fonts\". Visitors of your shop do not connect to Google.",
+            "labelFamily": "Font name",
+            "helpTextFamily": "Name exactly as on fonts.google.com, e.g. Rubik or Open Sans.",
+            "placeholderFamily": "e.g. Rubik",
+            "buttonImport": "Import",
+            "linkBrowse": "Browse fonts on fonts.google.com",
+            "buttonPreview": "Load preview",
+            "previewHint": "The preview loads the font in your browser from Google Fonts, visitors of your shop are not affected.",
+            "previewNotFound": "The font \"{family}\" was not found on Google Fonts. Check the spelling.",
+            "errors": {
+                "ZEN_FONT__GOOGLE_NOT_REACHABLE": "Google Fonts cannot be reached right now or the font could not be read from the response. Try again later or upload the files yourself.",
+                "ZEN_FONT__GOOGLE_FAMILY_NOT_FOUND": "The font \"{family}\" was not found on Google Fonts. Check the spelling.",
+                "ZEN_FONT__FONT_EXISTS": "A font with this name already exists.",
+                "generic": "The font could not be imported."
+            }
+        },
+        "select": {
+            "linkManage": "Manage fonts",
+            "textEmpty": "No fonts available yet. Upload your own fonts or import Google Fonts in the font management.",
+            "group": {
+                "management": "Font management",
+                "theme": "Theme fonts",
+                "custom": "Self-embedded"
+            },
+            "selfEmbedded": "Self-embedded: {fontFamily}"
+        }
+    }
+}

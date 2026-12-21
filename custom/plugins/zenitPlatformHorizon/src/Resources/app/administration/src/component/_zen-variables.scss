@@ -1,0 +1,34 @@
+@import "~scss/variables";
+
+// shared look of the zen-* admin components
+$zen-brand: var(--color-border-brand-selected, $color-shopware-brand-500);
+$zen-brand-text: var(--color-text-brand-default, $color-shopware-brand-500);
+$zen-brand-bg: var(--color-background-brand-default, $color-module-blue-50);
+$zen-text: var(--color-text-primary-default, $color-darkgray-200);
+$zen-text-secondary: var(--color-text-secondary-default, $color-gray-600);
+$zen-border: var(--color-border-primary-default, $color-gray-300);
+$zen-bg: var(--color-background-primary-default, $color-white);
+$zen-bg-subtle: var(--color-background-tertiary-default, $color-gray-100);
+$zen-bg-soft: var(--color-background-secondary-default, $color-gray-50);
+$zen-border-strong: var(--color-border-secondary-default, $color-gray-400);
+
+// the width of the content on the pages of the theme
+$zen-page-width: $content-width;
+
+$zen-preview-width: clamp(520px, min(calc((100vh - 520px) * 1.6), 70vw), 1100px);
+$zen-preview-width-short: clamp(520px, min(calc((100vh - 420px) * 1.6), 70vw), 1100px);
+
+@mixin zen-card($radius: 14px) {
+    border: 1px solid $zen-border;
+    border-radius: $radius;
+    background: $zen-bg;
+}
+
+@mixin zen-card-active {
+    border-color: $zen-brand;
+}
+
+@mixin zen-focus-ring($offset: 2px) {
+    outline: 2px solid $zen-brand;
+    outline-offset: $offset;
+}

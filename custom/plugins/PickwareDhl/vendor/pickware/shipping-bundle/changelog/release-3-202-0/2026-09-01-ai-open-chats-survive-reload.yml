@@ -1,0 +1,11 @@
+id: fd84317dce5f49b8a7f4dbc52827a9e4
+version_upgrade: minor
+title:
+  de: Pickware AI Chats bleiben beim Neuladen erhalten
+  en: Pickware AI chats survive a reload
+message:
+  de: Geöffnete Chats mit Pickware AI bleiben jetzt nach einem Neuladen der Administration erhalten.
+  en: Open Pickware AI chats now survive a reload of the administration.
+modules:
+  - pickware-ai
+origin: ai-bundle 1.149.0

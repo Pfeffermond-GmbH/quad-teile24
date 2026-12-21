@@ -1,27 +1,46 @@
 {% sw_extends '@Storefront/storefront/element/cms-element-image-gallery.html.twig' %}
 
-{# shopware-block: df3fd1d36505ebc03715274219a5d2196cb1446cd5de0d20203b16d04d8b4907@v6.7.3.0 #}
+{# shopware-block: 5aefe43abc0a86a37d9cc2e3db518570b4215014a7ee388c165fca37449752f4@v6.7.16.0 #}
 {% block element_image_gallery %}
     {# TODO: @zenit - Check again as soon as Shopware solves the 'config.verticalAlign.value' bug in the original code itself. #}
     {% if element.fieldConfig is defined and element.data is defined %}
         {% if not config %}
             {% set config = element.fieldConfig.elements %}
         {% endif %}
+
+        {# @deprecated tag:v6.8.0 - Product video microdata replaced by JSON-LD in json-ld-product.html.twig. Will be removed. #}
+        {% set isProduct = element.fieldConfig.elements.sliderItems.value == 'product.media' and element.fieldConfig.elements.sliderItems.source == 'mapped' %}
     {% endif %}
 
     {{ parent() }}
 {% endblock %}
 
-{# shopware-block: 31bcf1a9f4d2d625622454711929e1a603c5febf49031f4db5a6b23e03eb87b2@v6.7.3.0 #}
+{# shopware-block: 413059977ab84e957979c5670b57337910a744589c2e7484ef1ead3a75ac66dc@v6.7.16.0 #}
 {% block element_image_gallery_alignment %}
+    {# ... @zenit - scaleZoomImage sizes .magnifier-zoom-image to the ratio of the source image
+    instead of the natural height of its container (usually the buy-widget), which reduces (but
+    does not always fully remove) the mismatch against .magnifier-overlay, most noticeable with
+    portrait-ish zen-product-gallery-slider-image-ratio configs on shorter viewports.
+
+    Root cause: MagnifierPlugin._setZoomImageSize() unconditionally caps the computed height at
+    window.innerHeight / 2, regardless of scaleZoomImage/keepAspectRatioOnZoom. Once that cap
+    engages, the zoom window stays capped no matter where the "natural" height comes from - so
+    giving .js-magnifier-zoom-image-container itself the image's aspect-ratio (e.g. via CSS on
+    .product-detail-buy) would hit the exact same cap with the exact same resulting height, while
+    additionally resizing the buy-widget's real layout. It brings no improvement over this option.
+
+    The only way to fully remove the cap is patching MagnifierPlugin._setZoomImageSize() itself,
+    which requires either a JS plugin override/extends or an !important CSS rule against the
+    inline styles it sets - both are avoided in this theme. Accepted as a Shopware core limitation. #}
     {% set magnifierOptions = magnifierOptions|merge({
-        zoomFactor: theme_config('zen-product-gallery-slider-zoom-factor')|default(3)
+        zoomFactor: theme_config('zen-product-gallery-slider-zoom-factor')|default(3),
+        scaleZoomImage: true
     }) %}
 
     {{ parent() }}
 {% endblock %}
 
-{# shopware-block: eba1562ed8bf69ea85bf37b13a2be32137f214ffe0bb3646221a77156b0f4713@v6.7.3.0 #}
+{# shopware-block: 112af838125685a57db8c28d472a0fc42b31c197be6068ae74588e72dd086e25@v6.7.16.0 #}
 {% block element_image_gallery_inner %}
     {# ... @zenit - check if SolidProductVideos is active and mediaItem of type video is available #}
     {% for mediaItem in mediaItems %}
@@ -65,11 +84,11 @@
             data-magnifier="true"
         {% endif %}
         {% if magnifierOptions|length > 0 %}
-            data-magnifier-options='{{ magnifierOptions|json_encode|escape('js') }}'
+            data-magnifier-options="{{ magnifierOptions|json_encode }}"
         {% endif %}
         {% if imageCount > 1 %}
             data-gallery-slider="true"
-            data-gallery-slider-options='{{ gallerySliderOptions|json_encode }}'
+            data-gallery-slider-options="{{ gallerySliderOptions|json_encode }}"
         {% endif %}
         {# ... @zenit - add galleryMode #}
         {% if isProduct and imageCount > 1 and galleryMode == 'scroller' %}
@@ -85,13 +104,15 @@
 
         {{ sw_block('element_image_gallery_inner_col') }}
 
-        {{ sw_block('element_image_gallery_inner_thumbnails_col') }}
+        {% if galleryPosition !== 'hidden' %}
+            {{ sw_block('element_image_gallery_inner_thumbnails_col') }}
+        {% endif %}
 
         {{ sw_block('element_image_gallery_inner_zoom_modal_wrapper') }}
     </div>
 {% endblock %}
 
-{# shopware-block: 34666cf6490e83f5a9948e5223ed3114de8c14fa3c2234f95e72fe68cdb15ba1@v6.7.2.0 #}
+{# shopware-block: e9b335f7a6185f7b766efa4f6d0c5e519f5a6f493913b9a04c7431a400f019d7@v6.7.16.0 #}
 {% block element_image_gallery_inner_wrapper %}
     {% set product = product ?? page.product %}
 
@@ -155,19 +176,24 @@
                                         {% set image = image.media ? image.media : image %}
                                     {% endif %}
 
+                                    {# @deprecated tag:v6.8.0 - @zenit ... use 'image.isSpatial()' directly, the fallback was added because of backwards compatibility #}
+                                    {% set isSpatialMedia = image.isSpatial is defined ? image.isSpatial() : image.isSpatialObject() %}
+
                                     <div class="gallery-{{ galleryMode }}-item-container {{ itemClasses }}">
-                                        {# ... @zenit - class .gallery-slider-single-image is needed for SpatialProductSliderRenderUtil singleImageGallerySelector #}
-                                        <div class="gallery-slider-item gallery-slider-single-image is-{{ displayMode }} js-magnifier-container"
+                                        {# ... @zenit - on grid/scroller the magnifier zoom container must sit on each item (not on the base-slider),
+                                        otherwise the generated .magnifier-zoom-image spans the whole grid and becomes too large. #}
+                                        {# ... @zenit - Note: class .gallery-slider-single-image is needed for SpatialProductSliderRenderUtil singleImageGallerySelector #}
+                                        <div class="gallery-slider-item gallery-slider-single-image is-{{ displayMode }} js-magnifier-container{% if magnifierOverGallery %} js-magnifier-zoom-image-container{% endif %}"
                                             {# ... @zenit - set minHeight as css-variabel to make it overwriteable without important tag #}
-                                            {% if minHeight and (displayMode == "cover" or displayMode == "contain" ) %} style="--zen-min-height: {{ minHeight }}"{% endif %}
-                                            {% if (displayMode == "standard" and image.isSpatialObject()) %} style="min-height: 240px"{% endif %}>
+                                            {% if minHeight and (displayMode == 'cover' or displayMode == 'contain' ) %} style="--zen-min-height: {{ minHeight }}"{% endif %}
+                                            {% if (displayMode == 'standard' and isSpatialMedia) %} style="min-height: 240px"{% endif %}>
                                             {% set attributes = {
                                                 class: 'img-fluid gallery-slider-image',
                                                 alt: (image.translated.alt|default(fallbackImageTitle)),
                                                 title: (image.translated.title|default(fallbackImageTitle))
                                             } %}
 
-                                            {% if image.isSpatialObject() %}
+                                            {% if isSpatialMedia %}
                                                 {# @experimental stableVersion:v6.8.0 feature:SPATIAL_BASES #}
                                                 {{ sw_block('element_image_gallery_inner_item_spatial') }}
                                             {% elseif image.getMediaType().getName() == 'VIDEO' %}
@@ -193,7 +219,7 @@
     {% endif %}
 {% endblock %}
 
-{# shopware-block: 5c856085cd472821c7fffa3b2b79ae6195e751cb3ecbba5e3cfcf968b464a6f7@v6.7.2.0 #}
+{# shopware-block: f3d817dbe1bc742421703a8265b12f8615165705dd75be216f9fc0c3e452cd29@v6.7.16.0 #}
 {% block element_image_gallery_inner_item %}
     <div class="gallery-slider-item-container">
         {# ... @zenit - add fallback image title #}
@@ -201,10 +227,13 @@
             {% set fallbackImageTitle = image.fileName %}
         {% endif %}
 
+        {# @deprecated tag:v6.8.0 - @zenit ... use 'image.isSpatial()' directly, the fallback was added because of backwards compatibility #}
+        {% set isSpatialMedia = image.isSpatial is defined ? image.isSpatial() : image.isSpatialObject() %}
+
         <div class="gallery-slider-item is-{{ displayMode }} js-magnifier-container"
             {# ... @zenit - set minHeight as css-variabel to make it overwriteable without important tag #}
-            {% if minHeight and (displayMode == "cover" or displayMode == "contain" ) %} style="--zen-min-height: {{ minHeight }}"{% endif %}
-            {% if (displayMode == "standard" and image.isSpatialObject()) %} style="min-height: 240px"{% endif %}>
+            {% if minHeight and (displayMode == 'cover' or displayMode == 'contain' ) %} style="--zen-min-height: {{ minHeight }}"{% endif %}
+            {% if (displayMode == 'standard' and isSpatialMedia) %} style="min-height: 240px"{% endif %}>
             {% set attributes = {
                 class: 'img-fluid gallery-slider-image',
                 alt: (image.translated.alt|default(fallbackImageTitle)),
@@ -212,7 +241,7 @@
             } %}
 
             {# @experimental stableVersion:v6.8.0 feature:SPATIAL_BASES #}
-            {% if image.isSpatialObject() %}
+            {% if isSpatialMedia %}
                 {{ sw_block('element_image_gallery_inner_item_spatial') }}
             {% elseif image.getMediaType().getName() == 'VIDEO' %}
                 {{ sw_block('element_image_gallery_inner_item_video') }}
@@ -223,7 +252,7 @@
     </div>
 {% endblock %}
 
-{# shopware-block: f6b978a84603de9f5c3c4073718de54e66bafe0d72e604411862ba38a22e83f2@v6.7.2.0 #}
+{# shopware-block: 452421ed0922da87ca603d37cd3375bccaa9267c846699322c8bfffcbcf42ff1@v6.7.16.0 #}
 {% block element_image_gallery_inner_single %}
     <div class="gallery-slider-single-image is-{{ displayMode }}{% if imageCount <= 0 %} is-placeholder{% endif %} js-magnifier-container"
         {# ... @zenit - set minHeight as css-variabel to make it overwriteable without important tag #}
@@ -243,8 +272,11 @@
             {% set attributes = attributes|merge({ fetchpriority: 'high' }) %}
 
             {% for image in mediaItems %}
+                {# @deprecated tag:v6.8.0 - @zenit ... use 'image.isSpatial()' directly, the fallback was added because of backwards compatibility #}
+                {% set isSpatialMedia = image.isSpatial is defined ? image.isSpatial() : image.isSpatialObject() %}
+
                 {# @experimental stableVersion:v6.8.0 feature:SPATIAL_BASES #}
-                {% if image.isSpatialObject() %}
+                {% if isSpatialMedia %}
                     {{ sw_block('element_image_gallery_inner_single_spatial') }}
                 {% elseif mediaItems|first.getMediaType().getName() == 'VIDEO' %}
                     {{ sw_block('element_image_gallery_inner_single_video') }}
@@ -260,14 +292,14 @@
     </div>
 {% endblock %}
 
-{# shopware-block: 2647063ff10a8c8fabffbf975702dcea1dc601205abbeccfbcc92358edef2c53@v6.7.1.0 #}
+{# shopware-block: d09bb25e97a155cadb241a44a6a3616ecc4f7217cae40636303b04587f981214@v6.7.16.0 #}
 {% block element_image_gallery_inner_thumbnails_col %}
     {% if hideThumbnails is not same as (true) %}
         {{ parent() }}
     {% endif %}
 {% endblock %}
 
-{# shopware-block: f0db3af6a63eca0a0d6679e55eab355f7a454318800b5d67b8f21a780dbf83bb@v6.7.1.0 #}
+{# shopware-block: b09ee9bd4b0d242ac946dee0e263bccae6a4164d7cc3f35161d8d527273af124@v6.7.16.0 #}
 {% block element_image_gallery_inner_thumbnails_item_inner %}
     {# ... @zenit - add fallback image title #}
     {% if theme_config('zen-product-gallery-fallback-image-title') != 'default' %}
@@ -277,7 +309,29 @@
     {{ parent() }}
 {% endblock %}
 
-{# shopware-block: 571d714942ac5665b0c8728142c982902f8287e8a1b43e9a9e618d28b38893ce@v6.7.0.0-rc2 #}
+{# ... @zenit - @deprecated tag:v6.8.0 - remove block, because the lazy loading issue is already fixed by shopware itself #}
+{# shopware-block: 073054c55b58ba0bb9a6604b032c8f1684e2aa5f12fa5f470fe37a64a453b09b@v6.7.13.0 #}
+{% block element_image_gallery_inner_thumbnails_item_inner_image %}
+    {% set attributes = attributes|merge({
+        alt: (image.translated.alt ?: false)
+    }) %}
+
+    {# No native loading="lazy" here: in the "left" layout the thumbnail strip is a vertical tiny-slider, whose init waits for every slide image to report `complete` before firing `onInit`. Browsers that defer lazy images (Firefox, Safari) never complete them, so `onInit` never runs and the `is-loading` class is never removed. #}
+
+    {% if (getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA')) and isProduct %}
+        {% set attributes = attributes|merge({ itemprop: 'image' }) %}
+    {% endif %}
+
+    {% sw_thumbnails 'gallery-slider-thumbnails-image-thumbnails' with {
+        media: image,
+        sizes: {
+            default: '200px'
+        },
+        attributes: attributes
+    } %}
+{% endblock %}
+
+{# shopware-block: f64cfb02e8ac62cc82685d4dd771c531a33366919fdf623a0c5aa0e34f4451c1@v6.7.16.0 #}
 {% block element_image_gallery_inner_zoom_modal_slider_item_image %}
     {# ... @zenit - add fallback image title #}
     {% if theme_config('zen-product-gallery-fallback-image-title') != 'default' %}

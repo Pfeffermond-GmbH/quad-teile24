@@ -43,12 +43,15 @@ class LocationFinderApiClientFactory
             'base_uri' => self::PRODUCTION_BASE_URL,
             'handler' => $handlerStack,
             'headers' => ['DHL-API-Key' => self::API_KEY],
-            'allow_redirects' => true,
+            'allow_redirects' => false,
         ]);
 
         return new RestApiClient($restClient);
     }
 
+    /**
+     * @param array<string, mixed> $config
+     */
     protected function createRestClient(array $config): Client
     {
         return new Client($config);

@@ -56,14 +56,22 @@ class JsonApiLinkObject implements JsonSerializable
      * indicates that the link’s target is available in multiple languages. Each string MUST be a valid language tag
      * [RFC5646].
      * @link https://datatracker.ietf.org/doc/html/rfc5646
+     *
+     * @var string|string[]|null
      */
     private readonly null|string|array $hreflang;
 
     /**
      * A meta object containing non-standard meta-information about the link.
+     *
+     * @var array<string, mixed>|null
      */
     private readonly ?array $meta;
 
+    /**
+     * @param string|string[]|null $hreflang
+     * @param array<string, mixed>|null $meta
+     */
     public function __construct(
         string $href,
         ?string $rel = null,
@@ -82,6 +90,9 @@ class JsonApiLinkObject implements JsonSerializable
         $this->meta = $meta;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         return array_filter([
@@ -95,6 +106,9 @@ class JsonApiLinkObject implements JsonSerializable
         ], fn($value) => $value !== null);
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     public static function fromArray(array $data): self
     {
         $describedby = $data['describedby'] ?? null;
@@ -135,11 +149,17 @@ class JsonApiLinkObject implements JsonSerializable
         return $this->type;
     }
 
+    /**
+     * @return string|string[]|null
+     */
     public function getHreflang(): array|string|null
     {
         return $this->hreflang;
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getMeta(): ?array
     {
         return $this->meta;

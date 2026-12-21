@@ -1,0 +1,230 @@
+@import "../../../../component/zen-variables";
+@import "../../../../component/zen-art";
+
+.zen-dashboard-index {
+    .smart-bar__header h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        img {
+            display: block;
+            flex: none;
+            width: 32px;
+            height: auto;
+            border-radius: 6px;
+        }
+    }
+
+    .zen-dashboard {
+        max-width: $zen-page-width;
+        margin: 0 auto;
+
+        &__grid {
+            display: grid;
+            gap: 20px;
+
+            &--3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            @media (max-width: 1100px) {
+                &--3 {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+
+            @media (max-width: 700px) {
+                &--3 {
+                    grid-template-columns: 1fr;
+                }
+            }
+        }
+
+    }
+
+    .zen-dashboard-area {
+        margin-bottom: 32px;
+
+        // icon beside the title, the text below both
+        &__header {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            align-items: center;
+            column-gap: 12px;
+            row-gap: 2px;
+            margin-bottom: 12px;
+
+            > div {
+                display: contents;
+            }
+        }
+
+        &__title {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        &__text {
+            grid-column: 1 / -1;
+            margin: 0;
+            color: $zen-text-secondary;
+            font-size: 14px;
+        }
+
+        &__tiles {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+
+            .zen-card-choice {
+                padding: 20px;
+            }
+
+            .zen-card-choice__art {
+                margin-bottom: 6px;
+            }
+
+            @media (max-width: 1100px) {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            @media (max-width: 700px) {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+
+    // customizer and CMS bundle share one row of three columns
+    .zen-dashboard-area__row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 16px;
+
+        .zen-dashboard-area {
+            margin-bottom: 32px;
+
+            .zen-dashboard-area__tiles {
+                grid-template-columns: 1fr;
+            }
+
+            // the CMS bundle is the highlight of the theme, a gradient ring runs around its card
+            &--featured {
+                .zen-card-choice::before {
+                    content: '';
+                    position: absolute;
+                    inset: -1px;
+                    padding: 2px;
+                    border-radius: inherit;
+                    background: conic-gradient(from var(--zen-ring-angle), transparent 0 55%, #9b7bf2 75%, #189eff 90%, transparent);
+                    opacity: 0;
+                    animation: zen-dashboard-ring 7.5s ease-in-out infinite;
+                    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+                    -webkit-mask: linear-gradient(#000 0 0) content-box xor, linear-gradient(#000 0 0);
+                    pointer-events: none;
+
+                    @media (prefers-reduced-motion: reduce) {
+                        animation: none;
+                    }
+                }
+            }
+
+            &--wide {
+                grid-column: span 2;
+
+                .zen-dashboard-area__tiles {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+            }
+        }
+
+        @media (max-width: 1100px) {
+            display: block;
+        }
+
+        @media (max-width: 700px) {
+            .zen-dashboard-area--wide .zen-dashboard-area__tiles {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+
+    .zen-dashboard-intro {
+        max-width: 640px;
+        margin: 0 auto 32px;
+        text-align: center;
+
+        &__title {
+            margin: 0 0 14px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        &__text {
+            margin: 0;
+            color: $zen-text-secondary;
+        }
+    }
+
+    .zen-dashboard-footer {
+        margin: 32px 0 16px;
+        text-align: center;
+
+        &__text {
+            margin: 0 0 10px;
+            color: $zen-text-secondary;
+            font-size: 14px;
+            animation: zen-dashboard-focus-in 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s both;
+        }
+
+        &__logo {
+            animation: zen-dashboard-focus-in 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s both;
+
+            &::after {
+                display: none;
+            }
+        }
+    }
+}
+
+@property --zen-ring-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+// the ring shows up for a short sweep now and then
+@keyframes zen-dashboard-ring {
+    0%,
+    45% {
+        --zen-ring-angle: 0deg;
+        opacity: 0;
+    }
+
+    55% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        --zen-ring-angle: 360deg;
+        opacity: 0;
+    }
+}
+
+@keyframes zen-dashboard-focus-in {
+    0% {
+        letter-spacing: -0.5em;
+        filter: blur(12px);
+        opacity: 0;
+    }
+
+    100% {
+        filter: blur(0);
+        opacity: 1;
+    }
+}

@@ -28,6 +28,9 @@ class ShipmentTrackingCodeUpdater
         private readonly EntityManager $entityManager,
     ) {}
 
+    /**
+     * @param list<string> $shipmentIds
+     */
     public function copyTrackingCodesOfShipmentsToOrders(array $shipmentIds, Context $context): void
     {
         /** @var ShipmentCollection $shipments */
@@ -41,7 +44,7 @@ class ShipmentTrackingCodeUpdater
             ],
         );
 
-        $payloads = [];
+        $updatesByOrderId = [];
         /** @var ShipmentEntity $shipment */
         foreach ($shipments as $shipment) {
             $shipmentTrackingCodes = $shipment->getTrackingCodes()
@@ -52,28 +55,40 @@ class ShipmentTrackingCodeUpdater
             foreach ($shipment->getOrders() as $order) {
                 $orderDelivery = OrderDeliveryCollectionExtension::primaryOrderDelivery($order->getDeliveries());
                 if ($orderDelivery) {
-                    $orderTrackingCodes = $orderDelivery->getTrackingCodes();
-                    $updatedTrackingCodes = $this->synchronizeTrackingCodes(
-                        $orderTrackingCodes,
-                        $shipmentTrackingCodes,
-                        $shipment,
-                    );
-                    $payloads[] = [
-                        'id' => $order->getId(),
-                        'deliveries' => [
-                            [
-                                'id' => $orderDelivery->getId(),
-                                'trackingCodes' => $updatedTrackingCodes,
-                            ],
-                        ],
+                    // Several of the given shipments can belong to the same order and then all write the same order
+                    // delivery. Each of them must continue from the previous one's result, because the tracking codes
+                    // read from the order delivery are stale as soon as the first shipment was applied to them.
+                    $updatesByOrderId[$order->getId()] = [
+                        'orderDeliveryId' => $orderDelivery->getId(),
+                        'trackingCodes' => $this->synchronizeTrackingCodes(
+                            $updatesByOrderId[$order->getId()]['trackingCodes'] ?? $orderDelivery->getTrackingCodes(),
+                            $shipmentTrackingCodes,
+                            $shipment,
+                        ),
                     ];
                 }
             }
         }
 
+        $payloads = [];
+        foreach ($updatesByOrderId as $orderId => $update) {
+            $payloads[] = [
+                'id' => $orderId,
+                'deliveries' => [
+                    [
+                        'id' => $update['orderDeliveryId'],
+                        'trackingCodes' => $update['trackingCodes'],
+                    ],
+                ],
+            ];
+        }
+
         $this->persistOrderTrackingCodes($payloads, $context);
     }
 
+    /**
+     * @param list<string> $returnShipmentIds
+     */
     public function copyReturnTrackingCodesOfShipmentsToOrders(array $returnShipmentIds, Context $context): void
     {
         /** @var ShipmentCollection $shipments */
@@ -87,7 +102,7 @@ class ShipmentTrackingCodeUpdater
             ],
         );
 
-        $payloads = [];
+        $returnTrackingCodesByOrderId = [];
         /** @var ShipmentEntity $shipment */
         foreach ($shipments as $shipment) {
             $shipmentReturnTrackingCodes = $shipment->getTrackingCodes()
@@ -98,23 +113,35 @@ class ShipmentTrackingCodeUpdater
             foreach ($shipment->getOrders() as $order) {
                 $returnTrackingCodeString = $order->getCustomFields()[ReturnTrackingCodesCustomFieldSet::CUSTOM_FIELD_NAME_RETURN_TRACKING_CODES] ?? '';
                 $returnTrackingCodes = $returnTrackingCodeString !== '' ? explode(',', $returnTrackingCodeString) : [];
-                $updatedReturnTrackingCodes = $this->synchronizeTrackingCodes(
-                    $returnTrackingCodes,
+                // See copyTrackingCodesOfShipmentsToOrders(): the custom field of an order is stale as soon as the
+                // first of its shipments was applied to it.
+                $returnTrackingCodesByOrderId[$order->getId()] = $this->synchronizeTrackingCodes(
+                    $returnTrackingCodesByOrderId[$order->getId()] ?? $returnTrackingCodes,
                     $shipmentReturnTrackingCodes,
                     $shipment,
                 );
-                $payloads[] = [
-                    'id' => $order->getId(),
-                    'customFields' => [
-                        ReturnTrackingCodesCustomFieldSet::CUSTOM_FIELD_NAME_RETURN_TRACKING_CODES => implode(',', $updatedReturnTrackingCodes),
-                    ],
-                ];
             }
+        }
+
+        $payloads = [];
+        foreach ($returnTrackingCodesByOrderId as $orderId => $returnTrackingCodes) {
+            $payloads[] = [
+                'id' => $orderId,
+                'customFields' => [
+                    ReturnTrackingCodesCustomFieldSet::CUSTOM_FIELD_NAME_RETURN_TRACKING_CODES => implode(',', $returnTrackingCodes),
+                ],
+            ];
         }
 
         $this->persistOrderTrackingCodes($payloads, $context);
     }
 
+    /**
+     * @param array<string> $orderTrackingCodes
+     * @param array<string> $shipmentTrackingCodes
+     *
+     * @return list<string>
+     */
     private function synchronizeTrackingCodes(array $orderTrackingCodes, array $shipmentTrackingCodes, ShipmentEntity $shipment): array
     {
         if ($shipment->isCancelled()) {
@@ -126,6 +153,9 @@ class ShipmentTrackingCodeUpdater
         return array_values(array_unique(array_merge($orderTrackingCodes, $shipmentTrackingCodes)));
     }
 
+    /**
+     * @param list<array{id: string, deliveries: array{array{id: string, trackingCodes: list<string>}}}|array{id: string, customFields: array<string, string>}> $payloads
+     */
     private function persistOrderTrackingCodes(array $payloads, Context $context): void
     {
         /**

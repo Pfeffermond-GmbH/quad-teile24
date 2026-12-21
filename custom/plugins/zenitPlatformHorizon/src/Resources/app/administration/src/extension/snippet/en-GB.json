@@ -2,45 +2,33 @@
     "zen-theme-horizon": {
         "extension": {
             "general": {
-                "updateNotificationTitle": "Update guide",
-                "updateNotificationMessage": "If you pass over theme version 2.11.0 during the theme update, please visit our <a href=\"https://themedocs-sw6.zenit.design/update-guides/theme-2.11.0\" target=\"_blank\" rel=\"noreferrer noopener\">update guide</a>.",
-                "updateNotificationPriority": {
-                    "info": "optional",
-                    "warning": "required"
-                },
-                "updateAvailable": "Update available",
-                "updateAvailableChildThemeTitle": "Child-Theme update ({updatePriority})",
-                "updateAvailableChildThemeMessage": "Child-Themes update to version <b>{updateVersion}</b> available. This update package is cumulative and includes various bug fixes and new features for the theme configuration. <br><br>Visit <a href=\"https://themes.zenit.design/#demos\" class=\"btn\" target=\"_blank\" rel=\"noreferrer noopener\">Downloads</a> to download the latest child themes for free. <br><br>Visit <a href=\"https://childtheme-update.zenit.design\" target=\"_blank\" rel=\"noreferrer noopener\">Update guide</a> to learn more about child theme updates.",
-                "updateAvailableChildThemePriority": {
-                    "info": "optional",
-                    "warning": "required"
-                },
-                "mainMenuItemGeneral": "Theme Horizon",
-                "descriptionTextModule": "Manage Themes here.",
-                "footerText": "made with love by"
+                "brandingText": "by Zenit Design",
+                "brandingHelptext": "This feature is provided to you by the \"Zenit Design\" theme."
+            },
+            "search": {
+                "placeholder": "Search theme configuration ..."
             },
             "detail": {
-                "presetSelection": {
-                    "openModal": "Select preset",
-                    "modal": {
-                        "title": "Select preset",
-                        "heading": "Preset",
-                        "warning": "<b>Attention:</b> If you save the selected preset, your current configuration will be overwritten.",
-                        "import": "Import",
-                        "importSave": "Import and save",
-                        "demoData": {
-                            "beforeText": "Additionally you can get our free",
-                            "beforeTextInstalled": "Additionally you can import the homepage layout and other content",
-                            "afterText": "to import the homepage layout and other content",
-                            "demoDataPlugin": "demodata plugin",
-                            "importHere": "here"
-                        }
-                    }
-                },
                 "heroTitle": "Basic settings",
-                "heroText": "Basic settings are made for quick access in the following area 'Basic layout'. Here you will find all the settings that fundamentally change the look of the shop. You can make deeper adjustments in the other tabs."
+                "heroText": "Basic settings are made for quick access in the following area 'Basic layout'. Here you will find all the settings that fundamentally change the look of the shop. You can make deeper adjustments in the other tabs.",
+                "docLink": "View docs",
+                "wizard": {
+                    "reopenLink": "Setup wizard",
+                    "promoTitle": "Set up your theme in a few steps",
+                    "promoText": "The setup wizard guides you through the most important settings in a few minutes.",
+                    "promoLater": "Later",
+                    "promoStart": "Start wizard",
+                    "promoPoint1": "Template, logos and colors",
+                    "promoPoint2": "Typography, header and layout",
+                    "promoPoint3": "Product images and gallery"
+                }
             },
             "sw-cms": {
+                "sidebar": {
+                    "contentMenu": {
+                        "animationSettings": "Animations & Effects"
+                    }
+                },
                 "detail": {
                     "label": {
                         "blockGridGapField": "Grid gap"
@@ -48,6 +36,24 @@
                     "helpText": {
                         "blockGridGapField": "Set a spacing between the blocks in the grid."
                     }
+                }
+            }
+        },
+        "cms": {
+            "clipboard": {
+                "slot": {
+                    "copySuccess": "Element copied to clipboard.",
+                    "pasteSuccess": "Element pasted successfully.",
+                    "pasteFromClipboardHeading": "Clipboard",
+                    "pasteFromClipboard": "Paste copied content",
+                    "copyTooltip": "Copy element",
+                    "pasteTooltip": "Paste element"
+                },
+                "block": {
+                    "clipboardHeading": "Clipboard",
+                    "emptyInfo": "Copied blocks can be used across all Shopping Experiences.",
+                    "copyLabel": "Copy block",
+                    "copySuccess": "Block copied to clipboard."
                 }
             }
         }
@@ -59,11 +65,24 @@
                     "blockCategory": {
                         "blockCategoryZenHorizonElements": "Elements (Zenit)",
                         "blockCategoryZenHorizonCommerce": "Commerce (Zenit)",
-                        "blockCategoryZenHorizonListing": "Listing (Zenit)",
+                        "blockCategoryZenHorizonListing": "Category (Zenit)",
                         "blockCategoryZenHorizonGrids": "Grids (Zenit)",
                         "blockCategoryZenHorizonLayouts": "Layouts (Zenit)"
                     }
                 }
+            }
+        }
+    },
+    "global": {
+        "entities": {
+            "theme_config": "Zenit Configuration"
+        }
+    },
+    "sw-privileges": {
+        "additional_permissions": {
+            "zen": {
+                "label": "Zenit",
+                "cms_twig_code": "Edit Twig code element"
             }
         }
     }

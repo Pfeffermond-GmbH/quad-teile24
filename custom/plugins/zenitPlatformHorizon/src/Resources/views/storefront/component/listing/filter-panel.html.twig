@@ -1,12 +1,12 @@
 {% sw_extends '@Storefront/storefront/component/listing/filter-panel.html.twig' %}
 
-{# shopware-block: f90755ef7992badb35bb08df974973f745716c3982c0906aac0abe70795430e7@v6.7.0.0-rc2 #}
+{# shopware-block: bb9fe578cdb7bb62b99dd29d49d192339e6b697061172ba88cb24bc614f12702@v6.7.14.1 #}
 {% block component_filter_panel_header %}
     {# ... @zenit - match filter close with offcanvas close #}
     <div class="filter-panel-offcanvas-header">
-        <h2 data-id="off-canvas-headline" class="filter-panel-offcanvas-only filter-panel-offcanvas-title">
+        <span data-id="off-canvas-headline" class="filter-panel-offcanvas-only filter-panel-offcanvas-title">
             {{ "listing.filterTitleText"|trans }}
-        </h2>
+        </span>
 
         <button type="button" class="btn offcanvas-close filter-panel-offcanvas-only filter-panel-offcanvas-close js-offcanvas-close stretched-link" aria-label="{{ 'listing.filterClose'|trans|striptags }}">
             {% sw_icon 'x' style { size: 'md' } %}
@@ -14,14 +14,47 @@
     </div>
 {% endblock %}
 
-{# shopware-block: aa6464d2f1b695d04b1ecdd833410117488149e3e4bcab25b1f6c9f890b3982e@v6.7.0.0-rc2 #}
+{# shopware-block: 9f1eb3b708dcade9d5340ce16db9ce9e9a6264ce5f4df385b1b961cf43cf220f@v6.7.14.1 #}
+{% block component_filter_panel_items_container %}
+    {% set filterMoreVariant = sidebar ? 'sidebar' : 'horizontal' %}
+    {% set filterMoreLimit = theme_config('zen-category-filter-' ~ filterMoreVariant ~ '-limit')|default(0) %}
+
+    {# ... @zenit - limit filters with "more filters" toggle #}
+    {% if theme_config('zen-category-filter-' ~ filterMoreVariant ~ '-collapse') and filterMoreLimit > 0 %}
+        <div id="zen-filter-panel-items"
+             class="filter-panel-items-container is--zen-filter-limited is--collapsed"
+             role="list"
+             data-zen-filter-more-limit="{{ filterMoreLimit }}">
+
+            {{ sw_block('component_filter_panel_items') }}
+
+            <div class="zen-filter-panel-more" role="listitem" hidden>
+                <button type="button"
+                        class="btn btn-link zen-filter-panel-more-toggle"
+                        aria-expanded="false"
+                        aria-controls="zen-filter-panel-items"
+                        data-zen-filter-more-label="{{ 'zentheme.listing.filterShowMore'|trans|striptags }}"
+                        data-zen-filter-less-label="{{ 'zentheme.listing.filterShowLess'|trans|striptags }}">
+                    <span class="zen-filter-panel-more-label">{{ 'zentheme.listing.filterShowMore'|trans|sw_sanitize }}</span>
+                </button>
+            </div>
+        </div>
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: 7d228058e07d4db4736cae02a2743447075c8fb39a498c7a2f1836509b2e9a8d@v6.7.10.0 #}
 {% block component_filter_panel_element %}
     {% set openFilterOptions = {
         elements: theme_config('zen-category-filter-open-elements'),
+        disableEmptyFilter: config('core.listing.disableEmptyFilterOptions'),
+        hideEmptyFilter: theme_config('zen-category-filter-hide-empty-filter-options')
     } %}
 
     {% if theme_config('zen-category-filter-open') and sidebar %}
         <div class="filter-panel{% if sidebar %} is--sidebar{% endif %}"
+             role="region"
              aria-label="{{ 'listing.filterTitleText'|trans|sw_sanitize }}"
              data-zen-open-filter="true"
              data-zen-open-filter-options="{{ openFilterOptions|json_encode }}">

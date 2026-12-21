@@ -14,6 +14,7 @@ use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\Log\Package;
 use Shopware\Core\System\Language\LanguageCollection;
 use Shopware\Core\System\Language\LanguageEntity;
+use Swag\PayPal\Util\Log\Log;
 use Symfony\Contracts\Service\ResetInterface;
 
 #[Package('checkout')]
@@ -53,7 +54,7 @@ class LocaleCodeProvider implements ResetInterface
         $criteria->setLimit(1);
 
         /** @var LanguageEntity $language */
-        $language = $this->languageRepository->search($criteria, $context)->first();
+        $language = $this->languageRepository->search($criteria, $context)->getEntities()->first();
 
         /** @var string $locale */
         $locale = $language->getLocale()?->getCode();
@@ -70,23 +71,17 @@ class LocaleCodeProvider implements ResetInterface
         if (!\in_array($canonicalizedCode, \array_merge(...\array_values($locales)), true)) {
             $matched = $this->findMatchingSupportedLocale($canonicalizedCode, $locales);
             if (!$matched) {
-                $this->logger->notice(
-                    \sprintf(
-                        'PayPal does not support locale code %s. Switched to default %s.',
-                        $localeCode,
-                        self::DEFAULT_LOCALE_CODE
-                    )
+                $this->logger->debug(
+                    'PayPal doesn\'t support locale {localeCode}, used {fallbackLocaleCode} instead',
+                    Log::context(localeCode: $localeCode, fallbackLocaleCode: self::DEFAULT_LOCALE_CODE)
                 );
 
                 return self::DEFAULT_LOCALE_CODE;
             }
 
-            $this->logger->notice(
-                \sprintf(
-                    'PayPal does not support locale code %s. Switched to %s.',
-                    $localeCode,
-                    $matched
-                )
+            $this->logger->debug(
+                'PayPal doesn\'t support locale {localeCode}, used {fallbackLocaleCode} instead',
+                Log::context(localeCode: $localeCode, fallbackLocaleCode: $matched)
             );
 
             return $matched;
@@ -103,6 +98,9 @@ class LocaleCodeProvider implements ResetInterface
     private function findMatchingSupportedLocale(string $localeCode, array $locales): ?string
     {
         $localeCode = \Locale::getRegion($localeCode);
+        if (!\is_string($localeCode) || $localeCode === '') {
+            return null;
+        }
 
         return $locales[$localeCode][0] ?? null;
     }

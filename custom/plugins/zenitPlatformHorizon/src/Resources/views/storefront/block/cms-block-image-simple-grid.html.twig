@@ -1,8 +1,7 @@
 {# shopware-block: e845050a18b0aaa5641383019e0e607cc5e8628630f309fc7189054481b863d9@v6.6.6.1 #}
 {% block block_image_simple_grid %}
     {% set columns = 2 %}
-    {% set customFields = block.getCustomFields() %}
-    {% set gridGap = (customFields and customFields['zenit_grid_gap'] is defined) ? customFields['zenit_grid_gap'] : '' %}
+    {% set gridGap = block.customFields.zen_cms_block_config.grid.gap ?? '' %}
 
     {# shopware-block: c853453f851766a45ed7ef154fba85a13a4e8ef939da4f4a32f8cfa1c61c2b5a@v6.6.6.1 #}
     {% block block_image_simple_grid_left %}

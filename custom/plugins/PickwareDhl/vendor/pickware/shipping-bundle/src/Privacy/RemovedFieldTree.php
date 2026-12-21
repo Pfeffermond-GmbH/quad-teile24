@@ -13,11 +13,13 @@ namespace Pickware\ShippingBundle\Privacy;
 
 use JsonSerializable;
 use LogicException;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
 /**
  * A collection of removed field nodes. This is a tree with arbitrary width and depth, representing the same structure
  * as the object that has been sanitized, but only containing the elements that have been removed.
  */
+#[Exclude]
 class RemovedFieldTree implements JsonSerializable
 {
     /**
@@ -40,6 +42,9 @@ class RemovedFieldTree implements JsonSerializable
         return empty($this->removedFields);
     }
 
+    /**
+     * @return array<string, list<string>|array<string, mixed>>
+     */
     public function jsonSerialize(): array
     {
         // Assert this now, because fields can be renamed after being added to the tree.

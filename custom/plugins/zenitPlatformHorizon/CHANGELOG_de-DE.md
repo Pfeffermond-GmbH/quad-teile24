@@ -1,3 +1,310 @@
+# 5.11.2
+- Optimierung: Nicht mehr verwendete Werte `zen-font-family-base-weight` und `zen-font-family-headline-weight` der Theme-Konfiguration entfernt. | Pro-Version
+
+# 5.11.1
+- Bugfix: Fehler im Header behoben, wenn alle Kategorien der Service-Navigation inaktiv oder ausgeblendet sind. | Cloud Version
+
+# 5.11.0
+- Feature: Demodaten-Import in der Administration implementiert. | Pro-Version
+- Feature: Child-Theme-Generator in der Administration implementiert. | Pro-Version
+- Feature: Einrichtungs-Assistent in der Administration implementiert. | Pro-Version
+- Feature: Neues CMS-Element „Vorher / Nachher“ zum Vergleich zweier Bilder mit verschiebbarem Schieberegler. | Pro-Version
+- Feature: Neues CMS-Element „Marken-Slider“ zur Darstellung von Herstellerlogos als Slider oder Raster. | Pro-Version
+- Feature: Neues CMS-Element „Kundenstimmen-Slider“ zur Darstellung von Kundenrezensionen als Slider oder Raster. | Pro-Version
+- Feature: Neues CMS-Element „Akkordeon“ mit aufklappbaren Einträgen und optionalen FAQ-Strukturdaten. | Pro-Version
+- Feature: Neues CMS-Element „Bild mit Hotspots“ mit Produkt-, Link- und Text-Hotspots, die direkt im Bild platziert werden. | Pro-Version
+- Feature: Neues CMS-Element „Shop the Look“ mit Produkt-Hotspots im Bild und einem Produkt-Slider der zugehörigen Produkte daneben. | Pro-Version
+- Feature: Der Bildwechsel in der Produktkarte kann jetzt auch mehrere Bilder per Mausposition oder Pfeilen durchblättern.
+- Feature: Neue Einstellung „Lazy Loading“ im CMS-Element „Bild Text Slider“. | Pro-Version
+- Feature: Das Sternchen für den MwSt.- und Versandhinweis am Preis in der Produktkarte ist als barrierefreie Option zurück.
+- Feature: Neuer CMS-Block „Flexibles Raster“ mit einstellbaren Zeilen und Spalten. | Pro-Version
+- Feature: Neuer CMS-Block „Tabs“ mit einstellbaren Zeilen und Spalten pro Tab. | Pro-Version
+- Feature: Neue Einstellung „Favicon (SVG)“ in der Theme-Konfiguration für ein zusätzliches SVG-Favicon.
+- Feature: Neue Einstellung „Schatten“ in mehreren CMS-Elementen.
+- Optimierung: Theme-Utilities und Dashboard in der Administration überarbeitet. | Pro-Version
+- Optimierung: Die Anzahl der Kategorien pro Viewport im Kategorie-Listing-Element wird jetzt in je einer Karte pro Viewport eingestellt.
+- Optimierung: Barrierefreiheit des Sliders im Kategorie-Listing-Element verbessert.
+- Optimierung: Der Marketing-Text in der Top-Bar hat auf kleinen Bildschirmen mehr Platz, der Button wird als Icon dargestellt.
+- Optimierung: Der Marketing-Text in der Top-Bar behält auf mittleren Bildschirmgrößen genug Platz.
+- Optimierung: Tabs in den Einstellungen der CMS-Elemente vereinheitlicht.
+- Optimierung: Laden der Bilder im CMS-Element „Bild Text Slider“ auf Viewports, auf denen Block oder Sektion ausgeblendet sind, verhindert. | Pro-Version
+- Optimierung: Die CMS-Zwischenablage wird jetzt zwischen Browser-Tabs geteilt, beim Logout geleert und läuft nach 24 Stunden ab.
+- Optimierung: Scroll-Verhalten des Sticky Headers auf Mobilgeräten verbessert.
+- Optimierung: Alle Schriftschnitte einer Google-Schrift stehen jetzt zur Verfügung, die Einstellungen für die Schriftstärken wurden entfernt.
+- Optimierung: Einstellung „Google Fonts Cookie Consent“ entfernt. | Pro-Version
+- Bugfix: Die Service-Navigation verwendet jetzt explizit den aktuellen Verkaufskanal. | Cloud Version
+- Bugfix: Doppeltes Übermitteln eines Gutscheincodes beim Bestätigen mit Enter behoben.
+- Bugfix: Fehlende Neuberechnung der Scroll-Animations-Positionen (AOS) von CMS-Blöcken nach dem Initialisieren eines vertikalen Sliders, der nicht der erste Slider der Seite war, behoben.
+- Bugfix: Fehlender Bildwechsel in der Produktkarte bei den nachfolgenden Produkten nach einem Produkt ohne Bilder behoben. | Cloud Version
+
+# 5.10.2
+- Kompatibilität: Kompatibilität mit der Shopware Cloud aufgrund von `template_from_string` verbessert.
+
+# 5.10.1
+- Kompatibilität: Teilweise nicht angewendete Storefront-Styles in Kombination mit Erweiterungen, die die Button-Styles übernehmen, behoben.
+
+# 5.10.0
+- Feature: Neues CMS-Element „Laufband“ mit laufendem Textband.
+- Feature: Features im Features-Element können jetzt hinzugefügt, entfernt und sortiert werden.
+- Feature: Links zur Dokumentation in der Theme-Konfiguration hinzugefügt.
+- Feature: Slides im `zen-image-slider element` können jetzt dupliziert werden. | Pro-Version
+- Feature: Neue Konfiguration zum Einstellen des Intervalls des Marketing-Text-Sliders in der Top Bar hinzugefügt.
+- Feature: Neue Konfiguration zum Anzeigen von Herstellerinformationen (Name, Beschreibung, Website) im Quickview hinzugefügt.
+- Feature: Neue Konfiguration zum Einklappen der horizontalen und der Sidebar-Filter hinter einem Button „Weitere Filter“ hinzugefügt.
+- Feature: Neues Produktbox-Layout „Liste“ mit horizontalen Produktboxen, auswählbar im Produktlisten-Element sowie für die Suchergebnisseite und den Merkzettel.
+- Feature: Neue Konfiguration zum Einstellen des Aussehens der Merkzettel- und Quickview-Buttons in Produktboxen getrennt von den Warenkorb-Aktionen hinzugefügt. In der App-Version werden bestehende Einstellungen nicht übernommen und müssen bei Bedarf neu gesetzt werden.
+- Optimierung: Die Icon-Auswahl im Features-Element zeigt jetzt die Icons an.
+- Optimierung: Nach dem Speichern der Theme-Konfiguration wird jetzt zum vorherigen Tab und zur vorherigen Position zurückgekehrt. | Pro-Version
+- Optimierung: Der Streichpreis in Produktboxen wird jetzt durchgestrichen angezeigt, wenn die Ersparnis in Prozent als Badge angezeigt oder ausgeblendet wird.
+- Optimierung: Eingebettete Videos auf der Produktdetailseite werden jetzt in der korrekten Auflösung geladen.
+- Optimierung: Twig-Funktionen sind jetzt mit `zen` präfixiert.
+- Optimierung: Die Menge in der Warenkorb-Übersicht des Checkouts und auf kleinen Bildschirmen in den Bestelldetails wird jetzt als Badge am Produktbild angezeigt.
+- Optimierung: Die Warenkorb-Übersicht des Checkouts wird jetzt wie der Offcanvas-Warenkorb und oberhalb der Zusammenfassung dargestellt.
+- Optimierung: Der Lagerbestand auf der Produktdetailseite wird bei `0` nicht mehr ausgeblendet.
+- Optimierung: Die `data-aos`-Werte der Scroll-Animationen sind jetzt mit `zen-` präfixiert (z. B. `zen-slide-in-right`).
+- Optimierung: Abstände der Produkt-Aktionen in Produktboxen verbessert.
+- Optimierung: Verhindert, dass SVG-Herstellerlogos nicht angezeigt werden.
+- Optimierung: Sicherheit verbessert.
+- Optimierung: Berechtigung „zen.cms_twig_code“ für das Bearbeiten des Twig-Code-Elements hinzugefügt. | Pro-Version
+- Kompatibilität: Shopware 6.7.13.x Änderungen implementiert.
+- Kompatibilität: Shopware 6.7.14.x Änderungen implementiert.
+- Kompatibilität: Shopware 6.7.15.x Änderungen implementiert.
+- Bugfix: Fehlende Aktualisierung der Teaser-Vorschau beim Umschalten der abgerundeten Ecken des Textes behoben.
+- Bugfix: Kopieren nur der aktiven Sprache über die Zwischenablage für CMS-Elemente und -Blöcke behoben.
+- Bugfix: Darstellungsfehler der Hintergrundfarbe in Kombination mit Unschärfe und Animation in WebKit bei Banner- und Teaser-Elementen behoben. | Pro-Version
+- Bugfix: Falsche Farbe des Widerrufsbuttons im Footer unter bestimmten Umständen behoben.
+- Bugfix: Kurzes Zucken der Scroll-Animationen von CMS-Blöcken und -Sektionen nach der Einblendanimation in Safari und unter iOS behoben.
+- Bugfix: Dünne helle Linie beim Hover um Buttons und andere Elemente mit Hover-Vergrößerungseffekt in Firefox behoben.
+
+# 5.9.4
+- Kompatibilität: Kompatibilität mit digitvision Produkt Bundle und Produkt Konfigurator verbessert.
+
+# 5.9.3
+- Kompatibilität: Placeholder-Snippet des Footer-Newsletters aktualisiert.
+- Kompatibilität: Kompatibilität des Variantenwechsels im Produktlisting mit Drittanbieter-Erweiterungen verbessert. | Pro-Version
+
+# 5.9.2
+- Kompatibilität: Kompatibilität mit dem Shopware-Garantie-Label hinzugefügt.
+
+# 5.9.1
+- Feature: Automatische Bereitstellung neu veröffentlichter Vorlagen in der Vorlagenauswahl ohne Theme-Update hinzugefügt.
+- Kompatibilität: Fehlende Inhalte der Top-Bar (Login/Registrierung, Marketing-Slider, Service-Menü) bei aktiven B2B-Organisationseinheiten von Shopware Commercial behoben.
+- Bugfix: Mehrzeiligen Umbruch des Login-/Registrierungsbereichs in der Top-Bar behoben.
+- Bugfix: Kurzzeitig zu hohes Öffnen des Quickview-Modals mit anschließendem sichtbaren Zusammenspringen behoben.
+- Bugfix: Import von Vorlagen einer nicht zur Installation passenden Theme-Version behoben.
+- Bugfix: Folgenlosen Abbruch des Vorlagen-Imports bei nicht gesetztem Medienfeld behoben.
+- Bugfix: Fehlende Hervorhebung der aktiven Kategorie und fehlendes Bild der verlinkten Kategorie im Kategorie-Listing-Element in anderen Sprachen als der Standardsprache behoben.
+- Bugfix: Fehlende Hervorhebung des aktiven Eintrags in der Kategorie-Navigation bei Kategorien vom Typ Link in anderen Sprachen als der Standardsprache behoben.
+- Bugfix: Fehlendes `rel="noopener noreferrer"`-Attribut bei externen Kategorie-Links in anderen Sprachen als der Standardsprache behoben.
+- Bugfix: Fehlerhaften Wechsel heller Layouts in den Dunkelmodus bei kontrastarmer Textfarbe behoben.
+
+# 5.9.0
+- Feature: Neue Konfiguration zur Definition der Position der Widerrufsschaltfläche hinzugefügt.
+- Feature: Neue Konfiguration zum Ein-/Ausblenden der Warenkorbsumme in der Shop-Navigation hinzugefügt.
+- Feature: Neue Konfiguration zur Änderung der Footer-Logogröße hinzugefügt.
+- Feature: Neue Konfiguration zur Änderung der Modal-Breiten hinzugefügt.
+- Feature: Neue Konfiguration zum initialen Ein-/Ausklappen von Login/Registrierung im Checkout hinzugefügt.
+- Feature: Neue Konfiguration im Produktslider zur Umstellung des Slider-Stils auf „Expanded" hinzugefügt.
+- Feature: Suchmodus für die Theme-Konfiguration hinzugefügt. | Pro-Version
+- Feature: Swipe-to-close-Funktion für Offcanvas hinzugefügt.
+- Feature: Neue Konfiguration zur Ausrichtung der Footer-Spalten hinzugefügt.
+- Feature: Neue Konfiguration für die Überschriftenfarben der Footer-Spalten hinzugefügt.
+- Kompatibilität: Shopware 6.7.12.0 Änderungen implementiert.
+- Optimierung: Social-Media-Icons in Footer-Farben überarbeitet.
+- Optimierung: Layout der Top-Bar verbessert und dem Marketing-Slider mehr verfügbaren Platz gegeben.
+- Optimierung: Neue Konfiguration zur Einstellung der Overlay-Stärke für das Produktbild-Farb-Overlay hinzugefügt.
+- Optimierung: Die Zwischenablage für CMS-Elemente und -Blöcke in Erlebniswelten bleibt jetzt innerhalb der aktuellen Sitzung auch über Seiten-Neuladen hinweg erhalten. | Pro-Version
+- Optimierung: Berechnung von Vordergrund- und Kontrastfarben gegenüber dem Seitenhintergrund überarbeitet.
+- Optimierung: Theme-Farbeinstellung „Body Hintergrund" in „Seitenhintergrund" umbenannt und mit klarerem Hilfetext versehen.
+- Optimierung: Rundungskonfiguration für Rabatte verbessert.
+- Optimierung: Reihenfolge von `typographyDefault` und `typographyCustom` korrigiert.
+- Optimierung: 5er-Raster in generisches n-Raster migriert.
+- Optimierung: Verhindert, dass Dropdowns vom Viewport abgeschnitten werden.
+- Optimierung: Änderung „Beschreibungs-Tab auf der Produktdetailseite ausblenden, wenn die Beschreibung leer ist" zurückgenommen, um Kompatibilität mit asynchron nachgeladenen Beschreibungen aus anderen Quellen herzustellen.
+- Optimierung: Ladeanzeige für Submit-Buttons verbessert.
+- Optimierung: Zoom über die Galerie für Galerie-Slider und Galerie-Scroller verbessert.
+- Optimierung: Aktiven Zustand für Kategorie-Listing-Elemente hinzugefügt.
+- Bugfix: Kontrast der Preistabelle im Quickview basierte auf dem Produktdetail-Hintergrund statt auf der Modal-Fläche, wodurch Texte unlesbar werden konnten; behoben.
+- Bugfix: Produktboxen fielen bei aktivierter vertikaler Ausrichtung in sich zusammen, verursacht durch die Container-Query der Karte in Kombination mit dem Flex-Wrapper des Cores; behoben.
+- Bugfix: Verwendung des Zoomfaktor-Werts 0 verhindert.
+- Bugfix: Das Zoom-Bild der Lupe entsprach nicht dem Seitenverhältnis des Lupen-Overlays, wenn ein festes Bildformat für die Produktgalerie konfiguriert war; behoben.
+
+# 5.8.1
+- Kompatibilität: Shopware 6.7.11.0 Änderungen implementiert.
+- Kompatibilität: Shopware 6.7.11.1 Änderungen implementiert.
+- Kompatibilität: Kompatibilitätsprobleme bei der Anzeige der Produktnummer in Produktboxen bei Verwendung von Shopware Commercial behoben.
+- Optimierung: Widerrufsschaltfläche aus der Hotline-Spalte in den unteren Footer verschoben (als kleiner Outline-Button); sie gliedert sich in die Service-Menü-Liste ein, sofern vorhanden, und erscheint dadurch auch im Checkout-Footer.
+- Bugfix: Abweichende Bildreihenfolge der Quickview-Galerie gegenüber der Produktdetailseite behoben, wenn das Cover-Bild nicht das erste Bild nach Position war.
+
+# 5.8.0
+- Feature: Kopieren und Einfügen von CMS-Elementen und -Blöcken in Erlebniswelten hinzugefügt. | Pro-Version
+- Feature: Import/Export von Theme-Konfigurationen hinzugefügt. | Pro-Version (Add-on)
+- Feature: Bewertungsanzahl auf Produktkarten im Listing hinzugefügt.
+- Feature: Neue Produktbild-Seitenverhältnisse 4:5 und 5:4 hinzugefügt.
+- Kompatibilität: Kompatibilität mit dem Texteditor in der Plugin-Konfiguration korrigiert.
+- Optimierung: Mobiler Filter-Button ist jetzt nur noch so breit wie sein Inhalt und zentriert.
+- Bugfix: Hintergrundfarbe von Sektionen wurde bei aktiven Animationen nicht übernommen (fehlendes Semikolon in Inline-Styles).
+
+# 5.7.3
+- Kompatibilität: Kompatibilität für Firefox bei Produktgalerien mit benutzerdefinierten Thumbnail-Seitenverhältnissen verbessert.
+
+# 5.7.2
+- Optimierung: Scroll-Overlay-Option wird deaktiviert, wenn der Animationstyp bereits verwendet wird. | Pro-Version
+- Bugfix: Hintergrundfarben von Blöcken wurden nicht übernommen.
+- Bugfix: Zweizeiliger Header zeigt die Login/Registrierungs-Leiste an.
+- Bugfix: Hintergrundfarben von Blöcken wurden nicht übernommen.
+
+# 5.7.1
+- Optimierung: Verbesserte Stabilität der Migrationen. | Pro-Version
+- Bugfix: Abwärtskompatibilität der Mengenauswahl korrigiert. | Pro-Version
+- Bugfix: Twig-Operatorpriorität in der Bedingung für Galerie-Thumbnails korrigiert.
+
+# 5.7.0
+- Feature: Demo-Konfigurationsimport für alle Demos unserer Themes hinzugefügt. | Pro-Version
+- Feature: Neuer Anzeigemodus für Produktlisten-Bewertungen hinzugefügt.
+- Feature: Neue Konfiguration zum Aktivieren/Deaktivieren der Standard-Breadcrumbs hinzugefügt.
+- Feature: Neue Konfiguration zum Aktivieren/Deaktivieren des Wunschliste-Buttons im Checkout hinzugefügt.
+- Feature: Neue Konfigurationen für Hintergrundunschärfe (Backdrop Blur) im Header hinzugefügt.
+- Feature: CMS-Animationen und Scroll-Verhalten sind jetzt in den Abschnitts- und Block-Einstellungen konfigurierbar. | Pro Version
+- Kompatibilität: Shopware 6.7.9.0 Änderungen implementiert.
+- Kompatibilität: Shopware 6.7.10.0 Änderungen implementiert.
+- Optimierung: Block-Customfield `zenit_grid_gap` in `zen_cms_block_config.grid.gap` verschoben.
+- Optimierung: Präzisere Spaltenberechnung für CMS-Grids implementiert.
+- Optimierung: Konfigurationsimport-UI überarbeitet.
+- Optimierung: Vorschaubilder für CMS-Elemente erneuert. | Pro-Version
+- Optimierung: Widerrufsschaltfläche im Footer-Bereich hinzugefügt, wenn die Hotline-Spalte ausgeblendet ist.
+- Optimierung: Klasse `sticky-header-offset` in `sticky-header-no-offset` umbenannt.
+- Optimierung: Header-Z-Index angepasst, um Überlappungen durch negative Margins (z. B. `.row`) zu verhindern.
+- Optimierung: Strukturierte Daten-Implementierung verbessert.
+- Optimierung: `font-display: swap` hinzugefügt, um PSI-Berichte und Schriftladen zu verbessern.
+- Optimierung: Inhaltsrahmen im Checkout verbessert.
+- Optimierung: Ausverkauft-Badge wird nicht mehr für Hauptprodukte von Varianten angezeigt.
+- Optimierung: Quickview-Modal verbessert.
+- Optimierung: `aria-controls`-Selektor bei Akkordeons verbessert.
+- Optimierung: Verwendung von `headerParameters` für ESI-Header aufgrund von Nebeneffekten verhindert.
+- Optimierung: Thumbnail-Größen für eingebettete Dokumente verbessert.
+- Optimierung: Quickview „In den Warenkorb" überarbeitet.
+- Bugfix: In den Warenkorb legen im Checkout-Quickview behoben.
+
+# 5.6.5
+- Kompatibilität: SVG-Dateien für die Shopware-Medienvalidierung bereinigt.
+
+# 5.6.4
+- Optimierung: Verbesserte Theme-Konfigurationsmigrationen. | Pro Version
+- Bugfix: Wishlist-Badge Farbe im Account-Offcanvas behoben.
+- Bugfix: Ein Problem wurde behoben, bei dem die Cover-Switch-Animation auf mobilen Geräten in einigen Fällen ausgelöst wurde, ohne dass das Bild geladen wird.
+- Bugfix: Hintergrundfarbe des Quickview-Zooms behoben.
+
+# 5.6.3
+- Kompatibilität: Kompatibilität mit dem Shopware-Widerrufs-Button hinzugefügt.
+- Kompatibilität: Kompatibilitätsproblem mit dem Storefront-Watcher behoben.
+- Bugfix: Ein Problem behoben, bei dem der Hintergrund der Produktdetailseite die Sidebar überlagerte.
+- Bugfix: Ein Problem behoben, bei dem das Merkzettel-Icon in der Header-Navigation auf Tablet-Ansichten nicht angezeigt wurde.
+- Bugfix: Das Standardverhalten des CMS-Elements „Kategorienavigation“ korrigiert.
+
+# 5.6.2
+- Barrierefreiheit: Adaptive mehrstufige Farbanpassung für Outline-Buttons hinzugefügt, um einen besseren Kontrast gegenüber konfigurierbaren Hintergrundfarben in hellen und dunklen Themes zu gewährleisten.
+- Optimierung: Farben des mobilen Filter-Buttons basierend auf adaptiver mehrstufiger Farbanpassung verbessert.
+- Optimierung: `font-size-sm` und `font-size-lg` basierend auf der Body-Schriftgröße wiederhergestellt.
+- Optimierung: Styling der Variantenmerkmale im Quickview-Modal verbessert.
+- Bugfix: Sold-out-Badge initial auf `false` gesetzt.
+
+# 5.6.1
+- Optimization: Verbesserte JavaScript-Event-Verarbeitung für bessere Kompatibilität.
+- Optimization: Array der erlaubten Viewports in einen String geändert, um Überschreibungen zu ermöglichen.
+- Optimization: Inhaltsverzeichnis (Table of Contents) für die Theme-Konfiguration verbessert. | Pro Version
+- Optimization: Laden des Variantenwechsels im Quickview lädt nur noch bei Varianten-Artikeln.
+- Optimization: Feldtyp der Kurzbeschreibung auf `html` migriert.
+- Bugfix: Schriftgröße der Breadcrumbs korrigiert.
+- Bugfix: Problem mit dem Badge in der Hauptnavigation bei transparenten Farbwerten behoben.
+- Bugfix: Einschränkung von Floating Labels in bestimmten Formularbereichen nach vorheriger Entfernung wiederhergestellt.
+
+# 5.6.0
+- Feature: Neue Konfiguration hinzugefügt, um die Reihenfolge der Tabs auf der PDP anzupassen.
+- Feature: Neue Konfiguration für das Styling der Produktdetails hinzugefügt.
+- Feature: Neue Konfiguration hinzugefügt, um ausverkaufte Produkte mit einem Badge zu kennzeichnen.
+- Feature: Neue Konfiguration hinzugefügt, um ein Schloss-Icon für „Zur Kasse“-Buttons anzuzeigen.
+- Feature: Zusätzliche Slots im CMS Buybox-Block hinzugefügt, um individuellen Content einzufügen.
+- Feature: Neues Custom Field für Kurzbeschreibung hinzugefügt.
+- Kompatibilität: Änderungen aus Shopware 6.7.7.0 implementiert.
+- Kompatibilität: Änderungen aus Shopware 6.7.8.0 implementiert.
+- Kompatibilität: Kompatibilität des Config-Imports bei wechselnden Dateisystemen verbessert.
+- Optimierung: Vererbung von Zenit CMS-Element-Konfigurationen hinzugefügt.
+- Optimierung: Promotion-, Newsletter- und „Add by Number“-Eingabefelder verbessert.
+- Optimierung: Nav-Scroller-Skript refaktoriert.
+- Optimierung: Rabattprozente werden nun abgerundet statt standardmäßig gerundet.
+- Optimierung: Fading-Effekt für Menu-Scroller hinzugefügt.
+- Optimierung: Checkout-Button verbessert.
+- Optimierung: Kategorie-Typ-Link in Dropdown-Headern hinzugefügt.
+- Optimierung: Beschreibungstab auf der PDP wird ausgeblendet, wenn keine Beschreibung vorhanden ist.
+- Optimierung: Hover-Styles der Hauptnavigation refaktoriert (inkl. Badges, Icons und externe Link-Icons).
+- Optimierung: Laden der Theme-Konfiguration verbessert.
+- Optimierung: Problem behoben, bei dem sich Quickview-Event-Listener akkumulieren und mehrfach ausgeführt werden konnten.
+- Optimierung: Filter-Panel-Handling verbessert durch Beobachtung deaktivierter Filterzustände und dynamische Updates.
+- Optimierung: Floating Labels SCSS refaktoriert.
+- Optimierung: Produkt-Cover-Wechsel auf Touch-Geräten deaktiviert, um unbeabsichtigtes Hover-Verhalten zu vermeiden und die Usability zu verbessern.
+- Optimierung: Tooltip aus dem Dokumentenfluss entfernt, um Scroll-Sprünge im Sticky Header zu verhindern.
+- Optimierung: Breadcrumb-Struktur an den Standard angepasst.
+- Bugfix: Fehlende Dot-Navigation auf Mobile bei Verwendung des Gallery-Grids behoben.
+- Bugfix: Fehlende Service-Navigation in der Top-Bar behoben, wenn diese auf Mobile deaktiviert war.
+- Bugfix: Produkt-Kontrast-Header-Logo behoben.
+- Bugfix: Option für den Active-State des Home-Links in der Hauptnavigation korrigiert.
+- Bugfix: Fix für "merge"-Filter auf null bei `headerParameters` im ESI-Header (B2B Suite).
+
+# 5.5.4
+- Optimierung: Flyout-Animationen verbessert, indem der vorherige Fix durch eine neue Implementierung ersetzt wurde, um mehrfaches Öffnen zu verhindern.
+- Optimierung: Fix aus Shopware Issue #11013 angepasst, um Klick-Probleme in iOS Safari zu beheben.
+- Bugfix: Fehlerhafte Darstellung des Fullwidth-Breadcrumb-CMS-Elements bei Boxed-Layouts mit Sidebar behoben.
+- Bugfix: Stabilität und Positionierung von Fullscreen-Flyouts.
+
+# 5.5.3
+- Kompatibilität: Vermeidet das wiederholte Öffnen von Dropdown-Menüs nach Änderungen in Shopware 6.7.7.0.
+
+# 5.5.2
+- Bugfix: Korrigiert die Abwärtskompatibilität der Funktion zum Hinzufügen von Produkten bei Produktnummer.
+
+# 5.5.1
+- Kompatibilität: Verbesserte Kompatibilität mit dem Shopware Commercial Plugin.
+- Bugfix: Breite Header-Logos auf mobilen Viewports nach den Änderungen in 5.5.0 korrigiert.
+
+# 5.5.0
+- Feature: Neue Konfiguration für einen Variantenswitcher in Produktlisten. | Pro Version
+- Feature: Neue Konfiguration zur Anpassung von Höhe und Breite der Produktkonfigurator-Medien auf der PDP.
+- Feature: Neue Konfiguration zum Aktivieren/Deaktivieren der Login- und Registrieren-Links in der Topbar.
+- Feature: Neue Konfiguration zum Aktivieren/Deaktivieren des Suchvorschlag-Separators.
+- Feature: Neue Konfiguration zur Festlegung des Abstands für Produktboxen auf mobilen Geräten.
+- Feature: Neue Konfiguration zur Auswahl eines Home-Icons.
+- Feature: Neue Konfiguration für eine untere Border am Sticky Header.
+- Feature: Neue Konfiguration zum Verschieben der Wunschliste aus der Shop-Navigation ins Account-Menü.
+- Feature: Auto-Submit für Promotion-Eingaben hinzugefügt, um die Usability zu verbessern.
+- Feature: Neue Konfiguration hinzugefügt, um den Einstiegspunkt für den Suchkategorie-Filter festzulegen. | Pro Version
+- Feature: Neue Konfiguration hinzugefügt, um 'Header Overlay', 'Header-Opacity' und 'Kontrast Header' auf Produktseiten zu implementieren.
+- Kompatibilität: Änderungen aus Shopware 6.7.5.0 implementiert.
+- Kompatibilität: Änderungen aus Shopware 6.7.6.0 implementiert.
+- Kompatibilität: Messsystem implementiert.
+- Kompatibilität: Kompatibilität von kategoriebezogenen CMS-Elementen mit AcrisDisplayCategoryCustomerGroupCS verbessert. | Pro Version
+- Optimierung: Custom Snippets durch bestehende Shopware-Snippets ersetzt, um Redundanz zu reduzieren und nicht übersetzte Texte zu vermeiden.
+- Optimierung: Performance der Kategoriesortierung in CMS-Elementen verbessert. | Pro Version
+- Optimierung: Performance beim Laden der Service-Navigation verbessert.
+- Optimierung: Performance beim Laden der Kategorie-Icons verbessert.
+- Optimierung: Wichtige Theme-Font-Ressourcen vorgeladen.
+- Optimierung: Scrollbar-Gutter der Sidebar-Navigation verbessert.
+- Optimierung: Laden des Overlays im CMS-Element "Image Text Slider" verbessert. | Pro Version
+- Optimierung: Reveal-Animations-Delay für nth-Navigation-Items verbessert.
+- Optimierung: Offcanvas-Cart verbessert, sodass bei kleineren Viewports das gesamte Offcanvas scrollbar ist.
+- Optimierung: Abstände und Positionierung von Flyout-Navigation und Dropdown-Navigation verbessert.
+- Optimierung: Konfiguration für den "Home"-Link der Main-Navigation entfernt, da dies bereits im Katalog über "Home konfigurieren" einstellbar ist.
+- Optimierung: Preloader-Flickering aufgrund unterschiedlicher Fallback-Animation verhindert.
+- Bugfix: Ein Problem beim Entfernen von Wunschlisten-Produkten für Gäste behoben, inklusive unbeabsichtigter Entfernungen.
+- Bugfix: Floating Labels für das Address-Manager-Modal behoben.
+- Bugfix: Badge-Färbung auf der Produktdetailseite behoben.
+- Bugfix: Fehlende Überschriften in den Produktdetail-Tabs im Modus 'Content Linear' bei Viewport-Wechsel wiederhergestellt.
+- Bugfix: Ein Problem behoben, bei dem `fetchpriority="high"` für CMS-Elemente nicht deaktiviert werden konnte. | Pro Version
+- Bugfix: Ein Problem behoben, bei dem deaktivierte Filter interaktiv blieben, wenn Filter-Panels standardmäßig geöffnet waren, insbesondere beim initialen Laden der Seite mit vorausgewählten Filtern.
+
+# 5.4.3
+- Kompatibilität: Kompatibilität mit Shopware 6.7.5.0 hergestellt.
+
 # 5.4.2
 - Kompatibilität: Kompatibilität/Workaround für Boolean-/Switch-Werte hinzugefügt.
 - Optimierung: Breadcrumbs über die volle Breite verbessert.
@@ -181,7 +488,7 @@
 - Optimierung: Verbesserung der Element-Ladeanimation 'skeleton-shimmer' in Produktlistings.
 - Optimierung: Verhindert das Rendern der Produkt-Aktions-Überlagerung in Listings, wenn keine Aktion für ein Produkt
   verfügbar ist.
-- Optimization: Verhindert horizontales Scrollen bei großen Innenabständen im Grid.
+- Optimierung: Verhindert horizontales Scrollen bei großen Innenabständen im Grid.
 - Bugfix: Behebt, dass `resumeFocus` häufiger als beabsichtigt ausgelöst wurde.
 
 # 4.12.0

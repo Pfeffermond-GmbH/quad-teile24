@@ -1,19 +1,132 @@
 {% sw_extends "@Storefront/storefront/component/buy-widget/buy-widget-price.html.twig" %}
 
-{# shopware-block: 0c9b95feecfef329262575397f42d7b09d4cefbcea706d042dfb681c0758ee51@v6.7.2.0 #}
+{# shopware-block: 9dadd6252681634829e4199dabf9d2d4e5eac8de810006ff461b875b0f3b16c9@v6.7.9.0 #}
+{% block buy_widget_price_block %}
+    <div class="product-block-prices" data-zen-block-prices="true">
+        {{ sw_block('buy_widget_price_block_table') }}
+    </div>
+{% endblock %}
+
+{# shopware-block: 23cfb82f52c39e7f06a0ae16ef2233b7484262ef004460e192f12c600e3f26e7@v6.7.8.0 #}
+{% block buy_widget_price_block_table_body_cell_price %}
+    <td class="product-block-prices-cell">
+        {% sw_include '@Storefront/storefront/component/product/block-price.html.twig' with {
+            price: price
+        } only %}
+
+        {% block zen_buy_widget_price_block_table_body_cell_price_saving %}
+            {% set referencePrice = product.calculatedPrices|first.unitPrice ?? 0 %}
+            {% set percentage = 0 %}
+            {% set discountRounding = theme_config('zen-product-details-price-discount-rounded')|default('none') %}
+
+            {% if referencePrice > 0 and price.unitPrice != referencePrice %}
+                {% set percentage = ((price.unitPrice - referencePrice) / referencePrice) * 100 %}
+
+                {% if discountRounding == 'floor' %}
+                    {% set percentage = percentage > 0
+                        ? percentage|round(0, 'floor')
+                        : percentage|round(0, 'ceil')
+                    %}
+                {% elseif discountRounding == 'commercial' %}
+                    {% set percentage = percentage|round(0) %}
+                {% else %}
+                    {% set percentage = percentage|round(2) %}
+                {% endif %}
+            {% endif %}
+
+            {% if percentage != 0 %}
+                <span class="product-block-prices-discount badge">
+                    {{ percentage|number_format(discountRounding != 'none' ? 0 : 2, ',', '.') }} %
+                </span>
+            {% endif %}
+        {% endblock %}
+    </td>
+{% endblock %}
+
+{# shopware-block: 942c207746b154442d63b52395203c19f74977ed4c21dd256782a3499144f55d@v6.7.16.0 #}
+{% block buy_widget_price_content %}
+    {% set listPrice = price.listPrice %}
+    {% set isRegulationPrice = price.regulationPrice != null %}
+    {# A regulation price replaces the list price as the reference for the displayed saving. #}
+    {# @deprecated tag:v6.8.0 - @zenit ... remove 'percentage is defined' and '|default(0)', added because of backwards compatibility #}
+    {% set isListPrice = price.listPrice.percentage > 0 and not (isRegulationPrice and price.regulationPrice.percentage is defined) %}
+    {% set isRegulationPriceSaving = price.regulationPrice.percentage|default(0) > 0 %}
+    {% set displaySalePrice = isListPrice or isRegulationPriceSaving %}
+
+    <span class="visually-hidden product-detail-price-label">
+        {% if displaySalePrice %}
+            {{ 'listing.listPriceLabel'|trans|sw_sanitize }}
+        {% else %}
+            {{ 'listing.regularPriceLabel'|trans|sw_sanitize }}
+        {% endif %}
+    </span>
+
+    <p class="product-detail-price{% if displaySalePrice %} with-list-price{% endif %}{% if isRegulationPrice %} with-regulation-price{% endif %}">
+        {{ price.unitPrice|currency }}
+    </p>
+
+    {% if isListPrice %}
+        {# ... @zenit - inherit block with sw_block #}
+        {{ sw_block('buy_widget_was_price') }}
+    {% endif %}
+    {% if isRegulationPrice %}
+        {% if isRegulationPriceSaving %}
+            {# ... @zenit - inherit block with sw_block #}
+            {{ sw_block('buy_widget_was_price_badge') }}
+        {% endif %}
+        <span class="product-detail-list-price-wrapper">
+            <span class="regulation-price">{{ 'general.listPricePreviously'|trans({'%price%': price.regulationPrice.price|currency }) }}</span>
+            {% if isRegulationPriceSaving %}
+                {# ... @zenit - add percentage rounding #}
+                {% set discountRounding = theme_config('zen-product-details-price-discount-rounded')|default('none') %}
+                {% set regulationPricePercentage = price.regulationPrice.percentage %}
+                {% if regulationPricePercentage >= 1 and discountRounding == 'floor' %}
+                    {% set regulationPricePercentage = regulationPricePercentage|round(0, 'floor') %}
+                {% elseif regulationPricePercentage >= 1 and discountRounding == 'commercial' %}
+                    {% set regulationPricePercentage = regulationPricePercentage|round(0) %}
+                {% endif %}
+                <span class="list-price-percentage">{{ 'detail.listPricePercentage'|trans({'%price%': regulationPricePercentage })|sw_sanitize }}</span>
+            {% endif %}
+        </span>
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: f75fdf3d4e281b535225381707e19ce874b73522fda2abd4ea3fda1b73ce1f16@v6.7.12.1 #}
 {% block buy_widget_was_price_wrapper %}
     <span class="product-detail-list-price-wrapper">
-        {% if beforeListPriceSnippetExists %}{{'listing.beforeListPrice'|trans|trim}}{% endif %}
+        {# ... @zenit - @deprecated tag:v6.8.0 - inherit block with sw_block #}
+        {# shopware-block: 852a19a0111251c240b7d3b6addef2549e8adaee1262fded3361dcee84040b20@v6.7.16.0 #}
+        {% block buy_widget_was_price_before %}
+            {% sw_include '@Storefront/storefront/component/product/list-price-affix.html.twig' with {
+                position: 'before'
+            } %}
+        {% endblock %}
 
+        {# @deprecated tag:v6.8.0 - Snippet listing.beforeListPrice output will be removed. Use twig blocks instead. #}
+        {% if beforeListPriceSnippetExists %}{{ 'listing.beforeListPrice'|trans|trim }}{% endif %}
+
+        <span class="visually-hidden list-price-label">{{ 'listing.regularPriceLabel'|trans|sw_sanitize }}</span>
+
+        {# @deprecated tag:v6.8.0 - The conditional "list-price-price" class will be set unconditionally. #}
         <span{% if not (afterListPriceSnippetExists or beforeListPriceSnippetExists) %} class="list-price-price"{% endif %}>{{ listPrice.price|currency }}</span>
 
-        {% if afterListPriceSnippetExists %}
-            {{'listing.afterListPrice'|trans|trim}}
-        {% endif %}
+        {# ... @zenit - @deprecated tag:v6.8.0 - inherit block with sw_block #}
+        {# shopware-block: f5491cc945f3a76b8021380f9b283cc270f05a26509f0142a711f83c02f0d6ce@v6.7.16.0 #}
+        {% block buy_widget_was_price_after %}
+            {% sw_include '@Storefront/storefront/component/product/list-price-affix.html.twig' with {
+                position: 'after'
+            } %}
+        {% endblock %}
+
+        {# @deprecated tag:v6.8.0 - Snippet listing.afterListPrice output will be removed. Use twig blocks instead. #}
+        {% if afterListPriceSnippetExists %}{{ 'listing.afterListPrice'|trans|trim }}{% endif %}
 
         {# @zenit ... add percentage rounding #}
-        {% if theme_config('zen-product-details-price-discount-rounded') %}
-            {% set listPricePercentage = listPrice.percentage|round %}
+        {% set discountRounding = theme_config('zen-product-details-price-discount-rounded')|default('none') %}
+        {% if discountRounding == 'floor' %}
+            {% set listPricePercentage = listPrice.percentage >= 1 ? listPrice.percentage|round(0, 'floor') : listPrice.percentage %}
+        {% elseif discountRounding == 'commercial' %}
+            {% set listPricePercentage = listPrice.percentage >= 1 ? listPrice.percentage|round(0) : listPrice.percentage %}
         {% else %}
             {% set listPricePercentage = listPrice.percentage %}
         {% endif %}

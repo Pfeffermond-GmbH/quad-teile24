@@ -8,9 +8,36 @@
     {% endif %}
 {% endblock %}
 
-{# shopware-block: 0c7e4a568c649042b5e2bdc87a767c9d53b18a1cd21dd6ef2fdd70b4861877ed@v6.6.6.1 #}
+{# shopware-block: 6de11a248c634409b5d36570ffde3aa643fddb2efe762be7e2945c356f15d243@v6.7.16.0 #}
+{% block layout_head_favicon %}
+    {# ... @zenit - additional SVG favicon with bitmap fallback #}
+    {% if theme_config('zen-logo-favicon-svg') %}
+        {% if theme_config('sw-logo-favicon') %}
+            <link rel="icon" href="{{ theme_config('sw-logo-favicon') }}" sizes="32x32">
+        {% endif %}
+        <link rel="icon" href="{{ theme_config('zen-logo-favicon-svg') }}" type="image/svg+xml" sizes="any">
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{# shopware-block: cc2172cb84114cab85acb833bf52d00f7c30e3ac6c5dcc8c8bd7bbe03ebd7527@v6.7.11.0 #}
 {% block layout_head_stylesheet %}
+    {# ... @zenit - preload the fonts of the font management selected in the theme config #}
+    {% block zen_layout_head_font_preload %}
+        {% for url in zenThemeFont.preloadUrls|default([]) %}
+            <link rel="preload" href="{{ url }}" as="font" type="font/woff2" crossorigin>
+        {% endfor %}
+    {% endblock %}
+
     {{ parent() }}
+
+    {# ... @zenit - font faces of the fonts of the font management selected in the theme config #}
+    {% block zen_layout_head_font_face %}
+        {% if zenThemeFont.fontFaceCss|default %}
+            <style data-plugin="zenitHorizonFont">{{ zenThemeFont.fontFaceCss|raw }}</style>
+        {% endif %}
+    {% endblock %}
 
     {% block zen_layout_head_custom_css_files %}
         {% if config('zenitPlatformHorizon.config.customCssFilesActive') %}
@@ -19,6 +46,14 @@
     {% endblock %}
 
     {% block zen_layout_head_custom_css_styles %}
+        <style data-plugin="zenitHorizonCss">
+            :root {
+                --zen-header-bg-opacity: {{ headerBgOpacity }};
+                --zen-main-navigation-bg-opacity: {{ mainNavigationBgOpacity }};
+                --zen-header-backdrop-blur: {{ headerBlur }};
+            }
+        </style>
+
         {% if config('zenitPlatformHorizon.config.customCssActive') %}
             <style data-plugin="zenitHorizonCustomCss">
                 {{- config('zenitPlatformHorizon.config.customCss')|replace({'<style>': '','</style>': ''})|raw -}}
@@ -39,89 +74,114 @@
 
     {% block zen_layout_head_theme_js_custom %}
         {% if config('zenitPlatformHorizon.config.customHeadJsActive') %}
-            <script data-plugin="zenitHorizonCustomHeadJs">
-                {{ config('zenitPlatformHorizon.config.customHeadJs')|replace({'<script>': '','</script>': ''})|raw }}
-            </script>
+            {% set customHeadJs = config('zenitPlatformHorizon.config.customHeadJs') %}
+
+            {% if customHeadJs|trim starts with '<script' %}
+                {{ customHeadJs|raw }}
+            {% else %}
+                <script data-plugin="zenitHorizonCustomHeadJs">
+                    {{ customHeadJs|raw }}
+                </script>
+            {% endif %}
         {% endif %}
     {% endblock %}
 
     {% block zen_base_webfont %}
-        {# ... @zenit - Fonts implementation checks if has custom fonts to load #}
-        {% set hasCustomBaseFont = theme_config('zen-font-family-base-default') is null or theme_config('zen-font-family-base-default') == 'custom' %}
-        {% set hasCustomHeadlineFont = theme_config('zen-font-family-headline-default') is null or theme_config('zen-font-family-headline-default') == 'custom' %}
+        {# ... @zenit - Fonts implementation checks if has custom fonts or fonts of the font management to load #}
+        {% set hasCustomBaseFont = theme_config('zen-font-family-base-default') is null or theme_config('zen-font-family-base-default') == 'custom' or theme_config('zen-font-family-base-default') matches '/^[0-9a-f]{32}$/' %}
+        {% set hasCustomHeadlineFont = theme_config('zen-font-family-headline-default') is null or theme_config('zen-font-family-headline-default') == 'custom' or theme_config('zen-font-family-headline-default') matches '/^[0-9a-f]{32}$/' %}
 
-        {% if theme_config('sw-font-family-base') and hasCustomBaseFont %}
-            {% set fontFamilyBase = theme_config('sw-font-family-base')|replace({'"':'', '\'':'', ' ':'+'})|split(',')[0] ~ ':' ~ theme_config('zen-font-family-base-weight')|join(',') %}
-        {% endif %}
+        {# ... @zenit - preload important theme fonts #}
+        {% block zen_base_font_preloader %}
+            {% set excludedFontNames = ['inter'] %}
 
-        {% if theme_config('sw-font-family-headline') and hasCustomHeadlineFont %}
-            {% set fontFamilyHeadline = theme_config('sw-font-family-headline')|replace({'"':'', '\'':'', ' ':'+'})|split(',')[0] ~ ':' ~ theme_config('zen-font-family-headline-weight')|join(',') %}
-        {% endif %}
-
-        {# ... @zenit - Avoid double implementation when base and headline fonts are the same #}
-        {% if theme_config('sw-font-family-base') == theme_config('sw-font-family-headline') %}
-            {% if hasCustomBaseFont %}
-                {% set fontFamilyHeadline = '' %}
-            {% elseif hasCustomHeadlineFont %}
-                {% set fontFamilyBase = '' %}
+            {# extract base fontname and available fontweights #}
+            {% if not hasCustomBaseFont %}
+                {% set rawFontBase = theme_config('zen-font-family-base-default') %}
+                {% set fontNameBase = rawFontBase|split(',')[0]|replace({'\'':'', ' ':'-'})|trim|lower %}
+                {% set fontWeightsBase = rawFontBase|split('[')[1]|split(']')[0]|split(']')[0] %}
+                {% set fontWeightsBase = fontWeightsBase|split(',')|map(w => w|trim|lower) %}
             {% endif %}
 
-            {% for weight in theme_config('zen-font-family-headline-weight') %}
-                {% if weight not in theme_config('zen-font-family-base-weight') %}
-                    {% set fontFamilyBase = fontFamilyBase ~ ',' ~ weight %}
-                {% endif %}
-            {% endfor %}
-        {% endif %}
+            {# extract headline fontname and available fontweights #}
+            {% if not hasCustomHeadlineFont %}
+                {% set rawFontHeadline = theme_config('zen-font-family-headline-default') %}
+                {% set fontNameHeadline = rawFontHeadline|split(',')[0]|replace({'\'':'', ' ':'-'})|trim|lower %}
+                {% set fontWeightsHeadline = rawFontHeadline|split('[')[1]|split(']')[0] %}
+                {% set fontWeightsHeadline = fontWeightsHeadline|split(',')|map(w => w|trim|lower) %}
+            {% endif %}
 
-        {# ... @zenit - Google Webfont Loader #}
+            {% if not hasCustomBaseFont or not hasCustomHeadlineFont %}
+                {# get used fontweights #}
+                {% set usedFontWeightBase = theme_config('zen-font-weight-base')|trim|lower %}
+                {% set usedFontWeightHeadline = theme_config('zen-headings-font-weight')|trim|lower %}
+
+                {# check if used base fontweight is actual available #}
+                {% set resolvedFontWeightBase = null %}
+                {% if not hasCustomBaseFont %}
+                    {% if usedFontWeightBase in fontWeightsBase %}
+                        {% set resolvedFontWeightBase = usedFontWeightBase %}
+                    {% elseif (usedFontWeightBase === '400') and ('regular' in fontWeightsBase) %}
+                        {% set resolvedFontWeightBase = 'regular' %}
+                    {% endif %}
+                {% endif %}
+
+                {# check if used headline fontweight is actual available #}
+                {% set resolvedFontWeightHeadline = null %}
+                {% if not hasCustomHeadlineFont %}
+                    {% if usedFontWeightHeadline in fontWeightsHeadline %}
+                        {% set resolvedFontWeightHeadline = usedFontWeightHeadline %}
+                    {% elseif (usedFontWeightHeadline === '400') and ('regular' in fontWeightsHeadline) %}
+                        {% set resolvedFontWeightHeadline = 'regular' %}
+                    {% endif %}
+                {% endif %}
+
+                {# build and render base preload link #}
+                {% set assetfontPath = '/assets/font/' %}
+                {% set baseFontPath = null %}
+                {% if resolvedFontWeightBase and fontNameBase not in excludedFontNames %}
+                    {% set baseFontPath = assetfontPath ~ fontNameBase ~ '/' ~ fontNameBase ~ '-' ~ resolvedFontWeightBase ~ '.woff2' %}
+
+                    <link rel="preload" href="{{ asset(baseFontPath, 'theme')|split('?')|first }}" as="font" type="font/woff2" crossorigin>
+                {% endif %}
+
+                {# build and render headline preload link (only if it differs to first one) #}
+                {% if resolvedFontWeightHeadline and fontNameHeadline not in excludedFontNames %}
+                    {% set headlineFontPath = assetfontPath ~ fontNameHeadline ~ '/' ~ fontNameHeadline ~ '-' ~ resolvedFontWeightHeadline ~ '.woff2' %}
+
+                    <link rel="preload" href="{{ asset(headlineFontPath, 'theme')|split('?')|first }}" as="font" type="font/woff2" crossorigin>
+                {% endif %}
+            {% endif %}
+        {% endblock %}
+
+        {# ... @zenit - Google Fonts link, only in apps, plugins use the font management #}
         {% block zen_base_webfont_loader %}
-            {% if theme_config('zen-font-family-import') and (hasCustomBaseFont or hasCustomHeadlineFont) %}
-                {# ... @zenit - check if it is app environment or not #}
-                {% if context.context.extensions['zenitPlatformHorizon'].system is not defined %}
-                    {% set loader = asset('/assets/font/webfont.js', 'theme') %}
-                {% else %}
-                    {% set loader = asset('bundles/zenitplatformhorizon/storefront/assets/font/webfont.js') %}
+            {% if not zenIsPlatform|default(false) and theme_config('zen-font-family-import') %}
+                {% set googleFontNames = [] %}
+
+                {% if hasCustomBaseFont and theme_config('sw-font-family-base') %}
+                    {% set googleFontNames = googleFontNames|merge([theme_config('sw-font-family-base')|split(',')|first|replace({'"':'', '\'':''})|trim]) %}
                 {% endif %}
 
-                {# ... @zenit - theme script options #}
-                {% set googleFontsOptions = {
-                    checkCookie: config('zenitPlatformHorizon.config.googleFontsCookie'),
-                    webfontLoaderUrl: loader,
-                    zenthemeFontFamilyBase: fontFamilyBase,
-                    zenthemeFontFamilyHeadline: fontFamilyHeadline
-                } %}
+                {% if hasCustomHeadlineFont and theme_config('sw-font-family-headline') %}
+                    {% set headlineFontName = theme_config('sw-font-family-headline')|split(',')|first|replace({'"':'', '\'':''})|trim %}
 
-                {% if config('zenitPlatformHorizon.config.googleFontsCookie') %}
-                    <template data-zen-google-fonts="true" data-zen-google-fonts-options="{{ googleFontsOptions|json_encode }}"></template>
-                {% else %}
-                    <script data-plugin="zenitHorizonFonts">
-                        const zenthemeFonts = [],
-                            zenthemeFontFamilyBase = '{{ fontFamilyBase }}',
-                            zenthemeFontFamilyHeadline = '{{ fontFamilyHeadline }}';
-                        fontDisplay = '&display=swap';
+                    {% if headlineFontName not in googleFontNames %}
+                        {% set googleFontNames = googleFontNames|merge([headlineFontName]) %}
+                    {% endif %}
+                {% endif %}
 
-                        zenthemeFontFamilyBase ? zenthemeFonts.push( zenthemeFontFamilyBase.replace('&amp;','&') ) : '';
-                        zenthemeFontFamilyHeadline ? zenthemeFonts.push( zenthemeFontFamilyHeadline.replace('&amp;','&') ) : '';
-                        zenthemeFonts.push( fontDisplay.replace('&amp;','&') );
+                {% if googleFontNames is not empty %}
+                    {% set googleFontStyles = ':ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900' %}
+                    {% set googleFontsUrl = 'https://fonts.googleapis.com/css2?' %}
 
-                        WebFontConfig = {
-                            google: {
-                                families: zenthemeFonts,
-                                timeout: 2000,
-                            },
-                            active: function () {
-                                let event = new Event('webfontsloaded');
-                                document.dispatchEvent(event);
-                            },
-                        };
+                    {% for name in googleFontNames %}
+                        {% set googleFontsUrl = googleFontsUrl ~ 'family=' ~ name|url_encode ~ googleFontStyles ~ '&' %}
+                    {% endfor %}
 
-                        (function(d) {
-                            const wf = d.createElement('script'), s = d.scripts[0];
-                            wf.src = '{{ loader }}';
-                            wf.async = true;
-                            s.parentNode.insertBefore(wf, s);
-                        })(document);
-                    </script>
+                    <link rel="preconnect" href="https://fonts.googleapis.com">
+                    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                    <link rel="stylesheet" href="{{ googleFontsUrl }}display=swap">
                 {% endif %}
             {% endif %}
         {% endblock %}

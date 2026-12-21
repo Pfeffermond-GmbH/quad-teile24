@@ -15,6 +15,8 @@ use Doctrine\DBAL\Connection;
 use Shopware\Core\Framework\Context;
 use Shopware\Core\Framework\DataAbstractionLayer\Dbal\Common\IterableQuery;
 use Shopware\Core\Framework\DataAbstractionLayer\Dbal\Common\IteratorFactory;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
+use Shopware\Core\Framework\DataAbstractionLayer\EntityCollection;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Criteria;
 use Shopware\Core\Framework\Plugin\Exception\DecorationPatternException;
@@ -22,6 +24,9 @@ use Shopware\Elasticsearch\Admin\Indexer\AbstractAdminIndexer;
 
 abstract class AbstractIndexer extends AbstractAdminIndexer
 {
+    /**
+     * @param EntityRepository<covariant EntityCollection<covariant Entity>> $repository
+     */
     public function __construct(
         protected readonly Connection $connection,
         private readonly IteratorFactory $factory,
@@ -60,6 +65,10 @@ abstract class AbstractIndexer extends AbstractAdminIndexer
         ];
     }
 
+    /**
+     * @param list<array<string, mixed>> $data
+     * @return array<string, array{id:string, text:string}>
+     */
     private function encodeForElasticsearch(array $data): array
     {
         $mapped = [];
@@ -82,5 +91,9 @@ abstract class AbstractIndexer extends AbstractAdminIndexer
         return $this->encodeForElasticsearch($data);
     }
 
+    /**
+     * @param list<string> $ids
+     * @return list<array<string, mixed>>
+     */
     abstract protected function getQuery(array $ids): array;
 }

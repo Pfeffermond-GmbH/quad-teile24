@@ -1,0 +1,10 @@
+id: c20fae8b4774499d8e8d5d2781ff7f1a
+version_upgrade: patch
+message:
+  de: DHL-Authentifizierungsfehler werden in der Administration jetzt mit einer verständlichen, handlungsorientierten Meldung angezeigt.
+  en: DHL authentication errors are now shown with a clear, actionable message in the administration.
+modules:
+  - shipping-labels
+  - dhl
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/13922

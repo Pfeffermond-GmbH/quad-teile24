@@ -1,18 +1,26 @@
 {% sw_extends '@Storefront/storefront/layout/footer/footer-minimal.html.twig' %}
 
 {% block zen_layout_footer_bottom_vat %}
-    {% if footer.serviceMenu.elements is not empty and theme_config('zen-footer-bottom-vat-notice')|default(false) is not same as (false)%}
+    {% if footer.serviceMenu.elements is not empty and zenShowVatNotice%}
         {{ sw_block('layout_footer_vat') }}
     {% endif %}
 {% endblock %}
 
+{# shopware-block: 8b8f9fad80f7ca43a7dfdeab1067b491711021006aa51c9a50b030df0919dfe6@v6.7.12.1 #}
 {% block layout_footer_service_menu %}
     {% if footer.serviceMenu.elements is not empty %}
         {{ sw_block('layout_footer_service_menu_content') }}
-    {% elseif theme_config('zen-footer-bottom-vat-notice') is not same as (false) %}
+    {% elseif zenShowVatNotice %}
         {{ sw_block('layout_footer_vat') }}
     {% endif %}
 {% endblock %}
 
 {% block layout_footer_payment_shipping_logos %}
+{% endblock %}
+
+{% block zen_layout_footer_bottom_revocation %}
+    {# @zenit ... always display revocation button in footer #}
+    {% set revocationPosition = 'bottom' %}
+
+    {{ parent() }}
 {% endblock %}

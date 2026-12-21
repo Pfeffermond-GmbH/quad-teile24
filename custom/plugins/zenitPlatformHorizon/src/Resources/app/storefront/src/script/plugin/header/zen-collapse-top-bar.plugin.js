@@ -21,7 +21,7 @@ export default class ZenCollapseTopBarPlugin extends window.PluginBaseClass {
          *
          * @type {String}
          */
-        collapseTarget: '#topBarCollapse',
+        collapseTarget: '#top-bar-collapse',
 
         /**
          * Active Class
@@ -36,13 +36,6 @@ export default class ZenCollapseTopBarPlugin extends window.PluginBaseClass {
          * @type {String}
          */
         showTopBarText: '',
-
-        /**
-         * cookie name for initial collapse state
-         *
-         * @type {String}
-         */
-        showTopBarCookieName: 'zen-collapse-topbar',
 
         /**
          * link text less
@@ -71,8 +64,8 @@ export default class ZenCollapseTopBarPlugin extends window.PluginBaseClass {
 
         if (!this._bsCollapseToggle) return;
 
-        this._checkVisibility();
         this._registerEvents();
+        this._checkStorage();
     }
 
     _registerEvents() {
@@ -83,7 +76,7 @@ export default class ZenCollapseTopBarPlugin extends window.PluginBaseClass {
 
         this._collapseTarget.addEventListener(hideEvent, () => {
             window.focusHandler?.resumeFocusState?.('collapse-top-bar');
-            document.cookie = opts.showTopBarCookieName + '=hidden-' + opts.id + '; path=/';
+            Storage.setItem('zenCollapseTopBar', 'hidden-' + opts.id);
             document.body.classList.remove(opts.activeClass);
 
             if (this._tooltip) {
@@ -95,7 +88,7 @@ export default class ZenCollapseTopBarPlugin extends window.PluginBaseClass {
 
         this._collapseTarget.addEventListener(showEvent, () => {
             window.focusHandler?.saveFocusState?.('collapse-top-bar');
-            document.cookie = opts.showTopBarCookieName + '=shown-' + opts.id + '; path=/';
+            Storage.setItem('zenCollapseTopBar', 'shown-' + opts.id);
             document.body.classList.add(opts.activeClass);
 
             if (this._tooltip) {
@@ -103,6 +96,15 @@ export default class ZenCollapseTopBarPlugin extends window.PluginBaseClass {
             }
 
             this.el.setAttribute('aria-label', opts.hideTopBarText);
+        });
+
+        this._collapseTarget.addEventListener(shownEvent, () => {
+            // do not set focus when shown initially from storage
+            if (!this.isInitalShow) {
+                this._focusFirstElement();
+            }
+
+            this.isInitalShow = false;
         });
 
         this._collapseTarget.addEventListener('keydown', (event) => {
@@ -113,25 +115,39 @@ export default class ZenCollapseTopBarPlugin extends window.PluginBaseClass {
     }
 
     /**
-     * reads Cookie and adds classes
+     * Set the focus to the first focus-able element in top bar
+     *
+     * @private
+     * @returns {void}
      */
-    _checkVisibility() {
-        const opts = this.options;
-        const zenCollapseTopBarCookie = this._getCookie(opts.showTopBarCookieName);
+    _focusFirstElement() {
+        window.focusHandler?.setFocus?.(this._collapseTarget, { preventScroll: false, focusVisible: false });
+    }
 
-        if (zenCollapseTopBarCookie === 'shown-' + opts.id) {
+    /**
+     * reads Cookie Storage
+     */
+    _checkStorage() {
+        const opts = this.options;
+        const zenCollapseTopBarStorage = Storage.getItem('zenCollapseTopBar');
+
+        if (zenCollapseTopBarStorage === 'shown-' + opts.id) {
+            this.isInitalShow = true;
+            this._show();
             document.body.classList.add(opts.activeClass);
 
             if (this._tooltip) {
                 this._tooltip.setContent({ '.tooltip-inner': opts.hideTopBarText });
             }
-        } else if (zenCollapseTopBarCookie === 'hidden-' + opts.id) {
+        } else if (zenCollapseTopBarStorage === 'hidden-' + opts.id) {
+            this._hide();
             document.body.classList.remove(opts.activeClass);
 
             if (this._tooltip) {
                 this._tooltip.setContent({ '.tooltip-inner': opts.showTopBarText });
             }
         } else if (opts.type !== 'collapsible') {
+            this._hide();
             document.body.classList.remove(opts.activeClass);
 
             if (this._tooltip) {
@@ -146,22 +162,27 @@ export default class ZenCollapseTopBarPlugin extends window.PluginBaseClass {
         }
     }
 
-    _getCookie(name) {
-        const value = `; ${document.cookie}`;
-        const parts = value.split(`; ${name}=`);
-        if (parts.length === 2) {
-            return parts.pop().split(';').shift();
-        }
-        return null;
+    /**
+     * prevent collapse transition
+     */
+    _show() {
+        const opts = this.options;
+
+        this._collapseTarget.classList.add(opts.noTransitionClass);
+        this._bsCollapseToggle.show();
+        void this._collapseTarget.offsetHeight; // force reflow
+        this._collapseTarget.classList.remove(opts.noTransitionClass);
     }
 
     /**
-     * Set the focus to the first focus-able element in top bar
-     *
-     * @private
-     * @returns {void}
+     * prevent collapse transition
      */
-    _focusFirstElement() {
-        window.focusHandler?.setFocus?.(this._collapseTarget, { preventScroll: false, focusVisible: false });
+    _hide() {
+        const opts = this.options;
+
+        this._collapseTarget.classList.add(opts.noTransitionClass);
+        this._bsCollapseToggle.hide();
+        void this._collapseTarget.offsetHeight; // force reflow
+        this._collapseTarget.classList.remove(opts.noTransitionClass);
     }
 }

@@ -6,7 +6,13 @@
             {% set gridClasses = [] %}
 
             {% for key, value in cols %}
-                {% set gridClasses = ['col-' ~ key ~ '-' ~ value[loopIndexElements]]|merge(gridClasses) %}
+                {% set colValue = value[loopIndexElements] %}
+                {% if colValue starts with 'items-' %}
+                    {% set columns = colValue|replace({'items-': ''})|intval %}
+                {% else %}
+                    {% set columns = (12 / colValue)|intval %}
+                {% endif %}
+                {% set gridClasses = ['col-' ~ key ~ '-' ~ colValue]|merge(gridClasses) %}
             {% endfor %}
 
             {% if loop.first %}

@@ -16,15 +16,6 @@
         </input-field>
 
         <input-field type="bool">
-            <name>googleFontsCookie</name>
-            <label>Google fonts cookie consent</label>
-            <label lang="de-DE">Google Fonts Cookie Consent</label>
-            <helpText><![CDATA[If active, a new cookie entry in the "Comfort features" area with the name "Google Fonts" is created in the Cookie Consent Manager.<br><br>Fonts that are obtained via the theme setting "Load fonts from Google", only loaded if the user has given his consent. The appearance of the shop can change as a result, since the user's system fonts are used as a fallback.<br><br><br>In our documentation, find out how to <a href="https://fonts.zenit.design" target="_blank" rel="noopener">host fonts locally</a>.]]></helpText>
-            <helpText lang="de-DE"><![CDATA[Wenn aktiv, wird im Cookie Consent Manager ein neuer Cookie Eintrag im Bereich "Komfortfunktionen" mit dem Namen "Google Fonts" erzeugt.<br><br>Schriftarten, welche über die Theme-Einstellung "Lade Schriften von Google" bezogen werden, werden erst geladen, wenn der Nutzer seine Einwilligung erteilt hat. Die Darstellung des Shops kann sich dadurch optisch verändern, da als Fallback auf die Systemschriften des Nutzers zurückgegriffen werden.<br><br><br>Erfahre in unserer Doku, wie Du <a href="https://fonts.zenit.design" target="_blank" rel="noopener">Schriften lokal hosten</a> kannst.]]></helpText>
-            <defaultValue>false</defaultValue>
-        </input-field>
-
-        <input-field type="bool">
             <name>youtubeVideoConsent</name>
             <label>YouTube video consent</label>
             <label lang="de-DE">YouTube Video Consent</label>
@@ -59,6 +50,20 @@
             <helpText lang="de-DE"><![CDATA[Wenn aktiv, erlaubt es die Verwendung der Twig Syntax (Variablen, Textbausteine) in den Zusatzfeldern des Themes. <br><br><strong>Verfügbare Felder:</strong><br> Produkt > Zusatzinhalte > Produkt Features;<br> Produkt > Zusatzinhalte > Tab 1 Text / Tab 2 Text; <br> Konfiguration > Custom Tab > Tab Text;<br><br> Marketing Text Slider > Marketing Text;<br><br>Erlebniswelten > Teaser Element > Teaser Text;<br> Erlebniswelten > Bild-Text Slider Element;<br> Erlebniswelten > Feature Element > Feature Text;]]></helpText>
             <defaultValue>false</defaultValue>
         </input-field>
+    </card>
+
+    <card>
+        <title>Search</title>
+        <title lang="de-DE">Suche</title>
+
+        <component name="sw-entity-single-select">
+            <name>searchCategoryFilterEntryPoint</name>
+            <entity>category</entity>
+            <label>Category filter entry point</label>
+            <label lang="de-DE">Kategorie-Filter Einstiegspunkt</label>
+            <helpText>Choose an entry point for the category filter. This is always necessary if the main categories of the shop are not on the first level in the catalogue.</helpText>
+            <helpText lang="de-DE">Wähle einen Einstiegspunkt für den Kategorie-Filter. Das ist immer dann notwendig, wenn die Haupt-Kategorien des Shops nicht in erster Ebene im Katalog liegen.</helpText>
+        </component>
     </card>
 
     <card>
@@ -98,45 +103,6 @@
     <card>
         <title>Social media icons</title>
         <title lang="de-DE">Social Media Icons</title>
-
-        <input-field type="single-select">
-            <name>socialIconStyle</name>
-            <label>Icon style</label>
-            <label lang="de-DE">Icon Style</label>
-            <defaultValue>default</defaultValue>
-            <options>
-                <option>
-                    <id>default</id>
-                    <name>Default - no background</name>
-                    <name lang="de-DE">Standard - ohne Hintergrund</name>
-                </option>
-                <option>
-                    <id>square</id>
-                    <name>Squared</name>
-                    <name lang="de-DE">Eckig</name>
-                </option>
-                <option>
-                    <id>round-3</id>
-                    <name>Slightly rounded</name>
-                    <name lang="de-DE">Leicht abgerundet</name>
-                </option>
-                <option>
-                    <id>round-5</id>
-                    <name>Rounded</name>
-                    <name lang="de-DE">Abgerundet</name>
-                </option>
-                <option>
-                    <id>round-9</id>
-                    <name>Heavily rounded</name>
-                    <name lang="de-DE">Stark abgerundet</name>
-                </option>
-                <option>
-                    <id>round</id>
-                    <name>Round</name>
-                    <name lang="de-DE">Rund</name>
-                </option>
-            </options>
-        </input-field>
 
         <input-field>
             <name>socialFacebookUrl</name>
@@ -297,6 +263,16 @@
                 </option>
             </options>
         </input-field>
+
+        <input-field type="float">
+            <name>marketingSliderInterval</name>
+            <label>Interval (seconds)</label>
+            <label lang="de-DE">Intervall (Sekunden)</label>
+            <placeholder>4</placeholder>
+            <defaultValue>4</defaultValue>
+            <helpText>Time between switching to the next marketing text slide.</helpText>
+            <helpText lang="de-DE">Zeit zwischen dem Wechsel zum nächsten Marketing-Text-Slide.</helpText>
+        </input-field>
     </card>
 
     <card>
@@ -321,13 +297,39 @@
             <helpText lang="de-DE"><![CDATA[Gibt dem individuellen Tab einen Tab-Titel. <br><br>Übersetzung über Textbausteine - Phrase: <strong>zentheme.horizon.content.customTabTitle</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.customTabTitle" target="_blank">Go to snippet</a>]]></helpText>
         </input-field>
 
-        <component name="sw-text-editor">
+        <input-field type="text-editor">
             <name>customTabText</name>
             <label>Tab text</label>
             <label lang="de-DE">Tab Text</label>
             <helpText><![CDATA[Translate with Snippets - Phrase: <strong>zentheme.horizon.content.customTabText</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.customTabText" target="_blank">Go to snippet</a>]]></helpText>
             <helpText lang="de-DE"><![CDATA[Übersetzung über Textbausteine - Phrase: <strong>zentheme.horizon.content.customTabText</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.customTabText" target="_blank">Go to snippet</a>]]></helpText>
-        </component>
+        </input-field>
+
+        <input-field type="bool">
+            <name>custom2TabActive</name>
+            <label>Active</label>
+            <label lang="de-DE">Aktiv</label>
+            <helpText>Activates the custom tab on Product details page.</helpText>
+            <helpText lang="de-DE">Aktiviert den individuellen Tab auf der Produktdetailseite</helpText>
+        </input-field>
+
+        <input-field type="text">
+            <name>custom2TabTitle</name>
+            <label>Title</label>
+            <label lang="de-DE">Titel</label>
+            <placeholder>Custom tab</placeholder>
+            <placeholder lang="de-DE">Custom Tab</placeholder>
+            <helpText><![CDATA[Gives the custom tab a tab-title. <br><br>Translate with Snippets - Phrase: <strong>zentheme.horizon.content.custom2TabTitle</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.custom2TabTitle" target="_blank">Go to snippet</a>]]></helpText>
+            <helpText lang="de-DE"><![CDATA[Gibt dem individuellen Tab einen Tab-Titel. <br><br>Übersetzung über Textbausteine - Phrase: <strong>zentheme.horizon.content.custom2TabTitle</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.custom2TabTitle" target="_blank">Go to snippet</a>]]></helpText>
+        </input-field>
+
+        <input-field type="text-editor">
+            <name>custom2TabText</name>
+            <label>Tab text</label>
+            <label lang="de-DE">Tab Text</label>
+            <helpText><![CDATA[Translate with Snippets - Phrase: <strong>zentheme.horizon.content.custom2TabText</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.custom2TabText" target="_blank">Go to snippet</a>]]></helpText>
+            <helpText lang="de-DE"><![CDATA[Übersetzung über Textbausteine - Phrase: <strong>zentheme.horizon.content.custom2TabText</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.custom2TabText" target="_blank">Go to snippet</a>]]></helpText>
+        </input-field>
     </card>
 
     <card>
@@ -352,13 +354,13 @@
             <helpText lang="de-DE"><![CDATA[Gibt der optionalen Spalte eine Überschrift. <br><br>Übersetzung über Textbausteine - Phrase: <strong>zentheme.horizon.content.customColumnTitle</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.customColumnTitle" target="_blank">Go to snippet</a>]]></helpText>
         </input-field>
 
-        <component name="sw-text-editor">
+        <input-field type="text-editor">
             <name>customColumnText</name>
             <label>Column 1 - Text</label>
             <label lang="de-DE">Spalte 1 - Text</label>
             <helpText><![CDATA[Translate with Snippets - Phrase: <strong>zentheme.horizon.content.customColumnText</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.customColumnText" target="_blank">Go to snippet</a>]]></helpText>
             <helpText lang="de-DE"><![CDATA[Übersetzung über Textbausteine - Phrase: <strong>zentheme.horizon.content.customColumnText</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.customColumnText" target="_blank">Go to snippet</a>]]></helpText>
-        </component>
+        </input-field>
 
         <input-field type="bool">
             <name>custom2ColumnActive</name>
@@ -378,13 +380,13 @@
             <helpText lang="de-DE"><![CDATA[Gibt der optionalen Spalte eine Überschrift. <br><br>Übersetzung über Textbausteine - Phrase: <strong>zentheme.horizon.content.custom2ColumnTitle</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.custom2ColumnTitle" target="_blank">Go to snippet</a>]]></helpText>
         </input-field>
 
-        <component name="sw-text-editor">
+        <input-field type="text-editor">
             <name>custom2ColumnText</name>
             <label>Column 2 - Text</label>
             <label lang="de-DE">Spalte 2 - Text</label>
             <helpText><![CDATA[Translate with Snippets - Phrase: <strong>zentheme.horizon.content.custom2ColumnText</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.custom2ColumnText" target="_blank">Go to snippet</a>]]></helpText>
             <helpText lang="de-DE"><![CDATA[Übersetzung über Textbausteine - Phrase: <strong>zentheme.horizon.content.custom2ColumnText</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.custom2ColumnText" target="_blank">Go to snippet</a>]]></helpText>
-        </component>
+        </input-field>
 
         <input-field type="bool">
             <name>custom3ColumnActive</name>
@@ -404,13 +406,13 @@
             <helpText lang="de-DE"><![CDATA[Gibt der optionalen Spalte eine Überschrift. <br><br>Übersetzung über Textbausteine - Phrase: <strong>zentheme.horizon.content.custom3ColumnTitle</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.custom3ColumnTitle" target="_blank">Go to snippet</a>]]></helpText>
         </input-field>
 
-        <component name="sw-text-editor">
+        <input-field type="text-editor">
             <name>custom3ColumnText</name>
             <label>Column 3 - Text</label>
             <label lang="de-DE">Spalte 3 - Text</label>
             <helpText><![CDATA[Translate with Snippets - Phrase: <strong>zentheme.horizon.content.custom3ColumnText</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.custom3ColumnText" target="_blank">Go to snippet</a>]]></helpText>
             <helpText lang="de-DE"><![CDATA[Übersetzung über Textbausteine - Phrase: <strong>zentheme.horizon.content.custom3ColumnText</strong><br><br><a href="#/sw/settings/snippet/detail/zentheme.horizon.content.custom3ColumnText" target="_blank">Go to snippet</a>]]></helpText>
-        </component>
+        </input-field>
     </card>
 
     <card>
@@ -469,8 +471,8 @@
             <name>customHeadJs</name>
             <label>Head Javascript code</label>
             <label lang="de-DE">Head Javascript Code</label>
-            <helpText><![CDATA[Enter Javascript Code without &lt;script&gt;-Tags. Will be loaded in header. Be aware that you shouldn't load any javascripts here that will block the rendering of the page. Your custom Javascript Code:<br><br> alert(&quot;Hello World&quot;);]]></helpText>
-            <helpText lang="de-DE"><![CDATA[Gib hier Javascript Code ohne &lt;script&gt;-Tags ein. Wird im Header geladen. Beachte, dass Du hier keine Javascripte laden solltest, die das Rendern der Seite blockieren. Dein individueller Javascript Code:<br><br> alert(&quot;Hello World&quot;);]]></helpText>
+            <helpText><![CDATA[Enter Javascript Code. Will be loaded in header. Be aware that you shouldn't load any javascripts here that will block the rendering of the page. Your custom Javascript Code:<br><br> alert(&quot;Hello World&quot;);]]></helpText>
+            <helpText lang="de-DE"><![CDATA[Gib hier Javascript Code ein. Wird im Header geladen. Beachte, dass Du hier keine Javascripte laden solltest, die das Rendern der Seite blockieren. Dein individueller Javascript Code:<br><br> alert(&quot;Hello World&quot;);]]></helpText>
         </component>
 
         <component name="sw-switch-field">
@@ -497,8 +499,8 @@
             <name>customJs</name>
             <label>Footer Javascript code</label>
             <label lang="de-DE">Footer Javascript Code</label>
-            <helpText><![CDATA[Enter Javascript Code without &lt;script&gt;-Tags. Will be loaded in footer to not block any DOM content to be loaded. Your custom Javascript Code:<br><br> alert(&quot;Hello World&quot;);]]></helpText>
-            <helpText lang="de-DE"><![CDATA[Gib hier Javascript Code mit &lt;script&gt;-Tags ein. Wird im Footer geladen, um zu ladenden DOM-Inhalt nicht zu blockieren. Dein individueller Javascript Code:<br><br> alert(&quot;Hello World&quot;);]]></helpText>
+            <helpText><![CDATA[Enter Javascript Code. Will be loaded in footer to not block any DOM content to be loaded. Your custom Javascript Code:<br><br> alert(&quot;Hello World&quot;);]]></helpText>
+            <helpText lang="de-DE"><![CDATA[Gib hier Javascript Code ein. Wird im Footer geladen, um zu ladenden DOM-Inhalt nicht zu blockieren. Dein individueller Javascript Code:<br><br> alert(&quot;Hello World&quot;);]]></helpText>
         </component>
     </card>
 </config>

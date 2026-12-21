@@ -22,9 +22,22 @@
         {# ... @zenit - removed bg-primary #}
         <span class="badge header-cart-badge">{{ cartItemCount }}</span>
     {% endif %}
-    <span class="header-cart-total d-none d-sm-inline-block ms-sm-2">
-        {{ page.cart.price.positionPrice|currency }}
-    </span>
+
+    {# ... @zenit - fallback for older child-themes without this config #}
+    {% set cartTotal = theme_config('zen-shop-navigation-cart-total')|default('visible') %}
+
+    {# ... @zenit - backwards compatibility: older child-themes stored a boolean switch #}
+    {% if cartTotal is same as(true) %}
+        {% set cartTotal = 'visible' %}
+    {% elseif cartTotal is same as(false) %}
+        {% set cartTotal = 'hidden' %}
+    {% endif %}
+
+    {% if cartTotal == 'visible' or (cartTotal == 'conditional' and page.cart.lineItems|length > 0) %}
+        <span class="header-cart-total d-none d-sm-inline-block ms-sm-2">
+            {{ page.cart.price.positionPrice|currency }}
+        </span>
+    {% endif %}
 
     {# Live updates of the cart will be shown by the offcanvas #}
     <span

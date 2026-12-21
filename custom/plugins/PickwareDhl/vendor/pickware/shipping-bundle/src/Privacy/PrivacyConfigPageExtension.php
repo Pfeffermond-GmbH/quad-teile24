@@ -12,7 +12,9 @@ declare(strict_types=1);
 namespace Pickware\ShippingBundle\Privacy;
 
 use Shopware\Core\Framework\Struct\Struct;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
+#[Exclude]
 class PrivacyConfigPageExtension extends Struct
 {
     public const PAGE_EXTENSION_NAME = 'pickwareShippingPrivacyConfiguration';

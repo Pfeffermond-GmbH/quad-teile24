@@ -1,39 +1,40 @@
 .sw-cms-block-zen-gallery-description-heading-buybox {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    grid-gap: 15px;
+    gap: 15px;
 
     &.is--mobile {
         grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
     }
 
-    .sw-cms-block-zen-gallery-description-heading-buybox__left {
+    &__left {
         display: grid;
         grid-template-columns: 1fr;
-        grid-gap: 15px;
+        gap: 15px;
     }
 
-    .sw-cms-block-zen-gallery-description-heading-buybox__left-bottom {
+    &__left-bottom {
         display: grid;
         grid-template-columns: 1fr;
-        grid-gap: 15px;
+        gap: 15px;
     }
 
-    .sw-cms-block-zen-gallery-description-heading-buybox__right {
+    &__right {
         display: flex;
         flex-direction: column;
-        grid-gap: 15px;
+        gap: 15px;
     }
 
-    .sw-cms-block-zen-gallery-description-heading-buybox__right-top {
+    &__right-top {
         display: grid;
         grid-template-columns: 2fr 1fr;
-        grid-gap: 15px;
+        gap: 15px;
     }
 
-    .sw-cms-block-zen-gallery-description-heading-buybox__right-center {
-        display: flex;
-        flex: 1;
+    &__right-center {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
     }
 
     &:not(.is--mobile) {

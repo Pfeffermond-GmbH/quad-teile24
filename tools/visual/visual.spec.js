@@ -17,8 +17,13 @@ for (const p of pages) {
 
         const response = await page.goto(p.path, { waitUntil: 'load' });
         expect(response?.status(), `HTTP status of ${p.path}`).toBeLessThan(400);
+        await dismissCookieBar(page);
         if (p.wait) {
-            await page.waitForFunction((sel) => (document.querySelector(sel)?.offsetHeight ?? 0) > 200, p.wait, { timeout: 30_000 });
+            // The ARI PartStream widget only loads on the live domain (ARI answers 400 for other hosts):
+            // note its absence instead of failing, so local runs stay comparable with each other.
+            await page
+                .waitForFunction((sel) => (document.querySelector(sel)?.offsetHeight ?? 0) > 200, p.wait, { timeout: 20_000 })
+                .catch(() => test.info().annotations.push({ type: 'not-rendered', description: p.wait }));
         }
         await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
         await loadLazyContent(page);
@@ -33,6 +38,18 @@ for (const p of pages) {
             mask: (p.mask ?? []).map((s) => page.locator(s)),
         });
     });
+}
+
+// Since Shopware 6.7.17 the banner also needs a per-language `cookie-config-hash` cookie, so the
+// `cookie-preference` cookie alone no longer hides it. If it still shows, choose "only technically required".
+async function dismissCookieBar(page) {
+    const button = page.locator('.cookie-permission-container .js-cookie-permission-button button');
+    // The banner is shown asynchronously (after a request for the cookie groups), so wait briefly for it.
+    const shown = await button.waitFor({ state: 'visible', timeout: 3_000 }).then(() => true, () => false);
+    if (shown) {
+        await button.click();
+        await page.locator('.cookie-permission-container').waitFor({ state: 'hidden', timeout: 5_000 }).catch(() => {});
+    }
 }
 
 // Scroll through the page so lazy-loaded images render, then back to the top.

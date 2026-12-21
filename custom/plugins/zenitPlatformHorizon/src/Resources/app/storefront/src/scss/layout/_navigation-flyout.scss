@@ -3,16 +3,29 @@ Navigation flyout
 ==============================================
 Custom styling for navigation flyout which opens on hover over the main navigation.
 */
+// Defines the visual mode of the flyout:
+// 'attached' → seamlessly docked to the main navigation (no border radius, no spacing)
+// 'floating' → detached dropdown style with border radius and spacing
+$flyout-attached: $zen-layout-element-radius == 0 or
+                  ($zen-flyout-navigation-full-width == 1 and $zen-header-style != "single-line") or
+                  ($zen-flyout-navigation-full-width == 1 and $zen-header-style == "single-line" and $zen-layout-style != "full-width-boxed") or
+                  ($zen-flyout-navigation-full-width == 0 and $zen-header-style != "single-line" and $zen-layout-style != "full-width-boxed");
+
+$flyout-gap: if($zen-header-style == "single-line", (px($zen-header-height) - px($zen-main-navigation-height)) * .5, 0px);
 
 @if $zen-header-style == "single-line" or ($zen-header-style != "single-line" and $zen-layout-style == "full-width-boxed") {
     .is-flyout-fullscreen {
         .navbar {
             .main-navigation-item.flyout {
                 .dropdown-menu {
-                    position: fixed;
-                    top: var(--flyout-top, auto);
+                    position: fixed; // use position: fixed because .nav-main can be off-center; absolute positioning would be misaligned
+                    top: calc(var(--flyout-top, auto) - #{$flyout-gap});
                     left: ($zen-layout-padding-left-mobile * .25px);
                     right: ($zen-layout-padding-right-mobile * .25px);
+
+                    @if $flyout-attached {
+                        --#{$prefix}dropdown-spacer: #{$flyout-gap};
+                    }
 
                     @if $zen-header-style != "single-line" or
                     ($zen-header-style == "single-line" and $zen-layout-style != "boxed" and $zen-layout-style != "full-width-boxed") {
@@ -54,18 +67,6 @@ Custom styling for navigation flyout which opens on hover over the main navigati
     padding: 0;
 
     .main-navigation-item.flyout {
-        // Defines the visual appearance of the flyout:
-        // 'full-width' → the flyout fills the width from edge to edge
-        $flyout-full-width: if($zen-flyout-navigation-full-width == 1 and $zen-layout-padding-right == 0 and $zen-layout-padding-left == 0, true, false);
-
-        // Defines the visual mode of the flyout:
-        // 'attached' → seamlessly docked to the main navigation (no border radius, no spacing)
-        // 'floating' → detached dropdown style with border radius and spacing
-        $flyout-attached: $zen-layout-element-radius == 0 or
-                          ($flyout-full-width == true and $zen-header-style != "single-line") or
-                          ($flyout-full-width == true and $zen-header-style == "single-line" and $zen-layout-style != "full-width-boxed") or
-                          ($flyout-full-width == false and $zen-header-style != "single-line" and $zen-layout-style != "full-width-boxed");
-
         .dropdown-menu {
             --#{$prefix}dropdown-padding-x: 0;
             --#{$prefix}dropdown-padding-y: 0.5rem;
@@ -80,6 +81,7 @@ Custom styling for navigation flyout which opens on hover over the main navigati
             --#{$prefix}dropdown-bg: #{$zen-flyout-navigation-bg};
             --#{$prefix}dropdown-border-color: transparent;
             --#{$prefix}dropdown-border-width: 0;
+            --#{$prefix}box-shadow: #{0 .5rem 1rem -0.5rem rgba($black, .15)};
             --#{$prefix}dropdown-inner-border-radius: calc(#{px($zen-layout-element-radius)} - var(--bs-border-width));
             --#{$prefix}dropdown-divider-bg: #{$zen-flyout-navigation-color};
             --#{$prefix}dropdown-divider-margin-y: 0.5rem;
@@ -114,7 +116,7 @@ Custom styling for navigation flyout which opens on hover over the main navigati
             } @else if $zen-flyout-navigation-animation == "fade" {
                 @extend .zen-fade-in-fwd;
             } @else if $zen-flyout-navigation-animation == "bounce" {
-                @extend .zen-bounce-in-top;
+                @extend .zen-bounce-in-bottom;
             }
         }
 
@@ -127,6 +129,7 @@ Custom styling for navigation flyout which opens on hover over the main navigati
 
             @if $zen-sidebar-navigation-icon == 1 {
                 align-items: center;
+                align-content: center;
             }
 
             > .navigation-badge {
@@ -153,7 +156,6 @@ Custom styling for navigation flyout which opens on hover over the main navigati
                 scrollbar-color: transparent transparent;
                 scrollbar-width: thin;
                 z-index: 1;
-                padding-bottom: $spacer-xl;
 
                 &::-webkit-scrollbar {
                     width: 6px
@@ -180,9 +182,7 @@ Custom styling for navigation flyout which opens on hover over the main navigati
     }
 
     .navigation-flyout-close {
-        @if (contrast-ratio(rgba($zen-flyout-navigation-bg, 1), $white) >= $min-contrast-ratio) {
-            background: transparent escape-svg($zen-light-close-bg) center / $btn-close-width auto no-repeat; // include transparent for button elements
-        }
+        background: transparent escape-svg($zen-flyout-close-bg) center / $btn-close-width auto no-repeat; // include transparent for button elements
     }
 
     .navigation-flyout-category-link {
@@ -197,6 +197,16 @@ Custom styling for navigation flyout which opens on hover over the main navigati
             &:focus-visible {
                 @include focus-visible($zen-flyout-navigation-color, true);
             }
+        }
+    }
+
+    .navigation-flyout-teaser-image-container {
+        display: block;
+        overflow: hidden;
+        @include border-radius($zen-layout-element-radius * 1px);
+
+        &:focus-visible {
+            @include focus-visible($zen-flyout-navigation-color, true, true, $zen-layout-element-radius * 1px);
         }
     }
 
@@ -220,18 +230,36 @@ Custom styling for navigation flyout which opens on hover over the main navigati
 
                 > .navigation-flyout-col {
                     // ... use padding instead of margin fixes safari bug with column-count, where .navigation-flyout-col does not vertical align correctly
+                    // reduce spacing if no subcategories are loaded
                     margin-bottom: 0;
-                    padding-bottom: $grid-gutter-width;
+                    padding-bottom: 10px;
+
+                    &::before {
+                        height: auto;
+                        bottom: 10px; // ... because of padding instead of margin
+                    }
+
+                    &:has(.is-level-1) {
+                        padding-bottom: 30px;
+
+                        &::before {
+                            bottom: 30px; // ... because of padding instead of margin
+                        }
+                    }
 
                     &:has(.navigation-flyout-category-image) {
                         &::before {
                             display: none;
                         }
                     }
+                }
+            } @else {
+                // reduce spacing if no subcategories are loaded - repeat hard coded 'margin-bottom 30px' from shopware because we want to prevent the usage od :not(:has)
+                > .navigation-flyout-col {
+                    margin-bottom: 10px;
 
-                    &::before {
-                        height: auto;
-                        bottom: $grid-gutter-width; // ... because of padding instead of margin
+                    &:has(.is-level-1) {
+                        margin-bottom: 30px;
                     }
                 }
             }
@@ -251,13 +279,17 @@ Custom styling for navigation flyout which opens on hover over the main navigati
     }
 
     .navigation-flyout-link {
+        --#{$prefix}nav-link-font-size: #{rem($zen-flyout-navigation-font-size)};
+
         display: flex;
         color: $zen-flyout-navigation-color;
-        @include font-size(px($zen-flyout-navigation-font-size));
+        font-size: var(--#{$prefix}nav-link-font-size);
         margin: 0 $spacer-sm;
+        @include transition(transform 0.25s cubic-bezier(0, 0.77, 0.33, 1));
 
         &:hover {
-            padding-left: 5px;
+            transform: translateX(5px);
+            color: $zen-flyout-navigation-hover-color;
         }
 
         // sets cursor to default for structuring elements
@@ -286,11 +318,7 @@ Custom styling for navigation flyout which opens on hover over the main navigati
         }
 
         &.is-level-0 {
-            font-weight: $zen-flyout-navigation-font-weight;
-        }
-
-        &.is-level-2 {
-            @include font-size(px($zen-flyout-navigation-font-size - 2));
+            font-weight: $zen-flyout-navigation-font-weight; // reset shopware style
         }
 
         &.active {
@@ -298,14 +326,17 @@ Custom styling for navigation flyout which opens on hover over the main navigati
             font-weight: $font-weight-bold;
         }
 
-        &:hover,
-        &:focus {
-            //color: $zen-flyout-navigation-hover-color;
-        }
-
         &:focus-visible {
             color: $zen-flyout-navigation-color;
             @include focus-visible($zen-flyout-navigation-color, true);
         }
+    }
+
+    .is-level-1 .navigation-flyout-link {
+        --#{$prefix}nav-link-font-size: #{rem($zen-flyout-navigation-font-size - 1)};
+    }
+
+    .is-level-2 .navigation-flyout-link {
+        --#{$prefix}nav-link-font-size: #{rem($zen-flyout-navigation-font-size - 2)};
     }
 }

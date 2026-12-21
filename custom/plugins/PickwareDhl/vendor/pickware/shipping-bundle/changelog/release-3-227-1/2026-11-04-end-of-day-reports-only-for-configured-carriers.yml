@@ -1,0 +1,7 @@
+id: 794cb9f86424480f975c39cb452f6dcc
+version_upgrade: patch
+message:
+  de: Tagesabschlüsse lassen sich nur noch für Versanddienstleister erstellen, die vollständig eingerichtet sind.
+  en: End-of-day reports can only be created for carriers that are completely configured.
+modules:
+  - shipping-labels

@@ -13,7 +13,7 @@ namespace Pickware\ShippingBundle\Config;
 
 use Pickware\DalBundle\EntityManager;
 use Pickware\ShippingBundle\Carrier\Model\CarrierDefinition;
-use Pickware\ShippingBundle\Carrier\Model\CarrierEntity;
+use Pickware\ShippingBundle\CarrierConfiguration\CarrierConfigurationStore;
 use Shopware\Core\Framework\Context;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -28,8 +28,11 @@ class ConfigImportCommand extends Command
     private ConfigService $shippingConfigService;
     private EntityManager $entityManager;
 
-    public function __construct(ConfigService $shippingConfigService, EntityManager $entityManager)
-    {
+    public function __construct(
+        ConfigService $shippingConfigService,
+        EntityManager $entityManager,
+        private readonly CarrierConfigurationStore $carrierConfigurationStore,
+    ) {
         parent::__construct();
         $this->shippingConfigService = $shippingConfigService;
         $this->entityManager = $entityManager;
@@ -51,7 +54,6 @@ class ConfigImportCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $io->title('Shipping config import');
 
-        /** @var CarrierEntity $carrier */
         $argument = $input->getArgument('carrier-technical-name');
         if ($argument === self::ARGUMENT_VALUE_COMMON) {
             $configDomain = CommonShippingConfig::CONFIG_DOMAIN;
@@ -71,7 +73,10 @@ class ConfigImportCommand extends Command
 
         $yamlFilePath = $input->getArgument('file');
         $config = Config::readFromYamlFile($configDomain, $yamlFilePath);
-        $this->shippingConfigService->saveConfigForSalesChannel($config, null);
+        $this->shippingConfigService->saveConfigForSalesChannel(
+            $this->addMissingDefaultValues($argument, $config),
+            null,
+        );
 
         $io->success(sprintf(
             'Config from file "%s" has been imported successfully for config domain "%s".',
@@ -80,5 +85,20 @@ class ConfigImportCommand extends Command
         ));
 
         return 0;
+    }
+
+    /** Reading a carrier's configuration does not fall back to its defaults, so the import stores the ones still missing. */
+    private function addMissingDefaultValues(string $carrierTechnicalName, Config $config): Config
+    {
+        $configurationDescription = $this->carrierConfigurationStore->findConfigurationDescription($carrierTechnicalName);
+        if ($configurationDescription === null) {
+            return $config;
+        }
+        $missingDefaultValues = array_diff_key(
+            $configurationDescription->getDefaultValues(),
+            $this->carrierConfigurationStore->getValues($carrierTechnicalName, null, false),
+        );
+
+        return new Config($config->getConfigDomain(), $config->getRawConfig() + $missingDefaultValues);
     }
 }

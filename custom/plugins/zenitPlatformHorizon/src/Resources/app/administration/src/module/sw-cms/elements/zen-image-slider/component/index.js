@@ -11,7 +11,8 @@ Component.register('sw-cms-el-zen-image-slider', {
 
     mixins: [
         Mixin.getByName('cms-element'),
-        Mixin.getByName('cms-state')
+        Mixin.getByName('cms-state'),
+        Mixin.getByName('zen-cms-shadow'),
     ],
 
     data() {
@@ -19,7 +20,7 @@ Component.register('sw-cms-el-zen-image-slider', {
             columnCount: 7,
             columnWidth: 90,
             sliderPos: 0,
-            imgPath: '/zenitplatformhorizon/administration/static/img/cms/preview_two_large.webp',
+            imgPath: '/zenitplatformhorizon/administration/static/img/cms/preview-large-2.webp',
             mediaUrl: '',
             mediaType: 'IMAGE',
             fallbackType: 'IMAGE',
@@ -115,6 +116,22 @@ Component.register('sw-cms-el-zen-image-slider', {
             }
 
             styles['align-self'] = this.element.config.verticalAlign.value || 'flex-start';
+
+            return styles;
+        },
+
+        itemBorderRadiusStyles() {
+            let styles = {};
+
+            if (this.element.config.sliderItems.value) {
+                for (let i = 0; i < this.element.config.sliderItems.value.length; i++) {
+                    if (this.element.config.sliderItems.value[i].imageBorderRadius) {
+                        styles[i] = {
+                            'border-radius': `${this.element.config.sliderItems.value[i].imageBorderRadiusTopLeft} ${this.element.config.sliderItems.value[i].imageBorderRadiusTopRight} ${this.element.config.sliderItems.value[i].imageBorderRadiusBottomRight} ${this.element.config.sliderItems.value[i].imageBorderRadiusBottomLeft}`
+                        }
+                    }
+                }
+            }
 
             return styles;
         },
@@ -393,11 +410,14 @@ Component.register('sw-cms-el-zen-image-slider', {
     watch: {
         sliderItems: {
             handler(sliderItems) {
-                if (sliderItems?.length > 0) {
-                    this.mediaUrl = sliderItems[0].media.url;
-                    this.mediaType = sliderItems[0].media.mediaType?.name;
+                // an item can lose its media when the media was deleted
+                const first = sliderItems?.find((item) => item.media);
 
-                    this.$emit('active-image-change', sliderItems[0].media);
+                if (first) {
+                    this.mediaUrl = first.media.url;
+                    this.mediaType = first.media.mediaType?.name;
+
+                    this.$emit('active-image-change', first.media);
                 } else {
                     this.mediaUrl = this.assetFilter(this.imgPath);
                     this.mediaType = this.fallbackType;
@@ -408,7 +428,7 @@ Component.register('sw-cms-el-zen-image-slider', {
 
         'element.currentItem': {
             handler() {
-                this.setSliderItem(this.sliderItems[this.element.currentItem].media, this.element.currentItem);
+                this.setSliderItem(this.sliderItems[this.element.currentItem]?.media, this.element.currentItem);
             }
         },
     },
@@ -422,11 +442,13 @@ Component.register('sw-cms-el-zen-image-slider', {
             this.initElementConfig('zen-image-slider');
             this.initElementData('zen-image-slider');
 
-            if (this.sliderItems && this.sliderItems.length > 0) {
-                this.mediaUrl = this.sliderItems[0].media.url;
-                this.mediaType = this.sliderItems[0].media.mediaType?.name;
+            const first = this.sliderItems?.find((item) => item.media);
 
-                this.$emit('active-image-change', this.sliderItems[this.sliderPos].media);
+            if (first) {
+                this.mediaUrl = first.media.url;
+                this.mediaType = first.media.mediaType?.name;
+
+                this.$emit('active-image-change', first.media);
             } else {
                 this.mediaUrl = this.assetFilter(this.imgPath);
                 this.mediaType = this.fallbackType;
@@ -434,6 +456,10 @@ Component.register('sw-cms-el-zen-image-slider', {
         },
 
         setSliderItem(mediaItem, index) {
+            if (!mediaItem) {
+                return;
+            }
+
             const total = this.sliderItems?.length || 0;
 
             const maxPos = Math.max(0, total - this.slidesToShow);
@@ -470,7 +496,11 @@ Component.register('sw-cms-el-zen-image-slider', {
                 this.sliderPos = maxPos;
             }
 
-            const media = this.sliderItems[this.sliderPos].media;
+            const media = this.sliderItems[this.sliderPos]?.media;
+
+            if (!media) {
+                return;
+            }
 
             this.mediaUrl = media.url;
             this.mediaType = media.mediaType?.name;

@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Carrier;
 
+use Pickware\DocumentBundle\Document\PageFormat;
 use Pickware\ShippingBundle\Carrier\Capabilities\CancellationCapability;
 use Pickware\ShippingBundle\Carrier\Capabilities\ReturnShipmentCancellationCapability;
 use Pickware\ShippingBundle\Carrier\Capabilities\ReturnShipmentsRegistrationCapability;
@@ -22,10 +23,16 @@ interface CarrierAdapterRegistryInterface
 {
     public function addCarrierAdapter(string $technicalName, AbstractCarrierAdapter $carrierAdapter): void;
 
+    /**
+     * @param list<string> $featureFlagNames
+     */
     public function addCarrierAdapterWithFeatureFlags(string $technicalName, array $featureFlagNames, AbstractCarrierAdapter $carrierAdapter): void;
 
     public function hasCarrierAdapter(string $technicalName): bool;
 
+    /**
+     * @return list<PageFormat>
+     */
     public function getCarrierPageFormats(): array;
 
     public function getCarrierAdapterByTechnicalName(string $technicalName): AbstractCarrierAdapter;

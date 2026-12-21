@@ -1,0 +1,8 @@
+id: 06635c0b9c0841f4b99429f3b89abf9b
+version_upgrade: patch
+message:
+  de: Beim Erstellen eines Versandetiketts wird eine Lieferadresse „Deutsche Post Filiale“ mit Postnummer wieder automatisch in das DHL-Format für Postfilialen umgewandelt.
+  en: When creating a shipping label, a delivery address "Deutsche Post Filiale" with a Postnummer is again converted automatically to the DHL format for post offices.
+modules:
+  - shipping-labels
+  - dhl

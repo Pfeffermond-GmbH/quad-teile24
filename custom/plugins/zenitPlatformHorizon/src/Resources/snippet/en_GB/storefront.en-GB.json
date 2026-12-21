@@ -7,6 +7,8 @@
                 "marketingButtonLink": "%placeholder%",
                 "customTabTitle": "%placeholder%",
                 "customTabText": "%placeholder%",
+                "custom2TabTitle": "%placeholder%",
+                "custom2TabText": "%placeholder%",
                 "customColumnTitle": "%placeholder%",
                 "customColumnText": "%placeholder%",
                 "custom2ColumnTitle": "%placeholder%",
@@ -29,12 +31,6 @@
                 "socialRSSUrl": "%placeholder%"
             }
         },
-        "cookie": {
-            "googleFonts": {
-                "name": "Google Fonts",
-                "description": "Loads the required web fonts from Google servers."
-            }
-        },
         "layout": {
             "breadcrumbs": {
                 "pretext": "You are here:"
@@ -47,16 +43,6 @@
                 "passwordHide": "Password hide"
             }
         },
-        "checkout": {
-            "breadcrumbs": {
-                "cart": "Shopping cart",
-                "register": "Login",
-                "confirm": "Complete order"
-            },
-            "account": {
-                "loginRegisterSeparator": "or"
-            }
-        },
         "general": {
             "copyright": "© %year% %shopname% - with %love% by <a href=\"%href%\" title=\"%title%\" rel=\"dofollow noopener\" target=\"_blank\">%name%</a>",
             "showTopBar": "Show top bar",
@@ -64,12 +50,10 @@
         },
         "header": {
             "serviceNavigationAriaLabel": "Service-Navigation",
-            "serviceNavigationTriggerAriaLabel": "Show / hide service navigation"
+            "serviceNavigationTriggerAriaLabel": "Show or hide service/help"
         },
         "footer": {
             "socialMediaHeadline": "Follow us",
-            "newsletterHeadline": "Newsletter",
-            "newsletterContent": "Subscribe to the free newsletter and do not miss any news or promotions.",
             "paymentLogosHeadline": "Payment methods",
             "shippingLogosHeadline": "Shipping methods"
         },
@@ -77,13 +61,7 @@
             "reviewLinkText": "Create review",
             "stockLabel": "Stock:",
             "isCloseoutLabel": "Clearance sale",
-            "eanLabel": "EAN:",
             "manufacturerNameLabel": "Manufacturer:",
-            "manufacturerNumberLabel": "Manufacturer number:",
-            "lengthLabel": "Length:",
-            "widthLabel": "Width:",
-            "heightLabel": "Height:",
-            "weightLabel": "Weight:",
             "tabsDocuments": "Documents",
             "tabsManufacturer": "Manufacturer",
             "tabsProperties": "Properties",
@@ -96,27 +74,49 @@
             "selectOptions": "Select options",
             "quickview": "Open quickview",
             "productNumberLabel": "Prod. no.:",
-            "listingCount": "{1} 1 Product|[0,Inf[ %count% Products"
+            "listingCount": "{1} 1 Product|[0,Inf[ %count% Products",
+            "filterShowMore": "More filters",
+            "filterShowLess": "Fewer filters"
         },
         "component": {
+            "quickview": {
+                "detailPageLinkText": "Show more details"
+            },
             "search": {
                 "allCategories": "All Categories",
                 "categoryFilterActive": "Category filter active"
             },
             "cms": {
-                "imageGallery": {
-                    "skipImageGallery": "Skip image gallery"
-                },
                 "categorySlider": {
                     "skipCategoryGallery": "Skip category gallery"
                 }
             }
         },
         "element": {
+            "cmsBeforeAfter": {
+                "labelBefore": "Before",
+                "labelAfter": "After",
+                "control": "Move before and after comparison"
+            },
+            "cmsBrand": {
+                "ariaLabel": "Brands",
+                "skipSlider": "Skip brand slider"
+            },
+            "cmsCategoryListing": {
+                "ariaLabel": "Categories"
+            },
+            "cmsHotspot": {
+                "trigger": "Hotspot %number%",
+                "linkText": "Learn more"
+            },
             "cmsSearchBanner": {
                 "input": {
                     "ariaLabelPrefix": "Search banner"
                 }
+            },
+            "cmsTestimonial": {
+                "ariaLabel": "Customer testimonials",
+                "skipSlider": "Skip testimonial slider"
             }
         },
         "captcha": {

@@ -84,9 +84,34 @@ readonly class CalendarDate implements JsonSerializable
         return $this->day;
     }
 
+    public function getDaysUntil(CalendarDate $date): int
+    {
+        $utc = new DateTimeZone('UTC');
+        $thisDateTime = $this->getAsDateTimeRepresentingBeginOfDayInTimeZone($utc);
+        $otherDateTime = $date->getAsDateTimeRepresentingBeginOfDayInTimeZone($utc);
+
+        return (int) $thisDateTime->diff($otherDateTime)->format('%r%a');
+    }
+
     public function jsonSerialize(): mixed
     {
         return $this->toIsoString();
+    }
+
+    /**
+     * Returns the date formatted in German locale (e.g., "31.12.2025").
+     */
+    public function toGermanString(): string
+    {
+        return sprintf('%02d.%02d.%04d', $this->day, $this->month, $this->year);
+    }
+
+    /**
+     * Returns the date formatted in English locale (e.g., "31/12/2025").
+     */
+    public function toEnglishString(): string
+    {
+        return sprintf('%02d/%02d/%04d', $this->day, $this->month, $this->year);
     }
 
     public function getAsDateTimeRepresentingBeginOfDayInTimeZone(

@@ -20,12 +20,15 @@ class DhlConfigurationPageExtension extends Struct
     public const PAGE_EXTENSION_NAME = 'pickwareDhlConfiguration';
 
     /**
-     * @var ShippingMethodConfigEntity[]
+     * @var array<string, ShippingMethodConfigEntity>
      */
     protected array $shippingMethodConfigurations;
 
     protected DhlConfig $dhlConfig;
 
+    /**
+     * @return array<string, ShippingMethodConfigEntity>
+     */
     public function getShippingMethodConfigurations(): array
     {
         return $this->shippingMethodConfigurations;

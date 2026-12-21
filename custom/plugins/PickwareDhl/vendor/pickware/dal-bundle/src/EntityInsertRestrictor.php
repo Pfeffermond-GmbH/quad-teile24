@@ -31,6 +31,8 @@ class EntityInsertRestrictor implements EventSubscriberInterface
     private array $entityDefinitionEntityNames;
 
     /**
+     * @param list<string> $entityDefinitionEntityNames
+     * @param list<string> $allowedContextScopes
      * @deprecated Passing class names in entityDefinitionEntityNames is deprecated. Pass entity names instead. Will be removed in 6.0.0.
      */
     public function __construct(array $entityDefinitionEntityNames, private readonly array $allowedContextScopes)

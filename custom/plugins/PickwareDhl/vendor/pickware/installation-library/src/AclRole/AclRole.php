@@ -14,9 +14,17 @@ namespace Pickware\InstallationLibrary\AclRole;
 class AclRole
 {
     private string $name;
+
+    /**
+     * @var string[]
+     */
     private array $privileges;
+
     private ?string $description;
 
+    /**
+     * @param string[] $privileges
+     */
     public function __construct(string $name, array $privileges, ?string $description = null)
     {
         $this->name = $name;
@@ -29,6 +37,9 @@ class AclRole
         return $this->name;
     }
 
+    /**
+     * @return string[]
+     */
     public function getPrivileges(): array
     {
         return $this->privileges;

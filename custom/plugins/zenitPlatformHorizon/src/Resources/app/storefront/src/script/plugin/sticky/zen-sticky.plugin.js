@@ -36,9 +36,10 @@ export default class ZenStickyPlugin extends window.PluginBaseClass {
         collapseSelector: 'data-bs-toggle="collapse"',
 
         /**
-         * array of allowed viewports
+         * string of allowed viewports
+         * array would be merged, but default value should be overwritten
          */
-        viewports: ['LG', 'XL', 'XXL'],
+        viewports: '["LG", "XL", "XXL"]',
 
         /**
          * force sticky functionality
@@ -53,7 +54,9 @@ export default class ZenStickyPlugin extends window.PluginBaseClass {
 
     init() {
         const opts = this.options;
-        this._allowedViewports = opts.viewports;
+
+        // convert the string to array
+        this._allowedViewports = Array.isArray(opts.viewports) ? opts.viewports : JSON.parse(opts.viewports || "[]");
 
         // if the current viewport is not allowed return
         if (this._isInAllowedViewports() === false) return;

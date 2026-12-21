@@ -1,0 +1,15 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.19.0
+released-at: '2026-09-01'
+entries:
+  - id: beb9dbc8c550456dac7b576a747c25e1
+    version_upgrade: minor
+    title:
+      de: Kundenreferenz auf dem Versandlabel
+      en: Customer reference on the shipping label
+    message:
+      de: 'Es ist jetzt möglich, pro Versandart festzulegen, welche Bestellinformation als Kundenreferenz auf dem Versandlabel verwendet wird: die Bestellnummer, ein Zusatzfeld der Bestellung oder die Produktnummern der Sendung.'
+      en: 'It is now possible to configure per shipping method which order information is used as the customer reference on the shipping label: the order number, a custom field of the order, or the product numbers of the shipment.'
+    modules:
+      - shipping-labels

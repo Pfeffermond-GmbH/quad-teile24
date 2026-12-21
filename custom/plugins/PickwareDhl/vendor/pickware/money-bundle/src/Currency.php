@@ -45,6 +45,9 @@ class Currency implements JsonSerializable
         $this->isoCode = mb_strtoupper($isoCode);
     }
 
+    /**
+     * @return array{isoCode: string}
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -52,6 +55,9 @@ class Currency implements JsonSerializable
         ];
     }
 
+    /**
+     * @param array{isoCode?: string} $array
+     */
     public static function fromArray(array $array): self
     {
         return new self($array['isoCode'] ?? '');

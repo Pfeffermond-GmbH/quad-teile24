@@ -1,0 +1,21 @@
+{% block sw_cms_element_product_slider_config_settings_box_layout %}
+    {% parent %}
+
+    {% block zen_cms_element_product_slider_config_settings_slider_style %}
+        <sw-cms-inherit-wrapper
+            field="sliderStyle"
+            :element="element"
+            :label="$t('zen-theme-horizon.sw-cms.elements.productSlider.config.sliderStyle.label')"
+        >
+            <template #default="{ isInherited }">
+                <mt-select
+                    v-model="element.config.sliderStyle.value"
+                    class="sw-cms-el-config-product-slider__tab-settings-slider-style"
+                    :options="zenSliderStyleOptions"
+                    :help-text="$t('zen-theme-horizon.sw-cms.elements.productSlider.config.sliderStyle.helpText')"
+                    :disabled="isInherited"
+                />
+            </template>
+        </sw-cms-inherit-wrapper>
+    {% endblock %}
+{% endblock %}

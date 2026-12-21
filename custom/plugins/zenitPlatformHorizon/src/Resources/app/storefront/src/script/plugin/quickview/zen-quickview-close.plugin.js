@@ -1,4 +1,4 @@
-export default class CoreQuickviewClosePlugin extends window.PluginBaseClass {
+export default class ZenQuickviewClosePlugin extends window.PluginBaseClass {
 
     static options = {
         offcanvasCartButtonSelector: '[data-off-canvas-cart]',
@@ -30,19 +30,19 @@ export default class CoreQuickviewClosePlugin extends window.PluginBaseClass {
      */
     _registerEvents() {
         if (this._offcanvasCartPlugin) {
-            this._offcanvasCartPlugin.$emitter.subscribe('offCanvasOpened', this._onOffCanvasOpened.bind(this, 'cart'));
+            this._offcanvasCartPlugin.$emitter.subscribe(
+                'offCanvasOpened.ZenQuickviewClosePlugin',
+                this._onOffCanvasOpened.bind(this, 'cart'),
+                { once: true }
+            );
         }
 
         // requestConsent when wishlist is used without accepted cookie
-        document.$emitter.subscribe('CookieConfiguration/requestConsent', this._onOffCanvasOpened.bind(this, 'wishlist'));
+        document.$emitter.subscribe('CookieConfiguration/requestConsent.ZenQuickviewClosePlugin', this._onOffCanvasOpened.bind(this, 'wishlist'));
     }
 
     _onOffCanvasOpened(initiator) {
         const opts = this.options;
-
-        if (initiator === 'cart')  {
-            this._offcanvasCartPlugin.$emitter.unsubscribe('offCanvasOpened');
-        }
 
         this._quickviewModal = document.querySelector(opts.quickviewModalSelector);
         if (!this._quickviewModal) return;

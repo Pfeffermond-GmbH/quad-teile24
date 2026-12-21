@@ -44,6 +44,9 @@ class ReturnShipmentOrder implements JsonSerializable
         private readonly array $shipmentServices = [],
     ) {}
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         if (!$this->receiverId) {
@@ -102,6 +105,9 @@ class ReturnShipmentOrder implements JsonSerializable
         $this->exportDocumentEnabled = true;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private static function getAddressAsShipperAddressArray(Address $address): array
     {
         $names = $address->getOptimizedNameArray(keys: ['name1', 'name2', 'name3'], prioritizeCompanyIfSet: true);
@@ -120,6 +126,9 @@ class ReturnShipmentOrder implements JsonSerializable
         ]);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function createExportDocumentArray(): array
     {
         // Create export document

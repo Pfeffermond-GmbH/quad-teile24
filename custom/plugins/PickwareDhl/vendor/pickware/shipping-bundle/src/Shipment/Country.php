@@ -13,7 +13,9 @@ namespace Pickware\ShippingBundle\Shipment;
 
 use InvalidArgumentException;
 use JsonSerializable;
+use Symfony\Component\DependencyInjection\Attribute\Exclude;
 
+#[Exclude]
 class Country implements JsonSerializable
 {
     private const COUNTRY_CODE_MAPPINGS = [
@@ -268,6 +270,12 @@ class Country implements JsonSerializable
         'zw' => 'zwe',
     ];
 
+    /** Not part of COUNTRY_CODE_MAPPINGS, so that the constructor keeps resolving 'esp' to 'es' */
+    private const ISO3_CODES_OF_SPECIAL_TERRITORIES = [
+        'ic' => 'esp',
+        'ea' => 'esp',
+    ];
+
     private string $iso2Code;
 
     public function __construct(string $isoCode)
@@ -287,6 +295,9 @@ class Country implements JsonSerializable
         $this->iso2Code = $isoCode;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         return [
@@ -294,6 +305,9 @@ class Country implements JsonSerializable
         ];
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): self
     {
         return new self($array['iso2Code']);
@@ -301,7 +315,10 @@ class Country implements JsonSerializable
 
     public function getIso3Code(): string
     {
-        return self::COUNTRY_CODE_MAPPINGS[$this->iso2Code];
+        return self::COUNTRY_CODE_MAPPINGS[$this->iso2Code] ?? self::ISO3_CODES_OF_SPECIAL_TERRITORIES[$this->iso2Code] ?? throw new InvalidArgumentException(sprintf(
+            'There is no ISO 3166-1 alpha-3 country code for the country code \'%s\'.',
+            $this->iso2Code,
+        ));
     }
 
     public function getIso2Code(): string

@@ -1,6 +1,6 @@
 {% sw_extends '@Storefront/storefront/component/product/card/box.html.twig' %}
 
-{# shopware-block: 4bb70c62463892709667d8d153294274f29c5680dba14fd11c950ffbebdd8887@v6.6.6.1 #}
+{# shopware-block: 750ebd7b9263ec33c1cc983bb17180fede03274040b172feb5125b5f9c57eb0b@v6.7.12.1 #}
 {% block component_product_box_include %}
     {# Includes a custom product-box template defined by the layout variable.
        The standard template is used if no custom layout is set. #}
@@ -15,7 +15,8 @@
         sm: '315px',
         md: '390px',
         lg: '350px',
-        xl: '280px'
+        xl: '280px',
+        xxl: '280px'
     } %}
 
     {% if layout == 'image' %}
@@ -24,7 +25,8 @@
             sm: '500px',
             md: '390px',
             lg: '350px',
-            xl: '280px'
+            xl: '280px',
+            xxl: '280px'
         } %}
     {% endif %}
 
@@ -61,7 +63,7 @@
         {% set breakpointDownSM = (theme_config('breakpoint.md') - 1) %}
         {% set breakpointDownMD = (theme_config('breakpoint.lg') - 1) %}
         {% set breakpointDownLG = (theme_config('breakpoint.xl') - 1) %}
-        {% set breakpointDownXL = theme_config("zen-layout-container-width")|default(1400) %}
+        {% set breakpointDownXL = theme_config('zen-layout-container-width')|default(1400) %}
 
         {# ... @zenit - sidebar sections #}
         {% if section.type == 'sidebar' %}
@@ -108,9 +110,9 @@
 
             {# ... @zenit - consider portrait images, because the width of the thumbnail is less than the
                 calculated thumbnail specification #}
-            {% set imageAspectRatio = theme_config('zen-product-listing-card-img-padding') / 100 %}
-            {% set imageHeight = theme_config('zen-product-listing-card-img-height')|intval %}
-            {% set imageWidth = theme_config('zen-product-listing-card-img-width')|intval %}
+            {% set imageAspectRatio = theme_config('zen-product-media-ratio') / 100 %}
+            {% set imageHeight = theme_config('zen-product-media-height')|intval %}
+            {% set imageWidth = theme_config('zen-product-media-width')|intval %}
 
             {% if imageHeight > 0 and imageWidth > 0 %}
                 {% set imageAspectRatio = imageHeight / imageWidth %}
@@ -139,6 +141,33 @@
                 {% set sizes = sizes|merge({ xl: "#{sizeXL}px"}) %}
             {% endif %}
         {% endif %}
+    {% endif %}
+
+    {# ... @zenit - image width from lg up in the list layout, derived from the target height and the image format #}
+    {% if layout == 'list' %}
+        {% set imageAspectRatio = theme_config('zen-product-media-ratio') / 100 %}
+        {% set imageHeight = theme_config('zen-product-media-height')|intval %}
+        {% set imageWidth = theme_config('zen-product-media-width')|intval %}
+
+        {% if imageHeight > 0 and imageWidth > 0 %}
+            {% set imageAspectRatio = imageHeight / imageWidth %}
+        {% endif %}
+
+        {# ... @zenit - target heights and min width must match _product-box-list.scss #}
+        {% set sizeLG = max(160 / imageAspectRatio, 140) %}
+        {% set sizeXL = max(180 / imageAspectRatio, 140) %}
+
+        {# ... @zenit - consider portrait images like the regular product card #}
+        {% if imageAspectRatio > 1 %}
+            {% set sizeLG = sizeLG * imageAspectRatio %}
+            {% set sizeXL = sizeXL * imageAspectRatio %}
+        {% endif %}
+
+        {% set sizes = sizes|merge({
+            lg: "#{sizeLG|round(0, 'ceil')}px",
+            xl: "#{sizeXL|round(0, 'ceil')}px",
+            xxl: "#{sizeXL|round(0, 'ceil')}px"
+        }) %}
     {% endif %}
 
     {% if layout == 'standard' %}

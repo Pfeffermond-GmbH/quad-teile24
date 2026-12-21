@@ -1,0 +1,10 @@
+id: a8a71bf3503541c88358b1fe70114a1a
+version_upgrade: patch
+message:
+  de: Lassen sich Versanddokumente nicht gemeinsam anzeigen oder drucken, nennt eine Fehlermeldung das betroffene Dokument.
+  en: If shipping documents cannot be shown or printed together, an error message names the affected document.
+modules:
+  - shipping-labels
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/20353
+origin: shipping-bundle 3.240.0

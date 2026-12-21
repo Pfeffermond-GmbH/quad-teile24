@@ -18,6 +18,7 @@ use Symfony\Component\DependencyInjection\Attribute\Exclude;
 class FindLocationsByCoordinatesRequest extends Request
 {
     private const STANDARD_RADIUS_IN_METERS = 2500;
+    private const MAXIMUM_RADIUS_IN_METERS = 15000;
     private const STANDARD_LIMIT = 50;
     private const STANDARD_PROVIDER = 'parcel';
     private const STANDARD_COUNTRY_CODE = 'DE';
@@ -31,6 +32,7 @@ class FindLocationsByCoordinatesRequest extends Request
         if (!$radiusInMeters) {
             $radiusInMeters = self::STANDARD_RADIUS_IN_METERS;
         }
+        $radiusInMeters = min($radiusInMeters, self::MAXIMUM_RADIUS_IN_METERS);
 
         parent::__construct(
             'GET',

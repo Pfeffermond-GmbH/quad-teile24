@@ -1,0 +1,15 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.141.0
+released-at: '2026-06-16'
+entries:
+  - id: 616f0d3d30e64e9f8ac87d0867959b6e
+    version_upgrade: minor
+    title:
+      de: Rollout-Feature-Flags
+      en: Rollout feature flags
+    message:
+      de: Funktionen können jetzt schrittweise über Rollout-Feature-Flags ausgerollt und bei Bedarf wieder zurückgenommen werden.
+      en: Features can now be rolled out gradually via rollout feature flags and rolled back again when needed.
+    modules:
+      - general

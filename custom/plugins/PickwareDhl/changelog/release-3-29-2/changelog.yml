@@ -1,0 +1,27 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.29.2
+released-at: '2026-12-18'
+entries:
+  - id: ad50c736b7ca4594b348c6ba187e7304
+    version_upgrade: patch
+    message:
+      de: Versandkosten einer Bestellung mit Unterpositionen behalten ihre Steuer, wenn die Bestellung bearbeitet wird.
+      en: Shipping costs of an order with sub-items keep their tax when the order is edited.
+    modules:
+      - orders
+  - id: 4bbab11b73294f14a0d286b1833ba827
+    version_upgrade: patch
+    message:
+      de: Nach dem Abbrechen eines freien Versandetiketts in der Versandetiketten-Übersicht funktioniert die Navigation in der Administration wieder.
+      en: After cancelling a free shipping label in the shipping label overview, navigation in the Administration works again.
+    modules:
+      - shipping-labels
+  - id: be51d347f5304111932324a0ce9a09ad
+    version_upgrade: patch
+    message:
+      de: Beim Versand an eine Postfiliale erkennt Pickware DHL die Postnummer jetzt auch, wenn im Adresszusatz ein anderer Text davor steht, etwa „DHL-Nr.:“ oder „Kundennummer:“. Lässt sie sich nicht eindeutig erkennen, weist eine Warnung darauf hin, dass das Versandetikett ohne Postnummer erstellt wurde.
+      en: When shipping to a post office, Pickware DHL now also recognises the post number if other text precedes it in the address addition, such as "DHL-Nr.:" or "Kundennummer:". If it cannot be recognised unambiguously, a warning points out that the shipping label was created without a post number.
+    modules:
+      - shipping-labels
+      - dhl

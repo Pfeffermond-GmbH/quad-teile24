@@ -12,7 +12,14 @@ export default class ZenExpandableCategoryNavigationPlugin extends window.Plugin
         this._parentNode = this.el.closest(opts.parentNodeSelector);
         if (!this._parentNode) return;
 
-        this._target = this._parentNode.querySelector(this.el.getAttribute('href'));
+        const targetSelector = this.el.getAttribute('href');
+        if (!targetSelector) return;
+
+        try {
+            this._target = this._parentNode.querySelector(targetSelector);
+        } catch {
+            return;
+        }
         if (!this._target) return;
 
         this._navigationLink = this._parentNode.querySelector(opts.navigationLinkSelector);

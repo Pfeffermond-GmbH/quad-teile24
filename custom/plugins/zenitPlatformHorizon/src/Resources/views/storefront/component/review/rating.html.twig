@@ -1,0 +1,30 @@
+{% sw_extends "@Storefront/storefront/component/review/rating.html.twig" %}
+
+{% block component_review_rating_output %}
+    {% if 'value' in mode %}
+        {% if points %}
+            <div class="product-review-rating badge badge-rating">
+                {% if mode == 'value-indicator'%}
+                    {% sw_include '@Storefront/storefront/component/review/point.html.twig' with {
+                        type: 'half',
+                        left: points / 5
+                    } %}
+                {% else %}
+                    {% sw_include '@Storefront/storefront/component/review/point.html.twig' with {
+                        type: 'full'
+                    } %}
+                {% endif %}
+
+                <span class="product-badge-strong">{{ points|number_format(1, '.', '') }}</span>
+                {% if theme_config('zen-product-listing-card-rating-count') %}
+                    {% set zenReviewCount = product.extensions.zenReviewCount.count ?? 0 %}
+                    {% if zenReviewCount > 0 %}
+                        <span class="product-review-count">({{ zenReviewCount }})</span>
+                    {% endif %}
+                {% endif %}
+            </div>
+        {% endif %}
+    {% else %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}

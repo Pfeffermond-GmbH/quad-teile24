@@ -7,66 +7,39 @@ Defines the loader icon
 .loader {
     // improves loader in btn - e.g. checkout button
     .btn & {
+        --#{$prefix}spinner-vertical-align: #{$spinner-vertical-align};
         color: var(--#{$prefix}btn-hover-color);
         width: var(--#{$prefix}btn-font-size);
         height: var(--#{$prefix}btn-font-size);
     }
 }
 
-.has-element-loader .cms-element-product-listing {
+.cms-element-product-listing,
+.cms-element-product-box,
+.product-slider-item {
     .product-box {
-        .product-image-wrapper,
-        .product-rating,
-        .product-name,
-        .product-variant-characteristics,
-        .product-description,
-        .product-price-unit,
-        .product-cheapest-price-price,
-        .product-ordernumber,
-        .product-price-tax-link,
-        .product-variant-characteristics .product-variant-characteristics-text,
-        .product-price-info .product-price-unit,
-        .product-price-info .product-price,
-        .product-price-info .product-price.with-list-price,
-        .product-price-info .regulation-price {
-            transition: none;
-            color: transparent;
-            @include border-radius($zen-layout-element-radius * 1px);
-            animation: skeletonShimmer 1.5s linear 0s infinite normal forwards running;
-            @if is-not-transparent($zen-product-listing-card-bg) and contrast-ratio($zen-product-listing-card-bg, $black) < $min-contrast-ratio {
-                background: linear-gradient(to right, $gray-700 8%, $gray-900 18%, $gray-700 28%);
-            } @else {
-                background: linear-gradient(to right, $gray-300 8%, $gray-100 18%, $gray-300 28%);
-            }
-            background-size: 800px 100px;
-        }
-
-        // prevent skeleton shimmer animation over skeleton shimmer animation
-        .product-price-info .product-cheapest-price {
-            background: none;
-        }
-
-        // prevent skeleton shimmer animation over skeleton shimmer animation
-        .product-price-info .product-price-wrapper,
-        .product-price-info .list-price {
-            transition: none;
-            color: transparent;
-        }
-
-        .product-price-info .product-price-wrapper {
-            font-size: 0; // hide "from" text
-        }
-
-        @if $zen-product-listing-card-delivery-time-style == 'minimal' {
-            .product-price-wrapper:has(.delivery-information) {
-                padding-left: 0;
-            }
-
-            .product-delivery-information .delivery-information {
-                visibility: hidden;
-            }
-        } @else {
-            .product-delivery-information .delivery-status-indicator {
+        &.has-element-loader,
+        .has-element-loader & {
+            .btn,
+            .btn .icon,
+            .product-image-wrapper,
+            .product-rating,
+            .product-name,
+            .product-variant-characteristics,
+            .product-description,
+            .product-price-unit,
+            .product-cheapest-price-price,
+            .product-ordernumber,
+            .product-price-tax-link,
+            .product-variant-characteristics .product-variant-characteristics-text,
+            .zen-product-variant-switch-group-title,
+            .zen-product-variant-switch-option-label,
+            .zen-product-variant-switch-select-input,
+            .product-price-info .product-price-unit,
+            .product-price-info .product-price,
+            .product-price-info .product-price.with-list-price,
+            .product-price-info .regulation-price,
+            .buy-widget-container {
                 transition: none;
                 color: transparent;
                 @include border-radius($zen-layout-element-radius * 1px);
@@ -76,16 +49,80 @@ Defines the loader icon
                 } @else {
                     background: linear-gradient(to right, $gray-300 8%, $gray-100 18%, $gray-300 28%);
                 }
+                border-color: transparent;
                 background-size: 800px 100px;
-
-                &::before {
-                    display: none;
-                }
             }
 
-            .delivery-status-text {
+            .btn {
+                @include border-radius($zen-layout-button-radius * 1px);
+            }
+
+            .zen-product-variant-switch-option-label.is-display-color, {
+                border-radius: 100px;
+            }
+
+            .zen-product-variant-switch .zen-product-variant-switch-select-input {
+                border-color: transparent;
+            }
+
+            .product-badges,
+            .product-image-link,
+            .product-image,
+            .product-review-rating,
+            .product-action-quantity-group {
+                display: none;
+            }
+
+            .zen-product-variant-switch-option-image {
+                opacity: 0; // display none would break the size of the button
+            }
+
+            // prevent skeleton shimmer animation over skeleton shimmer animation
+            .product-price-info .product-cheapest-price {
+                background: none;
+            }
+
+            // prevent skeleton shimmer animation over skeleton shimmer animation
+            .product-price-info .product-price-wrapper,
+            .product-price-info .list-price {
                 transition: none;
                 color: transparent;
+            }
+
+            .product-price-info .product-price-wrapper {
+                font-size: 0; // hide "from" text
+            }
+
+            @if $zen-product-listing-card-delivery-time-style == 'minimal' {
+                .product-price-wrapper:has(.delivery-information) {
+                    padding-left: 0;
+                }
+
+                .product-delivery-information .delivery-information {
+                    visibility: hidden;
+                }
+            } @else {
+                .product-delivery-information .delivery-status-indicator {
+                    transition: none;
+                    color: transparent;
+                    @include border-radius($zen-layout-element-radius * 1px);
+                    animation: skeletonShimmer 1.5s linear 0s infinite normal forwards running;
+                    @if is-not-transparent($zen-product-listing-card-bg) and contrast-ratio($zen-product-listing-card-bg, $black) < $min-contrast-ratio {
+                        background: linear-gradient(to right, $gray-700 8%, $gray-900 18%, $gray-700 28%);
+                    } @else {
+                        background: linear-gradient(to right, $gray-300 8%, $gray-100 18%, $gray-300 28%);
+                    }
+                    background-size: 800px 100px;
+
+                    &::before {
+                        display: none;
+                    }
+                }
+
+                .delivery-status-text {
+                    transition: none;
+                    color: transparent;
+                }
             }
         }
     }

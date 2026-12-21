@@ -1,0 +1,85 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#1 \$connection of class Pickware\\GraphqlApiBundle\\ApiToken\\ApiTokenUsage constructor expects Doctrine\\DBAL\\Connection, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareGraphqlApiBundleInstaller.php
+
+		-
+			message: '#^Parameter \#1 \$notificationRepository of class Pickware\\GraphqlApiBundle\\Installation\\ServedApiVersionChangeNotifier constructor expects Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityRepository\<Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityCollection\<Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity\>\>, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareGraphqlApiBundleInstaller.php
+
+		-
+			message: '#^Parameter \#1 \$systemConfigService of class Pickware\\GraphqlApiBundle\\Installation\\NotifyAboutServedApiVersionChangeInstallationStep constructor expects Shopware\\Core\\System\\SystemConfig\\SystemConfigService, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareGraphqlApiBundleInstaller.php
+
+		-
+			message: '#^Parameter \#2 \$connection of class Pickware\\DalBundle\\DefaultTranslationProvider constructor expects Doctrine\\DBAL\\Connection, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareGraphqlApiBundleInstaller.php
+
+		-
+			message: '#^Parameter \#2 \$eventDispatcher of class Pickware\\FeatureFlagBundle\\FeatureFlagService constructor expects Psr\\EventDispatcher\\EventDispatcherInterface, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareGraphqlApiBundleInstaller.php
+
+		-
+			message: '#^Parameter \#2 \$translator of class Pickware\\GraphqlApiBundle\\Installation\\ServedApiVersionChangeNotifier constructor expects Symfony\\Contracts\\Translation\\LocaleAwareInterface&Symfony\\Contracts\\Translation\\TranslatorInterface, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareGraphqlApiBundleInstaller.php
+
+		-
+			message: '#^Parameter \#3 \$connection of class Pickware\\GraphqlApiBundle\\Installation\\ServedApiVersionChangeNotifier constructor expects Doctrine\\DBAL\\Connection, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareGraphqlApiBundleInstaller.php
+
+		-
+			message: '#^Parameter \$db of class Pickware\\DalBundle\\EntityManager constructor expects Doctrine\\DBAL\\Connection, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareGraphqlApiBundleInstaller.php
+
+		-
+			message: '#^Parameter \$definitionRegistry of class Pickware\\DalBundle\\EntityManager constructor expects Shopware\\Core\\Framework\\DataAbstractionLayer\\Dbal\\CriteriaQueryBuilder\|Shopware\\Core\\Framework\\DataAbstractionLayer\\DefinitionInstanceRegistry\|null, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Installation/PickwareGraphqlApiBundleInstaller.php
+
+		-
+			message: '#^Call to an undefined method object\:\:executeStatement\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: src/PickwareGraphqlApiBundle.php
+
+		-
+			message: '#^Parameter \#2 \$haystack of function in_array expects array, array\|bool\|float\|int\|string\|UnitEnum\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/PickwareGraphqlApiBundle.php
+
+		-
+			message: '#^Parameter \#1 \$signature of function sodium_crypto_sign_verify_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/SupportAccess/SupportGrantVerifier.php
+
+		-
+			message: '#^Parameter \#3 \$public_key of function sodium_crypto_sign_verify_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/SupportAccess/SupportGrantVerifier.php
+
+		-
+			message: '#^Parameter \#2 \$secret_key of function sodium_crypto_sign_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/SupportAccess/SupportGrantVerifier.unit.php

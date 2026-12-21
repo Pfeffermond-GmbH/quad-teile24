@@ -15,6 +15,8 @@ use Doctrine\DBAL\Connection;
 use function Pickware\InstallationLibrary\Migration\ensureCorrectCollationOfColumnForForeignKeyConstraint;
 use Shopware\Core\Framework\Migration\MigrationStep;
 
+// phpcs:disable ShopwarePlugins.Migration.ForeignKeyIndexPair.MissingDropIndex
+// Is already re-created in this migration and we do not touch it retrospectively.
 class Migration1732618608FixPickwareShippingShippingMethodConfigCarrierTechnicalNameDataType extends MigrationStep
 {
     public function getCreationTimestamp(): int

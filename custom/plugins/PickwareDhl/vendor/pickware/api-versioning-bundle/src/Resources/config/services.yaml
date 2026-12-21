@@ -1,0 +1,13 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  Pickware\ApiVersioningBundle\:
+    resource: '../../'
+    exclude:
+      - '../../**/*Exception.php'
+      - '../../Attributes/'
+      - '../../DependencyInjection/'
+      - '../../ApiVersion.php'
+      - '../../PickwareApiVersioningBundle.php'

@@ -26,6 +26,9 @@ class AdditionalInsuranceServiceOption extends AbstractShipmentOrderOption
         $this->insuranceAmountInEuro = $insuranceAmountInEuro;
     }
 
+    /**
+     * @param array<string, mixed> $shipmentOrderArray
+     */
     public function applyToShipmentArray(array &$shipmentOrderArray): void
     {
         if (!isset($shipmentOrderArray['services'])) {

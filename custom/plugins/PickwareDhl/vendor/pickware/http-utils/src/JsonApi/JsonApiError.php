@@ -12,7 +12,6 @@ declare(strict_types=1);
 namespace Pickware\HttpUtils\JsonApi;
 
 use JsonSerializable;
-use Pickware\ApiErrorHandlingBundle\JsonApiErrorTranslating\LocalizableJsonApiError;
 
 /**
  * This is an implementation of the error object of the JSON:API standard. Please do not add unrelated properties or
@@ -54,6 +53,10 @@ class JsonApiError implements JsonSerializable
 
     private ?JsonApiErrorLinks $links = null;
     private ?JsonApiErrorSource $source = null;
+
+    /**
+     * @var array<string, mixed>|null
+     */
     private ?array $meta = null;
 
     /**
@@ -79,23 +82,17 @@ class JsonApiError implements JsonSerializable
                 ),
                 E_USER_DEPRECATED,
             );
-            if (class_exists(LocalizableJsonApiError::class)) {
-                // Just a save guard, but the class should always exist.
-                $localizableJsonApiError = new LocalizableJsonApiError($properties);
-                $this->id = $localizableJsonApiError->id;
-                $this->links = $localizableJsonApiError->links;
-                $this->status = $localizableJsonApiError->status;
-                $this->code = $localizableJsonApiError->code;
-                $this->title = $localizableJsonApiError->title;
-                $this->detail = $localizableJsonApiError->detail;
-                $this->source = $localizableJsonApiError->source;
-                $this->meta = $localizableJsonApiError->meta;
+            $localizableJsonApiError = new LocalizableJsonApiError($properties);
+            $this->id = $localizableJsonApiError->id;
+            $this->links = $localizableJsonApiError->links;
+            $this->status = $localizableJsonApiError->status;
+            $this->code = $localizableJsonApiError->code;
+            $this->title = $localizableJsonApiError->title;
+            $this->detail = $localizableJsonApiError->detail;
+            $this->source = $localizableJsonApiError->source;
+            $this->meta = $localizableJsonApiError->meta;
 
-                return;
-            }
-
-            $properties['title'] = $properties['title']['en'] ?? $properties['title'] ?? null;
-            $properties['detail'] = $properties['detail']['en'] ?? $properties['detail'] ?? null;
+            return;
         }
 
         $links = $properties['links'] ?? null;
@@ -112,11 +109,17 @@ class JsonApiError implements JsonSerializable
         $this->setMeta($properties['meta'] ?? null);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function jsonSerialize(): array
     {
         return array_filter(get_object_vars($this), fn($value) => $value !== null);
     }
 
+    /**
+     * @param array<string, mixed> $array
+     */
     public static function fromArray(array $array): static
     {
         $source = $array['source'] ?? null;
@@ -124,11 +127,14 @@ class JsonApiError implements JsonSerializable
             $array['source'] = new JsonApiErrorSource($array['source']);
         }
 
+        // @phpstan-ignore new.static (subclasses with their own constructor signature are created through this factory)
         return new static($array);
     }
 
     /**
      * @deprecated Removed with 5.x. Use fromArray() instead
+     *
+     * @param array<string, mixed> $array
      */
     public static function createFromJsonArray(array $array): static
     {
@@ -240,11 +246,17 @@ class JsonApiError implements JsonSerializable
         return $this;
     }
 
+    /**
+     * @return array<string, mixed>|null
+     */
     public function getMeta(): ?array
     {
         return $this->meta;
     }
 
+    /**
+     * @param array<string, mixed>|null $meta
+     */
     public function setMeta(?array $meta): self
     {
         $this->meta = $meta;

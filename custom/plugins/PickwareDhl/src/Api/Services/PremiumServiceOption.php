@@ -16,6 +16,9 @@ namespace Pickware\PickwareDhl\Api\Services;
  */
 class PremiumServiceOption extends AbstractShipmentOrderOption
 {
+    /**
+     * @param array<string, mixed> $shipmentOrderArray
+     */
     public function applyToShipmentArray(array &$shipmentOrderArray): void
     {
         if (!isset($shipmentOrderArray['services'])) {

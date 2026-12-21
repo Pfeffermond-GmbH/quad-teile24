@@ -1,0 +1,11 @@
+id: 0dbeb9776ba84e3093829cf12c66efc6
+version_upgrade: minor
+title:
+  de: Kostenlose Testphase per Klick anfragen
+  en: Request a free trial with one click
+message:
+  de: Im Upsell-Hinweis kann jetzt mit einem Klick eine kostenlose Testphase für die jeweilige Funktion angefragt werden.
+  en: The upsell hint can now request a free trial for the respective feature with a single click.
+modules:
+  - general
+origin: upsell-nudging-bundle 1.127.0

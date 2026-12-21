@@ -13,5 +13,8 @@ namespace Pickware\PickwareDhl\Api\Services;
 
 abstract class AbstractShipmentOrderOption
 {
+    /**
+     * @param array<string, mixed> $shipmentOrderArray
+     */
     abstract public function applyToShipmentArray(array &$shipmentOrderArray): void;
 }

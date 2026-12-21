@@ -12,12 +12,18 @@ declare(strict_types=1);
 namespace Pickware\DocumentBundle;
 
 use Pickware\BundleInstaller\BundleInstaller;
+use Pickware\BundleInstaller\BundleRegistration;
+use Pickware\BusinessDomainBundle\PickwareBusinessDomainBundle;
 use Pickware\DalBundle\PickwareDalBundle;
+use Pickware\DocumentBundle\FlowMail\FlowMailAttachmentSource;
 use Pickware\DocumentBundle\Installation\DocumentFileSizeMigrator;
-use Pickware\DocumentBundle\Installation\DocumentMigrator;
+use Pickware\DocumentBundle\Preview\DocumentPreviewSource;
+use Pickware\DocumentBundle\Preview\ExampleDocumentConfigSource;
+use Pickware\DocumentBundle\Retention\DocumentRetentionPolicyProvider;
 use Pickware\InstallationLibrary\BundleMigrationDropper;
 use Pickware\InstallationLibrary\DependencyAwareTableDropper;
 use Pickware\ShopwarePlugins\ShopwareIntegrationTestPlugin\ShopwareIntegrationTestPlugin;
+use Pickware\ValidationBundle\PickwareValidationBundle;
 use Shopware\Core\Framework\Bundle;
 use Shopware\Core\Framework\Migration\MigrationSource;
 use Shopware\Core\Framework\Plugin\Context\InstallContext;
@@ -32,24 +38,31 @@ class PickwareDocumentBundle extends Bundle
     /**
      * @var class-string<Bundle>[]
      */
-    private const ADDITIONAL_BUNDLES = [PickwareDalBundle::class];
+    public const ADDITIONAL_BUNDLES = [
+        PickwareBusinessDomainBundle::class,
+        PickwareDalBundle::class,
+        PickwareValidationBundle::class,
+    ];
 
     private static ?self $instance = null;
     private static bool $registered = false;
     private static bool $migrationsRegistered = false;
 
+    /**
+     * @param Collection<Bundle> $bundleCollection
+     */
     public static function register(Collection $bundleCollection): void
     {
-        if (self::$registered) {
+        if (self::$registered && BundleRegistration::shouldSkipRepeatedRegistration(self::getInstance(), $bundleCollection)) {
             return;
         }
 
         $bundleCollection->add(self::getInstance());
+        self::$registered = true;
+
         foreach (self::ADDITIONAL_BUNDLES as $bundle) {
             $bundle::register($bundleCollection);
         }
-
-        self::$registered = true;
     }
 
     public static function registerMigrations(MigrationSource $migrationSource): void
@@ -65,6 +78,10 @@ class PickwareDocumentBundle extends Bundle
         $migrationSource->addDirectory(__DIR__ . '/MigrationOldNamespace', 'Pickware\\ShopwarePlugins\\DocumentBundle\\Migration');
 
         self::$migrationsRegistered = true;
+
+        foreach (self::ADDITIONAL_BUNDLES as $bundle) {
+            $bundle::registerMigrations($migrationSource);
+        }
     }
 
     public function install(InstallContext $installContext): void
@@ -77,8 +94,6 @@ class PickwareDocumentBundle extends Bundle
     {
         $documentFileSizeMigrator = $this->container->get(DocumentFileSizeMigrator::class);
         $documentFileSizeMigrator->migrateFileSize();
-
-        DocumentMigrator::createForContainer($this->container)->moveDirectory('documents');
 
         BundleInstaller::createForContainerAndClass($this->container, self::class)
             ->onAfterActivate(self::ADDITIONAL_BUNDLES, $activateContext);
@@ -97,18 +112,25 @@ class PickwareDocumentBundle extends Bundle
     {
         parent::build($containerBuilder);
 
-        $loader = new XmlFileLoader($containerBuilder, new FileLocator(__DIR__));
-        $loader->load('Controller/DependencyInjection/controller.xml');
-        $loader->load('Document/DependencyInjection/model.xml');
-        $loader->load('Document/DependencyInjection/model-subscriber.xml');
-        $loader->load('Document/DependencyInjection/service.xml');
-        $loader->load('Document/DependencyInjection/subscriber.xml');
-        $loader->load('Installation/DependencyInjection/service.xml');
-        $loader->load('Renderer/DependencyInjection/service.xml');
+        // Bundles that own a document type of their own register their preview source by implementing the interface.
+        $containerBuilder->registerForAutoconfiguration(DocumentPreviewSource::class)
+            ->addTag(DocumentPreviewSource::SERVICE_TAG);
+
+        // The same for the settings a preview of their document type needs but has no dialog to ask for.
+        $containerBuilder->registerForAutoconfiguration(ExampleDocumentConfigSource::class)
+            ->addTag(ExampleDocumentConfigSource::SERVICE_TAG);
+
+        $containerBuilder->registerForAutoconfiguration(FlowMailAttachmentSource::class)
+            ->addTag(FlowMailAttachmentSource::SERVICE_TAG);
+
+        $containerBuilder->registerForAutoconfiguration(DocumentRetentionPolicyProvider::class)
+            ->addTag(DocumentRetentionPolicyProvider::SERVICE_TAG);
 
         // Register test services. Should never be loaded in production.
         if (in_array(ShopwareIntegrationTestPlugin::class, $containerBuilder->getParameter('kernel.bundles'), true)) {
+            $loader = new XmlFileLoader($containerBuilder, new FileLocator(__DIR__));
             $loader->load('../test/TestEntityCreation/DependencyInjection/service.xml');
+            $loader->load('../test/DummyDocumentType/DependencyInjection/service.xml');
         }
     }
 

@@ -1,0 +1,269 @@
+{
+    "apiVersion": "2026-06-unstable",
+    "topics": [
+        {
+            "name": "fulfillment-order/cancelled",
+            "subjectType": "FulfillmentOrder",
+            "requiredScopes": [
+                "fulfillment_orders:read"
+            ],
+            "description": "Fires when a fulfillment order is cancelled."
+        },
+        {
+            "name": "fulfillment-order/fulfilled",
+            "subjectType": "FulfillmentOrder",
+            "requiredScopes": [
+                "fulfillment_orders:read"
+            ],
+            "description": "Fires when the last open quantity of a fulfillment order is fulfilled. The same shipment also fires `order/partially-shipped` or `order/completely-shipped`, see [Order or fulfillment order topics](https://pickware.dev/docs/webhooks#order-or-fulfillment-order-topics)."
+        },
+        {
+            "name": "fulfillment-order/hold-released",
+            "subjectType": "FulfillmentOrder",
+            "requiredScopes": [
+                "fulfillment_orders:read"
+            ],
+            "description": "Fires when the hold on a fulfillment order is released, so it can be fulfilled again."
+        },
+        {
+            "name": "fulfillment-order/partially-fulfilled",
+            "subjectType": "FulfillmentOrder",
+            "requiredScopes": [
+                "fulfillment_orders:read"
+            ],
+            "description": "Fires for each fulfillment that leaves quantities of the fulfillment order open. The same shipment also fires `order/partially-shipped`, see [Order or fulfillment order topics](https://pickware.dev/docs/webhooks#order-or-fulfillment-order-topics)."
+        },
+        {
+            "name": "fulfillment-order/picking-started",
+            "subjectType": "FulfillmentOrder",
+            "requiredScopes": [
+                "fulfillment_orders:read"
+            ],
+            "description": "Fires when picking of the fulfillment order starts in the Pickware WMS app, once for every fulfillment order picked together in the same picking process. Pausing, resuming or taking over the picking does not fire again."
+        },
+        {
+            "name": "fulfillment-order/placed-on-hold",
+            "subjectType": "FulfillmentOrder",
+            "requiredScopes": [
+                "fulfillment_orders:read"
+            ],
+            "description": "Fires when a fulfillment order is put on hold, in Pickware or in Shopify."
+        },
+        {
+            "name": "goods-receipt/approved",
+            "subjectType": "GoodsReceipt",
+            "requiredScopes": [
+                "goods_receipts:read"
+            ],
+            "description": "Fires when a goods receipt is approved and its quantities are booked into the goods receipt stock location."
+        },
+        {
+            "name": "goods-receipt/captured",
+            "subjectType": "GoodsReceipt",
+            "requiredScopes": [
+                "goods_receipts:read"
+            ],
+            "description": "Fires when a goods receipt is captured, i.e. it reaches the state `created`. Drafts do not fire."
+        },
+        {
+            "name": "goods-receipt/completed",
+            "subjectType": "GoodsReceipt",
+            "requiredScopes": [
+                "goods_receipts:read"
+            ],
+            "description": "Fires when a goods receipt is completed and its quantities are booked into stock."
+        },
+        {
+            "name": "goods-receipt/in-progress",
+            "subjectType": "GoodsReceipt",
+            "requiredScopes": [
+                "goods_receipts:read"
+            ],
+            "description": "Fires when stocking of a goods receipt starts. A goods receipt can also be completed without passing this state."
+        },
+        {
+            "name": "order/completely-shipped",
+            "subjectType": "Order",
+            "requiredScopes": [
+                "orders:read"
+            ],
+            "description": "Fires when a shipment closes the last open quantity of the order. The same shipment also fires `fulfillment-order/fulfilled`, see [Order or fulfillment order topics](https://pickware.dev/docs/webhooks#order-or-fulfillment-order-topics)."
+        },
+        {
+            "name": "order/partially-shipped",
+            "subjectType": "Order",
+            "requiredScopes": [
+                "orders:read"
+            ],
+            "description": "Fires when a shipment leaves quantities of the order open. The same shipment also fires `fulfillment-order/partially-fulfilled` or `fulfillment-order/fulfilled`, see [Order or fulfillment order topics](https://pickware.dev/docs/webhooks#order-or-fulfillment-order-topics)."
+        },
+        {
+            "name": "order/placed",
+            "subjectType": "Order",
+            "requiredScopes": [
+                "orders:read"
+            ],
+            "description": "Fires when an order is placed: at checkout in the storefront or the Store API, in the Administration, at the Pickware POS, through `placeOrder`, or when a new order placed within the last two weeks arrives from Shopify. Orders created through `importOrder` or written directly through the Shopware Admin API do not fire it."
+        },
+        {
+            "name": "product/back-in-available-stock",
+            "subjectType": "Product",
+            "requiredScopes": [
+                "products:read"
+            ],
+            "description": "Fires when the available stock of a product — what customers can buy — rises from zero or below to positive, including when reservations are released without a receipt. Stock that arrives while open orders still claim all of it does not fire this event. The separate `product/back-in-stock` event requires physical stock to rise from zero or below to positive; an increase in already-positive physical stock does not fire it. A product that runs out and is restocked again fires again."
+        },
+        {
+            "name": "product/back-in-stock",
+            "subjectType": "Product",
+            "requiredScopes": [
+                "products:read"
+            ],
+            "description": "Fires when the physical stock of a product — the units actually counted in the warehouses — rises from zero to positive, including when a product receives its first stock. A product that runs out and is restocked again fires again. Stock that customers can buy again is `product/back-in-available-stock` instead."
+        },
+        {
+            "name": "product/out-of-available-stock",
+            "subjectType": "Product",
+            "requiredScopes": [
+                "products:read"
+            ],
+            "description": "Fires when the available stock of a product — what customers can still buy — drops from positive to zero or below. A product whose warehouses are empty fires `product/out-of-stock` as well. A product that is restocked and runs out again fires again."
+        },
+        {
+            "name": "product/out-of-stock",
+            "subjectType": "Product",
+            "requiredScopes": [
+                "products:read"
+            ],
+            "description": "Fires when the physical stock of a product — the units actually counted in the warehouses — drops from positive to zero. A product that is restocked and runs out again fires again. Stock that is still in the warehouse but no longer sellable is `product/out-of-available-stock` instead."
+        },
+        {
+            "name": "return-order/announced",
+            "subjectType": "ReturnOrder",
+            "requiredScopes": [
+                "return_orders:read"
+            ],
+            "description": "Fires when a requested Return is approved and the shop now expects the goods."
+        },
+        {
+            "name": "return-order/cancelled",
+            "subjectType": "ReturnOrder",
+            "requiredScopes": [
+                "return_orders:read"
+            ],
+            "description": "Fires when a Return is cancelled, regardless of its previous state."
+        },
+        {
+            "name": "return-order/completed",
+            "subjectType": "ReturnOrder",
+            "requiredScopes": [
+                "return_orders:read"
+            ],
+            "description": "Fires when a Return is completed. A Return is always completed as a whole. A completed Return that is reopened and completed again fires again."
+        },
+        {
+            "name": "return-order/declined",
+            "subjectType": "ReturnOrder",
+            "requiredScopes": [
+                "return_orders:read"
+            ],
+            "description": "Fires when a requested Return is declined. Only requested Returns can be declined."
+        },
+        {
+            "name": "return-order/partially-received",
+            "subjectType": "ReturnOrder",
+            "requiredScopes": [
+                "return_orders:read"
+            ],
+            "description": "Fires when a Return reaches the state partially received because some, but not all, of the announced goods have arrived. A Return that is reopened from completed does not fire."
+        },
+        {
+            "name": "return-order/received",
+            "subjectType": "ReturnOrder",
+            "requiredScopes": [
+                "return_orders:read"
+            ],
+            "description": "Fires when a Return reaches the state received because all announced goods have arrived, whether with one goods receipt or with the last of several. A Return that is reopened from completed does not fire."
+        },
+        {
+            "name": "return-order/requested",
+            "subjectType": "ReturnOrder",
+            "requiredScopes": [
+                "return_orders:read"
+            ],
+            "description": "Fires when a Return is requested. A Return that is created already approved fires `return-order/requested` and then `return-order/announced`."
+        },
+        {
+            "name": "supplier-order/cancelled",
+            "subjectType": "SupplierOrder",
+            "requiredScopes": [
+                "supplier_orders:read"
+            ],
+            "description": "Fires when a supplier order is cancelled."
+        },
+        {
+            "name": "supplier-order/completed",
+            "subjectType": "SupplierOrder",
+            "requiredScopes": [
+                "supplier_orders:read"
+            ],
+            "description": "Fires when a supplier order is completed. Open quantities are cancelled at that point."
+        },
+        {
+            "name": "supplier-order/confirmed",
+            "subjectType": "SupplierOrder",
+            "requiredScopes": [
+                "supplier_orders:read"
+            ],
+            "description": "Fires when a supplier order reaches the state confirmed."
+        },
+        {
+            "name": "supplier-order/created",
+            "subjectType": "SupplierOrder",
+            "requiredScopes": [
+                "supplier_orders:read"
+            ],
+            "description": "Fires when a supplier order is created."
+        },
+        {
+            "name": "supplier-order/delivered",
+            "subjectType": "SupplierOrder",
+            "requiredScopes": [
+                "supplier_orders:read"
+            ],
+            "description": "Fires when a supplier order reaches the state delivered."
+        },
+        {
+            "name": "supplier-order/expected-delivery-date-changed",
+            "subjectType": "SupplierOrder",
+            "requiredScopes": [
+                "supplier_orders:read"
+            ],
+            "description": "Fires when the expected delivery date of a supplier order or of one of its line items changes, including when it is set automatically on confirmation."
+        },
+        {
+            "name": "supplier-order/line-items-changed",
+            "subjectType": "SupplierOrder",
+            "requiredScopes": [
+                "supplier_orders:read"
+            ],
+            "description": "Fires when the ordered content of a supplier order changes: a line item is added or removed, or the ordered quantity or price of a line item changes."
+        },
+        {
+            "name": "supplier-order/partially-delivered",
+            "subjectType": "SupplierOrder",
+            "requiredScopes": [
+                "supplier_orders:read"
+            ],
+            "description": "Fires when a supplier order reaches the state partially delivered."
+        },
+        {
+            "name": "supplier-order/sent-to-supplier",
+            "subjectType": "SupplierOrder",
+            "requiredScopes": [
+                "supplier_orders:read"
+            ],
+            "description": "Fires when a supplier order reaches the state sent to supplier."
+        }
+    ]
+}

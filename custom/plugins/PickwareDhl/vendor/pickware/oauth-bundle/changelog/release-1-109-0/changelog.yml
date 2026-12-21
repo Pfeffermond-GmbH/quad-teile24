@@ -1,0 +1,17 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.109.0
+released-at: '2026-11-17'
+entries:
+  - id: fc8df6c6bbc346ada80d352f9502b0ce
+    version_upgrade: minor
+    title:
+      de: Audit-Log
+      en: Audit log
+    message:
+      de: Unter Einstellungen > Erweiterungen > Audit-Log ist nachvollziehbar, welche Datensätze eine KI über den Pickware AI Chat, einen Agenten oder eine verbundene KI-Anwendung geändert hat und in wessen Namen.
+      en: Settings > Extensions > Audit log shows which records an AI changed through the Pickware AI Chat, an agent or a connected AI application, and on whose behalf.
+    modules:
+      - pickware-ai
+    prod-feature-flags:
+      - pickware-audit-log.prod.audit-log

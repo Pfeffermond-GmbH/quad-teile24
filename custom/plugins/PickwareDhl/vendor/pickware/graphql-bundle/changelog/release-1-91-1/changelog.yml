@@ -1,0 +1,19 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.91.1
+released-at: '2026-11-18'
+entries:
+  - id: 83163495bffc43e4a8ba24ce0f04d78f
+    version_upgrade: patch
+    message:
+      de: Fehlermeldungen beim Erstellen eines Dokuments in der Bestellung erscheinen in der Sprache der Administration.
+      en: Error messages when creating a document on an order appear in the language of the Administration.
+    modules:
+      - documents
+  - id: f19f2717867242f4b36a5cc055af8398
+    version_upgrade: patch
+    message:
+      de: Bei der Installation per Composer in Shopware 6.7.15.1 wird die aktuelle Version des Plugins installiert statt einer veralteten.
+      en: Installing via Composer in Shopware 6.7.15.1 installs the current version of the plugin instead of an outdated one.
+    modules:
+      - general

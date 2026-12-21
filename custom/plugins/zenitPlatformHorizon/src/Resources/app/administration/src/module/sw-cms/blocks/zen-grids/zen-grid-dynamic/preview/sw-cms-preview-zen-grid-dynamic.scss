@@ -1,0 +1,37 @@
+@import "~scss/variables";
+
+.sw-cms-preview-zen-grid-dynamic {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    padding: 15px;
+
+    &__row {
+        display: grid;
+        gap: 8px;
+
+        &.is--2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        &.is--3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &__column {
+        height: 28px;
+        border: 1px dashed $color-gray-300;
+        border-radius: 3px;
+        background: $color-gray-100;
+    }
+
+    &__hint {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 12px;
+        color: $color-gray-600;
+    }
+}

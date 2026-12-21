@@ -1,0 +1,44 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.233.0
+released-at: '2026-11-18'
+entries:
+  - id: fc8df6c6bbc346ada80d352f9502b0ce
+    version_upgrade: minor
+    title:
+      de: Audit-Log
+      en: Audit log
+    message:
+      de: Unter Einstellungen > Erweiterungen > Audit-Log ist nachvollziehbar, welche Datensätze eine KI über den Pickware AI Chat, einen Agenten oder eine verbundene KI-Anwendung geändert hat und in wessen Namen.
+      en: Settings > Extensions > Audit log shows which records an AI changed through the Pickware AI Chat, an agent or a connected AI application, and on whose behalf.
+    modules:
+      - pickware-ai
+    prod-feature-flags:
+      - pickware-audit-log.prod.audit-log
+  - id: 1ed50cbea42c43f189460faf54775b1f
+    version_upgrade: minor
+    title:
+      de: Retourenetiketten als E-Mail-Anhang im Flow
+      en: Return labels as flow email attachments
+    message:
+      de: In der Flow-Aktion „E-Mail verschicken“ lassen sich unter „Anhänge“ auch die Retourenetiketten und Retouren-QR-Codes der Bestellung auswählen und mit den E-Mail-Templates für Retourenetiketten versenden. Auf Wunsch wird die E-Mail nur versendet, wenn die Bestellung ein Retourenetikett oder einen Retouren-QR-Code hat.
+      en: In the "Send email" flow action, the return labels and return QR codes of the order can also be selected under "Attachments" and sent with the return label email templates. Optionally, the email is only sent if the order has a return label or return QR code.
+    modules:
+      - shipping-labels
+      - returns
+      - email
+      - flow-builder
+  - id: 83163495bffc43e4a8ba24ce0f04d78f
+    version_upgrade: patch
+    message:
+      de: Fehlermeldungen beim Erstellen eines Dokuments in der Bestellung erscheinen in der Sprache der Administration.
+      en: Error messages when creating a document on an order appear in the language of the Administration.
+    modules:
+      - documents
+  - id: a3609cd8ea1c4305b217e98a92e38529
+    version_upgrade: patch
+    message:
+      de: Versandetiketten für Lieferadressen auf den Kanarischen Inseln (Ländercode IC) können jetzt erstellt werden.
+      en: Shipping labels can now be created for delivery addresses on the Canary Islands (country code IC).
+    modules:
+      - shipping-labels

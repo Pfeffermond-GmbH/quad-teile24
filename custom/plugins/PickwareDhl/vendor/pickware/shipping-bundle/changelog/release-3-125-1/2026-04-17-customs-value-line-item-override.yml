@@ -1,0 +1,10 @@
+id: d37b9ea1adb649ad962e51ed4c97e5d6
+version_upgrade: patch
+message:
+  de: Überschreibungen des Einzelzollwerts einer Position werden jetzt korrekt übernommen, wenn ein Versandetikett in der Administration für eine Bestellung erstellt wird.
+  en: Overrides of the individual customs value of a line item are now correctly applied when creating a shipping label for an order in the administration.
+modules:
+  - shipping-labels
+  - customs
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/12826

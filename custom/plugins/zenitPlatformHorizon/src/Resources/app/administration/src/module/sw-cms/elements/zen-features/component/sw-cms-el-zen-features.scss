@@ -5,7 +5,7 @@
 
     .sw-cms-el-zen-features__wrapper {
         display: grid;
-        color: #b3bfcc;
+        color: var(--color-text-tertiary-default, #b3bfcc);
 
         .is--mobile & {
             grid-auto-flow: row;
@@ -40,14 +40,14 @@
             align-items: center;
             justify-content: center;
             margin-right: 10px;
-            color: #b3bfcc;
+            color: var(--color-text-tertiary-default, #b3bfcc);
         }
 
         .sw-cms-el-zen-features__text {
             &:empty {
                 height: 25px;
                 border-radius: 4px;
-                background-color: $color-gray-200;
+                background-color: var(--color-background-tertiary-default, $color-gray-200);
             }
         }
     }

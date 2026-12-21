@@ -1,0 +1,12 @@
+id: dcb35acd80ea401186cf123497e573b2
+version_upgrade: patch
+message:
+  de: Beim Erstellen von Rücksendeetiketten über Pickware AI oder die API wird beim Versanddienstleister nicht mehr in seltenen Fällen ein zusätzliches Etikett erstellt.
+  en: Creating return labels via Pickware AI or the API no longer occasionally creates an additional label with the carrier.
+modules:
+  - pickware-ai
+  - shipping-labels
+  - returns
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/15536
+origin: shipping-bundle 3.216.0

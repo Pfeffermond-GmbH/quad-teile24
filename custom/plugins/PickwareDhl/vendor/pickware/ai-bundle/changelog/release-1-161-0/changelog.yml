@@ -1,0 +1,15 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.161.0
+released-at: '2026-10-14'
+entries:
+  - id: c2e71c7153ce416e9baa5ab57af7cb7e
+    version_upgrade: minor
+    title:
+      de: Pickware AI merkt sich Unternehmenswissen
+      en: Pickware AI remembers company knowledge
+    message:
+      de: Pickware AI merkt sich auf Vorschlag aus dem Chat Fakten und Regeln über das Unternehmen und berücksichtigt sie in allen künftigen Chats. Das Wissen lässt sich in den Einstellungen unter „Pickware AI“ verwalten. Rollen mit der Berechtigung „Chat“ erhalten die neue Berechtigung „Wissen“, mit der sie das Wissen ändern dürfen.
+      en: Pickware AI remembers facts and rules about the company that the chat suggests, and uses them in all future chats. The knowledge can be managed in the settings under "Pickware AI". Roles with the "Chat" permission receive the new "Knowledge" permission, which allows them to change the knowledge.
+    modules:
+      - pickware-ai

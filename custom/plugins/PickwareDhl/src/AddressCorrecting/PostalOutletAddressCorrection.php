@@ -11,24 +11,22 @@ declare(strict_types=1);
 
 namespace Pickware\PickwareDhl\AddressCorrecting;
 
+use Pickware\PickwareDhl\Api\DhlPickupLocation;
 use Pickware\ShippingBundle\AddressCorrecting\AddressCorrecting;
 use Pickware\ShippingBundle\Shipment\Address;
+use Symfony\Component\DependencyInjection\Attribute\AutoconfigureTag;
 
+#[AutoconfigureTag(name: 'pickware_shipping_bundle.address_correcting')]
 class PostalOutletAddressCorrection implements AddressCorrecting
 {
     public function correctAddress(Address $address): Address
     {
-        if (
-            $address->getStreet() === 'Deutsche Post Filiale'
-            && preg_match('/^(Postnummer )?([0-9]{6,10})$/', $address->getAddressAddition(), $number)
-        ) {
-            $correctedAddress = $address->copy();
-            $correctedAddress->setStreet('Postfiliale');
-            $correctedAddress->setAddressAddition($number[2]);
-
-            return $correctedAddress;
+        if ($address->getStreet() !== 'Deutsche Post Filiale') {
+            return $address;
         }
+        $correctedAddress = $address->copy();
+        $correctedAddress->setStreet('Postfiliale');
 
-        return $address;
+        return DhlPickupLocation::isPostOffice($correctedAddress) ? $correctedAddress : $address;
     }
 }

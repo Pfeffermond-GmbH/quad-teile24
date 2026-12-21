@@ -53,6 +53,7 @@ class ShippingMethodConfigImportCommand extends Command
         $io->title('Import shipping method config');
 
         $shippingMethodName = $input->getArgument('shipping-method-name');
+        /** @var list<string> $shippingMethodIds */
         $shippingMethodIds = $this->entityManager->findIdsBy(
             ShippingMethodDefinition::class,
             ['name' => $shippingMethodName],

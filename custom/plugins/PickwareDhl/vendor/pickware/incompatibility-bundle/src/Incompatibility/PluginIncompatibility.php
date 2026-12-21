@@ -17,12 +17,15 @@ class PluginIncompatibility implements Incompatibility
      * @param string $conflictingPlugin technical name of the plugin that is incompatible with your bundle
      * @param string|null $minVersion minimum version with, since then (including), the plugin is incompatible. null, if there is no lower version limit to the plugin incompatibility
      * @param string|null $maxVersion maximum version with, up until then (including), the plugin is incompatible. null, if there is no upper version limit to the plugin incompatibility
+     * @param array<string, string>|null $translatedWarnings translated warnings for each locale. null uses the default warnings.
+     * @param string|null $administrationComponentName optional Vue component name to render the warning in the administration. null means no component-based rendering will be used and the warning will be rendered as plain text. If set, the component will be used instead of plain text.
      */
     public function __construct(
         private readonly string $conflictingPlugin,
         private readonly ?string $minVersion = null,
         private readonly ?string $maxVersion = null,
         private readonly ?array $translatedWarnings = null,
+        private readonly ?string $administrationComponentName = null,
     ) {}
 
     public function getConflictingPlugin(): string
@@ -45,6 +48,9 @@ class PluginIncompatibility implements Incompatibility
         return PluginIncompatibilityVerifier::class;
     }
 
+    /**
+     * @return array<string, string>
+     */
     public function getTranslatedWarnings(): array
     {
         return $this->translatedWarnings ?? [
@@ -57,5 +63,10 @@ class PluginIncompatibility implements Incompatibility
                 $this->conflictingPlugin,
             ),
         ];
+    }
+
+    public function getAdministrationComponentName(): ?string
+    {
+        return $this->administrationComponentName;
     }
 }

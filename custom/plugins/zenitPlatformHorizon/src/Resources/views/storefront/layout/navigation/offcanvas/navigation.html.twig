@@ -1,7 +1,7 @@
 {% sw_extends '@Storefront/storefront/layout/navigation/offcanvas/navigation.html.twig' %}
 
 {% block utilities_offcanvas_close_text %}
-    <span data-id="off-canvas-headline" class="offcanvas-title">
+    <span data-id="off-canvas-headline" class="h2 offcanvas-title">
         {{ 'general.menuLink'|trans|sw_sanitize }}
     </span>
 {% endblock %}
@@ -21,6 +21,7 @@
                     {% if theme_config('zen-service-navigation-mobile') %}
                         {% sw_include '@zenitPlatformHorizon/storefront/layout/header/actions/zen-service-menu-widget.html.twig' with {
                             position: 'navigation-offcanvas',
+                            showServiceNavigation: true,
                             isMobile: true
                         } %}
                     {% endif %}
@@ -31,11 +32,15 @@
 
     {% block zen_layout_navigation_offcanvas_navigation_language_currency %}
         <div class="navigation-offcanvas-actions-container navigation-offcanvas-language-currency">
-            <nav class="navigation-offcanvas-actions" aria-label="{{ 'header.topBarAriaLabel'|trans|striptags }}">
-                {{ sw_block('layout_navigation_offcanvas_navigation_action_language') }}
+            {# shopware-block: fe5ba0435ca9e6f508a1ec34e984e524f0305877d95bd574f3bf749435889434@v6.7.11.1 #}
+            {% block layout_navigation_offcanvas_navigation_actions %}
+                {# ... @zenit - remove .nav #}
+                <nav class="navigation-offcanvas-actions" aria-label="{{ 'header.topBarAriaLabel'|trans|striptags }}">
+                    {{ sw_block('layout_navigation_offcanvas_navigation_action_language') }}
 
-                {{ sw_block('layout_navigation_offcanvas_navigation_action_currency') }}
-            </nav>
+                    {{ sw_block('layout_navigation_offcanvas_navigation_action_currency') }}
+                </nav>
+            {% endblock %}
         </div>
     {% endblock %}
 {% endblock %}

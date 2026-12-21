@@ -14,6 +14,7 @@ namespace Pickware\DalBundle;
 use RuntimeException;
 use Shopware\Core\Framework\Api\Response\ResponseFactoryRegistry;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -39,12 +40,12 @@ class EntityResponseService
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClass
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClass
      * @param string $entityPrimaryKey Usually the ID or the technical name of the entity to respond
      * @param Request|null $request The request to create the response for. If null the current request from the Symfony
      *     RequestStack is used
-     * @param string[]|null $associations The associations to load for the entity. If null the parameter "associations"
-     *     from the current request of the Symfony RequestStack is used
+     * @param array<string, array<mixed>>|null $associations The associations to load for the entity. If null the
+     *     parameter "associations" from the current request of the Symfony RequestStack is used
      * @param string[][]|null $includes The includes to use for the entity. If null the parameter "includes" from the
      *    current request of the Symfony RequestStack is used
      */
@@ -90,12 +91,12 @@ class EntityResponseService
     }
 
     /**
-     * @param class-string<EntityDefinition> $entityDefinitionClass
+     * @param class-string<EntityDefinition<Entity>> $entityDefinitionClass
      * @param string[] $entityPrimaryKeys
      * @param Request|null $request The request to create the response for. If null the current request from the Symfony
      *     RequestStack is used
-     * @param string[]|null $associations The associations to load for the entities. If null the parameter
-     *      "associations" from the current request of the Symfony RequestStack is used
+     * @param array<string, array<mixed>>|null $associations The associations to load for the entities. If null the
+     *     parameter "associations" from the current request of the Symfony RequestStack is used
      * @param string[][]|null $includes The includes to use for the entity. If null the parameter "includes" from the
      *     current request of the Symfony RequestStack is used
      */

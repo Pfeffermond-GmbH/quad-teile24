@@ -12,6 +12,7 @@ declare(strict_types=1);
 namespace Pickware\DalBundle;
 
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\Entity;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Write\Command\WriteCommand;
 use Shopware\Core\Framework\DataAbstractionLayer\Write\Validation\PreWriteValidationEvent;
@@ -25,28 +26,19 @@ use Throwable;
 class EntityPreWriteValidationEvent
 {
     /**
-     * @var WriteCommand[]
-     */
-    private array $commands;
-
-    /**
-     * @var class-string<EntityDefinition>
-     */
-    private string $definitionClassName;
-
-    /**
      * @var Throwable[]
      */
     private array $violations = [];
 
-    private WriteContext $writeContext;
-
-    public function __construct(WriteContext $writeContext, array $commands, string $definitionClassName)
-    {
-        $this->writeContext = $writeContext;
-        $this->commands = $commands;
-        $this->definitionClassName = $definitionClassName;
-    }
+    /**
+     * @param WriteCommand[] $commands
+     * @param class-string<EntityDefinition<Entity>> $definitionClassName
+     */
+    public function __construct(
+        private readonly WriteContext $writeContext,
+        private readonly array $commands,
+        private readonly string $definitionClassName,
+    ) {}
 
     public function getContext(): Context
     {
@@ -71,6 +63,9 @@ class EntityPreWriteValidationEvent
         return $this->definitionClassName;
     }
 
+    /**
+     * @return Throwable[]
+     */
     public function getViolations(): array
     {
         return $this->violations;

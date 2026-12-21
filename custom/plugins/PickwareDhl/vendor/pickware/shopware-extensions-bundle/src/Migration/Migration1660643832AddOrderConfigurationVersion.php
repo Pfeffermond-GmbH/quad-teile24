@@ -23,30 +23,34 @@ class Migration1660643832AddOrderConfigurationVersion extends MigrationStep
 
     public function update(Connection $connection): void
     {
-        // Delete all OrderConfigurations. The indexer will create new OrderConfigurations after the update
-        $connection->executeStatement('DELETE FROM `pickware_shopware_extensions_order_configuration`;');
-
-        // Drop the old unique key on (only) `order_id` and add composite unique on `order_id` and `order_version_id`.
-        // This way we allow an OrderConfiguration per order version.
+        // The table is recreated instead of altered because altering it is neither possible on databases that
+        // enforce a primary key nor repeatable on shops where an earlier run of this migration aborted (#15577).
+        // All OrderConfigurations are discarded either way, the indexer creates them again after the update.
+        $connection->executeStatement('DROP TABLE IF EXISTS `pickware_shopware_extensions_order_configuration`;');
         $connection->executeStatement(
-            'ALTER TABLE `pickware_shopware_extensions_order_configuration`
-                DROP INDEX `pickware_sw_ext_o_configuration.uidx.order`;',
-        );
-        $connection->executeStatement(
-            'ALTER TABLE `pickware_shopware_extensions_order_configuration`
-                ADD CONSTRAINT `pickware_sw_ext_o_configuration.uidx.order` UNIQUE KEY (`order_id`, `order_version_id`);',
-        );
-
-        // Add versioning to the OrderConfiguration itself
-        $connection->executeStatement(
-            'ALTER TABLE `pickware_shopware_extensions_order_configuration`
-                ADD COLUMN `version_id` BINARY(16) NOT NULL AFTER `id`;',
-        );
-        $connection->executeStatement(
-            'ALTER TABLE `pickware_shopware_extensions_order_configuration` DROP PRIMARY KEY;',
-        );
-        $connection->executeStatement(
-            'ALTER TABLE `pickware_shopware_extensions_order_configuration` ADD PRIMARY KEY (`id`, `version_id`);',
+            'CREATE TABLE `pickware_shopware_extensions_order_configuration` (
+                `id` BINARY(16) NOT NULL,
+                `version_id` BINARY(16) NOT NULL,
+                `order_id` BINARY(16) NOT NULL,
+                `order_version_id` BINARY(16) NOT NULL,
+                `primary_order_transaction_id` BINARY(16) NULL,
+                `primary_order_transaction_version_id` BINARY(16) NULL,
+                `primary_order_delivery_id` BINARY(16) NULL,
+                `primary_order_delivery_version_id` BINARY(16) NULL,
+                `created_at` DATETIME(3) NOT NULL,
+                `updated_at` DATETIME(3) NULL,
+                PRIMARY KEY (`id`, `version_id`),
+                UNIQUE INDEX `pickware_sw_ext_o_configuration.uidx.order` (`order_id`, `order_version_id`),
+                CONSTRAINT `pickware_sw_ext_o_configuration.fk.order`
+                    FOREIGN KEY (`order_id`, `order_version_id`)
+                    REFERENCES `order` (`id`, `version_id`) ON DELETE CASCADE ON UPDATE CASCADE,
+                CONSTRAINT `pickware_sw_ext_o_configuration.fk.transaction`
+                    FOREIGN KEY (`primary_order_transaction_id`, `primary_order_transaction_version_id`)
+                    REFERENCES `order_transaction` (`id`, `version_id`) ON DELETE SET NULL ON UPDATE CASCADE,
+                CONSTRAINT `pickware_sw_ext_o_configuration.fk.delivery`
+                    FOREIGN KEY (`primary_order_delivery_id`, `primary_order_delivery_version_id`)
+                    REFERENCES `order_delivery` (`id`, `version_id`) ON DELETE SET NULL ON UPDATE CASCADE
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;',
         );
     }
 

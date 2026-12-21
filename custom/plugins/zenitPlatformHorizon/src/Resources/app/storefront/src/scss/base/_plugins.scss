@@ -17,21 +17,6 @@
     height: 100%; // needed for equal height product-box
 }
 
-// Buhl Hinsche / Module Factory - SwpAreaCalcSix
-.js-label-floating {
-    .area-calc-width-length {
-        label {
-            @if $zen-layout-forms-style == "underlined" {
-                left: calc(#{$input-padding-x} + (#{$grid-gutter-width} / 2));
-                right: calc(#{$input-padding-x} + (#{$grid-gutter-width} / 2));
-            } @else {
-                left: calc(#{$input-padding-x} + (#{$grid-gutter-width} / 2) + 1px);
-                right: calc(#{$input-padding-x} + (#{$grid-gutter-width} / 2) + 1px);
-            }
-        }
-    }
-}
-
 // LoyxxSW6ConversionCheckout / Conversion Checkout for Shopware 6
 .show-conversion-checkout {
     // @deprecated tag:v6.8.0 - Body class `is-act-*` will be removed, use active route class `is-active-route-frontend-*` instead.
@@ -105,5 +90,95 @@
 .modal-open {
     [id*="trustbadge-container"] {
         display: none;
+    }
+}
+
+// digitvision - compatibility for Product bundle and Product configurator
+.is-ctl-product .dvsn-bundle .products {
+    // plus of a box that is not visible
+    .product-slider-item:not(.tns-slide-active:has(+ .tns-slide-active)) .plus-icon {
+        visibility: hidden;
+    }
+
+    .product-box.card {
+        // the plus icon sits outside of the card
+        overflow: visible;
+
+        .product-selection {
+            z-index: $stretched-link-z-index + 1;
+        }
+
+        // the plugin relies on the padding of the card, here the wrapper is the box
+        .product-image-wrapper {
+            box-sizing: content-box;
+            padding: $spacer;
+        }
+
+        .card-body {
+            padding: 0;
+        }
+    }
+}
+
+// no quantity input, so the label is shown
+.offcanvas-cart .line-item-dvsn-bundle-product,
+.offcanvas-cart .line-item-dvsn-set-configurator-child {
+    .line-item-quantity,
+    .line-item-total-price {
+        @include make-col(12);
+    }
+
+    .line-item-quantity-select-wrapper {
+        @include make-col(5);
+    }
+
+    .line-item-quantity-label {
+        display: block;
+    }
+}
+
+// the slider has a border, so padding instead of negative margin (like .has-border)
+.dvsn-set-configurator div.stream.is--template-slider div.product-slider.has-nav {
+    margin: 0;
+    padding: px($zen-product-listing-card-padding);
+
+    @include media-breakpoint-down(md) {
+        padding: px($zen-product-listing-card-padding-mobile);
+    }
+
+    // the plugin sets position, background and opacity of the arrows
+    div.base-slider-controls {
+        .product-slider-controls-prev,
+        .product-slider-controls-next {
+            background: $zen-product-slider-controls-bg;
+
+            &:not([disabled]) {
+                opacity: 1;
+            }
+
+            &:hover {
+                background: $zen-product-slider-controls-hover-bg;
+            }
+        }
+
+        .product-slider-controls-prev {
+            left: max(.25rem, .25rem + calc(#{$cms-element-product-listing-gutter-width} - (var(--#{$zen-prefix}block-container-padding-left, #{$zen-grid-gutter-single-width}) * .5)));
+        }
+
+        .product-slider-controls-next {
+            right: max(.25rem, .25rem + calc(#{$cms-element-product-listing-gutter-width} - (var(--#{$zen-prefix}block-container-padding-right, #{$zen-grid-gutter-single-width}) * .5)));
+        }
+    }
+}
+
+// keep the sticky buy form below the sticky header
+@include media-breakpoint-up(xxl) {
+    .js-header-sticky ~ .content-main form.buy-widget.is--sticky {
+        @include transition();
+        top: calc(var(--#{$zen-prefix}sticky-header-height) + var(--#{$zen-prefix}sticky-offset));
+    }
+
+    .js-header-sticky-hide.js-header-sticky-down ~ .content-main form.buy-widget.is--sticky {
+        top: 0;
     }
 }

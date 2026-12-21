@@ -1,0 +1,12 @@
+id: b6fd665de513413c8d08f554e1e259b2
+version_upgrade: patch
+message:
+  de: Bei aktivierter Einstellung „Konfigurierter Zollwert statt Preis der Bestellposition priorisieren“ werden hinterlegte Zollwerte von Stücklistenbestandteilen auf Exportdokumenten nicht mehr durch anteilige Stücklistenpreise ersetzt.
+  en: With "Use customs value instead of item price" enabled, configured customs values of product set components are no longer replaced by allocated set prices on export documents.
+modules:
+  - shipping-labels
+  - customs
+  - product-set
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/17733
+origin: shipping-bundle 3.224.0

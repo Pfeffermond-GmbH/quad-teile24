@@ -1,3 +1,9 @@
+.basic-captcha-content-code {
+    display: flex;
+    justify-content: initial;
+    gap: $spacer-sm;
+}
+
 .basic-captcha-content-refresh-icon {
     @include button-variant($light, $light);
 

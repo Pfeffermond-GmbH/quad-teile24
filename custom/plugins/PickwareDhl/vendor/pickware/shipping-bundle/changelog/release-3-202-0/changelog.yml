@@ -1,0 +1,32 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.202.0
+released-at: '2026-09-25'
+entries:
+  - id: efbf3565319e448c9ebf54dd0a4d5d32
+    version_upgrade: minor
+    title:
+      de: Unterhaltungsverlauf für Pickware AI
+      en: Conversation history for Pickware AI
+    message:
+      de: Es ist jetzt möglich, frühere Unterhaltungen mit Pickware AI über den Verlauf in der Seitenleiste erneut zu öffnen oder zu löschen. Unterhaltungen werden bis zu 90 Tage gespeichert.
+      en: It is now possible to reopen or delete earlier Pickware AI conversations from the history in the sidebar. Conversations are stored for up to 90 days.
+    modules:
+      - pickware-ai
+  - id: fd84317dce5f49b8a7f4dbc52827a9e4
+    version_upgrade: minor
+    title:
+      de: Pickware AI Chats bleiben beim Neuladen erhalten
+      en: Pickware AI chats survive a reload
+    message:
+      de: Geöffnete Chats mit Pickware AI bleiben jetzt nach einem Neuladen der Administration erhalten.
+      en: Open Pickware AI chats now survive a reload of the administration.
+    modules:
+      - pickware-ai
+  - id: f4b80e0d387e448dbc85fb4e1a9c14fa
+    version_upgrade: patch
+    message:
+      de: Lange Antworten von Pickware AI, etwa Tabellen mit vielen Zeilen, werden während der Ausgabe nicht mehr zunehmend langsamer angezeigt.
+      en: Long Pickware AI answers, such as tables with many rows, no longer appear increasingly slowly while they are written.
+    modules:
+      - pickware-ai

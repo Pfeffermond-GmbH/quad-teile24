@@ -1,0 +1,10 @@
+id: cf89213ae62445b1b0b3486166950bdc
+version_upgrade: patch
+message:
+  de: Die Eingabegruppen Wunschtag, Wunschort, Wunschnachbar und Keine Nachbarschaftszustellung im DHL-Wunschpaket-Formular folgen jetzt der Shopware-Formularstruktur. Bestehende Theme-Anpassungen oder Styles für dieses Formular können dadurch anders greifen.
+  en: The preferred day, preferred location, preferred neighbour, and no neighbour delivery input groups in the DHL preferred delivery form now follow the Shopware form structure. Existing theme customizations or styles for this form may therefore apply differently.
+modules:
+  - shipping-labels
+  - dhl
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/13580

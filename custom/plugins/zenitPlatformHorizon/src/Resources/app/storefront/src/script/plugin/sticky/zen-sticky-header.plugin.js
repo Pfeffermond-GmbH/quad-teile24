@@ -20,6 +20,11 @@ export default class ZenStickyHeaderPlugin extends window.PluginBaseClass {
         scrollDebounceTime: 50,
 
         /**
+         * minimum scroll distance in px from the last turning point to switch direction
+         */
+        scrollTolerance: 10,
+
+        /**
          * sticky class, which is used bei shopware core
          */
         swStickyClass: 'fixed-top',
@@ -64,12 +69,16 @@ export default class ZenStickyHeaderPlugin extends window.PluginBaseClass {
     init() {
         const opts = this.options;
 
+        this.el.classList.add(opts.swStickyClass);
         this._scrollParent = window;
         this._currentPosition = this._calculateScrollPosition();
-        this._allowedViewports = opts.viewports;
-        this.el.classList.add(opts.swStickyClass);
+        this._turnPosition = this._currentPosition;
+        this._direction = null;
         this._headerInnerRect = this.el.children[0].getBoundingClientRect();
         this._scrollUpOffset = this._headerInnerRect.top + window.scrollY;
+
+        // convert the string to array
+        this._allowedViewports = Array.isArray(opts.viewports) ? opts.viewports : JSON.parse(opts.viewports || "[]");
 
         // early exit
         if (!this._allowedViewports) return;
@@ -97,6 +106,7 @@ export default class ZenStickyHeaderPlugin extends window.PluginBaseClass {
         if (this._isInAllowedViewports() === false) {
             this.destroy();
         } else {
+            this.el.classList.add(this.options.swStickyClass);
             this._scrollParent.addEventListener('scroll', this.scrollListener);
         }
     }
@@ -104,25 +114,24 @@ export default class ZenStickyHeaderPlugin extends window.PluginBaseClass {
     _onScroll() {
         const opts = this.options;
         const newPosition = this._calculateScrollPosition();
+        const maxPosition = document.documentElement.scrollHeight - window.innerHeight;
+
+        // ignore overscroll bounce
+        if (newPosition < 0 || newPosition > maxPosition) return;
 
         // need to calc the heights and offset in scroll because after initial loading, the header height could differ because of collapse top bar
         this._headerInnerRect = this.el.children[0].getBoundingClientRect();
         this._headerHeight = this._headerInnerRect.height;
         this._scrollDownOffset = opts.scrollOffset ? parseInt(opts.scrollOffset, 10) : this._headerHeight + this._headerInnerRect.top + window.scrollY;
 
-        if (newPosition < this._currentPosition) {
-            // on scrolling up
-            this._onScrollUp();
-
-            if (newPosition <= this._scrollUpOffset) {
-                this._unstick();
-            }
-        } else if (newPosition > this._currentPosition) {
-            // on scrolling down
-            this._onScrollDown();
+        if (newPosition < this._currentPosition && newPosition <= this._scrollUpOffset) {
+            this._unstick();
+            this._turnPosition = newPosition;
+        } else {
+            this._updateDirection(newPosition);
         }
 
-        if (newPosition > this._scrollDownOffset) {
+        if (newPosition > this._scrollDownOffset && newPosition > this._scrollUpOffset) {
             this._stick();
         }
 
@@ -143,8 +152,37 @@ export default class ZenStickyHeaderPlugin extends window.PluginBaseClass {
         return (window.pageYOffset || doc.scrollTop) - (doc.clientTop || 0);
     }
 
+    /**
+     * Switches the direction only after scrollTolerance px from the last turning point,
+     * so small counter-movements (e.g. on releasing a touch scroll) are ignored
+     *
+     * @param {number} newPosition
+     * @private
+     */
+    _updateDirection(newPosition) {
+        const distance = newPosition - this._turnPosition;
+
+        // still moving in the current direction, so the turning point moves along
+        if ((this._direction === 'up' && distance < 0) || (this._direction === 'down' && distance > 0)) {
+            this._turnPosition = newPosition;
+            return;
+        }
+
+        if (Math.abs(distance) < this.options.scrollTolerance) return;
+
+        this._turnPosition = newPosition;
+
+        if (distance < 0) {
+            this._onScrollUp();
+        } else {
+            this._onScrollDown();
+        }
+    }
+
     _onScrollUp() {
         const opts = this.options;
+
+        this._direction = 'up';
 
         this.el.classList.remove(opts.stickyDownClass);
         this.el.classList.add(opts.stickyUpClass);
@@ -158,6 +196,8 @@ export default class ZenStickyHeaderPlugin extends window.PluginBaseClass {
 
     _onScrollDown() {
         const opts = this.options;
+
+        this._direction = 'down';
 
         this.el.classList.remove(opts.stickyUpClass);
         this.el.classList.add(opts.stickyDownClass);
@@ -186,6 +226,12 @@ export default class ZenStickyHeaderPlugin extends window.PluginBaseClass {
             }
         }
 
+        // the direction may still be unset within the scroll tolerance
+        if (this._direction === null) {
+            this._turnPosition = newPosition;
+            this._onScrollDown();
+        }
+
         this.$emitter.publish('stick');
     }
 
@@ -200,6 +246,8 @@ export default class ZenStickyHeaderPlugin extends window.PluginBaseClass {
         this.el.classList.remove(opts.stickyClass);
         this.el.classList.remove(opts.stickyUpClass);
         this.el.classList.remove(opts.stickyHideClass);
+        this.el.classList.remove(opts.stickyInitialHiddenClass);
+        this._direction = null;
 
         //set timeout to make transition work to prevent header jumping
         let headerInner = this.el.querySelector('.header-inner');

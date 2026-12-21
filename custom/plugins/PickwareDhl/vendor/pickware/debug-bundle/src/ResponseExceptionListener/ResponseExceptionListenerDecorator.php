@@ -27,6 +27,16 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
 use Throwable;
 
+/**
+ * @phpstan-type StackTraceFrame array{
+ *     file?: string,
+ *     line?: int,
+ *     function: string,
+ *     class?: string,
+ *     type?: string,
+ *     args?: array<mixed>,
+ * }
+ */
 class ResponseExceptionListenerDecorator implements EventSubscriberInterface
 {
     private const PICKWARE_APP_USER_AGENT_DETECTION_SUBSTRINGS = [
@@ -46,7 +56,7 @@ class ResponseExceptionListenerDecorator implements EventSubscriberInterface
     public function __construct(
         $decoratedService,
         private readonly LoggerInterface $errorLogger,
-        private readonly JwtValidator $jwtValidator,
+        private readonly DebugHeaderValidator $debugHeaderValidator,
         private readonly HttpSanitizing $httpSanitizing,
     ) {
         $this->decoratedService = $decoratedService;
@@ -77,8 +87,9 @@ class ResponseExceptionListenerDecorator implements EventSubscriberInterface
             return;
         }
 
-        if ($this->shouldAddTraceToResponse($event->getRequest(), $event->getResponse())) {
-            $event->setResponse($this->addTraceToResponse($event->getResponse(), $event->getThrowable()));
+        $response = $event->getResponse();
+        if ($this->shouldAddTraceToResponse($event->getRequest(), $response) && $response instanceof JsonResponse) {
+            $event->setResponse($this->addTraceToResponse($response, $event->getThrowable()));
         }
 
         $psrRequest = $this->psrHttpFactory->createRequest($event->getRequest());
@@ -101,7 +112,7 @@ class ResponseExceptionListenerDecorator implements EventSubscriberInterface
 
     private function shouldAddTraceToResponse(Request $request, ?Response $response): bool
     {
-        if (!$this->containsValidDebugHeader($request)) {
+        if (!$this->debugHeaderValidator->isDebugRequestedByAdmin($request)) {
             return false;
         }
 
@@ -120,14 +131,7 @@ class ResponseExceptionListenerDecorator implements EventSubscriberInterface
         return true;
     }
 
-    private function containsValidDebugHeader(Request $request): bool
-    {
-        $debugHeader = $request->headers->get('X-Pickware-Show-Trace');
-
-        return $debugHeader && $this->jwtValidator->isJwtTokenValid($debugHeader);
-    }
-
-    private function addTraceToResponse(Response $response, Throwable $throwable): Response
+    private function addTraceToResponse(JsonResponse $response, Throwable $throwable): Response
     {
         $content = Json::decodeToArray($response->getContent());
         $content['trace'] = $this->removeArgsFromStackTrace($throwable->getTrace());
@@ -139,7 +143,7 @@ class ResponseExceptionListenerDecorator implements EventSubscriberInterface
 
     private function shouldLogTrace(Request $request): bool
     {
-        if ($this->containsValidDebugHeader($request)) {
+        if ($this->debugHeaderValidator->isDebugRequestedByAdmin($request)) {
             return true;
         }
 
@@ -157,6 +161,11 @@ class ResponseExceptionListenerDecorator implements EventSubscriberInterface
         return false;
     }
 
+    /**
+     * @param list<StackTraceFrame> $trace
+     *
+     * @return list<StackTraceFrame>
+     */
     private function removeArgsFromStackTrace(array $trace): array
     {
         // Remove args so that no credentials are logged.

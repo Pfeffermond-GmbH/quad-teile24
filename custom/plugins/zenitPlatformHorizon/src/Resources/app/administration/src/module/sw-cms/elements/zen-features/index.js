@@ -15,6 +15,12 @@ Shopware.Service('cmsService').registerCmsElement({
     configComponent: 'sw-cms-el-config-zen-features',
     previewComponent: 'sw-cms-el-preview-zen-features',
     defaultConfig: {
+        // existing elements have no count and keep the four fields they were
+        // created with, so the storefront falls back to 4 wherever the key is missing
+        count: {
+            source: 'static',
+            value: 4
+        },
         feature1Icon: {
             source: 'static',
             value: 'checkmark'
@@ -44,6 +50,70 @@ Shopware.Service('cmsService').registerCmsElement({
             value: 'checkmark'
         },
         feature4: {
+            source: 'static',
+            value: ''
+        },
+        feature5Icon: {
+            source: 'static',
+            value: 'checkmark'
+        },
+        feature5: {
+            source: 'static',
+            value: ''
+        },
+        feature6Icon: {
+            source: 'static',
+            value: 'checkmark'
+        },
+        feature6: {
+            source: 'static',
+            value: ''
+        },
+        feature7Icon: {
+            source: 'static',
+            value: 'checkmark'
+        },
+        feature7: {
+            source: 'static',
+            value: ''
+        },
+        feature8Icon: {
+            source: 'static',
+            value: 'checkmark'
+        },
+        feature8: {
+            source: 'static',
+            value: ''
+        },
+        feature9Icon: {
+            source: 'static',
+            value: 'checkmark'
+        },
+        feature9: {
+            source: 'static',
+            value: ''
+        },
+        feature10Icon: {
+            source: 'static',
+            value: 'checkmark'
+        },
+        feature10: {
+            source: 'static',
+            value: ''
+        },
+        feature11Icon: {
+            source: 'static',
+            value: 'checkmark'
+        },
+        feature11: {
+            source: 'static',
+            value: ''
+        },
+        feature12Icon: {
+            source: 'static',
+            value: 'checkmark'
+        },
+        feature12: {
             source: 'static',
             value: ''
         },

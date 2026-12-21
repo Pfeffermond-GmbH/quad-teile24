@@ -37,9 +37,13 @@ export default class ZenQuickviewModalPlugin extends window.PluginBaseClass {
         document.body.classList.add(opts.quickviewModalClass);
 
         if (this._quickviewModalPlugin) {
-            this._quickviewModalPlugin.$emitter.subscribe('ajaxModalOpen', (event) => {
-                this._onQuickviewModalShow(event.detail);
-            });
+            this._quickviewModalPlugin.$emitter.subscribe(
+                'ajaxModalOpen.ZenQuickviewModalPlugin',
+                (event) => {
+                    this._onQuickviewModalShow(event.detail);
+                },
+                { once: true }
+            );
         }
     }
 
@@ -48,32 +52,10 @@ export default class ZenQuickviewModalPlugin extends window.PluginBaseClass {
         document.body.classList.remove(opts.quickviewModalClass);
 
         this._registerFocusControl(modal);
-
-        if (this._quickviewModalPlugin) {
-            this._quickviewModalPlugin.$emitter.unsubscribe('ajaxModalOpen', this._onQuickviewModalShow.bind(this));
-        }
-
-        // ... have to refresh the thumbnails-slider
-        const gallerySlider = modal.querySelector(opts.gallerySliderSelector);
-
-        if (!gallerySlider) return;
-
-        this._gallerySliderPlugin = window.PluginManager.getPluginInstanceFromElement(gallerySlider, "GallerySlider");
-
-        if (this._gallerySliderPlugin._thumbnailSlider && typeof this._gallerySliderPlugin._thumbnailSlider.refresh === 'function') {
-            try {
-                this._gallerySliderPlugin._thumbnailSlider.refresh();
-            } catch {
-                // don't handle
-            }
-        }
     }
 
     _registerFocusControl(modal) {
-        const focusId = this.el.getAttribute('data-zen-focus-id');
-
-        const focusStateSelector = `[${this.options.quickviewToggleFocusIdAttribute}="${focusId}"]`;
-        window.focusHandler.saveFocusState(this.options.quickviewToggleFocusStateName, focusStateSelector);
+        window.focusHandler.saveFocusState(this.options.quickviewToggleFocusStateName, this.el);
 
         modal?.addEventListener('hidden.bs.modal', this._restoreFocusAfterClose.bind(this));
         document.addEventListener('onCloseOffcanvas', this._restoreFocusAfterClose.bind(this));
@@ -81,6 +63,13 @@ export default class ZenQuickviewModalPlugin extends window.PluginBaseClass {
 
     _restoreFocusAfterClose(event) {
         event.preventDefault();
+
+        // the product id is not unique on the page, so the selector is only a fallback if the toggle was re-rendered
+        if (!this.el.isConnected) {
+            const focusId = this.el.getAttribute('data-zen-focus-id');
+            const focusStateSelector = `[${this.options.quickviewToggleFocusIdAttribute}="${focusId}"]`;
+            window.focusHandler.saveFocusState(this.options.quickviewToggleFocusStateName, focusStateSelector);
+        }
 
         window.focusHandler.resumeFocusState(this.options.quickviewToggleFocusStateName);
     }

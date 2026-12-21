@@ -30,6 +30,9 @@ class Translation implements JsonSerializable
         private readonly string $english,
     ) {}
 
+    /**
+     * @param array<string, string> $translation
+     */
     public static function fromArray(array $translation): self
     {
         return new self(
@@ -57,6 +60,20 @@ class Translation implements JsonSerializable
         };
     }
 
+    /**
+     * @return array{de: string, en: string}
+     */
+    public function toArray(): array
+    {
+        return [
+            'de' => $this->german,
+            'en' => $this->english,
+        ];
+    }
+
+    /**
+     * @return array{'de-DE': string, 'en-GB': string, de: string, en: string}
+     */
     public function jsonSerialize(): array
     {
         return [

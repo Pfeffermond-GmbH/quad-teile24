@@ -11,10 +11,14 @@ declare(strict_types=1);
 
 namespace Pickware\ApiErrorHandlingBundle\ControllerExceptionHandling;
 
+use Pickware\HttpUtils\JsonApi\ApiControllerHandlable;
+use Pickware\HttpUtils\JsonApi\JsonApiError;
 use Psr\Container\ContainerInterface;
 use Shopware\Core\Framework\Api\Controller\ApiController;
 use Shopware\Core\Framework\Api\Response\ResponseFactoryInterface;
 use Shopware\Core\Framework\Context;
+use Shopware\Core\Framework\DataAbstractionLayer\DefinitionInstanceRegistry;
+use Shopware\Core\Framework\DataAbstractionLayer\MappingEntityDefinition;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -23,8 +27,10 @@ class ApiControllerDecorator extends ApiController
 {
     private ApiController $decoratedController;
 
-    public function __construct(ApiController $decoratedController)
-    {
+    public function __construct(
+        ApiController $decoratedController,
+        private readonly DefinitionInstanceRegistry $definitionInstanceRegistry,
+    ) {
         $this->decoratedController = $decoratedController;
     }
 
@@ -71,6 +77,10 @@ class ApiControllerDecorator extends ApiController
 
     public function detail(Request $request, Context $context, ResponseFactoryInterface $responseFactory, string $entityName, string $path): Response
     {
+        if (!str_contains(trim($path, '/'), '/') && $this->isMappingEntity($entityName)) {
+            return $this->createMappingEntityReadErrorResponse($entityName);
+        }
+
         try {
             return $this->decoratedController->detail($request, $context, $responseFactory, $entityName, $path);
         } catch (ApiControllerHandlable $exception) {
@@ -89,6 +99,10 @@ class ApiControllerDecorator extends ApiController
 
     public function search(Request $request, Context $context, ResponseFactoryInterface $responseFactory, string $entityName, string $path): Response
     {
+        if (trim($path, '/') === '' && $this->isMappingEntity($entityName)) {
+            return $this->createMappingEntityReadErrorResponse($entityName);
+        }
+
         try {
             return $this->decoratedController->search($request, $context, $responseFactory, $entityName, $path);
         } catch (ApiControllerHandlable $exception) {
@@ -98,6 +112,10 @@ class ApiControllerDecorator extends ApiController
 
     public function list(Request $request, Context $context, ResponseFactoryInterface $responseFactory, string $entityName, string $path): Response
     {
+        if (trim($path, '/') === '' && $this->isMappingEntity($entityName)) {
+            return $this->createMappingEntityReadErrorResponse($entityName);
+        }
+
         try {
             return $this->decoratedController->list($request, $context, $responseFactory, $entityName, $path);
         } catch (ApiControllerHandlable $exception) {
@@ -144,5 +162,25 @@ class ApiControllerDecorator extends ApiController
         } catch (ApiControllerHandlable $exception) {
             return $exception->handleForApiController();
         }
+    }
+
+    private function isMappingEntity(string $entityName): bool
+    {
+        $entityName = str_replace('-', '_', $entityName);
+
+        return $this->definitionInstanceRegistry->has($entityName)
+            && $this->definitionInstanceRegistry->getByEntityName($entityName) instanceof MappingEntityDefinition;
+    }
+
+    private function createMappingEntityReadErrorResponse(string $entityName): Response
+    {
+        return (new JsonApiError([
+            'code' => 'FRAMEWORK__MAPPING_ENTITY_DEFINITION_CLASSES',
+            'title' => 'Mapping entity cannot be read',
+            'detail' => sprintf(
+                'The entity "%s" is a mapping entity and cannot be read via the generic Admin API. Read the entities it links via their associations instead.',
+                $entityName,
+            ),
+        ]))->toJsonApiErrorResponse(Response::HTTP_BAD_REQUEST);
     }
 }

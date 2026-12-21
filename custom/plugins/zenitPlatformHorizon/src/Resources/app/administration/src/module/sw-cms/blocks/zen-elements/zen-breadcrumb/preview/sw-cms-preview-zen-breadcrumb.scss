@@ -11,13 +11,13 @@
 
     .sw-cms-preview-zen-breadcrumb__wrapper {
         display: flex;
-        color: #b3bfcc;
+        color: var(--color-text-tertiary-default, #b3bfcc);
         margin: 16px 0 0 0;
 
         .sw-cms-preview-zen-breadcrumb__element {
             height: 0.6em;
             border-radius: 4px;
-            background-color: $color-gray-100;
+            background-color: var(--color-background-tertiary-default, $color-gray-100);
             width: 75px;
             margin: 0 5px
         }

@@ -1,0 +1,175 @@
+@import "../zen-variables";
+
+.zen-preview-tile {
+    display: block;
+    position: relative;
+    container-type: size;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid $zen-border;
+    border-radius: 16px;
+    background: $zen-bg-subtle;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        border-color: $zen-brand;
+    }
+
+    // the check of a chosen tile
+    &__check {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: $zen-brand;
+        color: #fff;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        transform: scale(0.6);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        pointer-events: none;
+    }
+
+    &.is-selected {
+        border-color: $zen-brand;
+        box-shadow: 0 0 0 1px $zen-brand;
+
+        .zen-preview-tile__check {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    // sits in a frame that brings its own border, radius and shadow
+    &.is-bare {
+        height: 100%;
+        aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+        background: none;
+
+        .zen-preview-tile__check {
+            display: none;
+        }
+    }
+
+    &__scroller {
+        display: block;
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+    }
+
+    &__image {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+        min-height: 100%;
+        object-fit: cover;
+        object-position: top center;
+        transform: translate3d(0, 0, 0);
+        // the way back after the mouse left: a short wait, then a calm ease
+        transition: transform 1.2s cubic-bezier(0.45, 0, 0.25, 1) 0.2s;
+    }
+
+    &.is-scrollable:not(.is-manual):hover &__image {
+        will-change: transform;
+        transform: translate3d(0, min(0px, calc(100cqh - 100%)), 0);
+        // the way down is linear; a short wait before it starts, so just passing over a tile doesn't set it
+        // off (not when it is still scrolled, see onMouseEnter)
+        transition: transform 5s linear;
+        transition-delay: 0.25s;
+
+        @media (prefers-reduced-motion: reduce) {
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    // the visitor scrolls: the wheel moves the image, no automatic scroll
+    &.is-manual {
+        .zen-preview-tile__image {
+            position: relative;
+            transform: none;
+            transition: none;
+        }
+
+        &.is-scrollable .zen-preview-tile__scroller {
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+        }
+
+        &.is-scrollable:hover {
+            cursor: none;
+
+            .zen-preview-tile__indicator {
+                opacity: 1;
+            }
+        }
+    }
+
+    // the wheel of the indicator rolls until the visitor has scrolled
+    &.is-hinting &__wheel {
+        animation: zen-preview-tile-wheel 1.3s ease-in-out infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    // follows the pointer instead of the cursor
+    &__indicator {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin: -20px 0 0 -20px;
+        // outside the tile (which clips it) until the pointer is known
+        transform: translate(var(--zen-indicator-x, -100px), var(--zen-indicator-y, -100px));
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+    }
+}
+
+@keyframes zen-preview-tile-wheel {
+    0% {
+        opacity: 0;
+        transform: translateY(-1.5px);
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(3.5px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(3.5px);
+    }
+}

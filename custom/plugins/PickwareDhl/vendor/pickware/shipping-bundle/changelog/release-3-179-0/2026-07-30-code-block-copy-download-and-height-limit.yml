@@ -1,0 +1,13 @@
+id: 01bd01b9d7a4405d915d533e454f52ff
+version_upgrade: minor
+title:
+  de: Code-Blöcke kopieren und herunterladen
+  en: Copy and download code blocks
+message:
+  de: Code-Blöcke im Pickware AI Chat können jetzt kopiert und als Datei heruntergeladen werden. Lange Blöcke werden auf 10 Zeilen begrenzt und lassen sich vollständig aufklappen.
+  en: Code blocks in the Pickware AI chat can now be copied and downloaded as a file. Long blocks are limited to 10 lines and can be expanded to their full length.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/pickware-ai/issues/321
+origin: ai-bundle 1.123.0

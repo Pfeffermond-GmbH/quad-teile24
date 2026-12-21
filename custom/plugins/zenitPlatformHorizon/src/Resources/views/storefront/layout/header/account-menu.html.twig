@@ -1,10 +1,25 @@
 {% sw_extends '@Storefront/storefront/layout/header/account-menu.html.twig' %}
 
 {% block utilities_offcanvas_close_text %}
-    <span data-id="off-canvas-headline" class="offcanvas-title">
+    <span data-id="off-canvas-headline" class="h2 offcanvas-title">
         {{ 'account.myAccount'|trans|sw_sanitize }}
     </span>
 {% endblock %}
 
 {# shopware-block: 89040da12ba55e1a57dcd3923114a098e6333ce50d3238f47431dd9b2edb37e9@v6.6.6.1 #}
-{% block layout_header_actions_account_widget_dropdown_header %}{% endblock %}
+{% block layout_header_actions_account_widget_dropdown_header %}
+    {# ... @zenit - personal greeting with customer initials, filled by ZenAccountInfo #}
+    {% if theme_config('zen-shop-navigation-account-menu-style') == 'tiles' and context.customer and not context.customer.guest %}
+        <div class="account-menu-header account-menu-header-personal">
+            <span class="account-menu-initials" data-zen-account-info-field="initials" aria-hidden="true"></span>
+
+            <span class="account-menu-greeting">
+                <span class="account-menu-greeting-name">
+                    {{- 'account.greetings'|trans|sw_sanitize -}}
+                    <span data-zen-account-info-field="firstName"></span>
+                </span>
+                <span class="account-menu-greeting-email" data-zen-account-info-field="email"></span>
+            </span>
+        </div>
+    {% endif %}
+{% endblock %}

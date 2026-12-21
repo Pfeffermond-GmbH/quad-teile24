@@ -16,8 +16,10 @@ use Countable;
 use InvalidArgumentException;
 use IteratorAggregate;
 use JsonSerializable;
+use Pickware\PhpStandardLibrary\Collection\Sorting\Comparator;
 use RuntimeException;
 use Shopware\Core\Framework\Struct\Collection;
+use Stringable;
 use Traversable;
 
 /**
@@ -30,7 +32,7 @@ use Traversable;
 class ImmutableCollection implements ArrayAccess, IteratorAggregate, Countable, JsonSerializable
 {
     /**
-     * @var Element[]
+     * @var list<Element>
      */
     private readonly array $elements;
 
@@ -227,11 +229,22 @@ class ImmutableCollection implements ArrayAccess, IteratorAggregate, Countable, 
     }
 
     /**
-     * @return Element[]
+     * @return list<Element>
      */
     final public function asArray(): array
     {
         return $this->elements;
+    }
+
+    /**
+     * Splits this collection into chunks of the given size.
+     *
+     * @param positive-int $size length of each chunk
+     * @return self<Element>[]
+     */
+    public function chunk(int $size): array
+    {
+        return array_map(fn(array $chunk) => new self($chunk), array_chunk($this->elements, $size));
     }
 
     /**
@@ -314,29 +327,43 @@ class ImmutableCollection implements ArrayAccess, IteratorAggregate, Countable, 
     }
 
     /**
-     * Returns a new instance with all duplicates removed.
+     * Returns a new instance with all duplicates removed. Without a selector, elements are deduplicated by their
+     * PHP string representation (equivalent to array_unique with SORT_STRING). With a selector, elements are
+     * deduplicated by the value the selector derives from each element; the first occurrence is kept.
      *
-     * Works like array_unique.
-     *
-     * @param int $flags See PHP method array_unique() for a documentation
-     * @see array_unique()
+     * @param (callable(Element):array-key)|null $selector
+     * @return static<Element>
      */
-    final public function deduplicate(int $flags = SORT_STRING): static
+    final public function deduplicate(?callable $selector = null): static
     {
-        return new static(array_values(array_unique($this->elements, $flags)));
+        if ($selector === null) {
+            return new static(array_values(array_unique($this->elements, SORT_STRING)));
+        }
+
+        $uniqueElementsByIdentity = [];
+        foreach ($this->elements as $element) {
+            $identity = $selector($element);
+            $uniqueElementsByIdentity[$identity] ??= $element;
+        }
+
+        return new static(array_values($uniqueElementsByIdentity));
     }
 
     /**
-     * Returns a new instance with all elements sorted by the given callback.
+     * Returns a new instance with all elements sorted by the given comparator.
      *
-     * @param callable(Element, Element):int|null $callback
-     * @return static
+     * @param Comparator<Element>|callable(Element, Element):int|null $comparator
+     * @return static<Element>
      * @see usort()
      */
-    final public function sorted(?callable $callback = null): self
+    final public function sorted(Comparator|callable|null $comparator = null): static
     {
-        if ($callback === null) {
+        if ($comparator === null) {
             $callback = fn($lhs, $rhs) => $lhs <=> $rhs;
+        } elseif ($comparator instanceof Comparator) {
+            $callback = $comparator->compare(...);
+        } else {
+            $callback = $comparator;
         }
 
         // copy elements to not change self
@@ -347,9 +374,42 @@ class ImmutableCollection implements ArrayAccess, IteratorAggregate, Countable, 
     }
 
     /**
+     * Returns a new instance with all elements sorted by a key computed from the given key selector.
+     *
+     * @template Key
+     * @param callable(Element):Key $keySelector
+     * @param Comparator<Key>|callable(Key, Key):int|null $keyComparator
+     * @return static<Element>
+     * @see usort()
+     */
+    final public function sortedBy(callable $keySelector, Comparator|callable|null $keyComparator = null): static
+    {
+        // Decorate: compute keys only once
+        $decorated = array_map(
+            fn($element) => [
+                'element' => $element,
+                'key' => $keySelector($element),
+            ],
+            $this->elements,
+        );
+
+        if ($keyComparator === null) {
+            $callback = fn($lhs, $rhs) => $lhs['key'] <=> $rhs['key'];
+        } elseif ($keyComparator instanceof Comparator) {
+            $callback = fn($lhs, $rhs) => $keyComparator->compare($lhs['key'], $rhs['key']);
+        } else {
+            $callback = fn($lhs, $rhs) => $keyComparator($lhs['key'], $rhs['key']);
+        }
+
+        usort($decorated, $callback);
+
+        return new static(array_column($decorated, 'element'));
+    }
+
+    /**
      * @template MappedElement
      * @template Return of self
-     * @param callable(Element):(MappedElement[]|self<MappedElement>) $callback
+     * @param callable(Element):(MappedElement[]|self<MappedElement>|Collection<MappedElement>) $callback
      * @param ?class-string<Return> $returnType With this you can change the type of the returned collection
      *      if you have an explicit implementation for ImmutableCollection<MappedElement>
      * @return ($returnType is null ? self<MappedElement> : Return)
@@ -365,7 +425,16 @@ class ImmutableCollection implements ArrayAccess, IteratorAggregate, Countable, 
 
         $arrays = $this
             ->map($callback)
-            ->map(fn(self|array $selfOrArray) => $selfOrArray instanceof self ? $selfOrArray->asArray() : $selfOrArray)
+            ->map(function(array|self|Collection $collection) {
+                if ($collection instanceof self) {
+                    return $collection->asArray();
+                }
+                if ($collection instanceof Collection) {
+                    return array_values($collection->getElements());
+                }
+
+                return $collection;
+            })
             ->elements;
 
         return new $returnType(array_merge(...$arrays));
@@ -425,11 +494,75 @@ class ImmutableCollection implements ArrayAccess, IteratorAggregate, Countable, 
      * This is like PHP's array_diff, but with a strict comparison.
      *
      * @param self<Element> $other
-     * @return self<Element>
+     * @return static<Element>
      */
-    final public function getElementsNotIdenticallyContainedIn(self $other): self
+    final public function getElementsNotIdenticallyContainedIn(self $other): static
     {
         return $this->filter(fn($element) => !$other->containsElementIdenticalTo($element));
+    }
+
+    /**
+     * Converts this collection into a Map keyed by the value returned by the key selector.
+     * Throws a RuntimeException if multiple elements map to the same key.
+     *
+     * @template Key of array-key|Stringable
+     * @param callable(Element): Key $keySelector
+     * @return Map<Key, Element>
+     */
+    final public function asMap(callable $keySelector): Map
+    {
+        $map = new Map();
+        foreach ($this->elements as $element) {
+            $key = $keySelector($element);
+            if ($map->has($key)) {
+                throw new RuntimeException(sprintf(
+                    'Multiple elements map to the same key "%s".',
+                    $key,
+                ));
+            }
+            $map->set($key, $element);
+        }
+
+        return $map;
+    }
+
+    /**
+     * Converts this collection into a CountingMap that sums the counts of the elements sharing a key.
+     *
+     * @template Key of array-key
+     * @param callable(Element): Key $keySelector
+     * @param callable(Element): int $countSelector
+     * @return CountingMap<Key>
+     */
+    final public function mapToCountingMap(callable $keySelector, callable $countSelector): CountingMap
+    {
+        $countingMap = new CountingMap();
+        foreach ($this->elements as $element) {
+            $countingMap->add($keySelector($element), $countSelector($element));
+        }
+
+        return $countingMap;
+    }
+
+    /**
+     * Converts this collection into a Map where each key maps to a list of elements that share
+     * that key.
+     *
+     * @template Key of array-key|Stringable
+     * @param callable(Element): Key $keySelector
+     * @return Map<Key, list<Element>>
+     */
+    final public function asGroupedMap(callable $keySelector): Map
+    {
+        $map = new Map();
+        foreach ($this->elements as $element) {
+            $key = $keySelector($element);
+            $existing = $map->get($key) ?? [];
+            $existing[] = $element;
+            $map->set($key, $existing);
+        }
+
+        return $map;
     }
 
     /**

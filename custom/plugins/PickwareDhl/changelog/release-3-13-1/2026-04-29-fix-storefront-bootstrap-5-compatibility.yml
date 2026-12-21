@@ -1,0 +1,10 @@
+id: fe263af9f6ce4219ab8b32111531dda7
+version_upgrade: patch
+message:
+  de: Das Storefront-Plugin für DHL-Adressformulare ist jetzt mit Shopware 6.5+ (Bootstrap 5 ohne jQuery) kompatibel.
+  en: The storefront plugin for DHL address forms is now compatible with Shopware 6.5+ (Bootstrap 5 without jQuery).
+modules:
+  - shipping-labels
+  - dhl
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/13252

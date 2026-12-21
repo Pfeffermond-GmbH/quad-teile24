@@ -4,6 +4,7 @@
             "storefront": {
                 "post-number": "Postnummer",
                 "post-number-placeholder": "Postnummer eingeben...",
+                "country-restriction-note": "Der Versand an DHL Packstationen, Paketshops und Postfilialen ist nur nach Deutschland möglich.",
                 "regular": {
                     "radio-button-label": "Regulär"
                 },

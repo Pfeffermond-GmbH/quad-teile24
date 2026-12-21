@@ -1,0 +1,93 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.18.0
+released-at: '2026-08-19'
+entries:
+  - id: 0dbeb9776ba84e3093829cf12c66efc6
+    version_upgrade: minor
+    title:
+      de: Kostenlose Testphase per Klick anfragen
+      en: Request a free trial with one click
+    message:
+      de: Im Upsell-Hinweis kann jetzt mit einem Klick eine kostenlose Testphase für die jeweilige Funktion angefragt werden.
+      en: The upsell hint can now request a free trial for the respective feature with a single click.
+    modules:
+      - general
+  - id: 01bd01b9d7a4405d915d533e454f52ff
+    version_upgrade: minor
+    title:
+      de: Code-Blöcke kopieren und herunterladen
+      en: Copy and download code blocks
+    message:
+      de: Code-Blöcke im Pickware AI Chat können jetzt kopiert und als Datei heruntergeladen werden. Lange Blöcke werden auf 10 Zeilen begrenzt und lassen sich vollständig aufklappen.
+      en: Code blocks in the Pickware AI chat can now be copied and downloaded as a file. Long blocks are limited to 10 lines and can be expanded to their full length.
+    modules:
+      - pickware-ai
+  - id: 1ccf0a3f2d2b460c9eac90161c5dd32a
+    version_upgrade: minor
+    title:
+      de: Breite der Pickware AI Sidebar zurücksetzen
+      en: Reset the Pickware AI sidebar width
+    message:
+      de: Ein Doppelklick auf die linke Kante der Pickware AI Sidebar setzt die Breite wieder auf den Standardwert zurück.
+      en: Double-clicking the left edge of the Pickware AI sidebar resets the width back to its default value.
+    modules:
+      - pickware-ai
+  - id: 36915be35d8c4f63bd8f549bcc9db3ba
+    version_upgrade: minor
+    title:
+      de: Mehrere Retouren-Etiketten per MCP
+      en: Several return labels via MCP
+    message:
+      de: Es ist jetzt möglich, per MCP mehrere Retouren-Etiketten für eine Bestellung zu erstellen.
+      en: It is now possible to create several return labels for an order via MCP.
+    modules:
+      - pickware-ai
+      - shipping-labels
+      - returns
+  - id: be6284f383c84f62b4a9e788bb7785bc
+    version_upgrade: minor
+    title:
+      de: Bilder und PDF-Dateien im Pickware AI Chat
+      en: Images and PDF files in the Pickware AI chat
+    message:
+      de: Im Pickware AI Chat können jetzt Bilder und PDF-Dateien an eine Nachricht angehängt werden.
+      en: Images and PDF files can now be attached to a message in the Pickware AI chat.
+    modules:
+      - pickware-ai
+  - id: 6fb538e3233a44bda28f40bfdc1c8cfc
+    version_upgrade: patch
+    message:
+      de: Verbessert die Stabilität beim Verbinden von KI-Assistenten.
+      en: Improves the stability of connecting AI assistants.
+    modules:
+      - general
+  - id: 4d1d21019bb549368ebfdbe652be1f80
+    version_upgrade: minor
+    title:
+      de: Berechtigungen für schreibende MCP-Tools
+      en: Permissions for MCP tools that write data
+    message:
+      de: Der Zugriff auf schreibende MCP-Tools kann jetzt einzeln über die Berechtigungen einer Rolle vergeben werden.
+      en: Access to MCP tools that write data can now be granted individually via the permissions of a role.
+    modules:
+      - pickware-ai
+  - id: 81cc9d72d0f543538d73aaafa23530dd
+    version_upgrade: patch
+    message:
+      de: Die Installation und Aktualisierung der Pickware Plugins funktioniert jetzt auf mehr Serverkonfigurationen zuverlässig.
+      en: Installing and updating the Pickware plugins now works reliably on more server configurations.
+    modules:
+      - general
+  - id: 2ed24034f86747aea6a833541a99cd4a
+    version_upgrade: minor
+    title:
+      de: Zolltarifnummern im Produkt-Import/Export
+      en: Customs tariff numbers in product import/export
+    message:
+      de: Es ist jetzt möglich, Standard- und länderspezifische Zolltarifnummern über den Import/Export von Produkten zu pflegen. Bestehende Importprofile für die Zolltarifnummer funktionieren dabei weiterhin.
+      en: It is now possible to maintain default and country-specific customs tariff numbers through the product import/export. Existing import profiles for the customs tariff number keep working.
+    modules:
+      - shipping-labels
+      - customs
+      - import-export

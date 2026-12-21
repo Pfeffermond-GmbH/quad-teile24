@@ -1,16 +1,18 @@
 {% sw_extends '@Storefront/storefront/component/product/card/box-standard.html.twig' %}
 
+{# fallback if display mode is not set #}
+{% set displayMode = displayMode|default('standard') %}
+
+{# set display mode 'cover' for box-image with default display mode #}
+{% if layout == 'image' and displayMode == 'standard' %}
+    {% set displayMode = 'cover' %}
+{% endif %}
+
+{% set ratingMode = theme_config('zen-product-listing-card-rating-mode') %}
+{% set ratingPosition = theme_config('zen-product-listing-card-rating-position') %}
+
 {# shopware-block: 73c40616206799588a3824d40c79f17fad2ab763c6512d852290a7c2c3e19e94@v6.7.0.0-rc2 #}
 {% block component_product_box_image %}
-
-    {# fallback if display mode is not set #}
-    {% set displayMode = displayMode|default('standard') %}
-
-    {# set display mode 'cover' for box-image with default display mode #}
-    {% if layout == 'image' and displayMode == 'standard' %}
-        {% set displayMode = 'cover' %}
-    {% endif %}
-
     {# ... @zenit - add displayMode here #}
     <div class="product-image-wrapper is-{{ displayMode }}">
         {# shopware-block: 6a8f3435c9db115aa66c7166f11692411fd54725a73bc4eada9fd5c2fe257db0@v6.7.0.0-rc2 #}
@@ -59,25 +61,23 @@
         {% endblock %}
 
         {% block zen_component_product_box_action_overlay_rating %}
-            {% if config('core.listing.showReview') and theme_config('zen-product-listing-card-rating-position') != 'default' %}
-                {% if theme_config('zen-product-listing-card-rating-mode') == 'placeholder' %}
-                    {% if config('core.listing.showReview') %}
-                        <div class="product-rating">
-                            {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
-                                points: product.ratingAverage,
-                                style: 'text-primary'
-                            } %}
-                        </div>
-                    {% endif %}
-                {% else %}
-                    {% if product.ratingAverage %}
-                        <div class="product-rating">
-                            {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
-                                points: product.ratingAverage,
-                                style: 'text-primary'
-                            } %}
-                        </div>
-                    {% endif %}
+            {% if ratingPosition != 'default' %}
+                {% if config('core.listing.showReview') and (product.ratingAverage or ratingMode == 'placeholder') %}
+                    <div class="product-rating">
+                        {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+                            points: product.ratingAverage,
+                            style: 'text-primary',
+                            mode: ratingMode
+                        } %}
+                        {% block zen_component_product_box_review_count_overlay %}
+                            {% if theme_config('zen-product-listing-card-rating-count') and 'value' not in ratingMode %}
+                                {% set zenReviewCount = product.extensions.zenReviewCount.count ?? 0 %}
+                                {% if zenReviewCount > 0 %}
+                                    <span class="product-review-count">({{ zenReviewCount }})</span>
+                                {% endif %}
+                            {% endif %}
+                        {% endblock %}
+                    </div>
                 {% endif %}
             {% endif %}
         {% endblock %}
@@ -93,12 +93,17 @@
                         {% if wishlistEnabled and hasWishlistBtn %}
                             {# shopware-block: e23e388786992f46d68e9ba8c9c881b9f2bf32d9f01d72e50f45b0c50df97157@v6.6.6.1 #}
                             {% block component_product_box_wishlist_action %}
-                                {% sw_include '@Storefront/storefront/component/product/card/wishlist.html.twig' with {
-                                    appearance: 'circle',
-                                    productId: id,
-                                    tooltip: true,
-                                    tooltipPlacement: 'left'
-                                } %}
+                                {% if not isWishlistListing %}
+                                    {% sw_include '@Storefront/storefront/component/product/card/wishlist.html.twig' with {
+                                        appearance: 'circle',
+                                        productId: id,
+                                        tooltip: true,
+                                        tooltipPlacement: 'left'
+                                    } %}
+                                {% else %}
+                                    {# ... @zenit - make sure to render the remove button if the product box is displayed in the wishlish listing #}
+                                    {{ sw_block('component_product_box_wishlist', '@storefront/storefront/component/product/card/box-wishlist.html.twig')|raw  }}
+                                {% endif %}
                             {% endblock %}
                         {% endif %}
 
@@ -123,47 +128,100 @@
     </div>
 {% endblock %}
 
-{# shopware-block: c03bce3db1bc3fa893d9e2be756a1e26e325fbfc03ae1c7ee30ecf628c67d30d@v6.7.1.0 #}
-{% block component_product_box_name %}
-    {% block zen_component_product_box_ordernumber_before %}
-        {% if theme_config('zen-product-listing-card-ordernumber') == 'prepend' and product.productNumber %}
-            <div class="product-ordernumber">
-                {% if theme_config('zen-product-listing-card-ordernumber-label') %}
-                    {{ 'zentheme.listing.productNumberLabel'|trans|sw_sanitize }}
-                {% endif  %}
-                {{ product.productNumber }}
-            </div>
-        {% endif %}
-    {% endblock %}
+{# shopware-block: ec5e4547ae75e77258545d5dc8238ff4fe49d882508dff0e2fdd8e3e74be66be@v6.7.16.0 #}
+{% block component_product_box_info %}
+    <div class="product-info">
+        {{ sw_block('component_product_box_rating') }}
 
-    {{ parent() }}
+        {% block zen_component_product_box_name_wrapper %}
+            {% set ordernumberPosition = theme_config('zen-product-listing-card-ordernumber') %}
+            {% set showOrdernumber = product.productNumber and (ordernumberPosition in ['prepend', 'append']) %}
+            {% set showLabel = theme_config('zen-product-listing-card-ordernumber-label') %}
 
-    {% block zen_component_product_box_ordernumber_after %}
-        {% if theme_config('zen-product-listing-card-ordernumber') == 'append' and product.productNumber %}
-            <div class="product-ordernumber">
-                {% if theme_config('zen-product-listing-card-ordernumber-label') %}
-                    {{ 'zentheme.listing.productNumberLabel'|trans|sw_sanitize }}
-                {% endif  %}
-                {{ product.productNumber }}
-            </div>
-        {% endif %}
-    {% endblock %}
+            {% set ordernumberMarkup %}
+                {% block zen_component_product_box_ordernumber_markup %}
+                    <div class="product-ordernumber">
+                        {% if showLabel %}
+                            {{ 'zentheme.listing.productNumberLabel'|trans|sw_sanitize }}
+                        {% endif %}
+                        {{ product.productNumber }}
+                    </div>
+                {% endblock %}
+            {% endset %}
+
+            {% block zen_component_product_box_ordernumber_before %}
+                {% if showOrdernumber and ordernumberPosition == 'prepend' %}
+                    {{ ordernumberMarkup }}
+                {% endif %}
+            {% endblock %}
+
+            {% block zen_component_product_box_name_variant_switcher_before %}
+                {% set positionDesktop = theme_config('zen-product-listing-card-variant-switcher-position') %}
+                {% set positionMobile  = theme_config('zen-product-listing-card-variant-switcher-position-mobile') %}
+
+                {% if positionDesktop == 'above-product-title' or positionMobile == 'above-product-title' %}
+                    {% sw_include '@Storefront/storefront/component/product/card/zen-variant-switch.html.twig' with {
+                        hiddenDesktop: positionDesktop != 'above-product-title',
+                        hiddenMobile:  positionMobile  != 'above-product-title'
+                    } %}
+                {% endif %}
+            {% endblock %}
+
+            {# ... @zenit - we cant pass the headlineLevel via route after variant switch because it is overwritten immediately - workaround here #}
+            {% if headlineLevel is empty %}
+                {% set headlineLevel = zenVariantSwitchHeadlineLevel %}
+            {% endif  %}
+
+            {{ sw_block('component_product_box_name') }}
+
+            {% block zen_component_product_box_name_variant_switcher_after %}
+                {% set positionDesktop = theme_config('zen-product-listing-card-variant-switcher-position') %}
+                {% set positionMobile  = theme_config('zen-product-listing-card-variant-switcher-position-mobile') %}
+
+                {% if positionDesktop == 'below-product-title' or positionMobile == 'below-product-title' %}
+                    {% sw_include '@Storefront/storefront/component/product/card/zen-variant-switch.html.twig' with {
+                        hiddenDesktop: positionDesktop != 'below-product-title',
+                        hiddenMobile:  positionMobile  != 'below-product-title'
+                    } %}
+                {% endif %}
+            {% endblock %}
+
+            {% block zen_component_product_box_ordernumber_after %}
+                {% if showOrdernumber and ordernumberPosition == 'append' %}
+                    {{ ordernumberMarkup }}
+                {% endif %}
+            {% endblock %}
+        {% endblock %}
+
+        {{ sw_block('component_product_box_variant_characteristics') }}
+
+        {{ sw_block('component_product_box_description') }}
+
+        {{ sw_block('component_product_box_price') }}
+
+        {{ sw_block('component_product_box_action') }}
+    </div>
 {% endblock %}
 
 {# shopware-block: a6b9c4d0f0161a30555833d9fc95d4e4c72400763470fe741fa8f68bd35d54da@v6.6.6.1 #}
 {% block component_product_box_rating %}
-    {% if theme_config('zen-product-listing-card-rating-position') == 'default' %}
-        {% if theme_config('zen-product-listing-card-rating-mode') == 'placeholder' %}
-            {% if config('core.listing.showReview') %}
-                <div class="product-rating">
-                    {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
-                        points: product.ratingAverage,
-                        style: 'text-primary'
-                    } %}
-                </div>
-            {% endif %}
-        {% else %}
-            {{ parent() }}
+    {% if ratingPosition == 'default' %}
+        {% if config('core.listing.showReview') and (product.ratingAverage or ratingMode == 'placeholder') %}
+            <div class="product-rating">
+                {% sw_include '@Storefront/storefront/component/review/rating.html.twig' with {
+                    points: product.ratingAverage,
+                    style: 'text-primary',
+                    mode: ratingMode
+                } %}
+                {% block zen_component_product_box_review_count_default %}
+                    {% if theme_config('zen-product-listing-card-rating-count') and 'value' not in ratingMode %}
+                        {% set zenReviewCount = product.extensions.zenReviewCount.count ?? 0 %}
+                        {% if zenReviewCount > 0 %}
+                            <span class="product-review-count">({{ zenReviewCount }})</span>
+                        {% endif %}
+                    {% endif %}
+                {% endblock %}
+            </div>
         {% endif %}
     {% endif %}
 {% endblock %}
@@ -175,15 +233,35 @@
     {% endif %}
 {% endblock %}
 
-{# shopware-block: 80f2f3b7fbf1577af16fa52db7ea4daaf821c60379173f3e2f471e47db37bac7@v6.7.0.0-rc2 #}
+{# shopware-block: 55f97addcd9a3656d0d4c9c12bad4baeaa69536e30f2b42b510f803ebef73669@v6.7.12.1 #}
 {% block component_product_box_description %}
-    {% if theme_config('zen-product-listing-card-meta-description') and product.translated.metaDescription|striptags|raw is not empty %}
-        <p class="product-description mb-0">
-            {{ product.translated.metaDescription|striptags|raw }}
-        </p>
+    {% set shortDescription = product.translated.customFields.zenit_horizon_short_description ?: product.translated.metaDescription %}
+
+    {% if theme_config('zen-product-listing-card-short-description') and shortDescription %}
+        <div class="product-description mb-0">
+            {% if config('zenitPlatformHorizon.config.twigStringLoaderExtension') %}
+                {% sw_include '@zenitPlatformHorizon/storefront/utilities/zen-template-from-string.html.twig' with {
+                    content: shortDescription
+                } %}
+            {% else %}
+                {{ shortDescription|raw }}
+            {% endif %}
+        </div>
     {% else %}
         {{ parent() }}
     {% endif %}
+
+    {% block zen_component_product_box_description_variant_switcher_after %}
+        {% set positionDesktop = theme_config('zen-product-listing-card-variant-switcher-position') %}
+        {% set positionMobile  = theme_config('zen-product-listing-card-variant-switcher-position-mobile') %}
+
+        {% if positionDesktop == 'below-product-description' or positionMobile == 'below-product-description' %}
+            {% sw_include '@Storefront/storefront/component/product/card/zen-variant-switch.html.twig' with {
+                hiddenDesktop: positionDesktop != 'below-product-description',
+                hiddenMobile:  positionMobile  != 'below-product-description'
+            } %}
+        {% endif %}
+    {% endblock %}
 {% endblock %}
 
 {# shopware-block: c614f9aaf7b62764356daaafd06e593d08a062c9dafcfe6788fd131055a21569@v6.6.8.1 #}

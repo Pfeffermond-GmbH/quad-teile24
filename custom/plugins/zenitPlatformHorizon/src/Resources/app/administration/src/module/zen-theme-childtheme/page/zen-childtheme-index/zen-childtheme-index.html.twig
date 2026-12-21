@@ -1,0 +1,241 @@
+{% block zen_childtheme_index %}
+    <sw-page class="zen-childtheme-index">
+        {% block zen_childtheme_index_toolbar %}
+        <template #smart-bar-header>
+            <h2>
+                <img
+                    v-if="!!plugin.icon"
+                    class="sw-plugin-box__icon"
+                    :src="`data:image/png;base64, ${plugin.icon}`"
+                    alt=""
+                />
+                {{ $tc('zen-theme-horizon-childtheme.general.menuItem') }}
+            </h2>
+        </template>
+        {% endblock %}
+
+        {% block zen_childtheme_index_content %}
+        <template #content>
+            <div class="sw-card-view">
+                <div class="sw-card-view__content">
+                    <sw-loader v-if="isLoading" />
+
+                    {% block zen_childtheme_index_progress %}
+                    <zen-status-card
+                        v-if="step === 'progress'"
+                        variant="progress"
+                        role="status"
+                        aria-live="polite"
+                        :image="previewImage"
+                        :image-alt="createdName"
+                        :label="createdName"
+                        :title="$tc('zen-theme-horizon-childtheme.progress.title')"
+                        :text="$tc('zen-theme-horizon-childtheme.progress.text')"
+                    >
+                        <zen-progress-bar
+                            :percent="percent"
+                            :status="progressStatus"
+                        ></zen-progress-bar>
+
+                        <zen-chip-list :chips="loadingChips"></zen-chip-list>
+                    </zen-status-card>
+                    {% endblock %}
+
+                    {% block zen_childtheme_index_done %}
+                    <zen-status-card
+                        v-else-if="step === 'done'"
+                        variant="done"
+                        :image="resultImage"
+                        :image-alt="createdName"
+                        :label="createdName"
+                        :title="$t('zen-theme-horizon-childtheme.done.title', { name: createdName })"
+                        :text="installFailed
+                            ? $tc('zen-theme-horizon-childtheme.done.textManual')
+                            : $tc('zen-theme-horizon-childtheme.done.text')"
+                    >
+                        <zen-chip-list :chips="doneChips"></zen-chip-list>
+
+                        <div class="zen-childtheme-next">
+                            <div class="zen-childtheme-next__info">
+                                <span class="zen-childtheme-next__title">
+                                    {{ installFailed
+                                        ? $tc('zen-theme-horizon-childtheme.done.install.title')
+                                        : $tc('zen-theme-horizon-childtheme.done.config.title') }}
+                                </span>
+                                <span class="zen-childtheme-next__text">
+                                    {{ installFailed
+                                        ? $tc('zen-theme-horizon-childtheme.done.install.text')
+                                        : $tc('zen-theme-horizon-childtheme.done.config.text') }}
+                                </span>
+                            </div>
+                            <mt-button
+                                variant="primary"
+                                size="default"
+                                @click="installFailed ? openExtensions() : openConfig()"
+                            >
+                                <span class="zen-childtheme__button-label">
+                                    {{ installFailed
+                                        ? $tc('zen-theme-horizon-childtheme.done.install.button')
+                                        : $tc('zen-theme-horizon-childtheme.done.config.button') }}
+                                    <mt-icon name="regular-long-arrow-right" size="16" aria-hidden="true" />
+                                </span>
+                            </mt-button>
+                        </div>
+
+                        <zen-demo-showcase
+                            v-if="!installFailed"
+                            class="zen-demo-showcase--compact"
+                            :title="$tc('zen-theme-horizon-wizard.general.menuItem')"
+                            :text="$tc('zen-theme-horizon-childtheme.done.wizard.text')"
+                            :button-label="$tc('zen-theme-horizon-childtheme.done.wizard.button')"
+                            button-variant="secondary"
+                            @click="openWizard"
+                        >
+                            <template #scheme>
+                                <div class="zen-demo-showcase__scheme zen-demo-showcase__scheme--art">
+                                    <zen-wizard-collage minimal></zen-wizard-collage>
+                                </div>
+                            </template>
+                        </zen-demo-showcase>
+                    </zen-status-card>
+                    {% endblock %}
+
+                    <section
+                        v-else
+                        class="zen-childtheme"
+                    >
+                        {% block zen_childtheme_index_intro %}
+                        <div class="zen-childtheme-intro">
+                            <h3 class="zen-childtheme-intro__title">
+                                {{ $tc('zen-theme-horizon-childtheme.intro.title') }}
+                            </h3>
+                            <p class="zen-childtheme-intro__text">
+                                {{ $tc('zen-theme-horizon-childtheme.intro.text') }}
+                            </p>
+                        </div>
+                        {% endblock %}
+
+                        <p
+                            v-if="!isLoading && !baseThemes.length"
+                            class="zen-childtheme-intro__text zen-childtheme__empty"
+                        >
+                            {{ $tc('zen-theme-horizon-childtheme.theme.empty') }}
+                        </p>
+
+                        <template v-if="baseThemes.length">
+                            {% block zen_childtheme_index_themes %}
+                            <div
+                                v-if="parentTheme"
+                                class="zen-childtheme__section zen-childtheme-tiles"
+                            >
+                            <div class="zen-theme-grid__item zen-childtheme-tile">
+                                <sw-theme-list-item
+                                    :theme="parentTheme"
+                                    :active="parentTheme.active"
+                                />
+                            </div>
+
+                            <mt-icon
+                                class="zen-childtheme-tiles__arrow"
+                                name="regular-long-arrow-right"
+                                size="20"
+                                aria-hidden="true"
+                            />
+
+                            <div
+                                class="zen-theme-grid__item zen-childtheme-tile zen-childtheme-tile--new"
+                                aria-hidden="true"
+                            >
+                                <div class="sw-theme-list-item">
+                                    <div
+                                        class="sw-theme-list-item__image zen-childtheme-tile__image"
+                                        :style="previewMedia && previewMedia.url ? { backgroundImage: `url('${previewMedia.url}')`, backgroundSize: 'cover' } : null"
+                                    ></div>
+                                    <div class="sw-theme-list-item__info">
+                                        <div class="sw-theme-list-item__status"></div>
+                                        <div
+                                            v-if="childThemeName.trim() !== ''"
+                                            class="sw-theme-list-item__title"
+                                        >{{ childThemeName }}</div>
+                                        <span
+                                            v-else
+                                            class="zen-childtheme-tile__bar"
+                                        ></span>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                            {% endblock %}
+
+                            {% block zen_childtheme_index_form %}
+                            <section class="zen-childtheme__section zen-childtheme-panel">
+                                <h3 class="zen-childtheme__title">
+                                    {{ $tc('zen-theme-horizon-childtheme.form.heading') }}
+                                </h3>
+
+                                <div class="zen-childtheme-fields">
+                                    <mt-text-field
+                                        v-model="childThemeName"
+                                        name="zenChildThemeName"
+                                        :label="$tc('zen-theme-horizon-childtheme.form.name')"
+                                        :placeholder="$tc('zen-theme-horizon-childtheme.form.namePlaceholder')"
+                                        :error="shownNameError ? { detail: $tc(`zen-theme-horizon-childtheme.form.error.${shownNameError}`) } : null"
+                                    />
+
+                                    <mt-text-field
+                                        v-model="childThemeAuthor"
+                                        name="zenChildThemeAuthor"
+                                        :label="$tc('zen-theme-horizon-childtheme.form.author')"
+                                        :placeholder="$tc('zen-theme-horizon-childtheme.form.authorPlaceholder')"
+                                    />
+                                </div>
+
+                                <div class="zen-childtheme-upload">
+                                    <sw-media-upload-v2
+                                        variant="regular"
+                                        :label="$tc('zen-theme-horizon-childtheme.form.preview')"
+                                        :upload-tag="uploadTag"
+                                        :source="previewMedia"
+                                        :allow-multi-select="false"
+                                        default-folder="theme"
+                                        :caption="$tc('zen-theme-horizon-childtheme.form.previewHint')"
+                                        @media-upload-sidebar-open="mediaModalIsOpen = true"
+                                        @media-upload-remove-image="onPreviewRemove"
+                                    />
+
+                                    <sw-upload-listener
+                                        :upload-tag="uploadTag"
+                                        auto-upload
+                                        @media-upload-finish="onPreviewUploaded"
+                                    />
+
+                                    <sw-media-modal-v2
+                                        v-if="mediaModalIsOpen"
+                                        variant="full"
+                                        entity-context="theme"
+                                        :allow-multi-select="false"
+                                        @media-modal-selection-change="onPreviewSelected"
+                                        @modal-close="mediaModalIsOpen = false"
+                                    />
+                                </div>
+
+                                <div class="zen-childtheme-panel__actions">
+                                    <mt-button
+                                        size="default"
+                                        variant="primary"
+                                        :disabled="!isFormValid || !canCreate"
+                                        @click="createChildTheme"
+                                    >
+                                        {{ $tc('zen-theme-horizon-childtheme.form.button') }}
+                                    </mt-button>
+                                </div>
+                            </section>
+                            {% endblock %}
+                        </template>
+                    </section>
+                </div>
+            </div>
+        </template>
+        {% endblock %}
+    </sw-page>
+{% endblock %}

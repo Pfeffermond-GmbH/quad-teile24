@@ -1,10 +1,12 @@
 {% block zen_component_social_icons %}
+    {% set socialIconStyle = theme_config('zen-footer-social-icon-style') %}
+
     {% if hasSocial %}
         <div class="{{ classes }} social-icons">
             {% block zen_component_social_icons_items %}
                 {% if config('zenitPlatformHorizon.config.socialFacebookUrl')|length or ('zentheme.horizon.content.socialFacebookUrl'|trans|length and 'zentheme.horizon.content.socialFacebookUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.facebookUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on Facebook"
                        target="_blank" rel="noopener"
                        aria-label="Facebook">
@@ -14,7 +16,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialTwitterUrl')|length or ('zentheme.horizon.content.socialTwitterUrl'|trans|length and 'zentheme.horizon.content.socialTwitterUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.twitterUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on Twitter"
                        target="_blank" rel="noopener"
                        aria-label="Twitter">
@@ -24,7 +26,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialYoutubeUrl')|length or ('zentheme.horizon.content.socialYoutubeUrl'|trans|length and 'zentheme.horizon.content.socialYoutubeUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.youtubeUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on Youtube"
                        target="_blank" rel="noopener"
                        aria-label="Youtube">
@@ -34,7 +36,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialVimeoUrl')|length or ('zentheme.horizon.content.socialVimeoUrl'|trans|length and 'zentheme.horizon.content.socialVimeoUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.vimeoUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on Vimeo"
                        target="_blank" rel="noopener"
                        aria-label="Vimeo">
@@ -44,7 +46,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialPinterestUrl')|length or ('zentheme.horizon.content.socialPinterestUrl'|trans|length and 'zentheme.horizon.content.socialPinterestUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.pinterestUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on Pinterest"
                        target="_blank" rel="noopener"
                        aria-label="Pinterest">
@@ -54,7 +56,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialInstagramUrl')|length or ('zentheme.horizon.content.socialInstagramUrl'|trans|length and 'zentheme.horizon.content.socialInstagramUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.instagramUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on Instagram"
                        target="_blank" rel="noopener"
                        aria-label="Instagram">
@@ -64,7 +66,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialFlickrUrl')|length or ('zentheme.horizon.content.socialFlickrUrl'|trans|length and 'zentheme.horizon.content.socialFlickrUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.flickrUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on Flickr"
                        target="_blank" rel="noopener"
                        aria-label="Flickr">
@@ -74,7 +76,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialLinkedInUrl')|length or ('zentheme.horizon.content.socialLinkedInUrl'|trans|length and 'zentheme.horizon.content.socialLinkedInUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.linkedInUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on LinkedIn"
                        target="_blank" rel="noopener"
                        aria-label="LinkedIn">
@@ -84,7 +86,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialXingUrl')|length or ('zentheme.horizon.content.socialXingUrl'|trans|length and 'zentheme.horizon.content.socialXingUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.xingUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on Xing"
                        target="_blank" rel="noopener"
                        aria-label="Xing">
@@ -94,7 +96,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialWhatsappUrl')|length or ('zentheme.horizon.content.socialWhatsappUrl'|trans|length and 'zentheme.horizon.content.socialWhatsappUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.whatsappUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on Whatsapp"
                        target="_blank" rel="noopener"
                        aria-label="Whatsapp">
@@ -104,7 +106,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialTelegramUrl')|length or ('zentheme.horizon.content.socialTelegramUrl'|trans|length and 'zentheme.horizon.content.socialTelegramUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.telegramUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on Telegram"
                        target="_blank" rel="noopener"
                        aria-label="Telegram">
@@ -114,7 +116,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialAmazonUrl')|length or ('zentheme.horizon.content.socialAmazonUrl'|trans|length and 'zentheme.horizon.content.socialAmazonUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.amazonUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on Amazon"
                        target="_blank" rel="noopener"
                        aria-label="Amazon">
@@ -124,7 +126,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialTikTokUrl')|length or ('zentheme.horizon.content.socialTikTokUrl'|trans|length and 'zentheme.horizon.content.socialTikTokUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.tikTokUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} on TikTok"
                        target="_blank" rel="noopener"
                        aria-label="TikTok">
@@ -134,7 +136,7 @@
 
                 {% if config('zenitPlatformHorizon.config.socialRSSUrl')|length or ('zentheme.horizon.content.socialRSSUrl'|trans|length and 'zentheme.horizon.content.socialRSSUrl'|trans != '%placeholder%') %}
                     <a href="{{ social.translated.RSSUrl }}"
-                       class="social-icon icon-style-{{ config('zenitPlatformHorizon.config.socialIconStyle') }}"
+                       class="social-icon icon-style-{{ socialIconStyle }}"
                        title="{{ config('core.basicInformation.shopName') }} RSS Feed"
                        target="_blank" rel="noopener"
                        aria-label="RSS">

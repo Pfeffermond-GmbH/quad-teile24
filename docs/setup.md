@@ -85,6 +85,9 @@ Tools: `tools/live-copy/` (no data in them). Working folder for dumps: `~/quad-d
    ```
 5. `ddev exec bin/console theme:compile`, `ddev restart`, smoke test; then `ddev snapshot --name live-<date>` as the local baseline.
 
+### Smoke test script
+`tools/smoke/smoke.sh [BASE_URL] [--local]` automates the checklist below: pages, GPSR, search/suggest, cart incl. delivery time. `--local` (DDEV only) adds `/partsapi` + cart and admin document creation (`quote`, `order_confirmation`); it writes data, so run it after taking snapshots/screenshots or restore the snapshot afterwards.
+
 ### Visual comparison
 Tool: `tools/visual/` (Playwright, runs on the host; pages in `pages.js`, desktop 1440 px + mobile Pixel 7, full page). Screenshots and reports are gitignored.
 ```bash
@@ -107,6 +110,66 @@ Use one `SET` per reference state (e.g. `live`, `local-6.7.4`). Cookie banner, s
 4. Cart shows delivery time per line item.
 5. PartStream catalogue loads; "add to cart" adds the part to the cart.
 6. Admin → order → create "Angebot" and "Auftragsbestätigung" documents; numbers increment.
+
+## Update 1 runbook: 6.7.4.0 → 6.7.17.1 (live)
+Derived from the local run of 2026-12-21 (roadmap "Update 1", run log), which was green. Horizon look approved 2026-12-21 with the header and off-canvas adjustments (roadmap steps 12–14). Packages: `PickwareDhl` 3.29.2, `zenitPlatformHorizon` 5.11.2, `SwagPayPal` 10.10.1 (zips kept outside the repo; the repo branch holds the same files).
+
+Preparation (can be done days before):
+1. PayPal security fix (#18) — independent of the core update, can go live first: update `SwagPayPal` to 10.10.1 (Store/admin "Extensions → update", or upload the package), then `bin/console plugin:update SwagPayPal`, `cache:clear`, smoke test.
+2. Have the packages ready: `PickwareDhl` 3.29.2 and `zenitPlatformHorizon` 5.11.2 (Store downloads), or take `custom/plugins/PickwareDhl` and `custom/plugins/zenitPlatformHorizon` from the branch.
+3. Screenshots: `SET=live BASE_URL=https://www.quad-teile24.de npm run baseline` in `tools/visual` right before the update.
+
+Update (SSH, in the shop directory; times from the local run):
+```bash
+# 0. backups: database dump + files (incl. composer.json/.lock, config/, custom/plugins/)
+bin/console sales-channel:maintenance:enable --all
+# pause the cron jobs for scheduled-task:run / messenger:consume until the plugin updates are done:
+# otherwise new plugin code runs tasks before its migrations and those tasks stay "failed" (run log step 9)
+# services switch (#23): in .env.local (or .env) replace SERVICE_REGISTRY_URL="" with ENABLE_SERVICES=0
+bin/console system:update:prepare
+# 1. replace as whole packages (delete the old directory first): custom/plugins/SwagPayPal (10.10.1, if not done before),
+#    custom/plugins/PickwareDhl (3.29.2), custom/plugins/zenitPlatformHorizon (5.11.2)
+# 2. composer.json: shopware/administration, core, elasticsearch, storefront -> "6.7.17.1"; swag/paypal -> "10.10.1"
+composer update shopware/administration shopware/core shopware/elasticsearch shopware/storefront swag/paypal symfony/flex --with-all-dependencies --no-scripts
+# 3. Flex recipe leftovers (#20): keep the new bundles.php entries, delete the MCP recipe files
+rm config/packages/mcp.yaml config/routes/mcp.yaml && rmdir config/routes
+bin/console system:update:finish      # migrations, assets (local: 27 s)
+bin/console plugin:refresh
+bin/console plugin:deactivate SwagPlatformSecurity   # #15
+bin/console plugin:update SwagPayPal
+bin/console plugin:update PickwareDhl
+bin/console plugin:update zenitPlatformHorizon      # warning about theme:migrate-translations: ignore, do not run (#26)
+bin/console plugin:activate SwagPlatformSecurity
+bin/console cache:clear
+bin/console theme:compile
+# 4. compact header (roadmap step 13), in the admin:
+#    - every sales channel → "Startseite konfigurieren": do not show in main navigation (removes "Home")
+#    - Themes → Horizon Set 1: header height (desktop) 120 → 80, header padding bottom 0 → 12,
+#      logo size 80 → 100 %, main navigation padding 20 → 16
+#    - Extensions → Horizon config → Custom CSS: first save the live content as backup, then compare it with
+#      docs/update-1/horizon-custom-css.before.css (state of the live copy 2026-12-21). If identical, replace
+#      the whole field with docs/update-1/horizon-custom-css.after.css; if live changed meanwhile, apply
+#      docs/update-1/horizon-custom-css.diff by hand:
+#      `.nav-header .header-actions-col` top: -50px → -36px;
+#      desktop `.header-logo-main-img` margin-top: -30px → -14px;
+#      delete the desktop rule `.header-row.row.gx-1.align-items-center { height: 110px; min-height: 110px; }`;
+#      append the block "Mobile/tablet header: menu button at the far right" (max-width 991.98px, `order` rules)
+#    then theme:compile
+# 5. upload the child theme (custom/plugins/zenitPlatformHorizonSet1/, SFTP, see "Deployment") for the
+#    off-canvas fix (roadmap step 14), then theme:compile
+bin/console sales-channel:maintenance:disable --all
+# re-enable the cron jobs; check that no task is stuck:
+bin/console scheduled-task:list | grep failed      # reschedule each: bin/console scheduled-task:schedule --force --immediately <name>
+```
+After the update:
+- `tools/smoke/smoke.sh https://www.quad-teile24.de` (read-only + cart; never `--local` on live)
+- `SET=live BASE_URL=https://www.quad-teile24.de npm run compare` in `tools/visual`, review `npm run report`; expected differences: header, product cards and product detail page (Horizon 5.11, roadmap step 12) — anything else is a finding
+- PartStream catalogue: add one part to the cart manually (widget only works on live, #22)
+- Admin: create "Angebot" and "Auftragsbestätigung" for a test order
+- Admin: Extensions list shows no pending updates; no Shopware services installed (#23); `var/log` free of new errors
+- Expect the cookie banner once more for every visitor (#25)
+
+Rollback: maintenance on, restore files (composer.json/.lock, `vendor/` via `composer install`, `custom/plugins/`) and the database dump, `cache:clear`, maintenance off. A database restore is required once `system:update:finish` has run.
 
 ## Deployment (custom plugins)
 Manual, per plugin:

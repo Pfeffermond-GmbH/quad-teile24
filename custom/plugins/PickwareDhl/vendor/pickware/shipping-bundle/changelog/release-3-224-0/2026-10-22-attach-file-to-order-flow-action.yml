@@ -1,0 +1,12 @@
+id: 57685432476d40788925a1ff55a6f6e9
+version_upgrade: minor
+title:
+  de: 'Flow-Builder-Aktion: Datei an Bestellung anhängen'
+  en: 'Flow Builder action: attach file to order'
+message:
+  de: Mit der Flow-Builder-Aktion „Datei als Dokument an Bestellung anhängen“ lässt sich eine Datei aus der Medienverwaltung, zum Beispiel eine Zollerklärung, automatisch als Dokument an Bestellungen anhängen.
+  en: The Flow Builder action "Attach file to order as document" automatically attaches a file from the media library, for example a customs declaration, to orders as a document.
+modules:
+  - orders
+  - documents
+  - flow-builder

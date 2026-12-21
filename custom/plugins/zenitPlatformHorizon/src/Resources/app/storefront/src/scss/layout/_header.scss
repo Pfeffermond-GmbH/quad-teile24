@@ -5,6 +5,22 @@
     margin: auto;
     z-index: 1;
     transform: translateX(-50%);
+
+    .header-single-line-mobile & {
+        // max-width is needed because of default search and single line header
+        @if $zen-search-style == "default" {
+            max-width: 25%;
+        } @else {
+            max-width: 30%;
+        }
+
+        // max-width could be enhanced because default search is minimized and wishlist is moved into offcanvas
+        @include media-breakpoint-down(sm) {
+            @if $zen-shop-navigation-wishlist-account-mobile == 1 {
+                max-width: 45%;
+            }
+        }
+    }
 }
 
 .pos-lg-center {
@@ -55,21 +71,9 @@
     }
 }
 
-.header-pos-absolute {
-    .header-inner {
-        @include media-breakpoint-up(lg) {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            width: 100%;
-            z-index: $zindex-sticky;
-        }
-    }
-}
-
 .header-main {
     position: relative;
+    z-index: $zindex-fixed; // ensures header stays above elements with negative margins (e.g. .row) to prevent navigation/flyout overlap
 
     .header-inner {
         margin-top: px($zen-header-padding-top-mobile); // changed to margin because of shadow and border-radius
@@ -96,14 +100,14 @@
 
         @if $zen-header-shadow == 1 {
             // prevent shadow if header is transparent
-            body:not(.header-bg-opacity-0) & {
+            body:not(.header-bg-transparent) & {
                 box-shadow: 0 0 px($zen-header-shadow-width) $zen-header-shadow-color;
             }
         }
 
         @if $zen-header-hover-shadow == 1 {
             // prevent shadow on hover if header is transparent
-            body:not(.header-bg-opacity-0) &:hover {
+            body:not(.header-bg-transparent) &:hover {
                 @include transition($transition-base);
                 box-shadow: 0 0 px($zen-header-hover-shadow-width) $zen-header-hover-shadow-color;
             }
@@ -156,10 +160,10 @@
         &:not(.header-cart-btn) {
             @if $zen-shop-navigation-border == 1 {
                 @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
-                    box-shadow: 0 0 0 0 $zen-shop-navigation-bg;
+                    @include zen-grow-shadow-base($zen-shop-navigation-bg);
                 }
             } @else {
-                box-shadow: 0 0 0 0 $zen-shop-navigation-bg;
+                @include zen-grow-shadow-base($zen-shop-navigation-bg);
             }
 
             &:focus-visible {
@@ -194,10 +198,10 @@
             &:not(.header-cart-btn) {
                 @if $zen-shop-navigation-border == 1 {
                     @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
-                        box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+                        @include zen-grow-shadow($zen-shop-navigation-hover-bg);
                     }
                 } @else {
-                    box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+                    @include zen-grow-shadow($zen-shop-navigation-hover-bg);
                 }
             }
 
@@ -219,56 +223,126 @@
             display: flex;
             justify-content: center;
         }
+    }
 
-        .header-wishlist-badge {
-            --#{$prefix}badge-color: #{color-contrast($zen-shop-navigation-badge-color)};
-            --#{$zen-prefix}badge-bg: #{$zen-shop-navigation-badge-color};
-        }
+    .header-wishlist-badge {
+        --#{$prefix}badge-color: #{color-contrast($zen-shop-navigation-badge-color)};
+        --#{$zen-prefix}badge-bg: #{$zen-shop-navigation-badge-color};
+    }
 
-        @if $zen-shop-navigation-badges-minimized == 1 {
-            @include media-breakpoint-up(lg) {
+    @if $zen-shop-navigation-badges-minimized == 1 {
+        @include media-breakpoint-up(lg) {
+            .header-wishlist-badge {
+                @include transition($transition-base);
+            }
+
+            &:not(:hover) {
                 .header-wishlist-badge {
-                    @include transition($transition-base);
-                }
-
-                &:not(:hover) {
-                    .header-wishlist-badge {
-                        font-size: 0;
-                        transform: scale(.5);
-                    }
+                    font-size: 0;
+                    transform: scale(.5);
                 }
             }
         }
     }
 
     .account-menu-btn {
-        .header-account-badge {
-            --#{$prefix}badge-color: #{color-contrast($zen-shop-navigation-badge-color)};
-            --#{$zen-prefix}badge-bg: #{$zen-shop-navigation-badge-color};
-            padding: 0;
-
-            .icon {
-                @include sw-icon-size(20px);
+        // hide header-account-badge, if we should show wishlist counter
+        .header-wishlist-badge:not(:empty):not(.d-none):not(.d-lg-none) {
+            + .header-account-badge {
+                display: none;
             }
         }
 
-        @if $zen-shop-navigation-badges-minimized == 1 {
-            @include media-breakpoint-up(lg) {
-                .header-account-badge {
-                    &,
-                    .icon {
-                        @include transition($transition-base);
-                    }
+        .header-wishlist-badge:not(:empty):not(.d-none).d-lg-none {
+            + .header-account-badge {
+                display: none;
+
+                @include media-breakpoint-up(lg) {
+                    display: block;
                 }
+            }
+        }
 
-                &:not(:hover) {
-                    .header-account-badge {
-                        transform: scale(.5);
-                        padding: var(--#{$prefix}badge-padding-y) var(--#{$prefix}badge-padding-x);
+        .header-wishlist-badge:not(:empty):not(.d-lg-none).d-none {
+            + .header-account-badge {
+                @include media-breakpoint-up(lg) {
+                    display: none;
+                }
+            }
+        }
+    }
 
-                        .icon {
-                            @include sw-icon-size(0);
-                        }
+    .header-account-badge {
+        --#{$prefix}badge-color: #{color-contrast($zen-shop-navigation-badge-color)};
+        --#{$zen-prefix}badge-bg: #{$zen-shop-navigation-badge-color};
+        padding: 0;
+
+        .icon {
+            @include sw-icon-size(20px);
+        }
+    }
+
+    @if $zen-shop-navigation-account-initials == 1 {
+        // initials are loaded separately, the avatar icon stays until then
+        .account-menu-btn {
+            &:not(.has-account-info) .header-account-initials,
+            &.has-account-info .icon-avatar {
+                display: none;
+            }
+        }
+
+        .header-account-initials {
+            display: flex;
+            align-self: center;
+            align-items: center;
+            justify-content: center;
+            width: $icon-base-size * 1.25;
+            height: $icon-base-size * 1.25;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            font-size: .6875rem;
+            font-weight: $zen-font-weight-semi-bold;
+            line-height: 1;
+            letter-spacing: .02em;
+        }
+
+        // filled icon sets get filled initials, too
+        @if $zen-icon-set == "entypo" or $zen-icon-set == "fluent-solid" or $zen-icon-set == "heroicons-solid" or $zen-icon-set == "iconly-bulk" or $zen-icon-set == "ionicons-solid" or $zen-icon-set == "material" {
+            .account-menu-btn {
+                --#{$zen-prefix}account-initials-bg: #{$zen-shop-navigation-color};
+                --#{$zen-prefix}account-initials-color: #{color-contrast($zen-shop-navigation-color)};
+
+                &:hover,
+                &.show {
+                    --#{$zen-prefix}account-initials-bg: #{$zen-shop-navigation-hover-color};
+                    --#{$zen-prefix}account-initials-color: #{color-contrast($zen-shop-navigation-hover-color)};
+                }
+            }
+
+            .header-account-initials {
+                border-color: var(--#{$zen-prefix}account-initials-bg);
+                background-color: var(--#{$zen-prefix}account-initials-bg);
+                color: var(--#{$zen-prefix}account-initials-color);
+            }
+        }
+    }
+
+    @if $zen-shop-navigation-badges-minimized == 1 {
+        @include media-breakpoint-up(lg) {
+            .header-account-badge {
+                &,
+                .icon {
+                    @include transition($transition-base);
+                }
+            }
+
+            &:not(:hover) {
+                .header-account-badge {
+                    transform: scale(.5);
+                    padding: var(--#{$prefix}badge-padding-y) var(--#{$prefix}badge-padding-x);
+
+                    .icon {
+                        @include sw-icon-size(0);
                     }
                 }
             }
@@ -303,10 +377,10 @@
 
         @if $zen-shop-navigation-cart-border == 1 {
             @if ($zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg) {
-                box-shadow: 0 0 0 0 $zen-shop-navigation-cart-bg;
+                @include zen-grow-shadow-base($zen-shop-navigation-cart-bg);
             }
         } @else {
-            box-shadow: 0 0 0 0 $zen-shop-navigation-cart-bg;
+            @include zen-grow-shadow-base($zen-shop-navigation-cart-bg);
         }
 
         @include media-breakpoint-up(lg) {
@@ -335,7 +409,7 @@
             font-size: inherit;
             transition: inherit;
 
-            @media (min-width: 1360px) {
+            @include media-breakpoint-up(xxl) {
                 display: flex;
             }
         }
@@ -346,10 +420,10 @@
 
             @if $zen-shop-navigation-cart-border == 1 {
                 @if ($zen-shop-navigation-cart-border-hover-color == $zen-shop-navigation-cart-hover-bg) {
-                    box-shadow: 0 0 0 .2rem $zen-shop-navigation-cart-hover-bg;
+                    @include zen-grow-shadow($zen-shop-navigation-cart-hover-bg);
                 }
             } @else {
-                box-shadow: 0 0 0 .2rem $zen-shop-navigation-cart-hover-bg;
+                @include zen-grow-shadow($zen-shop-navigation-cart-hover-bg);
             }
         }
 
@@ -358,25 +432,23 @@
         }
     }
 
-    .header-cart {
-        .header-cart-badge {
-            --#{$prefix}badge-color: #{color-contrast($zen-shop-navigation-cart-badge-color)};
-            --#{$zen-prefix}badge-bg: #{$zen-shop-navigation-cart-badge-color};
-            z-index: 9;
-            @include transition($transition-base);
+    .header-cart-badge {
+        --#{$prefix}badge-color: #{color-contrast($zen-shop-navigation-cart-badge-color)};
+        --#{$zen-prefix}badge-bg: #{$zen-shop-navigation-cart-badge-color};
+        z-index: 9;
+        @include transition($transition-base);
 
-            @include media-breakpoint-up(sm) {
-                display: block;
-            }
+        @include media-breakpoint-up(sm) {
+            display: block;
         }
+    }
 
-        @if $zen-shop-navigation-badges-minimized == 1 {
-            @include media-breakpoint-up(lg) {
-                &:not(:hover) {
-                    .header-cart-badge {
-                        font-size: 0;
-                        transform: scale(.5);
-                    }
+    @if $zen-shop-navigation-badges-minimized == 1 {
+        @include media-breakpoint-up(lg) {
+            &:not(:hover) {
+                .header-cart-badge {
+                    font-size: 0;
+                    transform: scale(.5);
                 }
             }
         }
@@ -420,41 +492,49 @@
     color: $zen-header-color;
 }
 
+.nav-main {
+    color: $zen-header-color; // on multiline headers .main-nav ends up outside .nav-header.
+}
+
 // transparent header classes
 @include media-breakpoint-up(lg) {
-    $i: 0;
-    @while $i < 100 {
-        .header-bg-opacity-#{$i} {
-            .header-main {
-                &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
-                    .nav-header {
-                        @if $zen-header-style == "single-line" {
-                            background: linear-gradient(to bottom, $zen-header-bg 50%, rgba($zen-header-bg, 0.01 * $i) 50%) bottom;
-                            background-size: 100% 200%;
-                        } @else {
-                            background-color: rgba($zen-header-bg, 0.01 * $i);
-                        }
+    .header-bg-opacity {
+        .header-main {
+            &:not(.js-header-sticky):not(.js-header-hover):not(.js-search-open):not(:has(:focus-visible)) {
+                .nav-header {
+                    @if $zen-header-style == "single-line" {
+                        background: linear-gradient(to bottom, $zen-header-bg 50%, rgba($zen-header-bg, calc(0.01 * var(--#{$zen-prefix}header-bg-opacity, 0))) 50%) bottom;
+                        background-size: 100% 200%;
+                    } @else {
+                        background-color: rgba($zen-header-bg, calc(0.01 * var(--#{$zen-prefix}header-bg-opacity, 0)));
                     }
                 }
+            }
 
-                &:not(.js-header-sticky) {
-                    .nav-header {
-                        @if $zen-header-style == "single-line" {
-                            background: linear-gradient(to bottom, $zen-header-bg 50%, rgba($zen-header-bg, 0.01 * $i) 50%) top;
-                            background-size: 100% 200%;
-                        }
+            &:not(.js-header-sticky) {
+                .nav-header {
+                    @if $zen-header-style == "single-line" {
+                        background: linear-gradient(to bottom, $zen-header-bg 50%, rgba($zen-header-bg, calc(0.01 * var(--#{$zen-prefix}header-bg-opacity, 0))) 50%) top;
+                        background-size: 100% 200%;
                     }
                 }
             }
         }
-        $i: $i + 5;
+    }
+}
+
+// header blur
+@include media-breakpoint-up(lg) {
+    .header-backdrop-blur {
+        .header-inner {
+            backdrop-filter: blur(calc(var(--#{$zen-prefix}header-backdrop-blur, 0) * 1px));
+        }
     }
 }
 
 // logo
 .header-logo-col {
     display: flex;
-    justify-content: center;
     height: px($zen-header-height-mobile);
     padding-bottom: 0;
     margin-top: 0;
@@ -468,13 +548,25 @@
         align-items: center; // ensures that logos under 100% align to the middle
     }
 
-    @include media-breakpoint-up(lg) {
+    @if $zen-header-style-mobile == 'single-line' {
         @if $zen-logo-position == "left" {
             justify-content: flex-start;
         } @else if $zen-logo-position == "center" {
             justify-content: center;
         } @else if $zen-logo-position == "right" {
             justify-content: flex-end;
+        }
+    } @else {
+        justify-content: center;
+
+        @include media-breakpoint-up(lg) {
+            @if $zen-logo-position == "left" {
+                justify-content: flex-start;
+            } @else if $zen-logo-position == "center" {
+                justify-content: center;
+            } @else if $zen-logo-position == "right" {
+                justify-content: flex-end;
+            }
         }
     }
 
@@ -489,16 +581,6 @@
 
     @include media-breakpoint-up(lg) {
         height: px($zen-header-height);
-    }
-
-    .header-single-line-mobile & {
-        @include media-breakpoint-down(md) {
-            @if $zen-logo-position == "center" or $zen-search-style == "default" {
-                max-width: 25%;
-            } @else {
-                max-width: 30%;
-            }
-        }
     }
 }
 
@@ -567,7 +649,7 @@
             color: var(--#{$prefix}btn-color); // needed because shopware skin
             border: var(--#{$prefix}btn-border-width) solid var(--#{$prefix}btn-border-color); // needed because shopware skin
             height: 40px;
-            box-shadow: 0 0 0 0 $zen-shop-navigation-bg;
+            @include zen-grow-shadow-base($zen-shop-navigation-bg);
 
             $size: 40px;
             @if $zen-search-style == 'default' {
@@ -602,10 +684,10 @@
 
                 @if $zen-shop-navigation-border == 1 {
                     @if ($zen-shop-navigation-border-hover-color == $zen-shop-navigation-hover-bg) {
-                        box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+                        @include zen-grow-shadow($zen-shop-navigation-hover-bg);
                     }
                 } @else {
-                    box-shadow: 0 0 0 .2rem $zen-shop-navigation-hover-bg;
+                    @include zen-grow-shadow($zen-shop-navigation-hover-bg);
                 }
 
                 .icon {
@@ -679,7 +761,6 @@
             flex-grow: 10;
             min-width: 200px;
             max-width: percent($zen-search-width-mobile);
-            padding-inline: $spacer;
 
             .header-search {
                 max-width: unset;
@@ -689,6 +770,32 @@
         @include media-breakpoint-up(md) {
             min-width: 260px;
             max-width: percent($zen-search-width);
+        }
+    }
+
+    @include media-breakpoint-up(sm) {
+        @if $zen-layout-forms-style != "underlined" and $zen-search-style != "expandable" and ($zen-search-focus-border == transparent or $zen-search-focus-border == $zen-search-focus-bg) {
+            .header-search {
+                .header-search-input {
+                    @include zen-grow-shadow-base($zen-search-bg);
+
+                    ~ .header-search-btn,
+                    ~ .header-close-btn {
+                        @include zen-grow-shadow-base($zen-search-bg);
+                    }
+
+                    &:focus-visible {
+                        border-color: $zen-search-focus-bg;
+                        @include zen-grow-shadow($zen-search-focus-bg);
+
+                        ~ .header-search-btn,
+                        ~ .header-close-btn {
+                            border-color: $zen-search-focus-bg;
+                            @include zen-grow-shadow($zen-search-focus-bg);
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -776,10 +883,19 @@
                 color: inherit;
             }
         }
+
+        &:focus-visible {
+            @include focus-visible($zen-search-color);
+        }
     }
 }
 
 .header-search-form {
+    // @deprecated tag:v6.8.0 - remove display none on .header-close-btn, because it is added only for backwards compatibility.
+    .header-close-btn {
+        display: none;
+    }
+
     &:has(.loader) {
         .header-close-btn {
             display: none;
@@ -790,16 +906,11 @@
             .input-group.has-validation { // increase priority
                 .header-search-btn {
                     display: flex;
-                    @include border-end-radius($zen-layout-input-radius * 1px);
-                }
-            }
-        }
-    }
 
-    &.header-search-form:has(.search-suggest) {// increase priority
-        .input-group.has-validation {
-            >.header-close-btn {
-                @include border-end-radius($zen-layout-input-radius * 1px);
+                    @if $zen-layout-forms-style != "underlined" {
+                        @include border-end-radius($zen-layout-input-radius * 1px);
+                    }
+                }
             }
         }
     }
@@ -814,6 +925,7 @@
     .loader {
         position: absolute;
         inset: 0;
+        color: inherit;
 
         // @deprecated tag:v6.8.0 - can be removed because of .is-loading-indicator-before .loader
         margin: auto;
@@ -842,10 +954,17 @@
 }
 
 .search-suggest-container {
-    color: $sw-text-color;
+    color: var(--#{$prefix}body-color);
+    background: var(--#{$prefix}body-bg);
+    border-color: var(--#{$prefix}border-color);
     padding: $spacer;
     @include border-radius($zen-layout-element-radius * 1px);
     z-index: $zen-search-suggest-zindex;
+
+    &::after {
+        background: var(--#{$prefix}body-bg);
+        border-color: var(--#{$prefix}border-color);
+    }
 
     @if $zen-search-style == 'default' {
         min-width: 100%;
@@ -868,12 +987,52 @@
     }
 }
 
+.suggest-product-listing, // commercial plugin
 .search-suggest-list {
     list-style: none;
     touch-action: manipulation;
     padding: initial;
     overflow-y: auto;
     margin-bottom: 0;
+
+    .search-suggest-item, // commercial plugin
+    .search-suggest-product {
+        @if $zen-search-suggest-separator == 0 {
+            border-bottom: none;
+        } @else  {
+            &:has(+ .search-suggest-total) {
+                border-bottom: none;
+            }
+        }
+    }
+}
+
+.search-suggest-product-variation,
+.search-suggest-product-list-price,
+.search-suggest-product-reference-price {
+    color: color-contrast($body-bg, $text-muted, $zen-light-text-muted);
+}
+
+.search-suggest-product-link {
+    color: var(--#{$prefix}body-color);
+    padding: $spacer-sm $spacer-sm $spacer-sm 0;
+    // remove text-decoration from standard
+    text-decoration: none;
+
+    &:hover {
+        color: $zen-link-color;
+    }
+
+    &:focus,
+    &:focus-visible {
+        color: $zen-link-color;
+        // we need inset to prevent overflow-y: auto to cut off the focus-ring
+        @include focus-visible($zen-link-color, true);
+    }
+}
+
+.search-suggest-product-price {
+    text-align: right;
 }
 
 .search-suggest-total-link {
@@ -969,6 +1128,7 @@
 
     // search suggests
     .search-suggest-container {
+        width: 100%;
         top: calc(100% + 12px); // input height + arrow
 
         @include media-breakpoint-up(sm) {
@@ -1116,27 +1276,6 @@
     }
 }
 
-.search-suggest-product-link {
-    padding: $spacer-sm $spacer-sm $spacer-sm 0;
-    // remove text-decoration from standard
-    text-decoration: none;
-
-    &:hover {
-        color: $zen-link-color;
-    }
-
-    &:focus,
-    &:focus-visible {
-        color: $zen-link-color;
-        // we need inset to prevent overflow-y: auto to cut off the focus-ring
-        @include focus-visible($zen-link-color, true);
-    }
-}
-
-.search-suggest-product-price {
-    text-align: right;
-}
-
 // header with border-radius
 @if $zen-header-border-top-left-radius > 0 or $zen-header-border-top-right-radius > 0 or $zen-header-border-bottom-left-radius > 0 or $zen-header-border-bottom-right-radius > 0 {
     .header-multi-line:not(.js-header-sticky),
@@ -1195,10 +1334,6 @@
             @include media-breakpoint-up(lg) {
                 border-radius: 0 0 var(--#{$zen-prefix}bottom-right) var(--#{$zen-prefix}bottom-left);
             }
-
-            @if $zen-header-border-bottom == 1 {
-                border-bottom: px($zen-header-border-bottom-width) solid $zen-header-border-bottom-color;
-            }
         }
 
         // default top bar and marketing banner has content
@@ -1253,10 +1388,6 @@
             transition: border-radius .2s ease;
             border-radius: var(--#{$zen-prefix}top-left) var(--#{$zen-prefix}top-right) var(--#{$zen-prefix}bottom-right) var(--#{$zen-prefix}bottom-left);
 
-            @if $zen-header-border-bottom == 1 {
-                border-bottom: px($zen-header-border-bottom-width) solid $zen-header-border-bottom-color;
-            }
-
             @include media-breakpoint-up(lg) {
                 .js-top-bar-open & {
                     border-radius: 0 0 var(--#{$zen-prefix}bottom-right) var(--#{$zen-prefix}bottom-left);
@@ -1279,19 +1410,30 @@
     .header-multi-line:not(.js-header-sticky),
     .header-two-line:not(.js-header-sticky) {
         .nav-main {
+            transition: border-bottom .3s;
             border-bottom: px($zen-header-border-bottom-width) solid $zen-header-border-bottom-color;
         }
     }
 
     .header-single-line:not(.js-header-sticky) {
         .nav-header {
+            transition: border-bottom .3s;
             border-bottom: px($zen-header-border-bottom-width) solid $zen-header-border-bottom-color;
         }
     }
 }
 
-.header-bg-opacity {
-    .header-bg-opacity {
-        box-shadow: none;
+@if $zen-header-sticky-border-bottom == 1 {
+    .header-multi-line.js-header-sticky,
+    .header-two-line.js-header-sticky {
+        .nav-main {
+            border-bottom: px($zen-header-sticky-border-bottom-width) solid $zen-header-sticky-border-bottom-color;
+        }
+    }
+
+    .header-single-line.js-header-sticky {
+        .nav-header {
+            border-bottom: px($zen-header-sticky-border-bottom-width) solid $zen-header-sticky-border-bottom-color;
+        }
     }
 }

@@ -1,0 +1,8 @@
+{% block zen_text_link %}
+<button
+    type="button"
+    class="zen-text-link"
+    :disabled="disabled"
+    @click="$emit('click', $event)"
+><slot></slot></button>
+{% endblock %}

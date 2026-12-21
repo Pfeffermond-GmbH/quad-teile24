@@ -1,0 +1,70 @@
+// the ring is present in every submit button but only visible while the button is loading
+.zen-btn-loading-ring {
+    display: none;
+    position: absolute;
+    top: calc((#{$zen-btn-loading-outline-offset} + #{$zen-btn-loading-outline-width}) * -1);
+    left: calc((#{$zen-btn-loading-outline-offset} + #{$zen-btn-loading-outline-width}) * -1);
+    width: calc(100% + (#{$zen-btn-loading-outline-offset} + #{$zen-btn-loading-outline-width}) * 2);
+    height: calc(100% + (#{$zen-btn-loading-outline-offset} + #{$zen-btn-loading-outline-width}) * 2);
+    overflow: visible;
+    pointer-events: none;
+
+    rect {
+        // inset by half the stroke width so the stroke is not clipped at the svg edges
+        x: calc(#{$zen-btn-loading-outline-width} * .5);
+        y: calc(#{$zen-btn-loading-outline-width} * .5);
+        width: calc(100% - #{$zen-btn-loading-outline-width});
+        height: calc(100% - #{$zen-btn-loading-outline-width});
+        // uses the same theme variable as the .btn border-radius - the --bs-btn-border-radius
+        // CSS variable does NOT reflect the actual radius, because the theme sets it via scss.
+        // NOTE: only ry is set on purpose - svg clamps rx (half width) and ry (half height)
+        // INDEPENDENTLY, which renders elliptical corners on pill buttons. The percentage in
+        // min() resolves against the ring height, and the unset rx defaults to 'auto', which
+        // copies the ry value - so both axes stay identical and pills become a perfect stadium.
+        ry: min(#{$zen-btn-loading-outline-radius}, 50%);
+        fill: none;
+        stroke: var(--#{$zen-prefix}btn-loading-outline-color);
+        stroke-width: $zen-btn-loading-outline-width;
+        stroke-dasharray: #{strip-unit($zen-btn-loading-outline-dash)} #{strip-unit($zen-btn-loading-outline-gap)};
+        animation: zen-btn-loading-march 1s linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+}
+
+// intentionally NOT covering .is-loading-indicator-inner: callers that hardcode the position
+// 'inner' (e.g. the address manager) replace the whole button content including the injected
+// ring - they keep the default core spinner behavior instead.
+.btn.is-loading-indicator-before,
+.btn.is-loading-indicator-after {
+    position: relative;
+    overflow: visible; // the ring sits outside the button and must not be clipped
+
+    // hide the spinner visually but keep it in the DOM - role="status" still announces the loading state to screen readers
+    .loader {
+        @include visually-hidden();
+    }
+
+    .zen-btn-loading-ring {
+        display: block;
+    }
+}
+
+.btn {
+    --#{$zen-prefix}btn-loading-outline-color: var(--#{$prefix}btn-bg);
+}
+
+@each $color, $value in $theme-colors {
+    .btn-outline-#{$color} {
+        --#{$zen-prefix}btn-loading-outline-color: var(--#{$prefix}btn-color);
+    }
+}
+
+// moving the offset by exactly one dash period results in a seamless loop
+@keyframes zen-btn-loading-march {
+    to {
+        stroke-dashoffset: calc((#{$zen-btn-loading-outline-dash} + #{$zen-btn-loading-outline-gap}) * -1);
+    }
+}

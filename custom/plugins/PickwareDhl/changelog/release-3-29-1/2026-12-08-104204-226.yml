@@ -1,0 +1,7 @@
+id: 811527e658df49ec865079d95efe74c6
+version_upgrade: patch
+message:
+  de: Verbessert die Stabilität des Plugins.
+  en: Improves the stability of the plugin.
+modules:
+  - general

@@ -8,6 +8,7 @@ Contains the overrides to all variables that the theme uses.
  * Variables, Mixins, Functions
  * ---------------------------- */
 @import '~vendor/bootstrap/scss/functions'; // needed to use bootstraps contrast functions in overrides
+@import 'abstract/utilities/adaptive-color';
 @import 'abstract/utilities/is-transparent';
 @import 'abstract/utilities/is-not-transparent';
 @import 'abstract/utilities/strip-unit'; // order! will be used in the following imports!

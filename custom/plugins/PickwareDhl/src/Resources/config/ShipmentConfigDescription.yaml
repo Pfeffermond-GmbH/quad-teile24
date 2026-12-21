@@ -76,7 +76,7 @@ elements:
         options:
           - value: '0'
             label:
-              en-GB: No visual age control
+              en-GB: No visual check of age
               de-DE: Keine Alterssichtprüfung
           - value: '16'
             label:
@@ -155,28 +155,49 @@ elements:
       - name: premium
         type: boolean
         showConditions:
-          product:
-            - V66WPI # DHL Warenpost International
-            - V53WPAK # DHL Paket International
+          product: V66WPI # DHL Warenpost International
         label:
           en-GB: Premium service
           de-DE: Premium-Service
         default: false
+      - name: internationalDeliveryType
+        type: single-select
+        showConditions:
+          product: V53WPAK # DHL Paket International
+        label:
+          en-GB: Delivery type
+          de-DE: Zustellart
+        helpText:
+          en-GB: 'Premium: faster delivery. Economy: cheaper delivery with a longer transit time. Closest drop point delivery: delivery to a parcel shop or parcel locker near the recipient, requires the e-mail address or phone number of the recipient. Standard leaves the choice to DHL. Which delivery types are available depends on the destination country. If the selected delivery type is not available there, DHL may use a different one.'
+          de-DE: 'Premium: schnellere Zustellung. Economy: günstigere Zustellung mit längerer Laufzeit. Zustellung an die nächste Annahmestelle: Zustellung an einen Paketshop oder Paketautomaten in der Nähe des Empfängers, erfordert die E-Mail-Adresse oder Telefonnummer des Empfängers. Standard überlässt DHL die Wahl. Welche Zustellarten verfügbar sind, hängt vom Zielland ab. Ist die gewählte Zustellart dort nicht verfügbar, kann DHL eine andere verwenden.'
+        options:
+          - value: ''
+            label:
+              en-GB: Standard
+              de-DE: Standard
+          - value: economy
+            label:
+              en-GB: Economy
+              de-DE: Economy
+          - value: premium
+            label:
+              en-GB: Premium
+              de-DE: Premium
+          - value: closestDropPoint
+            label:
+              en-GB: Closest drop point delivery
+              de-DE: Zustellung an die nächste Annahmestelle
+        default: ''
       - name: postalDeliveryDutyPaid
         type: boolean
         showConditions:
           product: V53WPAK # DHL Paket International
+        helpText:
+          en-GB: 'You pay the import duties and taxes instead of the recipient (Postal Delivery Duty Paid). Available for selected destination countries only.'
+          de-DE: 'Du übernimmst die Einfuhrabgaben anstelle des Empfängers (Postal Delivery Duty Paid). Nur für ausgewählte Zielländer verfügbar.'
         label:
           en-GB: Postal delivery duty paid
           de-DE: Übernahme der Einfuhrabgaben
-        default: false
-      - name: closestDroppointDelivery
-        type: boolean
-        showConditions:
-          product: V53WPAK # DHL Paket International
-        label:
-          en-GB: Closest droppoint delivery
-          de-DE: Zustellung zur nächsten Annahmestelle
         default: false
       - name: signedForByRecipient
         type: boolean
@@ -202,6 +223,26 @@ elements:
           en-GB: 'Climate-neutral shipping service for environmentally friendly deliveries.'
           de-DE: 'Klimaneutraler Versandservice für umweltfreundliche Zustellungen.'
         default: false
+      - name: costCenter
+        type: text
+        label:
+          en-GB: Note on the label
+          de-DE: Notiz auf dem Etikett
+        helpText:
+          en-GB: 'Free text printed on the shipping label, e.g. to tell parcels of several shops on one DHL contract apart. DHL calls this field "cost centre". Up to 50 characters.'
+          de-DE: 'Freitext, der auf das Versandetikett gedruckt wird, z. B. um Pakete mehrerer Shops mit einem DHL-Vertrag zu unterscheiden. Bei DHL heißt dieses Feld „Kostenstelle“. Bis zu 50 Zeichen.'
+        default: ''
+      - name: shipDate
+        type: date
+        minDate: today
+        label:
+          en-GB: Handover date
+          de-DE: Einlieferungsdatum
+        helpText:
+          en-GB: 'The day you hand the parcel over to DHL. Without a date, today is used.'
+          de-DE: 'Der Tag, an dem Du das Paket an DHL übergibst. Ohne Angabe wird der heutige Tag verwendet.'
+        showConditions:
+          $context.isLabelCreation: true
 
   - type: group
     label:
@@ -222,7 +263,7 @@ elements:
         label:
           en-GB: First name
           de-DE: Vorname
-        default: ''
+        default: $context.order.firstName
         showConditions:
           $context.isLabelCreation: true
           identCheckEnabled: true
@@ -231,7 +272,7 @@ elements:
         label:
           en-GB: Surname
           de-DE: Nachname
-        default: ''
+        default: $context.order.lastName
         showConditions:
           $context.isLabelCreation: true
           identCheckEnabled: true
@@ -240,7 +281,7 @@ elements:
         label:
           en-GB: Date of birth
           de-DE: Geburtsdatum
-        default:
+        default: $context.order.birthday
         showConditions:
           $context.isLabelCreation: true
           identCheckEnabled: true
@@ -325,11 +366,11 @@ elements:
       - name: endorsement
         type: single-select
         label:
-          en-GB: Endorsement (Sender's Instructions)
-          de-DE: Vorausverfügung
+          en-GB: If undeliverable
+          de-DE: Bei Unzustellbarkeit
         helpText:
-          en-GB: The service is mandatory for international shipments and defines the handling of parcels that cannot be delivered.
-          de-DE: Der Service ist für internationale Sendungen verpflichtend und definiert die Behandlung von Paketen, die nicht zugestellt werden können.
+          en-GB: Defines what DHL does with parcels that cannot be delivered (endorsement). Mandatory for international shipments.
+          de-DE: Legt fest, was DHL mit Paketen macht, die nicht zugestellt werden können (Vorausverfügung). Für internationale Sendungen verpflichtend.
         options:
           - value: ''
             label:
@@ -337,12 +378,12 @@ elements:
               de-DE: Keine Angabe
           - value: 'IMMEDIATE'
             label:
-              en-GB: Immediate return to sender
-              de-DE: Sofortige Rücksendung an den Absender (entgeltlich)
+              en-GB: Return to sender immediately (charged)
+              de-DE: Sofort an den Absender zurücksenden (entgeltlich)
           - value: 'ABANDONMENT'
             label:
-              en-GB: Abandonment of Parcel (free of charge)
-              de-DE: Preisgabe des Paketes durch den Absender (entgeltfrei)
+              en-GB: Abandon parcel (free of charge)
+              de-DE: Paket preisgeben (entgeltfrei)
         default: ''
         showConditions:
           product: V53WPAK # DHL Paket International
@@ -358,70 +399,86 @@ elements:
         - V54EPAK # DHL Europaket
         - V66WPI # DHL Warenpost International
     elements:
-      - name: createExportDocuments
-        type: boolean
+      - name: customsClearance
+        type: single-select
         label:
-          en-GB: Create export documents
-          de-DE: Exportdokumente erstellen
-        default: false
+          de-DE: Zollabwicklung
+          en-GB: Customs clearance
+        helpText:
+          de-DE: 'Mit der Zollinhaltserklärung zum Ausdrucken erstellt DHL eine Zollinhaltserklärung, die am Paket angebracht wird. Papierlos überträgt die Handelsrechnung der Bestellung digital an DHL, für alle Zielländer, für die DHL die papierlose Verzollung anbietet. DHL erstellt die Handelsrechnung nicht, deshalb muss eine als Handelsrechnung oder Zolldokument an der Bestellung hängen und beim Erstellen des Etiketts im Tab „Dokumente“ ausgewählt sein. Ohne sie wird kein Etikett erstellt.'
+          en-GB: 'With the customs declaration to print, DHL creates a customs declaration to attach to the parcel. Paperless transmits the commercial invoice of the order to DHL digitally, for all destination countries for which DHL offers paperless customs. DHL does not create the commercial invoice, so one must be attached to the order as a commercial invoice or customs document and selected in the "Documents" tab when creating the label. Without it, no label is created.'
+        default: ''
+        options:
+          - value: ''
+            label:
+              de-DE: Keine Exportdokumente
+              en-GB: No export documents
+          - value: printedCustomsDeclaration
+            label:
+              de-DE: Zollinhaltserklärung (CN23) zum Ausdrucken
+              en-GB: Customs declaration (CN23) to print
+          - value: paperlessWithOwnCommercialInvoice
+            label:
+              de-DE: Papierlos durch Hochladen der eigenen Handelsrechnung
+              en-GB: Paperless by uploading own commercial invoice
+            showConditions:
+              product: V53WPAK # DHL Paket International
       - name: incotermEurope
         type: single-select
         label:
           de-DE: Incoterm
           en-GB: Incoterm
         showConditions:
-          createExportDocuments: true
+          customsClearance:
+            - printedCustomsDeclaration
+            - paperlessWithOwnCommercialInvoice
           product: V54EPAK # Europaket
         default: null
         options:
+          - value: DAP
+            label:
+              de-DE: 'Geliefert benannter Ort (DAP)'
+              en-GB: 'Delivered at place (DAP)'
           - value: DDP
             label:
               de-DE: 'Frei Haus inkl. Zollabfertigung, Zölle und Steuern (DDP)'
               en-GB: 'Delivered duty paid (DDP)'
-          - value: DXV
-            label:
-              de-DE: 'Frei Haus inkl. Zollabfertigung, Zölle exkl. Steuern (DXV)'
-              en-GB: 'Delivered duty paid excluding taxes (DXV)'
-          - value: DAP
-            label:
-              de-DE: 'geliefert benannter Ort (DAP)'
-              en-GB: 'Delivered at place (DAP)'
-          - value: DDX
-            label:
-              de-DE: 'Frei Haus inkl. Zollabfertigung, exkl. Zölle und Steuern (DDX)'
-              en-GB: 'Delivered duty paid excluding duties and taxes (DDX)'
-          - value: CPT
-            label:
-              de-DE: 'Fracht bezahlt bis (CPT)'
-              en-GB: 'Carriage paid to (CPT)'
-      - name: incotermInternational
+      - name: typeOfShipment
         type: single-select
         label:
-          de-DE: Incoterm
-          en-GB: Incoterm
+          de-DE: Art der Sendung
+          en-GB: Type of shipment
         showConditions:
-          createExportDocuments: true
-          product:
-            - V53WPAK # Dhl Paket International
-            - V66WPI # DHL Warenpost International
-        default: null
+          customsClearance:
+            - printedCustomsDeclaration
+            - paperlessWithOwnCommercialInvoice
+          $context.isLabelCreation: true
+        default: $context.customsInformation.typeOfShipment
         options:
-          - value: DDP
+          - value: gift
             label:
-              de-DE: 'Frei Haus inkl. Zollabfertigung, Zölle und Steuern (DDP)'
-              en-GB: 'Delivered duty paid (DDP)'
-          - value: DXV
+              de-DE: Geschenk
+              en-GB: Gift
+          - value: documents
             label:
-              de-DE: 'Frei Haus inkl. Zollabfertigung, Zölle exkl. Steuern (DXV)'
-              en-GB: 'Delivered duty paid excluding taxes (DXV)'
-          - value: DAP
+              de-DE: Dokumente
+              en-GB: Documents
+          - value: commercial-sample
             label:
-              de-DE: 'geliefert benannter Ort (DAP)'
-              en-GB: 'Delivered at place (DAP)'
-          - value: DDX
+              de-DE: Warenmuster
+              en-GB: Commercial sample
+          - value: sale-of-goods
             label:
-              de-DE: 'Frei Haus inkl. Zollabfertigung, exkl. Zölle und Steuern (DDX)'
-              en-GB: 'Delivered duty paid excluding duties and taxes (DDX)'
+              de-DE: Handelsware
+              en-GB: Sale of goods
+          - value: returned-goods
+            label:
+              de-DE: Warenrücksendung
+              en-GB: Returned goods
+          - value: other
+            label:
+              de-DE: Sonstiges
+              en-GB: Other
   - name: advancedSettings
     type: group
     label:
@@ -431,6 +488,46 @@ elements:
       - name: printOnlyIfCodeable
         type: boolean
         label:
-          en-GB: Create label only if address is codeable
-          de-DE: Label nur erzeugen, wenn Adresse leitcodierbar
+          en-GB: Create label only if the address is codeable
+          de-DE: Etikett nur erstellen, wenn die Adresse leitcodierbar ist
+        helpText:
+          en-GB: 'DHL then refuses addresses it cannot assign to a delivery route, e.g. because of a typo in the street or postal code. Without this option, the label is created anyway, but DHL may charge an additional fee.'
+          de-DE: 'DHL lehnt dann Adressen ab, die sich keiner Zustellroute zuordnen lassen, z. B. wegen eines Tippfehlers in Straße oder Postleitzahl. Ohne diese Option wird das Etikett trotzdem erstellt, DHL kann dafür aber ein zusätzliches Entgelt berechnen.'
         default: true
+
+  - type: group
+    label:
+      de-DE: Etiketten
+      en-GB: Labels
+    elements:
+      - name: labelPrintFormat
+        type: single-select
+        label:
+          de-DE: Etikettenformat
+          en-GB: Label format
+        default: ''
+        options:
+          - value: ''
+            label:
+              de-DE: Wie in den Einstellungen des Versanddienstleisters
+              en-GB: As in the carrier settings
+          - value: 'A4'
+            label:
+              de-DE: 'DIN A4'
+              en-GB: 'DIN A4'
+          - value: '910-300-700'
+            label:
+              de-DE: 'Laserdrucker: 105 x 208 mm auf DIN-A5-Bogen (910-300-700)'
+              en-GB: 'Laser printer: 105 x 208 mm on DIN A5 sheet (910-300-700)'
+          - value: '910-300-300'
+            label:
+              de-DE: 'Laserdrucker: 105 x 148 mm auf DIN-A5-Bogen (910-300-300)'
+              en-GB: 'Laser printer: 105 x 148 mm on DIN A5 sheet (910-300-300)'
+          - value: '910-300-600'
+            label:
+              de-DE: 'Thermodrucker: 103 x 199 mm (910-300-600)'
+              en-GB: 'Thermal printer: 103 x 199 mm (910-300-600)'
+          - value: '910-300-400'
+            label:
+              de-DE: 'Thermodrucker: 103 x 150 mm (910-300-400)'
+              en-GB: 'Thermal printer: 103 x 150 mm (910-300-400)'

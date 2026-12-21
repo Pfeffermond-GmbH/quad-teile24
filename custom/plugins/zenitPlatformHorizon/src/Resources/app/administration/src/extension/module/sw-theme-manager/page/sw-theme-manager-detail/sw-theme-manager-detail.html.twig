@@ -1,14 +1,37 @@
-{# Preset import button #}
+{# Theme-Konfiguration search, scoped to the theme currently being edited - only offered for zenit themes #}
+{% block sw_theme_manager_detail_search_bar %}
+    <template #search-bar>
+        <sw-search-bar
+            v-if="theme && isZenTheme"
+            :placeholder="$tc('zen-theme-horizon.extension.search.placeholder')"
+            initial-search-type="theme_config"
+            :type-search-always-in-container="true"
+        />
+        <sw-search-bar
+            v-else
+            :placeholder="$t('sw-theme-manager.general.placeholderSearchBar')"
+            :entity-service="themeRepository"
+            @search="onSearch"
+        />
+    </template>
+{% endblock %}
+
+{# Wizard button next to save #}
 {% block sw_theme_manager_detail_smart_bar_actions_save %}
-    <sw-button-process
+    <mt-button
         v-if="isZenTheme"
-        class="zen-theme-horizon-theme-manager__preset-import"
-        @click="openImportConfigurationModal"
+        class="zen-theme-wizard-reopen"
         variant="secondary"
-        :disabled="isLoading || !acl.can('theme.editor')"
+        :disabled="isLoading"
+        @click="openWizardPromo"
     >
-        {{ $t('zen-theme-horizon.extension.detail.presetSelection.openModal') }}
-    </sw-button-process>
+        <img
+            class="zen-theme-wizard-reopen__icon"
+            :src="assetFilter('/zenitplatformhorizon/administration/static/img/zenit-icon.svg')"
+            alt=""
+        >
+        {{ $t('zen-theme-horizon.extension.detail.wizard.reopenLink') }}
+    </mt-button>
 
     <sw-button-process
         v-tooltip.bottom="{
@@ -28,107 +51,45 @@
     </sw-button-process>
 {% endblock %}
 
-{# Preset import modal #}
-{% block sw_theme_manager_detail_error_modal %}
-    {% parent() %}
-
-    {% block zen_theme_manager_detail_preset_modal %}
-        <sw-modal
-            v-if="showImportModalHorizon"
-            @modal-close="closeImportModal"
-            :isLoading="importModalIsLoading"
-            :title="$t('zen-theme-horizon.extension.detail.presetSelection.modal.title')"
-            variant="large"
-        >
-            <sw-container
-                class="zen-theme-horizon-theme-manager__grid-container"
-                columns="5fr 4fr"
-            >
-                <div class="zen-theme-horizon-theme-manager__select-container">
-                    <mt-banner
-                        variant="attention"
-                        :hideIcon="true"
-                    >
-                        <span v-html="$t('zen-theme-horizon.extension.detail.presetSelection.modal.warning')"></span>
-                    </mt-banner>
-                    <mt-select
-                        :label="$t('zen-theme-horizon.extension.detail.presetSelection.modal.heading')"
-                        :disabled="isLoading"
-                        v-model="presetIndex"
-                        :options="presetValues"
-                        @update:model-value="selectPreset"
-                        hideClearableButton
-                    />
-                    <span v-if="!demoDataPlugin">
-                        {{ $t('zen-theme-horizon.extension.detail.presetSelection.modal.demoData.beforeText') }}
-                        <a
-                            class="zen-link"
-                            href="https://demodata.zenit.design/"
-                            :title="$t('zen-theme-horizon.extension.detail.presetSelection.modal.demoData.demoDataPlugin')"
-                            target="_blank"
-                            rel="noopener"
-                        >
-                            {{ $t('zen-theme-horizon.extension.detail.presetSelection.modal.demoData.demoDataPlugin') }}
-                        </a>
-                        {{ $t('zen-theme-horizon.extension.detail.presetSelection.modal.demoData.afterText') }}.
-                    </span>
-                    <span v-else>
-                        {{ $t('zen-theme-horizon.extension.detail.presetSelection.modal.demoData.beforeTextInstalled') }}
-                        <router-link
-                            class="zen-link"
-                            :to="{ name: 'zen.demodata.index'}"
-                            :title="$t('zen-theme-horizon.extension.detail.presetSelection.modal.demoData.importHere')"
-                        >
-                            {{ $t('zen-theme-horizon.extension.detail.presetSelection.modal.demoData.importHere') }}
-                        </router-link>.
-                    </span>
-                </div>
-                <figure class="zen-theme-horizon-theme-manager__preview-container zen-bordered">
-                    <img
-                        class="zen-theme-horizon-theme-manager__preview-image"
-                        :src="assetFilter('/zenitplatform' + themeName + '/administration/static/img/demo-preview/' + presetImage + '.webp')"
-                        :alt="presetImage"
-                    />
-                </figure>
-            </sw-container>
-            <template #modal-footer>
-                <mt-button
-                    variant="action"
-                    :disabled="isLoading"
-                    @click.prevent="importConfiguration"
-                >
-                    {{ $t('zen-theme-horizon.extension.detail.presetSelection.modal.import') }}
-                </mt-button>
-                <mt-button
-                    variant="primary"
-                    :disabled="importModalIsLoading"
-                    @click.prevent="importAndSaveConfiguration"
-                >
-                    {{ $t('zen-theme-horizon.extension.detail.presetSelection.modal.importSave') }}
-                </mt-button>
-            </template>
-        </sw-modal>
-    {% endblock %}
-{% endblock %}
-
 {# TOC sidebar #}
 {% block sw_theme_manager_detail_content_areas %}
-    <template v-if="isThemeHorizon">
+    <template v-if="isZenTheme">
         <div class="zen-theme-manager-detail__inner">
             <div class="zen-theme-manager-detail__sidebar">
                 {% block zen_theme_manager_detail_toc %}
                     <div class="zen-toc zen-theme-manager-detail-toc">
-                        <template v-for="(block, blockName) in tab.blocks">
-                            <a
-                                class="zen-theme-manager-detail-toc__item"
-                                v-if="block.label"
-                                :key="blockName"
-                                :class="{ active: activeToc === (tabName + '-' + blockName) }"
-                                @click="onScrollTo(tabName + '-' + blockName)"
-                            >
-                                {{ block.label }}
-                            </a>
-                        </template>
+                        <ul class="zen-theme-manager-detail-toc__list">
+                            <template v-for="(block, blockName) in tab.blocks">
+                                <li>
+                                    <a
+                                        class="zen-theme-manager-detail-toc__item"
+                                        v-if="block.label && !excludeFromToc.includes(`${tabName}-${blockName}`)"
+                                        :key="blockName"
+                                        :class="{ active: activeTocBlock === tabName + '-' + blockName }"
+                                        @click="onScrollTo(tabName + '-' + blockName)"
+                                    >
+                                        <span class="zen-theme-manager-detail-toc__item-label">{{ block.label }}</span>
+                                    </a>
+                                    <div class="zen-theme-manager-detail-toc__sublist-wrapper">
+                                        <ul class="zen-theme-manager-detail-toc__list zen-theme-manager-detail-toc__sublist">
+                                            <template v-for="(section, sectionName) in block.sections" :key="sectionName">
+                                                <li>
+                                                    <a
+                                                        class="zen-theme-manager-detail-toc__item"
+                                                        v-if="section.label"
+                                                        :key="sectionName"
+                                                        :class="{ active: activeTocSection === tabName + '-' + blockName + '-' + sectionName }"
+                                                        @click="onScrollTo(tabName + '-' + blockName + '-' + sectionName)"
+                                                    >
+                                                        <span class="zen-theme-manager-detail-toc__item-label">{{ section.label }}</span>
+                                                    </a>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
                     </div>
                 {% endblock %}
             </div>
@@ -143,12 +104,24 @@
     </template>
 {% endblock %}
 
-{# TOC anchor #}
+{# TOC anchor - tab sections #}
 {% block sw_theme_manager_detail_content_sections %}
     <div
-        v-if="isThemeHorizon"
+        v-if="isZenTheme"
         :id="tabName + '-' + blockName"
         class="zen-theme-config-toc__anchor"
+    >
+    </div>
+
+    {% parent() %}
+{% endblock %}
+
+{# TOC anchor - block sections #}
+{% block sw_theme_manager_detail_content_fields %}
+    <div
+        v-if="isZenTheme"
+        :id="tabName + '-' + blockName + '-' + sectionName"
+        class="zen-theme-config-toc__anchor_block_section"
     >
     </div>
 
@@ -160,7 +133,7 @@
     {% parent() %}
 
     <mt-card
-        v-if="isThemeHorizon"
+        v-if="isZenTheme"
         hero
         position-identifier="zen-welcome-content"
         class="zen-welcome-content"
@@ -172,14 +145,62 @@
     </mt-card>
 {% endblock %}
 
-{# sublabe implementation #}
+{# sublabel implementation #}
 {% block sw_theme_manager_detail_content_fields %}
+{% block zen_theme_manager_detail_doc_link %}
+        <sw-external-link
+            v-if="isZenTheme && zenGetDocUrl(tabName, blockName, sectionName)"
+            class="zen-theme-config-doc-link"
+            :href="zenGetDocUrl(tabName, blockName, sectionName)"
+            small
+        >
+            {{ $t('zen-theme-horizon.extension.detail.docLink') }}
+        </sw-external-link>
+{% endblock %}
+
     <div
-        v-if="isThemeHorizon && section.sublabel"
+        v-if="isZenTheme && section.sublabel"
         class="sw-theme-manager-detail__content--section_sub_title"
     >
         {{ section.sublabel }}
     </div>
 
     {% parent() %}
+{% endblock %}
+
+{# Wizard popup - shown once on the first visit of an untouched zenit theme #}
+{% block sw_theme_manager_detail_error_modal %}
+    {% parent %}
+
+    <sw-modal
+        v-if="wizardPromoOpen"
+        class="zen-wizard-promo"
+        :title="$t('zen-theme-horizon.extension.detail.wizard.promoTitle')"
+        variant="small"
+        @modal-close="closeWizardPromo"
+    >
+        {# stylized collage of the wizard #}
+        <zen-wizard-collage class="zen-wizard-promo__hero"></zen-wizard-collage>
+
+        <p class="zen-wizard-promo__text">{{ $t('zen-theme-horizon.extension.detail.wizard.promoText') }}</p>
+
+        <ul class="zen-wizard-promo__list">
+            <li v-for="point in ['promoPoint1', 'promoPoint2', 'promoPoint3']" :key="point">
+                <mt-icon name="regular-checkmark-xs" size="14" aria-hidden="true" />
+                {{ $t(`zen-theme-horizon.extension.detail.wizard.${point}`) }}
+            </li>
+        </ul>
+
+        <template #modal-footer>
+            <zen-text-link @click="closeWizardPromo">
+                {{ $t('zen-theme-horizon.extension.detail.wizard.promoLater') }}
+            </zen-text-link>
+            <mt-button
+                variant="primary"
+                @click="startWizardFromPromo"
+            >
+                {{ $t('zen-theme-horizon.extension.detail.wizard.promoStart') }}
+            </mt-button>
+        </template>
+    </sw-modal>
 {% endblock %}

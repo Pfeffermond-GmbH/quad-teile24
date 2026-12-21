@@ -11,23 +11,34 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Config\Model;
 
+use Pickware\BusinessDomainBundle\BusinessDomain;
+use Pickware\BusinessDomainBundle\Domain;
 use Pickware\DalBundle\Field\JsonSerializableObjectField;
 use Pickware\DalBundle\Field\NonUuidFkField;
 use Pickware\ShippingBundle\Carrier\Model\CarrierDefinition;
+use Pickware\ShippingBundle\CustomsInformation\Model\ShippingMethodConfigCustomsIdentificationNumberDefinition;
+use Pickware\ShippingBundle\OrderDocumentTransmission\OrderDocumentTransmissionConfiguration;
 use Pickware\ShippingBundle\ParcelPacking\ParcelPackingConfiguration;
 use Pickware\ShippingBundle\Privacy\PrivacyConfiguration;
 use Pickware\ShippingBundle\Shipment\AddressConfiguration;
+use Pickware\ShippingBundle\Shipment\CustomerReferenceConfiguration;
 use Shopware\Core\Checkout\Shipping\ShippingMethodDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\FkField;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\CascadeDelete;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\PrimaryKey;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\Flag\Required;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\IdField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\JsonField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\ManyToOneAssociationField;
+use Shopware\Core\Framework\DataAbstractionLayer\Field\OneToManyAssociationField;
 use Shopware\Core\Framework\DataAbstractionLayer\Field\OneToOneAssociationField;
 use Shopware\Core\Framework\DataAbstractionLayer\FieldCollection;
 
+/**
+ * @extends EntityDefinition<ShippingMethodConfigEntity>
+ */
+#[BusinessDomain(Domain::Shipping)]
 class ShippingMethodConfigDefinition extends EntityDefinition
 {
     public const ENTITY_NAME = 'pickware_shipping_shipping_method_config';
@@ -97,6 +108,25 @@ class ShippingMethodConfigDefinition extends EntityDefinition
                 'addressConfiguration',
                 AddressConfiguration::class,
             ))->addFlags(new Required()),
+
+            (new JsonSerializableObjectField(
+                'customer_reference_configuration',
+                'customerReferenceConfiguration',
+                CustomerReferenceConfiguration::class,
+            ))->addFlags(new Required()),
+
+            (new JsonSerializableObjectField(
+                'order_document_transmission_configuration',
+                'orderDocumentTransmissionConfiguration',
+                OrderDocumentTransmissionConfiguration::class,
+            ))->addFlags(new Required()),
+
+            (new OneToManyAssociationField(
+                propertyName: 'customsIdentificationNumbers',
+                referenceClass: ShippingMethodConfigCustomsIdentificationNumberDefinition::class,
+                referenceField: 'shipping_method_config_id',
+                localField: 'id',
+            ))->addFlags(new CascadeDelete(cloneRelevant: false)),
         ]);
     }
 
@@ -109,6 +139,8 @@ class ShippingMethodConfigDefinition extends EntityDefinition
             'parcelPackingConfiguration' => new ParcelPackingConfiguration(),
             'privacyConfiguration' => new PrivacyConfiguration(),
             'addressConfiguration' => new AddressConfiguration(),
+            'customerReferenceConfiguration' => new CustomerReferenceConfiguration(),
+            'orderDocumentTransmissionConfiguration' => new OrderDocumentTransmissionConfiguration(),
         ];
     }
 }

@@ -1,0 +1,29 @@
+// Grid of N equal columns on top of the bootstrap grid
+//
+// Bootstrap's native `col-*` classes only divide cleanly for divisors of 12 (1, 2, 3, 4, 6, 12).
+// Any other column count (5, 7, 11, ...) would require hand-crafted fractional helper classes.
+//
+// Instead of dividing 12, we derive the width directly from the desired item count via
+// `calc(100% / N)`. This works for ANY count and keeps the bootstrap row/gutter machinery intact.
+//
+// Usage in markup: `col-items-7`, `col-sm-items-7`, ... `col-xxl-items-7`
+// `media-breakpoint-up` is used so the classes inherit upwards like the native grid.
+
+@mixin zen-make-grid-of-n-columns($max: $grid-columns, $breakpoints: $grid-breakpoints) {
+    @each $breakpoint in map-keys($breakpoints) {
+        $infix: breakpoint-infix($breakpoint, $breakpoints);
+
+        @include media-breakpoint-up($breakpoint, $breakpoints) {
+            @for $i from 1 through $max {
+                .col#{$infix}-items-#{$i} {
+                    flex: 0 0 auto;
+                    width: calc(100% / #{$i});
+                }
+            }
+        }
+    }
+}
+
+@if $enable-grid-classes {
+    @include zen-make-grid-of-n-columns();
+}

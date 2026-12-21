@@ -13,9 +13,9 @@
           },
           "tab": {
             "content": "Inhalt",
-            "basicSettings": "Grundeinstellungen",
-            "textSettings": "Text Einstellungen",
-            "imageSettings": "Bild Einstellungen"
+            "settings": "Einstellungen",
+            "text": "Text",
+            "image": "Bild"
           },
           "content": {
             "headline": {
@@ -32,7 +32,7 @@
           },
           "settings": {
             "headline": {
-              "items": "Kategorien pro Zeile",
+              "items": "Kategorien pro Viewport",
               "styling": "Styling",
               "animation": "Hover",
               "typography": "Typografie",
@@ -43,22 +43,12 @@
             },
             "label": {
               "customEntryPoint": "Individuelle Einstiegspunkte",
+              "customEntryPointHelpText": "Die Unterkategorien der ausgewählten Einstiegspunkte werden zusammengefasst im Kategorie-Listing angezeigt.",
               "customCategoryList": "Individuelle Kategorien",
+              "customCategoryListHelpText": "Die ausgewählten Kategorien werden im Kategorie-Listing angezeigt.",
               "category": "Einstiegspunkte",
               "layout": "Layout",
-              "itemsXS": "XS",
-              "itemsSM": "SM",
-              "itemsMD": "MD",
-              "itemsLG": "LG",
-              "itemsXL": "XL",
-              "itemsXXL": "XXL",
-              "slider": "Slider (je Viewport)",
-              "sliderXS": "XS",
-              "sliderSM": "SM",
-              "sliderMD": "MD",
-              "sliderLG": "LG",
-              "sliderXL": "XL",
-              "sliderXXL": "XXL",
+              "viewportsHelpText": "Lege je Bildschirmgröße fest, wie viele Kategorien gleichzeitig sichtbar sind (1 bis 12). Ohne Slider werden die Kategorien dort als Raster dargestellt.",
               "gutter": "Abstand (in px)",
               "gutterHelpText": "Abstand zwischen den Elementen (in px)",
               "showHiddenCategories": "Ausgeblendete Kategorien anzeigen",

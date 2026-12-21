@@ -28,6 +28,10 @@ class IncompatibilityService
         'en-GB',
     ];
 
+    /**
+     * @param ServiceLocator<IncompatibilityVerifier> $serviceLocator
+     * @param iterable<object> $incompatibilityProviders
+     */
     public function __construct(
         #[TaggedLocator('pickware_incompatibility_bundle.incompatibility_verifier')]
         private readonly ServiceLocator $serviceLocator,
@@ -64,6 +68,9 @@ class IncompatibilityService
         }
     }
 
+    /**
+     * @return array{textIncompatibilities: list<string>, componentIncompatibilities: list<string>}
+     */
     public function getApplicableIncompatibilityWarnings(Context $context): array
     {
         // collect all possible incompatibilities using the same verifier
@@ -79,20 +86,26 @@ class IncompatibilityService
         }
 
         $locale = $this->appLocaleProvider->getLocaleFromContext($context);
-        $warnings = [];
+        $textIncompatibilities = [];
+        $componentIncompatibilities = [];
+
         foreach ($incompatibilityVerifierMap as $verifierServiceName => $incompatibilities) {
             /** @var IncompatibilityVerifier $verifier */
             $verifier = $this->serviceLocator->get($verifierServiceName);
             foreach ($verifier->verifyIncompatibilities($incompatibilities, $context) as $applicableIncompatibility) {
-                $translatedWarnings = $applicableIncompatibility->getTranslatedWarnings();
-                if (array_key_exists($locale, $translatedWarnings)) {
-                    $warnings[] = $translatedWarnings[$locale];
+                if ($applicableIncompatibility->getAdministrationComponentName() !== null) {
+                    $componentIncompatibilities[] = $applicableIncompatibility->getAdministrationComponentName();
                 } else {
-                    $warnings[] = $translatedWarnings[self::DEFAULT_LOCALE];
+                    $translatedWarnings = $applicableIncompatibility->getTranslatedWarnings();
+                    $warning = $translatedWarnings[$locale] ?? $translatedWarnings[self::DEFAULT_LOCALE];
+                    $textIncompatibilities[] = $warning;
                 }
             }
         }
 
-        return $warnings;
+        return [
+            'textIncompatibilities' => $textIncompatibilities,
+            'componentIncompatibilities' => $componentIncompatibilities,
+        ];
     }
 }

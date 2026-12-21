@@ -1,45 +1,59 @@
 {% block zen_search_category_filter %}
-    {% block zen_search_category_filter_dropdown_trigger %}
-        <button class="btn dropdown-toggle {{ position }}-search-category-toggle-btn search-category-toggle-btn js-search-category-toggle-btn"
-                type="button"
-                data-bs-toggle="dropdown"
-                data-bs-auto-close="outside"
-                aria-expanded="false">
-            <span class="search-category-toggle-btn-text js-search-category-toggle-btn-text">
-                {{ 'zentheme.component.search.allCategories'|trans }}
-            </span>
+    {# ... @zenit - overwrite entryPointId from config #}
+    {% set customEntryPointId = config('zenitPlatformHorizon.config.searchCategoryFilterEntryPoint') %}
+    {% set entryPointId =  customEntryPointId ?: entryPointId %}
 
-            <span class="search-category-toggle-btn-icon position-relative">
-                {% sw_icon 'stack-filter' style { pack: 'solid', size: 'xs' } %}
+    {% if entryPointId %}
+        {# ... @zenit - in case of an app, the zenGetCategoryById should stay here, because the file is never parsed in app environments #}
+        {% set categories = zenGetCategoryById(entryPointId, context, {
+            removeHiddenCategories: true,
+            loadFirstLevelOnly: true
+        }) %}
+    {% endif %}
 
-                <span class="bg-danger border border-light top-0 start-100 p-1 position-absolute rounded-circle translate-middle d-none search-category-indicator js-search-category-indicator">
-                    <span class="visually-hidden">{{ 'zentheme.component.search.categoryFilterActive'|trans }}</span>
-                </span>
-            </span>
-        </button>
-    {% endblock %}
-
-    <div class="vr align-self-center bg-black bg-opacity-50"></div>
-
-    {% block zen_search_category_filter_dropdown %}
-        <ul class="dropdown-menu dropdown-menu-end shadow p-2 {{ position }}-search-category-dropdown-list search-category-dropdown-list js-search-category-dropdown-list">
-            <li>
-                <button class="dropdown-item search-category-item js-search-category-item" data-cat-id="" type="button">
+    {% if categories %}
+        {% block zen_search_category_filter_dropdown_trigger %}
+            <button class="btn dropdown-toggle {{ position }}-search-category-toggle-btn search-category-toggle-btn js-search-category-toggle-btn"
+                    type="button"
+                    data-bs-toggle="dropdown"
+                    data-bs-auto-close="outside"
+                    aria-expanded="false">
+                <span class="search-category-toggle-btn-text js-search-category-toggle-btn-text">
                     {{ 'zentheme.component.search.allCategories'|trans }}
-                </button>
-            </li>
-            <li class="dropdown-divider"></li>
-            {% for category in categories %}
+                </span>
+
+                <span class="search-category-toggle-btn-icon position-relative">
+                    {% sw_icon 'stack-filter' style { pack: 'solid', size: 'xs' } %}
+
+                    <span class="bg-danger border border-light top-0 start-100 p-1 position-absolute rounded-circle translate-middle d-none search-category-indicator js-search-category-indicator">
+                        <span class="visually-hidden">{{ 'zentheme.component.search.categoryFilterActive'|trans }}</span>
+                    </span>
+                </span>
+            </button>
+        {% endblock %}
+
+        <div class="vr align-self-center bg-black bg-opacity-50"></div>
+
+        {% block zen_search_category_filter_dropdown %}
+            <ul class="dropdown-menu dropdown-menu-end shadow p-2 {{ position }}-search-category-dropdown-list search-category-dropdown-list js-search-category-dropdown-list">
                 <li>
-                    <button class="dropdown-item search-category-item js-search-category-item" data-cat-id="{{ category.category.id }}" type="button">
-                        {{ category.category.translated.name }}
+                    <button class="dropdown-item search-category-item js-search-category-item" data-cat-id="" type="button">
+                        {{ 'zentheme.component.search.allCategories'|trans }}
                     </button>
                 </li>
-            {% endfor %}
-        </ul>
-    {% endblock %}
+                <li class="dropdown-divider"></li>
+                {% for category in categories %}
+                    <li>
+                        <button class="dropdown-item search-category-item js-search-category-item" data-cat-id="{{ category.category.id }}" type="button">
+                            {{ category.category.translated.name }}
+                        </button>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endblock %}
 
-    {% block zen_search_category_filter_input %}
-        <input type="hidden" name="cat" class="{{ position }}-search-selected-cat search-selected-cat js-search-selected-cat" value="">
-    {% endblock %}
+        {% block zen_search_category_filter_input %}
+            <input type="hidden" name="cat" class="{{ position }}-search-selected-cat search-selected-cat js-search-selected-cat" value="">
+        {% endblock %}
+    {% endif %}
 {% endblock %}

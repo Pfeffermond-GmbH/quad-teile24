@@ -11,7 +11,12 @@ declare(strict_types=1);
 
 namespace Pickware\ShippingBundle\Carrier;
 
+use Pickware\DocumentBundle\Document\PageFormat;
+
 interface PageFormatProviding
 {
+    /**
+     * @return list<PageFormat>
+     */
     public function getPageFormats(): array;
 }

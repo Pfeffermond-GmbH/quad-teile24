@@ -6,5 +6,8 @@
 >
     <services>
         <service id="Pickware\ValidationBundle\JsonValidator" public="true" />
+        <service id="Pickware\ValidationBundle\UnevaluatedPropertyRemover">
+            <argument type="service" id="Pickware\ValidationBundle\JsonValidator" />
+        </service>
     </services>
 </container>

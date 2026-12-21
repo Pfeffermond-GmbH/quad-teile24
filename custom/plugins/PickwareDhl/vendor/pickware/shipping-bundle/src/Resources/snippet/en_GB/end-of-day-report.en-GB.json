@@ -1,0 +1,19 @@
+{
+    "pickware-shipping": {
+        "end-of-day-report": {
+            "title": "%carrierName% End-of-Day Report",
+            "period-label": "Period:",
+            "generated-label": "Generated:",
+            "empty-state": "No confirmed shipments found for the selected period.",
+            "summary": "Total shipments: %count%",
+            "signature-sender": "Sender signature",
+            "signature-courier": "Courier signature",
+            "columns": {
+                "date": "Date",
+                "shipment-reference": "Shipment reference",
+                "parcel-numbers": "Parcel numbers",
+                "consignee": "Consignee"
+            }
+        }
+    }
+}

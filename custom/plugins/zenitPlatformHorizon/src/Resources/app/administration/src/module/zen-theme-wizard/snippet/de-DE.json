@@ -1,0 +1,107 @@
+{
+    "zen-theme-horizon-wizard": {
+        "general": {
+            "menuItem": "Einrichtungs-Assistent",
+            "description": "Einrichtungs-Assistent"
+        },
+        "intro": {
+            "title": "Richte Dein Theme in wenigen Schritten ein",
+            "text": "Der Assistent führt Dich durch die wichtigsten Einstellungen. Du kannst jederzeit zurückgehen, und alles lässt sich später in der Theme-Konfiguration verfeinern."
+        },
+        "steps": {
+            "logos": "Logos",
+            "global": "Grundeinstellungen",
+            "header": "Header",
+            "colors": "Farben",
+            "typography": "Typografie",
+            "productImages": "Produktbilder",
+            "gallery": "Galerie"
+        },
+        "buttons": {
+            "back": "Zurück",
+            "next": "Weiter",
+            "finish": "Fertigstellen"
+        },
+        "stepCount": "Schritt {current} von {total}",
+        "previewDisclaimer": "Diese Vorschau ist eine schematische Darstellung und weicht vom tatsächlichen Shop ab.",
+        "empty": "Kein Zenit-Theme gefunden, das eingerichtet werden kann.",
+        "preset": {
+            "failed": "Die Vorlagen konnten nicht geladen werden.",
+            "view": "Ansicht der Vorlagen",
+            "viewCarousel": "Slider",
+            "viewGrid": "Raster",
+            "title": "Vorlage",
+            "keep": "Überspringen",
+            "apply": "Vorlage übernehmen",
+            "heading": "Wähle eine Vorlage",
+            "text": "Wähle eine Vorlage als Startpunkt für Farben, Schriftarten und Layout. Die folgenden Schritte sind danach bereits vorausgefüllt, Du kannst sie weiter anpassen."
+        },
+        "logos": {
+            "text": "Hinterlege die wichtigsten Logo-Varianten für Desktop, Tablet, Mobil und den Favicon. Dieser Schritt kann übersprungen und später vervollständigt werden."
+        },
+        "global": {
+            "text": "Grundlegende Layout-Einstellungen: Boxed oder Full-Width, Icon-Set und Eckenradien."
+        },
+        "header": {
+            "text": "Lege den Aufbau Deines Headers fest: Header-Stil, Top Bar, Suche und Logo-Position."
+        },
+        "colors": {
+            "text": "Lege die wichtigsten Farben Deines Shops fest."
+        },
+        "typography": {
+            "customFontsHint": "Neben den Schriften des Themes kannst Du Schriften aus der Schriftenverwaltung wählen. Dort lädst Du eigene Schriften hoch oder importierst Google Fonts, alle Schriften werden aus Deinem Shop ausgeliefert.",
+            "previewEyebrow": "Neu im Sortiment",
+            "previewHeading": "Das ist eine Überschrift",
+            "previewBody": "So liest sich Dein Fließtext im gewählten Schriftschnitt. Er wird für Beschreibungen und Detailtexte im gesamten Shop verwendet.",
+            "previewButton": "Jetzt entdecken",
+            "text": "Wähle die Schriftarten für Fließtext und Überschriften."
+        },
+        "productImages": {
+            "text": "Wähle das Seitenverhältnis Deiner Artikelbilder passend zu Deinem Sortiment oder gib stattdessen die exakten Maße Deiner Bilder an.",
+            "ratioHint": "Wenn Du das Seitenverhältnis Deiner Bilder nicht kennst, kannst Du es hier anhand der exakten Bildmaße berechnen lassen.",
+            "ratioTitle": "Seitenverhältnis bestimmen",
+            "ratioDetected": "Das Seitenverhältnis wird anhand der exakten Höhe und Breite ermittelt und für Produktlistings und die Bildergalerie genutzt.",
+            "backgroundTitle": "Produktbild-Hintergrund",
+            "backgroundHint": "Lege Produktbilder mit transparentem Hintergrund (z. B. PNG) auf eine Hintergrundfarbe. Bei Bildern ohne transparenten Hintergrund (z. B. JPG) aktiviere die überlagernde Hintergrundfarbe, so wirken die Bilder, als hätten sie diesen Hintergrund, ohne sie zu bearbeiten."
+        },
+        "gallery": {
+            "text": "Wähle, wie die Bildergalerie auf der Produktdetailseite dargestellt wird: als Slider mit Thumbnails, als durchgehender Scroller oder als Raster."
+        },
+        "saving": {
+            "title": "Einstellungen werden gespeichert",
+            "text": "Das Theme wird gespeichert und neu kompiliert. Das dauert einen Moment.",
+            "status": {
+                "save": "Einstellungen werden gespeichert ...",
+                "done": "Fertig"
+            },
+            "steps": {
+                "save": "Speichern",
+                "compile": "Kompilieren"
+            }
+        },
+        "done": {
+            "title": "Einrichtung abgeschlossen",
+            "text": "Deine Einstellungen sind gespeichert und das Theme ist kompiliert.",
+            "textUnchanged": "Es gab nichts zu speichern, Dein Theme wurde nicht verändert.",
+            "configTitle": "Theme konfigurieren",
+            "configText": "Verfeinere Farben, Schriften und Layout in der Theme-Konfiguration.",
+            "configButton": "Konfiguration öffnen",
+            "demoTitle": "Demodaten importieren",
+            "demoText": "Füge Kategorien, Produkte und Erlebniswelten zu Deiner Vorlage hinzu.",
+            "demoButton": "Zu den Demodaten",
+            "again": "Assistent erneut starten"
+        },
+        "messages": {
+            "loadError": "Die Theme-Konfiguration konnte nicht geladen werden.",
+            "presetError": "Die Vorlage konnte nicht angewendet werden.",
+            "saveError": "Die Einstellungen konnten nicht gespeichert werden."
+        },
+        "theme": {
+            "title": "Welches Theme möchtest Du einrichten?",
+            "childText": "Für Code-Anpassungen und mehrere Verkaufskanäle, in wenigen Klicks erstellt.",
+            "childTitle": "Child-Theme erstellen",
+            "childButton": "Child-Theme erstellen",
+            "or": "oder"
+        }
+    }
+}

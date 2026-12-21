@@ -1,0 +1,16 @@
+id: 1ed50cbea42c43f189460faf54775b1f
+version_upgrade: minor
+title:
+  de: Retourenetiketten als E-Mail-Anhang im Flow
+  en: Return labels as flow email attachments
+message:
+  de: In der Flow-Aktion „E-Mail verschicken“ lassen sich unter „Anhänge“ auch die Retourenetiketten und Retouren-QR-Codes der Bestellung auswählen und mit den E-Mail-Templates für Retourenetiketten versenden. Auf Wunsch wird die E-Mail nur versendet, wenn die Bestellung ein Retourenetikett oder einen Retouren-QR-Code hat.
+  en: In the "Send email" flow action, the return labels and return QR codes of the order can also be selected under "Attachments" and sent with the return label email templates. Optionally, the email is only sent if the order has a return label or return QR code.
+modules:
+  - shipping-labels
+  - returns
+  - email
+  - flow-builder
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/13615
+origin: shipping-bundle 3.233.0

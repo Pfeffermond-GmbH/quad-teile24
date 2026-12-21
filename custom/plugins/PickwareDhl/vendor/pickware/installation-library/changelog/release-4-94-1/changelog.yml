@@ -1,0 +1,12 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 4.94.1
+released-at: '2026-05-12'
+entries:
+  - id: b47eab2d68fd4c96872ca7f321456b33
+    version_upgrade: patch
+    message:
+      de: Das Pluginupdate funktioniert nun wieder.
+      en: The plugin update works again.
+    modules:
+      - general

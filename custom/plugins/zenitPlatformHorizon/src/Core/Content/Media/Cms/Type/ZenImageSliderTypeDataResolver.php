@@ -2,6 +2,9 @@
 
 namespace zenit\PlatformHorizon\Core\Content\Media\Cms\Type;
 
+use zenit\PlatformHorizon\Service\Helper\ZenThemeEnvironmentHelperService;
+use zenit\PlatformHorizon\Core\Content\Cms\SalesChannel\Struct\ZenImageSliderItemStruct;
+use zenit\PlatformHorizon\Core\Content\Cms\SalesChannel\Struct\ZenImageSliderStruct;
 use Shopware\Core\Content\Cms\Aggregate\CmsSlot\CmsSlotEntity;
 use Shopware\Core\Content\Cms\DataResolver\CriteriaCollection;
 use Shopware\Core\Content\Cms\DataResolver\Element\AbstractCmsElementResolver;
@@ -10,8 +13,6 @@ use Shopware\Core\Content\Cms\DataResolver\ResolverContext\EntityResolverContext
 use Shopware\Core\Content\Cms\DataResolver\ResolverContext\ResolverContext;
 use Shopware\Core\Content\Cms\DataResolver\FieldConfig;
 use Shopware\Core\Content\Product\ProductEntity;
-use zenit\PlatformHorizon\Core\Content\Cms\SalesChannel\Struct\ZenImageSliderItemStruct;
-use zenit\PlatformHorizon\Core\Content\Cms\SalesChannel\Struct\ZenImageSliderStruct;
 use Shopware\Core\Content\Media\Cms\AbstractDefaultMediaResolver;
 use Shopware\Core\Content\Media\MediaDefinition;
 use Shopware\Core\Content\Media\MediaEntity;
@@ -25,7 +26,11 @@ class ZenImageSliderTypeDataResolver extends AbstractCmsElementResolver
 
     private AbstractDefaultMediaResolver $mediaResolver;
 
-    public function __construct(AbstractDefaultMediaResolver $mediaResolver) {
+    public function __construct(
+        private readonly ZenThemeEnvironmentHelperService $zenThemeEnvironmentHelperService,
+        AbstractDefaultMediaResolver $mediaResolver
+    )
+    {
         $this->mediaResolver = $mediaResolver;
     }
 
@@ -36,6 +41,10 @@ class ZenImageSliderTypeDataResolver extends AbstractCmsElementResolver
 
     public function collect(CmsSlotEntity $slot, ResolverContext $resolverContext): ?CriteriaCollection
     {
+        if (!$this->zenThemeEnvironmentHelperService->isAnyThemeAssigned()) {
+            return null;
+        }
+
         $sliderItemsConfig = $slot->getFieldConfig()->get('sliderItems');
         if ($sliderItemsConfig === null || $sliderItemsConfig->isMapped() || $sliderItemsConfig->isDefault()) {
             return null;
@@ -158,9 +167,9 @@ class ZenImageSliderTypeDataResolver extends AbstractCmsElementResolver
 
             if ($configText && $configText->isStatic()) {
                 if ($resolverContext instanceof EntityResolverContext) {
-                    $resolvedText = (string)$this->resolveEntityValues($resolverContext, $configText->getValue());
+                    $resolvedText = (string)$this->resolveEntityValues($resolverContext, $configText->getStringValue());
                 } else {
-                    $resolvedText = $configText;
+                    $resolvedText = $configText->getStringValue();
                 }
             }
 

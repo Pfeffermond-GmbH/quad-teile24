@@ -1,123 +1,181 @@
 {% sw_extends '@Storefront/storefront/element/cms-element-product-description-reviews.html.twig' %}
 
-{% set product = product ?? page.product %}
+{% set product = element.data.product %}
 
-{# shopware-block: 9012c89f90fb4329ff89f2434e18a11dd1bc9047b52a9304c26770ade7bd9670@v6.6.6.1 #}
+{# ... @zenit - custom fields #}
+{% set productCustomFields = zenCustomFields.product ?? product.translated.customFields %}{# ... @zenit - zenCustomFields might be null if a buybox is placed outside a product detail page #}
+{% set productDocumentsCustomFields = config('zenitPlatformHorizon.config.productDatasheetsCustomFields') %}
+
+{% set descriptionTabId = 'description-tab-' ~ product.id %}
+{% set descriptionTabHref = '#description-tab-' ~ product.id ~ '-pane' %}
+{% set descriptionTabContent = 'description-tab-' ~ product.id ~ '-pane' %}
+{% set reviewTabId = 'review-tab-' ~ product.id %}
+{% set reviewTabHref = '#review-tab-' ~ product.id ~ '-pane' %}
+{% set reviewTabContent = 'review-tab-' ~ product.id ~ '-pane' %}
+
+{% set zenIsRatingSuccess = (element.data.ratingSuccess == 1) or (element.data.ratingSuccess == -1) %}
+
+{% set config = element.fieldConfig.elements %}
+
+{# ... @zenit - count videos #}
+{% if productCustomFields.zenit_horizon_youtube_ids or productCustomFields.zenit_horizon_vimeo_ids %}
+    {% set youtubeIds = productCustomFields.zenit_horizon_youtube_ids|default('') %}
+    {% set vimeoIds = productCustomFields.zenit_horizon_vimeo_ids|default('') %}
+    {% set youtubeCount = youtubeIds != '' ? (youtubeIds | split(',') | join(';') | split(';') | filter(v => v|trim != '') | length) : 0 %}
+    {% set vimeoCount = vimeoIds != '' ? (vimeoIds | split(',') | join(';') | split(';') | filter(v => v|trim != '') | length) : 0 %}
+    {% set totalVideoCount = youtubeCount + vimeoCount %}
+{% endif %}
+
+{# ... @zenit - product documents #}
+{% if productDocumentsCustomFields %}
+    {% set customFieldsNames = zenSearchCustomFieldNames(productDocumentsCustomFields, context.context) %}
+{% endif %}
+
+{% set documents = [] %}
+
+{% for key, value in productCustomFields %}
+    {% set hasPlatformCustomFieldName = customFieldsNames[key] is defined and customFieldsNames[key]['type'] == 'media'  %}
+    {% set hasAppCustomFieldName = key in customFieldsNames  %}
+
+    {% if hasPlatformCustomFieldName or hasAppCustomFieldName %}
+        {% set documents = documents|merge([value])  %}
+    {% endif %}
+{% endfor %}
+
+{% set documents = documents | filter(item => item is not null and item is not empty) %}
+
+{# ... @zenit - tabs mode #}
+{% set mobileScroller = (theme_config('zen-product-detail-tabs-mode-mobile') == 'scroller') ? true : false %}
+{% set scroller = (theme_config('zen-product-detail-tabs-mode') == 'scroller') ? true : false %}
+{% set mobileLinear = (theme_config('zen-product-detail-tabs-mode-mobile') == 'linear') ? true : false %}
+{% set linear = (theme_config('zen-product-detail-tabs-mode') == 'linear') ? true : false %}
+{% set mobileAccordion = (theme_config('zen-product-detail-tabs-mode-mobile') == 'accordion') ? true : false %}
+{% set accordion = (theme_config('zen-product-detail-tabs-mode') == 'accordion') ? true : false %}
+
+{% if mobileScroller or scroller %}
+    {% set hasDescriptionTitle = theme_config('zen-product-tabs-content-product-description-title') %}
+    {% set headlines = true %}
+    {% set viewports = [] %}
+    {% set cardTabsClasses = [] %}
+
+    {% if scroller %}
+        {% set viewports =  ['SM', 'MD', 'LG', 'XL', 'XXL']|merge(viewports) %}
+        {% set cardTabsClasses = ['has-content-scroller']|merge(cardTabsClasses) %}
+    {% endif %}
+
+    {% if mobileScroller %}
+        {% set viewports =  ['XS']|merge(viewports) %}
+        {% set cardTabsClasses = ['has-content-scroller-mobile']|merge(cardTabsClasses) %}
+    {% endif %}
+
+    {% set contentScrollerOptions = {
+        viewports: viewports,
+        headlines: headlines,
+        hasDescriptionTitle: hasDescriptionTitle
+    } %}
+{% endif %}
+
+{% if mobileLinear or linear %}
+    {% set hasDescriptionTitle = theme_config('zen-product-tabs-content-product-description-title') %}
+    {% set headlines = true %}
+    {% set viewports = [] %}
+    {% set cardTabsClasses = [] %}
+
+    {% if linear %}
+        {% set viewports =  ['SM', 'MD', 'LG', 'XL', 'XXL']|merge(viewports) %}
+        {% set cardTabsClasses = ['has-content-linear']|merge(cardTabsClasses) %}
+    {% endif %}
+
+    {% if mobileLinear %}
+        {% set viewports =  ['XS']|merge(viewports) %}
+        {% set cardTabsClasses = ['has-content-linear-mobile']|merge(cardTabsClasses) %}
+    {% endif %}
+
+    {% set contentLinearOptions = {
+        viewports: viewports,
+        headlines: headlines,
+        hasDescriptionTitle: hasDescriptionTitle
+    } %}
+{% endif %}
+
+{% if mobileAccordion or accordion %}
+    {% set viewports = [] %}
+    {% set cardTabsClasses = [] %}
+
+    {% if accordion %}
+        {% set viewports =  ['SM', 'MD', 'LG', 'XL', 'XXL']|merge(viewports) %}
+        {% set cardTabsClasses = ['has-content-accordion']|merge(cardTabsClasses) %}
+    {% endif %}
+
+    {% if mobileAccordion %}
+        {% set viewports =  ['XS']|merge(viewports) %}
+        {% set cardTabsClasses = ['has-content-accordion-mobile']|merge(cardTabsClasses) %}
+    {% endif %}
+
+    {% set contentAccordionOptions = {
+        viewports: viewports
+    } %}
+{% endif %}
+
+{# ... @zenit - tab order #}
+{% set zenProductTabsOrderDescription = theme_config('zen-product-tabs-order-description')|default(100) %}
+{% set zenProductTabsOrderProperties = theme_config('zen-product-tabs-order-properties')|default(100) %}
+{% set zenProductTabsOrderVideos = theme_config('zen-product-tabs-order-videos')|default(100) %}
+{% set zenProductTabsOrderDocuments = theme_config('zen-product-tabs-order-documents')|default(100) %}
+{% set zenProductTabsOrderManufacturer = theme_config('zen-product-tabs-order-manufacturer')|default(100) %}
+{% set zenProductTabsOrderCustom1 = theme_config('zen-product-tabs-order-custom-1')|default(100) %}
+{% set zenProductTabsOrderCustom2 = theme_config('zen-product-tabs-order-custom-2')|default(100) %}
+{% set zenProductTabsOrderGlobal = theme_config('zen-product-tabs-order-global')|default(100) %}
+{% set zenProductTabsOrderGlobal2 = theme_config('zen-product-tabs-order-global-2')|default(100) %}
+{% set zenProductTabsOrderReviews = theme_config('zen-product-tabs-order-reviews')|default(100) %}
+
+{# ... @zenit - tab visibility #}
+{% set zenShowDescription = true %}
+{% set zenShowProperties = theme_config('zen-product-tabs-properties') and product.sortedProperties|length > 0 %}
+{% set zenShowVideos = productCustomFields.zenit_horizon_youtube_ids or productCustomFields.zenit_horizon_vimeo_ids %}
+{% set zenShowDocuments = (documents and theme_config('zen-product-documents-position') == 'tab') or (documents|length >= theme_config('zen-product-documents-tab-threshold')) %}
+{% set zenShowManufacturer = theme_config('zen-product-tabs-manufacturer') and product.manufacturer.translated.description %}
+{% set zenShowCustom1 = productCustomFields.zenit_horizon_custom_tab1_title and productCustomFields.zenit_horizon_custom_tab1_text %}
+{% set zenShowCustom2 = productCustomFields.zenit_horizon_custom_tab2_title and productCustomFields.zenit_horizon_custom_tab2_text %}
+{% set zenShowGlobal = config('zenitPlatformHorizon.config.customTabActive')
+    and (config('zenitPlatformHorizon.config.customTabTitle') or 'zentheme.horizon.content.customTabTitle'|trans != '%placeholder%')
+    and (config('zenitPlatformHorizon.config.customTabText')  or 'zentheme.horizon.content.customTabText'|trans  != '%placeholder%')
+%}
+{% set zenShowGlobal2 = config('zenitPlatformHorizon.config.custom2TabActive')
+    and (config('zenitPlatformHorizon.config.custom2TabTitle') or 'zentheme.horizon.content.custom2TabTitle'|trans != '%placeholder%')
+    and (config('zenitPlatformHorizon.config.custom2TabText')  or 'zentheme.horizon.content.custom2TabText'|trans  != '%placeholder%')
+%}
+{% set zenShowReviews = config('core.listing.showReview') %}
+
+{# ... @zenit - determine first tab to be active #}
+{% set tabStates = [
+    { key: 'zen-product-tabs-description', pos: zenProductTabsOrderDescription, visible: zenShowDescription },
+    { key: 'zen-product-tabs-properties', pos: zenProductTabsOrderProperties, visible: zenShowProperties },
+    { key: 'zen-product-tabs-videos', pos: zenProductTabsOrderVideos, visible: zenShowVideos },
+    { key: 'zen-product-tabs-documents', pos: zenProductTabsOrderDocuments, visible: zenShowDocuments },
+    { key: 'zen-product-tabs-manufacturer', pos: zenProductTabsOrderManufacturer, visible: zenShowManufacturer },
+    { key: 'zen-product-tabs-custom-1', pos: zenProductTabsOrderCustom1, visible: zenShowCustom1 },
+    { key: 'zen-product-tabs-custom-2', pos: zenProductTabsOrderCustom2, visible: zenShowCustom2 },
+    { key: 'zen-product-tabs-global', pos: zenProductTabsOrderGlobal, visible: zenShowGlobal },
+    { key: 'zen-product-tabs-global-2', pos: zenProductTabsOrderGlobal2, visible: zenShowGlobal2 },
+    { key: 'zen-product-tabs-reviews', pos: zenProductTabsOrderReviews, visible: zenShowReviews }
+] %}
+
+{% set visibleTabs = tabStates|filter(t => t.visible) %}
+{% set visibleTabs = visibleTabs|sort((a,b) => (a.pos <=> b.pos) ?: (a.key <=> b.key)) %}
+
+{% set activeTabKey = (visibleTabs|first).key %}
+
+{% if zenIsRatingSuccess and (visibleTabs|filter(t => t.key == 'zen-product-tabs-reviews')|length > 0) %}
+    {% set activeTabKey = 'zen-product-tabs-reviews' %}
+{% endif %}
+
+{# shopware-block: d134e653411d9c6cd7dd5cd2e3825a3ef85b90ed4d4d17aee07a2e5a6340d5ca@v6.7.16.0 #}
 {% block element_product_description_reviews %}
-    {% set config = element.fieldConfig.elements %}
-    {% set product = element.data.product %}
-    {% set descriptionTabId = "description-tab-" ~ product.id %}
-    {% set descriptionTabHref = "#description-tab-" ~ product.id ~ "-pane" %}
-    {% set descriptionTabContent = "description-tab-" ~ product.id ~ "-pane" %}
-    {% set reviewTabId = "review-tab-" ~ product.id %}
-    {% set reviewTabHref = "#review-tab-" ~ product.id ~ "-pane" %}
-    {% set reviewTabContent = "review-tab-" ~ product.id ~ "-pane" %}
-    {% set productCustomFields = zenCustomFields.product ?? product.translated.customFields %}{# ... @zenit - zenCustomFields might be null if a buybox is placed outside a product detail page #}
-    {% set productDocumentsCustomFields = config('zenitPlatformHorizon.config.productDatasheetsCustomFields') %}
-
-    {# count videos #}
-    {% if productCustomFields.zenit_horizon_youtube_ids or productCustomFields.zenit_horizon_vimeo_ids %}
-        {% set youtubeIds = productCustomFields.zenit_horizon_youtube_ids|default('') %}
-        {% set vimeoIds = productCustomFields.zenit_horizon_vimeo_ids|default('') %}
-        {% set youtubeCount = youtubeIds != '' ? (youtubeIds | split(',') | join(';') | split(';') | filter(v => v|trim != '') | length) : 0 %}
-        {% set vimeoCount = vimeoIds != '' ? (vimeoIds | split(',') | join(';') | split(';') | filter(v => v|trim != '') | length) : 0 %}
-        {% set totalVideoCount = youtubeCount + vimeoCount %}
-    {% endif %}
-
-    {# ... @zenit - product documents #}
-    {% if productDocumentsCustomFields %}
-        {% set customFieldsNames = searchCustomFieldNames(productDocumentsCustomFields, context.context) %}
-    {% endif %}
-
-    {% set documents = [] %}
-
-    {% for key, value in productCustomFields %}
-        {% set hasPlatformCustomFieldName = customFieldsNames[key] is defined and customFieldsNames[key]['type'] == 'media'  %}
-        {% set hasAppCustomFieldName = key in customFieldsNames  %}
-
-        {% if hasPlatformCustomFieldName or hasAppCustomFieldName %}
-            {% set documents = documents|merge([value])  %}
-        {% endif %}
-    {% endfor %}
-
-    {% set documents = documents | filter(item => item is not null and item is not empty) %}
-
-    {% set mobileScroller = (theme_config('zen-product-detail-tabs-mode-mobile') == 'scroller') ? true : false %}
-    {% set scroller = (theme_config('zen-product-detail-tabs-mode') == 'scroller') ? true : false %}
-    {% set mobileLinear = (theme_config('zen-product-detail-tabs-mode-mobile') == 'linear') ? true : false %}
-    {% set linear = (theme_config('zen-product-detail-tabs-mode') == 'linear') ? true : false %}
-    {% set mobileAccordion = (theme_config('zen-product-detail-tabs-mode-mobile') == 'accordion') ? true : false %}
-    {% set accordion = (theme_config('zen-product-detail-tabs-mode') == 'accordion') ? true : false %}
-
-    {% if mobileScroller or scroller %}
-        {% set hasDescriptionTitle = theme_config('zen-product-tabs-content-product-description-title') %}
-        {% set headlines = true %}
-        {% set viewports = [] %}
-        {% set cardTabsClasses = [] %}
-
-        {% if scroller %}
-            {% set viewports =  ['SM', 'MD', 'LG', 'XL', 'XXL']|merge(viewports) %}
-            {% set cardTabsClasses = ['has-content-scroller']|merge(cardTabsClasses) %}
-        {% endif %}
-
-        {% if mobileScroller %}
-            {% set viewports =  ['XS']|merge(viewports) %}
-            {% set cardTabsClasses = ['has-content-scroller-mobile']|merge(cardTabsClasses) %}
-        {% endif %}
-
-        {% set contentScrollerOptions = {
-            viewports: viewports,
-            headlines: headlines,
-            hasDescriptionTitle: hasDescriptionTitle
-        } %}
-    {% endif %}
-
-    {% if mobileLinear or linear %}
-        {% set hasDescriptionTitle = theme_config('zen-product-tabs-content-product-description-title') %}
-        {% set headlines = true %}
-        {% set viewports = [] %}
-        {% set cardTabsClasses = [] %}
-
-        {% if linear %}
-            {% set viewports =  ['SM', 'MD', 'LG', 'XL', 'XXL']|merge(viewports) %}
-            {% set cardTabsClasses = ['has-content-linear']|merge(cardTabsClasses) %}
-        {% endif %}
-
-        {% if mobileLinear %}
-            {% set viewports =  ['XS']|merge(viewports) %}
-            {% set cardTabsClasses = ['has-content-linear-mobile']|merge(cardTabsClasses) %}
-        {% endif %}
-
-        {% set contentLinearOptions = {
-            viewports: viewports,
-            headlines: headlines,
-            hasDescriptionTitle: hasDescriptionTitle
-        } %}
-    {% endif %}
-
-    {% if mobileAccordion or accordion %}
-        {% set viewports = [] %}
-        {% set cardTabsClasses = [] %}
-
-        {% if accordion %}
-            {% set viewports =  ['SM', 'MD', 'LG', 'XL', 'XXL']|merge(viewports) %}
-            {% set cardTabsClasses = ['has-content-accordion']|merge(cardTabsClasses) %}
-        {% endif %}
-
-        {% if mobileAccordion %}
-            {% set viewports =  ['XS']|merge(viewports) %}
-            {% set cardTabsClasses = ['has-content-accordion-mobile']|merge(cardTabsClasses) %}
-        {% endif %}
-
-        {% set contentAccordionOptions = {
-            viewports: viewports
-        } %}
-    {% endif %}
-
     {% if product %}
         <div class="product-detail-tabs cms-element-{{ element.type }}{% if config.alignment.value %} has-vertical-alignment{% endif %}">
             {% if config.alignment.value %}
-                <div class="cms-element-alignment{% if config.alignment.value == "center" %} align-self-center{% elseif config.alignment.value == "flex-end" %} align-self-end{% else %} align-self-start{% endif %}">
+                <div class="cms-element-alignment{% if config.alignment.value == 'center' %} align-self-center{% elseif config.alignment.value == 'flex-end' %} align-self-end{% else %} align-self-start{% endif %}">
             {% endif %}
                 <div class="card card-tabs {{ cardTabsClasses|join(' ') }}"
                     {% if mobileScroller or scroller %}
@@ -136,303 +194,598 @@
                     {{ sw_block('element_product_description_reviews_tabs_navigation') }}
                     {{ sw_block('element_product_description_reviews_tabs_content') }}
                 </div>
-            {% if config.verticalAlign.value %}
+            {% if config.alignment.value %}
                 </div>
             {% endif %}
         </div>
     {% endif %}
 {% endblock %}
 
-{# shopware-block: 6d120cffe5f0e1f9f5c102d5e331304a76042c3e634b7038b4e8c1f6b6b19a75@v6.6.6.1 #}
-{% block element_product_description_reviews_tabs_navigation_review %}
-    {# ... @zenit - add properties as tab #}
-    {% block zen_element_product_description_reviews_tabs_navigation_properties %}
-        {% if theme_config('zen-product-tabs-properties') and product.sortedProperties|length > 0 %}
+{# ... @zenit - assign tab navigation items to variables to sort them later #}
+{% set zen_tabs_navigation_description %}
+    {% block zen_tabs_navigation_description_block %}
+        {# ... @zenit - change active state if tab is at first position #}
+        {# shopware-block: 25dc69dba7cb70f879ad6b399ca2f050e4afa1cbe86b91ca9d6d2fc3bdaa1298@v6.7.16.0 #}
+        {% block element_product_description_reviews_tabs_navigation_description %}
             <li class="nav-item">
-                <a
-                    class="nav-link product-detail-tab-navigation-link"
-                    id="properties-tab"
-                    data-bs-toggle="tab"
-                    data-off-canvas-tabs="true"
-                    href="#properties-tab-pane"
-                    role="tab"
-                    aria-controls="properties-tab-pane"
-                    aria-selected="false"
-                >
-                    <span>{{ 'zentheme.detail.tabsProperties'|trans }}</span>
+                <a class="nav-link{% if activeTabKey == 'zen-product-tabs-description' and not zenIsRatingSuccess %} active{% endif %} product-detail-tab-navigation-link description-tab"
+                   id="{{ descriptionTabId }}"
+                   data-bs-toggle="tab"
+                   data-off-canvas-tabs="true"
+                   href="{{ descriptionTabHref }}"
+                   role="tab"
+                   aria-controls="{{ descriptionTabContent }}"
+                   aria-selected="true">
+                    <span>{{ 'detail.tabsDescription'|trans|sw_sanitize }}</span>
                     <span class="product-detail-tab-navigation-icon">
-                        {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
+                        {% sw_icon 'arrow-medium-right' style {pack:'solid'} %}
                     </span>
+                    {% if element.data.product.translated.description|length > 0 %}
+                        <span class="product-detail-tab-preview">
+                            {{ page.product.translated.description|striptags|u.truncate(125, '…')|raw }}
+
+                            {# truncate always cuts down the length to 125 characters.
+                            So it will only shorten the string if it exceeds 125 chars.
+                            Therefor, only show the button when the length of the text is
+                            greater or equal then 126 characters. #}
+                            {% if element.data.product.translated.description|length >= 126 %}
+                                <span class="product-detail-tab-preview-more">{{ 'detail.tabsPreviewMore'|trans|sw_sanitize }}</span>
+                            {% endif %}
+                        </span>
+                    {% endif %}
                 </a>
             </li>
-        {% endif %}
+        {% endblock %}
     {% endblock %}
+{% endset %}
 
-    {% block zen_element_product_description_reviews_tabs_navigation_video %}
-        {% if productCustomFields.zenit_horizon_youtube_ids or productCustomFields.zenit_horizon_vimeo_ids %}
-            <li class="nav-item">
-                <a
-                    class="nav-link product-detail-tab-navigation-link"
-                    id="video-tab"
-                    data-bs-toggle="tab"
-                    data-off-canvas-tabs="true"
-                    href="#video-tab-pane"
-                    role="tab"
-                    aria-controls="video-tab-pane"
-                    aria-selected="false"
-                >
-                    <span>
-                        {{ 'zentheme.detail.tabsVideo'|trans }}
-                        <span class="badge rounded-pill">{{ totalVideoCount }}</span>
-                    </span>
-                    <span class="product-detail-tab-navigation-icon">
-                        {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
-                    </span>
-                </a>
-            </li>
-        {% endif %}
+{% set zen_tabs_navigation_properties %}
+    {% block zen_tabs_navigation_properties_block %}
+        {% block zen_element_product_description_reviews_tabs_navigation_properties %}
+            {% if theme_config('zen-product-tabs-properties') and product.sortedProperties|length > 0 %}
+                <li class="nav-item">
+                    <a class="nav-link product-detail-tab-navigation-link{% if activeTabKey == 'zen-product-tabs-properties' and not zenIsRatingSuccess %} active{% endif %}"
+                       id="properties-tab"
+                       data-bs-toggle="tab"
+                       data-off-canvas-tabs="true"
+                       href="#properties-tab-pane"
+                       role="tab"
+                       aria-controls="properties-tab-pane"
+                       aria-selected="false"
+                    >
+                        <span>{{ 'zentheme.detail.tabsProperties'|trans }}</span>
+                        <span class="product-detail-tab-navigation-icon">
+                            {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
+                        </span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endblock %}
     {% endblock %}
+{% endset %}
 
-    {% block zen_element_product_description_reviews_tabs_navigation_documents %}
-        {% if (documents and theme_config('zen-product-documents-position') == 'tab') or documents|length >= theme_config('zen-product-documents-tab-threshold') %}
-            <li class="nav-item">
-                <a
-                    class="nav-link product-detail-tab-navigation-link"
-                    id="documents-tab"
-                    data-bs-toggle="tab"
-                    data-off-canvas-tabs="true"
-                    href="#documents-tab-pane"
-                    role="tab"
-                    aria-controls="documents-tab-pane"
-                    aria-selected="false"
-                >
-
-                <span>
-                    {{ 'zentheme.detail.tabsDocuments'|trans }}
-                    <span class="badge rounded-pill">{{ documents|length }}</span>
-                </span>
-                <span class="product-detail-tab-navigation-icon">
-                        {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
-                    </span>
-                </a>
-            </li>
-        {% endif %}
+{% set zen_tabs_navigation_videos %}
+    {% block zen_tabs_navigation_videos_block %}
+        {% block zen_element_product_description_reviews_tabs_navigation_video %}
+            {% if productCustomFields.zenit_horizon_youtube_ids or productCustomFields.zenit_horizon_vimeo_ids %}
+                <li class="nav-item">
+                    <a class="nav-link product-detail-tab-navigation-link{% if activeTabKey == 'zen-product-tabs-videos' and not zenIsRatingSuccess %} active{% endif %}"
+                       id="video-tab"
+                       data-bs-toggle="tab"
+                       data-off-canvas-tabs="true"
+                       href="#video-tab-pane"
+                       role="tab"
+                       aria-controls="video-tab-pane"
+                       aria-selected="false"
+                    >
+                        <span>
+                            {{ 'zentheme.detail.tabsVideo'|trans }}
+                            <span class="badge rounded-pill">{{ totalVideoCount }}</span>
+                        </span>
+                        <span class="product-detail-tab-navigation-icon">
+                                {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
+                        </span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endblock %}
     {% endblock %}
+{% endset %}
 
-    {% block zen_element_product_description_reviews_tabs_navigation_manufacturer %}
-        {% if theme_config('zen-product-tabs-manufacturer') and product.manufacturer.translated.description %}
-            <li class="nav-item">
-                <a
-                    class="nav-link product-detail-tab-navigation-link"
-                    id="manufacturer-tab"
-                    data-bs-toggle="tab"
-                    data-off-canvas-tabs="true"
-                    href="#manufacturer-tab-pane"
-                    role="tab"
-                    aria-controls="manufacturer-tab-pane"
-                    aria-selected="false"
-                >
-                <span>{{ 'zentheme.detail.tabsManufacturer'|trans }}</span>
-                <span class="product-detail-tab-navigation-icon">
-                        {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
-                    </span>
-                </a>
-            </li>
-        {% endif %}
+{% set zen_tabs_navigation_documents %}
+    {% block zen_tabs_navigation_documents_block %}
+        {% block zen_element_product_description_reviews_tabs_navigation_documents %}
+            {% if (documents and theme_config('zen-product-documents-position') == 'tab') or documents|length >= theme_config('zen-product-documents-tab-threshold') %}
+                <li class="nav-item">
+                    <a class="nav-link product-detail-tab-navigation-link{% if activeTabKey == 'zen-product-tabs-documents' and not zenIsRatingSuccess %} active{% endif %}"
+                       id="documents-tab"
+                       data-bs-toggle="tab"
+                       data-off-canvas-tabs="true"
+                       href="#documents-tab-pane"
+                       role="tab"
+                       aria-controls="documents-tab-pane"
+                       aria-selected="false"
+                    >
+                        <span>
+                            {{ 'zentheme.detail.tabsDocuments'|trans }}
+                            <span class="badge rounded-pill">{{ documents|length }}</span>
+                        </span>
+                        <span class="product-detail-tab-navigation-icon">
+                            {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
+                        </span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endblock %}
     {% endblock %}
+{% endset %}
 
-    {% block zen_element_product_description_reviews_tabs_navigation_custom_tab1 %}
-        {% if productCustomFields.zenit_horizon_custom_tab1_title and productCustomFields.zenit_horizon_custom_tab1_text %}
-            <li class="nav-item">
-                <a
-                    class="nav-link product-detail-tab-navigation-link"
-                    id="custom-field1-tab"
-                    data-bs-toggle="tab"
-                    data-off-canvas-tabs="true"
-                    href="#custom-field1-tab-pane"
-                    role="tab"
-                    aria-controls="custom-field1-tab-pane"
-                    aria-selected="false"
-                >
-                <span>{{ productCustomFields.zenit_horizon_custom_tab1_title }}</span>
-                <span class="product-detail-tab-navigation-icon">
-                        {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
-                    </span>
-                </a>
-            </li>
-        {% endif %}
+{% set zen_tabs_navigation_manufacturer %}
+    {% block zen_tabs_navigation_manufacturer_block %}
+        {% block zen_element_product_description_reviews_tabs_navigation_manufacturer %}
+            {% if theme_config('zen-product-tabs-manufacturer') and product.manufacturer.translated.description %}
+                <li class="nav-item">
+                    <a class="nav-link product-detail-tab-navigation-link{% if activeTabKey == 'zen-product-tabs-manufacturer' and not zenIsRatingSuccess %} active{% endif %}"
+                       id="manufacturer-tab"
+                       data-bs-toggle="tab"
+                       data-off-canvas-tabs="true"
+                       href="#manufacturer-tab-pane"
+                       role="tab"
+                       aria-controls="manufacturer-tab-pane"
+                       aria-selected="false"
+                    >
+                        <span>{{ 'zentheme.detail.tabsManufacturer'|trans }}</span>
+                        <span class="product-detail-tab-navigation-icon">
+                            {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
+                        </span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endblock %}
     {% endblock %}
+{% endset %}
 
-    {% block zen_element_product_description_reviews_tabs_navigation_custom_tab2 %}
-        {% if productCustomFields.zenit_horizon_custom_tab2_title and productCustomFields.zenit_horizon_custom_tab2_text %}
-            <li class="nav-item">
-                <a
-                    class="nav-link product-detail-tab-navigation-link"
-                    id="custom-field2-tab"
-                    data-bs-toggle="tab"
-                    data-off-canvas-tabs="true"
-                    href="#custom-field2-tab-pane"
-                    role="tab"
-                    aria-controls="custom-field2-tab-pane"
-                    aria-selected="false"
-                >
-                <span>{{ productCustomFields.zenit_horizon_custom_tab2_title }}</span>
-                <span class="product-detail-tab-navigation-icon">
-                        {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
-                    </span>
-                </a>
-            </li>
-        {% endif %}
+{% set zen_tabs_navigation_custom_tab1 %}
+    {% block zen_tabs_navigation_custom_tab1_block %}
+        {% block zen_element_product_description_reviews_tabs_navigation_custom_tab1 %}
+            {% if productCustomFields.zenit_horizon_custom_tab1_title and productCustomFields.zenit_horizon_custom_tab1_text %}
+                <li class="nav-item">
+                    <a class="nav-link product-detail-tab-navigation-link{% if activeTabKey == 'zen-product-tabs-custom-1' and not zenIsRatingSuccess %} active{% endif %}"
+                       id="custom-field1-tab"
+                       data-bs-toggle="tab"
+                       data-off-canvas-tabs="true"
+                       href="#custom-field1-tab-pane"
+                       role="tab"
+                       aria-controls="custom-field1-tab-pane"
+                       aria-selected="false"
+                    >
+                        <span>{{ productCustomFields.zenit_horizon_custom_tab1_title }}</span>
+                        <span class="product-detail-tab-navigation-icon">
+                            {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
+                        </span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endblock %}
     {% endblock %}
+{% endset %}
 
-    {% block zen_element_product_description_reviews_tabs_navigation_custom_tab_global %}
-        {% if config('zenitPlatformHorizon.config.customTabActive') and (config('zenitPlatformHorizon.config.customTabTitle') or 'zentheme.horizon.content.customTabTitle'|trans != '%placeholder%') and (config('zenitPlatformHorizon.config.customTabText')  or 'zentheme.horizon.content.customTabText'|trans != '%placeholder%') %}
-            {% set customTab = {
-                translated: {
-                    title: 'zentheme.horizon.content.customTabTitle'|trans({'%placeholder%': config('zenitPlatformHorizon.config.customTabTitle')}),
-                    text: 'zentheme.horizon.content.customTabText'|trans({'%placeholder%': config('zenitPlatformHorizon.config.customTabText')})
-                }
-            } %}
-
-            <li class="nav-item">
-                <a
-                    class="nav-link product-detail-tab-navigation-link"
-                    id="custom-field-global-tab"
-                    data-bs-toggle="tab"
-                    data-off-canvas-tabs="true"
-                    href="#custom-field-global-tab-pane"
-                    role="tab"
-                    aria-controls="custom-field-global-tab-pane"
-                    aria-selected="false"
-                >
-                <span>{{ customTab.translated.title }}</span>
-                <span class="product-detail-tab-navigation-icon">
-                        {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
-                    </span>
-                </a>
-            </li>
-        {% endif %}
+{% set zen_tabs_navigation_custom_tab2 %}
+    {% block zen_tabs_navigation_custom_tab2_block %}
+        {% block zen_element_product_description_reviews_tabs_navigation_custom_tab2 %}
+            {% if productCustomFields.zenit_horizon_custom_tab2_title and productCustomFields.zenit_horizon_custom_tab2_text %}
+                <li class="nav-item">
+                    <a class="nav-link product-detail-tab-navigation-link{% if activeTabKey == 'zen-product-tabs-custom-2' and not zenIsRatingSuccess %} active{% endif %}"
+                       id="custom-field2-tab"
+                       data-bs-toggle="tab"
+                       data-off-canvas-tabs="true"
+                       href="#custom-field2-tab-pane"
+                       role="tab"
+                       aria-controls="custom-field2-tab-pane"
+                       aria-selected="false"
+                    >
+                        <span>{{ productCustomFields.zenit_horizon_custom_tab2_title }}</span>
+                        <span class="product-detail-tab-navigation-icon">
+                            {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
+                        </span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endblock %}
     {% endblock %}
+{% endset %}
 
-    {% if config('core.listing.showReview') %}
-        {# ... @zenit - get totalReviews from gallery-buybox element #}
-        {% set totalReviews = null %}
+{% set zen_tabs_navigation_custom_tab_global %}
+    {% block zen_tabs_navigation_custom_tab_global_block %}
+        {% block zen_element_product_description_reviews_tabs_navigation_custom_tab_global %}
+            {% if config('zenitPlatformHorizon.config.customTabActive') and (config('zenitPlatformHorizon.config.customTabTitle') or 'zentheme.horizon.content.customTabTitle'|trans != '%placeholder%') and (config('zenitPlatformHorizon.config.customTabText')  or 'zentheme.horizon.content.customTabText'|trans != '%placeholder%') %}
+                {% set customTab = {
+                    translated: {
+                        title: 'zentheme.horizon.content.customTabTitle'|trans({'%placeholder%': config('zenitPlatformHorizon.config.customTabTitle')}),
+                        text: 'zentheme.horizon.content.customTabText'|trans({'%placeholder%': config('zenitPlatformHorizon.config.customTabText')})
+                    }
+                } %}
 
-        {% for section in cmsPage.sections %}
-            {% for element in section.blocks.elements %}
-                {% if element.type == 'gallery-buybox' or 'zen-gallery' in element.type %}
-                    {% for slot in element.slots %}
-                        {% if slot.type == 'buy-box' %}
-                            {% set totalReviews = slot.data.totalReviews %}
+                <li class="nav-item">
+                    <a class="nav-link product-detail-tab-navigation-link{% if activeTabKey == 'zen-product-tabs-global' and not zenIsRatingSuccess %} active{% endif %}"
+                       id="custom-field-global-tab"
+                       data-bs-toggle="tab"
+                       data-off-canvas-tabs="true"
+                       href="#custom-field-global-tab-pane"
+                       role="tab"
+                       aria-controls="custom-field-global-tab-pane"
+                       aria-selected="false"
+                    >
+                        <span>{{ customTab.translated.title }}</span>
+                        <span class="product-detail-tab-navigation-icon">
+                            {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
+                        </span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_navigation_custom_tab_global_2 %}
+    {% block zen_tabs_navigation_custom_tab_global_2_block %}
+        {% block zen_element_product_description_reviews_tabs_navigation_custom_tab_global_2 %}
+            {% if config('zenitPlatformHorizon.config.custom2TabActive') and (config('zenitPlatformHorizon.config.custom2TabTitle') or 'zentheme.horizon.content.custom2TabTitle'|trans != '%placeholder%') and (config('zenitPlatformHorizon.config.custom2TabText')  or 'zentheme.horizon.content.custom2TabText'|trans != '%placeholder%') %}
+                {% set custom2Tab = {
+                    translated: {
+                        title: 'zentheme.horizon.content.custom2TabTitle'|trans({'%placeholder%': config('zenitPlatformHorizon.config.custom2TabTitle')}),
+                        text: 'zentheme.horizon.content.custom2TabText'|trans({'%placeholder%': config('zenitPlatformHorizon.config.custom2TabText')})
+                    }
+                } %}
+
+                <li class="nav-item">
+                    <a class="nav-link product-detail-tab-navigation-link{% if activeTabKey == 'zen-product-tabs-global-2' and not zenIsRatingSuccess %} active{% endif %}"
+                       id="custom-field-global-2-tab"
+                       data-bs-toggle="tab"
+                       data-off-canvas-tabs="true"
+                       href="#custom-field-global-2-tab-pane"
+                       role="tab"
+                       aria-controls="custom-field-global-2-tab-pane"
+                       aria-selected="false"
+                    >
+                        <span>{{ custom2Tab.translated.title }}</span>
+                        <span class="product-detail-tab-navigation-icon">
+                            {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
+                        </span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_navigation_reviews %}
+    {% block zen_tabs_navigation_reviews_block %}
+        {# shopware-block: 1f28cc17f44c05c90303a38847b31a6a6c715fba166865b0baac98753eb17425@v6.7.16.0 #}
+        {% block element_product_description_reviews_tabs_navigation_review %}
+            {% if config('core.listing.showReview') %}
+                {# ... @zenit - get totalReviews from gallery-buybox element #}
+                {% set totalReviews = null %}
+
+                {% for section in cmsPage.sections %}
+                    {% for element in section.blocks.elements %}
+                        {% if element.type == 'gallery-buybox' or 'zen-gallery' in element.type %}
+                            {% for slot in element.slots %}
+                                {% if slot.type == 'buy-box' %}
+                                    {% set totalReviews = slot.data.totalReviews %}
+                                {% endif %}
+                            {% endfor %}
                         {% endif %}
                     {% endfor %}
-                {% endif %}
+                {% endfor %}
+
+                <li class="nav-item">
+                    <a class="nav-link{% if activeTabKey == 'zen-product-tabs-reviews' or zenIsRatingSuccess %} active{% endif %} product-detail-tab-navigation-link review-tab"
+                       id="{{ reviewTabId }}"
+                       data-bs-toggle="tab"
+                       data-off-canvas-tabs="true"
+                       href="{{ reviewTabHref }}"
+                       role="tab"
+                       aria-controls="{{ reviewTabContent }}"
+                       aria-selected="true"
+                    >
+                        <span>
+                            {{ 'detail.tabsReview'|trans|sw_sanitize }}
+                            {% if totalReviews > 0 %}<span class="badge rounded-pill">{{ totalReviews }}</span>{% endif %}
+                        </span>
+                        <span class="product-detail-tab-navigation-icon">
+                            {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
+                        </span>
+                    </a>
+                </li>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_content_description %}
+    {% block zen_tabs_content_description_block %}
+        {# ... @zenit - change active state if tab is at first position #}
+        {# shopware-block: c15dde5fd7dd68751b0fc35e4469680269e1b1ad036a271fb95689f6d865d1df@v6.7.16.0 #}
+        {% block element_product_description_reviews_tabs_content_description %}
+            <div class="tab-pane fade show{% if activeTabKey == 'zen-product-tabs-description' and not zenIsRatingSuccess %} active{% endif %}"
+                 id="{{ descriptionTabContent }}"
+                 role="tabpanel"
+                 aria-labelledby="{{ descriptionTabId }}">
+                {% sw_include '@Storefront/storefront/component/product/description.html.twig' with {
+                    product: element.data.product
+                } %}
+            </div>
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_content_properties %}
+    {% block zen_tabs_content_properties_block %}
+        {% block zen_element_product_description_reviews_tabs_content_properties %}
+            {% if theme_config('zen-product-tabs-properties') and product.sortedProperties|length > 0 %}
+                <div class="tab-pane fade show{% if activeTabKey == 'zen-product-tabs-properties' and not zenIsRatingSuccess %} active{% endif %}"
+                     id="properties-tab-pane"
+                     role="tabpanel"
+                     aria-labelledby="properties-tab">
+                    {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-properties-tab.html.twig' %}
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_content_videos %}
+    {% block zen_tabs_content_videos_block %}
+        {% block zen_element_product_description_reviews_tabs_content_video %}
+            {% if productCustomFields.zenit_horizon_youtube_ids or productCustomFields.zenit_horizon_vimeo_ids %}
+                <div class="tab-pane fade show{% if activeTabKey == 'zen-product-tabs-videos' and not zenIsRatingSuccess %} active{% endif %}"
+                     id="video-tab-pane"
+                     role="tabpanel"
+                     aria-labelledby="video-tab">
+                    {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-video.html.twig' %}
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_content_documents %}
+    {% block zen_tabs_content_documents_block %}
+        {% block zen_element_product_description_reviews_tabs_content_documents %}
+            {% if (documents and theme_config('zen-product-documents-position') == 'tab') or documents|length >= theme_config('zen-product-documents-tab-threshold') %}
+                <div class="tab-pane fade show{% if activeTabKey == 'zen-product-tabs-documents' and not zenIsRatingSuccess %} active{% endif %}"
+                     id="documents-tab-pane"
+                     role="tabpanel"
+                     aria-labelledby="documents-tab">
+                    {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-documents.html.twig' with { documentsIds: documents } %}
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_content_manufacturer %}
+    {% block zen_tabs_content_manufacturer_block %}
+        {% block zen_element_product_description_reviews_tabs_content_manufacturer %}
+            {% if theme_config('zen-product-tabs-manufacturer') and product.manufacturer.translated.description %}
+                <div class="tab-pane fade show{% if activeTabKey == 'zen-product-tabs-manufacturer' and not zenIsRatingSuccess %} active{% endif %}"
+                     id="manufacturer-tab-pane"
+                     role="tabpanel"
+                     aria-labelledby="manufacturer-tab">
+                    {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-manufacturer.html.twig' %}
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_content_custom_tab1 %}
+    {% block zen_tabs_content_custom_tab1_block %}
+        {% block zen_element_product_description_reviews_tabs_content_custom_tab1 %}
+            {% if productCustomFields.zenit_horizon_custom_tab1_title and productCustomFields.zenit_horizon_custom_tab1_text %}
+                <div class="tab-pane fade show{% if activeTabKey == 'zen-product-tabs-custom-1' and not zenIsRatingSuccess %} active{% endif %}"
+                     id="custom-field1-tab-pane"
+                     role="tabpanel"
+                     aria-labelledby="custom-field1-tab">
+                    {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-custom-tab1.html.twig' %}
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_content_custom_tab2 %}
+    {% block zen_tabs_content_custom_tab2_block %}
+        {% block zen_element_product_description_reviews_tabs_content_custom_tab2 %}
+            {% if productCustomFields.zenit_horizon_custom_tab2_title and productCustomFields.zenit_horizon_custom_tab2_text %}
+                <div class="tab-pane fade show{% if activeTabKey == 'zen-product-tabs-custom-2' and not zenIsRatingSuccess %} active{% endif %}"
+                     id="custom-field2-tab-pane"
+                     role="tabpanel"
+                     aria-labelledby="custom-field2-tab">
+                    {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-custom-tab2.html.twig' %}
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_content_custom_tab_global %}
+    {% block zen_tabs_content_custom_tab_global_block %}
+        {% block zen_element_product_description_reviews_tabs_content_custom_tab_global %}
+            {% if config('zenitPlatformHorizon.config.customTabActive') and (config('zenitPlatformHorizon.config.customTabTitle') or 'zentheme.horizon.content.customTabTitle'|trans != '%placeholder%') and (config('zenitPlatformHorizon.config.customTabText') or 'zentheme.horizon.content.customTabText'|trans != '%placeholder%') %}
+                <div class="tab-pane fade show{% if activeTabKey == 'zen-product-tabs-global' and not zenIsRatingSuccess %} active{% endif %}"
+                     id="custom-field-global-tab-pane"
+                     role="tabpanel"
+                     aria-labelledby="custom-field-global-tab">
+                    {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-custom-global-tab.html.twig' %}
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_content_custom_tab_global_2 %}
+    {% block zen_tabs_content_custom_tab_global_2_block %}
+        {% block zen_element_product_description_reviews_tabs_content_custom_tab_global_2 %}
+            {% if config('zenitPlatformHorizon.config.custom2TabActive') and (config('zenitPlatformHorizon.config.custom2TabTitle') or 'zentheme.horizon.content.custom2TabTitle'|trans != '%placeholder%') and (config('zenitPlatformHorizon.config.custom2TabText') or 'zentheme.horizon.content.custom2TabText'|trans != '%placeholder%') %}
+                <div class="tab-pane fade show{% if activeTabKey == 'zen-product-tabs-global-2' and not zenIsRatingSuccess %} active{% endif %}"
+                     id="custom-field-global-2-tab-pane"
+                     role="tabpanel"
+                     aria-labelledby="custom-field-global-2-tab">
+                    {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-custom-global-tab-2.html.twig' %}
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{% set zen_tabs_content_reviews %}
+    {% block zen_tabs_content_reviews_block %}
+        {# ... @zenit - change active state if tab is at first position #}
+        {# shopware-block: ba225eb77b4297d5319d43d721e8c08aca60171f5d2c47968548a0aa6a5397ee@v6.7.16.0 #}
+        {% block element_product_description_reviews_tabs_content_review %}
+            {% if config('core.listing.showReview') %}
+                <div class="tab-pane fade show{% if activeTabKey == 'zen-product-tabs-reviews' or zenIsRatingSuccess %} active{% endif %}"
+                     id="{{ reviewTabContent }}"
+                     role="tabpanel"
+                     aria-labelledby="{{ reviewTabId }}">
+                    {% sw_include '@Storefront/storefront/component/review/review.html.twig' with {
+                        reviews: element.data.reviews,
+                        product: element.data.product
+                    } %}
+                </div>
+            {% endif %}
+        {% endblock %}
+    {% endblock %}
+{% endset %}
+
+{# ... @zenit - sort tab navigations #}
+
+{% set tablistNavigationMap = {
+    'zen_tabs_navigation_description': {
+        position: zenProductTabsOrderDescription,
+        value: zen_tabs_navigation_description
+    },
+    'zen_tabs_navigation_properties': {
+        position: zenProductTabsOrderProperties,
+        value: zen_tabs_navigation_properties
+    },
+    'zen_tabs_navigation_videos': {
+        position: zenProductTabsOrderVideos,
+        value: zen_tabs_navigation_videos
+    },
+    'zen_tabs_navigation_documents': {
+        position: zenProductTabsOrderDocuments,
+        value: zen_tabs_navigation_documents
+    },
+    'zen_tabs_navigation_manufacturer': {
+        position: zenProductTabsOrderManufacturer,
+        value: zen_tabs_navigation_manufacturer
+    },
+    'zen_tabs_navigation_custom_tab1': {
+        position: zenProductTabsOrderCustom1,
+        value: zen_tabs_navigation_custom_tab1
+    },
+    'zen_tabs_navigation_custom_tab2': {
+        position: zenProductTabsOrderCustom2,
+        value: zen_tabs_navigation_custom_tab2
+    },
+    'zen_tabs_navigation_custom_tab_global': {
+        position: zenProductTabsOrderGlobal,
+        value: zen_tabs_navigation_custom_tab_global
+    },
+    'zen_tabs_navigation_custom_tab_global_2': {
+        position: zenProductTabsOrderGlobal2,
+        value: zen_tabs_navigation_custom_tab_global_2
+    },
+    'zen_tabs_navigation_reviews': {
+        position: zenProductTabsOrderReviews,
+        value: zen_tabs_navigation_reviews
+    }
+} %}
+
+{% set tabNavigationItems = [] %}
+
+{% for key, tabItem in tablistNavigationMap %}
+    {% set tabNavigationItems = tabNavigationItems|merge([
+        tabItem|merge({ key: key })
+    ]) %}
+{% endfor %}
+
+{% set tabNavigationItems = tabNavigationItems|sort((a, b) => (a.position <=> b.position) ?: (a.key <=> b.key)) %}
+
+{# shopware-block: 521b865d5c00bf43f106408a56416138c3c052b3b878ea2bfb7f631219421c1f@v6.7.16.0 #}
+{% block element_product_description_reviews_tabs_navigation_container %}
+    <ul class="nav nav-tabs product-detail-tab-navigation-list"
+        id="product-detail-tabs"
+        role="tablist">
+            {% for tabNavigationItem in tabNavigationItems %}
+                {{ tabNavigationItem.value|raw }}
             {% endfor %}
-        {% endfor %}
-
-        <li class="nav-item">
-            <a
-                class="nav-link {% if (ratingSuccess == 1) or (ratingSuccess == -1) %}active{% endif %} product-detail-tab-navigation-link review-tab"
-                id="{{ reviewTabId }}"
-                data-bs-toggle="tab"
-                data-off-canvas-tabs="true"
-                href="{{ reviewTabHref }}"
-                role="tab"
-                aria-controls="{{ reviewTabContent }}"
-                aria-selected="true"
-            >
-                <span>
-                    {{ 'detail.tabsReview'|trans|sw_sanitize }}
-                    {% if totalReviews > 0 %}<span class="badge rounded-pill">{{ totalReviews }}</span>{% endif %}
-                </span>
-                <span class="product-detail-tab-navigation-icon">
-                    {% sw_icon 'arrow-medium-right' style { pack: 'solid' } %}
-                </span>
-            </a>
-        </li>
-    {% endif %}
-
+    </ul>
 {% endblock %}
 
-{# shopware-block: ba225eb77b4297d5319d43d721e8c08aca60171f5d2c47968548a0aa6a5397ee@v6.6.6.1 #}
-{% block element_product_description_reviews_tabs_content_review %}
-    {# ... @zenit - add properties as tab #}
-    {% block zen_element_product_description_reviews_tabs_content_properties %}
-        {% if theme_config('zen-product-tabs-properties') and product.sortedProperties|length > 0 %}
-            <div class="tab-pane fade show"
-                 id="properties-tab-pane"
-                 role="tabpanel"
-                 aria-labelledby="properties-tab">
-                {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-properties-tab.html.twig' %}
-            </div>
-        {% endif %}
-    {% endblock %}
+{# ... @zenit - sort tab contents #}
 
-    {% block zen_element_product_description_reviews_tabs_content_video %}
-        {% if productCustomFields.zenit_horizon_youtube_ids or productCustomFields.zenit_horizon_vimeo_ids %}
-            <div class="tab-pane fade show"
-                 id="video-tab-pane"
-                 role="tabpanel"
-                 aria-labelledby="video-tab">
-                {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-video.html.twig' %}
-            </div>
-        {% endif %}
-    {% endblock %}
+{% set tablistContentMap = {
+    'zen_tabs_content_description': {
+        position: zenProductTabsOrderDescription,
+        value: zen_tabs_content_description
+    },
+    'zen_tabs_content_properties': {
+        position: zenProductTabsOrderProperties,
+        value: zen_tabs_content_properties
+    },
+    'zen_tabs_content_videos': {
+        position: zenProductTabsOrderVideos,
+        value: zen_tabs_content_videos
+    },
+    'zen_tabs_content_documents': {
+        position: zenProductTabsOrderDocuments,
+        value: zen_tabs_content_documents
+    },
+    'zen_tabs_content_manufacturer': {
+        position: zenProductTabsOrderManufacturer,
+        value: zen_tabs_content_manufacturer
+    },
+    'zen_tabs_content_custom_tab1': {
+        position: zenProductTabsOrderCustom1,
+        value: zen_tabs_content_custom_tab1
+    },
+    'zen_tabs_content_custom_tab2': {
+        position: zenProductTabsOrderCustom2,
+        value: zen_tabs_content_custom_tab2
+    },
+    'zen_tabs_content_custom_tab_global': {
+        position: zenProductTabsOrderGlobal,
+        value: zen_tabs_content_custom_tab_global
+    },
+    'zen_tabs_content_custom_tab_global_2': {
+        position: zenProductTabsOrderGlobal2,
+        value: zen_tabs_content_custom_tab_global_2
+    },
+    'zen_tabs_content_reviews': {
+        position: zenProductTabsOrderReviews,
+        value: zen_tabs_content_reviews
+    }
+} %}
 
-    {% block zen_element_product_description_reviews_tabs_content_documents %}
-        {% if (documents and theme_config('zen-product-documents-position') == 'tab') or documents|length >= theme_config('zen-product-documents-tab-threshold') %}
-            <div class="tab-pane fade show"
-                 id="documents-tab-pane"
-                 role="tabpanel"
-                 aria-labelledby="documents-tab">
-                {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-documents.html.twig' with { documentsIds: documents } %}
-            </div>
-        {% endif %}
-    {% endblock %}
+{% set tabContentItems = [] %}
 
-    {% block zen_element_product_description_reviews_tabs_content_manufacturer %}
-        {% if theme_config('zen-product-tabs-manufacturer') and product.manufacturer.translated.description %}
-            <div class="tab-pane fade show"
-                 id="manufacturer-tab-pane"
-                 role="tabpanel"
-                 aria-labelledby="manufacturer-tab">
-                {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-manufacturer.html.twig' %}
-            </div>
-        {% endif %}
-    {% endblock %}
+{% for key, tabItem in tablistContentMap %}
+    {% set tabContentItems = tabContentItems|merge([
+        tabItem|merge({ key: key })
+    ]) %}
+{% endfor %}
 
-    {% block zen_element_product_description_reviews_tabs_content_custom_tab1 %}
-        {% if productCustomFields.zenit_horizon_custom_tab1_title and productCustomFields.zenit_horizon_custom_tab1_text %}
-            <div class="tab-pane fade show"
-                 id="custom-field1-tab-pane"
-                 role="tabpanel"
-                 aria-labelledby="custom-field1-tab">
-                {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-custom-tab1.html.twig' %}
-            </div>
-        {% endif %}
-    {% endblock %}
+{% set tabContentItems = tabContentItems|sort((a, b) => (a.position <=> b.position) ?: (a.key <=> b.key)) %}
 
-    {% block zen_element_product_description_reviews_tabs_content_custom_tab2 %}
-        {% if productCustomFields.zenit_horizon_custom_tab2_title and productCustomFields.zenit_horizon_custom_tab2_text %}
-            <div class="tab-pane fade show"
-                 id="custom-field2-tab-pane"
-                 role="tabpanel"
-                 aria-labelledby="custom-field2-tab">
-                {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-custom-tab2.html.twig' %}
-            </div>
-        {% endif %}
-    {% endblock %}
-
-    {% block zen_element_product_description_reviews_tabs_content_custom_tab_global %}
-        {% if config('zenitPlatformHorizon.config.customTabActive') and (config('zenitPlatformHorizon.config.customTabTitle') or 'zentheme.horizon.content.customTabTitle'|trans != '%placeholder%') and (config('zenitPlatformHorizon.config.customTabText') or 'zentheme.horizon.content.customTabText'|trans != '%placeholder%') %}
-            <div class="tab-pane fade show"
-                 id="custom-field-global-tab-pane"
-                 role="tabpanel"
-                 aria-labelledby="custom-field-global-tab">
-                {% sw_include '@zenitPlatformHorizon/storefront/component/product/zen-custom-global-tab.html.twig' %}
-            </div>
-        {% endif %}
-    {% endblock %}
-
-    {{ parent() }}
+{# shopware-block: f630b2cec950a186343b75f2f8daad5e2d5d83b9669d87753d63dd27dcda218a@v6.7.6.2 #}
+{% block element_product_description_reviews_tabs_content_container %}
+    <div class="tab-content">
+        {% for tabContentItem in tabContentItems %}
+            {{ tabContentItem.value|raw }}
+        {% endfor %}
+    </div>
 {% endblock %}

@@ -125,6 +125,15 @@
         }
     }
 
+    .cms-teaser-overlay-container {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        pointer-events: none; // purely decorative, must not block clicks on .cms-teaser-media-link underneath
+    }
+
     .cms-teaser-overlay {
         display: flex;
         position: absolute;
@@ -138,7 +147,7 @@
     .cms-teaser-content {
         position: relative;
         color: $sw-text-color;
-        font-size: #{"clamp( var(--#{$zen-prefix}font-size-min), var(--#{$zen-prefix}font-size-scale), var(--#{$zen-prefix}font-size-max))"};
+        font-size: #{"clamp( var(--#{$zen-prefix}font-size-min), var(--#{$zen-prefix}font-size-scale), var(--#{$zen-prefix}cms-teaser-font-size-max))"};
         font-weight: $font-weight-base;
         padding: 8px 16px;
         margin: 20px;
@@ -148,6 +157,12 @@
     .cms-teaser-text {
         display: inline-block;
         transition: all .3s ease;
+    }
+
+    .icon {
+        width: #{"clamp( var(--#{$zen-prefix}font-size-min), var(--#{$zen-prefix}font-size-scale), var(--#{$zen-prefix}cms-teaser-font-size-max))"};
+        height: #{"clamp( var(--#{$zen-prefix}font-size-min), var(--#{$zen-prefix}font-size-scale), var(--#{$zen-prefix}cms-teaser-font-size-max))"};
+        color: var(--#{$zen-prefix}cms-teaser-icon-color);
     }
 
     // initial states for animation-in entrance animations
@@ -168,8 +183,8 @@
 
     // triggers the opposite animation
     .js-animation-in {
-        .animation-in-fade-out { @extend .zen-fadeout }
-        .animation-in-fade-out-top { @extend .zen-fadeout-top }
+        .animation-in-fade-out { @extend .zen-fade-out }
+        .animation-in-fade-out-top { @extend .zen-fade-out-top }
         .animation-in-slide-out-top { @extend .zen-slide-out-top }
         .animation-in-slide-out-bottom { @extend .zen-slide-out-bottom }
         .animation-in-slide-out-left { @extend .zen-slide-out-left }
@@ -178,8 +193,8 @@
         .animation-in-slide-out-blurred-top { @extend .zen-slide-out-blurred-top }
         .animation-in-slide-out-blurred-bottom { @extend .zen-slide-out-blurred-bottom }
         .animation-in-puff-out-center { @extend .zen-puff-out-center }
-        .animation-in-flip-out-hor-top { @extend .zen-flip--out-hor-top }
-        .animation-in-flip-out-hor-bottom { @extend .zen-flip--out-hor-bottom }
+        .animation-in-flip-out-hor-top { @extend .zen-flip-out-hor-top }
+        .animation-in-flip-out-hor-bottom { @extend .zen-flip-out-hor-bottom }
         .animation-in-fade-in { @extend .zen-fade-in }
         .animation-in-fade-in-top { @extend .zen-fade-in-top }
         .animation-in-slide-in-top { @extend .zen-slide-in-top }
@@ -195,8 +210,8 @@
     }
 
     .js-animation-out {
-        .animation-out-fade-out { @extend .zen-fadeout }
-        .animation-out-fade-out-top { @extend .zen-fadeout-top }
+        .animation-out-fade-out { @extend .zen-fade-out }
+        .animation-out-fade-out-top { @extend .zen-fade-out-top }
         .animation-out-slide-out-top { @extend .zen-slide-out-top }
         .animation-out-slide-out-bottom { @extend .zen-slide-out-bottom }
         .animation-out-slide-out-left { @extend .zen-slide-out-left }
@@ -205,8 +220,8 @@
         .animation-out-slide-out-blurred-top { @extend .zen-slide-out-blurred-top }
         .animation-out-slide-out-blurred-bottom { @extend .zen-slide-out-blurred-bottom }
         .animation-out-puff-out-center { @extend .zen-puff-out-center }
-        .animation-out-flip-out-hor-top { @extend .zen-flip--out-hor-top }
-        .animation-out-flip-out-hor-bottom { @extend .zen-flip--out-hor-bottom }
+        .animation-out-flip-out-hor-top { @extend .zen-flip-out-hor-top }
+        .animation-out-flip-out-hor-bottom { @extend .zen-flip-out-hor-bottom }
         .animation-out-fade-in { @extend .zen-fade-in }
         .animation-out-fade-in-top { @extend .zen-fade-in-top }
         .animation-out-slide-in-top { @extend .zen-slide-in-top }

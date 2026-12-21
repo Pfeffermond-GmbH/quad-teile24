@@ -1,0 +1,15 @@
+id: 65af7e2658f340e4b6870597d2bec337
+version_upgrade: minor
+title:
+  de: Benachrichtigung über neue Agenten-Nachrichten
+  en: Notification about new agent messages
+message:
+  de: Legt ein Agent eine neue Nachricht in den Posteingang, zeigt die Administration eine Benachrichtigung mit Vorschau.
+  en: When an agent puts a new message into the inbox, the Administration shows a notification with a preview.
+modules:
+  - pickware-ai
+administration-link: pw.ai.agent.console.inbox.detail
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/20656
+prod-feature-flags:
+  - pickware-ai.prod.agents

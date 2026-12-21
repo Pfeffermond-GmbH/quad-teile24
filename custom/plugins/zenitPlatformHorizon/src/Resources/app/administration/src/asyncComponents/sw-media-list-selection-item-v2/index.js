@@ -9,8 +9,13 @@ Component.override('sw-media-list-selection-item-v2', {
         replaceable: {
             type: Boolean,
             default: false
+        },
+
+        duplicatable: {
+            type: Boolean,
+            default: false
         }
     },
 
-    emits: ['item-replace']
+    emits: ['item-replace', 'item-duplicate']
 });

@@ -80,7 +80,13 @@
         border-radius: 2px;
     }
 
-    .sw-text-editor {
+    .mt-text-editor {
+        .mt-text-editor__footer {
+            display: none;
+        }
+    }
+
+    :is(.sw-text-editor, .mt-text-editor) {
         &.is--heading-lg {
             --zen-font-headline-scale: 2.5;
 
@@ -127,19 +133,10 @@
             display: none;
         }
 
-        .sw-text-editor__content-editor {
-            h1,
-            h2,
-            h3,
-            h4,
-            h5,
-            h6,
-            p,
-            div,
-            ul li,
-            ol li,
-            blockquote,
-            blockquote::before {
+        :is(.sw-text-editor__content-editor, .mt-text-editor__content-editor) {
+            h1, h2, h3, h4, h5, h6,
+            p, div, ul li, ol li,
+            blockquote, blockquote::before {
                 color: inherit;
             }
         }

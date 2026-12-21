@@ -1,0 +1,15 @@
+{% sw_extends '@Storefront/storefront/component/address/address-manager-modal-create-address.html.twig' %}
+
+{% block address_manager_modal_address_form_create %}
+    <div class="pickware-dhl-location-finder-wrapper" data-behavior="inline">
+        {{ parent() }}
+        <button type="button"
+                class="pickware-dhl-location-finder__select-on-map-button btn btn-outline-secondary d-none"
+                title="{{ 'pickware-dhl.location-finder.storefront.select-on-map'|trans|striptags }}">
+            {{ 'pickware-dhl.location-finder.storefront.select-on-map'|trans|sw_sanitize(null, true) }}
+        </button>
+        <div class="mt-5">
+            {% sw_include 'storefront/pickware-dhl/location-finder/location-finder.html.twig' %}
+        </div>
+    </div>
+{% endblock %}

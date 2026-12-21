@@ -1,0 +1,390 @@
+{% block zen_hotspot_editor %}
+    <div
+        class="zen-hotspot-editor"
+        :class="[`is--${layout}`, { 'is--disabled': disabled, 'is--moving-spot': dragState && dragState.moved }]"
+    >
+        {% block zen_hotspot_editor_empty %}
+            <div
+                v-if="!mediaUrl"
+                class="zen-hotspot-editor__empty"
+            >
+                <mt-icon
+                    name="regular-image"
+                    size="32px"
+                />
+                <p>{{ $t('sw-cms.components.zenHotspotEditor.empty.text') }}</p>
+                <mt-button
+                    variant="secondary"
+                    size="small"
+                    :disabled="disabled"
+                    @click="onSelectMedia"
+                >
+                    {{ $t('sw-cms.components.zenHotspotEditor.empty.button') }}
+                </mt-button>
+            </div>
+        {% endblock %}
+
+        <template v-else>
+            {% block zen_hotspot_editor_stage %}
+                <div
+                    ref="stage"
+                    class="zen-hotspot-editor__stage"
+                >
+                    {% block zen_hotspot_editor_canvas %}
+                        <div class="zen-hotspot-editor__canvas-wrapper">
+                            {% block zen_hotspot_editor_fullscreen_button %}
+                                {# ... @zenit - positioning wrapper of the fullscreen button #}
+                                <div
+                                    v-if="allowFullscreen"
+                                    class="zen-hotspot-editor__fullscreen"
+                                >
+                                    <mt-button
+                                        variant="secondary"
+                                        size="small"
+                                        @click="openFullscreen"
+                                    >
+                                        <mt-icon
+                                            name="regular-expand-arrows"
+                                            size="12px"
+                                        />
+                                        {{ $t('sw-cms.components.zenHotspotEditor.fullscreen.open') }}
+                                    </mt-button>
+                                </div>
+                            {% endblock %}
+
+                            {# ... @zenit - canvas in the size of the image #}
+                            <div
+                                ref="canvas"
+                                class="zen-hotspot-editor__canvas"
+                                @click="onCanvasClick"
+                                @dragstart.prevent
+                            >
+                                <img
+                                    class="zen-hotspot-editor__image"
+                                    :src="mediaUrl"
+                                    draggable="false"
+                                    alt=""
+                                >
+
+                                {% block zen_hotspot_editor_spots %}
+                                    <button
+                                        v-for="(hotspot, index) in hotspots"
+                                        :key="hotspot.id"
+                                        type="button"
+                                        draggable="false"
+                                        class="zen-hotspot-editor__spot"
+                                        :class="{
+                                            'is--active': isActive(hotspot),
+                                            'is--warning': hasWarning(hotspot),
+                                        }"
+                                        :style="{ top: `${hotspot.top}%`, left: `${hotspot.left}%` }"
+                                        :aria-label="getSpotLabel(hotspot, index)"
+                                        :aria-pressed="isActive(hotspot) ? 'true' : 'false'"
+                                        v-tooltip="{ message: getSpotLabel(hotspot, index), disabled: !!dragState }"
+                                        @pointerdown="onSpotPointerDown(hotspot, $event)"
+                                        @mousedown.prevent
+                                        @pointermove="onSpotPointerMove"
+                                        @pointerup="onSpotPointerUp"
+                                        @pointercancel="onSpotPointerUp"
+                                        @keydown="onSpotKeyDown(hotspot, index, $event)"
+                                    >
+                                        {{ index + 1 }}
+                                    </button>
+                                {% endblock %}
+                            </div>
+                        </div>
+                    {% endblock %}
+                </div>
+            {% endblock %}
+
+            {% block zen_hotspot_editor_hint %}
+                <p class="zen-hotspot-editor__hint">
+                    <mt-icon
+                        name="regular-info-circle"
+                        size="12px"
+                    />
+                    {{ $t('sw-cms.components.zenHotspotEditor.hint') }}
+                </p>
+            {% endblock %}
+
+            {% block zen_hotspot_editor_list %}
+                <div
+                    ref="list"
+                    class="zen-hotspot-editor__list"
+                >
+                    <p
+                        v-if="!hotspots.length"
+                        class="zen-hotspot-editor__list-empty"
+                    >
+                        {{ $t('sw-cms.components.zenHotspotEditor.list.empty') }}
+                    </p>
+
+                    {% block zen_hotspot_editor_items %}
+                        <div
+                            v-for="(hotspot, index) in hotspots"
+                            :key="hotspot.id"
+                            class="zen-hotspot-editor__item"
+                            :class="{ 'is--open': isActive(hotspot), 'is--warning': hasWarning(hotspot) }"
+                            :data-hotspot-id="hotspot.id"
+                        >
+                            {% block zen_hotspot_editor_item_header %}
+                                <div class="zen-hotspot-editor__item-header">
+                                    <button
+                                        type="button"
+                                        class="zen-hotspot-editor__item-toggle"
+                                        :aria-expanded="isActive(hotspot) ? 'true' : 'false'"
+                                        @click="onToggleItem(hotspot)"
+                                    >
+                                        <mt-icon
+                                            class="zen-hotspot-editor__item-toggle-icon"
+                                            name="regular-chevron-right-xs"
+                                            size="12px"
+                                        />
+                                        <span class="zen-hotspot-editor__item-number">{{ index + 1 }}</span>
+                                        <span
+                                            v-if="hotspot.type === 'product' && getProduct(hotspot)"
+                                            class="zen-hotspot-editor__item-summary"
+                                        >
+                                            <sw-product-variant-info :variations="getProduct(hotspot).variation">
+                                                {{ getProductName(getProduct(hotspot)) }}
+                                            </sw-product-variant-info>
+                                        </span>
+                                        <span
+                                            v-else
+                                            class="zen-hotspot-editor__item-summary"
+                                            :class="{ 'is--empty': !getSummary(hotspot) }"
+                                        >
+                                            {{ getSummary(hotspot) || $t('sw-cms.components.zenHotspotEditor.placeholder.untitled') }}
+                                        </span>
+
+                                        <mt-icon
+                                            v-if="hasWarning(hotspot)"
+                                            class="zen-hotspot-editor__item-warning"
+                                            name="regular-exclamation-triangle"
+                                            size="14px"
+                                            v-tooltip="{ message: getWarningText(hotspot) }"
+                                        />
+                                    </button>
+
+                                    {% block zen_hotspot_editor_item_actions %}
+                                        <div class="zen-hotspot-editor__item-actions">
+                                            <mt-button
+                                                variant="secondary"
+                                                size="small"
+                                                square
+                                                :disabled="disabled || index === 0"
+                                                :aria-label="$t('sw-cms.components.zenHotspotEditor.action.moveUp')"
+                                                v-tooltip="{ message: $t('sw-cms.components.zenHotspotEditor.action.moveUp') }"
+                                                @click="onMoveHotspot(index, -1)"
+                                            >
+                                                <mt-icon name="regular-chevron-up" size="12px"/>
+                                            </mt-button>
+
+                                            <mt-button
+                                                variant="secondary"
+                                                size="small"
+                                                square
+                                                :disabled="disabled || index === hotspots.length - 1"
+                                                :aria-label="$t('sw-cms.components.zenHotspotEditor.action.moveDown')"
+                                                v-tooltip="{ message: $t('sw-cms.components.zenHotspotEditor.action.moveDown') }"
+                                                @click="onMoveHotspot(index, 1)"
+                                            >
+                                                <mt-icon name="regular-chevron-down" size="12px"/>
+                                            </mt-button>
+
+                                            <mt-button
+                                                variant="critical"
+                                                size="small"
+                                                square
+                                                :disabled="disabled"
+                                                :aria-label="$t('sw-cms.components.zenHotspotEditor.action.remove')"
+                                                v-tooltip="{ message: $t('sw-cms.components.zenHotspotEditor.action.remove') }"
+                                                @click="onRemoveHotspot(index)"
+                                            >
+                                                <mt-icon name="regular-trash" size="12px"/>
+                                            </mt-button>
+                                        </div>
+                                    {% endblock %}
+                                </div>
+                            {% endblock %}
+
+                            {% block zen_hotspot_editor_item_body %}
+                                {# ... @zenit - type and the main field (product / title) share the first row #}
+                                <div
+                                    v-if="isActive(hotspot)"
+                                    class="zen-hotspot-editor__item-body"
+                                    :class="{ 'has--type-select': typeOptions.length > 1 }"
+                                >
+                                    {% block zen_hotspot_editor_item_type %}
+                                        <mt-select
+                                            v-if="typeOptions.length > 1"
+                                            :model-value="hotspot.type"
+                                            :label="$t('sw-cms.components.zenHotspotEditor.label.type')"
+                                            :options="typeOptions"
+                                            :disabled="disabled"
+                                            hideClearableButton
+                                            @update:model-value="onChangeType(hotspot, $event)"
+                                        />
+                                    {% endblock %}
+
+                                    {# ... @zenit - shop the look can add own fields per hotspot here #}
+                                    <slot
+                                        name="item-fields"
+                                        v-bind="{ hotspot, index, product: getProduct(hotspot) }"
+                                    >
+                                        {% block zen_hotspot_editor_item_product %}
+                                            <template v-if="hotspot.type === 'product'">
+                                                <sw-entity-single-select
+                                                    :value="hotspot.productId"
+                                                    :label="$t('sw-cms.components.zenHotspotEditor.label.product')"
+                                                    :placeholder="$t('sw-cms.components.zenHotspotEditor.placeholder.productSelect')"
+                                                    entity="product"
+                                                    :criteria="productCriteria"
+                                                    :context="productContext"
+                                                    :disabled="disabled"
+                                                    show-clearable-button
+                                                    @update:value="(id, item) => onChangeProduct(hotspot, id, item)"
+                                                >
+                                                    <template #selection-label-property="{ item }">
+                                                        <sw-product-variant-info :variations="item.variation">
+                                                            {{ getProductName(item) }}
+                                                        </sw-product-variant-info>
+                                                    </template>
+
+                                                    <template #result-item="{ item, index: resultIndex }">
+                                                        <sw-select-result v-bind="{ item, index: resultIndex }">
+                                                            <span class="sw-select-result__result-item-text">
+                                                                <sw-product-variant-info :variations="item.variation">
+                                                                    {{ getProductName(item) }}
+                                                                </sw-product-variant-info>
+                                                            </span>
+                                                        </sw-select-result>
+                                                    </template>
+                                                </sw-entity-single-select>
+
+                                                <mt-banner
+                                                    v-if="hotspot.productId && hasWarning(hotspot)"
+                                                    variant="attention"
+                                                    class="zen-hotspot-editor__item-banner"
+                                                >
+                                                    {{ getWarningText(hotspot) }}
+                                                </mt-banner>
+                                            </template>
+                                        {% endblock %}
+
+                                        {% block zen_hotspot_editor_item_text %}
+                                            <template v-if="hotspot.type === 'link' || hotspot.type === 'text'">
+                                                <mt-text-field
+                                                    v-model="hotspot.title"
+                                                    :label="$t('sw-cms.components.zenHotspotEditor.label.title')"
+                                                    :placeholder="$t('sw-cms.components.zenHotspotEditor.placeholder.title')"
+                                                    :disabled="disabled"
+                                                    @update:model-value="emitChange"
+                                                />
+
+                                                <div class="zen-hotspot-editor__item-content">
+                                                    <p class="zen-hotspot-editor__field-label">
+                                                        {{ $t('sw-cms.components.zenHotspotEditor.label.content') }}
+                                                    </p>
+
+                                                    <sw-text-editor
+                                                        v-if="!feature.isActive('METEOR_TEXT_EDITOR')"
+                                                        :value="hotspot.content"
+                                                        :disabled="disabled"
+                                                        sanitize-input
+                                                        @update:value="onChangeContent(hotspot, $event)"
+                                                    />
+
+                                                    <mt-text-editor
+                                                        v-else
+                                                        :model-value="hotspot.content"
+                                                        :disabled="disabled"
+                                                        @update:model-value="onChangeContent(hotspot, $event)"
+                                                    />
+                                                </div>
+                                            </template>
+                                        {% endblock %}
+
+                                        {% block zen_hotspot_editor_item_link %}
+                                            <template v-if="hotspot.type === 'link'">
+                                                <sw-dynamic-url-field
+                                                    :value="hotspot.url"
+                                                    :disabled="disabled"
+                                                    @update:value="onChangeUrl(hotspot, $event)"
+                                                />
+
+                                                <mt-switch
+                                                    v-model="hotspot.newTab"
+                                                    bordered
+                                                    :label="$t('sw-cms.components.zenHotspotEditor.label.newTab')"
+                                                    :disabled="disabled"
+                                                    @update:model-value="emitChange"
+                                                />
+                                            </template>
+                                        {% endblock %}
+                                    </slot>
+                                </div>
+                            {% endblock %}
+                        </div>
+                    {% endblock %}
+
+                    {% block zen_hotspot_editor_add %}
+                        <mt-button
+                            variant="secondary"
+                            size="small"
+                            class="zen-hotspot-editor__add"
+                            :disabled="disabled"
+                            @click="onAddHotspot()"
+                        >
+                            <mt-icon name="regular-plus" size="12px"/>
+                            {{ $t('sw-cms.components.zenHotspotEditor.action.add') }}
+                        </mt-button>
+                    {% endblock %}
+                </div>
+            {% endblock %}
+        </template>
+
+        {% block zen_hotspot_editor_fullscreen %}
+            <sw-modal
+                v-if="isFullscreen"
+                class="zen-hotspot-editor__modal"
+                variant="full"
+                :title="$t('sw-cms.components.zenHotspotEditor.fullscreen.title')"
+                @modal-close="closeFullscreen"
+            >
+                {# ... @zenit - the same editor side by side, it works on the same hotspot array #}
+                <zen-hotspot-editor
+                    :hotspots="hotspots"
+                    :media-url="mediaUrl"
+                    :types="types"
+                    :disabled="disabled"
+                    :active-id="currentActiveId"
+                    :allow-fullscreen="false"
+                    layout="side"
+                    @update:active-id="currentActiveId = $event"
+                    @change="emitChange"
+                >
+                    <template
+                        v-if="$slots['item-fields']"
+                        #item-fields="slotProps"
+                    >
+                        <slot
+                            name="item-fields"
+                            v-bind="slotProps"
+                        ></slot>
+                    </template>
+                </zen-hotspot-editor>
+
+                <template #modal-footer>
+                    <mt-button
+                        variant="primary"
+                        size="small"
+                        @click="closeFullscreen"
+                    >
+                        {{ $t('sw-cms.components.zenHotspotEditor.fullscreen.close') }}
+                    </mt-button>
+                </template>
+            </sw-modal>
+        {% endblock %}
+    </div>
+{% endblock %}

@@ -7,12 +7,21 @@
         <slot name="left">
             {% block sw_cms_block_zen_gallery_description_buybox_slot_left %}{% endblock %}
         </slot>
+        <slot name="left-after">
+            {% block sw_cms_block_zen_gallery_description_buybox_slot_left_after %}{% endblock %}
+        </slot>
     </div>
 
     <div class="sw-cms-block-zen-gallery-description-buybox__right">
         <div class="sw-cms-block-zen-gallery-description-buybox__right-top">
+            <slot name="right-top-before">
+                {% block sw_cms_block_zen_gallery_description_buybox_slot_right_top_before %}{% endblock %}
+            </slot>
             <slot name="right-top">
                 {% block sw_cms_block_zen_gallery_description_buybox_slot_right_top %}{% endblock %}
+            </slot>
+            <slot name="right-top-after">
+                {% block sw_cms_block_zen_gallery_description_buybox_slot_right_top_after %}{% endblock %}
             </slot>
         </div>
         <div class="sw-cms-block-zen-gallery-description-buybox__right-bottom">

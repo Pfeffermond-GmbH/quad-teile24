@@ -1,0 +1,12 @@
+id: c0a5bcea0f3e4f97a3bf503cd27229a0
+version_upgrade: minor
+title:
+  de: Bestelldokumente an Versanddienstleister übertragen
+  en: Transmit order documents to carriers
+message:
+  de: In der Versandart lassen sich Dokumenttypen hinterlegen, deren Bestelldokumente mit dem Versandetikett an den Versanddienstleister übertragen werden. Im Reiter „Dokumente“ beim Erstellen eines Versandetiketts lässt sich die Auswahl anpassen.
+  en: Shipping methods can specify document types whose order documents are transmitted to the carrier with the shipping label. The selection can be adjusted in the "Documents" tab when creating a shipping label.
+modules:
+  - shipping-labels
+  - documents
+origin: shipping-bundle 3.224.0

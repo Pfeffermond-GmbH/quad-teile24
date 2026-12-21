@@ -1,0 +1,10 @@
+id: 7edf8599fd41484684b46db044b2e23e
+version_upgrade: patch
+message:
+  de: Versand-Tagesabschlüsse können nun auch von Benutzern ohne Administrator-Rolle erstellt werden, sofern sie das Bestellungen-Recht „Erstellen“ besitzen.
+  en: Shipping end-of-day reports can now be created by non-admin users that have the "create orders" permission.
+modules:
+  - shipping-labels
+issues:
+  - https://github.com/pickware/shopware-plugins/issues/14523
+origin: shipping-bundle 3.145.1

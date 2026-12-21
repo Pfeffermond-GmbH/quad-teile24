@@ -18,6 +18,9 @@ use Shopware\Core\System\SalesChannel\Event\SalesChannelContextSwitchEvent;
 use Shopware\Storefront\Event\StorefrontRenderEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
+/**
+ * @phpstan-type KeyPayload array<int|string, mixed>
+ */
 class SynchronizeSalesChannelContextsSubscriber implements EventSubscriberInterface
 {
     public const PAYLOAD_KEY_DELIMITER = '__';
@@ -106,7 +109,8 @@ class SynchronizeSalesChannelContextsSubscriber implements EventSubscriberInterf
      *          ]
      *      ]
      *
-     * @return array[]|string[]
+     * @param list<string> $keyParts
+     * @return KeyPayload
      */
     private function unflattenKeyPayload(array $keyParts, string $value): array
     {

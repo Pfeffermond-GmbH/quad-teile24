@@ -4,11 +4,9 @@ namespace zenit\PlatformHorizon\Core;
 
 use Exception;
 use Shopware\Core\Content\Category\CategoryDefinition;
-use Shopware\Core\Content\Cms\CmsPageDefinition;
 use Shopware\Core\Content\LandingPage\LandingPageDefinition;
 use Shopware\Core\Content\Product\ProductDefinition;
 use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsAnyFilter;
-use Shopware\Core\Framework\DataAbstractionLayer\Search\Filter\EqualsFilter;
 use Shopware\Core\Framework\Uuid\Uuid;
 use Shopware\Core\System\CustomField\CustomFieldTypes;
 use Shopware\Core\Framework\DataAbstractionLayer\EntityRepository;
@@ -40,72 +38,6 @@ class CustomFieldsHelper {
 
     public function getCustomFields($container, $context): void
     {
-        $relationCms = [
-            'id' => Uuid::randomHex(),
-            'entityName' =>  $container->get(CmsPageDefinition::class)->getEntityName()
-        ];
-
-        $relationLanding1 = [
-            'id' => Uuid::randomHex(),
-            'entityName' =>  $container->get(LandingPageDefinition::class)->getEntityName()
-        ];
-
-        $relationLanding2 = [
-            'id' => Uuid::randomHex(),
-            'entityName' =>  $container->get(LandingPageDefinition::class)->getEntityName()
-        ];
-
-        $relationCategory1 = [
-            'id' => Uuid::randomHex(),
-            'entityName' =>  $container->get(CategoryDefinition::class)->getEntityName()
-        ];
-
-        $relationCategory2 = [
-            'id' => Uuid::randomHex(),
-            'entityName' =>  $container->get(CategoryDefinition::class)->getEntityName()
-        ];
-
-        $relationCategory3 = [
-            'id' => Uuid::randomHex(),
-            'entityName' =>  $container->get(CategoryDefinition::class)->getEntityName()
-        ];
-
-        $relationCategory4 = [
-            'id' => Uuid::randomHex(),
-            'entityName' =>  $container->get(CategoryDefinition::class)->getEntityName()
-        ];
-
-        $relationProduct1 = [
-            'id' => Uuid::randomHex(),
-            'entityName' =>  $container->get(ProductDefinition::class)->getEntityName()
-        ];
-
-        $relationProduct2 = [
-            'id' => Uuid::randomHex(),
-            'entityName' =>  $container->get(ProductDefinition::class)->getEntityName()
-        ];
-
-        $relationProduct3 = [
-            'id' => Uuid::randomHex(),
-            'entityName' =>  $container->get(ProductDefinition::class)->getEntityName()
-        ];
-
-        $customCmsFields = [
-            [
-                'id' => Uuid::randomHex(),
-                'name' => 'zenit_grid_gap',
-                'type' => CustomFieldTypes::TEXT,
-                'config' => [
-                    'customFieldType' => 'text',
-                    'customFieldPosition' => 10,
-                    'label' => [
-                        'en-GB' => 'Grid gap',
-                        'de-DE' => 'Abstand zwischen Kacheln',
-                    ]
-                ]
-            ],
-        ];
-
         $customCategoryFields = [
             [
                 'id' => Uuid::randomHex(),
@@ -162,7 +94,7 @@ class CustomFieldsHelper {
                     'customFieldType' => 'select',
                     'label' => [
                         'en-GB' => "Display category images of subcategories in the flyout navigation",
-                        'de-DE' => 'Kategoriebilder von Unterkategorien in Flyout-Navigation anzeigen',
+                        'de-DE' => 'Kategoriebilder von Unterkategorien in der Flyout-Navigation anzeigen',
                     ],
                     'placeholder' => [
                         'en-GB' => 'Inherit from theme configuration',
@@ -678,7 +610,7 @@ class CustomFieldsHelper {
                     ],
                     'helpText' => [
                         'en-GB' => 'The header can overlay the shopping experience in listings. An impressive layout is created especially when overlaying images, sliders and videos.',
-                        'de-DE' => 'Der Header kann auf Kategorieseiten die Erlebniswelt überlagern.  Insbesondere beim Überlagern von Bilder, Slidern und Videos entsteht ein eindrucksvolles Layout.',
+                        'de-DE' => 'Der Header kann auf Kategorieseiten die Erlebniswelt überlagern. Insbesondere beim Überlagern von Bilder, Slidern und Videos entsteht ein eindrucksvolles Layout.',
                     ],
                     'options' => [
                         [
@@ -1055,10 +987,135 @@ class CustomFieldsHelper {
             ],
             [
                 'id' => Uuid::randomHex(),
-                'name' => 'zenit_' . self::THEME_INSTANCE . '_category_header_contrast',
+                'name' => 'zenit_' . self::THEME_INSTANCE . '_category_header_blur_radius',
                 'type' => CustomFieldTypes::SELECT,
                 'config' => [
                     'customFieldPosition' => 40,
+                    'componentName' => 'sw-single-select',
+                    'customFieldType' => 'select',
+                    'label' => [
+                        'en-GB' => 'Header backdrop blur radius',
+                        'de-DE' => 'Header Hintergrundunschärfe Radius',
+                    ],
+                    'placeholder' => [
+                        'en-GB' => 'Inherit from theme configuration',
+                        'de-DE' => 'Vererbt aus Theme-Konfiguration'
+                    ],
+                    'options' => [
+                        [
+                            'value' => 'inherit',
+                            'label' => [
+                                'en-GB' => 'Inherit from theme configuration',
+                                'de-DE' => 'Vererbt aus Theme-Konfiguration',
+                            ]
+                        ],
+                        [
+                            'value' => '0',
+                            'label' => [
+                                'en-GB' => '0',
+                                'de-DE' => '0',
+                            ]
+                        ],
+                        [
+                            'value' => '1',
+                            'label' => [
+                                'en-GB' => '1',
+                                'de-DE' => '1',
+                            ]
+                        ],
+                        [
+                            'value' => '2',
+                            'label' => [
+                                'en-GB' => '2',
+                                'de-DE' => '2',
+                            ]
+                        ],
+                        [
+                            'value' => '3',
+                            'label' => [
+                                'en-GB' => '3',
+                                'de-DE' => '3',
+                            ]
+                        ],
+                        [
+                            'value' => '4',
+                            'label' => [
+                                'en-GB' => '4',
+                                'de-DE' => '4',
+                            ]
+                        ],
+                        [
+                            'value' => '5',
+                            'label' => [
+                                'en-GB' => '5',
+                                'de-DE' => '5',
+                            ]
+                        ],
+                        [
+                            'value' => '6',
+                            'label' => [
+                                'en-GB' => '6',
+                                'de-DE' => '6',
+                            ]
+                        ],
+                        [
+                            'value' => '7',
+                            'label' => [
+                                'en-GB' => '7',
+                                'de-DE' => '7',
+                            ]
+                        ],
+                        [
+                            'value' => '8',
+                            'label' => [
+                                'en-GB' => '8',
+                                'de-DE' => '8',
+                            ]
+                        ],
+                        [
+                            'value' => '9',
+                            'label' => [
+                                'en-GB' => '9',
+                                'de-DE' => '9',
+                            ]
+                        ],
+                        [
+                            'value' => '10',
+                            'label' => [
+                                'en-GB' => '10',
+                                'de-DE' => '10',
+                            ]
+                        ],
+                        [
+                            'value' => '15',
+                            'label' => [
+                                'en-GB' => '15',
+                                'de-DE' => '15',
+                            ]
+                        ],
+                        [
+                            'value' => '20',
+                            'label' => [
+                                'en-GB' => '20',
+                                'de-DE' => '20',
+                            ]
+                        ],
+                        [
+                            'value' => '30',
+                            'label' => [
+                                'en-GB' => '30',
+                                'de-DE' => '30',
+                            ]
+                        ],
+                    ]
+                ],
+            ],
+            [
+                'id' => Uuid::randomHex(),
+                'name' => 'zenit_' . self::THEME_INSTANCE . '_category_header_contrast',
+                'type' => CustomFieldTypes::SELECT,
+                'config' => [
+                    'customFieldPosition' => 50,
                     'componentName' => 'sw-single-select',
                     'customFieldType' => 'select',
                     'label' => [
@@ -1599,11 +1656,29 @@ class CustomFieldsHelper {
         $customProductFields = [
             [
                 'id' => Uuid::randomHex(),
+                'name' => 'zenit_' . self::THEME_INSTANCE . '_short_description',
+                'type' => CustomFieldTypes::HTML,
+                'config' => [
+                    'componentName' => 'sw-text-editor',
+                    'customFieldType' => 'textEditor',
+                    'customFieldPosition' => 0,
+                    'label' => [
+                        'en-GB' => 'Short description',
+                        'de-DE' => 'Kurzbeschreibung',
+                    ],
+                    'helpText' => [
+                        'en-GB' => 'Optional short description for the product listing (Standard layout) and the buy box on the product detail page. If empty, the truncated product description is used by default. If enabled in the theme, the meta description can be used as fallback instead.',
+                        'de-DE' => 'Optionale Kurzbeschreibung für das Produktlisting (Standard-Layout) und die Buybox auf der Produktdetailseite. Wenn das Feld leer ist, wird standardmäßig die gekürzte Produktbeschreibung verwendet. Ist dies im Theme aktiviert, kann stattdessen die Meta-Beschreibung als Fallback genutzt werden.',
+                    ]
+                ]
+            ],
+            [
+                'id' => Uuid::randomHex(),
                 'name' => 'zenit_' . self::THEME_INSTANCE . '_features',
                 'type' => CustomFieldTypes::TEXT,
                 'config' => [
                     'customFieldType' => 'text',
-                    'customFieldPosition' => 0,
+                    'customFieldPosition' => 10,
                     'label' => [
                         'en-GB' => 'Product features',
                         'de-DE' => 'Produkt Features',
@@ -1624,7 +1699,7 @@ class CustomFieldsHelper {
                 'type' => CustomFieldTypes::TEXT,
                 'config' => [
                     'customFieldType' => 'text',
-                    'customFieldPosition' => 10,
+                    'customFieldPosition' => 20,
                     'label' => [
                         'en-GB' => 'Youtube IDs / Urls',
                         'de-DE' => 'Youtube IDs / Urls',
@@ -1645,7 +1720,7 @@ class CustomFieldsHelper {
                 'type' => CustomFieldTypes::TEXT,
                 'config' => [
                     'customFieldType' => 'text',
-                    'customFieldPosition' => 10,
+                    'customFieldPosition' => 30,
                     'label' => [
                         'en-GB' => 'Vimeo IDs / Urls',
                         'de-DE' => 'Vimeo IDs / Urls',
@@ -1666,7 +1741,7 @@ class CustomFieldsHelper {
                 'type' => CustomFieldTypes::TEXT,
                 'config' => [
                     'customFieldType' => 'text',
-                    'customFieldPosition' => 20,
+                    'customFieldPosition' => 40,
                     'label' => [
                         'en-GB' => 'Tab 1 title',
                         'de-DE' => 'Tab 1 Titel',
@@ -1680,7 +1755,7 @@ class CustomFieldsHelper {
                 'config' => [
                     'componentName' => 'sw-text-editor',
                     'customFieldType' => 'textEditor',
-                    'customFieldPosition' => 25,
+                    'customFieldPosition' => 50,
                     'label' => [
                         'en-GB' => 'Tab 1 text',
                         'de-DE' => 'Tab 1 Text',
@@ -1693,7 +1768,7 @@ class CustomFieldsHelper {
                 'type' => CustomFieldTypes::TEXT,
                 'config' => [
                     'customFieldType' => 'text',
-                    'customFieldPosition' => 30,
+                    'customFieldPosition' => 60,
                     'label' => [
                         'en-GB' => 'Tab 2 title',
                         'de-DE' => 'Tab 2 Titel',
@@ -1707,7 +1782,7 @@ class CustomFieldsHelper {
                 'config' => [
                     'componentName' => 'sw-text-editor',
                     'customFieldType' => 'textEditor',
-                    'customFieldPosition' => 35,
+                    'customFieldPosition' => 70,
                     'label' => [
                         'en-GB' => 'Tab 2 text',
                         'de-DE' => 'Tab 2 Text',
@@ -1720,7 +1795,7 @@ class CustomFieldsHelper {
                 'type' => CustomFieldTypes::TEXT,
                 'config' => [
                     'customFieldType' => 'text',
-                    'customFieldPosition' => 40,
+                    'customFieldPosition' => 80,
                     'label' => [
                         'en-GB' => 'Custom field details 1',
                         'de-DE' => 'Zusatzfeld Details 1',
@@ -1733,7 +1808,7 @@ class CustomFieldsHelper {
                 'type' => CustomFieldTypes::TEXT,
                 'config' => [
                     'customFieldType' => 'text',
-                    'customFieldPosition' => 45,
+                    'customFieldPosition' => 90,
                     'label' => [
                         'en-GB' => 'Custom field details 2',
                         'de-DE' => 'Zusatzfeld Details 2',
@@ -1746,7 +1821,7 @@ class CustomFieldsHelper {
                 'type' => CustomFieldTypes::TEXT,
                 'config' => [
                     'customFieldType' => 'text',
-                    'customFieldPosition' => 50,
+                    'customFieldPosition' => 100,
                     'label' => [
                         'en-GB' => 'Custom field details 3',
                         'de-DE' => 'Zusatzfeld Details 3',
@@ -1763,7 +1838,7 @@ class CustomFieldsHelper {
                 'config' => [
                     'componentName' => 'sw-media-field',
                     'customFieldType' => "media",
-                    'customFieldPosition' => 10,
+                    'customFieldPosition' => 110,
                     'label' => [
                         'en-GB' => 'Document 1',
                         'de-DE' => 'Dokument 1',
@@ -1781,7 +1856,7 @@ class CustomFieldsHelper {
                 'config' => [
                     'componentName' => 'sw-media-field',
                     'customFieldType' => "media",
-                    'customFieldPosition' => 15,
+                    'customFieldPosition' => 120,
                     'label' => [
                         'en-GB' => 'Document 2',
                         'de-DE' => 'Dokument 2',
@@ -1799,7 +1874,7 @@ class CustomFieldsHelper {
                 'config' => [
                     'componentName' => 'sw-media-field',
                     'customFieldType' => "media",
-                    'customFieldPosition' => 20,
+                    'customFieldPosition' => 130,
                     'label' => [
                         'en-GB' => 'Document 3',
                         'de-DE' => 'Dokument 3',
@@ -1867,25 +1942,590 @@ class CustomFieldsHelper {
             ]
         ];
 
-        $customCmsFieldSets = [
+        $customProductHeaderFields = [
             [
                 'id' => Uuid::randomHex(),
-                'name' => 'zenit_' . self::THEME_INSTANCE . '_cms_block',
+                'name' => 'zenit_' . self::THEME_INSTANCE . '_product_header_position',
+                'type' => CustomFieldTypes::SELECT,
                 'config' => [
+                    'customFieldPosition' => 10,
+                    'componentName' => 'sw-single-select',
+                    'customFieldType' => 'select',
                     'label' => [
-                        'en-GB' => 'CMS Block settings (' . ucfirst(self::THEME_INSTANCE) . ')',
-                        'de-DE' => 'CMS-Block Einstellungen (' . ucfirst(self::THEME_INSTANCE) . ')',
+                        'en-GB' => 'Header overlay',
+                        'de-DE' => 'Header überlagernd',
+                    ],
+                    'placeholder' => [
+                        'en-GB' => 'Inherit from theme configuration',
+                        'de-DE' => 'Vererbt aus Theme-Konfiguration'
+                    ],
+                    'helpText' => [
+                        'en-GB' => 'The header can overlay the shopping experience on product pages. An impressive layout is created especially when overlaying images, sliders and videos.',
+                        'de-DE' => 'Der Header kann auf Detailseiten die Erlebniswelt überlagern. Insbesondere beim Überlagern von Bilder, Slidern und Videos entsteht ein eindrucksvolles Layout.',
+                    ],
+                    'options' => [
+                        [
+                            'value' => 'inherit',
+                            'label' => [
+                                'en-GB' => 'Inherit from theme configuration',
+                                'de-DE' => 'Vererbt aus Theme-Konfiguration',
+                            ]
+                        ],
+                        [
+                            'value' => 'absolute',
+                            'label' => [
+                                'en-GB' => 'Yes',
+                                'de-DE' => 'Ja',
+                            ]
+                        ],
+                        [
+                            'value' => 'relative',
+                            'label' => [
+                                'en-GB' => 'No',
+                                'de-DE' => 'Nein',
+                            ]
+                        ],
                     ]
                 ],
-                'customFields' => $customCmsFields,
-                'relations' => [$relationCms]
             ],
+            [
+                'id' => Uuid::randomHex(),
+                'name' => 'zenit_' . self::THEME_INSTANCE . '_product_header_bg_opacity',
+                'type' => CustomFieldTypes::SELECT,
+                'config' => [
+                    'customFieldPosition' => 20,
+                    'componentName' => 'sw-single-select',
+                    'customFieldType' => 'select',
+                    'label' => [
+                        'en-GB' => 'Header background opacity',
+                        'de-DE' => 'Header Hintergrund Deckkraft',
+                    ],
+                    'placeholder' => [
+                        'en-GB' => 'Inherit from theme configuration',
+                        'de-DE' => 'Vererbt aus Theme-Konfiguration'
+                    ],
+                    'options' => [
+                        [
+                            'value' => 'inherit',
+                            'label' => [
+                                'en-GB' => 'Inherit from theme configuration',
+                                'de-DE' => 'Vererbt aus Theme-Konfiguration',
+                            ]
+                        ],
+                        [
+                            'value' => '0',
+                            'label' => [
+                                'en-GB' => '0%',
+                                'de-DE' => '0%',
+                            ]
+                        ],
+                        [
+                            'value' => '5',
+                            'label' => [
+                                'en-GB' => '5%',
+                                'de-DE' => '5%',
+                            ]
+                        ],
+                        [
+                            'value' => '10',
+                            'label' => [
+                                'en-GB' => '10%',
+                                'de-DE' => '10%',
+                            ]
+                        ],
+                        [
+                            'value' => '15',
+                            'label' => [
+                                'en-GB' => '15%',
+                                'de-DE' => '15%',
+                            ]
+                        ],
+                        [
+                            'value' => '20',
+                            'label' => [
+                                'en-GB' => '20%',
+                                'de-DE' => '20%',
+                            ]
+                        ],
+                        [
+                            'value' => '25',
+                            'label' => [
+                                'en-GB' => '25%',
+                                'de-DE' => '25%',
+                            ]
+                        ],
+                        [
+                            'value' => '30',
+                            'label' => [
+                                'en-GB' => '30%',
+                                'de-DE' => '30%',
+                            ]
+                        ],
+                        [
+                            'value' => '35',
+                            'label' => [
+                                'en-GB' => '35%',
+                                'de-DE' => '35%',
+                            ]
+                        ],
+                        [
+                            'value' => '40',
+                            'label' => [
+                                'en-GB' => '40%',
+                                'de-DE' => '40%',
+                            ]
+                        ],
+                        [
+                            'value' => '45',
+                            'label' => [
+                                'en-GB' => '45%',
+                                'de-DE' => '45%',
+                            ]
+                        ],
+                        [
+                            'value' => '50',
+                            'label' => [
+                                'en-GB' => '50%',
+                                'de-DE' => '50%',
+                            ]
+                        ],
+                        [
+                            'value' => '55',
+                            'label' => [
+                                'en-GB' => '55%',
+                                'de-DE' => '55%',
+                            ]
+                        ],
+                        [
+                            'value' => '60',
+                            'label' => [
+                                'en-GB' => '60%',
+                                'de-DE' => '60%',
+                            ]
+                        ],
+                        [
+                            'value' => '65',
+                            'label' => [
+                                'en-GB' => '65%',
+                                'de-DE' => '65%',
+                            ]
+                        ],
+                        [
+                            'value' => '70',
+                            'label' => [
+                                'en-GB' => '70%',
+                                'de-DE' => '70%',
+                            ]
+                        ],
+                        [
+                            'value' => '75',
+                            'label' => [
+                                'en-GB' => '75%',
+                                'de-DE' => '75%',
+                            ]
+                        ],
+                        [
+                            'value' => '80',
+                            'label' => [
+                                'en-GB' => '80%',
+                                'de-DE' => '80%',
+                            ]
+                        ],
+                        [
+                            'value' => '85',
+                            'label' => [
+                                'en-GB' => '85%',
+                                'de-DE' => '85%',
+                            ]
+                        ],
+                        [
+                            'value' => '90',
+                            'label' => [
+                                'en-GB' => '90%',
+                                'de-DE' => '90%',
+                            ]
+                        ],
+                        [
+                            'value' => '95',
+                            'label' => [
+                                'en-GB' => '95%',
+                                'de-DE' => '95%',
+                            ]
+                        ],
+                        [
+                            'value' => '100',
+                            'label' => [
+                                'en-GB' => '100%',
+                                'de-DE' => '100%',
+                            ]
+                        ]
+                    ]
+                ],
+            ],
+            [
+                'id' => Uuid::randomHex(),
+                'name' => 'zenit_' . self::THEME_INSTANCE . '_product_nav_main_opacity',
+                'type' => CustomFieldTypes::SELECT,
+                'config' => [
+                    'customFieldPosition' => 30,
+                    'componentName' => 'sw-single-select',
+                    'customFieldType' => 'select',
+                    'label' => [
+                        'en-GB' => 'Main navigation background opacity',
+                        'de-DE' => 'Hauptnavigation Hintergrund Deckkraft',
+                    ],
+                    'placeholder' => [
+                        'en-GB' => 'Inherit from theme configuration',
+                        'de-DE' => 'Vererbt aus Theme-Konfiguration'
+                    ],
+                    'options' => [
+                        [
+                            'value' => 'inherit',
+                            'label' => [
+                                'en-GB' => 'Inherit from theme configuration',
+                                'de-DE' => 'Vererbt aus Theme-Konfiguration',
+                            ]
+                        ],
+                        [
+                            'value' => '0',
+                            'label' => [
+                                'en-GB' => '0%',
+                                'de-DE' => '0%',
+                            ]
+                        ],
+                        [
+                            'value' => '5',
+                            'label' => [
+                                'en-GB' => '5%',
+                                'de-DE' => '5%',
+                            ]
+                        ],
+                        [
+                            'value' => '10',
+                            'label' => [
+                                'en-GB' => '10%',
+                                'de-DE' => '10%',
+                            ]
+                        ],
+                        [
+                            'value' => '15',
+                            'label' => [
+                                'en-GB' => '15%',
+                                'de-DE' => '15%',
+                            ]
+                        ],
+                        [
+                            'value' => '20',
+                            'label' => [
+                                'en-GB' => '20%',
+                                'de-DE' => '20%',
+                            ]
+                        ],
+                        [
+                            'value' => '25',
+                            'label' => [
+                                'en-GB' => '25%',
+                                'de-DE' => '25%',
+                            ]
+                        ],
+                        [
+                            'value' => '30',
+                            'label' => [
+                                'en-GB' => '30%',
+                                'de-DE' => '30%',
+                            ]
+                        ],
+                        [
+                            'value' => '35',
+                            'label' => [
+                                'en-GB' => '35%',
+                                'de-DE' => '35%',
+                            ]
+                        ],
+                        [
+                            'value' => '40',
+                            'label' => [
+                                'en-GB' => '40%',
+                                'de-DE' => '40%',
+                            ]
+                        ],
+                        [
+                            'value' => '45',
+                            'label' => [
+                                'en-GB' => '45%',
+                                'de-DE' => '45%',
+                            ]
+                        ],
+                        [
+                            'value' => '50',
+                            'label' => [
+                                'en-GB' => '50%',
+                                'de-DE' => '50%',
+                            ]
+                        ],
+                        [
+                            'value' => '55',
+                            'label' => [
+                                'en-GB' => '55%',
+                                'de-DE' => '55%',
+                            ]
+                        ],
+                        [
+                            'value' => '60',
+                            'label' => [
+                                'en-GB' => '60%',
+                                'de-DE' => '60%',
+                            ]
+                        ],
+                        [
+                            'value' => '65',
+                            'label' => [
+                                'en-GB' => '65%',
+                                'de-DE' => '65%',
+                            ]
+                        ],
+                        [
+                            'value' => '70',
+                            'label' => [
+                                'en-GB' => '70%',
+                                'de-DE' => '70%',
+                            ]
+                        ],
+                        [
+                            'value' => '75',
+                            'label' => [
+                                'en-GB' => '75%',
+                                'de-DE' => '75%',
+                            ]
+                        ],
+                        [
+                            'value' => '80',
+                            'label' => [
+                                'en-GB' => '80%',
+                                'de-DE' => '80%',
+                            ]
+                        ],
+                        [
+                            'value' => '85',
+                            'label' => [
+                                'en-GB' => '85%',
+                                'de-DE' => '85%',
+                            ]
+                        ],
+                        [
+                            'value' => '90',
+                            'label' => [
+                                'en-GB' => '90%',
+                                'de-DE' => '90%',
+                            ]
+                        ],
+                        [
+                            'value' => '95',
+                            'label' => [
+                                'en-GB' => '95%',
+                                'de-DE' => '95%',
+                            ]
+                        ],
+                        [
+                            'value' => '100',
+                            'label' => [
+                                'en-GB' => '100%',
+                                'de-DE' => '100%',
+                            ]
+                        ]
+                    ]
+                ],
+            ],
+            [
+                'id' => Uuid::randomHex(),
+                'name' => 'zenit_' . self::THEME_INSTANCE . '_product_header_blur_radius',
+                'type' => CustomFieldTypes::SELECT,
+                'config' => [
+                    'customFieldPosition' => 40,
+                    'componentName' => 'sw-single-select',
+                    'customFieldType' => 'select',
+                    'label' => [
+                        'en-GB' => 'Header backdrop blur radius',
+                        'de-DE' => 'Header Hintergrundunschärfe Radius',
+                    ],
+                    'placeholder' => [
+                        'en-GB' => 'Inherit from theme configuration',
+                        'de-DE' => 'Vererbt aus Theme-Konfiguration'
+                    ],
+                    'options' => [
+                        [
+                            'value' => 'inherit',
+                            'label' => [
+                                'en-GB' => 'Inherit from theme configuration',
+                                'de-DE' => 'Vererbt aus Theme-Konfiguration',
+                            ]
+                        ],
+                        [
+                            'value' => '0',
+                            'label' => [
+                                'en-GB' => '0',
+                                'de-DE' => '0',
+                            ]
+                        ],
+                        [
+                            'value' => '1',
+                            'label' => [
+                                'en-GB' => '1',
+                                'de-DE' => '1',
+                            ]
+                        ],
+                        [
+                            'value' => '2',
+                            'label' => [
+                                'en-GB' => '2',
+                                'de-DE' => '2',
+                            ]
+                        ],
+                        [
+                            'value' => '3',
+                            'label' => [
+                                'en-GB' => '3',
+                                'de-DE' => '3',
+                            ]
+                        ],
+                        [
+                            'value' => '4',
+                            'label' => [
+                                'en-GB' => '4',
+                                'de-DE' => '4',
+                            ]
+                        ],
+                        [
+                            'value' => '5',
+                            'label' => [
+                                'en-GB' => '5',
+                                'de-DE' => '5',
+                            ]
+                        ],
+                        [
+                            'value' => '6',
+                            'label' => [
+                                'en-GB' => '6',
+                                'de-DE' => '6',
+                            ]
+                        ],
+                        [
+                            'value' => '7',
+                            'label' => [
+                                'en-GB' => '7',
+                                'de-DE' => '7',
+                            ]
+                        ],
+                        [
+                            'value' => '8',
+                            'label' => [
+                                'en-GB' => '8',
+                                'de-DE' => '8',
+                            ]
+                        ],
+                        [
+                            'value' => '9',
+                            'label' => [
+                                'en-GB' => '9',
+                                'de-DE' => '9',
+                            ]
+                        ],
+                        [
+                            'value' => '10',
+                            'label' => [
+                                'en-GB' => '10',
+                                'de-DE' => '10',
+                            ]
+                        ],
+                        [
+                            'value' => '15',
+                            'label' => [
+                                'en-GB' => '15',
+                                'de-DE' => '15',
+                            ]
+                        ],
+                        [
+                            'value' => '20',
+                            'label' => [
+                                'en-GB' => '20',
+                                'de-DE' => '20',
+                            ]
+                        ],
+                        [
+                            'value' => '30',
+                            'label' => [
+                                'en-GB' => '30',
+                                'de-DE' => '30',
+                            ]
+                        ],
+                    ]
+                ],
+            ],
+            [
+                'id' => Uuid::randomHex(),
+                'name' => 'zenit_' . self::THEME_INSTANCE . '_product_header_contrast',
+                'type' => CustomFieldTypes::SELECT,
+                'config' => [
+                    'customFieldPosition' => 50,
+                    'componentName' => 'sw-single-select',
+                    'customFieldType' => 'select',
+                    'label' => [
+                        'en-GB' => 'Header contrast',
+                        'de-DE' => 'Header Kontrast',
+                    ],
+                    'placeholder' => [
+                        'en-GB' => 'Inherit from theme configuration',
+                        'de-DE' => 'Vererbt aus Theme-Konfiguration'
+                    ],
+                    'helpText' => [
+                        'en-GB' => 'Specifies the contrast colors of the header. When overlaying dark elements, use <strong>Dark Header - light text</strong> for optimal contrast. <br>In the settings for logos you can also set the respective logo for the different headers.',
+                        'de-DE' => 'Legt die Kontrastfarben des Headers fest. Bei Überlagerung dunkler Elemente verwende <strong>Dunkler Header - heller Text</strong> für einen optimalen Kontrast. <br>In den Einstellungen für Logos kannst Du ebenfalls die jeweiligen Logo für die verschiedenen Header einstellen.',
+                    ],
+                    'options' => [
+                        [
+                            'value' => 'inherit',
+                            'label' => [
+                                'en-GB' => 'Inherit from theme configuration',
+                                'de-DE' => 'Vererbt aus Theme-Konfiguration',
+                            ]
+                        ],
+                        [
+                            'value' => 'default-header',
+                            'label' => [
+                                'en-GB' => 'Default header',
+                                'de-DE' => 'Standard Header',
+                            ]
+                        ],
+                        [
+                            'value' => 'light-header',
+                            'label' => [
+                                'en-GB' => 'Light header - dark text',
+                                'de-DE' => 'Heller Header - dunkler Text',
+                            ]
+                        ],
+                        [
+                            'value' => 'dark-header',
+                            'label' => [
+                                'en-GB' => 'Dark header - light text',
+                                'de-DE' => 'Dunkler Header - heller Text',
+                            ]
+                        ],
+                        [
+                            'value' => 'inverted-header',
+                            'label' => [
+                                'en-GB' => 'Inverted header',
+                                'de-DE' => 'Invertierter Header',
+                            ]
+                        ],
+                    ]
+                ],
+            ]
         ];
 
         $customFieldSets = [
             [
                 'id' => Uuid::randomHex(),
-                'name' => 'zenit_' . self::THEME_INSTANCE . '_header_set',
+                'name' => 'zenit_' . self::THEME_INSTANCE . '_category_header_set',
                 'config' => [
                     'label' => [
                         'en-GB' => 'Header (' . ucfirst(self::THEME_INSTANCE) . ')',
@@ -1893,7 +2533,10 @@ class CustomFieldsHelper {
                     ]
                 ],
                 'customFields' => $customCategoryHeaderFields,
-                'relations' => [$relationCategory1, $relationLanding1]
+                'relations' => [
+                    ['entityName' => $container->get(CategoryDefinition::class)->getEntityName()],
+                    ['entityName' => $container->get(LandingPageDefinition::class)->getEntityName()]
+                ]
             ],
             [
                 'id' => Uuid::randomHex(),
@@ -1905,7 +2548,10 @@ class CustomFieldsHelper {
                     ]
                 ],
                 'customFields' => $customCategoryImageFields,
-                'relations' => [$relationCategory2, $relationLanding2]
+                'relations' => [
+                    ['entityName' => $container->get(CategoryDefinition::class)->getEntityName()],
+                    ['entityName' => $container->get(LandingPageDefinition::class)->getEntityName()]
+                ]
             ],
             [
                 'id' => Uuid::randomHex(),
@@ -1917,7 +2563,9 @@ class CustomFieldsHelper {
                     ]
                 ],
                 'customFields' => $customCategoryFields,
-                'relations' => [$relationCategory3]
+                'relations' => [
+                    ['entityName' => $container->get(CategoryDefinition::class)->getEntityName()]
+                ]
             ],
             [
                 'id' => Uuid::randomHex(),
@@ -1929,7 +2577,9 @@ class CustomFieldsHelper {
                     ]
                 ],
                 'customFields' => $productListingColumnsCategoryFields,
-                'relations' => [$relationCategory4]
+                'relations' => [
+                    ['entityName' => $container->get(CategoryDefinition::class)->getEntityName()]
+                ]
             ],
             [
                 'id' => Uuid::randomHex(),
@@ -1941,7 +2591,9 @@ class CustomFieldsHelper {
                     ]
                 ],
                 'customFields' => $customProductFields,
-                'relations' => [$relationProduct1]
+                'relations' => [
+                    ['entityName' => $container->get(ProductDefinition::class)->getEntityName()]
+                ]
             ],
             [
                 'id' => Uuid::randomHex(),
@@ -1953,7 +2605,9 @@ class CustomFieldsHelper {
                     ]
                 ],
                 'customFields' => $customProductDocuments,
-                'relations' => [$relationProduct2]
+                'relations' => [
+                    ['entityName' => $container->get(ProductDefinition::class)->getEntityName()]
+                ]
             ],
             [
                 'id' => Uuid::randomHex(),
@@ -1965,19 +2619,27 @@ class CustomFieldsHelper {
                     ]
                 ],
                 'customFields' => $customProductGallery,
-                'relations' => [$relationProduct3]
+                'relations' => [
+                    ['entityName' => $container->get(ProductDefinition::class)->getEntityName()]
+                ]
+            ],
+            [
+                'id' => Uuid::randomHex(),
+                'name' => 'zenit_' . self::THEME_INSTANCE . '_product_header_set',
+                'config' => [
+                    'label' => [
+                        'en-GB' => 'Header (' . ucfirst(self::THEME_INSTANCE) . ')',
+                        'de-DE' => 'Header (' . ucfirst(self::THEME_INSTANCE) . ')',
+                    ]
+                ],
+                'customFields' => $customProductHeaderFields,
+                'relations' => [
+                    ['entityName' => $container->get(ProductDefinition::class)->getEntityName()]
+                ]
             ],
         ];
 
-        //get CMS fieldnames
-        $cmsFields = [];
-        foreach ($customCmsFields as $field) {
-            $cmsFields[] = $field['name'];
-        }
-
         $this->createCustomFields($customFieldSets, $context);
-        $this->createCustomFields($customCmsFieldSets, $context, $cmsFields);
-
     }
 
     /**
@@ -1985,19 +2647,34 @@ class CustomFieldsHelper {
      *
      * @param array $fields
      * @param Context $context
-     * @param array|null $cmsFields
      *
      */
-    private function createCustomFields(Array $customFieldSets, Context $context, Array $cmsFields = null): void
+    private function createCustomFields(Array $customFieldSets, Context $context): void
     {
-        //don't create cms field, if it already exists
-        if ($cmsFields) {
-            $criteria = new Criteria();
-            $criteria->addFilter(new EqualsAnyFilter('name', $cmsFields));
+        // batch-fetch all sets and fields to avoid queries in the loop below
+        $setCriteria = new Criteria();
+        $setCriteria->addFilter(new EqualsAnyFilter('name', array_column($customFieldSets, 'name')));
+        $setCriteria->addAssociation('relations');
+        $existingSetsByName = [];
+        $existingSets = $this->customFieldSetRepository->search($setCriteria, $context)->getElements();
 
-            if ($this->customFieldSetRepository->search($criteria, $context)->getTotal() !== 0) {
-                return;
+        foreach ($existingSets as $set) {
+            $existingSetsByName[$set->getName()] = $set;
+        }
+
+        $allFieldNames = [];
+        foreach ($customFieldSets as $set) {
+            foreach ($set['customFields'] as $field) {
+                $allFieldNames[] = $field['name'];
             }
+        }
+        $fieldCriteria = new Criteria();
+        $fieldCriteria->addFilter(new EqualsAnyFilter('name', $allFieldNames));
+        $existingFieldsByName = [];
+        $existingFields = $this->customFieldRepository->search($fieldCriteria, $context)->getElements();
+
+        foreach ($existingFields as $field) {
+            $existingFieldsByName[$field->getName()] = $field->getId();
         }
 
         $customFieldSetIndex = 0;
@@ -2005,18 +2682,14 @@ class CustomFieldsHelper {
 
         foreach ($customFieldSets as $customFieldSet) {
             //handle relations and customFieldSetIds
-            $criteria = new Criteria();
-            $criteria->addFilter(new EqualsFilter('name', $customFieldSet['name']));
-            $criteria->addAssociation('relations');
+            $existingSet = $existingSetsByName[$customFieldSet['name']] ?? null;
 
-            $result = $this->customFieldSetRepository->search($criteria, $context);
-
-            if ($result->getTotal() !== 0) {
-                $customFieldSets[$customFieldSetIndex]['id'] = array_keys($result->getElements())[0];
+            if ($existingSet !== null) {
+                $customFieldSets[$customFieldSetIndex]['id'] = $existingSet->getId();
 
                 if ($customFieldSet['relations']) {
                     foreach ($customFieldSet['relations'] as $key => $relation) {
-                        $currentRelations = $result->getElements()[array_keys($result->getElements())[0]]->get('relations')->getElements();
+                        $currentRelations = $existingSet->get('relations')->getElements();
 
                         if (!empty($currentRelations)) {
                             if (isset(array_keys($currentRelations)[$key])) {
@@ -2031,13 +2704,8 @@ class CustomFieldsHelper {
 
             //handle customFieldIds
             foreach ($customFieldSet['customFields'] as $customField) {
-                $criteria = new Criteria();
-                $criteria->addFilter(new EqualsFilter('name', $customField['name']));
-
-                $result = $this->customFieldRepository->search($criteria, $context);
-
-                if ($result->getTotal() !== 0) {
-                    $customFieldSets[$customFieldSetIndex]['customFields'][$customFieldIndex]['id'] = array_keys($result->getElements())[0];
+                if (isset($existingFieldsByName[$customField['name']])) {
+                    $customFieldSets[$customFieldSetIndex]['customFields'][$customFieldIndex]['id'] = $existingFieldsByName[$customField['name']];
                 }
 
                 $customFieldIndex++;

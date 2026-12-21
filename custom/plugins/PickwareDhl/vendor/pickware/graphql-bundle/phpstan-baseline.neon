@@ -1,0 +1,85 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#2 \$extensionsByDefinition of class Pickware\\GraphqlBundle\\Exposure\\EntityExposureRegistry constructor expects array\<class\-string\<Shopware\\Core\\Framework\\DataAbstractionLayer\\EntityDefinition\<Shopware\\Core\\Framework\\DataAbstractionLayer\\Entity\>\>, list\<Pickware\\GraphqlBundle\\Exposure\\EntityExposureExtension\>\>, array\<string, list\<Pickware\\GraphqlBundle\\Exposure\\EntityExposureExtension\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Cache/ExtensionAssembler.unit.php
+
+		-
+			message: '#^Parameter \#1 \$exposureClasses of method Pickware\\GraphqlBundle\\DependencyInjection\\EntityExposureCompilerPass\:\:collectExposures\(\) expects array\<string, class\-string\<Pickware\\GraphqlBundle\\Exposure\\EntityExposure\>\>, array\<string, class\-string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/DependencyInjection/EntityExposureCompilerPass.php
+
+		-
+			message: '#^Parameter \#1 \$extensionClasses of method Pickware\\GraphqlBundle\\DependencyInjection\\EntityExposureCompilerPass\:\:collectExtensions\(\) expects array\<string, class\-string\<Pickware\\GraphqlBundle\\Exposure\\EntityExposureExtension\>\>, array\<string, class\-string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/DependencyInjection/EntityExposureCompilerPass.php
+
+		-
+			message: '#^Parameter \#1 \$extensionClasses of method Pickware\\GraphqlBundle\\DependencyInjection\\EntityExposureCompilerPass\:\:collectInlinedAssociationExtensions\(\) expects array\<string, class\-string\<Pickware\\GraphqlBundle\\Exposure\\InlinedAssociationExposureExtension\>\>, array\<string, class\-string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/DependencyInjection/EntityExposureCompilerPass.php
+
+		-
+			message: '#^Parameter \#1 \$objectOrClass of class ReflectionClass constructor expects class\-string\<T of object\>\|T of object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/DependencyInjection/EntityExposureCompilerPass.php
+
+		-
+			message: '#^Method Pickware\\GraphqlBundle\\Error\\GraphQLErrorFormatter\:\:formatJsonApiException\(\) should return list\<array\<string, mixed\>\> but returns array\<array\<string, mixed\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: src/Error/GraphQLErrorFormatter.php
+
+		-
+			message: '#^Parameter \#1 \$config of class GraphQL\\Type\\Definition\\InputObjectType constructor expects array\{name\?\: string\|null, description\?\: string\|null, isOneOf\?\: bool\|null, fields\: \(callable\(\)\: iterable\<array\{name\?\: string, type\: callable\(\)\: \(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\), defaultValue\?\: mixed, description\?\: string\|null, deprecationReason\?\: string\|null, directives\?\: array\<GraphQL\\Language\\AST\\DirectiveNode\>\|null, astNode\?\: GraphQL\\Language\\AST\\InputValueDefinitionNode\|null\}\|callable\(\)\: \(array\{name\?\: string, type\: callable\(\)\: \(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\), defaultValue\?\: mixed, description\?\: string\|null, deprecationReason\?\: string\|null, directives\?\: array\<GraphQL\\Language\\AST\\DirectiveNode\>\|null, astNode\?\: GraphQL\\Language\\AST\\InputValueDefinitionNode\|null\}\|GraphQL\\Type\\Definition\\InputObjectField\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\)\|GraphQL\\Type\\Definition\\InputObjectField\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\>\)\|iterable\<array\{name\?\: string, type\: \(callable\(\)\: \(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\)\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\), defaultValue\?\: mixed, description\?\: string\|null, deprecationReason\?\: string\|null, directives\?\: array\<GraphQL\\Language\\AST\\DirectiveNode\>\|null, astNode\?\: GraphQL\\Language\\AST\\InputValueDefinitionNode\|null\}\|\(callable\(\)\: \(array\{name\?\: string, type\: callable\(\)\: \(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\), defaultValue\?\: mixed, description\?\: string\|null, deprecationReason\?\: string\|null, directives\?\: array\<GraphQL\\Language\\AST\\DirectiveNode\>\|null, astNode\?\: GraphQL\\Language\\AST\\InputValueDefinitionNode\|null\}\|GraphQL\\Type\\Definition\\InputObjectField\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\)\)\|GraphQL\\Type\\Definition\\InputObjectField\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\>, parseValue\?\: \(callable\(array\<string, mixed\>\)\: mixed\)\|null, directives\?\: array\<GraphQL\\Language\\AST\\DirectiveNode\>\|null, astNode\?\: GraphQL\\Language\\AST\\InputObjectTypeDefinitionNode\|null, extensionASTNodes\?\: array\<GraphQL\\Language\\AST\\InputObjectTypeExtensionNode\>\|null\}, array\{name\: non\-falsy\-string, fields\: array\{equals\: array\{type\: GraphQL\\Type\\Definition\\Type\}, in\: array\{type\: GraphQL\\Type\\Definition\\ListOfType\<GraphQL\\Type\\Definition\\NonNull\>\}, lt\: array\{type\: GraphQL\\Type\\Definition\\Type\}, lte\: array\{type\: GraphQL\\Type\\Definition\\Type\}, gt\: array\{type\: GraphQL\\Type\\Definition\\Type\}, gte\: array\{type\: GraphQL\\Type\\Definition\\Type\}, isNull\: array\{type\: GraphQL\\Type\\Definition\\ScalarType\}\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Filter/ScalarFilterInputTypes.php
+
+		-
+			message: '#^Parameter \#1 \$type of static method GraphQL\\Type\\Definition\\Type\:\:nonNull\(\) expects \(callable\(\)\: \(GraphQL\\Type\\Definition\\NullableType&GraphQL\\Type\\Definition\\Type\)\)\|GraphQL\\Type\\Definition\\NonNull\|\(GraphQL\\Type\\Definition\\NullableType&GraphQL\\Type\\Definition\\Type\), GraphQL\\Type\\Definition\\Type given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Filter/ScalarFilterInputTypes.php
+
+		-
+			message: '#^Parameter \#1 \$config of class GraphQL\\Type\\Definition\\InputObjectType constructor expects array\{name\?\: string\|null, description\?\: string\|null, isOneOf\?\: bool\|null, fields\: \(callable\(\)\: iterable\<array\{name\?\: string, type\: callable\(\)\: \(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\), defaultValue\?\: mixed, description\?\: string\|null, deprecationReason\?\: string\|null, directives\?\: array\<GraphQL\\Language\\AST\\DirectiveNode\>\|null, astNode\?\: GraphQL\\Language\\AST\\InputValueDefinitionNode\|null\}\|callable\(\)\: \(array\{name\?\: string, type\: callable\(\)\: \(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\), defaultValue\?\: mixed, description\?\: string\|null, deprecationReason\?\: string\|null, directives\?\: array\<GraphQL\\Language\\AST\\DirectiveNode\>\|null, astNode\?\: GraphQL\\Language\\AST\\InputValueDefinitionNode\|null\}\|GraphQL\\Type\\Definition\\InputObjectField\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\)\|GraphQL\\Type\\Definition\\InputObjectField\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\>\)\|iterable\<array\{name\?\: string, type\: \(callable\(\)\: \(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\)\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\), defaultValue\?\: mixed, description\?\: string\|null, deprecationReason\?\: string\|null, directives\?\: array\<GraphQL\\Language\\AST\\DirectiveNode\>\|null, astNode\?\: GraphQL\\Language\\AST\\InputValueDefinitionNode\|null\}\|\(callable\(\)\: \(array\{name\?\: string, type\: callable\(\)\: \(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\), defaultValue\?\: mixed, description\?\: string\|null, deprecationReason\?\: string\|null, directives\?\: array\<GraphQL\\Language\\AST\\DirectiveNode\>\|null, astNode\?\: GraphQL\\Language\\AST\\InputValueDefinitionNode\|null\}\|GraphQL\\Type\\Definition\\InputObjectField\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\)\)\|GraphQL\\Type\\Definition\\InputObjectField\|\(GraphQL\\Type\\Definition\\InputType&GraphQL\\Type\\Definition\\Type\)\>, parseValue\?\: \(callable\(array\<string, mixed\>\)\: mixed\)\|null, directives\?\: array\<GraphQL\\Language\\AST\\DirectiveNode\>\|null, astNode\?\: GraphQL\\Language\\AST\\InputObjectTypeDefinitionNode\|null, extensionASTNodes\?\: array\<GraphQL\\Language\\AST\\InputObjectTypeExtensionNode\>\|null\}, array\{name\: non\-empty\-string, fields\: Closure\(\)\: array\<string, array\<string, mixed\>\>, description\?\: string\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Mutation/Input/InputObjectTypeRegistry.php
+
+		-
+			message: '#^Parameter \#1 \$type of static method GraphQL\\Type\\Definition\\Type\:\:nonNull\(\) expects \(callable\(\)\: \(GraphQL\\Type\\Definition\\NullableType&GraphQL\\Type\\Definition\\Type\)\)\|GraphQL\\Type\\Definition\\NonNull\|\(GraphQL\\Type\\Definition\\NullableType&GraphQL\\Type\\Definition\\Type\), GraphQL\\Type\\Definition\\Type given\.$#'
+			identifier: argument.type
+			count: 2
+			path: src/Mutation/Input/InputObjectTypeRegistry.php
+
+		-
+			message: '#^Parameter \#1 \$type of static method GraphQL\\Type\\Definition\\Type\:\:nonNull\(\) expects \(callable\(\)\: \(GraphQL\\Type\\Definition\\NullableType&GraphQL\\Type\\Definition\\Type\)\)\|GraphQL\\Type\\Definition\\NonNull\|\(GraphQL\\Type\\Definition\\NullableType&GraphQL\\Type\\Definition\\Type\), GraphQL\\Type\\Definition\\Type given\.$#'
+			identifier: argument.type
+			count: 3
+			path: src/Mutation/MutationFieldFactory.php
+
+		-
+			message: '#^Parameter \#1 \$type of static method GraphQL\\Type\\Definition\\Type\:\:nonNull\(\) expects \(callable\(\)\: \(GraphQL\\Type\\Definition\\NullableType&GraphQL\\Type\\Definition\\Type\)\)\|GraphQL\\Type\\Definition\\NonNull\|\(GraphQL\\Type\\Definition\\NullableType&GraphQL\\Type\\Definition\\Type\), GraphQL\\Type\\Definition\\Type given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/Schema/EntityTypeBuilder.php
+
+		-
+			message: '#^Callable passed to call_user_func_array\(\) invoked with 3 parameters, 4 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: src/Schema/EntityTypeBuilder.unit.php
+
+		-
+			message: '#^Callable passed to call_user_func_array\(\) invoked with 3 parameters, 4 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: src/Schema/RelayConnectionTypeFactory.unit.php

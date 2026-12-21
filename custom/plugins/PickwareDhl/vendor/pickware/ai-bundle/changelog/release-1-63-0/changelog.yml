@@ -1,0 +1,15 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.63.0
+released-at: '2026-05-27'
+entries:
+  - id: 95ef66b280394f31866d17709dc2da32
+    version_upgrade: minor
+    title:
+      de: Tags per MCP bearbeiten
+      en: Edit tags via MCP
+    message:
+      de: Es ist jetzt möglich, per MCP Tags von Bestellungen, Produkten etc. zu bearbeiten.
+      en: It is now possible edit tags of orders, products etc. via MCP.
+    modules:
+      - pickware-ai

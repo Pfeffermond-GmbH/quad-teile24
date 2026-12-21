@@ -3,7 +3,7 @@
 {# @var product \Shopware\Core\Content\Product\SalesChannel\SalesChannelProductEntity #}
 {% set product = product ?? page.product %}
 
-{# shopware-block: 081d98a4cd2bc8f6fefac7cb02307d4c36b02862e0bff441a6bb9618a43a84c3@v6.7.0.0-rc2 #}
+{# shopware-block: ca3cf7c237aa7267ae98a7ae9c36d68792442111e8ff81af14a773fc0ee41136@v6.7.15.0 #}
 {% block component_product_quickview_minimal %}
     {% if theme_config('zen-product-listing-card-actions-quickview') %}
         {% set name = product.translated.name %}
@@ -22,12 +22,13 @@
 
         {% set isAvailable = not product.isCloseout or (product.stock >= product.minPurchase) %}
         {% set displayBuyButton = isAvailable and product.childCount <= 0 %}
+        {% set isVariantProduct = product.childCount > 0 or product.parentId is not null %}
 
         {# ... @zenit - add compatibility with thirdparty extensions #}
         {% set bstConfig = context.context.extensions.BstCatalogMode6 %}
 
         {% set isPriceHidden = (product.translated.customFields['price_on_request_six_group'] not in [0, null] and config('SwpPriceOnRequestSix').config.channelActive)
-            or (product.extensions['priceOnRequest'].active and config('NetzhirschPriceOnRequest').config.activeForSalesChannel)
+            or ((product.extensions['priceOnRequest'].active or product.customFields['netzhirsch_price_on_request_active']) and config('NetzhirschPriceOnRequest').config.activeForSalesChannel)
             or page.netiAMblockedPrices
         %}
 
@@ -35,27 +36,31 @@
             or config('SwpProductOptionsSix').config.channelActive
         %}
 
-        {% if isPriceHidden or hasConfigurator %}
+        {% set hasSubscriptionPlan = product.extensions.subscriptionPlans|length %}
+
+        {% if isPriceHidden or hasConfigurator or hasSubscriptionPlan %}
             {% set displayBuyButton = false %}
         {% endif %}
 
         {# ...@zenit - app system only can not change variants. So variants should have details button,
                             if variants are configurated to be displayed with a detail button #}
-        {% if context.context.extensions['zenitPlatformHorizon'].system is not defined %}
+        {% if not zenIsPlatform|default(false) %}
             {% if page.configuratorSettings|length > 0 %}
                 {% set displayBuyButton = false %}
             {% endif %}
         {% endif %}
 
         <div id="zenitQuickview"
-             class="quickview-minimal-container container"
+             class="quickview-minimal-container"
              data-zen-quickview="true"
-             data-zen-quickview-variant-switch="true"
-             data-zen-quickview-variant-switch-options='{{ quickviewConfig|json_encode }}'>
+             {% if isVariantProduct %}
+                data-zen-quickview-variant-switch="true"
+                data-zen-quickview-variant-switch-options='{{ quickviewConfig|json_encode }}'
+             {% endif %}>
 
             {% if detailHeadlinePosition == 'default' %}
                 {% block zen_component_product_quickview_minimal_product_detail_headline %}
-                    <div class="row product-detail-headline">
+                    <div class="row g-2 product-detail-headline">
 
                         {% if productDetailRatingPosition == 'headline' %}
                             {% block zen_component_product_quickview_minimal_product_detail_reviews %}
@@ -86,10 +91,15 @@
                         {% endif %}
 
                         {% if productDetailManufacturerPosition == 'top' %}
-                            {# shopware-block: 0c811967ae98a05993e2af2bd95ec3513913b1020ba2b3ed2fee6f48cb2fb295@v6.6.6.1 #}
+                            {# shopware-block: 4060dcfeaad3a24dbe0759dd50f3d2c93616b7f5fa7b8a1a58f56d9b4d335f7c@v6.7.15.0 #}
                             {% block component_product_quickview_minimal_product_manufacturer %}
                                 {% if manufacturer %}
-                                    {% set manufacturerElement %}
+                                    {# @deprecated tag:v6.8.0 - change to product.manufacturer.translated.link #}
+                                    {% set manufacturerLink = manufacturer.translated.link ?? manufacturer.link %}
+                                    {% set manufacturerLinkHasScheme = manufacturerLink matches '/^[a-zA-Z][a-zA-Z0-9+.-]*:/' or manufacturerLink starts with '/' %}
+                                    {% set manufacturerLinkHref = manufacturerLink ? (manufacturerLinkHasScheme ? manufacturerLink : 'https://' ~ manufacturerLink) : '' %}
+
+                                    {% set manufacturerContent %}
                                         {% if manufacturer.media %}
                                             {% sw_thumbnails 'quickview-minimal-product-manufacturer-logo' with {
                                                 media: manufacturer.media,
@@ -107,15 +117,17 @@
                                     {% endset %}
 
                                     <div class="col-auto product-detail-manufacturer">
-                                        {% if manufacturer.link %}
-                                            <a href="{{ manufacturer.link }}"
-                                               {% if '://' in manufacturer.link %}target="_blank" rel="noreferrer noopener"{% endif %}
+                                        {% if manufacturerLink %}
+                                            <a href="{{ manufacturerLinkHref }}"
+                                               {% if '://' in manufacturerLink %}target="_blank" rel="noopener"{% endif %}
                                                title="{{ manufacturer.translated.name }}"
                                                class="quickview-minimal-product-manufacturer">
-                                                {{ manufacturerElement }}
+                                                {{ manufacturerContent }}
                                             </a>
                                         {% else %}
-                                            {{ manufacturerElement }}
+                                            <span class="quickview-minimal-product-manufacturer">
+                                                {{ manufacturerContent }}
+                                            </span>
                                         {% endif %}
                                     </div>
                                 {% endif %}
@@ -156,14 +168,16 @@
                 {% endblock %}
             {% endif %}
 
-            {# shopware-block: 797dee252419fcb97b937490cbc0ab4f7bbcf766aff0b2fa9721825f8ec9ddfe@v6.7.0.0-rc2 #}
+            {# shopware-block: 99a305c781a7d4e76a9220df424fed52a62fdf3005c04e51be8665cd9ce762e1@v6.7.15.0 #}
             {% block component_product_quickview_minimal_top %}
-                <div class="row quickview-minimal-top">
+                <div class="row g-0 quickview-minimal-top">
                     {# shopware-block: df8f144fa9b4d4aeb7d50395d6f6465330645c9df2a23886dff9a10ce3d68c43@v6.7.0.0-rc2 #}
                     {% block component_product_quickview_minimal_img %}
                         <div class="col-12 col-lg-7 quickview-minimal-image">
                             {% if product.media %}
-                                {% set mediaItems = product.media.media %}
+                                {# ... @zenit - cover-first gallery order is built in QuickViewSubscriber (like the core CMS resolver); fall back to raw media #}
+                                {% set galleryMedia = product.extensions.zenitQuickviewGalleryMedia ?? product.media %}
+                                {% set mediaItems = galleryMedia.media %}
 
                                 {# ... @zenit - these settings are only available on default product-pages (non-cms product pages) #}
                                 {% set displayModeConfig = theme_config('zen-product-gallery-slider-display-mode')|default('contain') %}
@@ -177,17 +191,17 @@
                                     minHeight: '430px',
                                     navigationArrows: 'inside',
                                     navigationDots: 'inside',
-                                    galleryPosition: 'left',
+                                    galleryPosition: 'hidden',
                                     isProduct: true,
                                     fallbackImageTitle: product.translated.name,
-                                    startIndexThumbnails: product.cover.position + 1,
-                                    startIndexSlider: product.cover.position + 1
+                                    startIndexThumbnails: 1,
+                                    startIndexSlider: 1
                                 } %}
                             {% endif %}
                         </div>
                     {% endblock %}
 
-                    {# shopware-block: 5106738ca2a96020e8de8176fcf34d6b567dae92645db91153b56c1e062c9340@v6.6.6.1 #}
+                    {# shopware-block: aeb1f7996285ff13f344261647ae5744d0e6921635b698fbbb2f1de7824c76d5@v6.7.15.0 #}
                     {% block component_product_quickview_minimal_product %}
                         <div class="col-12 col-lg-5 quickview-minimal-product js-magnifier-zoom-image-container">
 
@@ -228,7 +242,7 @@
                                 {% endif %}
                             {% endblock %}
 
-                            {% if context.context.extensions['zenitPlatformHorizon'].system is defined %}
+                            {% if isVariantProduct and zenIsPlatform|default(false) %}
                                 {% set quickviewContext = true %}
                                 {% set configuratorSettings = page.configuratorSettings %}
 
@@ -251,8 +265,12 @@
                                     {% set quickviewBuybox = theme_config('zen-quickview-buy-widget') %}
                                     {% set quickviewContext = true %}
 
-                                    {% if quickviewBuybox %}
-                                        {{ sw_block('buy_widget_buy_form', '@storefront/storefront/component/buy-widget/buy-widget.html.twig')|raw  }}
+                                    {% if product.active and quickviewBuybox %}
+                                        <div class="product-detail-form-container">
+                                            {% sw_include '@zenitPlatformHorizon/storefront/component/product/quickview/zen-quickview-buy-widget-form.html.twig' with {
+                                                quickviewContext: true
+                                            } %}
+                                        </div>
                                     {% endif %}
                                 {% endblock %}
                             {% endif %}
@@ -264,25 +282,92 @@
                                     {% endif %}
                                 {% endblock %}
                             {% endif %}
+
+                            {% block zen_component_product_quickview_minimal_product_detail_garan_label %}
+                                {# @deprecated tag:v6.8.0 - @zenit ... added 'zenSwBlockExists()' because of backwards compatibility. #}
+                                {% if zenSwBlockExists('buy_widget_garan_label', '@storefront/storefront/component/buy-widget/buy-widget.html.twig') %}
+                                    {{ sw_block('buy_widget_garan_label', '@storefront/storefront/component/buy-widget/buy-widget.html.twig')|raw }}
+                                {% endif %}
+                            {% endblock %}
+
+                            {# ... @zenit - collapsible manufacturer info (same fields as the PDP manufacturer tab, zen-manufacturer.html.twig), so it stays reachable on the quickview's direct add-to-cart path without taking up permanent space #}
+                            {% block zen_component_product_quickview_minimal_manufacturer_info %}
+                                {% if theme_config('zen-quickview-manufacturer-info') and product.manufacturer.translated.description %}
+                                    {% set manufacturerLink = product.manufacturer.translated.link ?? product.manufacturer.link %}
+                                    {% set manufacturerLinkHasScheme = manufacturerLink matches '/^[a-zA-Z][a-zA-Z0-9+.-]*:/' or manufacturerLink starts with '/' %}
+                                    {% set manufacturerLinkHref = manufacturerLink ? (manufacturerLinkHasScheme ? manufacturerLink : 'https://' ~ manufacturerLink) : '' %}
+                                    {% set manufacturerCollapseId = 'quickview-manufacturer-info-' ~ product.id %}
+
+                                    {# ... @zenit - plain Bootstrap accordion markup (no custom SCSS needed), chevron rotation is Bootstrap core's default accordion-button behavior #}
+                                    <div class="accordion quickview-minimal-product-manufacturer-info">
+                                        <div class="accordion-item">
+                                            <div class="accordion-header">
+                                                <button type="button"
+                                                        class="accordion-button collapsed"
+                                                        data-bs-toggle="collapse"
+                                                        data-bs-target="#{{ manufacturerCollapseId }}"
+                                                        aria-expanded="false"
+                                                        aria-controls="{{ manufacturerCollapseId }}">
+                                                    {{ 'zentheme.detail.tabsManufacturer'|trans|sw_sanitize }}
+                                                </button>
+                                            </div>
+
+                                            <div class="accordion-collapse collapse" id="{{ manufacturerCollapseId }}">
+                                                <div class="accordion-body">
+                                                    <div class="row product-detail-manufacturer tab-pane-container">
+                                                        <div class="col-auto product-detail-manufacturer-logo-col mb-2">
+                                                            {% if product.manufacturer.media|sw_encode_media_url %}
+                                                                <img src="{{ product.manufacturer.media|sw_encode_media_url }}"
+                                                                     class="product-detail-manufacturer-logo"
+                                                                     alt="{{ product.manufacturer.translated.name }}">
+                                                            {% endif %}
+                                                        </div>
+                                                        <div class="col product-detail-manufacturer-content-col">
+                                                            <span class="product-detail-manufacturer-title fw-bold d-block mb-1">
+                                                                {{ product.manufacturer.translated.name }}
+                                                            </span>
+
+                                                            <div class="product-detail-manufacturer-text mb-3">
+                                                                {{ product.manufacturer.translated.description|raw }}
+                                                            </div>
+
+                                                            {% if manufacturerLink %}
+                                                                <a class="btn btn-outline-primary btn-sm"
+                                                                   href="{{ manufacturerLinkHref }}"
+                                                                   role="button"
+                                                                   {% if '://' in manufacturerLink %}target="_blank" rel="noreferrer noopener"{% endif %}
+                                                                   title="{{ product.manufacturer.translated.name }} - {{ 'zentheme.detail.manufacturerWebsite'|trans }}">
+                                                                    {{ 'zentheme.detail.manufacturerWebsite'|trans }}
+                                                                </a>
+                                                            {% endif %}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            {% endblock %}
+
+                            {# shopware-block: fea26a2360f52a6215141d13d18e09cc7c685084ba0e243f0205315bee92acf0@v6.6.6.1 #}
+                            {% block component_product_quickview_minimal_footer %}
+                                {# we do not need two detail buttons so only show when a buy button is displayed #}
+                                {% if displayBuyButton is same as (true) %}
+                                    <div class="quickview-minimal-footer">
+                                        {% block zen_component_product_quickview_minimal_action_detail %}
+                                            <a href="{{ seoUrl('frontend.detail.page', {'productId': product.id}) }}"
+                                               class="btn btn-detail"
+                                               title="{{ 'listing.boxProductDetails'|trans|striptags }}">
+                                                {{ 'zentheme.component.quickview.detailPageLinkText'|trans|sw_sanitize }}
+                                                {% sw_icon 'arrow-right' %}
+                                            </a>
+                                        {% endblock %}
+                                    </div>
+                                {% endif %}
+                            {% endblock %}
                         </div>
                     {% endblock %}
                 </div>
-            {% endblock %}
-
-            {# shopware-block: fea26a2360f52a6215141d13d18e09cc7c685084ba0e243f0205315bee92acf0@v6.6.6.1 #}
-            {% block component_product_quickview_minimal_footer %}
-                {# we do not need two detail buttons so only show when a buy button is displayed #}
-                {% if displayBuyButton is same as (true) %}
-                    <div class="quickview-minimal-footer d-grid">
-                        {% block zen_component_product_quickview_minimal_action_detail %}
-                            <a href="{{ seoUrl('frontend.detail.page', {'productId': product.id}) }}"
-                               class="btn btn-light btn-detail"
-                               title="{{ 'listing.boxProductDetails'|trans|striptags }}">
-                                {{ 'listing.boxProductDetails'|trans|sw_sanitize }}
-                            </a>
-                        {% endblock %}
-                    </div>
-                {% endif %}
             {% endblock %}
         </div>
     {% else %}

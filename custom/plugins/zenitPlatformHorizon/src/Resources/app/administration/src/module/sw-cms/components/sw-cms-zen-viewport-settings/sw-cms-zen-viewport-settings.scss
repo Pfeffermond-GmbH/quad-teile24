@@ -1,0 +1,42 @@
+@import "~scss/variables";
+
+.sw-cms-zen-viewport-settings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 16px;
+    padding: 20px 16px 12px;
+    margin-bottom: 22px;
+    background: var(--color-background-primary-default, #fff) linear-gradient(to top, var(--color-background-secondary-default, $color-gray-50) 50%, var(--color-background-primary-default, #fff) 100%);
+    border: 1px solid var(--color-border-primary-default, $color-gray-300);
+    border-radius: 4px;
+
+    &__viewport {
+        .mt-field {
+            margin-bottom: 12px;
+        }
+
+        .mt-switch {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+    }
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 10px;
+        color: var(--color-text-secondary-default, $color-gray-600);
+    }
+
+    &__name {
+        font-size: $font-size-xs;
+        font-weight: $font-weight-semi-bold;
+        color: var(--color-text-primary-default, $color-darkgray-200);
+    }
+
+    &__range {
+        font-size: $font-size-xxs;
+        white-space: nowrap;
+    }
+}

@@ -1,0 +1,31 @@
+.zen-font-google-import-modal__intro {
+    margin-bottom: 24px;
+    color: var(--color-text-secondary-default);
+}
+
+.zen-font-google-import-modal__browse {
+    display: inline-block;
+    margin-bottom: 24px;
+}
+
+.zen-font-google-import-modal__preview {
+    margin-bottom: 24px;
+
+    &-hint {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--color-text-secondary-default);
+    }
+
+    &-text {
+        margin-top: 16px;
+        font-size: 28px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    &-error {
+        margin-top: 16px;
+        color: var(--color-text-critical-default);
+    }
+}

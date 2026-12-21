@@ -9,6 +9,16 @@
         </sw-context-menu-item>
     {% endblock %}
 
+    {% block sw_media_list_selection_item_v2_context_duplicate_action %}
+        <sw-context-menu-item
+            v-if="duplicatable"
+            variant="ghost"
+            @click="$emit('item-duplicate')"
+        >
+            {{ $t('global.default.duplicate') }}
+        </sw-context-menu-item>
+    {% endblock %}
+
     {% block sw_media_list_selection_item_v2_context_delete_action %}
         <!-- not using parent to prevent duplicate entries when multiple themes are installed -->
         <sw-context-menu-item

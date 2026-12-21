@@ -1,0 +1,12 @@
+id: 4d65ba998f56474b8e014bf63dd16fbd
+version_upgrade: minor
+title:
+  de: Kontext des Pickware AI Chats abschalten
+  en: Switch off the Pickware AI chat context
+message:
+  de: Der aktuelle Kontext des Pickware AI Chats lässt sich jetzt ab- und wieder anschalten.
+  en: It is now possible to switch the current context of the Pickware AI chat off and on again.
+modules:
+  - pickware-ai
+issues:
+  - https://github.com/pickware/pickware-ai/issues/567

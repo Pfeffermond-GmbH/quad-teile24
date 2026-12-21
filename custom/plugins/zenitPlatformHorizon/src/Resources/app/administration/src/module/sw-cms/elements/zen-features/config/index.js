@@ -1,8 +1,15 @@
 import template from './sw-cms-el-config-zen-features.html.twig';
 import './sw-cms-el-config-zen-features.scss';
 import {iconSVG} from "../icon";
+import { ICON_NAMES } from "../../../constant/icons";
 
 const { Component, Mixin } = Shopware;
+
+/**
+ * Upper limit of the list. The features are stored in fixed feature1..n fields instead of
+ * an array, so the maximum is bound to the amount of fields the defaultConfig declares.
+ */
+const MAX_FEATURES = 12;
 
 Component.register('sw-cms-el-config-zen-features', {
     template,
@@ -32,134 +39,24 @@ Component.register('sw-cms-el-config-zen-features', {
         },
 
         featureIconOptions() {
+            const options = ICON_NAMES.map((icon) => {
+                return { value: icon, label: icon };
+            });
+
             return [
                 { value: 'none', label: this.$t('sw-cms.elements.zenFeatures.config.content.options.none') },
-                { value: 'address', label: 'address' },
-                { value: 'alert', label: 'alert' },
-                { value: 'arrow-360-left', label: 'arrow-360-left' },
-                { value: 'arrow-360-right', label: 'arrow-360-right' },
-                { value: 'avatar', label: 'avatar' },
-                { value: 'avatar-multiple', label: 'avatar-multiple' },
-                { value: 'bag', label: 'bag' },
-                { value: 'bag-product', label: 'bag-product' },
-                { value: 'basket', label: 'basket' },
-                { value: 'bell-bell', label: 'bell-bell' },
-                { value: 'blocked', label: 'blocked' },
-                { value: 'bookmark', label: 'bookmark' },
-                { value: 'briefcase', label: 'briefcase' },
-                { value: 'browser', label: 'browser' },
-                { value: 'calendar', label: 'calendar' },
-                { value: 'cart', label: 'cart' },
-                { value: 'chart', label: 'chart' },
-                { value: 'chart-bar', label: 'chart-bar' },
-                { value: 'chart-bar-filled', label: 'chart-bar-filled' },
-                { value: 'chart-bar-pie', label: 'chart-bar-pie' },
-                { value: 'chart-sales', label: 'chart-sales' },
-                { value: 'checkmark', label: 'checkmark' },
-                { value: 'checkmark-block', label: 'checkmark-block' },
-                { value: 'checkmark-circle', label: 'checkmark-circle' },
-                { value: 'checkmark-wide', label: 'checkmark-wide' },
-                { value: 'checkmark-wide-block', label: 'checkmark-wide-block' },
-                { value: 'circle', label: 'circle' },
-                { value: 'circle-download', label: 'circle-download' },
-                { value: 'circle-upload', label: 'circle-upload' },
-                { value: 'clock', label: 'clock' },
-                { value: 'cloud-download', label: 'cloud-download' },
-                { value: 'cloud-upload', label: 'cloud-upload' },
-                { value: 'cockpit', label: 'cockpit' },
-                { value: 'code', label: 'code' },
-                { value: 'database', label: 'database' },
-                { value: 'desktop', label: 'desktop' },
-                { value: 'duplicate', label: 'duplicate' },
-                { value: 'emoji', label: 'emoji' },
-                { value: 'envelope', label: 'envelope' },
-                { value: 'error', label: 'error' },
-                { value: 'euro', label: 'euro' },
-                { value: 'eye-crossed', label: 'eye-crossed' },
-                { value: 'eye-open', label: 'eye-open' },
-                { value: 'file', label: 'file' },
-                { value: 'filter', label: 'filter' },
-                { value: 'flag', label: 'flag' },
-                { value: 'globe', label: 'globe' },
-                { value: 'gps', label: 'gps' },
-                { value: 'graduate-cap', label: 'graduate-cap' },
-                { value: 'headset', label: 'headset' },
-                { value: 'heart', label: 'heart' },
-                { value: 'heart-fill', label: 'heart-fill' },
-                { value: 'help', label: 'help' },
-                { value: 'history', label: 'history' },
-                { value: 'home', label: 'home' },
-                { value: 'hourglass', label: 'hourglass' },
-                { value: 'image', label: 'image' },
-                { value: 'infinity', label: 'infinity' },
-                { value: 'info', label: 'info' },
-                { value: 'lab-flask', label: 'lab-flask' },
-                { value: 'laptop', label: 'laptop' },
-                { value: 'lightbulb', label: 'lightbulb' },
-                { value: 'link', label: 'link' },
-                { value: 'lock-closed', label: 'lock-closed' },
-                { value: 'lock-fingerprint', label: 'lock-fingerprint' },
-                { value: 'lock-key', label: 'lock-key' },
-                { value: 'lock-open', label: 'lock-open' },
-                { value: 'log-in', label: 'log-in' },
-                { value: 'log-out', label: 'log-out' },
-                { value: 'map', label: 'map' },
-                { value: 'marker', label: 'marker' },
-                { value: 'marketing', label: 'marketing' },
-                { value: 'minus', label: 'minus' },
-                { value: 'minus-block', label: 'minus-block' },
-                { value: 'minus-circle', label: 'minus-circle' },
-                { value: 'minus-wide', label: 'minus-wide' },
-                { value: 'mobile', label: 'mobile' },
-                { value: 'money-card', label: 'money-card' },
-                { value: 'money-cash', label: 'money-cash' },
-                { value: 'money-wallet', label: 'money-wallet' },
-                { value: 'moon', label: 'moon' },
-                { value: 'package-closed', label: 'package-closed' },
-                { value: 'package-gift', label: 'package-gift' },
-                { value: 'package-open', label: 'package-open' },
-                { value: 'paper-pencil', label: 'paper-pencil' },
-                { value: 'paper-pencil-signed', label: 'paper-pencil-signed' },
-                { value: 'paperclip', label: 'paperclip' },
-                { value: 'paperplane', label: 'paperplane' },
-                { value: 'pencil-brush', label: 'pencil-brush' },
-                { value: 'plus', label: 'plus' },
-                { value: 'plus-block', label: 'plus-block' },
-                { value: 'plus-circle', label: 'plus-circle' },
-                { value: 'plus-wide', label: 'plus-wide' },
-                { value: 'printer', label: 'printer' },
-                { value: 'products', label: 'products' },
-                { value: 'pulse', label: 'pulse' },
-                { value: 'quote', label: 'quote' },
-                { value: 'recycle', label: 'recycle' },
-                { value: 'rocket', label: 'rocket' },
-                { value: 'rule', label: 'rule' },
-                { value: 'ruler-pencil', label: 'ruler-pencil' },
-                { value: 'save', label: 'save' },
-                { value: 'search', label: 'search' },
-                { value: 'settings', label: 'settings' },
-                { value: 'shield', label: 'shield' },
-                { value: 'shop', label: 'shop' },
-                { value: 'speech-bubble', label: 'speech-bubble' },
-                { value: 'speech-bubbles', label: 'speech-bubbles' },
-                { value: 'sparkles', label: 'sparkles' },
-                { value: 'star', label: 'star' },
-                { value: 'star-half', label: 'star-half' },
-                { value: 'sun', label: 'sun' },
-                { value: 'sync', label: 'sync' },
-                { value: 'tablet', label: 'tablet' },
-                { value: 'tags', label: 'tags' },
-                { value: 'thumb-up', label: 'thumb-up' },
-                { value: 'thumb-down', label: 'thumb-down' },
-                { value: 'tools', label: 'tools' },
-                { value: 'trophy', label: 'trophy' },
-                { value: 'truck', label: 'truck' },
-                { value: 'variants', label: 'variants' },
-                { value: 'x', label: 'x' },
-                { value: 'x-block', label: 'x-block' },
-                { value: 'x-circle', label: 'x-circle' },
-                { value: 'x-wide', label: 'x-wide' },
+                ...options,
             ];
+        },
+
+        featureIndexes() {
+            const count = parseInt(this.element.config.count.value, 10) || 4;
+
+            return Array.from({ length: count }, (item, index) => index + 1);
+        },
+
+        maxFeatures() {
+            return MAX_FEATURES;
         },
 
         appearanceOptions() {
@@ -219,6 +116,89 @@ Component.register('sw-cms-el-config-zen-features', {
     methods: {
         createdComponent() {
             this.initElementConfig('zen-features');
+        },
+
+        onAddFeature() {
+            if (this.featureIndexes.length >= MAX_FEATURES) {
+                return;
+            }
+
+            this.element.config.count.value = this.featureIndexes.length + 1;
+
+            this.$emit('element-update', this.element);
+        },
+
+        onRemoveFeature(index) {
+            const count = this.featureIndexes.length;
+
+            if (count <= 1) {
+                return;
+            }
+
+            // pull the following features up one slot, so the list closes the gap
+            for (let i = index; i < count; i += 1) {
+                this.copyFeature(i + 1, i);
+            }
+
+            this.resetFeature(count);
+
+            this.element.config.count.value = count - 1;
+
+            this.$emit('element-update', this.element);
+        },
+
+        // the features live in fixed feature1..n fields instead of an array, so sorting
+        // swaps the stored values between two slots and leaves the field names untouched
+        onMoveFeature(index, offset) {
+            const target = index + offset;
+
+            if (target < 1 || target > this.featureIndexes.length) {
+                return;
+            }
+
+            this.featureFields(index).forEach((field, position) => {
+                const neighbour = this.featureFields(target)[position];
+
+                if (!field || !neighbour) {
+                    return;
+                }
+
+                const carry = field.value;
+
+                field.value = neighbour.value;
+                neighbour.value = carry;
+            });
+
+            this.$emit('element-update', this.element);
+        },
+
+        copyFeature(from, to) {
+            this.featureFields(from).forEach((field, position) => {
+                const target = this.featureFields(to)[position];
+
+                if (field && target) {
+                    target.value = field.value;
+                }
+            });
+        },
+
+        resetFeature(index) {
+            const [text, icon] = this.featureFields(index);
+
+            if (text) {
+                text.value = '';
+            }
+
+            if (icon) {
+                icon.value = 'checkmark';
+            }
+        },
+
+        featureFields(index) {
+            return [
+                this.element.config[`feature${index}`],
+                this.element.config[`feature${index}Icon`],
+            ];
         },
 
         setActiveTabItem(item) {

@@ -16,7 +16,9 @@
         {% set openInNewTab = treeItem.category.shouldOpenInNewTab is defined ? treeItem.category.shouldOpenInNewTab : category_linknewtab(treeItem.category) %}
 
         {% block zen_layout_navbar_dropdown_categories_item %}
-            <li class="navigation-dropdown-item">
+            <li class="navigation-dropdown-item"
+                {% if theme_config('zen-layout-reveal-animation') %}style="--zen-navigation-item: {{ loop.index0 }}"{% endif %}
+            >
                 {% block zen_layout_navbar_dropdown_categories_item_link %}
                     {% if treeItem.category.type == 'folder' %}
                         <div class="nav-item-{{ id }} nav-item-{{ id }}-link dropdown-item navigation-dropdown-link"
@@ -36,7 +38,7 @@
                                 {% endif %}
                             {% endblock %}
 
-                            <span itemprop="name">{{ name }}</span>
+                            <span{% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %} itemprop="name"{% endif %}>{{ name }}</span>
 
                             {# ... @zenit - add badge #}
                             {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {
@@ -55,9 +57,11 @@
                         <a class="nav-item-{{ id }} nav-item-{{ id }}-link dropdown-item navigation-dropdown-link"
                            id="category-{{ id }}"
                            href="{{ link }}"
-                           itemprop="url"
+                           {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                               itemprop="url"
+                           {% endif %}
                            {% if openInNewTab %}target="_blank"
-                           {% if treeItem.category.linkType == "external" %}rel="noopener noreferrer"{% endif %}
+                           {% if treeItem.category.translated.linkType == "external" %}rel="noopener noreferrer"{% endif %}
                             {% endif %}
                            title="{{ name }}">
 
@@ -73,7 +77,12 @@
                                 {% endif %}
                             {% endblock %}
 
-                            <span class="navigation-dropdown-link-name" itemprop="name">{{ name }}</span>
+                            <span class="navigation-dropdown-link-name"
+                                {% if getAllFeatures()['JSON_LD_DATA']|default(false) === false or not feature('JSON_LD_DATA') %}
+                                  itemprop="name"
+                                {% endif %}>
+                                {{ name }}
+                            </span>
 
                             {# ... @zenit - add badge #}
                             {% sw_include '@zenitPlatformHorizon/storefront/layout/navigation/zen-navigation-badge.html.twig' with {

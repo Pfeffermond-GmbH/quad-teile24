@@ -14,8 +14,5 @@ namespace Pickware\PickwareDhl\Api;
 enum Incoterm: string
 {
     case Ddp = 'DDP';
-    case Dxv = 'DXV';
     case Dap = 'DAP';
-    case Ddx = 'DDX';
-    case Cpt = 'CPT';
 }

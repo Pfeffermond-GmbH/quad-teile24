@@ -1,0 +1,73 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 3.216.0
+released-at: '2026-10-20'
+entries:
+  - id: 068bfdb88cba4338b4566840c0b42533
+    version_upgrade: patch
+    message:
+      de: Kann der Pickware AI Chat die Artikel einer Bestellung nicht ändern, nennt er jetzt den Grund, etwa einen im Verkaufskanal nicht sichtbaren Artikel.
+      en: If the Pickware AI chat cannot change the products of an order, it now names the reason, such as a product not visible in the sales channel.
+    modules:
+      - pickware-ai
+  - id: 8d6b421ae5084d02b8ee86e05ee45661
+    version_upgrade: minor
+    title:
+      de: Pickware AI liest Bestelldokumente
+      en: Pickware AI reads order documents
+    message:
+      de: Pickware AI kann den Inhalt von Bestelldokumenten wie Rechnungen oder Lieferscheinen lesen und auswerten.
+      en: Pickware AI can read and evaluate the contents of order documents such as invoices or delivery notes.
+    modules:
+      - pickware-ai
+  - id: 3b843f2e80474b3b97492010bd4395a9
+    version_upgrade: minor
+    title:
+      de: CSV-Exporte aus dem Pickware AI Chat
+      en: CSV exports from the Pickware AI chat
+    message:
+      de: Exporte, die im Pickware AI Chat angefordert werden, stehen als CSV-Datei zum Herunterladen bereit, auch bei großen Listen.
+      en: Exports requested in the Pickware AI chat are available as a CSV file to download, even for large lists.
+    modules:
+      - pickware-ai
+  - id: a6215d9b26de4b9fac250f0c34dbc823
+    version_upgrade: patch
+    message:
+      de: Der Pickware AI Chat verwendet in Chats, die an einem späteren Tag fortgesetzt werden, das aktuelle Datum.
+      en: The Pickware AI chat now uses the current date when a chat is continued on a later day.
+    modules:
+      - pickware-ai
+  - id: 10035125542b49b9a9e3c0e24dafb371
+    version_upgrade: patch
+    message:
+      de: Der Pickware AI Chat kann gefilterte Bestell- und Produktlisten wieder unabhängig von den verfügbaren Listenfiltern öffnen.
+      en: The Pickware AI Chat can again open filtered order and product lists independently of the available list filters.
+    modules:
+      - pickware-ai
+  - id: ee79c71a425c41189081a59019607252
+    version_upgrade: patch
+    message:
+      de: Pickware AI findet alle Dokumente einer Bestellung, etwa ihre Rechnung.
+      en: Pickware AI finds all documents of an order, such as its invoice.
+    modules:
+      - pickware-ai
+  - id: dcb35acd80ea401186cf123497e573b2
+    version_upgrade: patch
+    message:
+      de: Beim Erstellen von Rücksendeetiketten über Pickware AI oder die API wird beim Versanddienstleister nicht mehr in seltenen Fällen ein zusätzliches Etikett erstellt.
+      en: Creating return labels via Pickware AI or the API no longer occasionally creates an additional label with the carrier.
+    modules:
+      - pickware-ai
+      - shipping-labels
+      - returns
+  - id: 38f846f1a338460ea95286abf1a1afdd
+    version_upgrade: minor
+    title:
+      de: Versand- und Retourenetiketten ohne Bestellung
+      en: Shipping and return labels without an order
+    message:
+      de: Versand- und Retourenetiketten lassen sich ohne Bestellung erstellen. Die neue Übersicht „Versandetiketten“ unter „Bestellungen“ listet sie auf.
+      en: Shipping and return labels can be created without an order. The new "Shipping labels" overview under "Orders" lists them.
+    modules:
+      - shipping-labels
+      - returns

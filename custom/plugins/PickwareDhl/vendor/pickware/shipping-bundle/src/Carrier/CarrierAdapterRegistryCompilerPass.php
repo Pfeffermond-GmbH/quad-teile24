@@ -51,6 +51,7 @@ class CarrierAdapterRegistryCompilerPass implements CompilerPassInterface
                         $technicalName,
                         $featureFlagNames,
                         new Reference($carrierAdapterClassName),
+                        $tagAttributes[0]['upsellNudgingFeatureFlagName'] ?? null,
                     ],
                 );
 

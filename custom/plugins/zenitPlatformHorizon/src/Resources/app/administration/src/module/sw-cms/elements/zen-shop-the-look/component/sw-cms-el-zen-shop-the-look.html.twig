@@ -1,0 +1,39 @@
+{% block sw_cms_element_zen_hotspot_image %}
+    <div
+        class="sw-cms-el-zen-shop-the-look"
+        :class="layoutClasses"
+    >
+        <div class="sw-cms-el-zen-shop-the-look__image">
+            {% parent %}
+        </div>
+
+        {% block sw_cms_element_zen_shop_the_look_content %}
+            <div
+                class="sw-cms-el-zen-shop-the-look__content"
+                :style="contentStyles"
+            >
+                <component
+                    :is="headlineTag"
+                    v-if="element.config.headline.value"
+                    class="sw-cms-el-zen-shop-the-look__headline"
+                >
+                    {{ element.config.headline.value }}
+                </component>
+
+                <div
+                    v-if="element.config.description.value"
+                    class="sw-cms-el-zen-shop-the-look__description"
+                    v-html="element.config.description.value"
+                ></div>
+
+                {% block sw_cms_element_zen_shop_the_look_products %}
+                    <sw-cms-el-product-slider
+                        v-if="sliderElement"
+                        class="sw-cms-el-zen-shop-the-look__slider"
+                        :element="sliderElement"
+                    />
+                {% endblock %}
+            </div>
+        {% endblock %}
+    </div>
+{% endblock %}

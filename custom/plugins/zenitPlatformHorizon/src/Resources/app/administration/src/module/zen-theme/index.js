@@ -1,4 +1,4 @@
-import './page/zen-theme-index';
+import './page/zen-dashboard-index';
 import './component/zen-theme-settings-icon';
 import './component/form/zen-theme-alert-translation';
 import './component/form/zen-theme-alert-info';
@@ -20,16 +20,130 @@ Module.register('zen-theme-horizon', {
             meta: {
                 privilege: 'theme.editor',
             },
-        }
+        },
     },
 
     navigation: [{
+        id: 'zen-theme-horizon',
         label: 'zen-theme-horizon.general.mainMenuItemGeneral',
         color: '#1E6583',
-        path: 'zen.theme.horizon.index',
         icon: 'regular-tools',
+        // rendered instead of the icon, see sw-admin-menu-item override
+        zenIcon: '/zenitplatformhorizon/administration/static/img/zenit-icon.svg',
         position: 100,
         parent: 'sw-content'
+    }, {
+        id: 'zen-theme-horizon-dashboard',
+        label: 'zen-theme-horizon.general.menuItemDashboard',
+        color: '#1E6583',
+        path: 'zen.theme.horizon.index',
+        position: 10,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-heading-studio',
+        label: 'zen-theme-horizon.dashboard.sections.studio.title',
+        zenHeading: true,
+        privilege: 'theme.editor',
+        position: 20,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-wizard',
+        label: 'zen-theme-horizon-wizard.general.menuItem',
+        color: '#1E6583',
+        path: 'zen.theme.horizon.wizard.index',
+        privilege: 'theme.editor',
+        position: 21,
+        parent: 'zen-theme-horizon'
+    }, {
+        // only shown when the demodata extension is installed, see sw-admin-menu-item override
+        id: 'zen-theme-horizon-demodata-config',
+        label: 'zen-theme-horizon-demodata.start.config.title',
+        color: '#1E6583',
+        path: 'zen.theme.horizon.demodata.config',
+        position: 22,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-demodata',
+        label: 'zen-theme-horizon-demodata.start.demodata.title',
+        color: '#1E6583',
+        path: 'zen.theme.horizon.demodata.index',
+        position: 23,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-heading-customizer',
+        label: 'zen-theme-horizon.dashboard.sections.customizer.title',
+        zenHeading: true,
+        privilege: 'theme.editor',
+        position: 30,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-themes',
+        label: 'zen-theme-horizon.dashboard.customizer.title',
+        color: '#1E6583',
+        path: 'sw.theme.manager.index',
+        privilege: 'theme.editor',
+        position: 31,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-childtheme',
+        label: 'zen-theme-horizon-childtheme.general.menuItem',
+        color: '#1E6583',
+        path: 'zen.theme.horizon.childtheme.index',
+        privilege: 'theme.creator',
+        position: 32,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-heading-cms',
+        label: 'zen-theme-horizon.dashboard.sections.cms.title',
+        zenHeading: true,
+        privilege: 'cms.viewer',
+        position: 35,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-cms',
+        label: 'sw-cms.general.mainMenuItemGeneral',
+        color: '#1E6583',
+        path: 'sw.cms.index',
+        privilege: 'cms.viewer',
+        position: 36,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-heading-tools',
+        label: 'zen-theme-horizon.dashboard.sections.tools.title',
+        zenHeading: true,
+        privilege: 'theme.editor',
+        position: 40,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-backup',
+        label: 'zen-theme-horizon-backup.general.menuItem',
+        color: '#1E6583',
+        path: 'zen.theme.horizon.backup.index',
+        privilege: 'theme.editor',
+        position: 41,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-font',
+        label: 'zen-theme-horizon-font.general.menuItem',
+        color: '#1E6583',
+        path: 'zen.theme.horizon.font.index',
+        privilege: 'media.viewer',
+        position: 42,
+        parent: 'zen-theme-horizon'
+    }, {
+        id: 'zen-theme-horizon-docs',
+        label: 'zen-theme-horizon.dashboard.docs.title',
+        zenDocs: true,
+        position: 43,
+        parent: 'zen-theme-horizon'
+}, {
+        id: 'zen-theme-horizon-changelog',
+        label: 'zen-theme-horizon-changelog.general.menuItem',
+        color: '#1E6583',
+        path: 'zen.theme.horizon.changelog.index',
+        privilege: 'theme.editor',
+        position: 44,
+        parent: 'zen-theme-horizon'
     }],
 
     settingsItem: [{

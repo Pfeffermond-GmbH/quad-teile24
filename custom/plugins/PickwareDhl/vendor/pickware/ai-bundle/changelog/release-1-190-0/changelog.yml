@@ -1,0 +1,17 @@
+# Generated from the changelog entries in this directory. Do not edit it: correct the entries and run
+# write-release-changelogs of tools/release-plugin.
+version: 1.190.0
+released-at: '2026-12-02'
+entries:
+  - id: 4305de617e3849cbbb36ab30572ee5b3
+    version_upgrade: minor
+    title:
+      de: Vollständige Trefferlisten
+      en: Complete result lists
+    message:
+      de: Lange Trefferlisten im Pickware AI Chat und in Inbox-Nachrichten von Agenten sind vollständig, lassen sich in Seiten zu 15 Zeilen durchblättern und als CSV-Datei exportieren.
+      en: Long result lists in the Pickware AI Chat and in inbox messages from agents are complete, can be paged through 15 rows at a time and exported as a CSV file.
+    modules:
+      - pickware-ai
+    prod-feature-flags:
+      - pickware-ai.prod.chat
