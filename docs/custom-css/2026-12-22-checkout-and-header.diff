@@ -1,19 +1,19 @@
 --- docs/update-1/horizon-custom-css.after.css	2026-12-22 10:38:49
-+++ docs/custom-css/horizon-custom-css.css	2026-12-22 11:33:38
-@@ -34,13 +34,6 @@
-     max-width: 2100px;
-     margin: auto;
++++ docs/custom-css/horizon-custom-css.css	2026-12-22 11:51:14
+@@ -36,13 +36,6 @@
      background-color: #fff;
--}
--
+ }
+ 
 -/* Replace Header Actions */
 -.nav-header .header-actions-col{
 -    position: absolute;
 -    top: -36px;
 -    right: 20px;
- }
- 
+-}
+-
  /* Delivery time warning */
+ .delivery-information .bg-warning::before{
+     background-color: rgba(var(--bs-info-rgb), var(--bs-bg-opacity));
 @@ -568,12 +561,9 @@
  
  @media only screen and (min-width: 992px) {
@@ -43,21 +43,10 @@
      /* Table */
      .cms-block table td, .cms-block table th{
          hyphens: auto;
-@@ -732,6 +716,134 @@
- 
- /* Mobile/tablet header: menu button at the far right, after the action icons */
- @media only screen and (max-width: 991.98px) {
-+    .header-row > .header-menu-button {
-+        order: 2;
-+        margin-left: 0 !important;
-+    }
-+    .header-row > .header-search-col {
-+        order: 3;
-+    }
-+    .header-row > .header-actions-col {
-+        margin-left: auto !important;
-+    }
-+}
+@@ -743,3 +727,172 @@
+         margin-left: auto !important;
+     }
+ }
 +
 +/* Checkout header (header-minimal, cart/checkout pages): logo in the same position and size
 +   as in the normal header, compact contact text. 2026-12-22 */
@@ -122,7 +111,7 @@
 +/* cross-link to the other shop: right side, quiet */
 +.q24-topbar-link {
 +    display: inline;
-+    color: rgba(255, 255, 255, .72);
++    color: #fff;
 +    text-decoration: underline;
 +    text-decoration-color: rgba(255, 255, 255, .25);
 +    text-underline-offset: 3px;
@@ -130,7 +119,6 @@
 +}
 +@media (hover: hover) and (pointer: fine) {
 +    .q24-topbar-link:hover {
-+        color: #fff;
 +        text-decoration-color: var(--q24-green);
 +    }
 +}
@@ -175,13 +163,17 @@
 +}
 +@media only screen and (min-width: 992px) and (max-width: 1199.98px) {
 +    /* navigation is in the off-canvas menu here: menu button at the far right, as on mobile */
-     .header-row > .header-menu-button {
-         order: 2;
-         margin-left: 0 !important;
-@@ -743,3 +855,45 @@
-         margin-left: auto !important;
-     }
- }
++    .header-row > .header-menu-button {
++        order: 2;
++        margin-left: 0 !important;
++    }
++    .header-row > .header-search-col {
++        order: 3;
++    }
++    .header-row > .header-actions-col {
++        margin-left: auto !important;
++    }
++}
 +
 +/* Footer: larger logo, left-aligned with the column headings (desktop/tablet). 2026-12-22 */
 +.footer-logo-main-img {

@@ -791,7 +791,7 @@ Smartphone
 /* cross-link to the other shop: right side, quiet */
 .q24-topbar-link {
     display: inline;
-    color: rgba(255, 255, 255, .72);
+    color: #fff;
     text-decoration: underline;
     text-decoration-color: rgba(255, 255, 255, .25);
     text-underline-offset: 3px;
@@ -799,7 +799,6 @@ Smartphone
 }
 @media (hover: hover) and (pointer: fine) {
     .q24-topbar-link:hover {
-        color: #fff;
         text-decoration-color: var(--q24-green);
     }
 }
