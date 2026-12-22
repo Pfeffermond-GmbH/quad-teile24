@@ -12,7 +12,7 @@ Goal: reproducible local shop and documented codebase.
 
 ## Planned
 
-### Update 1 — Shopware 6.7.17.1 compatibility
+### Update 1 — Shopware 6.7.17.1 compatibility — **done, live 2026-12-22**
 Branch: `update/6.7.17.1`. Target: live before Christmas 2026 (D10); needed for the warranty label feature of the newer Shopware version.
 Steps: (1) anonymized live data copy incl. media (`setup.md`, D9; tools ready 2026-12-21, live screenshot set `live` taken 2026-12-21); (2) baseline on `main` 6.7.4.0: smoke test, screenshots, snapshot; (3) update on the branch, smoke test, visual comparison, PartStream runtime test; (4) live update per `setup.md`.
 - Scope: update core 6.7.4.0 → 6.7.17.1 locally; check and fix custom plugins, child theme templates/overrides and Horizon compatibility; adjust `composer.json` constraints if needed.
@@ -72,6 +72,7 @@ Steps: (1) anonymized live data copy incl. media (`setup.md`, D9; tools ready 20
 **Risks:** `GetDetails` is undocumented and may change → the add-to-cart fails safely (rejected + logged) instead of trusting the browser; ask ARI whether server-side use is permitted. Encoding of the assembly path (`%2C` vs `,`) to be verified with real requests.
 
 ## History
+- 2026-12-22 — Update 1 live (Shopware 6.7.17.1, PayPal 10.10.1, PickwareDhl 3.29.2, Horizon 5.11.2); branch `update/6.7.17.1` merged into `main`. Local shop re-cloned from the updated live database (anonymized, D9).
 - 2026-12-21 — LeadPartstream static compatibility check for 6.7.17.1 (no issue); findings and update notice sent to LeadVenture; live data copy plan (D9) and decision to update before Christmas (D10) documented.
 - 2026-12-18 — Foundation: docs, DDEV setup, all live plugins imported and classified; PartStream findings drafted for LeadVenture.
 - 2026-12-18 — Initial import of custom plugins and themes from live (Shopware 6.7.4.0).

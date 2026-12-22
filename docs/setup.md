@@ -73,9 +73,13 @@ Tools: `tools/live-copy/` (no data in them). Working folder for dumps: `~/quad-d
    Login afterwards: admin `admin` / `shopware`; every customer account has the password `shopware`.
 3. **Import:**
    ```bash
+   grep -q "^APP_SECRET=" .env.local || echo "APP_SECRET/INSTANCE_ID missing: run the printf line from First start"   # DDEV may rewrite .env.local and drop them; console then fails with "Key cannot be empty"
+   touch install.lock             # otherwise the storefront shows the installer
    ddev import-db --file=~/quad-dumps/quad-clean-<date>.sql.gz
+   ddev exec bin/console system:update:finish   # only if the dump is newer than the checked-out code
    ddev exec bin/console plugin:refresh
    ddev exec bin/console cache:clear
+   ddev exec bin/console theme:compile
    ```
 4. **Media:** only `public/media` (original files); target `public/media/` in the repo (gitignored, bind-mounted via `upload_dirs`). A tar stream is much faster than rsync for many folders. Never copy `files/` (documents, invoices).
    ```bash

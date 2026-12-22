@@ -6,12 +6,12 @@ Single source of project rules. Details live in `docs/` (see Documentation map);
 Customizations of the Shopware 6 shop quad-teile24.de (quad/ATV/SSV parts): custom plugins, the child theme and everything needed to run an identical shop locally. Production data, media and secrets are not part of this repo.
 
 ## Stack and versions
-| Component | Live (2026-12-18) | Minimum |
+| Component | Live (2026-12-22) | Minimum |
 |---|---|---|
-| Shopware | 6.7.4.0 (target of update 1: 6.7.17.1) | 6.7 |
+| Shopware | 6.7.17.1 (Update 1 live 2026-12-22; before: 6.7.4.0) | 6.7 |
 | PHP | 8.4 | 8.2 |
 | MariaDB | 10.11 | 10.11 |
-| Theme | Zenit Horizon 5.4.2 (parent) → Horizon Set 1 4.3.0 (child) | — |
+| Theme | Zenit Horizon 5.11.2 (parent) → Horizon Set 1 4.3.0 (child) | — |
 
 Local development runs in DDEV with PHP 8.4 and MariaDB 10.11 to match live (`.ddev/config.yaml`, `docs/setup.md`). Run all PHP/Composer/console commands via `ddev exec` / `ddev composer`.
 
