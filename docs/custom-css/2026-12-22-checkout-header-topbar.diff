@@ -1,8 +1,14 @@
 --- docs/update-1/horizon-custom-css.after.css	2026-12-22 10:38:49
-+++ docs/custom-css/horizon-custom-css.css	2026-12-22 10:52:36
-@@ -572,7 +572,8 @@
- .top-bar-nav-item.top-bar-login-register.d-none.d-lg-flex {
-     display: none;
++++ docs/custom-css/horizon-custom-css.css	2026-12-22 11:06:43
+@@ -569,10 +569,12 @@
+ @media only screen and (min-width: 992px) {
+     
+ /* Header - Logo */
+-.top-bar-nav-item.top-bar-login-register.d-none.d-lg-flex {
+-    display: none;
++/* login/register link hidden in the top bar (with and without marketing text) */
++.top-bar-nav-item.top-bar-login-register {
++    display: none !important;
  }
 -body:not(.is-act-checkoutregisterpage) .header-logo-main-img {
 +/* normal header only; the checkout header (header-minimal) is styled below */
@@ -10,7 +16,7 @@
      margin-top: -14px
  }
  }
-@@ -741,5 +742,42 @@
+@@ -741,5 +743,61 @@
      }
      .header-row > .header-actions-col {
          margin-left: auto !important;
@@ -51,5 +57,24 @@
 +    .header-minimal .header-minimal-back-to-shop {
 +        flex: 1 1 0;
 +        width: auto;
++    }
++}
++
++/* Top-bar marketing text (cross-link to QUADDRIVER) on mobile/tablet: one line, so the
++   header grows by the top bar only. 2026-12-22 */
++@media only screen and (max-width: 991.98px) {
++    .top-bar-marketing {
++        max-width: 100%;
++    }
++    .top-bar-marketing .text-slider {
++        min-width: 0;
++        overflow: hidden;
++    }
++    .top-bar-marketing .item-entry {
++        display: block;
++        font-size: 13px;
++        white-space: nowrap;
++        overflow: hidden;
++        text-overflow: ellipsis;
 +    }
 +}

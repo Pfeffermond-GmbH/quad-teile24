@@ -1,0 +1,54 @@
+/* Homepage teaser "Fahrzeuge neu & gebraucht": paste into the CSS field of the Horizon "Code" element (HTML: quaddriver-home-teaser.html) */
+.q24-crosslink {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 40px;
+    background-color: var(--q24-blue);
+    color: #fff;
+}
+.q24-crosslink__logo {
+    flex: 0 0 280px;
+    padding: 24px;
+    background-color: #fff;
+    border-radius: 2px;
+}
+.q24-crosslink__logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.q24-crosslink__text p,
+.q24-crosslink__text h2 {
+    color: #fff;
+}
+.q24-crosslink__eyebrow {
+    margin-bottom: 4px;
+    color: var(--q24-green) !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+}
+.q24-crosslink__title {
+    margin-bottom: 12px;
+}
+.q24-crosslink__action {
+    margin: 20px 0 0;
+}
+.content-main .q24-crosslink__action > a.btn {
+    text-decoration: none;
+    font-weight: 600;
+}
+@media only screen and (max-width: 767px) {
+    .q24-crosslink {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        padding: 24px 20px;
+    }
+    .q24-crosslink__logo {
+        flex: none;
+        max-width: 220px;
+        padding: 16px;
+    }
+}

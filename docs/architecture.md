@@ -48,7 +48,7 @@ Defined in `zenitPlatformHorizonSet1/src/Resources/theme.json` (`views`, `style`
 
 ### Styling maintained in the admin (not in the repo)
 Besides the child theme, part of the storefront styling lives in the database and is edited in the admin:
-- **Custom CSS** of the Horizon plugin (Extensions → Horizon → configuration, `system_config` key `zenitPlatformHorizon.config.customCss`, active): header layout (action icons positioned in the top bar, logo offset, mobile menu button order), ARI PartStream widget styling, promotions (e.g. `.weihnachten-promo`), tables. Current reference copy: `docs/custom-css/horizon-custom-css.css` (Update 1 state plus the checkout header fix of 2026-12-22, `docs/custom-css/2026-12-22-checkout-header.diff`); it can drift because it is edited on live.
+- **Custom CSS** of the Horizon plugin (Extensions → Horizon → configuration, `system_config` key `zenitPlatformHorizon.config.customCss`, active): header layout (action icons positioned in the top bar, logo offset, mobile menu button order), ARI PartStream widget styling, promotions (e.g. `.weihnachten-promo`), tables. Current reference copy: `docs/custom-css/horizon-custom-css.css` (Update 1 state plus the checkout header and top-bar fixes of 2026-12-22, `docs/custom-css/2026-12-22-checkout-header-topbar.diff`); it can drift because it is edited on live.
 - **Theme configuration** of "Horizon Set 1" (Themes → Horizon Set 1, `theme.config_values`): colours, fonts, header height/padding, logo size, navigation spacing etc.
 - **Sales channel** "Startseite konfigurieren": whether "Home" appears in the main navigation (Horizon ≥ 5.5 no longer has its own switch).
 
