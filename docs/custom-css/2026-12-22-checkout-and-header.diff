@@ -1,5 +1,5 @@
 --- docs/update-1/horizon-custom-css.after.css	2026-12-22 10:38:49
-+++ docs/custom-css/horizon-custom-css.css	2026-12-22 11:29:20
++++ docs/custom-css/horizon-custom-css.css	2026-12-22 11:33:38
 @@ -34,13 +34,6 @@
      max-width: 2100px;
      margin: auto;
@@ -43,7 +43,7 @@
      /* Table */
      .cms-block table td, .cms-block table th{
          hyphens: auto;
-@@ -732,6 +716,148 @@
+@@ -732,6 +716,134 @@
  
  /* Mobile/tablet header: menu button at the far right, after the action icons */
  @media only screen and (max-width: 991.98px) {
@@ -115,12 +115,11 @@
 +.top-bar-marketing .item-entry {
 +    display: flex;
 +    align-items: center;
-+    justify-content: space-between;
-+    gap: 24px;
++    justify-content: flex-end;
 +    min-height: 34px;
 +    font-size: 13px;
 +}
-+/* cross-link to the other shop: right side, quieter than our own service info */
++/* cross-link to the other shop: right side, quiet */
 +.q24-topbar-link {
 +    display: inline;
 +    color: rgba(255, 255, 255, .72);
@@ -147,15 +146,6 @@
 +    stroke-linecap: round;
 +    stroke-linejoin: round;
 +}
-+.q24-topbar-service {
-+    flex: none;
-+    color: rgba(255, 255, 255, .85);
-+}
-+.q24-topbar-service a {
-+    margin-left: 12px;
-+    color: #fff;
-+    text-decoration: none;
-+}
 +@media only screen and (min-width: 1200px) {
 +    .header-row > .header-actions-col {
 +        margin-left: 16px;
@@ -164,13 +154,9 @@
 +    }
 +}
 +@media only screen and (max-width: 767px) {
-+    /* phones: only our phone number; QUADDRIVER via homepage teaser and footer */
-+    .q24-topbar-link {
++    /* phones: no top bar (as before); QUADDRIVER via homepage teaser and footer */
++    .top-bar {
 +        display: none;
-+    }
-+    .top-bar-marketing .item-entry {
-+        justify-content: center;
-+        min-height: 32px;
 +    }
 +}
 +.top-bar .top-bar-nav--grid {
@@ -192,7 +178,7 @@
      .header-row > .header-menu-button {
          order: 2;
          margin-left: 0 !important;
-@@ -743,3 +869,35 @@
+@@ -743,3 +855,45 @@
          margin-left: auto !important;
      }
  }
@@ -215,7 +201,7 @@
 +        align-self: flex-start;
 +    }
 +    .footer-logo-column {
-+        padding-top: 0;
++        padding-top: 24px; /* top of the logo in line with the column headings */
 +    }
 +}
 +@media only screen and (max-width: 767px) {
@@ -223,8 +209,18 @@
 +        width: 200px;
 +    }
 +}
-+/* Footer links that open in a new tab (e.g. QUADDRIVER): external-link icon on the right */
++/* Footer: all column headings with a white line (Horizon draws the hotline column's line in green) */
++.footer-hotline-column .footer-column-headline::before {
++    background-color: #fff;
++}
++/* Footer links that open in a new tab (e.g. QUADDRIVER): permanent green underline, external-link icon on the right */
 +.footer-main a.footer-link[target="_blank"] {
 +    padding-right: 21px;
 +    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") right center / 13px no-repeat;
++}
++/* uses Horizon's hover line of footer links (::after), always shown, green, ends before the icon */
++.footer-main a.footer-link[target="_blank"]::after {
++    width: calc(100% - 21px) !important;
++    height: 2px !important;
++    background-color: var(--q24-green) !important;
 +}
