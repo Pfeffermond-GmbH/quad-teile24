@@ -1,0 +1,14 @@
+{% sw_extends '@Storefront/storefront/page/checkout/confirm/index.html.twig' %}
+
+{# Inline legal guarantee notice (core.cart.showLegalGuaranteeNoticeInline) moved from the aside, where it pushed the
+   order button far down, to the main column after the product list. Still shown before the order button. #}
+{% block page_checkout_confirm_legal_guarantee_notice_inline %}{% endblock %}
+{% block page_checkout_confirm_legal_guarantee_notice_inline_bottom %}{% endblock %}
+
+{% block page_checkout_confirm_hidden_line_items_information %}
+    {{ parent() }}
+
+    {% if showLegalGuaranteeNoticeInline %}
+        {% sw_include '@Storefront/storefront/page/checkout/confirm/legal-guarantee-notice.html.twig' %}
+    {% endif %}
+{% endblock %}

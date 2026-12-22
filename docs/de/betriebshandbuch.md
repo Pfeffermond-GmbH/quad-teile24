@@ -54,7 +54,7 @@ Achtung: Der Shop schreibt bei jedem neuen PartStream-Artikel in `custom/plugins
 
 ## Design-Anpassungen im Admin
 Ein Teil des Shop-Designs liegt nicht im Repository, sondern wird im Admin gepflegt:
-- **Eigenes CSS**: Erweiterungen → Horizon → Konfiguration → Custom CSS. Enthält u. a. Header-Layout, PartStream-Darstellung und Aktions-Styles (z. B. Weihnachten). Vor jeder Änderung den aktuellen Inhalt als Datei sichern. Stand nach Update 1: `docs/update-1/horizon-custom-css.after.css`.
+- **Eigenes CSS**: Erweiterungen → Horizon → Konfiguration → Custom CSS. Enthält u. a. Header-Layout, PartStream-Darstellung und Aktions-Styles (z. B. Weihnachten). Vor jeder Änderung den aktuellen Inhalt als Datei sichern. Aktueller Stand: `docs/custom-css/horizon-custom-css.css` (Einführung der Änderungen vom 22.12.2026: `docs/de/deployment-2026-12-22-checkout-header.md`).
 - **Theme-Einstellungen**: Inhalte → Themes → Horizon Set 1 (Farben, Schriften, Header-Höhe, Logo-Größe, Abstände der Navigation). Nach dem Speichern wird das Theme neu kompiliert.
 - **„Home“ in der Hauptnavigation**: Verkaufskanal → „Startseite konfigurieren“ → Anzeige in der Hauptnavigation.
 
