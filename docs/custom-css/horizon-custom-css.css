@@ -789,11 +789,12 @@ Smartphone
     min-height: 34px;
     font-size: 13px;
 }
+/* cross-link to the other shop: right side, quieter than our own service info */
 .q24-topbar-link {
     display: inline;
-    color: #fff;
+    color: rgba(255, 255, 255, .72);
     text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, .35);
+    text-decoration-color: rgba(255, 255, 255, .25);
     text-underline-offset: 3px;
     transition: text-decoration-color 150ms ease;
 }
@@ -817,7 +818,7 @@ Smartphone
 }
 .q24-topbar-service {
     flex: none;
-    color: rgba(255, 255, 255, .72);
+    color: rgba(255, 255, 255, .85);
 }
 .q24-topbar-service a {
     margin-left: 12px;
@@ -832,7 +833,8 @@ Smartphone
     }
 }
 @media only screen and (max-width: 767px) {
-    .q24-topbar-service {
+    /* phones: only our phone number; QUADDRIVER via homepage teaser and footer */
+    .q24-topbar-link {
         display: none;
     }
     .top-bar-marketing .item-entry {
@@ -867,8 +869,35 @@ Smartphone
         margin-left: auto !important;
     }
 }
-@media only screen and (max-width: 767px) {
-    .q24-topbar-place {
-        display: none;
+
+/* Footer: larger logo, left-aligned with the column headings (desktop/tablet). 2026-12-22 */
+.footer-logo-main-img {
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+}
+@media only screen and (min-width: 768px) {
+    .footer-logo-column,
+    .footer-logo-column .footer-logo-column-inner {
+        justify-content: flex-start;
+        align-items: flex-start;
     }
+    .footer-logo-column .footer-column-content {
+        margin-left: 0;
+        align-self: flex-start;
+    }
+    .footer-logo-column {
+        padding-top: 0;
+    }
+}
+@media only screen and (max-width: 767px) {
+    .footer-logo-main-img {
+        width: 200px;
+    }
+}
+/* Footer links that open in a new tab (e.g. QUADDRIVER): external-link icon on the right */
+.footer-main a.footer-link[target="_blank"] {
+    padding-right: 21px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E") right center / 13px no-repeat;
 }

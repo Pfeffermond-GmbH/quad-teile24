@@ -86,3 +86,4 @@ Custom plugins are uploaded manually via SFTP. Shopware core and store plugin up
 | `docs/cms/` | HTML/CSS snippets for Shopping Experience elements (pasted in the admin), e.g. the QUADDRIVER homepage teaser |
 | `docs/de/benutzerhandbuch.md` | German user guide |
 | `docs/de/betriebshandbuch.md` | German admin/operations guide |
+| `docs/de/deployment-2026-12-22-checkout-header.md` | German live rollout guide for the checkout, header, footer and QUADDRIVER changes of 2026-12-22 |
