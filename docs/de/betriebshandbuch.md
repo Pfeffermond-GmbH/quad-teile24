@@ -63,6 +63,8 @@ Nach Änderungen Shop auf Desktop und Smartphone prüfen (Header, Menü).
 ## Shopware-Updates
 Updates werden zuerst lokal getestet. Vor dem Update auf Live Datenbank und Dateien sichern; Update per SSH oder Update-Panel durchführen; danach Cache leeren, Theme kompilieren und den Shop prüfen.
 
+Nach jedem Update die Rollen der Benutzer ohne Administratorrechte prüfen (Einstellungen → Benutzer & Berechtigungen → Rollen). Neue Shopware-Versionen bringen manchmal neue Berechtigungen mit, die bestehenden Rollen fehlen; die Benutzer sehen dann „Fehlende Berechtigungen: …“. Abhilfe: in der Rolle unter „Detaillierte Berechtigungen“ die genannte Berechtigung anhaken, speichern, Benutzer ab- und wieder anmelden lassen. Beispiel nach dem Update auf 6.7.17.1: Rolle „Quad-Teile24“ braucht `document_file` (alle vier) und `document` Löschen, damit Dokumente in Bestellungen geöffnet und gelöscht werden können.
+
 ## Hintergrundprozesse
 Der Admin-Worker ist deaktiviert. Message-Queue und geplante Aufgaben laufen per Cronjob (`bin/console messenger:consume async low_priority` und `bin/console scheduled-task:run`). Ohne diese Cronjobs werden z. B. keine Mails versendet und keine Dokumente/Indizes erzeugt.
 

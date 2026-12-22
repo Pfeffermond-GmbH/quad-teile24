@@ -383,6 +383,7 @@ bin/console cache:clear
   - create "Angebot" and "Auftragsbestätigung" for a test order
   - no Shopware services installed (#23)
   - Extensions list without pending updates
+  - role "Quad-Teile24" (and any other non-admin role): `document_file` all four and `document` Löschen under "Detaillierte Berechtigungen" (#27); then a non-admin user opens a document in an order
 - Logs:
 ```bash
 ls -t var/log/ | head -3
@@ -430,3 +431,4 @@ Manual, per plugin:
 3. Back up live database and files.
 4. Update live via SSH (composer) or the update panel; deploy changed custom plugins; clear cache, compile theme. PickwareDhl updates need `SwagPlatformSecurity` deactivated for the duration (known issue #15).
 5. Smoke test on live, then merge the branch into `main`.
+6. Check the non-admin roles: new core entities often come without permissions for existing roles (#27). Log in with a non-admin user (or check the role's "Detaillierte Berechtigungen") and go through orders, documents, products and customers; list the roles with `SELECT u.username, u.admin, r.name, r.privileges FROM user u LEFT JOIN acl_user_role ur ON ur.user_id = u.id LEFT JOIN acl_role r ON r.id = ur.acl_role_id;`.
