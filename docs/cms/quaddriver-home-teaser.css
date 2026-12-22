@@ -75,11 +75,15 @@
         min-height: 0;
         aspect-ratio: 16 / 10;
     }
+    /* logo on its own line, left-aligned with the text */
     .q24-crosslink__text {
-        padding: 92px 20px 32px;
+        padding: 0 20px 32px;
     }
     .q24-crosslink__logo {
+        position: static;
+        align-self: flex-start;
         width: 140px;
+        margin: 24px 0;
         padding: 10px 14px;
     }
 }

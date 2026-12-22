@@ -66,7 +66,7 @@ Per SSH: `bin/console cache:clear` (oder Einstellungen → System → Caches & I
 ## 8. Prüfen (Desktop und Smartphone)
 - Startseite: Header-Leiste nur rechts „Fahrzeuge neu & gebraucht bei QUADDRIVER Dresden“; auf dem Handy keine Leiste. Logo, Navigation und Icons auf einer Linie. Kein „Anmelden oder Registrieren“ über dem Logo.
 - QUADDRIVER-Link in Header, Footer und Teaser öffnet quaddriver.de in einem neuen Tab.
-- Teaser: Foto links, Text rechts, weiße Logo-Fläche oben rechts im Textbereich (klickbar); auf dem Handy Foto oben.
+- Teaser: Foto links, Text rechts, weiße Logo-Fläche oben rechts im Textbereich (klickbar); auf dem Handy Foto oben, darunter das Logo linksbündig über der Überschrift.
 - Footer: Logo groß, linksbündig, Oberkante auf Höhe der Überschriften; alle Überschriften-Linien weiß; „Fahrzeuge neu & gebraucht“ als erster Link, grün unterstrichen, mit Symbol.
 - Checkout bis „Bestellung abschließen“ (ohne zu bestellen): Logo im Checkout-Header in normaler Größe; „Zahlungspflichtig bestellen“ direkt unter der AGB-Checkbox; der Gewährleistungshinweis steht nach der Produktliste.
 - Gast-Checkout (Registrierungsseite): Header wie im Checkout.
