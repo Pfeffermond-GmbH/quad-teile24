@@ -72,6 +72,7 @@ Steps: (1) anonymized live data copy incl. media (`setup.md`, D9; tools ready 20
 **Risks:** `GetDetails` is undocumented and may change → the add-to-cart fails safely (rejected + logged) instead of trusting the browser; ask ARI whether server-side use is permitted. Encoding of the assembly path (`%2C` vs `,`) to be verified with real requests.
 
 ## History
+- 2026-12-22 — Checkout: header fix in the Horizon custom CSS (`docs/custom-css/`, to be applied on live by hand) and legal guarantee notice moved to the main column (child theme, D12).
 - 2026-12-22 — Update 1 live (Shopware 6.7.17.1, PayPal 10.10.1, PickwareDhl 3.29.2, Horizon 5.11.2); branch `update/6.7.17.1` merged into `main`. Local shop re-cloned from the updated live database (anonymized, D9).
 - 2026-12-21 — LeadPartstream static compatibility check for 6.7.17.1 (no issue); findings and update notice sent to LeadVenture; live data copy plan (D9) and decision to update before Christmas (D10) documented.
 - 2026-12-18 — Foundation: docs, DDEV setup, all live plugins imported and classified; PartStream findings drafted for LeadVenture.

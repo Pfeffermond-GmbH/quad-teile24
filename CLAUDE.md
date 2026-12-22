@@ -82,5 +82,6 @@ Custom plugins are uploaded manually via SFTP. Shopware core and store plugin up
 | `docs/roadmap.md` | Planned / Active / History |
 | `docs/leadventure-partstream-report.md` | Findings reported to LeadVenture and their replies |
 | `docs/update-1/` | Update 1 artefacts for live: Horizon custom CSS before/after/diff |
+| `docs/custom-css/` | Current reference copy of the Horizon custom CSS (`horizon-custom-css.css`) and dated diffs of later changes |
 | `docs/de/benutzerhandbuch.md` | German user guide |
 | `docs/de/betriebshandbuch.md` | German admin/operations guide |

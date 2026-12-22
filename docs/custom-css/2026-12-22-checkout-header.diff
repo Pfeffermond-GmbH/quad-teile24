@@ -1,0 +1,55 @@
+--- docs/update-1/horizon-custom-css.after.css	2026-12-22 10:38:49
++++ docs/custom-css/horizon-custom-css.css	2026-12-22 10:52:36
+@@ -572,7 +572,8 @@
+ .top-bar-nav-item.top-bar-login-register.d-none.d-lg-flex {
+     display: none;
+ }
+-body:not(.is-act-checkoutregisterpage) .header-logo-main-img {
++/* normal header only; the checkout header (header-minimal) is styled below */
++.header-main .header-logo-main-img {
+     margin-top: -14px
+ }
+ }
+@@ -741,5 +742,42 @@
+     }
+     .header-row > .header-actions-col {
+         margin-left: auto !important;
++    }
++}
++
++/* Checkout header (header-minimal, cart/checkout pages): logo in the same position and size
++   as in the normal header, compact contact text. 2026-12-22 */
++.header-minimal .header-minimal-row {
++    min-height: 100px;
++    align-items: center;
++}
++.header-minimal .header-minimal-logo {
++    height: 80px;
++    align-self: center;
++    align-items: center;
++}
++.header-minimal .header-minimal-logo .header-logo-main {
++    height: 100%;
++}
++.header-minimal-contact {
++    font-size: 14px;
++    line-height: 1.45;
++}
++.header-minimal-contact small {
++    font-size: inherit;
++}
++@media only screen and (min-width: 992px) {
++    .header-minimal .header-minimal-row {
++        min-height: 110px;
+     }
+ }
++@media only screen and (max-width: 767px) {
++    .header-minimal .header-minimal-logo {
++        flex: 0 0 auto;
++        width: auto;
++    }
++    .header-minimal .header-minimal-back-to-shop {
++        flex: 1 1 0;
++        width: auto;
++    }
++}
